@@ -40,7 +40,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install verified numerical runtime
-        run: python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5 requests==2.32.5 pyproj==3.7.1 rasterio==1.4.3 scipy==1.15.3 biopython==1.85
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5 requests==2.32.5 pyproj==3.7.1 rasterio==1.4.3 scipy==1.15.3 biopython==1.85
       - name: Replay original cell composition and score new fixed contrasts
         env:
           GH_TOKEN: ${{ github.token }}
