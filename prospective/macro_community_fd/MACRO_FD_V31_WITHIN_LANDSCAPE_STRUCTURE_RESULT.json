@@ -1,0 +1,973 @@
+{
+  "stage": "continental within-100km structural information",
+  "status": "COMPLETE",
+  "limits": [
+    "fixed occurrence snapshot, not independent biological replicate of pilot",
+    "conditional recorded-label comparisons not common survey effort or occupancy",
+    "same coarse square implies any coarse-constant species-specific structural contrast cancels",
+    "not whole-model spatial aggregation or actual flight height",
+    "broad primary conventional baseline lacks DSM/LC100; adjusted pilot sensitivity",
+    "constructed pairs nonindependent, block-balanced scoring"
+  ],
+  "cohorts": {
+    "broad": {
+      "support": {
+        "pairs": 69674,
+        "species": 18,
+        "candidate_species": 18,
+        "blocks": 56,
+        "providers": 52,
+        "squares100": 116,
+        "endpoint_cells": 2032,
+        "pair_groups": 3346,
+        "pairs50": 43444,
+        "pairs10": 10125
+      },
+      "status": "COMPLETE",
+      "baseline_features": [
+        "bio1",
+        "bio4",
+        "bio5",
+        "bio6",
+        "bio12",
+        "bio15",
+        "worldcover_class_10_fraction",
+        "worldcover_class_20_fraction",
+        "worldcover_class_30_fraction",
+        "worldcover_class_40_fraction",
+        "worldcover_class_50_fraction",
+        "GVSM_area_mean_RH98_m"
+      ],
+      "tests": {
+        "spatial": {
+          "status": "scored",
+          "scored_pairs": 69674,
+          "scored_fraction": 1,
+          "scored_blocks": 56,
+          "scored_providers": 52,
+          "folds": [
+            {
+              "fold": "block1",
+              "pairs": 15942,
+              "blocks": 12,
+              "F_B": 0.006663936246361968,
+              "F_N": 0.015985460653745953
+            },
+            {
+              "fold": "block2",
+              "pairs": 24620,
+              "blocks": 11,
+              "F_B": -0.016779212595818715,
+              "F_N": -0.022350552079015262
+            },
+            {
+              "fold": "block3",
+              "pairs": 3362,
+              "blocks": 11,
+              "F_B": 0.003378318653120105,
+              "F_N": -0.0025680362648560218
+            },
+            {
+              "fold": "block4",
+              "pairs": 442,
+              "blocks": 11,
+              "F_B": 0.009759676875809586,
+              "F_N": 0.0591449176354476
+            },
+            {
+              "fold": "block5",
+              "pairs": 25308,
+              "blocks": 11,
+              "F_B": 0.012212356017344828,
+              "F_N": 0.011482211878367177
+            }
+          ],
+          "skipped": [],
+          "pairs": 69674,
+          "blocks": 56,
+          "providers": 52,
+          "species": 18,
+          "scores": {
+            "N": -0.6931471805599101,
+            "B": -0.6838548641795811,
+            "F": -0.6807432612615214
+          },
+          "F_B": 0.003111602918059675,
+          "F_N": 0.012403919298388688,
+          "positive_blocks": 27,
+          "delete_one_block_range": [
+            0.001778320352166502,
+            0.004447376710471257
+          ],
+          "positive_folds": 4,
+          "primary_pass": false,
+          "nested_subsets": {
+            "10": {
+              "pairs": 10125,
+              "blocks": 39,
+              "providers": 41,
+              "species": 18,
+              "scores": {
+                "N": -0.6931471805599324,
+                "B": -0.6978728546105625,
+                "F": -0.695688372523919
+              },
+              "F_B": 0.0021844820866434578,
+              "F_N": -0.002541191963986611,
+              "positive_blocks": 25,
+              "delete_one_block_range": [
+                0.00044893337037060484,
+                0.003716585399812137
+              ]
+            },
+            "50": {
+              "pairs": 43444,
+              "blocks": 48,
+              "providers": 46,
+              "species": 18,
+              "scores": {
+                "N": -0.6931471805600928,
+                "B": -0.6870253912442466,
+                "F": -0.6853651803061801
+              },
+              "F_B": 0.0016602109380664531,
+              "F_N": 0.007782000253912735,
+              "positive_blocks": 22,
+              "delete_one_block_range": [
+                -0.00017023749772409577,
+                0.003124807937253803
+              ]
+            }
+          }
+        },
+        "strict_source_block": {
+          "status": "scored",
+          "scored_pairs": 69071,
+          "scored_fraction": 0.9913454086172747,
+          "scored_blocks": 55,
+          "scored_providers": 47,
+          "folds": [
+            {
+              "fold": "block1_source1",
+              "pairs": 621,
+              "blocks": 8,
+              "F_B": 0.01954711899080319,
+              "F_N": 0.05887358471574433
+            },
+            {
+              "fold": "block1_source3",
+              "pairs": 11522,
+              "blocks": 5,
+              "F_B": 0.011542402250213524,
+              "F_N": 0.04577319285427106
+            },
+            {
+              "fold": "block1_source5",
+              "pairs": 3799,
+              "blocks": 4,
+              "F_B": -0.04701508633386253,
+              "F_N": -0.1597600858628585
+            },
+            {
+              "fold": "block2_source1",
+              "pairs": 111,
+              "blocks": 5,
+              "F_B": -0.010818038266802943,
+              "F_N": -0.024772623433555907
+            },
+            {
+              "fold": "block2_source3",
+              "pairs": 699,
+              "blocks": 6,
+              "F_B": -0.02044533921193148,
+              "F_N": -0.03308795386432295
+            },
+            {
+              "fold": "block2_source4",
+              "pairs": 21841,
+              "blocks": 4,
+              "F_B": -0.005489826677949727,
+              "F_N": -0.020354556959369607
+            },
+            {
+              "fold": "block2_source5",
+              "pairs": 1947,
+              "blocks": 3,
+              "F_B": -0.0005379747605783747,
+              "F_N": -0.004078185072282969
+            },
+            {
+              "fold": "block3_source1",
+              "pairs": 2147,
+              "blocks": 9,
+              "F_B": -0.002020988835220505,
+              "F_N": -0.014785632286895112
+            },
+            {
+              "fold": "block3_source2",
+              "pairs": 312,
+              "blocks": 4,
+              "F_B": -0.00185505098007277,
+              "F_N": -0.039492022834159646
+            },
+            {
+              "fold": "block3_source3",
+              "pairs": 490,
+              "blocks": 4,
+              "F_B": -0.004772286397069947,
+              "F_N": -0.03278731029425752
+            },
+            {
+              "fold": "block3_source4",
+              "pairs": 125,
+              "blocks": 4,
+              "F_B": 0.005355045438044104,
+              "F_N": 0.03126967893658361
+            },
+            {
+              "fold": "block4_source1",
+              "pairs": 129,
+              "blocks": 6,
+              "F_B": -0.002166130513850728,
+              "F_N": -0.0065811087092315645
+            },
+            {
+              "fold": "block4_source3",
+              "pairs": 20,
+              "blocks": 6,
+              "F_B": 0.01510451579362826,
+              "F_N": 0.037211462050087074
+            },
+            {
+              "fold": "block5_source1",
+              "pairs": 6420,
+              "blocks": 9,
+              "F_B": 0.012213020508713868,
+              "F_N": 0.05548745638189412
+            },
+            {
+              "fold": "block5_source2",
+              "pairs": 5493,
+              "blocks": 3,
+              "F_B": -0.0027935226196057483,
+              "F_N": 0.0184007675048653
+            },
+            {
+              "fold": "block5_source3",
+              "pairs": 2984,
+              "blocks": 8,
+              "F_B": -0.005339321307955003,
+              "F_N": -0.07301176959981948
+            },
+            {
+              "fold": "block5_source4",
+              "pairs": 3228,
+              "blocks": 3,
+              "F_B": 0.007797436456272955,
+              "F_N": -0.01616188378258998
+            },
+            {
+              "fold": "block5_source5",
+              "pairs": 7183,
+              "blocks": 4,
+              "F_B": -0.006131623056335744,
+              "F_N": -0.01917257187442767
+            }
+          ],
+          "skipped": [
+            {
+              "fold": "block1_source2",
+              "training_pairs": 47905,
+              "test_pairs": 0,
+              "training_blocks": 44,
+              "test_blocks": 0,
+              "known_taxa": true
+            },
+            {
+              "fold": "block1_source4",
+              "training_pairs": 28377,
+              "test_pairs": 0,
+              "training_blocks": 41,
+              "test_blocks": 0,
+              "known_taxa": true
+            },
+            {
+              "fold": "block2_source2",
+              "training_pairs": 39249,
+              "test_pairs": 22,
+              "training_blocks": 45,
+              "test_blocks": 1,
+              "known_taxa": true
+            },
+            {
+              "fold": "block3_source5",
+              "training_pairs": 53251,
+              "test_pairs": 288,
+              "training_blocks": 43,
+              "test_blocks": 2,
+              "known_taxa": true
+            },
+            {
+              "fold": "block4_source2",
+              "training_pairs": 63405,
+              "test_pairs": 0,
+              "training_blocks": 45,
+              "test_blocks": 0,
+              "known_taxa": true
+            },
+            {
+              "fold": "block4_source4",
+              "training_pairs": 44038,
+              "test_pairs": 161,
+              "training_blocks": 42,
+              "test_blocks": 2,
+              "known_taxa": true
+            },
+            {
+              "fold": "block4_source5",
+              "training_pairs": 56015,
+              "test_pairs": 132,
+              "training_blocks": 44,
+              "test_blocks": 1,
+              "known_taxa": true
+            }
+          ],
+          "pairs": 69071,
+          "blocks": 55,
+          "providers": 47,
+          "species": 18,
+          "scores": {
+            "N": -0.6931471805600887,
+            "B": -0.6911972857544093,
+            "F": -0.6912064459189307
+          },
+          "F_B": -0.000009160164521349046,
+          "F_N": 0.0019407346411580706,
+          "positive_blocks": 26,
+          "delete_one_block_range": [
+            -0.0013104599729180243,
+            0.0019873465251111777
+          ],
+          "positive_folds": 6,
+          "primary_pass": false,
+          "nested_subsets": {
+            "10": {
+              "pairs": 9989,
+              "blocks": 37,
+              "providers": 35,
+              "species": 18,
+              "scores": {
+                "N": -0.6931471805599508,
+                "B": -0.7016304210801245,
+                "F": -0.698280035243502
+              },
+              "F_B": 0.0033503858366225048,
+              "F_N": -0.00513285468355118,
+              "positive_blocks": 24,
+              "delete_one_block_range": [
+                0.001754134365747207,
+                0.0046725158400636084
+              ]
+            },
+            "50": {
+              "pairs": 43080,
+              "blocks": 47,
+              "providers": 42,
+              "species": 18,
+              "scores": {
+                "N": -0.6931471805600807,
+                "B": -0.6967428031188825,
+                "F": -0.6965660394066473
+              },
+              "F_B": 0.00017676371223518395,
+              "F_N": -0.0034188588465665637,
+              "positive_blocks": 24,
+              "delete_one_block_range": [
+                -0.0011083899457273799,
+                0.0019881992931632566
+              ]
+            }
+          }
+        }
+      },
+      "primary_pass": false
+    },
+    "adjusted_pilot": {
+      "support": {
+        "pairs": 16186,
+        "species": 14,
+        "candidate_species": 14,
+        "blocks": 44,
+        "providers": 39,
+        "squares100": 92,
+        "endpoint_cells": 1362,
+        "pair_groups": 1591,
+        "pairs50": 9959,
+        "pairs10": 2558
+      },
+      "status": "COMPLETE",
+      "baseline_features": [
+        "bio1",
+        "bio4",
+        "bio5",
+        "bio6",
+        "bio12",
+        "bio15",
+        "worldcover_class_10_fraction",
+        "worldcover_class_20_fraction",
+        "worldcover_class_30_fraction",
+        "worldcover_class_40_fraction",
+        "worldcover_class_50_fraction",
+        "GVSM_area_mean_RH98_m"
+      ],
+      "tests": {
+        "spatial": {
+          "status": "scored",
+          "scored_pairs": 16186,
+          "scored_fraction": 1,
+          "scored_blocks": 44,
+          "scored_providers": 39,
+          "folds": [
+            {
+              "fold": "block1",
+              "pairs": 7698,
+              "blocks": 11,
+              "F_B": 0.012504177695918939,
+              "F_N": 0.019907629663061033
+            },
+            {
+              "fold": "block2",
+              "pairs": 1263,
+              "blocks": 8,
+              "F_B": 0.00007532901878537501,
+              "F_N": 0.005979252299580073
+            },
+            {
+              "fold": "block3",
+              "pairs": 2871,
+              "blocks": 8,
+              "F_B": -0.002894683089556427,
+              "F_N": -0.008934702622813484
+            },
+            {
+              "fold": "block4",
+              "pairs": 356,
+              "blocks": 9,
+              "F_B": 0.00821720412908411,
+              "F_N": -0.022549389041649603
+            },
+            {
+              "fold": "block5",
+              "pairs": 3998,
+              "blocks": 8,
+              "F_B": -0.0017089361582878215,
+              "F_N": -0.0028914261123448304
+            }
+          ],
+          "skipped": [],
+          "pairs": 16186,
+          "blocks": 44,
+          "providers": 39,
+          "species": 14,
+          "scores": {
+            "N": -0.6931471805599534,
+            "B": -0.697829227299725,
+            "F": -0.6938457166182604
+          },
+          "F_B": 0.003983510681464519,
+          "F_N": -0.0006985360583070532,
+          "positive_blocks": 22,
+          "delete_one_block_range": [
+            0.0031012971684100444,
+            0.004674402696150567
+          ],
+          "positive_folds": 3,
+          "primary_pass": false,
+          "nested_subsets": {
+            "10": {
+              "pairs": 2558,
+              "blocks": 37,
+              "providers": 34,
+              "species": 14,
+              "scores": {
+                "N": -0.6931471805599457,
+                "B": -0.6958813930489269,
+                "F": -0.6958449023580787
+              },
+              "F_B": 0.000036490690848212104,
+              "F_N": -0.0026977217981329904,
+              "positive_blocks": 19,
+              "delete_one_block_range": [
+                -0.0013439020888843121,
+                0.001987931217024727
+              ]
+            },
+            "50": {
+              "pairs": 9959,
+              "blocks": 41,
+              "providers": 38,
+              "species": 14,
+              "scores": {
+                "N": -0.693147180559952,
+                "B": -0.6965417202513098,
+                "F": -0.6943451794036538
+              },
+              "F_B": 0.00219654084765597,
+              "F_N": -0.001197998843701864,
+              "positive_blocks": 19,
+              "delete_one_block_range": [
+                0.0010470032984891673,
+                0.002906776562875292
+              ]
+            }
+          }
+        },
+        "strict_source_block": {
+          "status": "scored",
+          "scored_pairs": 14841,
+          "scored_fraction": 0.9169034968491289,
+          "scored_blocks": 41,
+          "scored_providers": 30,
+          "folds": [
+            {
+              "fold": "block1_source1",
+              "pairs": 2643,
+              "blocks": 5,
+              "F_B": 0.007815511715686951,
+              "F_N": 0.048610362125274365
+            },
+            {
+              "fold": "block1_source2",
+              "pairs": 496,
+              "blocks": 3,
+              "F_B": 0.01611791741665136,
+              "F_N": 0.05559947780029495
+            },
+            {
+              "fold": "block1_source3",
+              "pairs": 1338,
+              "blocks": 3,
+              "F_B": -0.0024579795385862857,
+              "F_N": -0.17752339568227926
+            },
+            {
+              "fold": "block1_source4",
+              "pairs": 1180,
+              "blocks": 4,
+              "F_B": 0.0000768161016972968,
+              "F_N": 0.04615649293323176
+            },
+            {
+              "fold": "block1_source5",
+              "pairs": 2041,
+              "blocks": 3,
+              "F_B": 0.0011504207467941674,
+              "F_N": -0.012379608561684297
+            },
+            {
+              "fold": "block2_source4",
+              "pairs": 96,
+              "blocks": 4,
+              "F_B": 0.0031913293633948348,
+              "F_N": 0.02214897111466896
+            },
+            {
+              "fold": "block2_source5",
+              "pairs": 117,
+              "blocks": 4,
+              "F_B": -0.00550161217385392,
+              "F_N": 0.035861251109469916
+            },
+            {
+              "fold": "block3_source1",
+              "pairs": 2635,
+              "blocks": 3,
+              "F_B": 0.0036525224226604536,
+              "F_N": 0.05258795117712167
+            },
+            {
+              "fold": "block3_source4",
+              "pairs": 65,
+              "blocks": 7,
+              "F_B": -0.0038768567131234333,
+              "F_N": -0.019844233160270508
+            },
+            {
+              "fold": "block3_source5",
+              "pairs": 157,
+              "blocks": 3,
+              "F_B": 0.02952641258126376,
+              "F_N": 0.006345456278578965
+            },
+            {
+              "fold": "block4_source4",
+              "pairs": 27,
+              "blocks": 3,
+              "F_B": 0.017366053269619708,
+              "F_N": -0.09168474949349259
+            },
+            {
+              "fold": "block4_source5",
+              "pairs": 76,
+              "blocks": 4,
+              "F_B": -0.0006040227347986482,
+              "F_N": 0.022425666386948317
+            },
+            {
+              "fold": "block5_source2",
+              "pairs": 488,
+              "blocks": 4,
+              "F_B": -0.017408058886084654,
+              "F_N": -0.0005157013222469864
+            },
+            {
+              "fold": "block5_source4",
+              "pairs": 54,
+              "blocks": 6,
+              "F_B": 0.0004614539503148274,
+              "F_N": 0.009407920266266467
+            },
+            {
+              "fold": "block5_source5",
+              "pairs": 3428,
+              "blocks": 4,
+              "F_B": 0.002437033978758607,
+              "F_N": 0.04243059408449712
+            }
+          ],
+          "skipped": [],
+          "pairs": 14841,
+          "blocks": 41,
+          "providers": 30,
+          "species": 14,
+          "scores": {
+            "N": -0.693147180559959,
+            "B": -0.6914669206414775,
+            "F": -0.6892187727562686
+          },
+          "F_B": 0.0022481478852088843,
+          "F_N": 0.003928407803690415,
+          "positive_blocks": 24,
+          "delete_one_block_range": [
+            0.0014574711344646663,
+            0.0034316913642162884
+          ],
+          "positive_folds": 10,
+          "primary_pass": false,
+          "nested_subsets": {
+            "10": {
+              "pairs": 2412,
+              "blocks": 33,
+              "providers": 26,
+              "species": 14,
+              "scores": {
+                "N": -0.6931471805599452,
+                "B": -0.7023448110602896,
+                "F": -0.7026538051252139
+              },
+              "F_B": -0.00030899406492435055,
+              "F_N": -0.00950662456526874,
+              "positive_blocks": 16,
+              "delete_one_block_range": [
+                -0.0010504790791800896,
+                0.0007780447482486075
+              ]
+            },
+            "50": {
+              "pairs": 9475,
+              "blocks": 38,
+              "providers": 30,
+              "species": 14,
+              "scores": {
+                "N": -0.6931471805599446,
+                "B": -0.6971100574499689,
+                "F": -0.6927381901178692
+              },
+              "F_B": 0.00437186733209971,
+              "F_N": 0.0004089904420754298,
+              "positive_blocks": 23,
+              "delete_one_block_range": [
+                0.003577405900201732,
+                0.005497050367484477
+              ]
+            }
+          }
+        }
+      },
+      "primary_pass": false
+    }
+  },
+  "broad_input": {
+    "raw_records": 219960,
+    "raw_labels": 39,
+    "raw_species_cells": 23489,
+    "explicit_roost_records": 684,
+    "attrition": {
+      "exact_name_and_key": {
+        "records": 219276,
+        "labels": 39,
+        "cells": 11006
+      },
+      "source_year_license": {
+        "records": 219276,
+        "labels": 39,
+        "cells": 11006
+      },
+      "positive_clean_records": {
+        "records": 219276,
+        "labels": 39,
+        "cells": 10880
+      },
+      "forest_training_latitude": {
+        "records": 23017,
+        "labels": 37,
+        "cells": 2599
+      }
+    },
+    "species_geographic_screen": [
+      {
+        "label": "barbastella barbastellus",
+        "cells": 51,
+        "blocks_ge5": 2,
+        "pass": false
+      },
+      {
+        "label": "eptesicus isabellinus",
+        "cells": 1,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "label": "eptesicus nilssonii",
+        "cells": 18,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "label": "eptesicus serotinus",
+        "cells": 443,
+        "blocks_ge5": 16,
+        "pass": true
+      },
+      {
+        "label": "hypsugo savii",
+        "cells": 173,
+        "blocks_ge5": 10,
+        "pass": true
+      },
+      {
+        "label": "miniopterus schreibersii",
+        "cells": 18,
+        "blocks_ge5": 1,
+        "pass": false
+      },
+      {
+        "label": "myotis alcathoe",
+        "cells": 15,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "label": "myotis bechsteinii",
+        "cells": 33,
+        "blocks_ge5": 2,
+        "pass": false
+      },
+      {
+        "label": "myotis blythii",
+        "cells": 15,
+        "blocks_ge5": 1,
+        "pass": false
+      },
+      {
+        "label": "myotis brandtii",
+        "cells": 10,
+        "blocks_ge5": 1,
+        "pass": false
+      },
+      {
+        "label": "myotis capaccinii",
+        "cells": 3,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "label": "myotis crypticus",
+        "cells": 46,
+        "blocks_ge5": 3,
+        "pass": false
+      },
+      {
+        "label": "myotis dasycneme",
+        "cells": 6,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "label": "myotis daubentonii",
+        "cells": 243,
+        "blocks_ge5": 12,
+        "pass": true
+      },
+      {
+        "label": "myotis emarginatus",
+        "cells": 84,
+        "blocks_ge5": 4,
+        "pass": true
+      },
+      {
+        "label": "myotis escalerai",
+        "cells": 1,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "label": "myotis myotis",
+        "cells": 93,
+        "blocks_ge5": 7,
+        "pass": true
+      },
+      {
+        "label": "myotis mystacinus",
+        "cells": 85,
+        "blocks_ge5": 5,
+        "pass": true
+      },
+      {
+        "label": "myotis nattereri",
+        "cells": 91,
+        "blocks_ge5": 6,
+        "pass": true
+      },
+      {
+        "label": "nyctalus lasiopterus",
+        "cells": 6,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "label": "nyctalus leisleri",
+        "cells": 234,
+        "blocks_ge5": 12,
+        "pass": true
+      },
+      {
+        "label": "nyctalus noctula",
+        "cells": 491,
+        "blocks_ge5": 19,
+        "pass": true
+      },
+      {
+        "label": "pipistrellus kuhlii",
+        "cells": 242,
+        "blocks_ge5": 11,
+        "pass": true
+      },
+      {
+        "label": "pipistrellus nathusii",
+        "cells": 206,
+        "blocks_ge5": 7,
+        "pass": true
+      },
+      {
+        "label": "pipistrellus pipistrellus",
+        "cells": 1376,
+        "blocks_ge5": 28,
+        "pass": true
+      },
+      {
+        "label": "pipistrellus pygmaeus",
+        "cells": 473,
+        "blocks_ge5": 13,
+        "pass": true
+      },
+      {
+        "label": "plecotus auritus",
+        "cells": 358,
+        "blocks_ge5": 9,
+        "pass": true
+      },
+      {
+        "label": "plecotus austriacus",
+        "cells": 15,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "label": "plecotus kolombatovici",
+        "cells": 2,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "label": "plecotus macrobullaris",
+        "cells": 4,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "label": "pteropus niger",
+        "cells": 1,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "label": "rhinolophus blasii",
+        "cells": 2,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "label": "rhinolophus euryale",
+        "cells": 7,
+        "blocks_ge5": 1,
+        "pass": false
+      },
+      {
+        "label": "rhinolophus ferrumequinum",
+        "cells": 101,
+        "blocks_ge5": 4,
+        "pass": true
+      },
+      {
+        "label": "rhinolophus hipposideros",
+        "cells": 105,
+        "blocks_ge5": 6,
+        "pass": true
+      },
+      {
+        "label": "tadarida teniotis",
+        "cells": 125,
+        "blocks_ge5": 4,
+        "pass": true
+      },
+      {
+        "label": "vespertilio murinus",
+        "cells": 50,
+        "blocks_ge5": 4,
+        "pass": true
+      }
+    ],
+    "geographic_eligible_species": 18,
+    "geographic_eligible_records": 22605,
+    "geographic_eligible_cells": 2523
+  },
+  "primary_pass": false,
+  "adjusted_pilot_sensitivity_pass": false,
+  "audit": {
+    "run": 46214991866,
+    "job": 141196937539,
+    "head": "4de5f14171d5c78ba49067f48975cc0e89333cae",
+    "scope": "executed aggregate logs; input CSV hashes verified by executed code, output ZIP not independently rehashed",
+    "reporting_correction": "adjusted_pilot.baseline_features in emitted report lists only the outer BASE variables. Verified source construct() appends DSM mean/SD and four LC100 forest class fractions to local base, merges hash-verified original covariates, and raw=ct[base+['R50']] is used in fit(). Thus actual adjusted-pilot design has 18 baseline variables, not the 12 emitted in this field. Original reported field retained; correction here.",
+    "adjusted_pilot_actual_additional_baseline_features": [
+      "surface_elev_mean_m",
+      "surface_elev_sd_m",
+      "lc100_broadleaf_class_fraction",
+      "lc100_needleleaf_class_fraction",
+      "lc100_mixed_class_fraction",
+      "lc100_other_forest_class_fraction"
+    ],
+    "decision": "Both cohorts fail frozen primary. Broad 18 taxa 69674 pairs, 56 blocks, 52 providers, 116 100km squares; spatial gain +.003111603, neutral +.012403919, 27/56 blocks, 4/5 folds; strict gain -.000009160, neutral +.001940735, 26/55 blocks, 6/18 intersections (69071 pairs). Adjusted overlapping 14-taxon pilot 16186 pairs, 44 blocks, 39 providers; spatial +.003983511 but worse than neutral, 22/44 blocks and 3/5 folds; strict +.002248148, +.003928408 versus neutral, 24/41 blocks and 10/15 intersections (14841 pairs). Nested 10/50km descriptive scores no monotone attenuation inference. No coarse-vs-fine full SDM comparison. Close current occurrence-archive structure tuning; positive original 200km-stratum result remains bounded by within-landscape transfer failure."
+  }
+}
