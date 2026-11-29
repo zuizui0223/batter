@@ -93,7 +93,9 @@ def evaluate(X,P,Z,scale,reg,rc,groups,perms,common,grain):
     # Permutations are fixed globally; each draw reused in every region and both grains.
     HM=[group_matrix(p) for p in perms]
     for r in rs:
-        target=reg==r;train=~target
+        target=reg==r;train=(~target)&~np.isin(b,b[target])
+        source_boundary_excluded=int((~target).sum()-train.sum())
+        assert not set(b[target])&set(b[train])
         assert len(set(reg[train]))==len(rs)-1
         ti=np.flatnonzero(target)
         keys=sorted(set(map(tuple,rc[target]//grain)),key=keyhash)
@@ -125,7 +127,7 @@ def evaluate(X,P,Z,scale,reg,rc,groups,perms,common,grain):
             ctx.append((te,pt))
             by.append({"fold":k,"cal_cells":int(cal.sum()),"test_cells":int(te.sum()),"cal_blocks":len(set(b[cali])),"test_blocks":len(set(b[testi])),"cal_pool_species":int((pt>0).sum()),"test_incidence_mass_in_cal_pool":float(ww@P[testi][:,pt>0].sum(1)),"target_pool_mass_in_source_absent_genera":float(np.sum((H@pt)[p<=1e-15])),"G_T":(ms[2]-ms[4]).tolist(),"G_A":(ms[3]-ms[4]).tolist(),"G_C":(ms[1]-ms[4]).tolist()})
         assert np.isfinite(sc).all()
-        rec=summarize_region(sc,tweight,by);rec["cells"]=len(ti);rec["blocks"]=len(keys)
+        rec=summarize_region(sc,tweight,by);rec["cells"]=len(ti);rec["blocks"]=len(keys);rec["source_boundary_excluded_cells"]=source_boundary_excluded;rec["source_training_cells"]=int(train.sum())
         records[r]=rec
         if len(HM):
             vv=[]
