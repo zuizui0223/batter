@@ -124,8 +124,8 @@ def support(d,matched,exact):
                  "month_ok":bool(t.valid_month.all()),"months":frozenset(int(i) for i in t.loc[t.valid_month,"MONTH_num"]),"complete":bool(t.complete_date.all())}
     sites=Counter((a,b) for (a,b,_),v in cy.items() if v["eligible"])
     pairs=0;strict=0
-    for (a,b,yr),v in cy.items():
-        other=cy.get((a,b,yr+1))
+    for (a,b,year_key),v in cy.items():
+        other=cy.get((a,b,year_key+1))
         if not (v["eligible"] and other and other["eligible"] and v["month_ok"] and other["month_ok"] and v["months"]==other["months"]):continue
         pairs+=1
         if min(len(v["matched"]-other["matched"]),len(other["matched"]-v["matched"]))>=2:strict+=1
