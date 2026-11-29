@@ -1,0 +1,391 @@
+{
+  "model": "exploratory one archive; full marginal bootstrap covariance of centered R50 slopes",
+  "names": [
+    "Eptesicus serotinus",
+    "Myotis nattereri",
+    "Myotis myotis",
+    "Myotis daubentonii",
+    "Myotis emarginatus",
+    "Vespertilio murinus",
+    "Rhinolophus hipposideros",
+    "Rhinolophus ferrumequinum",
+    "Pipistrellus kuhlii",
+    "Pipistrellus nathusii",
+    "Plecotus auritus",
+    "Nyctalus leisleri",
+    "Nyctalus noctula",
+    "Myotis mystacinus"
+  ],
+  "n_species": 14,
+  "n_genera": 7,
+  "n_trees": 20,
+  "structure": "Brownian",
+  "input_sha256": {
+    "point.csv": "cf50efc7bb0b0b1e90e38f35fd3258641ba360448257e250891a41db535692fd",
+    "spatial_covariance.csv": "4195a4e7d947ecbedeb384a8028d7643cd8cd4c0f2f882916afe9cd37f76d707",
+    "traits.csv": "f765e58631a966b9e3b9cfae66a5798b5dd3829d30c6ffec7d785b2c2d9d4289",
+    "phylo_covariance.npz": "91e54cb2de9333c19a2cf9718478781bddb529f740231af2ccbbc40f9a3047c3"
+  },
+  "quantities": "posterior quantiles 2.5%, 50%, 97.5%; tau and beta per +0.1 R50, beta per SD log AR",
+  "fits": [
+    {
+      "beta_mean": 0.0,
+      "tau_mean": 0.047316967852866564,
+      "tau_q": [
+        0.023413835172618178,
+        0.04395542606060942,
+        0.0769761586447182
+      ],
+      "lambda_mean": null,
+      "lambda_q": null,
+      "prior_scale": 0.05,
+      "model": "null+IID"
+    },
+    {
+      "beta_mean": -0.002923961787571605,
+      "tau_mean": 0.050246128118135946,
+      "tau_q": [
+        0.024951924834529484,
+        0.0467745456224054,
+        0.0815293930341088
+      ],
+      "lambda_mean": null,
+      "lambda_q": null,
+      "beta_q": [
+        -0.03209879494178537,
+        -0.003057283004895746,
+        0.02695682267521775
+      ],
+      "prob_beta_positive": 0.4117803458327445,
+      "finite_roster_latent_shares": {
+        "AR": [
+          8.774724583166772e-05,
+          0.03898153005713948,
+          0.3177514864041772
+        ],
+        "structured_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "independent_residual": [
+          0.6822485135958227,
+          0.9610184699428606,
+          0.9999122527541683
+        ]
+      },
+      "finite_roster_latent_share_means": {
+        "AR": 0.073049690179043,
+        "structured_residual": 0.0,
+        "independent_residual": 0.9269503098209472
+      },
+      "prior_scale": 0.05,
+      "model": "AR+IID"
+    },
+    {
+      "beta_mean": 0.0,
+      "tau_mean": 0.05442449565908002,
+      "tau_q": [
+        0.029490166224967362,
+        0.05157695589070624,
+        0.09367850039641522
+      ],
+      "lambda_mean": 0.6206515269925552,
+      "lambda_q": [
+        0.06709371113984997,
+        0.6709679104460421,
+        0.9850302489177143
+      ],
+      "prior_scale": 0.05,
+      "model": "null+Brownian"
+    },
+    {
+      "beta_mean": 0.009434802117797484,
+      "tau_mean": 0.05794261360310107,
+      "tau_q": [
+        0.032284937398929285,
+        0.055278342592248314,
+        0.09367850039641522
+      ],
+      "lambda_mean": 0.6628856214697005,
+      "lambda_q": [
+        0.10609159701039594,
+        0.7346779189933785,
+        0.9850302489177143
+      ],
+      "beta_q": [
+        -0.02152022794011819,
+        0.009255920518047285,
+        0.041257130654714126
+      ],
+      "prob_beta_positive": 0.7295859447092339,
+      "finite_roster_latent_shares": {
+        "AR": [
+          0.00014627184888842633,
+          0.06573589121276316,
+          0.42479619885798886
+        ],
+        "structured_residual": [
+          0.04593762179043088,
+          0.5128320287049318,
+          0.9322772963883468
+        ],
+        "independent_residual": [
+          0.020797762266656594,
+          0.35875524559282856,
+          0.9032876847382677
+        ]
+      },
+      "finite_roster_latent_share_means": {
+        "AR": 0.10947234693282061,
+        "structured_residual": 0.5022689966418771,
+        "independent_residual": 0.38825865642531354
+      },
+      "prior_scale": 0.05,
+      "model": "AR+Brownian"
+    },
+    {
+      "beta_mean": 0.0,
+      "tau_mean": 0.051141552354074436,
+      "tau_q": [
+        0.023810837093086876,
+        0.04638955766155126,
+        0.08657688835685245
+      ],
+      "lambda_mean": null,
+      "lambda_q": null,
+      "prior_scale": 0.1,
+      "model": "null+IID"
+    },
+    {
+      "beta_mean": -0.002955503177186307,
+      "tau_mean": 0.0552361607019232,
+      "tau_q": [
+        0.02597725335508874,
+        0.05018030249523704,
+        0.0939546977363595
+      ],
+      "lambda_mean": null,
+      "lambda_q": null,
+      "beta_q": [
+        -0.03630078256375264,
+        -0.003105072340439933,
+        0.03117200391985739
+      ],
+      "prob_beta_positive": 0.4187676657761684,
+      "finite_roster_latent_shares": {
+        "AR": [
+          9.199953226296619e-05,
+          0.04033616707002049,
+          0.3224788875482118
+        ],
+        "structured_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "independent_residual": [
+          0.6775211124517883,
+          0.9596638329299796,
+          0.9999080004677371
+        ]
+      },
+      "finite_roster_latent_share_means": {
+        "AR": 0.0748519668803073,
+        "structured_residual": 0.0,
+        "independent_residual": 0.9251480331196925
+      },
+      "prior_scale": 0.1,
+      "model": "AR+IID"
+    },
+    {
+      "beta_mean": 0.0,
+      "tau_mean": 0.06097664700619639,
+      "tau_q": [
+        0.030128408606691866,
+        0.058980332449934725,
+        0.11055668518449663
+      ],
+      "lambda_mean": 0.6477392332860225,
+      "lambda_q": [
+        0.06709371113984997,
+        0.6709679104460421,
+        0.9850302489177143
+      ],
+      "prior_scale": 0.1,
+      "model": "null+Brownian"
+    },
+    {
+      "beta_mean": 0.011281529148328511,
+      "tau_mean": 0.06588835802627598,
+      "tau_q": [
+        0.03436813264264451,
+        0.06456987479785857,
+        0.11830177191980912
+      ],
+      "lambda_mean": 0.6910127400971185,
+      "lambda_q": [
+        0.10609159701039594,
+        0.7346779189933785,
+        0.9850302489177143
+      ],
+      "beta_q": [
+        -0.02386628757130711,
+        0.010988603355288722,
+        0.04792217154391296
+      ],
+      "prob_beta_positive": 0.742829400859554,
+      "finite_roster_latent_shares": {
+        "AR": [
+          0.0001623160956268191,
+          0.06939569547645202,
+          0.430137316704272
+        ],
+        "structured_residual": [
+          0.0586091251366133,
+          0.5412361297560409,
+          0.9376119482506517
+        ],
+        "independent_residual": [
+          0.01855195623949607,
+          0.3093202948207905,
+          0.8919946962678906
+        ]
+      },
+      "finite_roster_latent_share_means": {
+        "AR": 0.11318110467021741,
+        "structured_residual": 0.5285356267718614,
+        "independent_residual": 0.3582832685579343
+      },
+      "prior_scale": 0.1,
+      "model": "AR+Brownian"
+    },
+    {
+      "beta_mean": 0.0,
+      "tau_mean": 0.05241993637332902,
+      "tau_q": [
+        0.02308035698588536,
+        0.04621679867575745,
+        0.08852402431221992
+      ],
+      "lambda_mean": null,
+      "lambda_q": null,
+      "prior_scale": 0.2,
+      "model": "null+IID"
+    },
+    {
+      "beta_mean": -0.002964895683097917,
+      "tau_mean": 0.057034060696575836,
+      "tau_q": [
+        0.02559440917343101,
+        0.05032432404251655,
+        0.09717764934142072
+      ],
+      "lambda_mean": null,
+      "lambda_q": null,
+      "beta_q": [
+        -0.03792686461950209,
+        -0.0031195739512785096,
+        0.03280219672951564
+      ],
+      "prob_beta_positive": 0.4209411356039737,
+      "finite_roster_latent_shares": {
+        "AR": [
+          9.174235871404923e-05,
+          0.040793661927054595,
+          0.32417739298299963
+        ],
+        "structured_residual": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "independent_residual": [
+          0.6758226070170001,
+          0.9592063380729454,
+          0.999908257641286
+        ]
+      },
+      "finite_roster_latent_share_means": {
+        "AR": 0.07553164976959673,
+        "structured_residual": 0.0,
+        "independent_residual": 0.9244683502304002
+      },
+      "prior_scale": 0.2,
+      "model": "AR+IID"
+    },
+    {
+      "beta_mean": 0.0,
+      "tau_mean": 0.06353684880023897,
+      "tau_q": [
+        0.031299733915880736,
+        0.06025681721338373,
+        0.11796066489986945
+      ],
+      "lambda_mean": 0.6570710408815771,
+      "lambda_q": [
+        0.06709371113984997,
+        0.7346779189933785,
+        0.9850302489177143
+      ],
+      "prior_scale": 0.2,
+      "model": "null+Brownian"
+    },
+    {
+      "beta_mean": 0.011960293551121676,
+      "tau_mean": 0.06918453256740532,
+      "tau_q": [
+        0.031299733915880736,
+        0.06873626528528902,
+        0.12913974959571714
+      ],
+      "lambda_mean": 0.7007053259675398,
+      "lambda_q": [
+        0.10609159701039594,
+        0.7938202017534558,
+        0.9850302489177143
+      ],
+      "beta_q": [
+        -0.024880414379524086,
+        0.011598837219720392,
+        0.05068703863162613
+      ],
+      "prob_beta_positive": 0.7463667322504005,
+      "finite_roster_latent_shares": {
+        "AR": [
+          0.0001661944975398754,
+          0.0702584661787688,
+          0.4327093408622056
+        ],
+        "structured_residual": [
+          0.0613957041873022,
+          0.5512766185298501,
+          0.9391234112763646
+        ],
+        "independent_residual": [
+          0.017357624513218033,
+          0.3008357835833867,
+          0.8853774098578825
+        ]
+      },
+      "finite_roster_latent_share_means": {
+        "AR": 0.11400407702322221,
+        "structured_residual": 0.5381172441904113,
+        "independent_residual": 0.34787867878638457
+      },
+      "prior_scale": 0.2,
+      "model": "AR+Brownian"
+    }
+  ],
+  "genus_equal_MSE": {
+    "AR+Brownian": 0.009324297374326884,
+    "AR+IID": 0.01048621625382569,
+    "null+Brownian": 0.007454851703958892,
+    "null+IID": 0.008070893117103831
+  },
+  "quadrature_absolute_difference": {
+    "beta_mean": 4.268026904119537e-12,
+    "lambda_mean": 1.4821277538601407e-10,
+    "tau_mean": 2.464833059878657e-10
+  }
+}

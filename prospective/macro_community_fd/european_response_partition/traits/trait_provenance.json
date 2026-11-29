@@ -1,0 +1,60 @@
+{
+  "roster": [
+    "Eptesicus serotinus",
+    "Myotis nattereri",
+    "Myotis myotis",
+    "Myotis daubentonii",
+    "Myotis emarginatus",
+    "Vespertilio murinus",
+    "Rhinolophus hipposideros",
+    "Rhinolophus ferrumequinum",
+    "Pipistrellus kuhlii",
+    "Pipistrellus nathusii",
+    "Plecotus auritus",
+    "Nyctalus leisleri",
+    "Nyctalus noctula",
+    "Myotis mystacinus"
+  ],
+  "exact_name_matches": 14,
+  "original_trait_source": "Haarsma & Siepel, Zenodo, 10.5281/zenodo.7226367",
+  "roost_only": "EuroBaTrait 10.6084/m9.figshare.21777161.v2 (additional descriptive column from prior audit)",
+  "sources": {
+    "physical": {
+      "archive_sha256": "3866df0cc71e1e5556162d26f9a757b7f31b0edddc339c1105ba7bd47e197408",
+      "member": "physical_wing_traits_original.csv",
+      "member_sha256": "d3ebe7656a60b44933f4da1a8302ca800bed07e0864d557698bf322eb7b85f49",
+      "run_id": 45575708211
+    },
+    "crosswalk": {
+      "archive_sha256": "7ed2df73b812f51f6376590136c79fb5acf42b41395e4e3f68830fb66120b490",
+      "member": "physical_trait_crosswalk.csv",
+      "member_sha256": "43bb5284308a9fe732beda51886172cb87268e5d00620eb27956d5808dae809f",
+      "run_id": 45575962660
+    },
+    "audit": {
+      "archive_sha256": "422c36c41111f00aebcd92ec0ebd86d87109172a45d8136df8e5ef30f87a6688",
+      "member": "trait_source_audit.csv",
+      "member_sha256": "f765e58631a966b9e3b9cfae66a5798b5dd3829d30c6ffec7d785b2c2d9d4289",
+      "run_id": 45594105716
+    }
+  },
+  "fields": {
+    "AR": "dimensionless reported wing aspect ratio",
+    "WL": "reported wing loading N/m2",
+    "body_mass": "adult mass g",
+    "frequency_min": "compiled reported minimum kHz",
+    "frequency_max": "compiled reported maximum kHz",
+    "frequency_geometric_midpoint": "sqrt(minimum * maximum) kHz",
+    "mean_call_duration": "compiled reported mean call duration ms"
+  },
+  "previous_model_inputs": [
+    "AR",
+    "ln(WL)",
+    "ln(body_mass)",
+    "ln(frequency_geometric_midpoint)",
+    "ln(mean_call_duration)"
+  ],
+  "notes": [
+    "Compiled measurements; no missing data imputed; GBIF species keys from pinned exact-name crosswalk. Frequency midpoint is distinct from frequency of maximum energy."
+  ]
+}

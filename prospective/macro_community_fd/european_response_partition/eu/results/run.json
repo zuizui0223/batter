@@ -1,0 +1,57 @@
+{
+  "seed": 20261129,
+  "full": {
+    "nit": 21,
+    "max_abs_gradient": 9.437344247048562e-08,
+    "n_species": 14,
+    "n_cells": 1367,
+    "n_blocks": 48,
+    "n_providers": 36
+  },
+  "results": {
+    "spatial": {
+      "attempted": 999,
+      "converged": 999,
+      "complete_vectors": 999,
+      "min_taxa_in_all_draws": 14,
+      "maximum_gradient": 1.7397482669073705e-06,
+      "maximum_iterations": 25,
+      "min_eigenvalue_26d": 4.598773044369004e-05
+    },
+    "provider": {
+      "attempted": 999,
+      "converged": 999,
+      "complete_vectors": 976,
+      "min_taxa_in_all_draws": 12,
+      "maximum_gradient": 2.23115127226739e-06,
+      "maximum_iterations": 30,
+      "min_eigenvalue_26d": 3.0017096731903476e-06
+    }
+  },
+  "weighting": "equal selected block copies, equal species-pair/source/year groups within block, equal constructed pair within group; provider resampling multiplies group copies within each block",
+  "scaling": "unweighted unique original endpoint cells present in each draw; duplicate sampled clusters do not create new geographic cell identifiers",
+  "ridge": 0.1,
+  "units": "relative log recorded-label odds per +0.1 raw vegetation fraction, 14-taxon sum-zero, independent common absolute slope unidentifiable",
+  "partial_vectors": "full penalized estimator requires observation of all 14 taxa for inference; counted but excluded when a taxon had no observations in a draw",
+  "limits": [
+    "conditional on spatial block or provider resampling scheme, fixed opportunistic archive and ridge penalty",
+    "no cross-region statistical independence or independent detection calibration",
+    "percentile intervals pointwise and not adjusted for multiple species",
+    "correlations between axes and species retained; draws across schemes are sensitivity analyses"
+  ],
+  "feature_order": [
+    "bio1",
+    "bio4",
+    "bio5",
+    "bio6",
+    "bio12",
+    "bio15",
+    "landcover 10,20,30,40,50",
+    "RH98",
+    "elevation mean and SD",
+    "four LC100 forest classes",
+    "GEDI RH98,PAI,cover",
+    "R50",
+    "PAVD lower fraction"
+  ]
+}
