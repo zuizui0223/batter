@@ -1,0 +1,46 @@
+name: Macro community FD V48 call dispersion response
+on:
+  push:
+    branches: [prospective/macro-community-fd-20261127]
+    paths: ['.github/workflows/macro-community-fd-v48.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout archived European response and numerical kernel
+        uses: actions/checkout@v4
+        with:
+          repository: zuizui0223/batter
+          ref: 61da38d460664f91c1e8e4fe0a2cabc2627d201c
+          path: eu_archive
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/macro_community_fd/european_response_partition/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical runtime
+        run: python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 requests==2.32.5 scipy==1.15.3
+      - name: Execute frozen V48
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python prospective/macro_community_fd/macro_fd_v48_call_dispersion_response.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macro-community-fd-v48-aggregate
+          path: |
+            macro_fd_v48_result.json
+            macro_fd_v48_scores.csv
+          retention-days: 30
+          if-no-files-found: error
