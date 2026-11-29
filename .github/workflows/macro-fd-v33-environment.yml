@@ -6,8 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
-  environment:
+  macro:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -28,7 +29,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install numerical runtime
-        run: python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5 requests==2.32.5 pyproj==3.7.1 rasterio==1.4.3 scipy==1.15.3 biopython==1.85 'earthaccess>=0.14'
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5 requests==2.32.5 pyproj==3.7.1 rasterio==1.4.3 scipy==1.15.3 biopython==1.85 'earthaccess>=0.14'
       - name: Estimate environment gradients without bat outcomes
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
