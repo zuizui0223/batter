@@ -1,0 +1,69 @@
+name: V32 supported coarse-grain BatAMP score
+on:
+  push:
+    branches: [analysis/v32-observed-batamp-composition-20261129]
+    paths: ['.github/workflows/v32-observed-batamp-secondary.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout pinned BatAMP published aggregate files
+        uses: actions/checkout@v4
+        with:
+          repository: astutespruce/batamp-viz
+          ref: 15e2bf60d63aea0246fcec178ebd152b4164f367
+          path: batamp
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /analysis/README.md
+            /analysis/merge.py
+            /ui/src/config.js
+            /ui/static/data/
+      - name: Checkout pinned current range maps
+        uses: actions/checkout@v4
+        with:
+          repository: MegaPast2Future/PHYLACINE_1.2
+          ref: db6f0a5584ef5b0d899770d231476c6589cb16b8
+          path: phylacine
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Data/Ranges/Current/
+            /Data/Ranges/Spatial_metadata.csv
+      - uses: actions/checkout@v4
+        with:
+          ref: 92c2da43a2769980af4dfd2bb3fc7843fe259b9a
+          path: na_reference
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/macro_community_fd/macro_fd_v5_structure.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical runtime
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 pyarrow==19.0.1 requests==2.32.5 pyproj==3.7.1 rasterio==1.4.3 scipy==1.15.3 biopython==1.85 'earthaccess>=0.14'
+      - name: Reproduce V32 models and evaluate frozen observational support
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python prospective/macro_community_fd/v32_observed_batamp/coarse_secondary.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v32-observation-coarse
+          path: observed_coarse_secondary.json
+          retention-days: 30
+          if-no-files-found: error
+
