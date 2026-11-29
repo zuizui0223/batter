@@ -67,9 +67,15 @@ def check_overlap():
     v,f=aggregate([a],np.array([[1,0],[0,0]],bool),[0,1,2],[0,1,2],[0,2],[0,2])
     assert np.allclose(v,1.) and np.allclose(f,.25)
 
-def climate(out,tx,ty):
+def climate(out,tx,ty,archive=None):
     p=Path("wc_bio10m.zip")
-    receipt=download(requests,"https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_bio.zip",p,100*1024**2)
+    if archive is None:
+        receipt=download(requests,"https://geodata.ucdavis.edu/climate/worldclim/2_1/base/wc2.1_10m_bio.zip",p,100*1024**2)
+    else:
+        p=Path(archive)
+        with p.open("rb") as f:
+            receipt={"bytes":p.stat().st_size,"sha256":hashlib.file_digest(f,"sha256").hexdigest(),
+                     "transport":"local package of six byte-verified native WorldClim 2.1 rasters"}
     arrays=[];ref=None;receipt["members"]={}
     with zipfile.ZipFile(p) as z:
         assert sum(i.file_size for i in z.infolist())<400*1024**2 and z.testzip() is None
@@ -240,3 +246,4 @@ def main():
     save(out)
     print("GLOBAL_V5_REPORT="+json.dumps(out,allow_nan=False),flush=True)
 if __name__=="__main__":main()
+

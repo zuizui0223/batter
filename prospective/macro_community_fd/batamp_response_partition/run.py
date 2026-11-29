@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+import requests
 import urllib.request
 import zipfile
 
@@ -81,6 +82,29 @@ def estimate(B, Bsq, sp, pavd, y, w):
         raise ValueError("fit convergence")
     co = .1*(f.x[-sp.shape[1]:]/scale[-sp.shape[1]:])
     return co-co.mean()
+
+def mirrored_climate(o, tx, ty):
+    # Only the six TIFFs below are consumed by V5. Their original individual hashes
+    # are stored in the V17 result independently of this distribution channel.
+    from macro_fd_v5_structure import climate
+    expected = json.loads((BASE/"MACRO_FD_V17_BATAMP_SORTING_RESULT.json").read_text())["climate"]
+    prefix = "https://raw.githubusercontent.com/tanyalama/project_canada_lynx_wgs/53b2fbfbda6b886080a4518ee92186a069d91ed0/lfmm/current_wc2.1_10m_bio/"
+    with tempfile.TemporaryDirectory() as tmp:
+        archive=Path(tmp)/"verified_members.zip"
+        with zipfile.ZipFile(archive,"w") as bundle:
+            for name, sha in expected["members"].items():
+                response=requests.get(prefix+name,timeout=(15,90))
+                response.raise_for_status()
+                if hashlib.sha256(response.content).hexdigest()!=sha:
+                    raise ValueError("WorldClim native TIFF hash mismatch: "+name)
+                bundle.writestr(name,response.content)
+        values,cover=climate(o,tx,ty,archive=archive)
+    for key in ["members","native_shape","common_valid_pixels","range_cells_ge50pct"]:
+        assert o["climate"][key]==expected[key], key
+    o["climate"]["original_distribution_zip_sha256"]=expected["sha256"]
+    o["climate"]["mirror_source"]=prefix
+    save("climate_receipt.json",o["climate"])
+    return values,cover
 
 def prepare(o,t,names,wing,active,a,b,y,ui,B,pavd):
     expected = dict(units=333,sites=217,native_cells=65,blocks2=46,source_components=30,pairs=7937,species=23)
@@ -188,6 +212,6 @@ def phase_c(species, AR, y, covs):
         save(typ+"_model.json",dict(fits=full,genus_equal_MSE=mse,n_genus=len(set(genera))))
 
 if __name__=="__main__":
-    v17.main(on_design=prepare)
+    v17.main(on_design=prepare, climate_source=mirrored_climate)
     if not (OUT/"decision.json").exists():
         raise RuntimeError("V17 replay failed before a decision")

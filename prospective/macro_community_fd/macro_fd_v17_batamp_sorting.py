@@ -110,7 +110,7 @@ def selftest():
     y=np.array([0.,1.,0.]);w=np.ones(3)/3
     b=fit(a,y,w);b2=fit(-a,1-y,w)
     assert np.allclose(b,b2,atol=1e-7)
-def main(on_design=None):
+def main(on_design=None, climate_source=None):
     o={"stage":"matched monitored species sorting, wing x vertical vegetation allocation","status":"START","source_commit":PIN,"limits":["equal reported nights not necessarily the same nights","conditional published detections, not occupancy or true habitat selection","not measured bat flight height or competitive partitioning","same public archive as V15/V16; independent of all earlier US data not established","coarse-grid nominal edge guard not calibrated coordinate precision","woody subgroup descriptive; all-cover primary landscape test","no raw locations, identifiers or pair records exported"]}
     try:
         selftest()
@@ -157,7 +157,11 @@ def main(on_design=None):
         o["pre_environment"]=support(t,spp(t));o["status"]="OBSERVATION_SUPPORT_COMPLETE";save(o)
         if not admitted(o["pre_environment"]):o["status"]="OBSERVATION_SUPPORT_STOP";save(o);return
         check_overlap();tx,ty=edges(T,shape)
-        o["status"]="CLIMATE_ACQUISITION";save(o);clim,cc=climate(o,tx,ty);assert o["climate"]["sha256"]==CLIM_HASH
+        o["status"]="CLIMATE_ACQUISITION";save(o)
+        if climate_source is None:
+            clim,cc=climate(o,tx,ty);assert o["climate"]["sha256"]==CLIM_HASH
+        else:
+            clim,cc=climate_source(o,tx,ty)
         o["status"]="GEDI_ACQUISITION";save(o);veg,vc=gedi(o,tx,ty)
         assert {k:v["sha256"] for k,v in o["GEDI"]["metrics"].items()}==ENV_HASH
         cell=t.cell.to_numpy(int);ok=(cc[cell]>=.5)&(vc[cell]>=.5)&(veg[cell,2]>0)&np.isfinite(clim[cell]).all(1)&np.isfinite(veg[cell]).all(1)
