@@ -14,8 +14,11 @@ OUT=Path("macro_fd_v34_result.json")
 SEED=20261129
 REPS=1999
 RESP=["acoustic_residual","acoustic_MPD","wing_residual","wing_MPD","K_residual","K_raw"]
+def numpy_scalar(v):
+    if isinstance(v,np.generic):return v.item()
+    raise TypeError(type(v).__name__)
 def save(o):
-    OUT.write_text(json.dumps(o,indent=2,allow_nan=False)+"\n")
+    OUT.write_text(json.dumps(o,indent=2,allow_nan=False,default=numpy_scalar)+"\n")
     print("V34_STAGE",o["status"],flush=True)
 def digest(b):return hashlib.sha256(b).hexdigest()
 def source(o):
@@ -100,7 +103,7 @@ def geo_test(P,den,W,A,E,EG,g,gg,r,rc,Y):
                 region_res[reg]=float((l*(A-ex)).sum())
             loo=[float(np.mean([x for k,x in region_res.items() if k!=reg])) for reg in region_res]
             tests[key]["grains"][str(grain)]={"observed_K":obs,"expected_K":expect,"residual":res,"null_quantiles":q.tolist(),"rank_le":float(np.mean(vals<=obs+1e-12)),"rank_ge":float(np.mean(vals>=obs-1e-12)),"region_residual":region_res,"delete_one_region_range":[min(loo),max(loo)],"pass":bool(movable>=20 and (obs<q[0] or obs>q[2]) and all(z*res>0 for z in loo))}
-        tests[key]["pass"]=all(t["pass"] for t in tests[key]["grains"].values()) and np.prod([t["residual"] for t in tests[key]["grains"].values()])>0
+        tests[key]["pass"]=bool(all(t["pass"] for t in tests[key]["grains"].values()) and np.prod([t["residual"] for t in tests[key]["grains"].values()])>0)
     tests["primary_pass"]=bool(all(tests[k]["pass"] for k in ("genus","genus_geography")) and tests["genus"]["grains"]["5"]["residual"]*tests["genus_geography"]["grains"]["5"]["residual"]>0)
     return tests
 def response(P,den,W,A,E,EW):
