@@ -32,7 +32,7 @@ jobs:
       - name: Install numerical runtime
         run: |
           python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5 requests==2.32.5 pyproj==3.7.1 rasterio==1.4.3 scipy==1.15.3 biopython==1.85 'earthaccess>=0.14'
-      - name: Admit composite 6 km lidar height and score matched environmental gradients
+      - name: Audit collection metadata and admit documented R06000M height
         env:
           GH_TOKEN: ${{ github.token }}
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
