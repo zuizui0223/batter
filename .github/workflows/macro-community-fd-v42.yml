@@ -6,18 +6,36 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
-  audit:
+  macro:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@v4
+      - name: Checkout pinned range metadata
+        uses: actions/checkout@v4
+        with:
+          repository: MegaPast2Future/PHYLACINE_1.2
+          ref: db6f0a5584ef5b0d899770d231476c6589cb16b8
+          path: phylacine
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Data/Ranges/Spatial_metadata.csv
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install runtime
-        run: python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 requests==2.32.5 pyproj==3.7.1
-      - name: Execute frozen Torino audit
+      - name: Install numerical runtime
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5 requests==2.32.5 pyproj==3.7.1
+      - name: Execute frozen source admission
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python prospective/macro_community_fd/macro_fd_v42_torino_site_admission.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -26,5 +44,7 @@ jobs:
           path: |
             macro_fd_v42_result.json
             v42_inputs/BtC_dataset_metadata.pdf
-          if-no-files-found: error
           retention-days: 30
+          if-no-files-found: error
+
+# Replay metadata field and OOXML parser corrections; unchanged admission scope.
