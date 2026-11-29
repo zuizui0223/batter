@@ -1,0 +1,1594 @@
+{
+  "design_sha256": "0ba13b3b998938a5b070e3a891d9839c962120e774836afa301aff9f97ba3f65",
+  "features": [
+    "bio1",
+    "bio4",
+    "bio5",
+    "bio6",
+    "bio12",
+    "bio15",
+    "worldcover_class_10_fraction",
+    "worldcover_class_20_fraction",
+    "worldcover_class_30_fraction",
+    "worldcover_class_40_fraction",
+    "worldcover_class_50_fraction",
+    "GVSM_area_mean_RH98_m",
+    "R50"
+  ],
+  "settings": {
+    "provider_pair": {
+      "taxa": [
+        "Eptesicus serotinus",
+        "Myotis nattereri",
+        "Myotis myotis",
+        "Myotis daubentonii",
+        "Vespertilio murinus",
+        "Pipistrellus nathusii",
+        "Plecotus auritus",
+        "Nyctalus leisleri",
+        "Nyctalus noctula",
+        "Myotis mystacinus"
+      ],
+      "n_by_region": [
+        25269,
+        16863
+      ],
+      "n_providers": 6,
+      "n_matched_cells": 116,
+      "provider": {
+        "all_folds": 6,
+        "run_folds": 6,
+        "fold_support": [
+          {
+            "fold": 0,
+            "train_n": 42056,
+            "test_n": 76,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 26,
+            "full_roster": true,
+            "validation_max_logit_error": 1.4804181119321136e-06
+          },
+          {
+            "fold": 1,
+            "train_n": 41877,
+            "test_n": 255,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 2,
+            "train_n": 28657,
+            "test_n": 13475,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 38,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 3,
+            "train_n": 40186,
+            "test_n": 1946,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 40,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 4,
+            "train_n": 23898,
+            "test_n": 18234,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 37,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 5,
+            "train_n": 33986,
+            "test_n": 8146,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 38,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          }
+        ],
+        "fixed": {
+          "n_by_region": [
+            25269,
+            16863
+          ],
+          "n_providers": 6,
+          "n_cells_matched": 116,
+          "n_species_pairs": 40,
+          "n_taxa": 10,
+          "n_physical_blocks": 40,
+          "n_blocks_by_region": [
+            25,
+            23
+          ],
+          "scores": {
+            "no_R50": -0.6853963588111361,
+            "shared_R50": -0.6835967958967588,
+            "regional_R50": -0.6844491565321116
+          },
+          "gains": {
+            "regional_minus_shared": {
+              "estimate": -0.0008523606353526487,
+              "positive_providers": 2,
+              "provider_score_range": [
+                -0.0034905311726142227,
+                0.0016480471101793306
+              ],
+              "conditional_provider_percentile95": [
+                -0.002379940645246601,
+                0.000665264657751796
+              ],
+              "range_delete_test_block": [
+                -0.0015162051700285525,
+                0.00037442321613972426
+              ]
+            },
+            "shared_minus_no_R50": {
+              "estimate": 0.001799562914377191,
+              "positive_providers": 5,
+              "provider_score_range": [
+                -0.0030098978654493768,
+                0.006373597366006549
+              ],
+              "conditional_provider_percentile95": [
+                -0.0004861605871702048,
+                0.004014503333455572
+              ],
+              "range_delete_test_block": [
+                0.0005509877590477922,
+                0.0026574416408240075
+              ]
+            },
+            "regional_minus_no_R50": {
+              "estimate": 0.000947202279024541,
+              "positive_providers": 3,
+              "provider_score_range": [
+                -0.0013618507552700463,
+                0.004707573371896694
+              ],
+              "conditional_provider_percentile95": [
+                -0.0008289827550354891,
+                0.0028455957939746805
+              ],
+              "range_delete_test_block": [
+                -0.0006148044113210404,
+                0.0023967418075070083
+              ]
+            }
+          },
+          "gains_region_0": {
+            "regional_minus_shared": -0.0005090442089913737,
+            "shared_minus_no_R50": 0.0019455103045271614,
+            "regional_minus_no_R50": 0.0014364660955357858
+          },
+          "gains_region_1": {
+            "regional_minus_shared": -0.0011956770617139213,
+            "shared_minus_no_R50": 0.0016536155242272198,
+            "regional_minus_no_R50": 0.000457938462513299
+          }
+        },
+        "fold_supported": {
+          "n_by_region": [
+            25269,
+            16863
+          ],
+          "n_providers": 6,
+          "n_cells_matched": 116,
+          "n_species_pairs": 40,
+          "n_taxa": 10,
+          "n_physical_blocks": 40,
+          "n_blocks_by_region": [
+            25,
+            23
+          ],
+          "scores": {
+            "no_R50": -0.6853963588111361,
+            "shared_R50": -0.6835967958967588,
+            "regional_R50": -0.6844491565321116
+          },
+          "gains": {
+            "regional_minus_shared": {
+              "estimate": -0.0008523606353526487,
+              "positive_providers": 2,
+              "provider_score_range": [
+                -0.0034905311726142227,
+                0.0016480471101793306
+              ],
+              "conditional_provider_percentile95": [
+                -0.002379940645246601,
+                0.000665264657751796
+              ],
+              "range_delete_test_block": [
+                -0.0015162051700285525,
+                0.00037442321613972426
+              ]
+            },
+            "shared_minus_no_R50": {
+              "estimate": 0.001799562914377191,
+              "positive_providers": 5,
+              "provider_score_range": [
+                -0.0030098978654493768,
+                0.006373597366006549
+              ],
+              "conditional_provider_percentile95": [
+                -0.0004861605871702048,
+                0.004014503333455572
+              ],
+              "range_delete_test_block": [
+                0.0005509877590477922,
+                0.0026574416408240075
+              ]
+            },
+            "regional_minus_no_R50": {
+              "estimate": 0.000947202279024541,
+              "positive_providers": 3,
+              "provider_score_range": [
+                -0.0013618507552700463,
+                0.004707573371896694
+              ],
+              "conditional_provider_percentile95": [
+                -0.0008289827550354891,
+                0.0028455957939746805
+              ],
+              "range_delete_test_block": [
+                -0.0006148044113210404,
+                0.0023967418075070083
+              ]
+            }
+          },
+          "gains_region_0": {
+            "regional_minus_shared": -0.0005090442089913737,
+            "shared_minus_no_R50": 0.0019455103045271614,
+            "regional_minus_no_R50": 0.0014364660955357858
+          },
+          "gains_region_1": {
+            "regional_minus_shared": -0.0011956770617139213,
+            "shared_minus_no_R50": 0.0016536155242272198,
+            "regional_minus_no_R50": 0.000457938462513299
+          }
+        }
+      },
+      "block": {
+        "all_folds": 40,
+        "run_folds": 40,
+        "fold_support": [
+          {
+            "fold": 0,
+            "train_n": 42129,
+            "test_n": 3,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 1,
+            "train_n": 42065,
+            "test_n": 67,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 2,
+            "train_n": 41777,
+            "test_n": 228,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 38,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 3,
+            "train_n": 40951,
+            "test_n": 1173,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 4,
+            "train_n": 42075,
+            "test_n": 57,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 5,
+            "train_n": 32966,
+            "test_n": 9107,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 6,
+            "train_n": 40484,
+            "test_n": 1644,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 38,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 7,
+            "train_n": 40663,
+            "test_n": 1469,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 8,
+            "train_n": 42131,
+            "test_n": 1,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 9,
+            "train_n": 42130,
+            "test_n": 2,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 10,
+            "train_n": 42038,
+            "test_n": 94,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 11,
+            "train_n": 33968,
+            "test_n": 7347,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 37,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 12,
+            "train_n": 41481,
+            "test_n": 651,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 13,
+            "train_n": 42125,
+            "test_n": 7,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 14,
+            "train_n": 41902,
+            "test_n": 230,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 15,
+            "train_n": 24357,
+            "test_n": 17705,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 16,
+            "train_n": 41942,
+            "test_n": 190,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 17,
+            "train_n": 41913,
+            "test_n": 219,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 18,
+            "train_n": 40803,
+            "test_n": 1303,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 19,
+            "train_n": 41726,
+            "test_n": 351,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 20,
+            "train_n": 42125,
+            "test_n": 2,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 38,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 21,
+            "train_n": 42131,
+            "test_n": 1,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 22,
+            "train_n": 42069,
+            "test_n": 63,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 23,
+            "train_n": 42110,
+            "test_n": 22,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 24,
+            "train_n": 41535,
+            "test_n": 42,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 25,
+            "train_n": 42131,
+            "test_n": 1,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 26,
+            "train_n": 42126,
+            "test_n": 6,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 27,
+            "train_n": 42128,
+            "test_n": 4,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 28,
+            "train_n": 42124,
+            "test_n": 8,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 29,
+            "train_n": 41975,
+            "test_n": 62,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 30,
+            "train_n": 42125,
+            "test_n": 6,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 31,
+            "train_n": 42128,
+            "test_n": 4,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 32,
+            "train_n": 42125,
+            "test_n": 7,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 33,
+            "train_n": 42131,
+            "test_n": 1,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 34,
+            "train_n": 42091,
+            "test_n": 41,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 35,
+            "train_n": 42124,
+            "test_n": 8,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 36,
+            "train_n": 42128,
+            "test_n": 3,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 37,
+            "train_n": 42131,
+            "test_n": 1,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 38,
+            "train_n": 42131,
+            "test_n": 1,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 39,
+            "train_n": 42131,
+            "test_n": 1,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 39,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          }
+        ],
+        "fixed": {
+          "n_by_region": [
+            25269,
+            16863
+          ],
+          "n_providers": 6,
+          "n_cells_matched": 116,
+          "n_species_pairs": 40,
+          "n_taxa": 10,
+          "n_physical_blocks": 40,
+          "n_blocks_by_region": [
+            25,
+            23
+          ],
+          "scores": {
+            "no_R50": -0.6870734762529772,
+            "shared_R50": -0.6858765042023774,
+            "regional_R50": -0.6877683472683139
+          },
+          "gains": {
+            "regional_minus_shared": {
+              "estimate": -0.0018918430659360418,
+              "positive_providers": 2,
+              "provider_score_range": [
+                -0.011910992132110528,
+                0.003748924063276581
+              ],
+              "conditional_provider_percentile95": [
+                -0.006434647989353373,
+                0.0018113462354177531
+              ],
+              "range_delete_test_block": [
+                -0.0028945837832215597,
+                -0.00022731047741760224
+              ]
+            },
+            "shared_minus_no_R50": {
+              "estimate": 0.0011969720505989098,
+              "positive_providers": 4,
+              "provider_score_range": [
+                -0.0041135322669968236,
+                0.006036412064057317
+              ],
+              "conditional_provider_percentile95": [
+                -0.0019818323504830677,
+                0.0043289698615331515
+              ],
+              "range_delete_test_block": [
+                0.00013787412671596011,
+                0.0016070331693021985
+              ]
+            },
+            "regional_minus_no_R50": {
+              "estimate": -0.0006948710153371255,
+              "positive_providers": 3,
+              "provider_score_range": [
+                -0.015078301684377338,
+                0.009148869733721112
+              ],
+              "conditional_provider_percentile95": [
+                -0.007185015165129716,
+                0.004448658708441881
+              ],
+              "range_delete_test_block": [
+                -0.00274264543762427,
+                0.0011703484762556299
+              ]
+            }
+          },
+          "gains_region_0": {
+            "regional_minus_shared": -0.0026505496163536663,
+            "shared_minus_no_R50": -0.00019437865431644476,
+            "regional_minus_no_R50": -0.0028449282706701075
+          },
+          "gains_region_1": {
+            "regional_minus_shared": -0.0011331365155184039,
+            "shared_minus_no_R50": 0.0025883227555142615,
+            "regional_minus_no_R50": 0.001455186239995858
+          }
+        },
+        "fold_supported": {
+          "n_by_region": [
+            25269,
+            16863
+          ],
+          "n_providers": 6,
+          "n_cells_matched": 116,
+          "n_species_pairs": 40,
+          "n_taxa": 10,
+          "n_physical_blocks": 40,
+          "n_blocks_by_region": [
+            25,
+            23
+          ],
+          "scores": {
+            "no_R50": -0.6870734762529772,
+            "shared_R50": -0.6858765042023774,
+            "regional_R50": -0.6877683472683139
+          },
+          "gains": {
+            "regional_minus_shared": {
+              "estimate": -0.0018918430659360418,
+              "positive_providers": 2,
+              "provider_score_range": [
+                -0.011910992132110528,
+                0.003748924063276581
+              ],
+              "conditional_provider_percentile95": [
+                -0.006434647989353373,
+                0.0018113462354177531
+              ],
+              "range_delete_test_block": [
+                -0.0028945837832215597,
+                -0.00022731047741760224
+              ]
+            },
+            "shared_minus_no_R50": {
+              "estimate": 0.0011969720505989098,
+              "positive_providers": 4,
+              "provider_score_range": [
+                -0.0041135322669968236,
+                0.006036412064057317
+              ],
+              "conditional_provider_percentile95": [
+                -0.0019818323504830677,
+                0.0043289698615331515
+              ],
+              "range_delete_test_block": [
+                0.00013787412671596011,
+                0.0016070331693021985
+              ]
+            },
+            "regional_minus_no_R50": {
+              "estimate": -0.0006948710153371255,
+              "positive_providers": 3,
+              "provider_score_range": [
+                -0.015078301684377338,
+                0.009148869733721112
+              ],
+              "conditional_provider_percentile95": [
+                -0.007185015165129716,
+                0.004448658708441881
+              ],
+              "range_delete_test_block": [
+                -0.00274264543762427,
+                0.0011703484762556299
+              ]
+            }
+          },
+          "gains_region_0": {
+            "regional_minus_shared": -0.0026505496163536663,
+            "shared_minus_no_R50": -0.00019437865431644476,
+            "regional_minus_no_R50": -0.0028449282706701075
+          },
+          "gains_region_1": {
+            "regional_minus_shared": -0.0011331365155184039,
+            "shared_minus_no_R50": 0.0025883227555142615,
+            "regional_minus_no_R50": 0.001455186239995858
+          }
+        }
+      }
+    },
+    "provider_year_pair": {
+      "taxa": [
+        "Eptesicus serotinus",
+        "Myotis nattereri",
+        "Myotis myotis",
+        "Myotis daubentonii",
+        "Vespertilio murinus",
+        "Pipistrellus nathusii",
+        "Plecotus auritus",
+        "Nyctalus leisleri",
+        "Nyctalus noctula",
+        "Myotis mystacinus"
+      ],
+      "n_by_region": [
+        22363,
+        16414
+      ],
+      "n_providers": 6,
+      "n_matched_cells": 332,
+      "provider": {
+        "all_folds": 6,
+        "run_folds": 6,
+        "fold_support": [
+          {
+            "fold": 0,
+            "train_n": 38747,
+            "test_n": 30,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 26,
+            "full_roster": true,
+            "validation_max_logit_error": 2.032000770924025e-06
+          },
+          {
+            "fold": 1,
+            "train_n": 38522,
+            "test_n": 255,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 2,
+            "train_n": 26388,
+            "test_n": 12389,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 32,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 3,
+            "train_n": 37432,
+            "test_n": 1345,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 35,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 4,
+            "train_n": 21234,
+            "test_n": 17543,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 32,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 5,
+            "train_n": 31562,
+            "test_n": 7215,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 33,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          }
+        ],
+        "fixed": {
+          "n_by_region": [
+            22363,
+            16414
+          ],
+          "n_providers": 6,
+          "n_cells_matched": 332,
+          "n_species_pairs": 40,
+          "n_taxa": 10,
+          "n_physical_blocks": 35,
+          "n_blocks_by_region": [
+            21,
+            22
+          ],
+          "scores": {
+            "no_R50": -0.6880127038567493,
+            "shared_R50": -0.6841557224857372,
+            "regional_R50": -0.6854359072340759
+          },
+          "gains": {
+            "regional_minus_shared": {
+              "estimate": -0.0012801847483387746,
+              "positive_providers": 2,
+              "provider_score_range": [
+                -0.00388297444923825,
+                0.0007766212858146229
+              ],
+              "conditional_provider_percentile95": [
+                -0.0025924444733808182,
+                -9.274800472873783e-06
+              ],
+              "range_delete_test_block": [
+                -0.0020412733167179844,
+                -0.0005203761253838948
+              ]
+            },
+            "shared_minus_no_R50": {
+              "estimate": 0.0038569813710121123,
+              "positive_providers": 6,
+              "provider_score_range": [
+                0.0006089599896156447,
+                0.006937193989540799
+              ],
+              "conditional_provider_percentile95": [
+                0.0023624323964106728,
+                0.005354626384919498
+              ],
+              "range_delete_test_block": [
+                0.002103434808027993,
+                0.005552649787157496
+              ]
+            },
+            "regional_minus_no_R50": {
+              "estimate": 0.002576796622673331,
+              "positive_providers": 5,
+              "provider_score_range": [
+                -0.0003001028727712637,
+                0.0042789056016752005
+              ],
+              "conditional_provider_percentile95": [
+                0.0012287294140759907,
+                0.0036885767061247206
+              ],
+              "range_delete_test_block": [
+                0.0010549628966134632,
+                0.004639164977025436
+              ]
+            }
+          },
+          "gains_region_0": {
+            "regional_minus_shared": -0.0008970095923351115,
+            "shared_minus_no_R50": 0.004576918122162413,
+            "regional_minus_no_R50": 0.0036799085298272983
+          },
+          "gains_region_1": {
+            "regional_minus_shared": -0.0016633599043424417,
+            "shared_minus_no_R50": 0.0031370446198618106,
+            "regional_minus_no_R50": 0.001473684715519371
+          }
+        },
+        "fold_supported": {
+          "n_by_region": [
+            22363,
+            16414
+          ],
+          "n_providers": 6,
+          "n_cells_matched": 332,
+          "n_species_pairs": 40,
+          "n_taxa": 10,
+          "n_physical_blocks": 35,
+          "n_blocks_by_region": [
+            21,
+            22
+          ],
+          "scores": {
+            "no_R50": -0.6880127038567493,
+            "shared_R50": -0.6841557224857372,
+            "regional_R50": -0.6854359072340759
+          },
+          "gains": {
+            "regional_minus_shared": {
+              "estimate": -0.0012801847483387746,
+              "positive_providers": 2,
+              "provider_score_range": [
+                -0.00388297444923825,
+                0.0007766212858146229
+              ],
+              "conditional_provider_percentile95": [
+                -0.0025924444733808182,
+                -9.274800472873783e-06
+              ],
+              "range_delete_test_block": [
+                -0.0020412733167179844,
+                -0.0005203761253838948
+              ]
+            },
+            "shared_minus_no_R50": {
+              "estimate": 0.0038569813710121123,
+              "positive_providers": 6,
+              "provider_score_range": [
+                0.0006089599896156447,
+                0.006937193989540799
+              ],
+              "conditional_provider_percentile95": [
+                0.0023624323964106728,
+                0.005354626384919498
+              ],
+              "range_delete_test_block": [
+                0.002103434808027993,
+                0.005552649787157496
+              ]
+            },
+            "regional_minus_no_R50": {
+              "estimate": 0.002576796622673331,
+              "positive_providers": 5,
+              "provider_score_range": [
+                -0.0003001028727712637,
+                0.0042789056016752005
+              ],
+              "conditional_provider_percentile95": [
+                0.0012287294140759907,
+                0.0036885767061247206
+              ],
+              "range_delete_test_block": [
+                0.0010549628966134632,
+                0.004639164977025436
+              ]
+            }
+          },
+          "gains_region_0": {
+            "regional_minus_shared": -0.0008970095923351115,
+            "shared_minus_no_R50": 0.004576918122162413,
+            "regional_minus_no_R50": 0.0036799085298272983
+          },
+          "gains_region_1": {
+            "regional_minus_shared": -0.0016633599043424417,
+            "shared_minus_no_R50": 0.0031370446198618106,
+            "regional_minus_no_R50": 0.001473684715519371
+          }
+        }
+      },
+      "block": {
+        "all_folds": 35,
+        "run_folds": 35,
+        "fold_support": [
+          {
+            "fold": 0,
+            "train_n": 38712,
+            "test_n": 65,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 1,
+            "train_n": 38422,
+            "test_n": 228,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 33,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 2,
+            "train_n": 37515,
+            "test_n": 1171,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 33,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 3,
+            "train_n": 38720,
+            "test_n": 57,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 4,
+            "train_n": 30350,
+            "test_n": 8038,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 5,
+            "train_n": 36725,
+            "test_n": 1640,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 6,
+            "train_n": 37196,
+            "test_n": 1453,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 7,
+            "train_n": 38776,
+            "test_n": 1,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 8,
+            "train_n": 38732,
+            "test_n": 45,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 9,
+            "train_n": 31552,
+            "test_n": 6469,
+            "train_taxa": 10,
+            "train_providers": 5,
+            "train_blocks": 32,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 10,
+            "train_n": 38126,
+            "test_n": 651,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 11,
+            "train_n": 38776,
+            "test_n": 1,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 12,
+            "train_n": 38614,
+            "test_n": 157,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 13,
+            "train_n": 21508,
+            "test_n": 16975,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 14,
+            "train_n": 38599,
+            "test_n": 178,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 15,
+            "train_n": 38628,
+            "test_n": 148,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 16,
+            "train_n": 37206,
+            "test_n": 939,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 17,
+            "train_n": 38017,
+            "test_n": 347,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 18,
+            "train_n": 38773,
+            "test_n": 1,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 19,
+            "train_n": 38776,
+            "test_n": 1,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 20,
+            "train_n": 38739,
+            "test_n": 38,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 21,
+            "train_n": 38759,
+            "test_n": 17,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 22,
+            "train_n": 38449,
+            "test_n": 42,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 23,
+            "train_n": 38771,
+            "test_n": 6,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 24,
+            "train_n": 38773,
+            "test_n": 4,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 25,
+            "train_n": 38772,
+            "test_n": 4,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 26,
+            "train_n": 38678,
+            "test_n": 59,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 27,
+            "train_n": 38773,
+            "test_n": 3,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 28,
+            "train_n": 38775,
+            "test_n": 1,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 29,
+            "train_n": 38770,
+            "test_n": 7,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 30,
+            "train_n": 38776,
+            "test_n": 1,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 31,
+            "train_n": 38752,
+            "test_n": 25,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 32,
+            "train_n": 38774,
+            "test_n": 3,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 33,
+            "train_n": 38776,
+            "test_n": 1,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 34,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          },
+          {
+            "fold": 34,
+            "train_n": 38774,
+            "test_n": 1,
+            "train_taxa": 10,
+            "train_providers": 6,
+            "train_blocks": 33,
+            "full_roster": true,
+            "validation_max_logit_error": 0.0
+          }
+        ],
+        "fixed": {
+          "n_by_region": [
+            22363,
+            16414
+          ],
+          "n_providers": 6,
+          "n_cells_matched": 332,
+          "n_species_pairs": 40,
+          "n_taxa": 10,
+          "n_physical_blocks": 35,
+          "n_blocks_by_region": [
+            21,
+            22
+          ],
+          "scores": {
+            "no_R50": -0.6745612281751199,
+            "shared_R50": -0.6720881782302767,
+            "regional_R50": -0.6739182156547956
+          },
+          "gains": {
+            "regional_minus_shared": {
+              "estimate": -0.0018300374245185389,
+              "positive_providers": 3,
+              "provider_score_range": [
+                -0.010920942144864082,
+                0.002445426422230324
+              ],
+              "conditional_provider_percentile95": [
+                -0.0056931545324002235,
+                0.0011476317103510626
+              ],
+              "range_delete_test_block": [
+                -0.002664299304640745,
+                -0.001144532304966687
+              ]
+            },
+            "shared_minus_no_R50": {
+              "estimate": 0.002473049944843342,
+              "positive_providers": 3,
+              "provider_score_range": [
+                -0.0018154896596019757,
+                0.006417290104139854
+              ],
+              "conditional_provider_percentile95": [
+                -0.0002231736721779917,
+                0.005036282408197461
+              ],
+              "range_delete_test_block": [
+                0.0008931846451883194,
+                0.003966422750297511
+              ]
+            },
+            "regional_minus_no_R50": {
+              "estimate": 0.0006430125203248005,
+              "positive_providers": 4,
+              "provider_score_range": [
+                -0.011243308249673234,
+                0.008862716526370178
+              ],
+              "conditional_provider_percentile95": [
+                -0.005055254673724577,
+                0.005492646734911062
+              ],
+              "range_delete_test_block": [
+                -0.0010437672129629484,
+                0.002461813628456322
+              ]
+            }
+          },
+          "gains_region_0": {
+            "regional_minus_shared": -0.0028853473730179368,
+            "shared_minus_no_R50": 0.0020383985629433892,
+            "regional_minus_no_R50": -0.0008469488100745522
+          },
+          "gains_region_1": {
+            "regional_minus_shared": -0.0007747274760191502,
+            "shared_minus_no_R50": 0.002907701326743302,
+            "regional_minus_no_R50": 0.002132973850724145
+          }
+        },
+        "fold_supported": {
+          "n_by_region": [
+            22363,
+            16414
+          ],
+          "n_providers": 6,
+          "n_cells_matched": 332,
+          "n_species_pairs": 40,
+          "n_taxa": 10,
+          "n_physical_blocks": 35,
+          "n_blocks_by_region": [
+            21,
+            22
+          ],
+          "scores": {
+            "no_R50": -0.6745612281751199,
+            "shared_R50": -0.6720881782302767,
+            "regional_R50": -0.6739182156547956
+          },
+          "gains": {
+            "regional_minus_shared": {
+              "estimate": -0.0018300374245185389,
+              "positive_providers": 3,
+              "provider_score_range": [
+                -0.010920942144864082,
+                0.002445426422230324
+              ],
+              "conditional_provider_percentile95": [
+                -0.0056931545324002235,
+                0.0011476317103510626
+              ],
+              "range_delete_test_block": [
+                -0.002664299304640745,
+                -0.001144532304966687
+              ]
+            },
+            "shared_minus_no_R50": {
+              "estimate": 0.002473049944843342,
+              "positive_providers": 3,
+              "provider_score_range": [
+                -0.0018154896596019757,
+                0.006417290104139854
+              ],
+              "conditional_provider_percentile95": [
+                -0.0002231736721779917,
+                0.005036282408197461
+              ],
+              "range_delete_test_block": [
+                0.0008931846451883194,
+                0.003966422750297511
+              ]
+            },
+            "regional_minus_no_R50": {
+              "estimate": 0.0006430125203248005,
+              "positive_providers": 4,
+              "provider_score_range": [
+                -0.011243308249673234,
+                0.008862716526370178
+              ],
+              "conditional_provider_percentile95": [
+                -0.005055254673724577,
+                0.005492646734911062
+              ],
+              "range_delete_test_block": [
+                -0.0010437672129629484,
+                0.002461813628456322
+              ]
+            }
+          },
+          "gains_region_0": {
+            "regional_minus_shared": -0.0028853473730179368,
+            "shared_minus_no_R50": 0.0020383985629433892,
+            "regional_minus_no_R50": -0.0008469488100745522
+          },
+          "gains_region_1": {
+            "regional_minus_shared": -0.0007747274760191502,
+            "shared_minus_no_R50": 0.002907701326743302,
+            "regional_minus_no_R50": 0.002132973850724145
+          }
+        }
+      }
+    }
+  }
+}

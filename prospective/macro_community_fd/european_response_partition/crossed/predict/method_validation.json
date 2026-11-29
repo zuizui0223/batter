@@ -1,0 +1,137 @@
+{
+  "analysis": "Exploratory external scoring conditioned on identical documented basis/protocol at both endpoints and in both regions; each target provider held out of both regions",
+  "n_uncapped_target_by_region": [
+    1733,
+    976
+  ],
+  "matched_protocols": 7,
+  "n_providers": 2,
+  "n_blocks_by_region": [
+    5,
+    9
+  ],
+  "n_strata": 131,
+  "n_pairs": 31,
+  "n_taxa": 9,
+  "summary": {
+    "n_by_region": [
+      1733,
+      976
+    ],
+    "n_providers": 2,
+    "n_cells_matched": 131,
+    "n_species_pairs": 31,
+    "n_taxa": 9,
+    "n_physical_blocks": 12,
+    "n_blocks_by_region": [
+      5,
+      9
+    ],
+    "scores": {
+      "no_R50": -0.7034115193803139,
+      "shared_R50": -0.7012774254209482,
+      "regional_R50": -0.7003778481340505
+    },
+    "gains": {
+      "regional_minus_shared": {
+        "estimate": 0.0008995772868972919,
+        "positive_providers": 2,
+        "provider_score_range": [
+          0.0007708275371338654,
+          0.0010283270366607173
+        ],
+        "conditional_provider_percentile95": null,
+        "range_delete_test_block": [
+          0.0004978307396330038,
+          0.0011521678401472488
+        ]
+      },
+      "shared_minus_no_R50": {
+        "estimate": 0.0021340939593668526,
+        "positive_providers": 2,
+        "provider_score_range": [
+          0.0007329011614143683,
+          0.0035352867573193356
+        ],
+        "conditional_provider_percentile95": null,
+        "range_delete_test_block": [
+          -0.0033786111904523675,
+          0.003117655878735588
+        ]
+      },
+      "regional_minus_no_R50": {
+        "estimate": 0.0030336712462641436,
+        "positive_providers": 2,
+        "provider_score_range": [
+          0.0017612281980750857,
+          0.0043061142944532
+        ],
+        "conditional_provider_percentile95": null,
+        "range_delete_test_block": [
+          -0.002880780450819364,
+          0.004269823718882841
+        ]
+      }
+    },
+    "gains_region_0": {
+      "regional_minus_shared": 0.001365898036282484,
+      "shared_minus_no_R50": -0.00014904478070233154,
+      "regional_minus_no_R50": 0.0012168532555801549
+    },
+    "gains_region_1": {
+      "regional_minus_shared": 0.00043325653751209855,
+      "shared_minus_no_R50": 0.00441723269943603,
+      "regional_minus_no_R50": 0.004850489236948131
+    }
+  },
+  "by_provider": [
+    {
+      "provider_index": 0,
+      "training_n_by_region": [
+        22235,
+        16287
+      ],
+      "test_n_by_region": [
+        156,
+        127
+      ],
+      "matched_strata": 1,
+      "species_pairs": 1,
+      "baseline_fold_max_score_error": 7.676151381197371e-17,
+      "scores": {
+        "no_R50": -0.7135213492642452,
+        "shared_R50": -0.7099860625069259,
+        "regional_R50": -0.709215234969792
+      },
+      "gains": {
+        "regional_minus_shared": 0.0007708275371338654,
+        "shared_minus_no_R50": 0.0035352867573193356,
+        "regional_minus_no_R50": 0.004306114294453201
+      }
+    },
+    {
+      "provider_index": 1,
+      "training_n_by_region": [
+        13037,
+        8197
+      ],
+      "test_n_by_region": [
+        1577,
+        849
+      ],
+      "matched_strata": 130,
+      "species_pairs": 31,
+      "baseline_fold_max_score_error": 4.7271214720367993e-17,
+      "scores": {
+        "no_R50": -0.6933016894963838,
+        "shared_R50": -0.69256878833497,
+        "regional_R50": -0.6915404612983093
+      },
+      "gains": {
+        "regional_minus_shared": 0.0010283270366607178,
+        "shared_minus_no_R50": 0.0007329011614143697,
+        "regional_minus_no_R50": 0.001761228198075087
+      }
+    }
+  ]
+}

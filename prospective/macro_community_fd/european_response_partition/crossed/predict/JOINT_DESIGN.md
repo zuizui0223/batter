@@ -1,0 +1,3 @@
+# Additional joint holdout
+
+After evaluating the separate unit holdouts, add a robustness check for spatial overlap in provider holdout and provider overlap in spatial holdout. Train on records from neither the held-out provider nor the held-out physical 200 km block. Evaluate their intersection, then combine all out-of-fold scores, preserving the existing crossed cells, model penalties, weights, training-support rule and region definitions. Apply in both temporal matching variants with no outcome-driven species or covariate exclusions. This is supplemental. In particular, the estimate for complete training rosters can cover only part of the original network after train/test exclusions.
