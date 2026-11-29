@@ -29,7 +29,7 @@ def main():
         assert pdf.read_bytes()[:5]==b"%PDF-"
         d=pd.read_csv(TMP/"BtC_dataset.csv")
         assert d.shape==(1799,58) and d.site.nunique()==257 and d.site.notna().all()
-        oc=[x for x in d if x.startswith("o_")];assert len(oc)==19
+        oc=[x for x in d if x.startswith("o_")];assert len(oc)==20
         assert d[oc].notna().all().all() and np.isin(d[oc].to_numpy(),[0,1]).all()
         assert not d.duplicated(["site","bff_rds"]).any() and (d.groupby("site").size()==7).all()
         same=["lon_4326","lat_4326","jul_day","sp_rich",*oc]
