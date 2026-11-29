@@ -87,7 +87,7 @@ def predict_group(L,H,pt,Z):
 def summarize_region(sc,w,folds):
     m=np.einsum("i,imk->mk",w,sc)
     return {"MSE":dict(zip(MODELS,m.tolist())),"gains":{a:(m[MODELS.index(a)]-m[-1]).tolist() for a in MODELS[:-1]},"folds":folds}
-def evaluate(X,P,Z,scale,reg,rc,groups,perms,common,grain):
+def evaluate(X,P,Z,scale,reg,rc,groups,perms,common,grain,observer=None):
     b=block_ids(rc//grain);rs=sorted(set(reg));Y=P@Z;H=group_matrix(groups)
     records={};null=[];domain_n=4 if common else 2
     # Permutations are fixed globally; each draw reused in every region and both grains.
@@ -120,6 +120,8 @@ def evaluate(X,P,Z,scale,reg,rc,groups,perms,common,grain):
             A[:,:12]=project(A[:,:12]*scale)/scale
             G=predict_group(L[te],H,pt,Z)
             preds=[np.tile(N,(te.sum(),1)),c[te],np.tile(t,(te.sum(),1)),A,G]
+            if observer is not None:
+                observer(r,k,testi,Y[testi,:12],t[:12],A[:,:12],tweight[te])
             for i,v in enumerate(preds):
                 assert np.allclose(v[:,:12].sum(1)*scale,1)
                 sc[te,i]=loss(Y[testi]-v,common)
