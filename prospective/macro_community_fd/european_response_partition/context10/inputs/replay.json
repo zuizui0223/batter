@@ -1,0 +1,138 @@
+{
+  "scheme": "exact network.py B2 fit with independently seeded draws by region and cluster",
+  "contrast_units": "relative change in recorded-label log odds per +0.1 R50",
+  "ridge": 0.1,
+  "seed": 20261129,
+  "prior_model_file_sha256": "7398e884f1235d0e6c8673d590caa3131a2dc115076b2596d269893ca81885aa",
+  "reference_draw_zip_sha256": "59836ac9087d043cda6313153f1f7bc2058a3bbfd12aac615ebd4d41e8c26fc9",
+  "reference_region_scaling": [
+    1.5863822516427144,
+    94.29353330332157,
+    2.26097512453359,
+    2.609998638572223,
+    351.38046543233344,
+    10.212553889265198,
+    0.185246430332069,
+    0.06447285428586891,
+    0.15732909177856474,
+    0.11546417856939757,
+    0.15831123882804074,
+    4.078501829068067,
+    0.0931054682925751
+  ],
+  "feature_order": [
+    "bio1",
+    "bio4",
+    "bio5",
+    "bio6",
+    "bio12",
+    "bio15",
+    "worldcover_class_10_fraction",
+    "worldcover_class_20_fraction",
+    "worldcover_class_30_fraction",
+    "worldcover_class_40_fraction",
+    "worldcover_class_50_fraction",
+    "GVSM_area_mean_RH98_m",
+    "R50"
+  ],
+  "core_rule": "taxon in >=2 providers and >=3 blocks per region in common ten-species network; same fitted ten-species model and nuisance parameterization, requiring core taxa in a connected component; recenter on core only",
+  "point_max_abs_gradient": [
+    9.398598580304118e-08,
+    9.60357796992925e-08
+  ],
+  "full_species": [
+    "Eptesicus serotinus",
+    "Myotis nattereri",
+    "Myotis myotis",
+    "Myotis daubentonii",
+    "Vespertilio murinus",
+    "Pipistrellus nathusii",
+    "Plecotus auritus",
+    "Nyctalus leisleri",
+    "Nyctalus noctula",
+    "Myotis mystacinus"
+  ],
+  "core_species": [
+    "Eptesicus serotinus",
+    "Myotis nattereri",
+    "Myotis myotis",
+    "Myotis daubentonii",
+    "Vespertilio murinus",
+    "Pipistrellus nathusii",
+    "Plecotus auritus",
+    "Nyctalus noctula",
+    "Myotis mystacinus"
+  ],
+  "regions": {
+    "europe": {
+      "point_max_abs_replay": 0.0,
+      "block": {
+        "reference_draw_max_abs_replay": 9.71445146547012e-17,
+        "full": {
+          "draws": 999,
+          "complete": 999,
+          "max_abs_draw_sum": 2.319325287380991e-15,
+          "min_helmert_cov_eigenvalue": 0.0002989984910448518
+        },
+        "core": {
+          "draws": 999,
+          "complete": 999,
+          "max_abs_draw_sum": 1.3183898417423734e-16,
+          "min_helmert_cov_eigenvalue": 0.00032937311819840185
+        },
+        "all_fit_max_abs_gradient": 2.2435775813792885e-06
+      },
+      "provider": {
+        "reference_draw_max_abs_replay": 9.71445146547012e-17,
+        "full": {
+          "draws": 999,
+          "complete": 986,
+          "max_abs_draw_sum": 1.790234627208065e-15,
+          "min_helmert_cov_eigenvalue": 9.719037994346797e-05
+        },
+        "core": {
+          "draws": 999,
+          "complete": 986,
+          "max_abs_draw_sum": 1.2923689896027213e-16,
+          "min_helmert_cov_eigenvalue": 0.000120978815298399
+        },
+        "all_fit_max_abs_gradient": 2.3080415312952407e-06
+      }
+    },
+    "north": {
+      "point_max_abs_replay": 0.0,
+      "block": {
+        "reference_draw_max_abs_replay": 9.84455572616838e-17,
+        "full": {
+          "draws": 999,
+          "complete": 933,
+          "max_abs_draw_sum": 1.6653345369377348e-15,
+          "min_helmert_cov_eigenvalue": 4.8871356904990835e-06
+        },
+        "core": {
+          "draws": 999,
+          "complete": 966,
+          "max_abs_draw_sum": 8.326672684688674e-17,
+          "min_helmert_cov_eigenvalue": 1.365086979596298e-05
+        },
+        "all_fit_max_abs_gradient": 1.4346452524051367e-06
+      },
+      "provider": {
+        "reference_draw_max_abs_replay": 9.974659986866641e-17,
+        "full": {
+          "draws": 999,
+          "complete": 669,
+          "max_abs_draw_sum": 1.0547118733938987e-15,
+          "min_helmert_cov_eigenvalue": 4.40817690979663e-08
+        },
+        "core": {
+          "draws": 999,
+          "complete": 879,
+          "max_abs_draw_sum": 8.326672684688674e-17,
+          "min_helmert_cov_eigenvalue": 3.037802428536361e-06
+        },
+        "all_fit_max_abs_gradient": 1.315710095033118e-06
+      }
+    }
+  }
+}
