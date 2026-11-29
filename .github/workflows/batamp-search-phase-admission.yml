@@ -1,0 +1,26 @@
+name: BatAMP sensory search-phase source admission
+on:
+  push:
+    branches: [analysis/eu-bat-sound-wing-r50-20261129]
+    paths: ['.github/workflows/batamp-search-phase-admission.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5
+      - run: python prospective/macro_community_fd/european_response_partition/sensory_wing/na_search_phase_admission.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batamp-search-phase-admission
+          path: na_search_phase/
+          if-no-files-found: error
+          retention-days: 30
