@@ -39,7 +39,13 @@ def cover(o):
     p=Path("v33_cover.tif");rec=download(earthaccess.get_requests_https_session(),urls[0],p,250*1024**2)
     rec.update(granule_id=e.get("id"),title=e.get("title"),doi="10.5067/MEaSUREs/VCF/VCF5KYR.001")
     with rasterio.open(p) as s:
-        assert s.count==3 and s.shape==(3600,7200) and s.crs.to_epsg()==4326
+        rec.update(count=s.count,shape=list(s.shape),crs=str(s.crs),transform=list(s.transform),bounds=list(s.bounds),descriptions=list(s.descriptions),dtypes=list(s.dtypes),scales=list(s.scales),offsets=list(s.offsets),nodata=s.nodata,driver=s.driver)
+        o["cover"]=rec
+        print("V33_COVER_METADATA="+json.dumps(rec,allow_nan=False),flush=True)
+        save(o)
+        assert s.count==3, "VCF band count mismatch"
+        assert s.shape==(3600,7200), "VCF shape mismatch"
+        assert s.crs is not None and CRS.from_user_input(s.crs).equals(CRS.from_epsg(4326),ignore_axis_order=True), "VCF CRS mismatch"
         assert abs(s.transform.a-.05)<1e-8 and abs(s.transform.e+.05)<1e-8
         assert all(z==1 for z in s.scales) and all(z==0 for z in s.offsets)
         T=s.transform;rec.update(descriptions=list(s.descriptions),dtypes=list(s.dtypes),nodata=s.nodata)
@@ -61,7 +67,11 @@ def height(o,shape,T):
             h.update(b);w.write(b)
     rec.update(uncompressed_bytes=n,uncompressed_sha256=h.hexdigest(),doi="10.1029/2011JG001708")
     with rasterio.open(q) as s:
-        assert s.count==1 and s.crs.to_epsg()==4326 and s.scales[0]==1 and s.offsets[0]==0
+        rec.update(count=s.count,shape=list(s.shape),crs=str(s.crs),transform=list(s.transform),bounds=list(s.bounds),nodata=s.nodata,dtype=s.dtypes[0],scales=list(s.scales),offsets=list(s.offsets))
+        o["height"]=rec
+        print("V33_HEIGHT_METADATA="+json.dumps(rec,allow_nan=False),flush=True)
+        save(o)
+        assert s.count==1 and s.crs is not None and CRS.from_user_input(s.crs).equals(CRS.from_epsg(4326),ignore_axis_order=True) and s.scales[0]==1 and s.offsets[0]==0
         rec.update(shape=list(s.shape),transform=list(s.transform),nodata=s.nodata,dtype=s.dtypes[0])
         out=np.full(shape,np.nan,dtype=np.float32)
         reproject(rasterio.band(s,1),out,src_transform=s.transform,src_crs=s.crs,src_nodata=s.nodata,dst_transform=T,dst_crs="EPSG:4326",dst_nodata=np.nan,resampling=Resampling.average,num_threads=2,warp_mem_limit=256)
