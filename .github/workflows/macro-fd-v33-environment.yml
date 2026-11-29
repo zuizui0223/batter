@@ -31,7 +31,7 @@ jobs:
       - name: Install numerical runtime
         run: |
           python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5 requests==2.32.5 pyproj==3.7.1 rasterio==1.4.3 scipy==1.15.3 biopython==1.85 'earthaccess>=0.14'
-      - name: Estimate environment gradients without bat outcomes (source metadata audit)
+      - name: Estimate environment gradients without bat outcomes (pinned raster replay)
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
         run: python prospective/macro_community_fd/macro_fd_v33_environment_gradient.py
@@ -39,6 +39,8 @@ jobs:
         if: always()
         with:
           name: v33-environment-gradient
-          path: v33_stage_a.json
+          path: |
+            v33_stage_a.json
+            v33_environment_cells.npz
           retention-days: 30
           if-no-files-found: error
