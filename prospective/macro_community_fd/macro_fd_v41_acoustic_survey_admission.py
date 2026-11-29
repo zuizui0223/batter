@@ -65,6 +65,9 @@ def inspect(raw,name,joint,joint2):
 def members(p,joint,joint2):
     if zipfile.is_zipfile(p):
         with zipfile.ZipFile(p) as z:
+            if "[Content_Types].xml" in z.namelist() and "xl/workbook.xml" in z.namelist():
+                assert z.testzip() is None and sum(v.file_size for v in z.infolist())<=300*1024**2
+                return {"actual_format":"xlsx","file":tab(p.read_bytes(),"source.xlsx",joint,joint2)}
             m=[v for v in z.infolist() if not v.is_dir()]
             assert len(m)<=2500 and sum(x.file_size for x in m)<=300*1024**2
             assert z.testzip() is None
@@ -94,7 +97,7 @@ def catalog(provider,record,rec):
     if provider=="figshare":
         assert j["doi"].startswith("10.6084/m9.figshare."+str(record))
         rec["doi"]=j["doi"];rec["title"]=j["title"];rec["license"]=j.get("license");rec["version"]=j.get("version")
-        return [{"name":v["name"],"size":int(v["size"]),"md5":v.get("computed_md5") or v.get("supplied_md5"),"url":v["downloadUrl"],"id":v["id"]} for v in j["files"]]
+        return [{"name":v["name"],"size":int(v["size"]),"md5":v.get("computed_md5") or v.get("supplied_md5"),"url":v.get("downloadUrl") or v.get("download_url"),"id":v["id"]} for v in j["files"]]
     assert j["doi"]=="10.5281/zenodo."+str(record)
     rec["doi"]=j["doi"];rec["title"]=j["metadata"]["title"];rec["license"]=j["metadata"].get("license");rec["version"]=j["metadata"].get("version")
     return [{"name":v["key"],"size":int(v["size"]),"md5":v["checksum"].removeprefix("md5:"),"url":v["links"].get("content") or v["links"].get("self")} for v in j["files"]]
@@ -112,6 +115,7 @@ def go(o,label,provider,record,joint,joint2):
                 assert f["md5"] and re.fullmatch("[a-fA-F0-9]{32}",f["md5"])
                 if label=="cansiglio" and n=="Databats_Cansiglio.csv":assert f["md5"]=="76b954fd896ad182aa5a9b97516b6535"
                 p=TMP/(f"{label}_{i}_"+Path(n).name)
+                assert f["url"] and f["url"].startswith("https://")
                 b.public_get(f["url"],p,rem,r,f["size"],f["md5"])
                 rem-=f["size"]
                 r["inspection"]=members(p,joint,joint2);r["status"]="VERIFIED";p.unlink()
