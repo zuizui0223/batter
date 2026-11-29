@@ -20,27 +20,67 @@ def get(path,params):
     r=requests.get(CMR+path+".json",params=params,timeout=(20,90));r.raise_for_status()
     return r.json()["feed"]["entry"]
 def inventory(o):
-    hits=get("collections",{"doi":DOI,"page_size":100})
-    o["collections"]=[{k:x.get(k) for k in ("id","title","short_name","version_id","doi")} for x in hits]
-    save(o)
-    hits=[e for e in hits if "canopy height" in e.get("title","").lower() and "icesat" in e.get("title","").lower()]
-    assert len(hits)==1,"collection identity not unique"
-    c=hits[0];entries=get("granules",{"collection_concept_id":c["id"],"page_size":2000})
+    # Search both metadata encodings; the legacy entry title can be a short name.
+    queries=[
+        {"doi":DOI},
+        {"keyword":"GEDI L3B"},
+        {"keyword":"GEDI ICESat-2 Canopy Height"},
+        {"short_name":"*GEDI*ICESat*","options[short_name][pattern]":"true"},
+    ]
+    audits=[];matches={}
+    for q in queries:
+        for fmt in ("json","umm_json"):
+            try:
+                resp=requests.get(CMR+"collections."+fmt,params={**q,"page_size":200},timeout=(20,90))
+                resp.raise_for_status()
+                body=resp.json()
+                items=body["items"] if fmt=="umm_json" else body["feed"]["entry"]
+                rows=[]
+                for e in items:
+                    if fmt=="umm_json":
+                        u=e["umm"];m=e["meta"]
+                        cid=m["concept-id"];title=u.get("EntryTitle","");short=u.get("ShortName","");doi=u.get("DOI",{}).get("DOI","") or ""
+                        ver=u.get("Version","")
+                    else:
+                        cid=e["id"];title=e.get("dataset_id",e.get("title",""));short=e.get("short_name","");ver=e.get("version_id","")
+                        doi=e.get("doi","") or ""
+                        if isinstance(doi,dict):doi=doi.get("doi",doi.get("DOI",""))
+                    exact_doi=str(doi).casefold()==DOI.casefold()
+                    title_norm=" ".join(re.sub(r"[^a-z0-9]+"," ",str(title).lower()).split())
+                    exact_title=title_norm=="gedi l3b gridded gedi and icesat 2 canopy height and uncertainty version 2"
+                    row={"id":cid,"title":title,"short_name":short,"version":ver,"doi":doi,"exact_doi":exact_doi,"exact_title":exact_title}
+                    if exact_doi or exact_title or ("gedi" in (str(title)+" "+str(short)).lower() and "icesat" in (str(title)+" "+str(short)).lower()):
+                        rows.append(row)
+                    if exact_doi or exact_title:matches.setdefault(cid,[]).append(row)
+                audits.append({"query":q,"format":fmt,"returned":len(items),"total_hits":resp.headers.get("CMR-Hits"),"relevant":rows})
+            except Exception as e:
+                audits.append({"query":q,"format":fmt,"error_type":type(e).__name__})
+        o["collection_queries"]=audits;save(o)
+    print("V35_COLLECTION_AUDIT="+json.dumps(audits,allow_nan=False),flush=True)
+    exact={cid:rows for cid,rows in matches.items() if any(r["exact_doi"] for r in rows)}
+    if not exact:
+        # Exact official entry title is only an admission candidate, verified
+        # again by the canonical granule naming and documented raster geometry.
+        exact={cid:rows for cid,rows in matches.items() if any(r["exact_title"] for r in rows) and not any(r["doi"] and not r["exact_doi"] for r in rows)}
+    if len(exact)>1:
+        cloud={cid:rows for cid,rows in exact.items() if cid.endswith("-ORNL_CLOUD") and any(r["exact_doi"] for r in rows)}
+        if len(cloud)==1:exact=cloud
+    o["collection_candidates"]=exact;save(o)
+    assert len(exact)==1,"collection identity not unique after metadata audit"
+    cid=next(iter(exact));entries=get("granules",{"collection_concept_id":cid,"page_size":2000})
+    o["selected_collection"]=cid
     inv=[];candidates=[]
     for e in entries:
-        names=[str(e.get(k,"")) for k in ("title","producer_granule_id")]
-        links=sorted({x["href"] for x in e.get("links",[]) if x.get("href","").startswith("https://") and x["href"].lower().endswith(".tif") and not x.get("inherited") and "/data#" in x.get("rel","")})
-        names+= [u.rsplit("/",1)[-1] for u in links]
-        s=" ".join(names).lower()
-        composite="composite" in s
-        six=bool(re.search(r"(?:^|[^a-z0-9])(?:6[_-]?km|6000[_-]?m)(?:[^a-z0-9]|$)",s))
-        metric=[m for m in ("mh","se","ns","df") if re.search(r"(?:^|[_ .-])"+m+r"(?:[_ .-]|$)",s)]
-        inv.append({"id":e.get("id"),"title":e.get("title"),"producer":e.get("producer_granule_id"),"filenames":[x.rsplit("/",1)[-1] for x in links],"composite":composite,"six_km":six,"metrics":metric})
-        if composite and six and "mh" in metric:candidates.append((e,links))
+        links=sorted({x["href"] for x in e.get("links",[]) if x.get("href","").startswith("https://") and x["href"].split("?")[0].lower().endswith(".tif") and not x.get("inherited") and "/data#" in x.get("rel","")})
+        # Match each actual downloadable filename, not a concatenated title.
+        def filename(u):return u.split("?")[0].rsplit("/",1)[-1]
+        files=[filename(u) for u in links]
+        targets=[u for u in links if re.fullmatch(r"Composite_L3B_MW019_MW223_.*_R06000M_MH\.tif",filename(u),re.I)]
+        inv.append({"id":e.get("id"),"title":e.get("title"),"producer":e.get("producer_granule_id"),"filenames":files})
+        for u in targets:candidates.append((e,u))
     o["inventory"]=inv;print("V35_INVENTORY="+json.dumps(inv,allow_nan=False),flush=True);save(o)
     assert len(candidates)==1,"composite 6km MH granule not unique"
-    e,links=candidates[0];assert len(links)==1,"MH download link not unique"
-    return e,links[0]
+    return candidates[0]
 def height(o,tx,ty):
     e,url=inventory(o)
     import earthaccess
@@ -56,7 +96,9 @@ def height(o,tx,ty):
         sx,sy=edges(ds.transform,ds.shape)
         crs=CRS.from_user_input(ds.crs)
         if crs.equals(CRS.from_epsg(6933),ignore_axis_order=True):
-            assert 5900<=ds.transform.a<=6100 and 5900<=-ds.transform.e<=6100
+            assert ds.shape==(2436,5784) and abs(ds.transform.a-6005.4)<1.0 and abs(ds.transform.e+6005.4)<1.0
+            assert abs(ds.transform.c+17367530.45)<10 and abs(ds.transform.f-7314540.83)<10
+            assert ds.nodata==-9999 and ds.scales[0]==1 and ds.offsets[0]==0
         elif crs.equals(CRS.from_epsg(4326),ignore_axis_order=True):
             assert .04<=ds.transform.a<=.07 and .04<=-ds.transform.e<=.07
             assert sx.min()>=-180.0001 and sx.max()<=180.0001 and sy.min()>=-90.0001 and sy.max()<=90.0001
