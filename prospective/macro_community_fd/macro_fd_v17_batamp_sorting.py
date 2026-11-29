@@ -110,7 +110,7 @@ def selftest():
     y=np.array([0.,1.,0.]);w=np.ones(3)/3
     b=fit(a,y,w);b2=fit(-a,1-y,w)
     assert np.allclose(b,b2,atol=1e-7)
-def main():
+def main(on_design=None):
     o={"stage":"matched monitored species sorting, wing x vertical vegetation allocation","status":"START","source_commit":PIN,"limits":["equal reported nights not necessarily the same nights","conditional published detections, not occupancy or true habitat selection","not measured bat flight height or competitive partitioning","same public archive as V15/V16; independent of all earlier US data not established","coarse-grid nominal edge guard not calibrated coordinate precision","woody subgroup descriptive; all-cover primary landscape test","no raw locations, identifiers or pair records exported"]}
     try:
         selftest()
@@ -183,9 +183,14 @@ def main():
         cols={"B":np.arange(nb),"M":np.r_[np.arange(nb),nb+2],"W":np.r_[np.arange(nb),nb,nb+1],"V":np.arange(nb+3)}
         assert np.isfinite(A).all() and np.isin(y,[0,1]).all()
         o["features"]={"baseline_columns":nb,"vertical_columns":["AR_x_PAVD","logWL_x_PAVD","logmass_x_PAVD"],"context_order":["bio1","bio4","bio5","bio6","bio12","bio15","abs_lat","month_sin","month_cos","year","log1p_mic_height","log1p_reported_nights","nabat","activity","log1p_RH98","cover","log1p_PAI","climate_area_support","GEDI_area_support"],"ridge":RIDGE,"outcome":"one label positive and one zero, identical reported effort"}
+        if on_design is not None:
+            on_design(o, t, nm, w, active, a, b, y, ui, B, veg[c,3])
+            return
         o["tests"]={"spatial_2":score(t,A,y,ui,pc,cols,2),"spatial_4":score(t,A,y,ui,pc,cols,4),"strict_source_spatial_2":score(t,A,y,ui,pc,cols,2,True)}
         o["primary_pass"]=all(v.get("primary_pass",False) for v in o["tests"].values())
         o["status"]="COMPLETE";save(o)
     except Exception as e:
         o["last_status"]=o["status"];o["status"]="STOP";o["error_type"]=type(e).__name__;save(o)
+        if on_design is not None: raise
 if __name__=="__main__":main()
+
