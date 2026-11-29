@@ -95,7 +95,8 @@ def main():
         for source in ("gedi","icesat"):
             rec={};o["sources"][source]=rec;paths=[]
             for metric in ("rh98","rh50"):
-                name=f"{source}_{metric}_1000m.tif"
+                prefix={"gedi":"gedi","icesat":"icesat2"}[source]
+                name=f"{prefix}_{metric}_1000m.tif"
                 entries=urls.get(name,[])
                 assert len(entries)==1,"exact granule not unique: "+name
                 gid,url=entries[0];p=Path(name)
