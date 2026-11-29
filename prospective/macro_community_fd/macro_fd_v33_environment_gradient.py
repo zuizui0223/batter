@@ -45,7 +45,12 @@ def cover(o):
         save(o)
         assert s.count==3, "VCF band count mismatch"
         assert s.shape==(3600,7200), "VCF shape mismatch"
-        assert s.crs is not None and CRS.from_user_input(s.crs).equals(CRS.from_epsg(4326),ignore_axis_order=True), "VCF CRS mismatch"
+        assert rec["sha256"]=="9f9971d07bbc4b94103b087232d6119b081b80d67ab7ed40dee78d9e8cb6eed5"
+        assert s.crs is not None and s.crs.is_geographic
+        assert "Clarke 1866" in str(s.crs) and "Not_specified" in str(s.crs)
+        assert np.allclose(list(s.bounds),[-180,-90,180,90],atol=1e-8)
+        assert list(s.descriptions)==["Percent_TreeCover","Percent_NonTree_Vegetation","Percent_NonVegetated"]
+        rec["coordinate_assumption"]="Native geographic pixel coordinates treated as nominal WGS84 longitude/latitude for ~96 km aggregation; unspecified datum precludes exact datum transformation. Not an assertion of CRS equivalence."
         assert abs(s.transform.a-.05)<1e-8 and abs(s.transform.e+.05)<1e-8
         assert all(z==1 for z in s.scales) and all(z==0 for z in s.offsets)
         T=s.transform;rec.update(descriptions=list(s.descriptions),dtypes=list(s.dtypes),nodata=s.nodata)
@@ -100,18 +105,28 @@ def main():
     try:
         check_overlap();shape,T,crs=grid(o);tx,ty=edges(T,shape)
         o["status"]="COVER_DOWNLOAD";save(o);c,land,src=cover(o)
-        o["status"]="HEIGHT_DOWNLOAD";save(o);h=height(o,c.shape,src)
         sx,sy=edges(src,c.shape);pj=Transformer.from_crs(4326,6933,always_xy=True)
         sx=np.asarray(pj.transform(sx,np.zeros_like(sx))[0]);sy=np.asarray(pj.transform(np.zeros_like(sy),sy)[1])
         o["status"]="AGGREGATION";save(o)
         a,lf=aggregate([c],land,sx,sy,tx,ty);a=a[...,0]
-        hh,hf=aggregate([h],land&np.isfinite(h),sx,sy,tx,ty);hh=hh[...,0]
-        forest=land&(c>=30)&np.isfinite(h)
-        fh,ff=aggregate([h],forest,sx,sy,tx,ty);fh=fh[...,0]
         rc=np.array(np.unravel_index(np.arange(np.prod(shape)),shape)).T
         rev=Transformer.from_crs(crs,4326,always_xy=True)
         lon,lat=rev.transform(T.c+(rc[:,1]+.5)*T.a,T.f+(rc[:,0]+.5)*T.e)
+        vals={"tree_cover_pct":(a,lf>=.5)}
+        o["regions"]={}
+        for name,(l,u,b,t) in REGIONS.items():
+            region=(lon>=l)&(lon<=u)&(lat>=b)&(lat<t)
+            q=region&(lf.ravel()>=.5)&np.isfinite(a.ravel())
+            o["regions"][name]={"land_cells":int(q.sum()),"metrics":{"tree_cover_pct":{str(g):stats(abs(lat[q])/10,a.ravel()[q],rc[q],g,20261129+g) for g in (5,10)}}}
+        np.savez_compressed("v33_environment_cells.npz",rc=rc,lon=lon,lat=lat,tree_cover_pct=a.ravel(),land_fraction=lf.ravel())
+        o["status"]="COVER_SCORED";save(o)
+        print("V33_COVER_RESULT="+json.dumps(o["regions"],allow_nan=False),flush=True)
+        o["status"]="HEIGHT_DOWNLOAD";save(o);h=height(o,c.shape,src)
+        hh,hf=aggregate([h],land&np.isfinite(h),sx,sy,tx,ty);hh=hh[...,0]
+        forest=land&(c>=30)&np.isfinite(h)
+        fh,ff=aggregate([h],forest,sx,sy,tx,ty);fh=fh[...,0]
         vals={"tree_cover_pct":(a,lf>=.5),"all_land_height_m":(hh,(lf>=.5)&(hf>=.5)),"forest_height_m":(fh,(lf>=.5)&(ff>=.05))}
+        np.savez_compressed("v33_environment_cells.npz",rc=rc,lon=lon,lat=lat,tree_cover_pct=a.ravel(),land_fraction=lf.ravel(),all_land_height_m=hh.ravel(),height_valid_fraction=hf.ravel(),forest_height_m=fh.ravel(),forest_valid_fraction=ff.ravel())
         o["regions"]={}
         for name,(l,u,b,t) in REGIONS.items():
             region=(lon>=l)&(lon<=u)&(lat>=b)&(lat<t);r={"land_cells":int((region&(lf.ravel()>=.5)).sum()),"metrics":{}}
