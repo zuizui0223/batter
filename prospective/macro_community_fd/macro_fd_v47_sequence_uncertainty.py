@@ -45,7 +45,7 @@ def prepare(d,drop):
     else:d=d.copy()
     d["filekey"]=list(zip(d.Owner,d.File))
     consistency=d.groupby("filekey")[["Spp","Genus","Family","Country"]].nunique(dropna=False)
-    bad=set(consistency.index[(consistency>1).any(1)]);d=d.loc[~d.filekey.isin(bad)].copy()
+    bad=set(consistency.index[(consistency>1).any(axis=1)]);d=d.loc[~d.filekey.isin(bad)].copy()
     for t in TRAITS:d[t]=pd.to_numeric(d[t],errors="coerce")
     a=d[TRAITS].to_numpy(float);ok=np.isfinite(a).all(1)&(a>0).all(1)
     d=d.loc[ok].copy();d[TRAITS]=np.log(d[TRAITS])
