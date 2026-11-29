@@ -20,7 +20,7 @@ sys.path.insert(0, str(BASE))
 import macro_fd_v17_batamp_sorting as v17
 import extract_europe14_phylacine as phylo
 sys.path.insert(0, str(BASE / "european_response_partition" / "partition"))
-from fit import fit as posterior
+from finish import run as finish_partition
 OUT = Path("batamp_partition_results")
 OUT.mkdir(exist_ok=True)
 
@@ -174,10 +174,10 @@ def prepare(o,t,names,wing,active,a,b,y,ui,B,pavd):
     save("support.json",info)
     if len(covs)!=2:
         return save("decision.json",{"status":"JOINT_BOOTSTRAP_ADMISSION_STOP","admitted_covariances":list(covs)})
-    phase_c(species,AR,point,covs)
-    save("decision.json",{"status":"COMPLETE","response":"coarse relative lower-half PAVD, monitored-label log-odds contrasts"})
+    phase_c(species)
 
-def phase_c(species, AR, y, covs):
+
+def phase_c(species):
     with tempfile.TemporaryDirectory() as tmp:
         archive=Path(tmp)/"phylo.zip"
         urllib.request.urlretrieve(phylo.URL,archive)
@@ -189,27 +189,7 @@ def phase_c(species, AR, y, covs):
         trees=np.array([phylo.extract(t,species)[0] for t in phylo.selected_trees(raw)])
     assert len(trees)==20
     np.savez_compressed(OUT/"trees.npz",species=species,matrices=trees,indices=phylo.INDICES)
-    x=np.log(AR); ids=np.arange(len(y)); genera=np.array([s.split()[0] for s in species])
-    for typ,S in covs.items():
-        full=[]; scores=[]
-        for scale in [.05,.1,.2]:
-            for trait,pool in [(False,False),(True,False),(False,True),(True,True)]:
-                model=("AR" if trait else "null")+(" + phylogeny" if pool else " + IID")
-                f=posterior(y,S,x,trees,ids,[],trait,pool,scale)
-                full.append(dict(model=model,scale=scale,**f))
-                if scale==.1:
-                    if trait and pool:
-                        finer=posterior(y,S,x,trees,ids,[],trait,pool,scale,counts=(63,33))
-                        assert all(abs(finer[k]-f[k])<.002 for k in ["beta_mean","tau_mean","lambda_mean"])
-                    for genus in sorted(set(genera)):
-                        train=ids[genera!=genus];test=ids[genera==genus]
-                        pred,obs=posterior(y,S,x,trees,train,test,trait,pool,scale)
-                        for i,t in enumerate(test):
-                            scores.append(dict(model=model,genus=genus,species=species[t],observed=obs[i],predicted=pred[i],squared_error=(obs[i]-pred[i])**2))
-        scores=pd.DataFrame(scores)
-        scores.to_csv(OUT/(typ+"_logo.csv"),index=False)
-        mse=scores.groupby(["model","genus"]).squared_error.mean().groupby(level=0).mean().to_dict()
-        save(typ+"_model.json",dict(fits=full,genus_equal_MSE=mse,n_genus=len(set(genera))))
+    finish_partition(OUT)
 
 if __name__=="__main__":
     v17.main(on_design=prepare, climate_source=mirrored_climate)

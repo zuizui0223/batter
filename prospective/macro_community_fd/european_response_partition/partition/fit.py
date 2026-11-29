@@ -25,7 +25,7 @@ def nodes(count):
     return (1+x)/2, w/2
 
 
-def fit(y, S, x, trees, train, test, trait, pool, scale, counts=(42, 22)):
+def fit(y, S, x, trees, train, test, trait, pool, scale, counts=(42, 22), tau_bound=None):
     n = len(y)
     center = helmert(len(train)) @ np.eye(n)[train]
     yt = center @ y
@@ -37,7 +37,13 @@ def fit(y, S, x, trees, train, test, trait, pool, scale, counts=(42, 22)):
         raise ValueError(f"Singular sampling covariance in estimable space: {min_eig}")
     d = np.eye(n)[test] - np.eye(n)[train].mean(axis=0)
     tprob, tw = nodes(counts[0])
-    tau = scale * ndtri((1+tprob)/2)
+    # Direct Gaussian integration on the half-normal scale resolves tail mass even
+    # where likelihood dominates the tail of a narrow prior.
+    if tau_bound is None:
+        tau = scale * ndtri((1+tprob)/2)
+    else:
+        tau = tau_bound*scale*tprob
+        tw = tau_bound*tw*np.sqrt(2/np.pi)*np.exp(-0.5*(tau/scale)**2)
     lams, lw = nodes(counts[1]) if pool else (np.array([0.]), np.array([1.]))
     treelist = trees if pool else [np.eye(n)]
     cb = scale**-2
