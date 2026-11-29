@@ -1,0 +1,18 @@
+# V42 Torino site-level admission — decision (2026-11-30 JST)
+
+Protocol 5d110ff229f8db06657b30530036f90e49398d9b; implementation 23d4cd365fdd37dca2050bb5e18d89336a862024. First launcher b15f59af40e9623ad21ec4a9118f6b8aac18b900 stopped before job creation (46280747320). Run 46280785957 verified both files then stopped because the occurrence-column count was erroneously set to 19 rather than 20. Codebook retrieved and inspected; schema-only correction 89f639c43872a4699f9fab43f333ff16aecd5ecb, workflow 3d6d9300d8861b44f3f8c4fb08ee380e310dfb0b, final run 46280925523 succeeded. Artifact 15317733747, 166015 bytes, SHA256 ccd7a4ebc9a8f476a28d8f67ecd123dbd3318726368afa08e3465099d1f717dd, CRC verified. Member macro_fd_v42_result.json SHA256 b5062f7d49ca7b8be77cb0e2850c1603fda64ab7b54672e342fb1bc96e28d4c6. Official codebook BtC_dataset_metadata.pdf SHA256 141b7da7b3fad2ca113392a36e6030b919b4839661fea81632b1a1ac832503fc, MD5 verified. The codebook explicitly identifies 20 occurrence labels, 13 resolved species and seven group labels, including nested/overlapping aggregates. This corrects the V41 decision's count of 19; actual data are unchanged.
+
+1799 rows exactly 257 sites x seven buffers (100,250,500,1000,2000,3000,5000 m), identical coordinates, date, richness and binary occurrence labels within each site; no repeated surveys created by buffers. 255 sites have a positive exact-species label. 110 2-km and 36 4-km equal-area blocks before eligibility. Original methods: one full night per site, manually checked acoustic detections, not occupancy. 
+
+Exact binomial mapping from source codebook (no invented synonyms): barbar=barbastella_barbastellus; eptser=eptesicus_serotinus; hypsav=hypsugo_savii; minsch=miniopterus_schreibersii; nyclei=nyctalus_leisleri; nycnoc=nyctalus_noctula; pipkuh=pipistrellus_kuhlii; pipnat=pipistrellus_nathusii; pippip=pipistrellus_pipistrellus; pippyg=pipistrellus_pygmaeus; rhifer=rhinolophus_ferrumequinum; tadten=tadarida_teniotis; vesmur=vespertilio_murinus. Do not map lmyo/smyo/plesp to species; do not double-count pk_pn/env/mp/myosp.
+
+| Fixed roster | Matched exact species / 13 | Eligible sites | 2km blocks | 4km blocks | Median fraction of positive exact labels covered |
+|---|---:|---:|---:|---:|---:|
+| V36 four-domain 139 | 7 | 11 | 11 | 7 | 0.500 |
+| V34 wing+acoustic 161 (descriptive) | 10 | 92 | 61 | 32 | 0.7143 |
+| V36 including disjoint unresolved groups in coverage denominator | 7 | 9 | 9 | 5 | 0.500 |
+| V34 including disjoint unresolved groups | 10 | 92 | 61 | 32 | 0.6667 |
+
+Recomputed from verified anonymous pattern frequencies and block-pattern histograms; same eligible total at both grains. Gate >=5 matched positive taxa per site, >=50% coverage, >=60 sites and >=10 blocks at both grains. Four-domain fails. Two-domain count gate passes but is not a rescue of the primary test; overlap with earlier European sources unverified, no ecological effect computed. The three taxa with wing+acoustic but not four-domain are E. serotinus, M. schreibersii, P. pipistrellus. The three excluded even from joint wing+acoustic are H. savii, P. pygmaeus, T. teniotis. Exact labels excluded by roster, not asserted missing from all external sources. No actual trait imputation or addition. 
+
+Next: instead of lowering the four-domain threshold or selecting a positive result from this cohort, prioritize completing the six missing exact species from directly documented trait sources, check the resulting site-support oracle before acquisition, and separately audit overlap and effort. The Cansiglio archive has only 17 sites, and Ding's workbook format remains unresolved; neither is a validated additional replicate. No merge or submission. 
