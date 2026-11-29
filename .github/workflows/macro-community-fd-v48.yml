@@ -10,19 +10,20 @@ permissions:
 jobs:
   macro:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
-      OPENBLAS_NUM_THREADS: '1'
-      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@v4
-      - name: Checkout archived European response and numerical kernel
+      - name: Checkout archived European response
         uses: actions/checkout@v4
         with:
           repository: zuizui0223/batter
           ref: 61da38d460664f91c1e8e4fe0a2cabc2627d201c
           path: eu_archive
           persist-credentials: false
+          lfs: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /prospective/macro_community_fd/european_response_partition/
@@ -30,7 +31,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install numerical runtime
-        run: python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 requests==2.32.5 scipy==1.15.3
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5 requests==2.32.5 pyproj==3.7.1 rasterio==1.4.3 scipy==1.15.3 biopython==1.85
       - name: Execute frozen V48
         env:
           GH_TOKEN: ${{ github.token }}
@@ -44,3 +46,5 @@ jobs:
             macro_fd_v48_scores.csv
           retention-days: 30
           if-no-files-found: error
+
+# Replay pandas axis keyword correction; unchanged frozen design.
