@@ -1,0 +1,51 @@
+name: Macro community FD V49 contextual structure
+on:
+  push:
+    branches: [prospective/macro-community-fd-20261127]
+    paths: ['.github/workflows/macro-community-fd-v49.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: gvsm-fixed-snapshot-environment
+          run-id: 45591426116
+          github-token: ${{ github.token }}
+          path: fixed_environment
+      - uses: actions/download-artifact@v4
+        with:
+          name: gvsm-fixed-snapshot-holdout-support
+          run-id: 45594276934
+          github-token: ${{ github.token }}
+          path: holdout
+      - uses: actions/download-artifact@v4
+        with:
+          name: gvsm-fixed-snapshot-observation-audit
+          run-id: 45593509220
+          github-token: ${{ github.token }}
+          path: observation
+      - name: Install numerical runtime
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3
+      - name: Execute frozen V49
+        run: python prospective/macro_community_fd/macro_fd_v49_contextual_structure.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macro-community-fd-v49-aggregate
+          path: macro_fd_v49_result.json
+          retention-days: 30
+          if-no-files-found: error
