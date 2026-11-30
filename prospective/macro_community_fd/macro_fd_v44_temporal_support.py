@@ -50,18 +50,38 @@ def extract(o):
     for k in ("gbifid","species","specieskey","datasetkey","license","eventid","samplingprotocol","occurrenceremarks","behavior","establishmentmeans"):
         projection.append("CAST("+C(k)+" AS VARCHAR) AS "+k)
     o["sql_filters"]=common;o["partitions"]=[]
+    o["duckdb_version"]=duckdb.__version__
+    checkpoint=Path("fixed/checkpoint.json")
+    assert hashlib.sha256(checkpoint.read_bytes()).hexdigest()=="0071a731cd65bf68db09d514a9107572e16b738ccfc52d9b4edb908ca56293b9"
+    original=json.loads(checkpoint.read_text())
+    assert len(original)==8 and sum(a["rows"] for a in original)==219960
     frames=[]
     for i,url in enumerate(urls):
         d=con.execute("SELECT "+",".join(projection)+" FROM "+source(url)+" WHERE "+" AND ".join(common)).df()
-        o["partitions"].append({"index":i,"rows":len(d)});o["status"]="EXTRACT_"+str(i+1);save(o)
+        a=original[i];assert a["object"]==objects[i]["key"]
+        p=Path("fixed/subsets")/a["file"]
+        with p.open("rb") as z:assert hashlib.file_digest(z,"sha256").hexdigest()==a["sha256"]
+        old_ids=set(con.execute("SELECT CAST(gbifid AS VARCHAR) AS gid FROM read_parquet("+lit(str(p))+", hive_partitioning=false)").fetchnumpy()["gid"].tolist())
+        current_ids=set(d.loc[(d.region=="Europe")&(d.period=="original"),"gbifid"])
+        assert len(old_ids)==a["rows"]
+        part_counts={r:{p:int(((d.region==r)&(d.period==p)).sum()) for p in PER} for r in REG}
+        rec={"index":i,"rows":len(d),"region_period_counts":part_counts,
+             "original_europe_reference":len(old_ids),"original_europe_replayed":len(current_ids),
+             "missing_original_ids":len(old_ids-current_ids),"extra_original_ids":len(current_ids-old_ids)}
+        o["partitions"].append(rec)
+        print("V44_PART_REPLAY="+json.dumps(rec,allow_nan=False),flush=True)
+        o["status"]="EXTRACT_"+str(i+1);save(o)
         frames.append(d)
         assert sum(len(a) for a in frames)<=3000000,"extraction row cap"
     con.close()
     d=pd.concat(frames,ignore_index=True);del frames
     assert d.gbifid.notna().all() and d.gbifid.nunique()==len(d)
-    for r,a in REG.items():
-        assert int(((d.region==r)&(d.period=="original")).sum())==a["replay"],r
-    o["raw_replay"]={r:a["replay"] for r,a in REG.items()}
+    o["raw_replay"]={r:{"expected":a["replay"],"observed":int(((d.region==r)&(d.period=="original")).sum())} for r,a in REG.items()}
+    o["europe_original_id_replay"]={"missing":sum(a["missing_original_ids"] for a in o["partitions"]),"extra":sum(a["extra_original_ids"] for a in o["partitions"])}
+    print("V44_REPLAY="+json.dumps({"counts":o["raw_replay"],"ids":o["europe_original_id_replay"]},allow_nan=False),flush=True)
+    save(o)
+    assert all(a["expected"]==a["observed"] for a in o["raw_replay"].values()),"original regional count mismatch"
+    assert all(a==0 for a in o["europe_original_id_replay"].values()),"original European ID set mismatch"
     def norm(k):return d[k].fillna("").astype(str).str.strip().str.lower()
     txt=norm("samplingprotocol")+" "+norm("occurrenceremarks")+" "+norm("behavior")
     d["captive"]=txt.str.contains(r"\b(captive|captivity|zoo specimen|in captivity|rehabilitation|animal rescue)\b",regex=True)|norm("establishmentmeans").str.contains(r"captive|cultivated|managed",regex=True)
