@@ -24,8 +24,8 @@ jobs:
           path: fixed
       - name: Install numerical runtime
         run: |
-          python -m pip install --only-binary=:all: duckdb==1.4.3 requests==2.32.5 pyproj==3.7.1 pandas==2.2.3 numpy==2.2.6
-      - name: Replay original occurrence query and census disjoint periods
+          python -m pip install --only-binary=:all: duckdb==2.0.1 requests==2.32.5 pyproj==3.7.1 pandas==2.2.3 numpy==2.2.6
+      - name: Verify original GBIF ID sets and census disjoint periods
         run: python prospective/macro_community_fd/macro_fd_v44_temporal_support.py
       - uses: actions/upload-artifact@v4
         if: always()
