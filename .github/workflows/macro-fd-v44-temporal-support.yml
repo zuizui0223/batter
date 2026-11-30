@@ -1,0 +1,36 @@
+name: V44 temporally disjoint occurrence support
+on:
+  push:
+    branches: [analysis/insect-strata-gedi-20261129]
+    paths: ['.github/workflows/macro-fd-v44-temporal-support.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: gvsm-gbif-fixed-snapshot
+          run-id: 45591123869
+          github-token: ${{ github.token }}
+          path: fixed
+      - name: Install numerical runtime
+        run: |
+          python -m pip install --only-binary=:all: duckdb==1.4.3 requests==2.32.5 pyproj==3.7.1 pandas==2.2.3 numpy==2.2.6
+      - name: Replay original occurrence query and census disjoint periods
+        run: python prospective/macro_community_fd/macro_fd_v44_temporal_support.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v44-temporal-support
+          path: v44_temporal_support.json
+          retention-days: 30
+          if-no-files-found: error
