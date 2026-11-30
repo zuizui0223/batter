@@ -17,6 +17,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install requests==2.32.5
+      - name: Check external archive codec support
+        run: |
+          if ! command -v 7zz >/dev/null && ! command -v 7z >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y p7zip-full
+          fi
+          if command -v 7zz >/dev/null; then 7zz i | head -n 12; else 7z i | head -n 12; fi
       - name: Audit source and schema without ecological scores
         env:
           GH_TOKEN: ${{ github.token }}
@@ -27,6 +34,8 @@ jobs:
         if: always()
         with:
           name: macro-fd-v51a-source-receipt
-          path: macro_fd_v51a_result.json
+          path: |
+            macro_fd_v51a_result.json
+            v51a_extract_stderr.txt
           retention-days: 30
           if-no-files-found: error
