@@ -1,6 +1,7 @@
 """V49: national acoustic source admission; bounded public requests, aggregate output only."""
 import csv,hashlib,io,json,re,zipfile
 from collections import Counter
+from datetime import date,datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin,urlsplit
@@ -57,12 +58,28 @@ def original(o):
         if np.isfinite([x,y]).all():cells.add((int(np.floor(x/1000)),int(np.floor(y/1000))))
     o["prior_snapshot"]={"original_records":219960,"dataset_records":len(d),"dataset_species":len({a[1] for a in d if a[1]}),"dataset_1km_cells":len(cells),"occurrence_id_nonmissing":len(ids),"unique_occurrence_ids":len(set(ids)),"same_provider_present":bool(d)}
     return set(ids),len(ids)==len(set(ids))==len(d)
+def date_category(v):
+    s=str(v).strip()
+    start=date(2019,4,17);end=date(2023,3,16)
+    def parse(a):
+        if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}",a):return date.fromisoformat(a)
+        if re.match(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T",a):return datetime.fromisoformat(a.replace("Z","+00:00")).date()
+        raise ValueError("non-explicit date")
+    try:
+        if "/" in s:
+            a,b=s.split("/");a=parse(a);b=parse(b)
+            if a>b:return "invalid_interval"
+            return "interval_inside_window" if start<=a<=b<=end else "interval_other"
+        a=parse(s)
+        return "single_inside_window" if start<=a<=end else "single_other"
+    except (ValueError,OverflowError):return "other_or_invalid"
 def field_stats(rows,fields):
     n=len(rows);out={}
     for k in fields:
         vals=[r.get(k) for r in rows]
         a=[str(v).strip() for v in vals if v is not None and str(v).strip()!=""]
         out[k]={"nonmissing":len(a),"distinct":len(set(a))}
+        if k=="eventDate":out[k]["explicit_date_categories"]=dict(Counter(date_category(v) for v in a))
         if k in ("occurrenceStatus","basisOfRecord","taxonRank","order","sampleSizeUnit","organismQuantityType"):
             out[k]["categories"]={v:int(c) for v,c in Counter(a).most_common(30)}
         if k in ("individualCount","organismQuantity","sampleSizeValue","coordinateUncertaintyInMeters"):
@@ -110,7 +127,7 @@ def archive_audit(b,prior_ids,prior_unique):
             counts=Counter();categories={k:Counter() for k in ("occurrenceStatus","taxonRank","order","basisOfRecord","sampleSizeUnit","organismQuantityType")}
             identifiers={k:set() for k in ("occurrenceID","eventID","parentEventID")}
             numeric={k:Counter() for k in ("coordinateUncertaintyInMeters","individualCount","sampleSizeValue","organismQuantity")}
-            n=0;id_overlap=0
+            n=0;id_overlap=0;date_counts=Counter()
             with z.open(paths[0]) as f:
                 reader=csv.reader(io.TextIOWrapper(f,encoding=t.attrib.get("encoding","UTF-8"),errors="strict",newline=""),delimiter=delim,quotechar=quote or None,quoting=csv.QUOTE_MINIMAL if quote else csv.QUOTE_NONE)
                 for _ in range(tab["header_lines"]):next(reader,None)
@@ -123,6 +140,7 @@ def archive_audit(b,prior_ids,prior_unique):
                         v=str(v).strip()
                         if not v:continue
                         counts[k]+=1
+                        if k=="eventDate":date_counts[date_category(v)]+=1
                         if k in categories:categories[k][v]+=1
                         if k in identifiers:identifiers[k].add(v)
                         if k=="occurrenceID" and v in prior_ids:id_overlap+=1
@@ -135,7 +153,7 @@ def archive_audit(b,prior_ids,prior_unique):
                                 numeric[k]["positive"]+=int(x>0)
                                 if k=="coordinateUncertaintyInMeters":numeric[k]["positive_le500"]+=int(0<x<=500)
                             except ValueError:pass
-            tab.update(rows=n,nonmissing=dict(counts),distinct_identifiers={k:len(v) for k,v in identifiers.items()},categories={k:dict(v.most_common(30)) for k,v in categories.items()},numeric={k:dict(v) for k,v in numeric.items()})
+            tab.update(rows=n,nonmissing=dict(counts),explicit_date_categories=dict(date_counts),distinct_identifiers={k:len(v) for k,v in identifiers.items()},categories={k:dict(v.most_common(30)) for k,v in categories.items()},numeric={k:dict(v) for k,v in numeric.items()})
             if counts["occurrenceID"]:
                 unique=counts["occurrenceID"]==len(identifiers["occurrenceID"])
                 tab["exact_string_overlap_diagnostic"]={"overlapping_rows":id_overlap,"prior_ids_unique":prior_unique,"archive_ids_unique":unique,"namespace_equivalence_unverified":True}
@@ -154,7 +172,7 @@ def main():
         o["status"]="PUBLIC_SEARCH";save(o)
         common={"datasetKey":KEY,"limit":0}
         chi={**common,"taxonKey":734}
-        filters={**chi,"eventDate":"2019-04-17,2023-03-16","hasCoordinate":"true","hasGeospatialIssue":"false","coordinateUncertaintyInMeters":"0.000001,500","occurrenceStatus":"PRESENT","basisOfRecord":["HUMAN_OBSERVATION","MACHINE_OBSERVATION","OBSERVATION"]}
+        filters={**chi,"eventDate":"2019-04-17,2023-03-16","hasCoordinate":"true","hasGeospatialIssue":"false","coordinateUncertaintyInMeters":"0.000001,500","occurrenceStatus":"PRESENT","country":"FR","geometry":"POLYGON((-12 35,32 35,32 71,-12 71,-12 35))","basisOfRecord":["HUMAN_OBSERVATION","MACHINE_OBSERVATION","OBSERVATION"]}
         o["search"]={}
         for k,q in (("all",common),("chiroptera",chi),("original_window_precision",filters),("chiroptera_witness",{**chi,"limit":300})):
             try:
