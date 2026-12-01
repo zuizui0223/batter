@@ -1,0 +1,38 @@
+name: V49 national fixed-point acoustic programme source audit
+on:
+  push:
+    branches: [analysis/insect-strata-gedi-20261129]
+    paths: ['.github/workflows/macro-fd-v49-vigie-chiro-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: gvsm-gbif-fixed-snapshot
+          run-id: 45591123869
+          github-token: ${{ github.token }}
+          path: fixed
+      - name: Install verified numerical runtime
+        run: |
+          python -m pip install --only-binary=:all: duckdb==2.0.1 requests==2.32.5 numpy==2.2.6 pyproj==3.7.1
+      - name: Audit public registry archive and observation effort support
+        run: |
+          python -m py_compile prospective/macro_community_fd/macro_fd_v49_vigie_chiro_source.py
+          python prospective/macro_community_fd/macro_fd_v49_vigie_chiro_source.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v49-vigie-chiro-source
+          path: v49_vigie_chiro_source.json
+          retention-days: 30
+          if-no-files-found: error
