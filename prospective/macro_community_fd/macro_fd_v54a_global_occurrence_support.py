@@ -23,12 +23,11 @@ BASE="https://gbif-public-data.s3.us-east-1.amazonaws.com/"
 INV_SHA="14692b344c86a9f392f987924921d2c4cc723483a1669d808192d5003b0a3fae"
 OLD_ZIP="9cbf03a3a72916ad4fd1195fadc920a92dfbf930ef6238893f76957754ac44b5"
 OLD_CHECK="0071a731cd65bf68db09d514a9107572e16b738ccfc52d9b4edb908ca56293b9"
+# Replay whitelist copied verbatim from the pinned V44 source (not a worldwide filter).
 OLD_REG={
- "Europe":("AD AL AT BE BA BG BY HR CZ DK EE FI FR DE GR HU IE IT LV LI LT LU MT NL NO PL PT RO SM RS SK SI ES SE CH UA GB VA".split(),(-12,35,32,71),219960),
+ "Europe":("AD AL AT BE BA BG BY HR CZ DK EE FI FR DE GR HU IE IT LV LI LT LU MT MD MC ME NL MK NO PL PT RO SM RS SK SI ES SE CH UA GB VA".split(),(-12,35,32,71),219960),
  "North_America":(["US","CA","MX"],(-130,15,-60,51.6),5514),
  "East_Asia":(["CN","JP","MN","KP","KR","TW"],(73,15,146,51.6),389)}
-# Exact V44 whitelist (LU included); all new extraction is worldwide.
-OLD_REG["Europe"]=(("AD AL AT BE BA BG BY HR CZ DK EE FI FR DE GR HU IE IT LV LI LT LU MT ME NL MK NO PL PT RO SM RS SK SI ES SE CH UA GB VA").split(),(-12,35,32,71),219960)
 REG={"Europe":(-12,40,35,72),"North_America":(-170,-50,15,70),"East_Asia":(73,146,15,60),"South_America":(-90,-30,-60,15),"Africa":(-20,52,-35,35),"Australasia":(110,180,-50,-10)}
 OBS={"HUMAN_OBSERVATION","MACHINE_OBSERVATION","OBSERVATION"}
 LICENSE={"CC_BY_4_0","CC0_1_0","CC_BY_NC_4_0"}
@@ -136,6 +135,9 @@ def extract(o):
                     ids=set(con.execute("SELECT CAST(gbifid AS VARCHAR) AS gid FROM "+source(str(p))).fetchnumpy()["gid"].tolist())
                     p.unlink()
                     now=set(d.loc[k,"gbifid"])
+                    diag={"index":i,"expected":len(ids),"observed":len(now),"missing":len(ids-now),"extra":len(now-ids)}
+                    o["current_europe_replay"]=diag
+                    save(o)
                     assert len(ids)==old[i]["rows"] and now==ids,"old European ID set mismatch"
             rec={"index":i,"rows":len(d),"old_regional_replay":counts,"europe_exact_ids":True}
             o["partitions"].append(rec)
