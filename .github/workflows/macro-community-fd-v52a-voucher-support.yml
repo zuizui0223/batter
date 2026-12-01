@@ -18,7 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install --only-binary=:all: numpy==2.2.6 requests==2.32.5 pyproj==3.7.1
+      - name: Install numerical runtime
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 requests==2.32.5 pyproj==3.7.1
       - name: Audit pinned locality source and frozen forest support
         run: |
           python -m py_compile prospective/macro_community_fd/macro_fd_v52a_voucher_support.py
