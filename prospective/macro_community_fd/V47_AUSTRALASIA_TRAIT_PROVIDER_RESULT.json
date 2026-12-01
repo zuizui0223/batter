@@ -1,0 +1,2389 @@
+{
+  "run": 46618902680,
+  "job": 142543131431,
+  "head": "8763256f0cf16f3f7434fba5f4eaeb39ed825a14",
+  "source": {
+    "doi": "10.15468/dl.8yrbe7",
+    "inventory_sha256": "14692b344c86a9f392f987924921d2c4cc723483a1669d808192d5003b0a3fae",
+    "verified_objects": 8
+  },
+  "artifacts": [
+    {
+      "id": 15472500488,
+      "name": "v47-australasia-trait-provider",
+      "digest": "sha256:3cdcdbb770e5022ed97da1fe827adced9767fe0661bf12102b0f2df9d67fea45",
+      "size": 6802,
+      "expired": false
+    }
+  ],
+  "status": "COMPLETE",
+  "scope": "Australasia trait/provider support only",
+  "original_sdm_admitted": false,
+  "sql_filters": [
+    "\"order\"='Chiroptera'",
+    "\"coordinateUncertaintyInMeters\" BETWEEN 0.000001 AND 500",
+    "upper(replace(CAST(\"occurrenceStatus\" AS VARCHAR),' ','')) IN ('PRESENT','DETECTED')",
+    "upper(replace(CAST(\"basisOfRecord\" AS VARCHAR),' ','_')) IN ('HUMAN_OBSERVATION','MACHINE_OBSERVATION','OBSERVATION')",
+    "TRY_CAST(\"hasGeospatialIssues\" AS BOOLEAN)=false",
+    "\"species\" IS NOT NULL",
+    "\"speciesKey\" IS NOT NULL",
+    "\"gbifID\" IS NOT NULL",
+    "((\"countryCode\" IN ('AD','AL','AT','BE','BA','BG','BY','HR','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LI','LT','LU','MT','MD','MC','ME','NL','MK','NO','PL','PT','RO','SM','RS','SK','SI','ES','SE','CH','UA','GB','VA') AND \"decimalLongitude\" BETWEEN -12 AND 32 AND \"decimalLatitude\" BETWEEN 35 AND 71) OR (\"countryCode\" IN ('US','CA','MX') AND \"decimalLongitude\" BETWEEN -130 AND -60 AND \"decimalLatitude\" BETWEEN 15 AND 51.6) OR (\"countryCode\" IN ('CN','JP','MN','KP','KR','TW') AND \"decimalLongitude\" BETWEEN 73 AND 146 AND \"decimalLatitude\" BETWEEN 15 AND 51.6) OR (\"decimalLongitude\" >= -90 AND \"decimalLongitude\" < -30 AND \"decimalLatitude\" >= -60 AND \"decimalLatitude\" < 15) OR (\"decimalLongitude\" >= -20 AND \"decimalLongitude\" < 52 AND \"decimalLatitude\" >= -35 AND \"decimalLatitude\" < 35) OR (\"decimalLongitude\" >= 110 AND \"decimalLongitude\" < 180 AND \"decimalLatitude\" >= -50 AND \"decimalLatitude\" < -10))",
+    "((TRY_CAST(\"eventDate\" AS DATE) BETWEEN DATE '2019-04-17' AND DATE '2023-03-16'))"
+  ],
+  "partitions": [
+    {
+      "index": 0,
+      "rows": 0,
+      "region_period_counts": {
+        "Europe": {
+          "original": 0
+        },
+        "North_America": {
+          "original": 0
+        },
+        "East_Asia": {
+          "original": 0
+        },
+        "South_America": {
+          "original": 0
+        },
+        "Africa": {
+          "original": 0
+        },
+        "Australasia": {
+          "original": 0
+        }
+      },
+      "original_europe_reference": 0,
+      "original_europe_replayed": 0,
+      "missing_original_ids": 0,
+      "extra_original_ids": 0
+    },
+    {
+      "index": 1,
+      "rows": 0,
+      "region_period_counts": {
+        "Europe": {
+          "original": 0
+        },
+        "North_America": {
+          "original": 0
+        },
+        "East_Asia": {
+          "original": 0
+        },
+        "South_America": {
+          "original": 0
+        },
+        "Africa": {
+          "original": 0
+        },
+        "Australasia": {
+          "original": 0
+        }
+      },
+      "original_europe_reference": 0,
+      "original_europe_replayed": 0,
+      "missing_original_ids": 0,
+      "extra_original_ids": 0
+    },
+    {
+      "index": 2,
+      "rows": 60590,
+      "region_period_counts": {
+        "Europe": {
+          "original": 4721
+        },
+        "North_America": {
+          "original": 3006
+        },
+        "East_Asia": {
+          "original": 146
+        },
+        "South_America": {
+          "original": 4730
+        },
+        "Africa": {
+          "original": 20069
+        },
+        "Australasia": {
+          "original": 27918
+        }
+      },
+      "original_europe_reference": 4721,
+      "original_europe_replayed": 4721,
+      "missing_original_ids": 0,
+      "extra_original_ids": 0
+    },
+    {
+      "index": 3,
+      "rows": 124016,
+      "region_period_counts": {
+        "Europe": {
+          "original": 82409
+        },
+        "North_America": {
+          "original": 1171
+        },
+        "East_Asia": {
+          "original": 194
+        },
+        "South_America": {
+          "original": 2163
+        },
+        "Africa": {
+          "original": 1667
+        },
+        "Australasia": {
+          "original": 36412
+        }
+      },
+      "original_europe_reference": 82409,
+      "original_europe_replayed": 82409,
+      "missing_original_ids": 0,
+      "extra_original_ids": 0
+    },
+    {
+      "index": 4,
+      "rows": 123975,
+      "region_period_counts": {
+        "Europe": {
+          "original": 121369
+        },
+        "North_America": {
+          "original": 1274
+        },
+        "East_Asia": {
+          "original": 6
+        },
+        "South_America": {
+          "original": 684
+        },
+        "Africa": {
+          "original": 622
+        },
+        "Australasia": {
+          "original": 20
+        }
+      },
+      "original_europe_reference": 121369,
+      "original_europe_replayed": 121369,
+      "missing_original_ids": 0,
+      "extra_original_ids": 0
+    },
+    {
+      "index": 5,
+      "rows": 33960,
+      "region_period_counts": {
+        "Europe": {
+          "original": 11119
+        },
+        "North_America": {
+          "original": 63
+        },
+        "East_Asia": {
+          "original": 43
+        },
+        "South_America": {
+          "original": 46
+        },
+        "Africa": {
+          "original": 15286
+        },
+        "Australasia": {
+          "original": 7403
+        }
+      },
+      "original_europe_reference": 11119,
+      "original_europe_replayed": 11119,
+      "missing_original_ids": 0,
+      "extra_original_ids": 0
+    },
+    {
+      "index": 6,
+      "rows": 332,
+      "region_period_counts": {
+        "Europe": {
+          "original": 332
+        },
+        "North_America": {
+          "original": 0
+        },
+        "East_Asia": {
+          "original": 0
+        },
+        "South_America": {
+          "original": 0
+        },
+        "Africa": {
+          "original": 0
+        },
+        "Australasia": {
+          "original": 0
+        }
+      },
+      "original_europe_reference": 332,
+      "original_europe_replayed": 332,
+      "missing_original_ids": 0,
+      "extra_original_ids": 0
+    },
+    {
+      "index": 7,
+      "rows": 10,
+      "region_period_counts": {
+        "Europe": {
+          "original": 10
+        },
+        "North_America": {
+          "original": 0
+        },
+        "East_Asia": {
+          "original": 0
+        },
+        "South_America": {
+          "original": 0
+        },
+        "Africa": {
+          "original": 0
+        },
+        "Australasia": {
+          "original": 0
+        }
+      },
+      "original_europe_reference": 10,
+      "original_europe_replayed": 10,
+      "missing_original_ids": 0,
+      "extra_original_ids": 0
+    }
+  ],
+  "duckdb_version": "2.0.1",
+  "raw_replay": {
+    "Europe": {
+      "expected": 219960,
+      "observed": 219960
+    },
+    "North_America": {
+      "expected": 5514,
+      "observed": 5514
+    },
+    "East_Asia": {
+      "expected": 389,
+      "observed": 389
+    }
+  },
+  "europe_original_id_replay": {
+    "missing": 0,
+    "extra": 0
+  },
+  "europe_flag_replay": {
+    "roost": 684,
+    "captive": 0
+  },
+  "sources": {
+    "gedi": {
+      "rh98": {
+        "bytes": 261049510,
+        "sha256": "d9e465438bac406febe2867702d1f1fb9e833d9fda1f037a230f07148107740d",
+        "granule": "G3256040399-ORNL_CLOUD",
+        "filename": "gedi_rh98_1000m.tif"
+      },
+      "rh50": {
+        "bytes": 282810304,
+        "sha256": "d6b6b587f7e67389e19a95fcb3aae1c0aeeb042a567f2da48901583e49c13de6",
+        "granule": "G3256040393-ORNL_CLOUD",
+        "filename": "gedi_rh50_1000m.tif"
+      }
+    }
+  },
+  "support_replay": {
+    "records": 42382,
+    "species": 58,
+    "species_cells": 11126,
+    "cells": 5263,
+    "providers": 8,
+    "blocks": 89,
+    "geographic_eligible_species": 26,
+    "eligible_multi_species_strata": 167,
+    "eligible_pair_groups": 9066,
+    "eligible_capped_pairs": 451449,
+    "species_support": [
+      {
+        "species": "austronomus australis",
+        "cells": 664,
+        "blocks_ge5": 19,
+        "pass": true
+      },
+      {
+        "species": "chaerephon jobensis",
+        "cells": 7,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "chalinolobus dwyeri",
+        "cells": 221,
+        "blocks_ge5": 6,
+        "pass": true
+      },
+      {
+        "species": "chalinolobus gouldii",
+        "cells": 857,
+        "blocks_ge5": 21,
+        "pass": true
+      },
+      {
+        "species": "chalinolobus morio",
+        "cells": 502,
+        "blocks_ge5": 14,
+        "pass": true
+      },
+      {
+        "species": "chalinolobus nigrogriseus",
+        "cells": 7,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "chalinolobus picatus",
+        "cells": 34,
+        "blocks_ge5": 2,
+        "pass": false
+      },
+      {
+        "species": "chalinolobus tuberculatus",
+        "cells": 16,
+        "blocks_ge5": 1,
+        "pass": false
+      },
+      {
+        "species": "falsistrellus tasmaniensis",
+        "cells": 163,
+        "blocks_ge5": 9,
+        "pass": true
+      },
+      {
+        "species": "hipposideros ater",
+        "cells": 1,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "hipposideros diadema",
+        "cells": 5,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "macroderma gigas",
+        "cells": 2,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "macroglossus minimus",
+        "cells": 1,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "micronomus norfolkensis",
+        "cells": 175,
+        "blocks_ge5": 7,
+        "pass": true
+      },
+      {
+        "species": "miniopterus australis",
+        "cells": 302,
+        "blocks_ge5": 7,
+        "pass": true
+      },
+      {
+        "species": "miniopterus orianae",
+        "cells": 440,
+        "blocks_ge5": 12,
+        "pass": true
+      },
+      {
+        "species": "myotis macropus",
+        "cells": 197,
+        "blocks_ge5": 9,
+        "pass": true
+      },
+      {
+        "species": "mystacina tuberculata",
+        "cells": 2,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "nyctimene robinsoni",
+        "cells": 14,
+        "blocks_ge5": 2,
+        "pass": false
+      },
+      {
+        "species": "nyctophilus arnhemensis",
+        "cells": 2,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "nyctophilus bifax",
+        "cells": 69,
+        "blocks_ge5": 3,
+        "pass": false
+      },
+      {
+        "species": "nyctophilus corbeni",
+        "cells": 48,
+        "blocks_ge5": 2,
+        "pass": false
+      },
+      {
+        "species": "nyctophilus geoffroyi",
+        "cells": 610,
+        "blocks_ge5": 15,
+        "pass": true
+      },
+      {
+        "species": "nyctophilus gouldi",
+        "cells": 371,
+        "blocks_ge5": 11,
+        "pass": true
+      },
+      {
+        "species": "nyctophilus walkeri",
+        "cells": 4,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "ozimops cobourgianus",
+        "cells": 3,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "ozimops lumsdenae",
+        "cells": 9,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "ozimops petersi",
+        "cells": 67,
+        "blocks_ge5": 1,
+        "pass": false
+      },
+      {
+        "species": "ozimops planiceps",
+        "cells": 213,
+        "blocks_ge5": 9,
+        "pass": true
+      },
+      {
+        "species": "ozimops ridei",
+        "cells": 321,
+        "blocks_ge5": 10,
+        "pass": true
+      },
+      {
+        "species": "phoniscus papuensis",
+        "cells": 26,
+        "blocks_ge5": 3,
+        "pass": false
+      },
+      {
+        "species": "pipistrellus adamsi",
+        "cells": 3,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "pipistrellus westralis",
+        "cells": 3,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "pteropus alecto",
+        "cells": 580,
+        "blocks_ge5": 9,
+        "pass": true
+      },
+      {
+        "species": "pteropus conspicillatus",
+        "cells": 32,
+        "blocks_ge5": 1,
+        "pass": false
+      },
+      {
+        "species": "pteropus poliocephalus",
+        "cells": 2515,
+        "blocks_ge5": 22,
+        "pass": true
+      },
+      {
+        "species": "pteropus scapulatus",
+        "cells": 139,
+        "blocks_ge5": 9,
+        "pass": true
+      },
+      {
+        "species": "pteropus tonganus",
+        "cells": 2,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "rhinolophus megaphyllus",
+        "cells": 285,
+        "blocks_ge5": 10,
+        "pass": true
+      },
+      {
+        "species": "rhinonicteris aurantia",
+        "cells": 3,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "saccolaimus flaviventris",
+        "cells": 144,
+        "blocks_ge5": 6,
+        "pass": true
+      },
+      {
+        "species": "saccolaimus saccolaimus",
+        "cells": 3,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "scoteanax rueppellii",
+        "cells": 159,
+        "blocks_ge5": 9,
+        "pass": true
+      },
+      {
+        "species": "scotorepens balstoni",
+        "cells": 134,
+        "blocks_ge5": 4,
+        "pass": true
+      },
+      {
+        "species": "scotorepens greyii",
+        "cells": 112,
+        "blocks_ge5": 6,
+        "pass": true
+      },
+      {
+        "species": "scotorepens orion",
+        "cells": 234,
+        "blocks_ge5": 10,
+        "pass": true
+      },
+      {
+        "species": "syconycteris australis",
+        "cells": 13,
+        "blocks_ge5": 1,
+        "pass": false
+      },
+      {
+        "species": "taphozous georgianus",
+        "cells": 5,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "taphozous kapalgensis",
+        "cells": 3,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "taphozous troughtoni",
+        "cells": 2,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "vespadelus baverstocki",
+        "cells": 5,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "vespadelus caurinus",
+        "cells": 4,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "vespadelus darlingtoni",
+        "cells": 275,
+        "blocks_ge5": 12,
+        "pass": true
+      },
+      {
+        "species": "vespadelus finlaysoni",
+        "cells": 3,
+        "blocks_ge5": 0,
+        "pass": false
+      },
+      {
+        "species": "vespadelus pumilus",
+        "cells": 222,
+        "blocks_ge5": 7,
+        "pass": true
+      },
+      {
+        "species": "vespadelus regulus",
+        "cells": 173,
+        "blocks_ge5": 8,
+        "pass": true
+      },
+      {
+        "species": "vespadelus troughtoni",
+        "cells": 81,
+        "blocks_ge5": 3,
+        "pass": false
+      },
+      {
+        "species": "vespadelus vulturnus",
+        "cells": 639,
+        "blocks_ge5": 15,
+        "pass": true
+      }
+    ],
+    "max_provider_record_share": 0.6378415365013449,
+    "max_provider_species_cell_share": 0.8337351549245469
+  },
+  "window_pixel_visits": {
+    "common_finite": 28030,
+    "invalid_physical": 5284,
+    "accepted": 22746
+  },
+  "trait_source": {
+    "artifact": 15069663941,
+    "zip_sha256": "fa45d435204439bd4600143540bc6960e0b814405cec938c3275c19ebbd2fb09",
+    "member_sha256": "99a19c169e18a0bafa4a518b7f844b56d2fe846cac13d5c035f4eae562a74c7b",
+    "species": 280
+  },
+  "trait_matches": [
+    {
+      "species": "austronomus australis",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "chalinolobus dwyeri",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "chalinolobus gouldii",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "chalinolobus morio",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "falsistrellus tasmaniensis",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "micronomus norfolkensis",
+      "complete_physical_wing": false
+    },
+    {
+      "species": "miniopterus australis",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "miniopterus orianae",
+      "complete_physical_wing": false
+    },
+    {
+      "species": "myotis macropus",
+      "complete_physical_wing": false
+    },
+    {
+      "species": "nyctophilus geoffroyi",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "nyctophilus gouldi",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "ozimops planiceps",
+      "complete_physical_wing": false
+    },
+    {
+      "species": "ozimops ridei",
+      "complete_physical_wing": false
+    },
+    {
+      "species": "pteropus alecto",
+      "complete_physical_wing": false
+    },
+    {
+      "species": "pteropus poliocephalus",
+      "complete_physical_wing": false
+    },
+    {
+      "species": "pteropus scapulatus",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "rhinolophus megaphyllus",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "saccolaimus flaviventris",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "scoteanax rueppellii",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "scotorepens balstoni",
+      "complete_physical_wing": false
+    },
+    {
+      "species": "scotorepens greyii",
+      "complete_physical_wing": false
+    },
+    {
+      "species": "scotorepens orion",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "vespadelus darlingtoni",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "vespadelus pumilus",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "vespadelus regulus",
+      "complete_physical_wing": true
+    },
+    {
+      "species": "vespadelus vulturnus",
+      "complete_physical_wing": true
+    }
+  ],
+  "geographic_species": 26,
+  "matched_physical_species": 17,
+  "cohorts": {
+    "all_geographic": {
+      "roster": 26,
+      "records": 41534,
+      "cells": 5134,
+      "groups": 9066,
+      "pairs": 451449,
+      "participating_species": 26,
+      "participating_blocks": 45,
+      "participating_providers": 5,
+      "largest_provider_deletion": {
+        "records": 15059,
+        "species": 17,
+        "species_cells": 1706,
+        "cells": 1443,
+        "providers": 7,
+        "blocks": 66,
+        "geographic_eligible_species": 5,
+        "eligible_multi_species_strata": 70,
+        "eligible_pair_groups": 159,
+        "eligible_capped_pairs": 2317,
+        "species_support": [
+          {
+            "species": "austronomus australis",
+            "cells": 83,
+            "blocks_ge5": 7,
+            "pass": true
+          },
+          {
+            "species": "chalinolobus gouldii",
+            "cells": 82,
+            "blocks_ge5": 6,
+            "pass": true
+          },
+          {
+            "species": "chalinolobus morio",
+            "cells": 28,
+            "blocks_ge5": 2,
+            "pass": false
+          },
+          {
+            "species": "falsistrellus tasmaniensis",
+            "cells": 4,
+            "blocks_ge5": 0,
+            "pass": false
+          },
+          {
+            "species": "miniopterus orianae",
+            "cells": 7,
+            "blocks_ge5": 0,
+            "pass": false
+          },
+          {
+            "species": "myotis macropus",
+            "cells": 12,
+            "blocks_ge5": 1,
+            "pass": false
+          },
+          {
+            "species": "nyctophilus geoffroyi",
+            "cells": 71,
+            "blocks_ge5": 4,
+            "pass": true
+          },
+          {
+            "species": "nyctophilus gouldi",
+            "cells": 10,
+            "blocks_ge5": 0,
+            "pass": false
+          },
+          {
+            "species": "ozimops planiceps",
+            "cells": 39,
+            "blocks_ge5": 3,
+            "pass": false
+          },
+          {
+            "species": "pteropus alecto",
+            "cells": 129,
+            "blocks_ge5": 8,
+            "pass": true
+          },
+          {
+            "species": "pteropus poliocephalus",
+            "cells": 1091,
+            "blocks_ge5": 17,
+            "pass": true
+          },
+          {
+            "species": "pteropus scapulatus",
+            "cells": 53,
+            "blocks_ge5": 2,
+            "pass": false
+          },
+          {
+            "species": "rhinolophus megaphyllus",
+            "cells": 17,
+            "blocks_ge5": 1,
+            "pass": false
+          },
+          {
+            "species": "saccolaimus flaviventris",
+            "cells": 9,
+            "blocks_ge5": 0,
+            "pass": false
+          },
+          {
+            "species": "vespadelus darlingtoni",
+            "cells": 26,
+            "blocks_ge5": 2,
+            "pass": false
+          },
+          {
+            "species": "vespadelus regulus",
+            "cells": 12,
+            "blocks_ge5": 0,
+            "pass": false
+          },
+          {
+            "species": "vespadelus vulturnus",
+            "cells": 33,
+            "blocks_ge5": 3,
+            "pass": false
+          }
+        ],
+        "max_provider_record_share": 0.9089580981472873,
+        "max_provider_species_cell_share": 0.6124346310284718
+      },
+      "provider_support": [
+        {
+          "provider": "P01",
+          "largest_by_incidence": false,
+          "records": 1,
+          "species_cell_incidences": 1,
+          "species": 1,
+          "cells": 1,
+          "blocks": 1,
+          "pair_groups": 0,
+          "capped_pairs": 0,
+          "pair_participating_species": 0,
+          "metadata": {
+            "acoustic": 0,
+            "capture": 0,
+            "eventid_present": 0,
+            "samplingprotocol_present": 0
+          }
+        },
+        {
+          "provider": "P02",
+          "largest_by_incidence": false,
+          "records": 13688,
+          "species_cell_incidences": 1054,
+          "species": 11,
+          "cells": 923,
+          "blocks": 9,
+          "pair_groups": 121,
+          "capped_pairs": 3508,
+          "pair_participating_species": 11,
+          "metadata": {
+            "acoustic": 215,
+            "capture": 38,
+            "eventid_present": 13688,
+            "samplingprotocol_present": 13688
+          }
+        },
+        {
+          "provider": "P03",
+          "largest_by_incidence": false,
+          "records": 1008,
+          "species_cell_incidences": 461,
+          "species": 15,
+          "cells": 410,
+          "blocks": 61,
+          "pair_groups": 194,
+          "capped_pairs": 1638,
+          "pair_participating_species": 14,
+          "metadata": {
+            "acoustic": 7,
+            "capture": 2,
+            "eventid_present": 0,
+            "samplingprotocol_present": 0
+          }
+        },
+        {
+          "provider": "P04",
+          "largest_by_incidence": false,
+          "records": 107,
+          "species_cell_incidences": 25,
+          "species": 6,
+          "cells": 18,
+          "blocks": 7,
+          "pair_groups": 9,
+          "capped_pairs": 26,
+          "pair_participating_species": 6,
+          "metadata": {
+            "acoustic": 38,
+            "capture": 0,
+            "eventid_present": 0,
+            "samplingprotocol_present": 107
+          }
+        },
+        {
+          "provider": "P05",
+          "largest_by_incidence": false,
+          "records": 2,
+          "species_cell_incidences": 2,
+          "species": 1,
+          "cells": 2,
+          "blocks": 2,
+          "pair_groups": 0,
+          "capped_pairs": 0,
+          "pair_participating_species": 0,
+          "metadata": {
+            "acoustic": 0,
+            "capture": 0,
+            "eventid_present": 0,
+            "samplingprotocol_present": 0
+          }
+        },
+        {
+          "provider": "P06",
+          "largest_by_incidence": false,
+          "records": 6,
+          "species_cell_incidences": 4,
+          "species": 3,
+          "cells": 3,
+          "blocks": 3,
+          "pair_groups": 0,
+          "capped_pairs": 0,
+          "pair_participating_species": 0,
+          "metadata": {
+            "acoustic": 0,
+            "capture": 0,
+            "eventid_present": 0,
+            "samplingprotocol_present": 0
+          }
+        },
+        {
+          "provider": "P07",
+          "largest_by_incidence": true,
+          "records": 26475,
+          "species_cell_incidences": 8998,
+          "species": 26,
+          "cells": 3747,
+          "blocks": 25,
+          "pair_groups": 8512,
+          "capped_pairs": 445039,
+          "pair_participating_species": 26,
+          "metadata": {
+            "acoustic": 3692,
+            "capture": 3214,
+            "eventid_present": 3833,
+            "samplingprotocol_present": 3833
+          }
+        },
+        {
+          "provider": "P08",
+          "largest_by_incidence": false,
+          "records": 247,
+          "species_cell_incidences": 174,
+          "species": 13,
+          "cells": 101,
+          "blocks": 7,
+          "pair_groups": 230,
+          "capped_pairs": 1238,
+          "pair_participating_species": 13,
+          "metadata": {
+            "acoustic": 50,
+            "capture": 0,
+            "eventid_present": 0,
+            "samplingprotocol_present": 247
+          }
+        }
+      ],
+      "species_seen_in_multiple_providers": 17,
+      "pair_labels_in_multiple_providers": 105,
+      "possible_species_pairs": 325,
+      "observed_pair_labels": 325,
+      "max_provider_record_share": 0.6374295757692493,
+      "max_provider_incidence_share": 0.8394439779830208,
+      "max_provider_capped_pair_share": 0.9858012754486111,
+      "splits": {
+        "spatial": {
+          "folds": [
+            {
+              "fold": "B1",
+              "train_pairs": 346061,
+              "test_pairs": 105388,
+              "train_blocks": 36,
+              "test_blocks": 9,
+              "train_species": 26,
+              "test_species": 26,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "B2",
+              "train_pairs": 397586,
+              "test_pairs": 53863,
+              "train_blocks": 38,
+              "test_blocks": 7,
+              "train_species": 26,
+              "test_species": 26,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "B3",
+              "train_pairs": 285356,
+              "test_pairs": 166093,
+              "train_blocks": 36,
+              "test_blocks": 9,
+              "train_species": 26,
+              "test_species": 26,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "B4",
+              "train_pairs": 364978,
+              "test_pairs": 86471,
+              "train_blocks": 36,
+              "test_blocks": 9,
+              "train_species": 26,
+              "test_species": 26,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "B5",
+              "train_pairs": 411815,
+              "test_pairs": 39634,
+              "train_blocks": 34,
+              "test_blocks": 11,
+              "train_species": 26,
+              "test_species": 26,
+              "untrained_test_species": 0,
+              "admitted": true
+            }
+          ],
+          "admitted_folds": 5,
+          "total_folds": 5,
+          "eligible_pairs": 451449,
+          "coverage": 1,
+          "eligible_providers": 5,
+          "eligible_blocks": 45,
+          "eligible_species": 26
+        },
+        "provider": {
+          "folds": [
+            {
+              "fold": "P01",
+              "train_pairs": 451449,
+              "test_pairs": 0,
+              "train_blocks": 45,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P02",
+              "train_pairs": 447941,
+              "test_pairs": 3508,
+              "train_blocks": 41,
+              "test_blocks": 5,
+              "train_species": 26,
+              "test_species": 11,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "P03",
+              "train_pairs": 449811,
+              "test_pairs": 1638,
+              "train_blocks": 32,
+              "test_blocks": 27,
+              "train_species": 26,
+              "test_species": 14,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "P04",
+              "train_pairs": 451423,
+              "test_pairs": 26,
+              "train_blocks": 43,
+              "test_blocks": 3,
+              "train_species": 26,
+              "test_species": 6,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "P05",
+              "train_pairs": 451449,
+              "test_pairs": 0,
+              "train_blocks": 45,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P06",
+              "train_pairs": 451449,
+              "test_pairs": 0,
+              "train_blocks": 45,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P07",
+              "train_pairs": 6410,
+              "test_pairs": 445039,
+              "train_blocks": 33,
+              "test_blocks": 20,
+              "train_species": 17,
+              "test_species": 26,
+              "untrained_test_species": 9,
+              "admitted": false
+            },
+            {
+              "fold": "P08",
+              "train_pairs": 450211,
+              "test_pairs": 1238,
+              "train_blocks": 45,
+              "test_blocks": 5,
+              "train_species": 26,
+              "test_species": 13,
+              "untrained_test_species": 0,
+              "admitted": true
+            }
+          ],
+          "admitted_folds": 4,
+          "total_folds": 8,
+          "eligible_pairs": 6410,
+          "coverage": 0.014198724551388972,
+          "eligible_providers": 4,
+          "eligible_blocks": 33,
+          "eligible_species": 17
+        },
+        "strict": {
+          "folds": [
+            {
+              "fold": "P01_B1",
+              "train_pairs": 346061,
+              "test_pairs": 0,
+              "train_blocks": 36,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P01_B2",
+              "train_pairs": 397586,
+              "test_pairs": 0,
+              "train_blocks": 38,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P01_B3",
+              "train_pairs": 285356,
+              "test_pairs": 0,
+              "train_blocks": 36,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P01_B4",
+              "train_pairs": 364978,
+              "test_pairs": 0,
+              "train_blocks": 36,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P01_B5",
+              "train_pairs": 411815,
+              "test_pairs": 0,
+              "train_blocks": 34,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P02_B1",
+              "train_pairs": 342758,
+              "test_pairs": 205,
+              "train_blocks": 33,
+              "test_blocks": 1,
+              "train_species": 26,
+              "test_species": 5,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P02_B2",
+              "train_pairs": 396063,
+              "test_pairs": 1985,
+              "train_blocks": 34,
+              "test_blocks": 1,
+              "train_species": 26,
+              "test_species": 9,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P02_B3",
+              "train_pairs": 281887,
+              "test_pairs": 39,
+              "train_blocks": 33,
+              "test_blocks": 1,
+              "train_species": 26,
+              "test_species": 7,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P02_B4",
+              "train_pairs": 362245,
+              "test_pairs": 775,
+              "train_blocks": 33,
+              "test_blocks": 1,
+              "train_species": 26,
+              "test_species": 8,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P02_B5",
+              "train_pairs": 408811,
+              "test_pairs": 504,
+              "train_blocks": 31,
+              "test_blocks": 1,
+              "train_species": 26,
+              "test_species": 5,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P03_B1",
+              "train_pairs": 345570,
+              "test_pairs": 1147,
+              "train_blocks": 25,
+              "test_blocks": 5,
+              "train_species": 26,
+              "test_species": 12,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "P03_B2",
+              "train_pairs": 396003,
+              "test_pairs": 55,
+              "train_blocks": 26,
+              "test_blocks": 6,
+              "train_species": 26,
+              "test_species": 7,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "P03_B3",
+              "train_pairs": 284033,
+              "test_pairs": 315,
+              "train_blocks": 26,
+              "test_blocks": 6,
+              "train_species": 26,
+              "test_species": 9,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "P03_B4",
+              "train_pairs": 363439,
+              "test_pairs": 99,
+              "train_blocks": 25,
+              "test_blocks": 5,
+              "train_species": 26,
+              "test_species": 8,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "P03_B5",
+              "train_pairs": 410199,
+              "test_pairs": 22,
+              "train_blocks": 26,
+              "test_blocks": 5,
+              "train_species": 26,
+              "test_species": 8,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "P04_B1",
+              "train_pairs": 346037,
+              "test_pairs": 2,
+              "train_blocks": 35,
+              "test_blocks": 1,
+              "train_species": 26,
+              "test_species": 4,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P04_B2",
+              "train_pairs": 397582,
+              "test_pairs": 22,
+              "train_blocks": 36,
+              "test_blocks": 1,
+              "train_species": 26,
+              "test_species": 4,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P04_B3",
+              "train_pairs": 285332,
+              "test_pairs": 2,
+              "train_blocks": 35,
+              "test_blocks": 1,
+              "train_species": 26,
+              "test_species": 2,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P04_B4",
+              "train_pairs": 364952,
+              "test_pairs": 0,
+              "train_blocks": 34,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P04_B5",
+              "train_pairs": 411789,
+              "test_pairs": 0,
+              "train_blocks": 32,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P05_B1",
+              "train_pairs": 346061,
+              "test_pairs": 0,
+              "train_blocks": 36,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P05_B2",
+              "train_pairs": 397586,
+              "test_pairs": 0,
+              "train_blocks": 38,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P05_B3",
+              "train_pairs": 285356,
+              "test_pairs": 0,
+              "train_blocks": 36,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P05_B4",
+              "train_pairs": 364978,
+              "test_pairs": 0,
+              "train_blocks": 36,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P05_B5",
+              "train_pairs": 411815,
+              "test_pairs": 0,
+              "train_blocks": 34,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P06_B1",
+              "train_pairs": 346061,
+              "test_pairs": 0,
+              "train_blocks": 36,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P06_B2",
+              "train_pairs": 397586,
+              "test_pairs": 0,
+              "train_blocks": 38,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P06_B3",
+              "train_pairs": 285356,
+              "test_pairs": 0,
+              "train_blocks": 36,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P06_B4",
+              "train_pairs": 364978,
+              "test_pairs": 0,
+              "train_blocks": 36,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P06_B5",
+              "train_pairs": 411815,
+              "test_pairs": 0,
+              "train_blocks": 34,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P07_B1",
+              "train_pairs": 4551,
+              "test_pairs": 103529,
+              "train_blocks": 26,
+              "test_blocks": 4,
+              "train_species": 17,
+              "test_species": 26,
+              "untrained_test_species": 9,
+              "admitted": false
+            },
+            {
+              "fold": "P07_B2",
+              "train_pairs": 4136,
+              "test_pairs": 51589,
+              "train_blocks": 27,
+              "test_blocks": 3,
+              "train_species": 17,
+              "test_species": 26,
+              "untrained_test_species": 9,
+              "admitted": false
+            },
+            {
+              "fold": "P07_B3",
+              "train_pairs": 6054,
+              "test_pairs": 165737,
+              "train_blocks": 25,
+              "test_blocks": 4,
+              "train_species": 17,
+              "test_species": 26,
+              "untrained_test_species": 9,
+              "admitted": false
+            },
+            {
+              "fold": "P07_B4",
+              "train_pairs": 5015,
+              "test_pairs": 85076,
+              "train_blocks": 27,
+              "test_blocks": 4,
+              "train_species": 17,
+              "test_species": 26,
+              "untrained_test_species": 9,
+              "admitted": false
+            },
+            {
+              "fold": "P07_B5",
+              "train_pairs": 5884,
+              "test_pairs": 39108,
+              "train_blocks": 27,
+              "test_blocks": 5,
+              "train_species": 17,
+              "test_species": 26,
+              "untrained_test_species": 9,
+              "admitted": false
+            },
+            {
+              "fold": "P08_B1",
+              "train_pairs": 345328,
+              "test_pairs": 505,
+              "train_blocks": 36,
+              "test_blocks": 1,
+              "train_species": 26,
+              "test_species": 11,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P08_B2",
+              "train_pairs": 396560,
+              "test_pairs": 212,
+              "train_blocks": 38,
+              "test_blocks": 2,
+              "train_species": 26,
+              "test_species": 9,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P08_B3",
+              "train_pairs": 284118,
+              "test_pairs": 0,
+              "train_blocks": 36,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P08_B4",
+              "train_pairs": 364261,
+              "test_pairs": 521,
+              "train_blocks": 36,
+              "test_blocks": 2,
+              "train_species": 26,
+              "test_species": 13,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P08_B5",
+              "train_pairs": 410577,
+              "test_pairs": 0,
+              "train_blocks": 34,
+              "test_blocks": 0,
+              "train_species": 26,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            }
+          ],
+          "admitted_folds": 5,
+          "total_folds": 40,
+          "eligible_pairs": 1638,
+          "coverage": 0.003628316819840115,
+          "eligible_providers": 1,
+          "eligible_blocks": 27,
+          "eligible_species": 14
+        }
+      },
+      "exploratory_gate": false
+    },
+    "physical_wing": {
+      "roster": 17,
+      "records": 17916,
+      "cells": 2472,
+      "groups": 4181,
+      "pairs": 209075,
+      "participating_species": 17,
+      "participating_blocks": 37,
+      "participating_providers": 5,
+      "largest_provider_deletion": {
+        "records": 629,
+        "species": 12,
+        "species_cells": 428,
+        "cells": 274,
+        "providers": 5,
+        "blocks": 56,
+        "geographic_eligible_species": 3,
+        "eligible_multi_species_strata": 24,
+        "eligible_pair_groups": 50,
+        "eligible_capped_pairs": 752,
+        "species_support": [
+          {
+            "species": "austronomus australis",
+            "cells": 83,
+            "blocks_ge5": 7,
+            "pass": true
+          },
+          {
+            "species": "chalinolobus gouldii",
+            "cells": 82,
+            "blocks_ge5": 6,
+            "pass": true
+          },
+          {
+            "species": "chalinolobus morio",
+            "cells": 28,
+            "blocks_ge5": 2,
+            "pass": false
+          },
+          {
+            "species": "falsistrellus tasmaniensis",
+            "cells": 4,
+            "blocks_ge5": 0,
+            "pass": false
+          },
+          {
+            "species": "nyctophilus geoffroyi",
+            "cells": 71,
+            "blocks_ge5": 4,
+            "pass": true
+          },
+          {
+            "species": "nyctophilus gouldi",
+            "cells": 10,
+            "blocks_ge5": 0,
+            "pass": false
+          },
+          {
+            "species": "pteropus scapulatus",
+            "cells": 53,
+            "blocks_ge5": 2,
+            "pass": false
+          },
+          {
+            "species": "rhinolophus megaphyllus",
+            "cells": 17,
+            "blocks_ge5": 1,
+            "pass": false
+          },
+          {
+            "species": "saccolaimus flaviventris",
+            "cells": 9,
+            "blocks_ge5": 0,
+            "pass": false
+          },
+          {
+            "species": "vespadelus darlingtoni",
+            "cells": 26,
+            "blocks_ge5": 2,
+            "pass": false
+          },
+          {
+            "species": "vespadelus regulus",
+            "cells": 12,
+            "blocks_ge5": 0,
+            "pass": false
+          },
+          {
+            "species": "vespadelus vulturnus",
+            "cells": 33,
+            "blocks_ge5": 3,
+            "pass": false
+          }
+        ],
+        "max_provider_record_share": 0.3338632750397456,
+        "max_provider_species_cell_share": 0.3488372093023256
+      },
+      "provider_support": [
+        {
+          "provider": "P01",
+          "largest_by_incidence": false,
+          "records": 210,
+          "species_cell_incidences": 138,
+          "species": 9,
+          "cells": 48,
+          "blocks": 7,
+          "pair_groups": 71,
+          "capped_pairs": 1393,
+          "pair_participating_species": 9,
+          "metadata": {
+            "acoustic": 169,
+            "capture": 32,
+            "eventid_present": 210,
+            "samplingprotocol_present": 210
+          }
+        },
+        {
+          "provider": "P02",
+          "largest_by_incidence": false,
+          "records": 188,
+          "species_cell_incidences": 150,
+          "species": 11,
+          "cells": 142,
+          "blocks": 48,
+          "pair_groups": 56,
+          "capped_pairs": 98,
+          "pair_participating_species": 11,
+          "metadata": {
+            "acoustic": 7,
+            "capture": 2,
+            "eventid_present": 0,
+            "samplingprotocol_present": 0
+          }
+        },
+        {
+          "provider": "P03",
+          "largest_by_incidence": false,
+          "records": 56,
+          "species_cell_incidences": 15,
+          "species": 3,
+          "cells": 14,
+          "blocks": 6,
+          "pair_groups": 1,
+          "capped_pairs": 1,
+          "pair_participating_species": 2,
+          "metadata": {
+            "acoustic": 14,
+            "capture": 0,
+            "eventid_present": 0,
+            "samplingprotocol_present": 56
+          }
+        },
+        {
+          "provider": "P04",
+          "largest_by_incidence": false,
+          "records": 2,
+          "species_cell_incidences": 1,
+          "species": 1,
+          "cells": 1,
+          "blocks": 1,
+          "pair_groups": 0,
+          "capped_pairs": 0,
+          "pair_participating_species": 0,
+          "metadata": {
+            "acoustic": 0,
+            "capture": 0,
+            "eventid_present": 0,
+            "samplingprotocol_present": 0
+          }
+        },
+        {
+          "provider": "P05",
+          "largest_by_incidence": true,
+          "records": 17287,
+          "species_cell_incidences": 5537,
+          "species": 17,
+          "cells": 2204,
+          "blocks": 25,
+          "pair_groups": 3943,
+          "capped_pairs": 207019,
+          "pair_participating_species": 17,
+          "metadata": {
+            "acoustic": 3057,
+            "capture": 1868,
+            "eventid_present": 3165,
+            "samplingprotocol_present": 3165
+          }
+        },
+        {
+          "provider": "P06",
+          "largest_by_incidence": false,
+          "records": 173,
+          "species_cell_incidences": 126,
+          "species": 9,
+          "cells": 71,
+          "blocks": 6,
+          "pair_groups": 110,
+          "capped_pairs": 564,
+          "pair_participating_species": 9,
+          "metadata": {
+            "acoustic": 39,
+            "capture": 0,
+            "eventid_present": 0,
+            "samplingprotocol_present": 173
+          }
+        }
+      ],
+      "species_seen_in_multiple_providers": 12,
+      "pair_labels_in_multiple_providers": 48,
+      "possible_species_pairs": 136,
+      "observed_pair_labels": 136,
+      "max_provider_record_share": 0.964891716901094,
+      "max_provider_incidence_share": 0.9279369867605162,
+      "max_provider_capped_pair_share": 0.9901662082984575,
+      "splits": {
+        "spatial": {
+          "folds": [
+            {
+              "fold": "B1",
+              "train_pairs": 206040,
+              "test_pairs": 3035,
+              "train_blocks": 30,
+              "test_blocks": 7,
+              "train_species": 17,
+              "test_species": 15,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "B2",
+              "train_pairs": 157791,
+              "test_pairs": 51284,
+              "train_blocks": 30,
+              "test_blocks": 7,
+              "train_species": 17,
+              "test_species": 17,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "B3",
+              "train_pairs": 202486,
+              "test_pairs": 6589,
+              "train_blocks": 32,
+              "test_blocks": 5,
+              "train_species": 17,
+              "test_species": 17,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "B4",
+              "train_pairs": 143217,
+              "test_pairs": 65858,
+              "train_blocks": 29,
+              "test_blocks": 8,
+              "train_species": 17,
+              "test_species": 17,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "B5",
+              "train_pairs": 126766,
+              "test_pairs": 82309,
+              "train_blocks": 27,
+              "test_blocks": 10,
+              "train_species": 17,
+              "test_species": 17,
+              "untrained_test_species": 0,
+              "admitted": true
+            }
+          ],
+          "admitted_folds": 5,
+          "total_folds": 5,
+          "eligible_pairs": 209075,
+          "coverage": 1,
+          "eligible_providers": 5,
+          "eligible_blocks": 37,
+          "eligible_species": 17
+        },
+        "provider": {
+          "folds": [
+            {
+              "fold": "P01",
+              "train_pairs": 207682,
+              "test_pairs": 1393,
+              "train_blocks": 32,
+              "test_blocks": 5,
+              "train_species": 17,
+              "test_species": 9,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "P02",
+              "train_pairs": 208977,
+              "test_pairs": 98,
+              "train_blocks": 30,
+              "test_blocks": 13,
+              "train_species": 17,
+              "test_species": 11,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "P03",
+              "train_pairs": 209074,
+              "test_pairs": 1,
+              "train_blocks": 36,
+              "test_blocks": 1,
+              "train_species": 17,
+              "test_species": 2,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P04",
+              "train_pairs": 209075,
+              "test_pairs": 0,
+              "train_blocks": 37,
+              "test_blocks": 0,
+              "train_species": 17,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P05",
+              "train_pairs": 2056,
+              "test_pairs": 207019,
+              "train_blocks": 21,
+              "test_blocks": 20,
+              "train_species": 12,
+              "test_species": 17,
+              "untrained_test_species": 5,
+              "admitted": false
+            },
+            {
+              "fold": "P06",
+              "train_pairs": 208511,
+              "test_pairs": 564,
+              "train_blocks": 35,
+              "test_blocks": 4,
+              "train_species": 17,
+              "test_species": 9,
+              "untrained_test_species": 0,
+              "admitted": true
+            }
+          ],
+          "admitted_folds": 3,
+          "total_folds": 6,
+          "eligible_pairs": 2055,
+          "coverage": 0.009829008728925026,
+          "eligible_providers": 3,
+          "eligible_blocks": 20,
+          "eligible_species": 12
+        },
+        "strict": {
+          "folds": [
+            {
+              "fold": "P01_B1",
+              "train_pairs": 205062,
+              "test_pairs": 415,
+              "train_blocks": 27,
+              "test_blocks": 2,
+              "train_species": 17,
+              "test_species": 8,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P01_B2",
+              "train_pairs": 157331,
+              "test_pairs": 933,
+              "train_blocks": 26,
+              "test_blocks": 1,
+              "train_species": 17,
+              "test_species": 7,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P01_B3",
+              "train_pairs": 201093,
+              "test_pairs": 0,
+              "train_blocks": 27,
+              "test_blocks": 0,
+              "train_species": 17,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P01_B4",
+              "train_pairs": 141853,
+              "test_pairs": 29,
+              "train_blocks": 25,
+              "test_blocks": 1,
+              "train_species": 17,
+              "test_species": 4,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P01_B5",
+              "train_pairs": 125389,
+              "test_pairs": 16,
+              "train_blocks": 23,
+              "test_blocks": 1,
+              "train_species": 17,
+              "test_species": 5,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P02_B1",
+              "train_pairs": 205978,
+              "test_pairs": 36,
+              "train_blocks": 23,
+              "test_blocks": 2,
+              "train_species": 17,
+              "test_species": 5,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P02_B2",
+              "train_pairs": 157697,
+              "test_pairs": 4,
+              "train_blocks": 25,
+              "test_blocks": 3,
+              "train_species": 17,
+              "test_species": 5,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P02_B3",
+              "train_pairs": 202389,
+              "test_pairs": 1,
+              "train_blocks": 26,
+              "test_blocks": 1,
+              "train_species": 17,
+              "test_species": 2,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P02_B4",
+              "train_pairs": 143151,
+              "test_pairs": 32,
+              "train_blocks": 24,
+              "test_blocks": 3,
+              "train_species": 17,
+              "test_species": 8,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "P02_B5",
+              "train_pairs": 126693,
+              "test_pairs": 25,
+              "train_blocks": 22,
+              "test_blocks": 4,
+              "train_species": 17,
+              "test_species": 7,
+              "untrained_test_species": 0,
+              "admitted": true
+            },
+            {
+              "fold": "P03_B1",
+              "train_pairs": 206039,
+              "test_pairs": 0,
+              "train_blocks": 29,
+              "test_blocks": 0,
+              "train_species": 17,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P03_B2",
+              "train_pairs": 157790,
+              "test_pairs": 0,
+              "train_blocks": 29,
+              "test_blocks": 0,
+              "train_species": 17,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P03_B3",
+              "train_pairs": 202485,
+              "test_pairs": 0,
+              "train_blocks": 31,
+              "test_blocks": 0,
+              "train_species": 17,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P03_B4",
+              "train_pairs": 143216,
+              "test_pairs": 0,
+              "train_blocks": 28,
+              "test_blocks": 0,
+              "train_species": 17,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P03_B5",
+              "train_pairs": 126766,
+              "test_pairs": 1,
+              "train_blocks": 27,
+              "test_blocks": 1,
+              "train_species": 17,
+              "test_species": 2,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P04_B1",
+              "train_pairs": 206040,
+              "test_pairs": 0,
+              "train_blocks": 30,
+              "test_blocks": 0,
+              "train_species": 17,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P04_B2",
+              "train_pairs": 157791,
+              "test_pairs": 0,
+              "train_blocks": 30,
+              "test_blocks": 0,
+              "train_species": 17,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P04_B3",
+              "train_pairs": 202486,
+              "test_pairs": 0,
+              "train_blocks": 32,
+              "test_blocks": 0,
+              "train_species": 17,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P04_B4",
+              "train_pairs": 143217,
+              "test_pairs": 0,
+              "train_blocks": 29,
+              "test_blocks": 0,
+              "train_species": 17,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P04_B5",
+              "train_pairs": 126766,
+              "test_pairs": 0,
+              "train_blocks": 27,
+              "test_blocks": 0,
+              "train_species": 17,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P05_B1",
+              "train_pairs": 1158,
+              "test_pairs": 2137,
+              "train_blocks": 17,
+              "test_blocks": 3,
+              "train_species": 12,
+              "test_species": 15,
+              "untrained_test_species": 3,
+              "admitted": false
+            },
+            {
+              "fold": "P05_B2",
+              "train_pairs": 1119,
+              "test_pairs": 50347,
+              "train_blocks": 17,
+              "test_blocks": 4,
+              "train_species": 12,
+              "test_species": 17,
+              "untrained_test_species": 5,
+              "admitted": false
+            },
+            {
+              "fold": "P05_B3",
+              "train_pairs": 1950,
+              "test_pairs": 6483,
+              "train_blocks": 19,
+              "test_blocks": 3,
+              "train_species": 12,
+              "test_species": 17,
+              "untrained_test_species": 5,
+              "admitted": false
+            },
+            {
+              "fold": "P05_B4",
+              "train_pairs": 1983,
+              "test_pairs": 65785,
+              "train_blocks": 16,
+              "test_blocks": 4,
+              "train_species": 12,
+              "test_species": 17,
+              "untrained_test_species": 5,
+              "admitted": false
+            },
+            {
+              "fold": "P05_B5",
+              "train_pairs": 2014,
+              "test_pairs": 82267,
+              "train_blocks": 15,
+              "test_blocks": 6,
+              "train_species": 12,
+              "test_species": 17,
+              "untrained_test_species": 5,
+              "admitted": false
+            },
+            {
+              "fold": "P06_B1",
+              "train_pairs": 205923,
+              "test_pairs": 447,
+              "train_blocks": 28,
+              "test_blocks": 2,
+              "train_species": 17,
+              "test_species": 9,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P06_B2",
+              "train_pairs": 157227,
+              "test_pairs": 0,
+              "train_blocks": 28,
+              "test_blocks": 0,
+              "train_species": 17,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P06_B3",
+              "train_pairs": 202027,
+              "test_pairs": 105,
+              "train_blocks": 31,
+              "test_blocks": 1,
+              "train_species": 17,
+              "test_species": 6,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P06_B4",
+              "train_pairs": 142665,
+              "test_pairs": 12,
+              "train_blocks": 28,
+              "test_blocks": 1,
+              "train_species": 17,
+              "test_species": 5,
+              "untrained_test_species": 0,
+              "admitted": false
+            },
+            {
+              "fold": "P06_B5",
+              "train_pairs": 126202,
+              "test_pairs": 0,
+              "train_blocks": 25,
+              "test_blocks": 0,
+              "train_species": 17,
+              "test_species": 0,
+              "untrained_test_species": 0,
+              "admitted": false
+            }
+          ],
+          "admitted_folds": 2,
+          "total_folds": 30,
+          "eligible_pairs": 57,
+          "coverage": 0.0002726294391964606,
+          "eligible_providers": 1,
+          "eligible_blocks": 7,
+          "eligible_species": 9
+        }
+      },
+      "exploratory_gate": false
+    }
+  },
+  "physical_wing_geographic_gate": false,
+  "exploratory_source_transfer_gate": false,
+  "decision": "Physical wing coverage 17/26, original SDM and exploratory provider-transfer gate both fail. Largest provider contributes 98.58% all-geographic and 99.02% physical-wing capped pair counts. Strict admitted coverage 1638/451449 and 57/209075; no outcome fit. Do not tune gates, add dates or relax precision to rescue. Prioritize genuinely independent standardized survey data and separately audit provider lineage/overlap."
+}
