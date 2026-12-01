@@ -8,6 +8,7 @@ import pathlib
 import runpy
 import sys
 import numpy as np
+import pandas as pd
 from scipy.optimize import minimize
 
 ROOT = pathlib.Path("prior/prospective/gedi_trait_macro_sdm")
@@ -83,7 +84,8 @@ def main():
                   "grid_sha256":spatial_prior["grid"]["output_sha256"]})
     save()
     # Same support; no additional complete-case selection permitted.
-    ct, v, K = old["ct"], old["v"], old["K"]
+    ct, K = old["ct"], old["K"]
+    v = pd.read_csv("gedi_grid/cell_gedi_profiles.csv.gz")
     bins = [f"pavd-{z}-{z+5}" for z in range(0,30,5)]
     require(set(bins).issubset(v.columns), "native absolute PAVD bins absent")
     profiles = ct[K].merge(v[K+bins], on=K, how="left", validate="one_to_one")
