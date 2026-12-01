@@ -1,0 +1,11 @@
+# Matched trait V2 decision — 2026-12-01
+
+Design eb32378d8f210847c980378a4feb9968ceae89ec, source extract 5a46f6b4979482040d975351f3ed6207e0f5f252, code 825cccb6a3da690c5f3c99765d2580ae9586bcbf, results 69e382478c8884592b0a74b48b4d0e83e311d983. Independently fetched committed result blob 98ffdc10c0bd40ed90f14551d02e0c0c62c8dd9e, regrouped all 288 model/target/cohort/mode MSEs from recorded held-genus predictions, max absolute error 0. Code and output generated in same JS execution; no separate fresh CI replay.
+
+Primary 12 species/6 genera: Carajas first, Costa fills 5 missing species. Source+guild B. W/B, A/B, WA/B, WA/W, respectively, percent MSE reduction:
+- forest: +2.69, +21.73, +19.59, +17.36.
+- riparian: +2.97, +9.57, -0.64, -3.72.
+- context change: -6.62, +2.29, -0.87, +5.39.
+Acoustic alone beats B in only 2/6 genera for context change. Source-centered context A/B -2.93%, WA/W -0.25%. Costa-first same-roster A/B +3.35%, centered -3.99%. PPV screen (11 species/6 genera, excludes M. riparius on Costa's <0.5 classifier PPV, not on outcome) A/B -41.59%, WA/W -38.00%; Costa-first PPV screen (10 species/6 genera, also excludes M. rufus) A/B -48.32%. Forest A/B +21.73% becomes -4.03% in 11 species, +23.18% becomes -7.95% in 10 species. The 9-species V1 acoustic-only signal cannot be promoted to a general trait-based predictor.
+
+Two overlapping labels have duration discrepancies (M. molossus Carajas 12 ms vs Costa 4.17 ms; M. rufus 15 vs 3.24 ms). FME and duration context/population/protocol differences unresolved. Mixed-source AR only, no wing loading. Costa S2 text read; screenshots cache miss; Carajas preprint appendix equivalence to final supplement unverified. PPV screen from Costa classification, not validated independent flight detection or Marques error rate. No significance, causal mechanism, absolute flight height, species-specific detectability adjustment, or true within-individual plasticity inferred. No tuning or further rescue fits on Marques. Next independent evidence should be height-resolved observation with per-deployment effort and preferably nonacoustic validation; the central global wing/clutter association and context-specific recorded stratification are separate evidence tiers. Main unchanged.
