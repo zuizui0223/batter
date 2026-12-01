@@ -91,7 +91,7 @@ def cov(tree,names):
   else:v=[i for child in c.clades for i in visit(child,d)]
   if v and not root:K[np.ix_(v,v)]+=c.branch_length
   return v
- assert sorted(visit(tree,root=True))==list(range(len(names)))
+ assert sorted(visit(tree.root,root=True))==list(range(len(names)))
  assert depth.min()>40 and np.ptp(depth)<=.05 and np.allclose(np.diag(K),depth)
  K/=np.sqrt(np.outer(depth,depth))
  assert np.linalg.eigvalsh(K).min()>0 and np.allclose(np.diag(K),1)
