@@ -34,6 +34,16 @@ jobs:
           report={"doi":"10.16904/envidat.306","protocol_commit":"e0069b465164b4b5d48f90191c16f28781531ba6","status":"SOURCE_STOP","ecological_fit":False,"stage_C":"SOURCE_STOP","resources":{}}
           def save():
               (out/"report.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
+          pins={
+              "field_lidar":"99b130491725ceca7c5ec0cc02f2a2c38ad4ae35938e068f385e003ceb7452cb",
+              "dictionary":"a568649eabaf442adb44832a44357659613aa36b7054cf5b311bc8731ac7e170",
+              "code":"920407a16d86adfc2e97a9ff1a385d0dc4bebc94ae10b636b2891a7b4dfc50fc",
+          }
+          def decode(b):
+              try:
+                  return b.decode("utf-8-sig",errors="strict"), "utf-8-sig"
+              except UnicodeDecodeError:
+                  return b.decode("cp1252",errors="strict"), "cp1252"
           save()
           for name,path in sources.items():
               entry={};report["resources"][name]=entry
@@ -45,13 +55,15 @@ jobs:
                   if not b or len(b)>30_000_000: raise ValueError("unexpected resource size")
                   if b.lstrip().lower().startswith((b"<!doctype html",b"<html",b"<?xml")): raise ValueError("non-data response")
                   entry.update(sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),content_type=r.headers.get("Content-Type",""))
+                  if entry["sha256"]!=pins[name]: raise ValueError("previously retrieved source hash mismatch")
+                  txt,encoding=decode(b)
+                  entry["encoding"]=encoding
                   if name=="code":
-                      lines=b.decode("utf-8-sig",errors="strict").splitlines()
+                      lines=txt.splitlines()
                       patterns={"guild":r"guild|guilde|myotis","group":r"colony|roost|kolonie|quartier|region|site|plot|stand","effort":r"hour|minute|effort|duration|night|nacht","structure":r"lidar|clutter|vegetation|canopy|schicht|layer|density|cover","model":r"glmm|glmer|gam\(|lmer|glm\("}
                       entry["lines"]=len(lines)
                       entry["pattern_line_numbers"]={k:[i+1 for i,l in enumerate(lines) if re.search(p,l,re.I)] for k,p in patterns.items()}
                   else:
-                      txt=b.decode("utf-8-sig",errors="strict")
                       df=pd.read_csv(io.StringIO(txt),sep=None,engine="python")
                       if df.shape[1]<2 or df.empty: raise ValueError("no valid table")
                       entry.update(rows=int(len(df)),columns=[{"name":str(c),"type":str(df[c].dtype),"missing":int(df[c].isna().sum()),"distinct_nonmissing":int(df[c].nunique(dropna=True))} for c in df.columns])
@@ -59,6 +71,8 @@ jobs:
                           # The resource is a variable dictionary, not site data.
                           # Export only field names and descriptive metadata after manual review.
                           entry["dictionary_available"]=True
+                          assert set(df.columns)=={"Var-name","Explanation"}
+                          entry["variable_definitions"]={str(k):str(v) for k,v in zip(df["Var-name"],df["Explanation"])}
                   entry["status"]="RETRIEVED"
               except Exception as e:
                   entry.update(status="SOURCE_STOP",error=type(e).__name__+": "+str(e)[:300])
