@@ -1,0 +1,16 @@
+# V56 decision — source census complete; programme and method-bridge support STOP
+
+Contract 2deaa6e09bd4c80db6d17338df6bd356fda43f09, implementation e2fe16f3e1372e5f90614bd2ae7492da9ef02ca1, workflow 2eb01aba61527337f16e35de266a9585eee2bf18. Run [46571751559](https://github.com/zuizui0223/batter/actions/runs/46571751559) success, actual SOURCE_CENSUS_COMPLETE with programme_support_pass=false. Artifact 15451106687, 5994 bytes, independently retrieved SHA256 45eb58d0073b69592c8be6b27d93c7df962d95c07a6310634a4f4ed8d8e474be agrees with registry; CRC clean. JSON member 47156 bytes SHA256 befff1ffefa2e89992f2a51668bb50e4a386f291370791cdfc88a40012fb7360. All seven original archives downloaded by runner, verified CRC, Event core/Occurrence extension joins valid (no missing/duplicate core IDs or dangling occurrence rows). Raw source hashes reported by runner, not independently downloaded in this turn.
+
+| Programme | Admitted archives | Eligible survey cells | Exact positive trait species | >=5 cells | genera among >=5 | After exclusion exact species / >=5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Portugal Tua/Sabor |3|108|9|7|5|7/5|
+| Magdalena |2|54|0|0|0|0/0|
+| Sao Tome/Principe |1|0|0|0|0|0/0|
+| Belarus |1|0|0|0|0|0/0|
+
+Portugal: 1373+1182+120 source events, 945+593+120 eligible events; 39350+34278+2760 occurrence rows, 3039+2399+458 explicit positives and 36311+31879+2302 explicit absences. 1735 unique matched species-cell-day positive labels across the programme, 1689 after focal exclusion. Seven taxa >=5 cells, five genera; after exclusion five taxa/four genera. Non-detections are not occupancy absences. Event protocol strings were all unknown under V56 regex, although registry descriptions identify acoustic surveys. No assumption of comparable identification or detector effort.
+
+Magdalena: 1932 and 131 event rows; 804 and 128 eligible events. 3644 and 910 explicit Chiroptera occurrence rows, all unresolved by current exact species-rank parser, all unknown positivity by explicit status/individualCount rules; neither occurrence extension lists occurrenceStatus or individualCount. Only five capture-labelled events in mammal archive before eligibility, ultrasound event protocols recognized. Exact-day/cell capture-acoustic overlap 0 under frozen classifier. GBIF speciesKey facets are interpreted taxonomy and do not prove raw source rank/label or positive status. These are schema and protocol issues as well as geographic support; cannot claim no bat species in raw data. Sao Tome/Principe: 165 events, none with exact day under frozen parser, 37274 explicit positive bat rows all unresolved by source taxon-rank rule. Belarus: no event within GEDI domain. All programme gates and bridge gates fail. No ecological outcomes or model scores.
+
+Next limited V56D diagnostic: inspect actual categorical rank, species-name field syntax, organismQuantityType, positivity fields and protocol vocabulary in exact already-pinned archives (especially Magdalena), without geographic joins, new eligibility decisions or ecological outcomes. Preserve V56 frozen STOP. A translation/semantic clarification, if documented, may inform a new explicitly registered design; no inference of present status, effort or acoustic method merely from a title or a guessed mapping. No main merge/submission.
