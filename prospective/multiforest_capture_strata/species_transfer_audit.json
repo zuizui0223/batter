@@ -1,0 +1,431 @@
+{
+  "source_results_blob": "1a6b87dfc128827957ceb22116d9fc167eee6dde",
+  "note": "Post-fit diagnostics: exclude Peters due to unreconciled source total, or require both training landscapes. Not independent confirmatory tests. Same landscape correlations are context comparisons, not new spatial replication.",
+  "correlations": [
+    {
+      "a": "Bernard:primary",
+      "b": "Gregorin:forest",
+      "same_landscape": false,
+      "n_species": 5,
+      "n_genera": 4,
+      "rho": 0.8
+    },
+    {
+      "a": "Bernard:primary",
+      "b": "Peters:logged",
+      "same_landscape": false,
+      "n_species": 6,
+      "n_genera": 3,
+      "rho": 0.02857142857142857
+    },
+    {
+      "a": "Bernard:primary",
+      "b": "Peters:unlogged",
+      "same_landscape": false,
+      "n_species": 6,
+      "n_genera": 3,
+      "rho": 0.5428571428571428
+    },
+    {
+      "a": "Bernard:primary",
+      "b": "Silva:continuous",
+      "same_landscape": true,
+      "n_species": 13,
+      "n_genera": 9,
+      "rho": 0.8791208791208791
+    },
+    {
+      "a": "Bernard:primary",
+      "b": "Silva:fragments",
+      "same_landscape": true,
+      "n_species": 16,
+      "n_genera": 11,
+      "rho": 0.7610652581639292
+    },
+    {
+      "a": "Gregorin:forest",
+      "b": "Peters:logged",
+      "same_landscape": false,
+      "n_species": 6,
+      "n_genera": 4,
+      "rho": 0.9428571428571428
+    },
+    {
+      "a": "Gregorin:forest",
+      "b": "Peters:unlogged",
+      "same_landscape": false,
+      "n_species": 4,
+      "n_genera": 2,
+      "rho": 1
+    },
+    {
+      "a": "Gregorin:forest",
+      "b": "Silva:continuous",
+      "same_landscape": false,
+      "n_species": 6,
+      "n_genera": 4,
+      "rho": 0.7714285714285715
+    },
+    {
+      "a": "Gregorin:forest",
+      "b": "Silva:fragments",
+      "same_landscape": false,
+      "n_species": 6,
+      "n_genera": 4,
+      "rho": 0.9428571428571428
+    },
+    {
+      "a": "Peters:logged",
+      "b": "Peters:unlogged",
+      "same_landscape": true,
+      "n_species": 7,
+      "n_genera": 4,
+      "rho": 0.8571428571428571
+    },
+    {
+      "a": "Peters:logged",
+      "b": "Silva:continuous",
+      "same_landscape": false,
+      "n_species": 4,
+      "n_genera": 2,
+      "rho": 1
+    },
+    {
+      "a": "Peters:logged",
+      "b": "Silva:fragments",
+      "same_landscape": false,
+      "n_species": 7,
+      "n_genera": 4,
+      "rho": -0.14285714285714285
+    },
+    {
+      "a": "Peters:unlogged",
+      "b": "Silva:continuous",
+      "same_landscape": false,
+      "n_species": 6,
+      "n_genera": 3,
+      "rho": 0.9428571428571428
+    },
+    {
+      "a": "Peters:unlogged",
+      "b": "Silva:fragments",
+      "same_landscape": false,
+      "n_species": 8,
+      "n_genera": 4,
+      "rho": 0.6428571428571429
+    },
+    {
+      "a": "Silva:continuous",
+      "b": "Silva:fragments",
+      "same_landscape": true,
+      "n_species": 19,
+      "n_genera": 13,
+      "rho": 0.8995174187578578
+    }
+  ],
+  "exclude_Peters": {
+    "n_contexts": 4,
+    "n_landscapes": 2,
+    "n_pairs": 64,
+    "aggregate": {
+      "improvement": 52.78106695577194,
+      "concordance": 0.8333333333333334
+    },
+    "landscapes": [
+      {
+        "landscape": "BDFFP",
+        "mse": 2.121725004482408,
+        "base": 4.200621661647266,
+        "concordance": 0.8333333333333334
+      },
+      {
+        "landscape": "RioDoce",
+        "mse": 1.887147726411307,
+        "base": 4.28934723946866,
+        "concordance": 0.8333333333333334
+      }
+    ],
+    "contexts": [
+      {
+        "study": "Bernard",
+        "context": "primary",
+        "landscape": "BDFFP",
+        "n_pairs": 10,
+        "n_genera": 4,
+        "pass": true,
+        "mse": 1.5121969517739866,
+        "base": 3.2197572430202706,
+        "concordance": 0.8
+      },
+      {
+        "study": "Gregorin",
+        "context": "forest",
+        "landscape": "RioDoce",
+        "n_pairs": 24,
+        "n_genera": 6,
+        "pass": true,
+        "mse": 1.887147726411307,
+        "base": 4.28934723946866,
+        "concordance": 0.8333333333333334
+      },
+      {
+        "study": "Silva",
+        "context": "continuous",
+        "landscape": "BDFFP",
+        "n_pairs": 15,
+        "n_genera": 4,
+        "pass": true,
+        "mse": 2.0787530887298575,
+        "base": 3.7718510979364064,
+        "concordance": 0.8
+      },
+      {
+        "study": "Silva",
+        "context": "fragments",
+        "landscape": "BDFFP",
+        "n_pairs": 15,
+        "n_genera": 4,
+        "pass": true,
+        "mse": 3.383753025651802,
+        "base": 6.5911210626121175,
+        "concordance": 0.9333333333333333
+      }
+    ]
+  },
+  "exclude_Peters_cross_genus": {
+    "n_contexts": 4,
+    "n_landscapes": 2,
+    "n_pairs": 54,
+    "aggregate": {
+      "improvement": 55.37997733183828,
+      "concordance": 0.8075396825396826
+    },
+    "landscapes": [
+      {
+        "landscape": "BDFFP",
+        "mse": 2.2649639117192413,
+        "base": 4.588877045793453,
+        "concordance": 0.8055555555555556
+      },
+      {
+        "landscape": "RioDoce",
+        "mse": 1.9626046155757568,
+        "base": 4.8857226394988365,
+        "concordance": 0.8095238095238095
+      }
+    ],
+    "contexts": [
+      {
+        "study": "Bernard",
+        "context": "primary",
+        "landscape": "BDFFP",
+        "n_pairs": 9,
+        "n_genera": 4,
+        "pass": true,
+        "mse": 1.6074885352304407,
+        "base": 3.394365830896087,
+        "concordance": 0.7777777777777778
+      },
+      {
+        "study": "Gregorin",
+        "context": "forest",
+        "landscape": "RioDoce",
+        "n_pairs": 21,
+        "n_genera": 6,
+        "pass": true,
+        "mse": 1.9626046155757568,
+        "base": 4.8857226394988365,
+        "concordance": 0.8095238095238095
+      },
+      {
+        "study": "Silva",
+        "context": "continuous",
+        "landscape": "BDFFP",
+        "n_pairs": 12,
+        "n_genera": 4,
+        "pass": true,
+        "mse": 2.43131354724775,
+        "base": 4.406842966739982,
+        "concordance": 0.75
+      },
+      {
+        "study": "Silva",
+        "context": "fragments",
+        "landscape": "BDFFP",
+        "n_pairs": 12,
+        "n_genera": 4,
+        "pass": true,
+        "mse": 3.413565029168334,
+        "base": 7.159933554641655,
+        "concordance": 0.9166666666666666
+      }
+    ]
+  },
+  "both_training_landscapes": {
+    "n_contexts": 3,
+    "n_landscapes": 3,
+    "n_pairs": 24,
+    "aggregate": {
+      "improvement": 58.20699424546928,
+      "concordance": 0.9444444444444445
+    },
+    "landscapes": [
+      {
+        "landscape": "BDFFP",
+        "mse": 0.4331021056932986,
+        "base": 2.6328639129874944,
+        "concordance": 0.8333333333333334
+      },
+      {
+        "landscape": "RioDoce",
+        "mse": 2.5619252214823467,
+        "base": 5.228584604562692,
+        "concordance": 1
+      },
+      {
+        "landscape": "Pinkaiti",
+        "mse": 0.8179596421741113,
+        "base": 1.2620564816957573,
+        "concordance": 1
+      }
+    ],
+    "contexts": [
+      {
+        "study": "Bernard",
+        "context": "primary",
+        "landscape": "BDFFP",
+        "n_pairs": 6,
+        "n_genera": 3,
+        "pass": true,
+        "mse": 0.4331021056932986,
+        "base": 2.6328639129874944,
+        "concordance": 0.8333333333333334
+      },
+      {
+        "study": "Gregorin",
+        "context": "forest",
+        "landscape": "RioDoce",
+        "n_pairs": 9,
+        "n_genera": 3,
+        "pass": true,
+        "mse": 2.5619252214823467,
+        "base": 5.228584604562692,
+        "concordance": 1
+      },
+      {
+        "study": "Peters",
+        "context": "logged",
+        "landscape": "Pinkaiti",
+        "n_pairs": 9,
+        "n_genera": 3,
+        "pass": true,
+        "mse": 0.8179596421741113,
+        "base": 1.2620564816957573,
+        "concordance": 1
+      },
+      {
+        "study": "Peters",
+        "context": "unlogged",
+        "landscape": "Pinkaiti",
+        "n_pairs": 6,
+        "n_genera": 2,
+        "pass": false
+      },
+      {
+        "study": "Silva",
+        "context": "continuous",
+        "landscape": "BDFFP",
+        "n_pairs": 6,
+        "n_genera": 2,
+        "pass": false
+      },
+      {
+        "study": "Silva",
+        "context": "fragments",
+        "landscape": "BDFFP",
+        "n_pairs": 6,
+        "n_genera": 2,
+        "pass": false
+      }
+    ]
+  },
+  "both_training_landscapes_cross_genus": {
+    "n_contexts": 2,
+    "n_landscapes": 2,
+    "n_pairs": 12,
+    "aggregate": {
+      "improvement": 49.443918313105094,
+      "concordance": 1
+    },
+    "landscapes": [
+      {
+        "landscape": "RioDoce",
+        "mse": 3.476610456452825,
+        "base": 7.7855171872153255,
+        "concordance": 1
+      },
+      {
+        "landscape": "Pinkaiti",
+        "mse": 1.1535762134713823,
+        "base": 1.3729984956257335,
+        "concordance": 1
+      }
+    ],
+    "contexts": [
+      {
+        "study": "Bernard",
+        "context": "primary",
+        "landscape": "BDFFP",
+        "n_pairs": 5,
+        "n_genera": 3,
+        "pass": false
+      },
+      {
+        "study": "Gregorin",
+        "context": "forest",
+        "landscape": "RioDoce",
+        "n_pairs": 6,
+        "n_genera": 3,
+        "pass": true,
+        "mse": 3.476610456452825,
+        "base": 7.7855171872153255,
+        "concordance": 1
+      },
+      {
+        "study": "Peters",
+        "context": "logged",
+        "landscape": "Pinkaiti",
+        "n_pairs": 6,
+        "n_genera": 3,
+        "pass": true,
+        "mse": 1.1535762134713823,
+        "base": 1.3729984956257335,
+        "concordance": 1
+      },
+      {
+        "study": "Peters",
+        "context": "unlogged",
+        "landscape": "Pinkaiti",
+        "n_pairs": 3,
+        "n_genera": 2,
+        "pass": false
+      },
+      {
+        "study": "Silva",
+        "context": "continuous",
+        "landscape": "BDFFP",
+        "n_pairs": 3,
+        "n_genera": 2,
+        "pass": false
+      },
+      {
+        "study": "Silva",
+        "context": "fragments",
+        "landscape": "BDFFP",
+        "n_pairs": 3,
+        "n_genera": 2,
+        "pass": false
+      }
+    ]
+  }
+}
