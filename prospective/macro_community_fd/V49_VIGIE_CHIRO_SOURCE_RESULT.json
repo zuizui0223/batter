@@ -1,0 +1,460 @@
+{
+  "run": 46640907428,
+  "job": 142619491280,
+  "head": "a06f82b6b520cdd1bceaeb605193019c6a43d75d",
+  "source": "successful job log; upstream archive bytes and schema inspected, output artifact ZIP not independently rehashed",
+  "artifacts": [
+    {
+      "id": 15485451982,
+      "name": "v49-vigie-chiro-source",
+      "digest": "sha256:1ce1c63562cfc3ba10465175b94142c552bcf22b83de2fe8fa6f5c4eecd4c606",
+      "size": 3086,
+      "expired": false
+    }
+  ],
+  "status": "COMPLETE_SOURCE_AUDIT",
+  "scope": "national source/effort audit, no SDM or biological fit",
+  "dataset_key": "82239c10-7292-414d-8ce9-37e2b6f96a01",
+  "doi": "10.15468/qnwnfo",
+  "sources": {
+    "registry": {
+      "url": "https://api.gbif.org/v1/dataset/82239c10-7292-414d-8ce9-37e2b6f96a01",
+      "http": 200,
+      "content_type": "application/json",
+      "final_host": "api.gbif.org",
+      "bytes": 9081,
+      "sha256": "a779fc3e6c2f357e887bcd750614eef0761e21c2ef45cf743561b2904fc4f234"
+    }
+  },
+  "prior_snapshot": {
+    "original_records": 219960,
+    "dataset_records": 0,
+    "dataset_species": 0,
+    "dataset_1km_cells": 0,
+    "occurrence_id_nonmissing": 0,
+    "unique_occurrence_ids": 0,
+    "same_provider_present": false
+  },
+  "registry": {
+    "title": "Données Vigie-Chiro protocole Point Fixe",
+    "type": "OCCURRENCE",
+    "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+    "endpoints": [
+      {
+        "type": "DWC_ARCHIVE",
+        "url": "https://apt-inpn.gbif.fr/dataset/4A9DDA1F-B8FE-3E13-E053-2614A8C02B7C"
+      }
+    ]
+  },
+  "search": {
+    "all": {
+      "query": {
+        "datasetKey": "82239c10-7292-414d-8ce9-37e2b6f96a01",
+        "limit": 0
+      },
+      "url": "https://api.gbif.org/v1/occurrence/search",
+      "http": 200,
+      "content_type": "application/json",
+      "final_host": "api.gbif.org",
+      "bytes": 81,
+      "sha256": "7b54e1ab66d285926f4bbb199e814dcc49574ca91c59fcccb2a319e17d5d012d",
+      "count": 9238
+    },
+    "chiroptera": {
+      "query": {
+        "datasetKey": "82239c10-7292-414d-8ce9-37e2b6f96a01",
+        "limit": 0,
+        "taxonKey": 734
+      },
+      "url": "https://api.gbif.org/v1/occurrence/search",
+      "http": 200,
+      "content_type": "application/json",
+      "final_host": "api.gbif.org",
+      "bytes": 81,
+      "sha256": "413f73465cd25697161b3ef01e6f3c6107a030092c5380e4880c23b854a368f6",
+      "count": 4220
+    },
+    "original_window_precision": {
+      "query": {
+        "datasetKey": "82239c10-7292-414d-8ce9-37e2b6f96a01",
+        "limit": 0,
+        "taxonKey": 734,
+        "eventDate": "2019-04-17,2023-03-16",
+        "hasCoordinate": "true",
+        "hasGeospatialIssue": "false",
+        "coordinateUncertaintyInMeters": "0.000001,500",
+        "occurrenceStatus": "PRESENT",
+        "country": "FR",
+        "geometry": "POLYGON((-12 35,32 35,32 71,-12 71,-12 35))",
+        "basisOfRecord": [
+          "HUMAN_OBSERVATION",
+          "MACHINE_OBSERVATION",
+          "OBSERVATION"
+        ]
+      },
+      "url": "https://api.gbif.org/v1/occurrence/search",
+      "http": 200,
+      "content_type": "application/json",
+      "final_host": "api.gbif.org",
+      "bytes": 77,
+      "sha256": "842e210a1dc11a43b863a7438d0b8ae273f0182c290a7c64e760c176778cc9fa",
+      "count": 0
+    },
+    "chiroptera_witness": {
+      "query": {
+        "datasetKey": "82239c10-7292-414d-8ce9-37e2b6f96a01",
+        "limit": 300,
+        "taxonKey": 734
+      },
+      "url": "https://api.gbif.org/v1/occurrence/search",
+      "http": 200,
+      "content_type": "application/json",
+      "final_host": "api.gbif.org",
+      "bytes": 1803154,
+      "sha256": "19935ee9d65c3428088934dc3f3776a9dbc9f42b7d6a660763bf77c3017fcd7c",
+      "count": 4220,
+      "sample": {
+        "rows": 300,
+        "fields": {
+          "occurrenceID": {
+            "nonmissing": 300,
+            "distinct": 300
+          },
+          "eventID": {
+            "nonmissing": 300,
+            "distinct": 300
+          },
+          "parentEventID": {
+            "nonmissing": 0,
+            "distinct": 0
+          },
+          "eventDate": {
+            "nonmissing": 300,
+            "distinct": 91,
+            "explicit_date_categories": {
+              "single_inside_window": 300
+            }
+          },
+          "eventTime": {
+            "nonmissing": 0,
+            "distinct": 0
+          },
+          "samplingProtocol": {
+            "nonmissing": 0,
+            "distinct": 0
+          },
+          "samplingEffort": {
+            "nonmissing": 0,
+            "distinct": 0
+          },
+          "sampleSizeValue": {
+            "nonmissing": 0,
+            "distinct": 0,
+            "numeric": 0,
+            "zero": 0,
+            "positive": 0
+          },
+          "sampleSizeUnit": {
+            "nonmissing": 0,
+            "distinct": 0,
+            "categories": {}
+          },
+          "individualCount": {
+            "nonmissing": 0,
+            "distinct": 0,
+            "numeric": 0,
+            "zero": 0,
+            "positive": 0
+          },
+          "organismQuantity": {
+            "nonmissing": 0,
+            "distinct": 0,
+            "numeric": 0,
+            "zero": 0,
+            "positive": 0
+          },
+          "organismQuantityType": {
+            "nonmissing": 0,
+            "distinct": 0,
+            "categories": {}
+          },
+          "occurrenceStatus": {
+            "nonmissing": 300,
+            "distinct": 1,
+            "categories": {
+              "DETECTED": 300
+            }
+          },
+          "basisOfRecord": {
+            "nonmissing": 300,
+            "distinct": 1,
+            "categories": {
+              "HUMAN_OBSERVATION": 300
+            }
+          },
+          "scientificName": {
+            "nonmissing": 300,
+            "distinct": 21
+          },
+          "species": {
+            "nonmissing": 299,
+            "distinct": 20
+          },
+          "speciesKey": {
+            "nonmissing": 299,
+            "distinct": 20
+          },
+          "taxonRank": {
+            "nonmissing": 300,
+            "distinct": 2,
+            "categories": {
+              "SPECIES": 299,
+              "GENUS": 1
+            }
+          },
+          "order": {
+            "nonmissing": 300,
+            "distinct": 1,
+            "categories": {
+              "Chiroptera": 300
+            }
+          },
+          "decimalLatitude": {
+            "nonmissing": 300,
+            "distinct": 85
+          },
+          "decimalLongitude": {
+            "nonmissing": 300,
+            "distinct": 85
+          },
+          "coordinateUncertaintyInMeters": {
+            "nonmissing": 226,
+            "distinct": 26,
+            "numeric": 226,
+            "zero": 0,
+            "positive": 226,
+            "positive_le500": 0
+          },
+          "dataGeneralizations": {
+            "nonmissing": 226,
+            "distinct": 1
+          },
+          "informationWithheld": {
+            "nonmissing": 0,
+            "distinct": 0
+          },
+          "identificationQualifier": {
+            "nonmissing": 0,
+            "distinct": 0
+          }
+        }
+      },
+      "sample_field_names": [
+        "acceptedScientificName",
+        "acceptedTaxonKey",
+        "basisOfRecord",
+        "class",
+        "classKey",
+        "classifications",
+        "continent",
+        "coordinateUncertaintyInMeters",
+        "country",
+        "countryCode",
+        "county",
+        "crawlId",
+        "dataGeneralizations",
+        "datasetCategory",
+        "datasetID",
+        "datasetKey",
+        "day",
+        "decimalLatitude",
+        "decimalLongitude",
+        "dnaSequenceID",
+        "endDayOfYear",
+        "eventDate",
+        "eventID",
+        "extensions",
+        "facts",
+        "family",
+        "familyKey",
+        "footprintWKT",
+        "gadm",
+        "gbifID",
+        "gbifRegion",
+        "genericName",
+        "genus",
+        "genusKey",
+        "geodeticDatum",
+        "hostingOrganizationKey",
+        "http://unknown.org/crawl_attempt",
+        "http://unknown.org/griddedDataset",
+        "http://unknown.org/id_threshold_skip",
+        "http://unknown.org/language",
+        "identificationVerificationStatus",
+        "identifiedByIDs",
+        "identifier",
+        "identifiers",
+        "installationKey",
+        "isInCluster",
+        "isSequenced",
+        "issues",
+        "iucnRedListCategory",
+        "key",
+        "kingdom",
+        "kingdomKey",
+        "lastCrawled",
+        "lastInterpreted",
+        "lastParsed",
+        "license",
+        "media",
+        "month",
+        "municipality",
+        "nameAccordingTo",
+        "nucleotideSequence",
+        "occurrenceID",
+        "occurrenceStatus",
+        "order",
+        "orderKey",
+        "originalNameUsage",
+        "phylum",
+        "phylumKey",
+        "protocol",
+        "publishedByGbifRegion",
+        "publishingCountry",
+        "publishingOrgKey",
+        "recordedBy",
+        "recordedByIDs",
+        "relations",
+        "scientificName",
+        "scientificNameAuthorship",
+        "species",
+        "speciesKey",
+        "specificEpithet",
+        "startDayOfYear",
+        "taxonID",
+        "taxonKey",
+        "taxonRank",
+        "taxonomicStatus",
+        "year"
+      ]
+    }
+  },
+  "archive_discovery": [],
+  "archive": {
+    "members": [
+      {
+        "name": "Occurrence.txt",
+        "bytes": 7358571
+      },
+      {
+        "name": "eml.xml",
+        "bytes": 13029
+      },
+      {
+        "name": "meta.xml",
+        "bytes": 4206
+      }
+    ],
+    "tables": [
+      {
+        "type": "core",
+        "row_type": "http://rs.tdwg.org/dwc/terms/Occurrence",
+        "path": "Occurrence.txt",
+        "mapped_fields": [
+          "basisOfRecord",
+          "coordinateUncertaintyInMeters",
+          "dataGeneralizations",
+          "decimalLatitude",
+          "decimalLongitude",
+          "eventDate",
+          "eventID",
+          "occurrenceID",
+          "occurrenceStatus",
+          "order",
+          "samplingProtocol",
+          "scientificName",
+          "taxonRank"
+        ],
+        "header_lines": 1,
+        "rows": 9238,
+        "nonmissing": {
+          "occurrenceID": 9238,
+          "eventID": 9238,
+          "occurrenceStatus": 9238,
+          "eventDate": 9238,
+          "scientificName": 9238,
+          "decimalLatitude": 9238,
+          "decimalLongitude": 9238,
+          "basisOfRecord": 9238,
+          "order": 8831,
+          "taxonRank": 9238,
+          "coordinateUncertaintyInMeters": 3143,
+          "dataGeneralizations": 3143
+        },
+        "explicit_date_categories": {
+          "single_other": 7646,
+          "single_inside_window": 1592
+        },
+        "distinct_identifiers": {
+          "occurrenceID": 9238,
+          "eventID": 9238,
+          "parentEventID": 0
+        },
+        "categories": {
+          "occurrenceStatus": {
+            "Présent": 9238
+          },
+          "taxonRank": {
+            "Species": 8445,
+            "Class": 407,
+            "Genus": 348,
+            "Family": 22,
+            "Super-family": 13,
+            "Sub-order": 3
+          },
+          "order": {
+            "Orthoptera": 4537,
+            "Chiroptera": 4220,
+            "Lepidoptera": 31,
+            "Hemiptera": 18,
+            "Rodentia": 16,
+            "Coleoptera": 7,
+            "Eulipotyphla": 2
+          },
+          "basisOfRecord": {
+            "HumanObservation": 9238
+          },
+          "sampleSizeUnit": {},
+          "organismQuantityType": {}
+        },
+        "numeric": {
+          "coordinateUncertaintyInMeters": {
+            "finite": 3143,
+            "zero": 0,
+            "positive": 3143,
+            "positive_le500": 0
+          },
+          "individualCount": {},
+          "sampleSizeValue": {},
+          "organismQuantity": {}
+        },
+        "exact_string_overlap_diagnostic": {
+          "overlapping_rows": 0,
+          "prior_ids_unique": true,
+          "archive_ids_unique": true,
+          "namespace_equivalence_unverified": true
+        }
+      }
+    ]
+  },
+  "archive_receipt": {
+    "url": "https://apt-inpn.gbif.fr/dataset/4A9DDA1F-B8FE-3E13-E053-2614A8C02B7C",
+    "http": 200,
+    "content_type": "application/zip",
+    "final_host": "apt-inpn.gbif.fr",
+    "bytes": 824222,
+    "sha256": "55c0ed8d3cb2b66d3e939cd9b76ca9a3bdc4d4a206a811e7b785dfbdc4bf8bf7"
+  },
+  "effort_admitted": false,
+  "decision": "9238 total core rows, 4220 Chiroptera, no effort or activity field, no precision <=500m among all 3143 nonmissing uncertainties; no parent event or effort extension. Zero original GBIF rows with same dataset key, not proof of independent observation lineage. Public occurrence-only export not admitted. API PRESENT filter may not match DETECTED serialization, but archive-level zero <=500m is decisive. No ecological fit. Retain original gates."
+}
