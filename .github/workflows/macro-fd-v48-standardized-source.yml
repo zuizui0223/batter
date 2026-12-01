@@ -18,7 +18,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install bounded acquisition runtime
-        run: python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 requests==2.32.5 openpyxl==3.1.5
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 requests==2.32.5 openpyxl==3.1.5
       - name: Acquire trial data and audit observation and structure table support
         run: python prospective/macro_community_fd/macro_fd_v48_standardized_source.py
       - uses: actions/upload-artifact@v4
