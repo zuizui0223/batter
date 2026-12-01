@@ -1,0 +1,36 @@
+name: Macro community FD V54A global occurrence support
+on:
+  push:
+    branches: [prospective/sensory-structural-niche-20261130]
+    paths: ['.github/workflows/macro-community-fd-v54a-global-occurrence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install V44 pinned numerical runtime
+        run: |
+          python -m pip install --only-binary=:all: duckdb==2.0.1 requests==2.32.5 pyproj==3.7.1 pandas==2.2.3 numpy==2.2.6
+      - name: Replay original regional IDs and run worldwide census
+        run: |
+          python -m py_compile prospective/macro_community_fd/macro_fd_v54a_global_occurrence_support.py
+          python prospective/macro_community_fd/macro_fd_v54a_global_occurrence_support.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macro-fd-v54a-global-occurrence-support
+          path: macro_fd_v54a_result.json
+          retention-days: 30
+          if-no-files-found: error
