@@ -1,0 +1,77 @@
+name: Swiss field LiDAR source admission v1
+on:
+  workflow_dispatch:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths:
+      - .github/workflows/swiss-field-lidar-source-v1.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pandas==3.0.0
+      - name: Retrieve advertised public resources and inspect schemas only
+        run: |
+          python - <<'PY'
+          import hashlib,io,json,pathlib,re
+          import requests,pandas as pd
+          root="https://www.envidat.ch/dataset/b64e697c-bef8-455f-a2ca-96e269fdfd1c/resource/"
+          sources={
+             "field_lidar": "8b121238-5319-4a48-ad15-a0382e8e37f8/download/fielddata_2020-02-14_guilds.csv",
+             "dictionary": "121b2a4d-d2a0-416e-bd23-3a744cb57b1b/download/variable-description_20220411.csv",
+             "code": "50bc0f40-a3ab-49d6-82bb-35ffe03d387f/download/r_script_publication_20220405.r",
+          }
+          out=pathlib.Path("swiss_field_lidar_source");out.mkdir(exist_ok=True)
+          report={"doi":"10.16904/envidat.306","protocol_commit":"e0069b465164b4b5d48f90191c16f28781531ba6","status":"SOURCE_STOP","ecological_fit":False,"stage_C":"SOURCE_STOP","resources":{}}
+          def save():
+              (out/"report.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
+          save()
+          for name,path in sources.items():
+              entry={};report["resources"][name]=entry
+              try:
+                  r=requests.get(root+path,timeout=(15,40),headers={"User-Agent":"Public ecological data source audit (batter repository)"})
+                  entry["http_status"]=r.status_code
+                  r.raise_for_status()
+                  b=r.content
+                  if not b or len(b)>30_000_000: raise ValueError("unexpected resource size")
+                  if b.lstrip().lower().startswith((b"<!doctype html",b"<html",b"<?xml")): raise ValueError("non-data response")
+                  entry.update(sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),content_type=r.headers.get("Content-Type",""))
+                  if name=="code":
+                      lines=b.decode("utf-8-sig",errors="strict").splitlines()
+                      patterns={"guild":r"guild|guilde|myotis","group":r"colony|roost|kolonie|quartier|region|site|plot|stand","effort":r"hour|minute|effort|duration|night|nacht","structure":r"lidar|clutter|vegetation|canopy|schicht|layer|density|cover","model":r"glmm|glmer|gam\(|lmer|glm\("}
+                      entry["lines"]=len(lines)
+                      entry["pattern_line_numbers"]={k:[i+1 for i,l in enumerate(lines) if re.search(p,l,re.I)] for k,p in patterns.items()}
+                  else:
+                      txt=b.decode("utf-8-sig",errors="strict")
+                      df=pd.read_csv(io.StringIO(txt),sep=None,engine="python")
+                      if df.shape[1]<2 or df.empty: raise ValueError("no valid table")
+                      entry.update(rows=int(len(df)),columns=[{"name":str(c),"type":str(df[c].dtype),"missing":int(df[c].isna().sum()),"distinct_nonmissing":int(df[c].nunique(dropna=True))} for c in df.columns])
+                      if name=="dictionary":
+                          # The resource is a variable dictionary, not site data.
+                          # Export only field names and descriptive metadata after manual review.
+                          entry["dictionary_available"]=True
+                  entry["status"]="RETRIEVED"
+              except Exception as e:
+                  entry.update(status="SOURCE_STOP",error=type(e).__name__+": "+str(e)[:300])
+              save()
+          if all(report["resources"].get(k,{}).get("status")=="RETRIEVED" for k in ("field_lidar","dictionary","code")):
+              report["status"]="RETRIEVED_SCHEMA_REVIEW_REQUIRED"
+          save()
+          print("SWISS_SOURCE_REPORT="+json.dumps(report,allow_nan=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: swiss-field-lidar-source-v1
+          path: swiss_field_lidar_source/report.json
+          if-no-files-found: error
+          retention-days: 90
