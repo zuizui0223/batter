@@ -1,0 +1,19 @@
+# 翼・反響定位音と森林の鉛直構造の全球種間比較
+
+世界6地域・17属の延べ127種対について、対象の属と地域を学習から除外し、同属種間の森林構造差を予測した。正則化係数1で翼と声を基準モデルに加えると、地域を等重みにした平均二乗誤差は分布域内の樹冠高で12.80%減り、植生の下半分への配分で1.15%減った。樹冠高の改善は6地域中5地域で、北米は9.18%悪化した。正則化係数0.1、1、10で樹冠高の改善は10.38～12.80%、下半分への配分は−1.04～+1.38%。属だけを外した同型モデルの樹冠高の改善は係数1で5.51%。声の追加効果は対象と検証方法に依存した。応答は分布図上の森林構造で、森林内の個体の飛翔高度や採餌利益は測定していない。
+
+別の全球比較で、食性を無脊椎動物食にそろえ、比較可能な2科109種で体重と科を調整すると、空中採餌種の翼の縦横比は6.97%、翼面荷重は12.72%高かった。系統情報がある116種（空中108種）に限り、固定した系統共分散を全面的に適用すると、体重調整後の差はそれぞれ+2.54%と−3.28%で、両95%区間はゼロを含んだ。採餌戦略の反復進化や最適性を示す結果としては扱えない。
+
+## 再計算
+
+このディレクトリから Python（NumPy、pandas、SciPy）で順に実行する。種単位の結合表とV55Bの予測表・共分散行列を同梱した。
+
+```sh
+python outputs/macro_vertical_pairs/analyze.py
+python outputs/macro_foraging_wings/robustness.py
+python outputs/macro_foraging_wings/transfer_phylogeny.py
+```
+
+翼の種表と最初の効果量表を結合前から作り直す場合は、COMBINE v4の報告形質表（figshare file 27703263）を work/combine_reported_v4.csv に、batterの物理翼表（Actions artifact 15069663941）を work/optimal_wing/primary_LSA_physical.csv に配置して outputs/macro_foraging_wings/analyze.py を実行する。このスクリプトが原表のSHA256を照合する。森林側の入力は batter Actions run 46547549643 の macro-fd-v55b-regional-exposure に由来する。
+
+森林予測の各行は属・地域ごとの種対誤差の平均。属を地域内で等重みにしてから地域を等重みにし、モデル間の平均誤差の比から改善率を計算する。地域・属除外時の各モデルの結果は outputs/macro_foraging_wings/double_holdout_errors.csv、系統相関の強さを変えた翼の推定値は同じフォルダの phylo_wing.csv に収録した。
