@@ -1,0 +1,35 @@
+name: Guild PGLS T3 train-only audit
+on:
+  push:
+    branches: [analysis/flight-sensing-guild-pgls-20261201]
+    paths: ['.github/workflows/guild-pgls-t3-train-only.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned runtime
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3
+      - name: Audit original and train-only predictions
+        run: |
+          python -m py_compile prospective/macro_community_fd/wing_call_transfer/outputs/guild_pgls_108_replay/t3_train_only.py
+          python prospective/macro_community_fd/wing_call_transfer/outputs/guild_pgls_108_replay/t3_train_only.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guild-pgls-t3-train-only
+          path: guild_pgls_t3_train_only_result.json
+          retention-days: 30
+          if-no-files-found: error
