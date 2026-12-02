@@ -1,0 +1,1022 @@
+{
+  "status": "COMPLETE",
+  "source_commit": "6665e5d3c1ca75b717dc2afd721a5851df4aa1fe",
+  "source_blob": "8c8aa538c031709a78e00c2018c11d683bb769c8",
+  "expanded_source_commit": "d3e1916c4bab",
+  "expanded_source_blob": "8b96c4977b3f73ef675ab82d22ff604a20142920",
+  "V58_commit": "6ffba4fb27f4bbace6e72aef132ae87e45f9a495",
+  "V58_blob": "694190401cfe4935f8a7931c06398c11ebd275ba",
+  "protocol_commit": "5b08b77b0a67a107e5aed719f37671c75f01a0a5",
+  "code_commit": "f88665026d389f3a1656dab873a382eae9527383",
+  "execution": "Actual in-turn JS on pinned connector-fetched inputs; T=1 exact V58 numerical replay; offline Node wrapper not independently CLI-replayed",
+  "temperature_order": [
+    "1",
+    "2",
+    "4",
+    "8",
+    "16",
+    "32",
+    "64",
+    "Infinity"
+  ],
+  "reference_draws_per_pair": 1999,
+  "toy_exact_probabilities": {
+    "1": [
+      0.05555555555555554,
+      0.8888888888888886,
+      0.05555555555555554
+    ],
+    "2": [
+      0.16666666666666669,
+      0.6666666666666666,
+      0.16666666666666669
+    ],
+    "Infinity": [
+      0.33333333333333337,
+      0.33333333333333337,
+      0.33333333333333337
+    ]
+  },
+  "max_identity_error": 2.1316282072803006e-14,
+  "max_conditional_normalization_error": 6.537659302807697e-12,
+  "max_V58_replay_error": 0,
+  "receipts": {
+    "primary": "a1d9d4471d377c16a34385cfeda170f716b514b1",
+    "expanded": "4e64e13613b989b778c46f9a9677ca4446143ef1"
+  },
+  "summaries": {
+    "primary": {
+      "first_tested_fail": "2",
+      "subsequent_pass": false,
+      "temperatures": [
+        {
+          "temperature": "1",
+          "msd_observed": 9.033270875820785,
+          "msd_reference": 2.9949357027520533,
+          "msd_ratio": 3.0161819058486268,
+          "amplitude_ratio": 25.212738699728803,
+          "landscape_pairs_above": 3,
+          "gate": true,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 1.1775173662099117
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 92.78716122698097
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 3.220866790985449
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 1
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 1,
+              "shape_above_fraction": 1,
+              "amplitude_above_fraction": 1
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0.6666666666666666,
+              "shape_above_fraction": 0.6666666666666666,
+              "amplitude_above_fraction": 0.16666666666666666
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0.5,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 1
+            }
+          ]
+        },
+        {
+          "temperature": "2",
+          "msd_observed": 9.033270875820785,
+          "msd_reference": 3.5882764494442405,
+          "msd_ratio": 2.517440058783619,
+          "amplitude_ratio": 14.371773812545229,
+          "landscape_pairs_above": 1,
+          "gate": false,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 1.0734979055854232
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 44.677335176260364
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 1.9163268694713176
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 1,
+              "shape_above_fraction": 1,
+              "amplitude_above_fraction": 1
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0.3333333333333333,
+              "shape_above_fraction": 0.3333333333333333,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0.5
+            }
+          ]
+        },
+        {
+          "temperature": "4",
+          "msd_observed": 9.033270875820785,
+          "msd_reference": 4.720344317450505,
+          "msd_ratio": 1.913688974430519,
+          "amplitude_ratio": 8.020983596200352,
+          "landscape_pairs_above": 1,
+          "gate": false,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 0.8829083347267335
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 22.7783313380866
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 1.1988971178402146
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 1,
+              "shape_above_fraction": 1,
+              "amplitude_above_fraction": 1
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0.3333333333333333,
+              "shape_above_fraction": 0.3333333333333333,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            }
+          ]
+        },
+        {
+          "temperature": "8",
+          "msd_observed": 9.033270875820785,
+          "msd_reference": 6.0571970994567685,
+          "msd_ratio": 1.4913285348814094,
+          "amplitude_ratio": 5.206188042612497,
+          "landscape_pairs_above": 1,
+          "gate": false,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 0.7561319184675322
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 12.291977659945786
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 0.7917423386726311
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 1,
+              "shape_above_fraction": 0.5,
+              "amplitude_above_fraction": 1
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            }
+          ]
+        },
+        {
+          "temperature": "16",
+          "msd_observed": 9.033270875820785,
+          "msd_reference": 7.376714521847814,
+          "msd_ratio": 1.2245656042492499,
+          "amplitude_ratio": 3.7078159713677445,
+          "landscape_pairs_above": 1,
+          "gate": false,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 0.703303734232258
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 6.942842775213294
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 0.5597558942410112
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 1,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 1
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            }
+          ]
+        },
+        {
+          "temperature": "32",
+          "msd_observed": 9.033270875820785,
+          "msd_reference": 8.629306482714503,
+          "msd_ratio": 1.0468130774953317,
+          "amplitude_ratio": 2.8494886633614898,
+          "landscape_pairs_above": 1,
+          "gate": false,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 0.6772694867577199
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 4.2897384867713955
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 0.4408690825825457
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 1,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 1
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            }
+          ]
+        },
+        {
+          "temperature": "64",
+          "msd_observed": 9.033270875820785,
+          "msd_reference": 9.612421090694353,
+          "msd_ratio": 0.9397498081483098,
+          "amplitude_ratio": 2.388302736597555,
+          "landscape_pairs_above": 0,
+          "gate": false,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 0.6638331058054933
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 3.056687238161788
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 0.38562084132155916
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 1
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            }
+          ]
+        },
+        {
+          "temperature": "Infinity",
+          "msd_observed": 9.033270875820785,
+          "msd_reference": 11.087992894818704,
+          "msd_ratio": 0.8146894538543519,
+          "amplitude_ratio": 1.9017499585550224,
+          "landscape_pairs_above": 0,
+          "gate": false,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 0.6530081743479365
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 1.9715987904636438
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 0.3341212511556912
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            }
+          ]
+        }
+      ]
+    },
+    "expanded": {
+      "first_tested_fail": "2",
+      "subsequent_pass": false,
+      "temperatures": [
+        {
+          "temperature": "1",
+          "msd_observed": 7.911841307457975,
+          "msd_reference": 3.120362950240813,
+          "msd_ratio": 2.535551611663439,
+          "amplitude_ratio": 14.248811410764496,
+          "landscape_pairs_above": 3,
+          "gate": true,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 1.1775173662099117
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 20.22592809993921
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 3.220866790985449
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 1
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 1,
+              "shape_above_fraction": 1,
+              "amplitude_above_fraction": 1
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0.6666666666666666,
+              "shape_above_fraction": 0.6666666666666666,
+              "amplitude_above_fraction": 0.16666666666666666
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0.5,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 1
+            }
+          ]
+        },
+        {
+          "temperature": "2",
+          "msd_observed": 7.911841307457975,
+          "msd_reference": 3.8042945098438214,
+          "msd_ratio": 2.0797131470725128,
+          "amplitude_ratio": 8.68011941790637,
+          "landscape_pairs_above": 1,
+          "gate": false,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 1.0734979055854232
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 11.089274690995403
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 1.9163268694713176
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 1,
+              "shape_above_fraction": 1,
+              "amplitude_above_fraction": 1
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0.3333333333333333,
+              "shape_above_fraction": 0.3333333333333333,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0.5
+            }
+          ]
+        },
+        {
+          "temperature": "4",
+          "msd_observed": 7.911841307457975,
+          "msd_reference": 5.078675483030511,
+          "msd_ratio": 1.5578552585007612,
+          "amplitude_ratio": 5.130489720085534,
+          "landscape_pairs_above": 1,
+          "gate": false,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 0.8829083347267335
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 6.30936400573551
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 1.1988971178402146
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 1,
+              "shape_above_fraction": 0.5,
+              "amplitude_above_fraction": 1
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0.3333333333333333,
+              "shape_above_fraction": 0.3333333333333333,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            }
+          ]
+        },
+        {
+          "temperature": "8",
+          "msd_observed": 7.911841307457975,
+          "msd_reference": 6.627008398532674,
+          "msd_ratio": 1.1938782677881898,
+          "amplitude_ratio": 3.464047140668294,
+          "landscape_pairs_above": 1,
+          "gate": false,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 0.7561319184675322
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 3.742272530127322
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 0.7917423386726311
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 1,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 1
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            }
+          ]
+        },
+        {
+          "temperature": "16",
+          "msd_observed": 7.911841307457975,
+          "msd_reference": 8.211645110511862,
+          "msd_ratio": 0.963490409166599,
+          "amplitude_ratio": 2.506786746880124,
+          "landscape_pairs_above": 0,
+          "gate": false,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 0.703303734232258
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 2.3573638229316165
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 0.5597558942410112
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 1
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            }
+          ]
+        },
+        {
+          "temperature": "32",
+          "msd_observed": 7.911841307457975,
+          "msd_reference": 9.679692810468337,
+          "msd_ratio": 0.8173649166739593,
+          "amplitude_ratio": 1.939723387835899,
+          "landscape_pairs_above": 0,
+          "gate": false,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 0.6772694867577199
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 1.6612650890935199
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 0.4408690825825457
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 1
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            }
+          ]
+        },
+        {
+          "temperature": "64",
+          "msd_observed": 7.911841307457975,
+          "msd_reference": 10.77792830528538,
+          "msd_ratio": 0.7340781162533891,
+          "amplitude_ratio": 1.632976338314888,
+          "landscape_pairs_above": 0,
+          "gate": false,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 0.6638331058054933
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 1.3192492941808187
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 0.38562084132155916
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0.5
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            }
+          ]
+        },
+        {
+          "temperature": "Infinity",
+          "msd_observed": 7.911841307457975,
+          "msd_reference": 12.295543395682571,
+          "msd_ratio": 0.6434722771371065,
+          "amplitude_ratio": 1.3120037082712097,
+          "landscape_pairs_above": 0,
+          "gate": false,
+          "group_msd_ratios": [
+            {
+              "group": "Asia|net|captures",
+              "ratio": 0.6530081743479365
+            },
+            {
+              "group": "South_America|acoustic|bat_passes",
+              "ratio": 0.993393289455862
+            },
+            {
+              "group": "South_America|net|captures",
+              "ratio": 0.3341212511556912
+            }
+          ],
+          "distinct_landscape_pairs": [
+            {
+              "landscape_pair": "Makiling|Palanan",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Amana|BDFFP",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|Pinkaiti",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "BDFFP|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            },
+            {
+              "landscape_pair": "Pinkaiti|RioDoce",
+              "method_units": 1,
+              "msd_above_fraction": 0,
+              "shape_above_fraction": 0,
+              "amplitude_above_fraction": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "limits": "Conditional reference temperature is not calibrated dependence or a measured design effect. No biological inference, original V58 descriptive result unchanged."
+}
