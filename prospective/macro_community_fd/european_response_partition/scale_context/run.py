@@ -81,7 +81,7 @@ def fetch_gvsm(coords, out):
         url = SOURCE + label + "_Q1.tif"
         with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
                           GDAL_HTTP_TIMEOUT="75", GDAL_HTTP_MAX_RETRY="2",
-                          GDAL_CACHEMAX="256", CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif"):
+                          GDAL_CACHEMAX=256, CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif"):
             with rasterio.open(url) as src:
                 assert src.crs.to_epsg() == 4326 and src.count == 1
                 assert src.nodata == 32767 and abs(src.transform.a - .01) < 1e-7
