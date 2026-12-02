@@ -1,0 +1,40 @@
+name: Layered SDM V2A horizontal support
+on:
+  push:
+    branches: [analysis/layered-bat-sdm-20261202]
+    paths: ['.github/workflows/layered-bat-sdm-v2a-horizontal-support.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical runtime
+        run: |
+          python -m pip install --only-binary=:all: duckdb==1.4.2 numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5 requests==2.32.5 pyproj==3.7.1 rasterio==1.4.3 scipy==1.15.3 biopython==1.85 earthaccess==1.0.0
+          python -m py_compile prospective/layered_bat_sdm/horizontal_support_v2a.py
+      - name: Replay V1 and extract independent observation support
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15600952172/zip > v1.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15011316511/zip > snapshot.zip
+          python prospective/layered_bat_sdm/horizontal_support_v2a.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: layered-bat-sdm-v2a-horizontal-support
+          path: layered_v2a/
+          if-no-files-found: error
+          retention-days: 90
