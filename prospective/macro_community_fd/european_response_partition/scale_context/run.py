@@ -58,7 +58,7 @@ def fixed_cells(m):
         d.year.str.fullmatch(r"20[0-9]{2}")
     ct = d.loc[eligible, key + features].drop_duplicates().sort_values(key).reset_index(drop=True)
     assert len(ct) == m.raw.shape[0] == 1796 and not ct.duplicated(key).any()
-    assert np.allclose(ct.R50, m.raw[:, -2], rtol=0, atol=1e-12)
+    assert np.allclose(pd.to_numeric(ct.R50, errors='raise').to_numpy(float), m.raw[:, -2], rtol=0, atol=1e-12)
     coords = ct[key].to_numpy(int)
     assert np.max(np.abs(coords)) < 40000
     return coords
@@ -140,7 +140,7 @@ def integrate(coords, native, out):
             x0,x1=cx*g*1000,(cx+1)*g*1000
             y0,y1=cy*g*1000,(cy+1)*g*1000
             # Entire coarse predictor within the trained GVSM latitude domain.
-            if y1 > max_y + 1e-8:continue
+            if g > 1 and y1 > max_y + 1e-8:continue
             j0=max(0,int(np.searchsorted(X,x0,side="right")-1))
             j1=min(len(X)-1,int(np.searchsorted(X,x1,side="left")))
             i0=max(0,int(np.searchsorted(yy,-y1,side="right")-1))
@@ -325,7 +325,8 @@ def main():
         native=fetch_gvsm(coords,out)
         out["status"]="NATIVE_AGGREGATION";save(out)
         arrays=integrate(coords,native,out)
-        err=float(np.nanmax(abs(arrays[1][0]-model.raw[:,-2])))
+        assert np.isfinite(arrays[1][0]).all(), 'incomplete native 1km replay support'
+        err=float(np.max(abs(arrays[1][0]-model.raw[:,-2])))
         out["one_km_r50_max_abs_replay_error"]=err
         assert err<1e-5,("native 1km replay",err)
         out["status"]="SUPPORT_GATES";save(out)
