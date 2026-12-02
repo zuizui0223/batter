@@ -1,0 +1,26 @@
+name: Audit layered bat model V1
+on:
+  push:
+    branches: [analysis/layered-bat-sdm-20261202]
+    paths:
+      - .github/workflows/audit-layered-bat-model-v1.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download frozen output
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15600952172/zip > layered.zip
+      - run: pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 rasterio==1.4.3
+      - run: python -u prospective/layered_bat_sdm/audit.py layered.zip
