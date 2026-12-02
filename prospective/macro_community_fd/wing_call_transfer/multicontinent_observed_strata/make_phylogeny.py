@@ -10,7 +10,7 @@ from Bio import Phylo
 import numpy as np
 import pandas as pd
 
-out=Path(__file__).resolve().parent
+out=Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else Path(__file__).resolve().parent
 with ZipFile(sys.argv[1]) as archive:
     raw=archive.read("Data/Phylogenies/Complete_phylogeny.nex")
 assert sha256(raw).hexdigest()=="85fbb088e559c6b9d6b2db21b8830b4dd994bb81aa09e512d676b642b545d7c1"

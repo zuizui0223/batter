@@ -1,5 +1,7 @@
 # 翼・反響定位音と森林の鉛直構造の全球種間比較
 
+[ブラジル・ドイツで高さをそろえた森林内3層の大陸外予測](multicontinent_strata_profiles/RESULTS_JA.md)には、アマナ原表の単種全22行と学名の再照合を反映した。4大陸の二層比較の更新値も収録した。
+
 [4大陸の種別観測を使った鉛直ニッチの大陸外予測](multicontinent_observed_strata/RESULTS_JA.md)に、体重・系統を基準とした翼・声・食性の比較と、フィリピン・ブラジル4森林で層別の観測努力を補正した二層予測を収録した。
 
 地域と科を外した採餌区分の予測、系統帰無との比較、欧州・北米の鉛直構造応答への転移を[適応仮説の論文草稿](outputs/global_trait_structure/MANUSCRIPT_JA.md)にまとめた。[再計算手順](outputs/global_trait_structure/README.md)から種別結果と全感度検証を確認できる。
