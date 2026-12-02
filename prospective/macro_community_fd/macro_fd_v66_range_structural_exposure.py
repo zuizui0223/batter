@@ -47,6 +47,7 @@ def summarize_rows(rows,omit=None):
     assert abs(p.sum()-1)<1e-10
     arr=np.stack([r["metrics"] for r in rows])
     return {"species":len(rows),"families":len(fam),"genera":len(set(r["genus"] for r in rows)),
+        "family_species_counts":{f:sum(r["family"]==f for r in rows) for f in fam},
         "weighted_mean":np.einsum("i,ijk->jk",p,arr).tolist(),
         "species_mean":arr.mean(0).tolist(),"species_quantiles":np.quantile(arr,[0,.25,.5,.75,1],axis=0).tolist(),
         "supported_cells_quantiles":np.quantile([r["cells"] for r in rows],[0,.25,.5,.75,1]).tolist(),
@@ -97,7 +98,7 @@ def evaluate(R,rc,reg,eligible,V,family,genus,names,o):
         BG={}
         for d in DESIGNS:
             bg,e=moments(m,b,w,weights(bg_coords,d));errors.append(e)
-            assert np.all(bg[[0,3]]>0)
+            assert np.all(bg>0), "zero regional background component"
             BG[d]=bg
         background[r]={d:v.tolist() for d,v in BG.items()}
         for s in range(len(R)):
@@ -116,13 +117,13 @@ def evaluate(R,rc,reg,eligible,V,family,genus,names,o):
                 bg=BG[d];coarse=a[0]/bg[0];full=a[3]/bg[3]
                 # B and W nonnegative; use exact weighted sum identity even if a component is zero.
                 ratio=np.divide(a,bg,out=np.full_like(a,np.nan),where=bg>0)
-                assert np.allclose(full,(a[:3].sum(0))/bg[3],atol=1e-10)
-                rec=(np.stack([coarse,full,full-coarse,(a[1]+a[2])/a[3],a[2]/a[3],*a]))
+                assert np.allclose(full,np.sum(ratio[:3]*bg[:3],axis=0)/bg[3],atol=1e-10)
+                rec=(np.stack([coarse,full,full-coarse,(a[1]+a[2])/a[3],a[2]/a[3],*a,ratio[1],ratio[2]]))
                 assert np.isfinite(rec).all()
                 all_rows[d][r][band].append({"family":family[s],"genus":genus[s],"cells":len(ix),"coverage":len(ix)/regional,"global_cells":int(global_count[s]),"metrics":rec})
     o["support"]={"regions":counts,"unique_admitted_species":len(active),"maximum_moment_identity_error":max(errors,default=0)}
     o["background_moments"]=background
-    o["metric_order"]=["rho_coarse","rho_total","delta","fine_share","within12_share","A","B","W","T"]
+    o["metric_order"]=["rho_coarse","rho_total","delta","fine_share","within12_share","A","B","W","T","rho_between12","rho_within12"]
     o["axis_order"]=list(AXES)
     o["results"]={}
     for d in DESIGNS:
@@ -130,6 +131,10 @@ def evaluate(R,rc,reg,eligible,V,family,genus,names,o):
         supported=[r for r in REGS if all(by[r][b] is not None for b in ("short","long"))]
         allsupport=len(supported)==4 and all(by[r][b]["species"]>=20 and by[r][b]["families"]>=5 for r in REGS for b in ("short","long"))
         rec={"regions":by,"comparison_regions":supported,"support_pass":bool(allsupport),"descriptive_screen":False}
+        rec["all_species_region_rows"]={}
+        for band in BANDS:
+            ar=[x["metrics"] for r in REGS for x in all_rows[d][r][band]]
+            rec["all_species_region_rows"][band]={"rows":len(ar),"mean":np.mean(ar,axis=0).tolist() if ar else None,"note":"Unweighted species-region rows, not unique species"}
         if supported:
             sm=np.array([by[r]["short"]["weighted_mean"] for r in supported]);lg=np.array([by[r]["long"]["weighted_mean"] for r in supported])
             delta=sm[:,2]-lg[:,2]
@@ -179,7 +184,7 @@ def main():
         evaluate(R,rc,reg,eligible,V,family,genus,names,o)
         o["status"]="COMPLETE";save(o)
         # Full detailed aggregate file saved as artifact; compact result log for receipt.
-        print("V66_RESULT="+json.dumps({"status":o["status"],"primary_pass":o["primary_pass"],"V65_replay":o["V65_replay"],"support":o["support"],"background_moments":o["background_moments"],"metric_order":o["metric_order"],"axis_order":o["axis_order"],"results":{d:{"support_pass":v["support_pass"],"descriptive_screen":v["descriptive_screen"],"aggregate":v.get("aggregate"),"omit_region_differences":v.get("omit_region_differences"),"regions":{r:{b:({k:z[k] for k in ("species","families","genera","weighted_mean","species_mean","supported_cells_quantiles","regional_range_coverage_quantiles","global_range_cells_quantiles")} if z else None) for b,z in x.items()} for r,x in v["regions"].items()}} for d,v in o["results"].items()}},allow_nan=False),flush=True)
+        print("V66_RESULT="+json.dumps({"status":o["status"],"primary_pass":o["primary_pass"],"V65_replay":o["V65_replay"],"support":o["support"],"background_moments":o["background_moments"],"metric_order":o["metric_order"],"axis_order":o["axis_order"],"results":{d:{"support_pass":v["support_pass"],"descriptive_screen":v["descriptive_screen"],"aggregate":v.get("aggregate"),"all_species_region_rows":v["all_species_region_rows"],"omit_region_differences":v.get("omit_region_differences"),"regions":{r:{b:({k:z[k] for k in ("species","families","genera","weighted_mean","species_mean","supported_cells_quantiles","regional_range_coverage_quantiles","global_range_cells_quantiles")} if z else None) for b,z in x.items()} for r,x in v["regions"].items()}} for d,v in o["results"].items()}},allow_nan=False),flush=True)
     except Exception as e:
         o["failed_at"]=o["status"];o["status"]="STOP";o["error_type"]=type(e).__name__;save(o);raise
 if __name__=="__main__":main()
