@@ -1,0 +1,40 @@
+name: Wing ceiling map resolution diagnostic
+on:
+  push:
+    branches:
+      - analysis/wing-loading-ceiling-20261202
+    paths:
+      - .github/workflows/wing-ceiling-turnover-diagnostic.yml
+      - prospective/wing_loading_ceiling/turnover_diagnostic.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install fixed numerical runtime
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3
+      - name: Acquire pinned source and output
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15598676502/zip > ceiling-v1.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15431971976/zip > membership.zip
+      - name: Count species replacement on exactly the frozen comparisons
+        run: |
+          python -u prospective/wing_loading_ceiling/turnover_diagnostic.py ceiling-v1.zip membership.zip prospective/macro_community_fd/wing_call_transfer/work/v55b_global/macro_fd_v55b_predictions.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wing-ceiling-map-resolution
+          path: wing_ceiling_diagnostic/
+          retention-days: 30
+          if-no-files-found: warn
