@@ -25,7 +25,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Fixed runtime
-        run: python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 biopython==1.85 rasterio==1.4.3 pyproj==3.7.1
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 biopython==1.85 rasterio==1.4.3 pyproj==3.7.1
       - name: Compile and synthetic invariants
         run: |
           python -m py_compile prospective/sister_niche_axis/sister_support.py
