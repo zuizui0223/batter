@@ -26,7 +26,7 @@ jobs:
           python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 rasterio==1.4.3 pyproj==3.7.1
       - name: Restore verified original European source files and GitHub artifacts
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           python prospective/macro_community_fd/european_response_partition/eu/prepare_inputs.py
       - name: Native raster and matched 1-50 km test
