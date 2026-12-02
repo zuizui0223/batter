@@ -1,0 +1,31 @@
+name: Prey functional trait description
+on:
+  push:
+    branches:
+      - analysis/prey-functional-access-20261202
+    paths:
+      - '.github/workflows/prey-trait-description.yml'
+      - 'prospective/prey_functional_access_repair/describe.py'
+permissions:
+  contents: read
+jobs:
+  describe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install runtime
+        run: python -m pip install requests==2.32.3 pandas==2.2.3 openpyxl==3.1.5
+      - name: Calculate descriptions
+        run: |
+          python -m py_compile prospective/prey_functional_access_repair/describe.py
+          python prospective/prey_functional_access_repair/describe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prey-functional-trait-description
+          path: prey-trait-description/receipt.json
+          if-no-files-found: error
+          retention-days: 60
