@@ -1,0 +1,2166 @@
+{
+  "run": 46834680106,
+  "job": 143300083058,
+  "head": "cbf944627343cd3e46d6574a76aac33e0ee14ad2",
+  "artifact": [
+    {
+      "id": 15581886036,
+      "name": "polesia-synthetic-resolution",
+      "digest": "sha256:e8b771f39c160eed792e622833fd6a83fa24b88218fb034ec4858e377dd74a45",
+      "size": 10091,
+      "expired": false
+    }
+  ],
+  "scope": "synthetic population-oracle comparison, not field model or realistic power; K=1 opposite-channel same-scale models are mathematically equivalent, their reported numerical strict-win rates are optimizer noise and must not be interpreted",
+  "environment_design": {
+    "synthetic_sites": 125,
+    "candidate_25km_blocks": 29,
+    "R50_sd": [
+      0.09271144329416174,
+      0.09359481076373662,
+      0.08019606888206589,
+      0.05872453758017845
+    ],
+    "R50_pearson": [
+      [
+        1,
+        0.8841869602454943,
+        0.6761169113471422,
+        0.4453230494013254
+      ],
+      [
+        0.8841869602454943,
+        1,
+        0.7529281944613372,
+        0.5729411341412703
+      ],
+      [
+        0.6761169113471422,
+        0.7529281944613371,
+        1,
+        0.7315859261724363
+      ],
+      [
+        0.44532304940132533,
+        0.5729411341412703,
+        0.7315859261724362,
+        0.9999999999999999
+      ]
+    ],
+    "R50_spearman": [
+      [
+        0.9999999999999998,
+        0.8806892985266728,
+        0.6593336872858393,
+        0.4662433358879567
+      ],
+      [
+        0.8806892985266729,
+        0.9999999999999998,
+        0.7167858373563971,
+        0.5715780624785942
+      ],
+      [
+        0.6593336872858392,
+        0.7167858373563971,
+        1,
+        0.6884682217828477
+      ],
+      [
+        0.4662433358879567,
+        0.5715780624785942,
+        0.6884682217828478,
+        0.9999999999999998
+      ]
+    ],
+    "unique_context_cells": {
+      "1": 125,
+      "2": 110,
+      "5": 74,
+      "10": 52
+    },
+    "note": "125 environment candidate cells, not verified 125 observed survey histories"
+  },
+  "scenarios": [
+    {
+      "nights": 1,
+      "baseline_detection": 0.25,
+      "truth": "O1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 0.36895380684972706,
+      "KL_by_candidate": {
+        "N": 0.007093092085368597,
+        "O1": 0,
+        "O2": 0.0015358810517213948,
+        "O5": 0.003849320347798517,
+        "O10": 0.0055665135699441174,
+        "D1": 4.060218990992611e-16,
+        "D2": 0.0015358810517173795,
+        "D5": 0.0038493205240421207,
+        "D10": 0.00556651356994709
+      },
+      "closest_wrong_channel": "D1",
+      "wrong_channel_KL_per_site": 4.060218990992611e-16,
+      "closest_wrong_scale": "O2",
+      "wrong_scale_KL_per_site": 0.0015358810517213948,
+      "oracle_true_beats_all_wrong_channels": 0.31875,
+      "oracle_true_beats_all_other_scales_same_channel": 0.4905,
+      "oracle_true_beats_all_alternatives": 0.314,
+      "oracle_pairwise_true_vs_closest_channel": 0.4715,
+      "oracle_pairwise_true_vs_closest_scale": 0.61675,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 0.3760468989350957
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 0.36895380684972867
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 0.3704896879014485
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 0.37280312719752556
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 0.3745203204196712
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 0.36895380684972745
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 0.37048968790144454
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 0.3728031273737691
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 0.3745203204196742
+        }
+      }
+    },
+    {
+      "nights": 1,
+      "baseline_detection": 0.25,
+      "truth": "O10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 0.3709522542451638,
+      "KL_by_candidate": {
+        "N": 0.007496806268062162,
+        "O1": 0.0056410798391895965,
+        "O2": 0.004799814513729965,
+        "O5": 0.0034080479317352467,
+        "O10": 0,
+        "D1": 0.005641079839233677,
+        "D2": 0.004799814513713708,
+        "D5": 0.003408047931745903,
+        "D10": 2.2381770374484418e-15
+      },
+      "closest_wrong_channel": "D10",
+      "wrong_channel_KL_per_site": 2.2381770374484418e-15,
+      "closest_wrong_scale": "O5",
+      "wrong_scale_KL_per_site": 0.0034080479317352467,
+      "oracle_true_beats_all_wrong_channels": 0.29375,
+      "oracle_true_beats_all_other_scales_same_channel": 0.582,
+      "oracle_true_beats_all_alternatives": 0.276,
+      "oracle_pairwise_true_vs_closest_channel": 0.4915,
+      "oracle_pairwise_true_vs_closest_scale": 0.67275,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 0.37844906051322597
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 0.37659333408435347
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 0.3757520687588938
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 0.3743603021768991
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 0.37095225424516476
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 0.3765933340843975
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 0.37575206875887757
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 0.37436030217690974
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 0.37095225424516615
+        }
+      }
+    },
+    {
+      "nights": 1,
+      "baseline_detection": 0.25,
+      "truth": "D1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 0.37698547422847767,
+      "KL_by_candidate": {
+        "N": 0.017788489955630402,
+        "O1": 9.991581658852703e-16,
+        "O2": 0.003960768775615669,
+        "O5": 0.009680999832157693,
+        "O10": 0.014702828463526354,
+        "D1": 0,
+        "D2": 0.003960768775930374,
+        "D5": 0.00968099883427283,
+        "D10": 0.01470282846352695
+      },
+      "closest_wrong_channel": "O1",
+      "wrong_channel_KL_per_site": 9.991581658852703e-16,
+      "closest_wrong_scale": "D2",
+      "wrong_scale_KL_per_site": 0.003960768775930374,
+      "oracle_true_beats_all_wrong_channels": 0.32475,
+      "oracle_true_beats_all_other_scales_same_channel": 0.616,
+      "oracle_true_beats_all_alternatives": 0.32025,
+      "oracle_pairwise_true_vs_closest_channel": 0.52325,
+      "oracle_pairwise_true_vs_closest_scale": 0.7175,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 0.3947739641841081
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 0.37698547422847867
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 0.38094624300409335
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 0.38666647406063537
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 0.39168830269200394
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 0.3769854742284842
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 0.38094624300440805
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 0.3866664730627505
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 0.3916883026920046
+        }
+      }
+    },
+    {
+      "nights": 1,
+      "baseline_detection": 0.25,
+      "truth": "D10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 0.38079809728005404,
+      "KL_by_candidate": {
+        "N": 0.015496021867043542,
+        "O1": 0.012160749278947235,
+        "O2": 0.010540848793195095,
+        "O5": 0.007672105895336072,
+        "O10": 1.630305485991086e-15,
+        "D1": 0.01216074927893819,
+        "D2": 0.010540848793193433,
+        "D5": 0.0076721058953361804,
+        "D10": 0
+      },
+      "closest_wrong_channel": "O10",
+      "wrong_channel_KL_per_site": 1.630305485991086e-15,
+      "closest_wrong_scale": "D5",
+      "wrong_scale_KL_per_site": 0.0076721058953361804,
+      "oracle_true_beats_all_wrong_channels": 0.36525,
+      "oracle_true_beats_all_other_scales_same_channel": 0.672,
+      "oracle_true_beats_all_alternatives": 0.361,
+      "oracle_pairwise_true_vs_closest_channel": 0.458375,
+      "oracle_pairwise_true_vs_closest_scale": 0.7405,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 0.3962941191470975
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 0.3929588465590013
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 0.39133894607324915
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 0.38847020317539005
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 0.3807980972800557
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 0.3929588465589922
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 0.3913389460732474
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 0.38847020317539016
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 0.3807980972800585
+        }
+      }
+    },
+    {
+      "nights": 1,
+      "baseline_detection": 0.6,
+      "truth": "O1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 0.5888353289827527,
+      "KL_by_candidate": {
+        "N": 0.021271916541030146,
+        "O1": 0,
+        "O2": 0.004660394233024024,
+        "O5": 0.011580487720351461,
+        "O10": 0.016761784725587515,
+        "D1": 1.950823183629075e-15,
+        "D2": 0.004660394233033908,
+        "D5": 0.011580484739103506,
+        "D10": 0.01676178472558707
+      },
+      "closest_wrong_channel": "D1",
+      "wrong_channel_KL_per_site": 1.950823183629075e-15,
+      "closest_wrong_scale": "O2",
+      "wrong_scale_KL_per_site": 0.004660394233024024,
+      "oracle_true_beats_all_wrong_channels": 0.2725,
+      "oracle_true_beats_all_other_scales_same_channel": 0.61325,
+      "oracle_true_beats_all_alternatives": 0.26525,
+      "oracle_pairwise_true_vs_closest_channel": 0.5019999999999999,
+      "oracle_pairwise_true_vs_closest_scale": 0.6955,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 0.6101072455237828
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 0.588835328982754
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 0.5934957232157767
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 0.6004158167031041
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 0.6055971137083401
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 0.5888353289827547
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 0.5934957232157864
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 0.6004158137218562
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 0.6055971137083398
+        }
+      }
+    },
+    {
+      "nights": 1,
+      "baseline_detection": 0.6,
+      "truth": "O10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 0.5905452695940994,
+      "KL_by_candidate": {
+        "N": 0.022066842283109792,
+        "O1": 0.016609860462470476,
+        "O2": 0.014125754396148934,
+        "O5": 0.010046347476341724,
+        "O10": 0,
+        "D1": 0.016609860462467582,
+        "D2": 0.014125754396149676,
+        "D5": 0.010046347476352357,
+        "D10": 1.3226889060606099e-15
+      },
+      "closest_wrong_channel": "D10",
+      "wrong_channel_KL_per_site": 1.3226889060606099e-15,
+      "closest_wrong_scale": "O5",
+      "wrong_scale_KL_per_site": 0.010046347476341724,
+      "oracle_true_beats_all_wrong_channels": 0.28575,
+      "oracle_true_beats_all_other_scales_same_channel": 0.72425,
+      "oracle_true_beats_all_alternatives": 0.27475,
+      "oracle_pairwise_true_vs_closest_channel": 0.5073749999999999,
+      "oracle_pairwise_true_vs_closest_scale": 0.78675,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 0.612612111877209
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 0.6071551300565697
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 0.6046710239902482
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 0.600591617070441
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 0.5905452695941007
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 0.6071551300565667
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 0.604671023990249
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 0.6005916170704514
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 0.5905452695941007
+        }
+      }
+    },
+    {
+      "nights": 1,
+      "baseline_detection": 0.6,
+      "truth": "D1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 0.5923791183998585,
+      "KL_by_candidate": {
+        "N": 0.013869998818898444,
+        "O1": 1.9817660539806444e-15,
+        "O2": 0.002980129674181936,
+        "O5": 0.007530261466603948,
+        "O10": 0.010706962707871819,
+        "D1": 0,
+        "D2": 0.002980129674187315,
+        "D5": 0.007530259667185773,
+        "D10": 0.01070696270780177
+      },
+      "closest_wrong_channel": "O1",
+      "wrong_channel_KL_per_site": 1.9817660539806444e-15,
+      "closest_wrong_scale": "D2",
+      "wrong_scale_KL_per_site": 0.002980129674187315,
+      "oracle_true_beats_all_wrong_channels": 0.3445,
+      "oracle_true_beats_all_other_scales_same_channel": 0.558,
+      "oracle_true_beats_all_alternatives": 0.341,
+      "oracle_pairwise_true_vs_closest_channel": 0.522625,
+      "oracle_pairwise_true_vs_closest_scale": 0.6615,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 0.606249117218757
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 0.5923791183998606
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 0.5953592480740404
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 0.5999093798664623
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 0.6030860811077302
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 0.5923791183998603
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 0.5953592480740458
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 0.5999093780670443
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 0.6030860811076606
+        }
+      }
+    },
+    {
+      "nights": 1,
+      "baseline_detection": 0.6,
+      "truth": "D10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 0.5927069051818546,
+      "KL_by_candidate": {
+        "N": 0.015480730950775238,
+        "O1": 0.011453343556362362,
+        "O2": 0.009639031937057048,
+        "O5": 0.0067860249705668976,
+        "O10": 6.692926116217171e-15,
+        "D1": 0.011453343556362123,
+        "D2": 0.00963903193706746,
+        "D5": 0.006786024970576408,
+        "D10": 0
+      },
+      "closest_wrong_channel": "O10",
+      "wrong_channel_KL_per_site": 6.692926116217171e-15,
+      "closest_wrong_scale": "D5",
+      "wrong_scale_KL_per_site": 0.006786024970576408,
+      "oracle_true_beats_all_wrong_channels": 0.329,
+      "oracle_true_beats_all_other_scales_same_channel": 0.65175,
+      "oracle_true_beats_all_alternatives": 0.31975,
+      "oracle_pairwise_true_vs_closest_channel": 0.49574999999999997,
+      "oracle_pairwise_true_vs_closest_scale": 0.72925,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 0.6081876361326299
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 0.6041602487382169
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 0.6023459371189118
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 0.5994929301524216
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 0.5927069051818614
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 0.6041602487382167
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 0.602345937118922
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 0.5994929301524312
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 0.5927069051818695
+        }
+      }
+    },
+    {
+      "nights": 3,
+      "baseline_detection": 0.25,
+      "truth": "O1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 0.773855655388722,
+      "KL_by_candidate": {
+        "N": 0.020176283681958885,
+        "O1": 0,
+        "O2": 0.004417162520234718,
+        "O5": 0.011126687211290419,
+        "O10": 0.01595655378898243,
+        "D1": 0.007419752648525354,
+        "D2": 0.010014903574350581,
+        "D5": 0.014191622674554007,
+        "D10": 0.017393260846509617
+      },
+      "closest_wrong_channel": "D1",
+      "wrong_channel_KL_per_site": 0.007419752648525354,
+      "closest_wrong_scale": "O2",
+      "wrong_scale_KL_per_site": 0.004417162520234718,
+      "oracle_true_beats_all_wrong_channels": 0.64925,
+      "oracle_true_beats_all_other_scales_same_channel": 0.61575,
+      "oracle_true_beats_all_alternatives": 0.507,
+      "oracle_pairwise_true_vs_closest_channel": 0.7505,
+      "oracle_pairwise_true_vs_closest_scale": 0.70525,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 0.794031939070681
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 0.7738556553887234
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 0.7782728179089567
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 0.7849823426000125
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 0.7898122091777046
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 0.7812754080372473
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 0.7838705589630726
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 0.7880472780632759
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 0.7912489162352315
+        }
+      }
+    },
+    {
+      "nights": 3,
+      "baseline_detection": 0.25,
+      "truth": "O10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 0.7775541629056488,
+      "KL_by_candidate": {
+        "N": 0.020960730673324837,
+        "O1": 0.01678267510912766,
+        "O2": 0.014203029690821649,
+        "O5": 0.009932877939656656,
+        "O10": 0,
+        "D1": 0.01837780311254673,
+        "D2": 0.016699089554903495,
+        "D5": 0.013555157922776936,
+        "D10": 0.0059790153556784865
+      },
+      "closest_wrong_channel": "D10",
+      "wrong_channel_KL_per_site": 0.0059790153556784865,
+      "closest_wrong_scale": "O5",
+      "wrong_scale_KL_per_site": 0.009932877939656656,
+      "oracle_true_beats_all_wrong_channels": 0.65975,
+      "oracle_true_beats_all_other_scales_same_channel": 0.72975,
+      "oracle_true_beats_all_alternatives": 0.5725,
+      "oracle_pairwise_true_vs_closest_channel": 0.74425,
+      "oracle_pairwise_true_vs_closest_scale": 0.786,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 0.7985148935789734
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 0.7943368380147764
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 0.7917571925964701
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 0.7874870408453053
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 0.7775541629056495
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 0.7959319660181955
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 0.7942532524605522
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 0.7911093208284257
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 0.7835331782613273
+        }
+      }
+    },
+    {
+      "nights": 3,
+      "baseline_detection": 0.25,
+      "truth": "D1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 0.787860253304081,
+      "KL_by_candidate": {
+        "N": 0.04355408674712163,
+        "O1": 0.02183339320945197,
+        "O2": 0.026517521792425645,
+        "O5": 0.03367192194617913,
+        "O10": 0.03886046543757032,
+        "D1": 0,
+        "D2": 0.010137436737274286,
+        "D5": 0.024740387708043557,
+        "D10": 0.037248944809347165
+      },
+      "closest_wrong_channel": "O1",
+      "wrong_channel_KL_per_site": 0.02183339320945197,
+      "closest_wrong_scale": "D2",
+      "wrong_scale_KL_per_site": 0.010137436737274286,
+      "oracle_true_beats_all_wrong_channels": 0.83625,
+      "oracle_true_beats_all_other_scales_same_channel": 0.742,
+      "oracle_true_beats_all_alternatives": 0.68675,
+      "oracle_pairwise_true_vs_closest_channel": 0.88,
+      "oracle_pairwise_true_vs_closest_scale": 0.79225,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 0.8314143400512027
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 0.8096936465135334
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 0.8143777750965069
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 0.8215321752502603
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 0.8267207187416515
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 0.7878602533040814
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 0.7979976900413553
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 0.8126006410121247
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 0.8251091981134284
+        }
+      }
+    },
+    {
+      "nights": 3,
+      "baseline_detection": 0.25,
+      "truth": "D10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 0.7969423481503629,
+      "KL_by_candidate": {
+        "N": 0.036231678012741034,
+        "O1": 0.03166900240515909,
+        "O2": 0.028833133485807714,
+        "O5": 0.02409999245590022,
+        "O10": 0.012788296505777116,
+        "D1": 0.03103578922674638,
+        "D2": 0.02737123163773977,
+        "D5": 0.02017367808837734,
+        "D10": 0
+      },
+      "closest_wrong_channel": "O10",
+      "wrong_channel_KL_per_site": 0.012788296505777116,
+      "closest_wrong_scale": "D5",
+      "wrong_scale_KL_per_site": 0.02017367808837734,
+      "oracle_true_beats_all_wrong_channels": 0.78525,
+      "oracle_true_beats_all_other_scales_same_channel": 0.85175,
+      "oracle_true_beats_all_alternatives": 0.73,
+      "oracle_pairwise_true_vs_closest_channel": 0.83575,
+      "oracle_pairwise_true_vs_closest_scale": 0.87575,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 0.8331740261631037
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 0.8286113505555218
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 0.8257754816361704
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 0.821042340606263
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 0.8097306446561401
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 0.8279781373771091
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 0.8243135797881026
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 0.8171160262387401
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 0.7969423481503631
+        }
+      }
+    },
+    {
+      "nights": 3,
+      "baseline_detection": 0.6,
+      "truth": "O1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.1401634684533548,
+      "KL_by_candidate": {
+        "N": 0.04438107896626791,
+        "O1": 0,
+        "O2": 0.010031709741177524,
+        "O5": 0.02468262952449419,
+        "O10": 0.035499676862438614,
+        "D1": 0.04184726202817246,
+        "D2": 0.042346590610341975,
+        "D5": 0.04316407040088675,
+        "D10": 0.043795486330752725
+      },
+      "closest_wrong_channel": "D1",
+      "wrong_channel_KL_per_site": 0.04184726202817246,
+      "closest_wrong_scale": "O2",
+      "wrong_scale_KL_per_site": 0.010031709741177524,
+      "oracle_true_beats_all_wrong_channels": 0.94625,
+      "oracle_true_beats_all_other_scales_same_channel": 0.72475,
+      "oracle_true_beats_all_alternatives": 0.71525,
+      "oracle_pairwise_true_vs_closest_channel": 0.961,
+      "oracle_pairwise_true_vs_closest_scale": 0.77225,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.1845445474196228
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.140163468453356
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.1501951781945325
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.1648460979778492
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.1756631453157935
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.1820107304815275
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.182510059063697
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.183327538854242
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.1839589547841076
+        }
+      }
+    },
+    {
+      "nights": 3,
+      "baseline_detection": 0.6,
+      "truth": "O10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.145465688439811,
+      "KL_by_candidate": {
+        "N": 0.0445499285797092,
+        "O1": 0.03590601091242328,
+        "O2": 0.030416842976164923,
+        "O5": 0.021530785964268127,
+        "O10": 0,
+        "D1": 0.04404051076325457,
+        "D2": 0.043689056969459315,
+        "D5": 0.042755387478597986,
+        "D10": 0.03966771472655313
+      },
+      "closest_wrong_channel": "D10",
+      "wrong_channel_KL_per_site": 0.03966771472655313,
+      "closest_wrong_scale": "O5",
+      "wrong_scale_KL_per_site": 0.021530785964268127,
+      "oracle_true_beats_all_wrong_channels": 0.93725,
+      "oracle_true_beats_all_other_scales_same_channel": 0.85225,
+      "oracle_true_beats_all_alternatives": 0.834,
+      "oracle_pairwise_true_vs_closest_channel": 0.955,
+      "oracle_pairwise_true_vs_closest_scale": 0.887,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.1900156170195204
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.181371699352234
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.175882531415976
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.1669964744040793
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.1454656884398116
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.1895061992030658
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.1891547454092704
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.188221075918409
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.185133403166364
+        }
+      }
+    },
+    {
+      "nights": 3,
+      "baseline_detection": 0.6,
+      "truth": "D1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.127992025604646,
+      "KL_by_candidate": {
+        "N": 0.050559827111748286,
+        "O1": 0.04701052056641333,
+        "O2": 0.047635673266513676,
+        "O5": 0.04864828099187367,
+        "O10": 0.04938679150681907,
+        "D1": 0,
+        "D2": 0.012267409346099906,
+        "D5": 0.02936587501370975,
+        "D10": 0.041687235170349855
+      },
+      "closest_wrong_channel": "O1",
+      "wrong_channel_KL_per_site": 0.04701052056641333,
+      "closest_wrong_scale": "D2",
+      "wrong_scale_KL_per_site": 0.012267409346099906,
+      "oracle_true_beats_all_wrong_channels": 0.9505,
+      "oracle_true_beats_all_other_scales_same_channel": 0.769,
+      "oracle_true_beats_all_alternatives": 0.76075,
+      "oracle_pairwise_true_vs_closest_channel": 0.95925,
+      "oracle_pairwise_true_vs_closest_scale": 0.80975,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.1785518527163943
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.1750025461710594
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.1756276988711598
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.1766403065965196
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.177378817111465
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.1279920256046463
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.1402594349507456
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.1573579006183559
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.1696792607749957
+        }
+      }
+    },
+    {
+      "nights": 3,
+      "baseline_detection": 0.6,
+      "truth": "D10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.1286222204659995,
+      "KL_by_candidate": {
+        "N": 0.04784366760415867,
+        "O1": 0.04649684878074273,
+        "O2": 0.04561825013153589,
+        "O5": 0.044176634795162394,
+        "O10": 0.041673366561214786,
+        "D1": 0.04016887795637153,
+        "D2": 0.03525318146095256,
+        "D5": 0.02600036372984,
+        "D10": 0
+      },
+      "closest_wrong_channel": "O10",
+      "wrong_channel_KL_per_site": 0.041673366561214786,
+      "closest_wrong_scale": "D5",
+      "wrong_scale_KL_per_site": 0.02600036372984,
+      "oracle_true_beats_all_wrong_channels": 0.9475,
+      "oracle_true_beats_all_other_scales_same_channel": 0.88975,
+      "oracle_true_beats_all_alternatives": 0.872,
+      "oracle_pairwise_true_vs_closest_channel": 0.95725,
+      "oracle_pairwise_true_vs_closest_scale": 0.9105,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.1764658880701577
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.1751190692467417
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.174240470597535
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.1727988552611612
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.1702955870272138
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.1687910984223708
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.1638754019269517
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.154622584195839
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.1286222204659995
+        }
+      }
+    },
+    {
+      "nights": 6,
+      "baseline_detection": 0.25,
+      "truth": "O1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.1267342681250054,
+      "KL_by_candidate": {
+        "N": 0.034874087884530454,
+        "O1": 0,
+        "O2": 0.007765496700075311,
+        "O5": 0.019301811466457045,
+        "O10": 0.027756015333927193,
+        "D1": 0.02772558903488401,
+        "D2": 0.02910428924878161,
+        "D5": 0.03143117916315015,
+        "D10": 0.0332365926259158
+      },
+      "closest_wrong_channel": "D1",
+      "wrong_channel_KL_per_site": 0.02772558903488401,
+      "closest_wrong_scale": "O2",
+      "wrong_scale_KL_per_site": 0.007765496700075311,
+      "oracle_true_beats_all_wrong_channels": 0.89025,
+      "oracle_true_beats_all_other_scales_same_channel": 0.71425,
+      "oracle_true_beats_all_alternatives": 0.688,
+      "oracle_pairwise_true_vs_closest_channel": 0.92175,
+      "oracle_pairwise_true_vs_closest_scale": 0.7715,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.1616083560095356
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.1267342681250057
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.1344997648250805
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.1460360795914621
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.1544902834589323
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.1544598571598892
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.1558385573737866
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.158165447288155
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.1599708607509207
+        }
+      }
+    },
+    {
+      "nights": 6,
+      "baseline_detection": 0.25,
+      "truth": "O10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.1323561460611142,
+      "KL_by_candidate": {
+        "N": 0.035508535313675274,
+        "O1": 0.028534957963838474,
+        "O2": 0.024154826262206552,
+        "O5": 0.017009254074525162,
+        "O10": 0,
+        "D1": 0.034065160377804986,
+        "D2": 0.03308021400457195,
+        "D5": 0.030789873251675867,
+        "D10": 0.02469305845537571
+      },
+      "closest_wrong_channel": "D10",
+      "wrong_channel_KL_per_site": 0.02469305845537571,
+      "closest_wrong_scale": "O5",
+      "wrong_scale_KL_per_site": 0.017009254074525162,
+      "oracle_true_beats_all_wrong_channels": 0.8655,
+      "oracle_true_beats_all_other_scales_same_channel": 0.82025,
+      "oracle_true_beats_all_alternatives": 0.76775,
+      "oracle_pairwise_true_vs_closest_channel": 0.90675,
+      "oracle_pairwise_true_vs_closest_scale": 0.85925,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.167864681374789
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.1608911040249528
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.156510972323321
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.1493654001356393
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.132356146061116
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.1664213064389188
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.1654363600656863
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.16314601931279
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.15704920451649
+        }
+      }
+    },
+    {
+      "nights": 6,
+      "baseline_detection": 0.25,
+      "truth": "D1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.1275479114920057,
+      "KL_by_candidate": {
+        "N": 0.09141147956335863,
+        "O1": 0.07878425107541209,
+        "O2": 0.08118891376408757,
+        "O5": 0.08519343350134652,
+        "O10": 0.08790148685793144,
+        "D1": 0,
+        "D2": 0.022591335845490824,
+        "D5": 0.05326780163701373,
+        "D10": 0.08016899755876263
+      },
+      "closest_wrong_channel": "O1",
+      "wrong_channel_KL_per_site": 0.07878425107541209,
+      "closest_wrong_scale": "D2",
+      "wrong_scale_KL_per_site": 0.022591335845490824,
+      "oracle_true_beats_all_wrong_channels": 0.987,
+      "oracle_true_beats_all_other_scales_same_channel": 0.87825,
+      "oracle_true_beats_all_alternatives": 0.87475,
+      "oracle_pairwise_true_vs_closest_channel": 0.99025,
+      "oracle_pairwise_true_vs_closest_scale": 0.8945,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.218959391055364
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.2063321625674173
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.2087368252560928
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.2127413449933517
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.2154493983499366
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.127547911492006
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.1501392473374963
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.1808157131290193
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.2077169090507685
+        }
+      }
+    },
+    {
+      "nights": 6,
+      "baseline_detection": 0.25,
+      "truth": "D10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.1399130789009018,
+      "KL_by_candidate": {
+        "N": 0.06953345580616915,
+        "O1": 0.06586457572919872,
+        "O2": 0.06363351833491653,
+        "O5": 0.059991358156408346,
+        "O10": 0.05245064468137582,
+        "D1": 0.06149333174458957,
+        "D2": 0.055451416087403546,
+        "D5": 0.04250306780127718,
+        "D10": 0
+      },
+      "closest_wrong_channel": "O10",
+      "wrong_channel_KL_per_site": 0.05245064468137582,
+      "closest_wrong_scale": "D5",
+      "wrong_scale_KL_per_site": 0.04250306780127718,
+      "oracle_true_beats_all_wrong_channels": 0.95975,
+      "oracle_true_beats_all_other_scales_same_channel": 0.94325,
+      "oracle_true_beats_all_alternatives": 0.927,
+      "oracle_pairwise_true_vs_closest_channel": 0.96875,
+      "oracle_pairwise_true_vs_closest_scale": 0.95225,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.2094465347070709
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.2057776546301002
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.2035465972358175
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.19990443705731
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.192363723582277
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.201406410645491
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.1953644949883053
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.1824161467021785
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.139913078900902
+        }
+      }
+    },
+    {
+      "nights": 6,
+      "baseline_detection": 0.6,
+      "truth": "O1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.4233848357221064,
+      "KL_by_candidate": {
+        "N": 0.05045815115288879,
+        "O1": 0,
+        "O2": 0.011539942513945136,
+        "O5": 0.02818533074162318,
+        "O10": 0.040506177085793404,
+        "D1": 0.050442841118195046,
+        "D2": 0.05044571108426972,
+        "D5": 0.05045057393581537,
+        "D10": 0.05045451082023734
+      },
+      "closest_wrong_channel": "D1",
+      "wrong_channel_KL_per_site": 0.050442841118195046,
+      "closest_wrong_scale": "O2",
+      "wrong_scale_KL_per_site": 0.011539942513945136,
+      "oracle_true_beats_all_wrong_channels": 0.969,
+      "oracle_true_beats_all_other_scales_same_channel": 0.754,
+      "oracle_true_beats_all_alternatives": 0.75075,
+      "oracle_pairwise_true_vs_closest_channel": 0.9695,
+      "oracle_pairwise_true_vs_closest_scale": 0.78975,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.4738429868749952
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.4233848357221064
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.434924778236051
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.4515701664637295
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.4638910128079
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.4738276768403014
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.4738305468063762
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.4738354096579216
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.4738393465423436
+        }
+      }
+    },
+    {
+      "nights": 6,
+      "baseline_detection": 0.6,
+      "truth": "O10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.4314593157924977,
+      "KL_by_candidate": {
+        "N": 0.05014676954366686,
+        "O1": 0.040501069727911274,
+        "O2": 0.03433419372098612,
+        "O5": 0.024391651919225994,
+        "O10": 0,
+        "D1": 0.050143460178755025,
+        "D2": 0.05014130250332084,
+        "D5": 0.0501366994272703,
+        "D10": 0.050125021802157395
+      },
+      "closest_wrong_channel": "D10",
+      "wrong_channel_KL_per_site": 0.050125021802157395,
+      "closest_wrong_scale": "O5",
+      "wrong_scale_KL_per_site": 0.024391651919225994,
+      "oracle_true_beats_all_wrong_channels": 0.97625,
+      "oracle_true_beats_all_other_scales_same_channel": 0.872,
+      "oracle_true_beats_all_alternatives": 0.868,
+      "oracle_pairwise_true_vs_closest_channel": 0.9765,
+      "oracle_pairwise_true_vs_closest_scale": 0.894,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.4816060853361643
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.471960385520409
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.4657935095134837
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.4558509677117235
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.4314593157924984
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.4816027759712527
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.4816006182958184
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.4815960152197678
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.4815843375946551
+        }
+      }
+    },
+    {
+      "nights": 6,
+      "baseline_detection": 0.6,
+      "truth": "D1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.4198972065178106,
+      "KL_by_candidate": {
+        "N": 0.13051934387366235,
+        "O1": 0.13021990709412135,
+        "O2": 0.1302662899149404,
+        "O5": 0.13032129750948102,
+        "O10": 0.13038417009653946,
+        "D1": 0,
+        "D2": 0.030861670646069195,
+        "D5": 0.0748014478271454,
+        "D10": 0.1055164515083519
+      },
+      "closest_wrong_channel": "O1",
+      "wrong_channel_KL_per_site": 0.13021990709412135,
+      "closest_wrong_scale": "D2",
+      "wrong_scale_KL_per_site": 0.030861670646069195,
+      "oracle_true_beats_all_wrong_channels": 0.999,
+      "oracle_true_beats_all_other_scales_same_channel": 0.9075,
+      "oracle_true_beats_all_alternatives": 0.90725,
+      "oracle_pairwise_true_vs_closest_channel": 0.999,
+      "oracle_pairwise_true_vs_closest_scale": 0.91475,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.550416550391473
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.550117113611932
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.5501634964327509
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.5502185040272918
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.5502813766143502
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.419897206517811
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.4507588771638795
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.4946986543449563
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.5254136580261628
+        }
+      }
+    },
+    {
+      "nights": 6,
+      "baseline_detection": 0.6,
+      "truth": "D10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.4149644314852485,
+      "KL_by_candidate": {
+        "N": 0.12592348454985172,
+        "O1": 0.12570670288211927,
+        "O2": 0.12554144747509596,
+        "O5": 0.12525962822176917,
+        "O10": 0.12488852622471906,
+        "D1": 0.10288583850079162,
+        "D2": 0.08861381775421073,
+        "D5": 0.06451098767000032,
+        "D10": 0
+      },
+      "closest_wrong_channel": "O10",
+      "wrong_channel_KL_per_site": 0.12488852622471906,
+      "closest_wrong_scale": "D5",
+      "wrong_scale_KL_per_site": 0.06451098767000032,
+      "oracle_true_beats_all_wrong_channels": 0.9985,
+      "oracle_true_beats_all_other_scales_same_channel": 0.97975,
+      "oracle_true_beats_all_alternatives": 0.9795,
+      "oracle_pairwise_true_vs_closest_channel": 0.9985,
+      "oracle_pairwise_true_vs_closest_scale": 0.98225,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.5408879160351
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.5406711343673674
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.5405058789603439
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.5402240597070171
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.539852957709967
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.5178502699860397
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.503578249239459
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.4794754191552482
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.4149644314852485
+        }
+      }
+    },
+    {
+      "nights": 10,
+      "baseline_detection": 0.25,
+      "truth": "O1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.3929220754954657,
+      "KL_by_candidate": {
+        "N": 0.04511185411083814,
+        "O1": 0,
+        "O2": 0.010210275108968575,
+        "O5": 0.025100816605577253,
+        "O10": 0.036099211038026165,
+        "D1": 0.04392089399546344,
+        "D2": 0.04414285904252549,
+        "D5": 0.04452102375478854,
+        "D10": 0.04482707061236444
+      },
+      "closest_wrong_channel": "D1",
+      "wrong_channel_KL_per_site": 0.04392089399546344,
+      "closest_wrong_scale": "O2",
+      "wrong_scale_KL_per_site": 0.010210275108968575,
+      "oracle_true_beats_all_wrong_channels": 0.94675,
+      "oracle_true_beats_all_other_scales_same_channel": 0.7385,
+      "oracle_true_beats_all_alternatives": 0.72875,
+      "oracle_pairwise_true_vs_closest_channel": 0.9515,
+      "oracle_pairwise_true_vs_closest_scale": 0.776,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.4380339296063038
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.392922075495466
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.4031323506044344
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.4180228921010427
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.4290212865334915
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.4368429694909293
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.437064934537991
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.437443099250254
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.43774914610783
+        }
+      }
+    },
+    {
+      "nights": 10,
+      "baseline_detection": 0.25,
+      "truth": "O10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.4007154713160197,
+      "KL_by_candidate": {
+        "N": 0.04523112017205248,
+        "O1": 0.036463924518686644,
+        "O2": 0.030891867063980415,
+        "O5": 0.02187634943099012,
+        "O10": 0,
+        "D1": 0.04497927759616293,
+        "D2": 0.04481075642025903,
+        "D5": 0.04441339727657759,
+        "D10": 0.04329696370106676
+      },
+      "closest_wrong_channel": "D10",
+      "wrong_channel_KL_per_site": 0.04329696370106676,
+      "closest_wrong_scale": "O5",
+      "wrong_scale_KL_per_site": 0.02187634943099012,
+      "oracle_true_beats_all_wrong_channels": 0.94675,
+      "oracle_true_beats_all_other_scales_same_channel": 0.85475,
+      "oracle_true_beats_all_alternatives": 0.84475,
+      "oracle_pairwise_true_vs_closest_channel": 0.954,
+      "oracle_pairwise_true_vs_closest_scale": 0.8835,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.4459465914880714
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.4371793958347054
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.4316073383799996
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.422591820747009
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.4007154713160197
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.445694748912182
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.4455262277362784
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.4451288685925967
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.4440124350170853
+        }
+      }
+    },
+    {
+      "nights": 10,
+      "baseline_detection": 0.25,
+      "truth": "D1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.378050455196464,
+      "KL_by_candidate": {
+        "N": 0.17204546253000655,
+        "O1": 0.1670204195131924,
+        "O2": 0.1678819507041857,
+        "O5": 0.16932927019710847,
+        "O10": 0.17032677987820485,
+        "D1": 0,
+        "D2": 0.043175316644653634,
+        "D5": 0.10055105656984535,
+        "D10": 0.1503267206304743
+      },
+      "closest_wrong_channel": "O1",
+      "wrong_channel_KL_per_site": 0.1670204195131924,
+      "closest_wrong_scale": "D2",
+      "wrong_scale_KL_per_site": 0.043175316644653634,
+      "oracle_true_beats_all_wrong_channels": 1,
+      "oracle_true_beats_all_other_scales_same_channel": 0.94125,
+      "oracle_true_beats_all_alternatives": 0.94125,
+      "oracle_pairwise_true_vs_closest_channel": 1,
+      "oracle_pairwise_true_vs_closest_scale": 0.944,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.5500959177264706
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.545070874709656
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.5459324059006494
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.5473797253935722
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.5483772350746685
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.378050455196464
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.4212257718411176
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.4786015117663096
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.5283771758269384
+        }
+      }
+    },
+    {
+      "nights": 10,
+      "baseline_detection": 0.25,
+      "truth": "D10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.3860700700843147,
+      "KL_by_candidate": {
+        "N": 0.12989623611896667,
+        "O1": 0.1279740719946916,
+        "O2": 0.12676014050701748,
+        "O5": 0.12477024932415647,
+        "O10": 0.1213210732193285,
+        "D1": 0.11419982701012248,
+        "D2": 0.10292212526184792,
+        "D5": 0.07985242382740214,
+        "D10": 0
+      },
+      "closest_wrong_channel": "O10",
+      "wrong_channel_KL_per_site": 0.1213210732193285,
+      "closest_wrong_scale": "D5",
+      "wrong_scale_KL_per_site": 0.07985242382740214,
+      "oracle_true_beats_all_wrong_channels": 0.997,
+      "oracle_true_beats_all_other_scales_same_channel": 0.986,
+      "oracle_true_beats_all_alternatives": 0.98525,
+      "oracle_pairwise_true_vs_closest_channel": 0.99725,
+      "oracle_pairwise_true_vs_closest_scale": 0.98825,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.5159663062032818
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.514044142079007
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.5128302105913325
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.5108403194084714
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.5073911433036435
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.5002698970944373
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.4889921953461631
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.465922493911717
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.386070070084315
+        }
+      }
+    },
+    {
+      "nights": 10,
+      "baseline_detection": 0.6,
+      "truth": "O1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.565738274354492,
+      "KL_by_candidate": {
+        "N": 0.05089714157020702,
+        "O1": 0,
+        "O2": 0.011651128497635721,
+        "O5": 0.02844079641919324,
+        "O10": 0.040869748658170904,
+        "D1": 0.05089712544309256,
+        "D2": 0.05089712847498239,
+        "D5": 0.05089713360257479,
+        "D10": 0.05089713775196733
+      },
+      "closest_wrong_channel": "D1",
+      "wrong_channel_KL_per_site": 0.05089712544309256,
+      "closest_wrong_scale": "O2",
+      "wrong_scale_KL_per_site": 0.011651128497635721,
+      "oracle_true_beats_all_wrong_channels": 0.9715,
+      "oracle_true_beats_all_other_scales_same_channel": 0.7705,
+      "oracle_true_beats_all_alternatives": 0.766,
+      "oracle_pairwise_true_vs_closest_channel": 0.9715,
+      "oracle_pairwise_true_vs_closest_scale": 0.8035,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.6166354159246992
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.565738274354493
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.5773894028521278
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.594179070773685
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.606608023012663
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.6166353997975846
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.616635402829474
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.6166354079570664
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.6166354121064592
+        }
+      }
+    },
+    {
+      "nights": 10,
+      "baseline_detection": 0.6,
+      "truth": "O10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.575230135490299,
+      "KL_by_candidate": {
+        "N": 0.05054474641941865,
+        "O1": 0.0408288355204543,
+        "O2": 0.034614106843410854,
+        "O5": 0.02459709569944371,
+        "O10": 0,
+        "D1": 0.05054474292990167,
+        "D2": 0.050544740664241965,
+        "D5": 0.05054473594083189,
+        "D10": 0.050544724150302124
+      },
+      "closest_wrong_channel": "D10",
+      "wrong_channel_KL_per_site": 0.050544724150302124,
+      "closest_wrong_scale": "O5",
+      "wrong_scale_KL_per_site": 0.02459709569944371,
+      "oracle_true_beats_all_wrong_channels": 0.96625,
+      "oracle_true_beats_all_other_scales_same_channel": 0.87225,
+      "oracle_true_beats_all_alternatives": 0.8655,
+      "oracle_pairwise_true_vs_closest_channel": 0.96625,
+      "oracle_pairwise_true_vs_closest_scale": 0.89575,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.6257748819097178
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.6160589710107534
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.6098442423337096
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.5998272311897426
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.5752301354902996
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.6257748784202009
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.625774876154541
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.6257748714311313
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.625774859640601
+        }
+      }
+    },
+    {
+      "nights": 10,
+      "baseline_detection": 0.6,
+      "truth": "D1",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.5809139615405698,
+      "KL_by_candidate": {
+        "N": 0.23659222354291484,
+        "O1": 0.23657711271124682,
+        "O2": 0.23657931768990825,
+        "O5": 0.23657964829842487,
+        "O10": 0.2365837976330277,
+        "D1": 0,
+        "D2": 0.05427821820211236,
+        "D5": 0.13318476183252329,
+        "D10": 0.188275363619442
+      },
+      "closest_wrong_channel": "O1",
+      "wrong_channel_KL_per_site": 0.23657711271124682,
+      "closest_wrong_scale": "D2",
+      "wrong_scale_KL_per_site": 0.05427821820211236,
+      "oracle_true_beats_all_wrong_channels": 0.99975,
+      "oracle_true_beats_all_other_scales_same_channel": 0.96825,
+      "oracle_true_beats_all_alternatives": 0.96825,
+      "oracle_pairwise_true_vs_closest_channel": 0.99975,
+      "oracle_pairwise_true_vs_closest_scale": 0.9695,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.8175061850834842
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.8174910742518162
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.8174932792304779
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.8174936098389938
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.817497759173597
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.5809139615405698
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.6351921797426816
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.7140987233730929
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.769189325160011
+        }
+      }
+    },
+    {
+      "nights": 10,
+      "baseline_detection": 0.6,
+      "truth": "D10",
+      "beta": 0.6931471805599453,
+      "expected_entropy_nats_per_site": 1.575672728353421,
+      "KL_by_candidate": {
+        "N": 0.23694038080719781,
+        "O1": 0.23690879098380982,
+        "O2": 0.2368840770719509,
+        "O5": 0.23683954890008205,
+        "O10": 0.2367912662986481,
+        "D1": 0.19074174790672796,
+        "D2": 0.16169036359892505,
+        "D5": 0.11518899970972508,
+        "D10": 0
+      },
+      "closest_wrong_channel": "O10",
+      "wrong_channel_KL_per_site": 0.2367912662986481,
+      "closest_wrong_scale": "D5",
+      "wrong_scale_KL_per_site": 0.11518899970972508,
+      "oracle_true_beats_all_wrong_channels": 1,
+      "oracle_true_beats_all_other_scales_same_channel": 0.9955,
+      "oracle_true_beats_all_alternatives": 0.9955,
+      "oracle_pairwise_true_vs_closest_channel": 1,
+      "oracle_pairwise_true_vs_closest_scale": 0.996,
+      "population_fit_status": {
+        "N": {
+          "optimizer_success": true,
+          "objective": 1.8126131091606186
+        },
+        "O1": {
+          "optimizer_success": true,
+          "objective": 1.812581519337231
+        },
+        "O2": {
+          "optimizer_success": true,
+          "objective": 1.812556805425372
+        },
+        "O5": {
+          "optimizer_success": true,
+          "objective": 1.812512277253503
+        },
+        "O10": {
+          "optimizer_success": true,
+          "objective": 1.812463994652069
+        },
+        "D1": {
+          "optimizer_success": true,
+          "objective": 1.7664144762601488
+        },
+        "D2": {
+          "optimizer_success": true,
+          "objective": 1.737363091952346
+        },
+        "D5": {
+          "optimizer_success": true,
+          "objective": 1.6908617280631462
+        },
+        "D10": {
+          "optimizer_success": true,
+          "objective": 1.575672728353421
+        }
+      }
+    }
+  ]
+}
