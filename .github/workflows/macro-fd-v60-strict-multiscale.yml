@@ -1,0 +1,45 @@
+name: V60 strict multiscale transfer
+on:
+  push:
+    branches: [analysis/insect-strata-gedi-20261129]
+    paths: ['.github/workflows/macro-fd-v60-strict-multiscale.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      GDAL_HTTP_TIMEOUT: '75'
+      GDAL_HTTP_MAX_RETRY: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 7e84083976a04e2a93fd99de00a7591c527aa3ea
+          path: scale_reference
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original numerical and geospatial runtime
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 rasterio==1.4.3 pyproj==3.7.1 requests==2.32.5
+      - name: Restore original pinned source archives
+        run: python scale_reference/prospective/macro_community_fd/european_response_partition/eu/prepare_inputs.py
+      - name: Replay native profiles and test strict fold support
+        run: |
+          python -m py_compile prospective/macro_community_fd/macro_fd_v60_strict_multiscale.py
+          python -u prospective/macro_community_fd/macro_fd_v60_strict_multiscale.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v60-strict-multiscale
+          path: v60_strict_multiscale.json
+          retention-days: 30
+          if-no-files-found: error
