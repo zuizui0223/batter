@@ -1,0 +1,58 @@
+name: Monitoring support diagnosis
+on:
+  push:
+    branches:
+      - analysis/monitoring-seasonal-structure-20261202
+    paths:
+      - .github/workflows/monitoring-support-diagnosis.yml
+      - prospective/monitoring_seasonal_structure/diagnose.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout pinned published monitoring aggregates
+        uses: actions/checkout@v4
+        with:
+          repository: astutespruce/batamp-viz
+          ref: '15e2bf60d63aea0246fcec178ebd152b4164f367'
+          path: batamp
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /analysis/README.md
+            /analysis/merge.py
+            /ui/src/config.js
+            /ui/static/data/detectors.feather
+            /ui/static/data/spp_detections.feather
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch pinned environment and trait archives
+        run: |
+          mkdir -p inputs
+          gh api repos/zuizui0223/batter/actions/artifacts/15396445256/zip > inputs/availability.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15572586141/zip > inputs/environment.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15438654466/zip > inputs/traits.zip
+      - name: Install runtime
+        run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 pyarrow==19.0.1 pyproj==3.7.1
+      - name: Audit seasonal coverage and sampled landscape support
+        run: |
+          python -m py_compile prospective/monitoring_seasonal_structure/diagnose.py
+          python prospective/monitoring_seasonal_structure/diagnose.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: monitoring-support-diagnosis-results
+          path: monitoring_support_diagnosis/
+          retention-days: 30
+          if-no-files-found: warn
