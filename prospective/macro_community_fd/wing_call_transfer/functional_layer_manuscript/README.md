@@ -4,6 +4,8 @@
 
 [論文原稿](MANUSCRIPT_JA.md) ／ [検証設計と追加検証の履歴](DESIGN_JA.md) ／ [森林別の図](validation.png)
 
+[ギアナ2森林での外部検証](guianas_layer_forecast/RESULTS_JA.md)に、ブラジル3森林からの姉妹種・群集予測、常緑広葉樹・樹冠高を用いた二層地図、同所の遺伝標本の照合を収録した。
+
 ## 同封の入力から再計算する
 
 このディレクトリで次の順に実行する。必要なPythonパッケージはNumPy、pandas、SciPy、Matplotlib。系統共分散、入力表、上流の集計済み録音表はこのブランチにある。
