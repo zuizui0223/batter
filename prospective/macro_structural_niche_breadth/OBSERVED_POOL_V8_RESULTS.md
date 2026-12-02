@@ -1,0 +1,26 @@
+# V8 — observed labels within exact mapped candidate pools (2026-12-02 JST)
+
+Executed locally on frozen design 8c89af778774975795be51119c0febf34ccf23b0, six pinned source archives (original V3-V7 membership, availability, traits, native environment; original GBIF environment 15012939978 and observation audit 15012136742). ZIP SHA256 and CRC, grid hash, 27820 unique matched grouped keys and 219960 original record counts checked. Initial pre-fit assertion confused 23489 distinct species-cell count from report with full grouped row count; verified exact 27820-key one-to-one join before correcting. No fit before correction. This is new conditional analysis of existing GBIF observations against same mapped-pool support, not a new independent survey relative to earlier European GBIF; provenance overlap between maps and observations not ruled out. Main unchanged.
+
+## Support
+Fixed 122-species ternary range pool, original 1km forest cell wholly within native 12km cell, both recorded labels mapped-present at both endpoints, exact same pool vector, provider/year/480km block, distinct cells. All 2352 assignments independently reproduced by literal enumeration, no pseudoabsence. Guard24 1207 comparisons, 8 sources, 8 blocks, 16 taxa, of which 1190 same-family (1187 Vespertilionidae, 3 Rhinolophidae); guard12 1145, 10 sources, 9 blocks, 18 taxa, 1117 same-family (1116 Vespertilionidae, 1 Rhinolophidae). Same-family primary; between-family support 17/28 insufficient. Max block unweighted pair share .8521/.7851, max provider .5504/.5551. Hierarchical weighting but very few independent clusters. Training-component-specific admission fixed by design.
+
+## Held-out scores (nats per assignment)
+N = neutral; B_WA geography + conventional environment interacting with mass/wing/acoustic descriptors; H_WA adds native RH98, HP_WA adds lower-half PAVD fraction.
+| guard | held unit | scored pairs | blocks/sources | H_WA-B_WA | HP_WA-H_WA | HP_WA-N |
+|---|---|---:|---|---:|---:|---:|
+|24|joint|983|7/7|+.026954|-.018289|+.005795|
+|24|block|986|7/7|+.035602|+.006325|-.019213|
+|24|source|1122|7/7|+.026163|-.025718|+.010995|
+|12|joint|1027|7/10|+.003794|+.042836|+.005140|
+|12|block|1095|7/10|+.008350|+.037832|+.062429|
+|12|source|1095|7/10|+.006747|+.043139|+.021615|
+
+Joint guard24 PAVD increment block/provider conditional 95% [-.043152,-.003423]/[-.038730,+.011052], positive blocks/providers 1/7,2/7. Guard12 [-.001659,+.116440]/[+.000344,+.067256], 5/7,6/10. Joint support gates pass (82.6%/91.9%), biological primary screens fail. Height-only gain at guard24 joint both intervals positive ([.002619,.066824]/[.003610,.041013]), guard12 uncertain. Full model vs neutral uncertainty spans zero both guards; simpler G_M geography×mass scores -.659460/-.656379, better than HP_WA -.687353/-.688007 in both joint cohorts. HP_WA-HP_M +.009528/-.030326, intervals include zero. No robust extra trait or PAVD signal. Exploratory free-species fit has extreme held-block extrapolation (1700 standardized feature units on 3 guard24 test pairs), not optimization failure; no model rescue.
+
+## Post-result same-row diagnosis
+702 same-family comparisons occur in both guards; 576 jointly scored by both original joint-holdout fits. Reweighted on same rows and intersection pool strata, PAVD gain -.024241/+ .006082; target support alone does not explain sign difference, training support/grouping changes as well. Refit only 702 common rows: joint/block/source gains -.040890/-.042427/-.039829, all conditional intervals include zero. Joint and block scored only 509/702 and 545/702 (below 80% gate); source 684/702. No evidence of a negative ecological effect, no revised primary claim. Original model score replay exact. Independent dense trust-exact fit on one fold per guard: max score discrepancy 3.17e-7, all original fit gradients <3.47e-7. All group weights independently reproduced; swap antisymmetry and exact map pools verified.
+
+## Deliverables
+Full local ZIP macro_observed_matched_pool_v8.zip (52457 bytes, SHA256 62dba8af595b535d03a600a0f7fbf2a2b99a1b077b905ad07003cfbb232fb8ac) delivered in chat, not committed as archive. CRC and manifest checked. Members support.py c3667944679d24ec288828927994b49f8e6e5bfefed97548efddf1f312ab9a4b; run.py 3e54ec739629bb0872d14f4fe3a90f05eded7cdebffafde58ce5d369ee3f9ae1; audit.py 03efe7d1c520b185dc593a9e60ef503b68359bdca33ccaa7a56c3a85e75be2bc; common_audit.py d0d130676d22690e84767e44164a09f0282f434bb20579663880f7c31c1e8f92; results.json de72815044f9ad2621462da2df73f6919944cf282a69733c2a16ab06a40631fe; audit.json dd5e46420b24722ffe2f4489ab1cf88e633214f2ef3aa57b989d187fe5c33b30; common_audit.json f80c141f2d6e04e43e553f3a050e5f5219220d9ae1288183e5c5656f2a06e099. No raw locations or dataset IDs exported.
+Decision: observed exact mapped-pool matching does not establish a transferable structure or trait effect. Do not keep tuning GBIF. Next distinct evidence should use standardized observation effort and repeated detection histories plus independently measured structure, not another selection of the same archived positive records. This result does not negate V6's distinct conditional map interpolation signal. No true absence, realized occupancy, causal filtering, flight height or 3D airspace inferred.
