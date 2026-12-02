@@ -40,4 +40,6 @@ RMSEは対数尺度で小さいほど良い。地点・夜数での重み付け�
 
 ## 再現と帰属
 
+その後の[資源利用と気候ニッチを統合した二層ラスター](../resource_climate_layers/RESULTS_JA.md)では、各セルの気候を分布域の気候ニッチに照らし、各種の採餌法・食性・翼・声から下層と林冠への配分を推定した。国をまたぐ実測の種対、洞窟の群集、斜面での個体移動の結果も併記した。
+
 このディレクトリで `python -B project_layers.py` と `python -B plot_layers.py` を実行すると、同封の抽出表から予測・スコア・地図を再生成できる。元CSVから作り直す場合は `project_layers.py --source "National Woodland Bat Survey Data 2021-24.csv"` を使用する。SHA-256は `8556647d60d288a3e98a872afd9a5623f5c6a0d09fae84388e81b2fb47b61bd7`。NWBSの原観測と分類補正はForestry CommissionとBat Conservation Trustによる。英国公開区画、抽出表およびその派生物に含まれる公的情報は © Forestry Commission & Bat Conservation Trust copyright and/or database right 2026、Open Government Licence v3.0。英国・ドイツ・スイス・ベラルーシ・ブラジルの原研究者に各観測を帰属する。[OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
