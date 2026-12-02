@@ -84,7 +84,11 @@ jobs:
               require(bool(chosen),"no original feeding resources")
               for f in chosen:
                   require(int(f["size"])<=30_000_000,"resource exceeds bounded source audit")
-                  b=get(f["downloadUrl"]).content
+                  require(f["id"]==41975886 and f["name"]=="AfroBaT pre-imputation dataset.zip","unexpected public file ID/name")
+                  require(int(f["size"])==97758 and f["computed_md5"]=="6e9870a4801695a53f4eb1fb130d8ee0","public file metadata changed")
+                  url=f.get("downloadUrl") or f.get("download_url") or "https://figshare.com/ndownloader/files/41975886"
+                  report["download_url"]=url
+                  b=get(url).content
                   require(len(b)==int(f["size"]),"byte size mismatch")
                   md5=f.get("computed_md5") or f.get("supplied_md5")
                   require(bool(md5) and hashlib.md5(b).hexdigest()==md5,"source checksum mismatch")
