@@ -1,0 +1,8 @@
+# V74 — exact-displacement terrain-matched reference: support stop
+Run 46872714910 (initial 46872635434 failed YAML before jobs; fixed formatting only), artifact 15599696951. SHA256 8db023545d405b595d96574a2922b2b506c52cb93c8068b71380abdef31ba6dd, CRC pass, receipt SHA256 6cd21f394a1a0aa8acf49a51eb5a2a82b2577f6ec4f85ac8b826a333b882d2d0. Internal COMPLETE, screen=false. Original PHYLACINE 1162 exact checked maps incl 21 zero, 1141 positive; exact V73A outside replay errors full10 1.3281e-12, common5 2.2102e-12, common10 7.8514e-13. All 1389 exported support rows unique by frame/design/species-region; independent local count/family/quantile audit 153 checks pass, primary admission and shared sensitivity gate verified. No independent re-extraction of maps or matching.
+| Design | Full 10 arc-min retained | Common 5/10 paired retained |
+|---|---:|---:|
+| cell |64/156|64/156|
+| block5|57/154|57/154|
+| block10|58/153|56/153|
+Primary cell regional retained North America 12/43, East Asia 25/41, South America 19/40, Africa 8/32. Median original focal pair mass retained .6975. All 9 design/frame/scale support gates fail; no admitted global conditional O-T summaries exported, no conditional ecological inference or sign. Do not relax calipers/coverage or replace with a model fit to unsupported donor contexts. V71 and V73B descriptive co-enrichment retained; V73A predictive screens fail, V74 conditional effect unidentified. This is not evidence of no terrain effect. Next distinct question: quantify whether co-enrichment reflects spatial co-location of the two environmental dimensions, rather than causal attribution. Main unchanged.
