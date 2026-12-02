@@ -2,6 +2,10 @@
 
 2026年12月2日。batter の公開ブランチ282本と、開閉を含むPR 103件の一覧から、コウモリの形質・森林・分布・進化に関わる結果を照合した。PR #104の種間比較に加え、mainの広域解析台帳と並行ブランチの判定を対象とした。この台帳の既存結果に、同じ種における全球戦略と森林内の層差の新規比較を加えた。[日本語の統合原稿](functional_layer_manuscript/MANUSCRIPT_JA.md)・[新しい実測比較](functional_layer_manuscript/global_strategy_layers/RESULTS_JA.md)。[既存の広域台帳](../../../MACRO_VERTICAL_FUNCTIONAL_EVIDENCE_20261128.md)・[各資料の来歴](MANUSCRIPT_PROVENANCE_JA.md)・[PR #104](https://github.com/zuizui0223/batter/pull/104)
 
+## 森林構造の差の由来を調べた追加比較
+
+V71で得た正規化分散の差は、主比較では85.4%が同じ12 kmセル内の観測点間の違いだった。V72で食性・採餌区分・翼・声の安定した地域外予測は得られず、追加比較では同じ地域群の未知属に対して平均森林構造を加えると地理・観測基準比で予測誤差が27.2%減った。地域と属をともに外すと学習平均の方が良く、現地の層利用とV71対象群が種・地域で対応したのは1種だった。[V68–V73の判定、追加解析と照合表](functional_layer_manuscript/structure_drivers/RESULTS_JA.md)
+
 ## 統合原稿と凍結した主検定
 
 **同じ森林で記録された種は、分布域や気候が重なる相手ほど異なる高さを使うか。** 結果計算前にこの全種対の検定を最終主検定として固定した。13景観89種、821の異なる種対で、方法別に系統を調整した偏相関は音響の分布域−0.081・気候−0.014、捕獲−0.003・+0.008。すべてBM帰無の範囲内、4検定のHolm補正 p は0.919以上だった。同じ採餌戦略の中で高さ順位が反復した事例は残る。翼・採餌空間と二層SDMの先行稿は解析資料として保存し、[日本語主原稿](functional_layer_manuscript/MANUSCRIPT_JA.md)と[その英語版](functional_layer_manuscript/acoustic_resource_validation/MANUSCRIPT_EN.md)に結論を集約した。[日付を固定した設計と全結果](functional_layer_manuscript/niche_complementarity/RESULTS_JA.md)
