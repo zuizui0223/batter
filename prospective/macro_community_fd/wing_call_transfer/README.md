@@ -1,6 +1,6 @@
 # 翼・反響定位音と森林の鉛直構造の全球種間比較
 
-[統合論文](functional_layer_manuscript/MANUSCRIPT_JA.md)では、全球で同じ採餌戦略と分類される種が同じ森林の高さも共有するかを検証した。[新しい森林比較・図](functional_layer_manuscript/global_strategy_layers/RESULTS_JA.md)と[広域結果の台帳](MACRO_FINDINGS_AND_PAPER_JA.md)に判定・出典を収録した。
+[日本語の主原稿](functional_layer_manuscript/MANUSCRIPT_JA.md)・[その英語版](functional_layer_manuscript/acoustic_resource_validation/MANUSCRIPT_EN.md)。全球の戦略、翼と声の予測、姉妹種の二層SDMを一つの議論にまとめた。13景観89種の全種対による[最終主検定と図](functional_layer_manuscript/niche_complementarity/RESULTS_JA.md)、[同一戦略内の層差](functional_layer_manuscript/global_strategy_layers/RESULTS_JA.md)、[統合の記録](MACRO_FINDINGS_AND_PAPER_JA.md)を参照。
 
 [ギアナ2森林での外部予測](functional_layer_manuscript/guianas_layer_forecast/RESULTS_JA.md)では、ブラジルの姉妹種で予測した上層捕獲差を独立資料で評価した。常緑広葉樹と樹冠高を用いた[二層地図](functional_layer_manuscript/guianas_layer_forecast/paired_forest_layers.tif)と、調査森林で同日採集された[両種の遺伝標本](functional_layer_manuscript/guianas_layer_forecast/shared_voucher_dates.csv)を収録した。
 

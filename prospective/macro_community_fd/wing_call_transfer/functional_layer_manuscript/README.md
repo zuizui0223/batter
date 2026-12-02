@@ -1,6 +1,6 @@
 # コウモリの機能形質と森林の鉛直配分
 
-[日本語原稿](MANUSCRIPT_JA.md)・[英文原稿](acoustic_resource_validation/MANUSCRIPT_EN.md)。全球1,034種に用いた戦略を13景観87種に対応づけ、同一戦略の種対の順位を独立森林に移した。[新しい比較、図、再計算手順](global_strategy_layers/RESULTS_JA.md)・[進化比較・音響・餌の再計算](acoustic_resource_validation/README.md)。
+[日本語の主原稿](MANUSCRIPT_JA.md)と[同じ論文の英文](acoustic_resource_validation/MANUSCRIPT_EN.md)。[最終主検定](niche_complementarity/RESULTS_JA.md)は水平ニッチの重複と鉛直分離の関係を13景観89種で評価した。[全球戦略と層利用の比較](global_strategy_layers/RESULTS_JA.md)と[系統・資源の結果](acoustic_resource_validation/README.md)は同じ原稿の補助解析である。
 
 [論文原稿](MANUSCRIPT_JA.md) ／ [検証設計と追加検証の履歴](DESIGN_JA.md) ／ [森林別の図](validation.png)
 
