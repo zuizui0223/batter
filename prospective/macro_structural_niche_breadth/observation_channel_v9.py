@@ -107,8 +107,9 @@ def prepare(s,names,M,a,V,g):
     d["mic"]=np.log1p(d.micHt);d["effort"]=np.log(d.detectorNights);d["nabat"]=(d.source=="nabat").astype(float);d["activity"]=(d.countType=="a").astype(float)
     census=[]
     for name,x in d.groupby("name"):
-        z=support(x);ok=z["rows"]>=20 and min(z["positive"],z["zero"])>=5 and z["blocks"]>=3 and z["sources"]>=2;census.append({"species":name,**z,"admit":bool(ok)})
-    keep={x["species"] for x in census if x["admit"]};d=d[d.name.isin(keep)].reset_index(drop=True)
+        z=support(x);ok=z["rows"]>=20 and min(z["positive"],z["zero"])>=5 and z["blocks"]>=3 and z["sources"]>=2;census.append({"taxon":name,**z,"admit":bool(ok)})
+    keep={x["taxon"] for x in census if x["admit"]};d=d[d.name.isin(keep)].reset_index(drop=True)
+    need(set(d.name.unique())==keep,"admitted roster identity")
     return d,{"candidate_species":census,"admitted":support(d)}
 BASE=["row","col","bio1","bio4","bio5","bio6","bio12","bio15","cover","pai","abslat","height","prev","year","sin","cos","mic","effort","nabat","activity"]
 MODELS={"N":("BB",False,False,True),"BB_B":("BB",False,False,False),"BB_D":("BB",False,True,False)}
