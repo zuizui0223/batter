@@ -1,0 +1,40 @@
+name: NPS deployment file night audit
+on:
+  push:
+    branches: [analysis/monitoring-network-intake-20261202]
+    paths:
+      - .github/workflows/monitoring-night-audit.yml
+      - prospective/monitoring_network_intake/night_audit.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq mdbtools
+          python -m pip install requests==2.32.5 numpy==2.2.6 pandas==2.2.3 pyproj==3.7.1
+      - name: Pinned environment and traits
+        run: |
+          mkdir -p inputs
+          gh api repos/zuizui0223/batter/actions/artifacts/15396445256/zip > inputs/availability.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15438654466/zip > inputs/traits.zip
+      - run: |
+          python -m py_compile prospective/monitoring_network_intake/night_audit.py
+          python prospective/monitoring_network_intake/night_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nps-deployment-file-night-audit
+          path: monitoring_night_results/
+          retention-days: 30
+          if-no-files-found: error
