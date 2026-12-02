@@ -2,6 +2,10 @@
 
 2026年12月2日。batter の公開ブランチ282本と、開閉を含むPR 103件の一覧から、コウモリの形質・森林・分布・進化に関わる結果を照合した。PR #104の種間比較に加え、mainの広域解析台帳と並行ブランチの判定を対象とした。この台帳の既存結果に、同じ種における全球戦略と森林内の層差の新規比較を加えた。[日本語の統合原稿](functional_layer_manuscript/MANUSCRIPT_JA.md)・[新しい実測比較](functional_layer_manuscript/global_strategy_layers/RESULTS_JA.md)。[既存の広域台帳](../../../MACRO_VERTICAL_FUNCTIONAL_EVIDENCE_20261128.md)・[各資料の来歴](MANUSCRIPT_PROVENANCE_JA.md)・[PR #104](https://github.com/zuizui0223/batter/pull/104)
 
+## 地上高別の立体SDM
+
+欧州・南米の6景観16種から2–24 mの高さ別の相対音響活動適性を予測した。267地理セルに8,798種×セル×高度区間を出力した。水平の空間保留では定数予測を16種とも改善し、鉛直の森林保留では樹冠高を含むモデルの平均対数損失0.948に対して等配分0.892だった。[操作できる地図・全予測・検証](functional_layer_manuscript/height_sdm/RESULTS_JA.md)
+
 ## 森林構造の差の由来を調べた追加比較
 
 V71で得た正規化分散の差は、主比較では85.4%が同じ12 kmセル内の観測点間の違いだった。V72で食性・採餌区分・翼・声の安定した地域外予測は得られず、追加比較では同じ地域群の未知属に対して平均森林構造を加えると地理・観測基準比で予測誤差が27.2%減った。地域と属をともに外すと学習平均の方が良く、現地の層利用とV71対象群が種・地域で対応したのは1種だった。[V68–V73の判定、追加解析と照合表](functional_layer_manuscript/structure_drivers/RESULTS_JA.md)

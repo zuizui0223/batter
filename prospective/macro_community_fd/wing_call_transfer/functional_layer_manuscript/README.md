@@ -6,6 +6,8 @@
 
 [ギアナ2森林での外部検証](guianas_layer_forecast/RESULTS_JA.md)に、ブラジル3森林からの姉妹種・群集予測、常緑広葉樹・樹冠高を用いた二層地図、同所の遺伝標本の照合を収録した。
 
+[メートル単位の立体SDM](height_sdm/RESULTS_JA.md)では、欧州・南米の16種について、高さを切り替えられる[地図](height_sdm/height_sdm.html)と[緯度・経度・地上高のNetCDF](height_sdm/forest_height_sdm.nc)を公開した。
+
 ## 同封の入力から再計算する
 
 このディレクトリで次の順に実行する。必要なPythonパッケージはNumPy、pandas、SciPy、Matplotlib。系統共分散、入力表、上流の集計済み録音表はこのブランチにある。
