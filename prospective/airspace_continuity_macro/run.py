@@ -30,8 +30,14 @@ def dryad(rec):
     rec["doi"]=doi
     rec["title"]=j["title"]
     rec["license"]=j.get("license")
-    vlink=j["_links"]["stash:version"]["href"]
-    v=json.loads(get(urllib.parse.urljoin(base,vlink),rec))
+    versions=json.loads(get(urllib.parse.urljoin(base,j["_links"]["stash:versions"]["href"]),rec))["_embedded"]["stash:versions"]
+    if len(versions)==1: v=versions[0]
+    else:
+        vv=[x for x in versions if str(x.get("publicationDate",x.get("published",""))).startswith("2025-10-16")]
+        if len(vv)!=1: raise ValueError("ambiguous published version")
+        v=vv[0]
+    if "hedgerow" not in j["title"].lower(): raise ValueError("title mismatch")
+    if not any(x in str(rec["license"]).lower() for x in ["cc0","cc-zero","publicdomain","cc-by-4.0","creativecommons.org/licenses/by/4.0"]): raise ValueError("license not admitted")
     rec["version"]=v.get("versionNumber")
     fl=v["_links"]["stash:files"]["href"]
     files=json.loads(get(urllib.parse.urljoin(base,fl),rec))["_embedded"]["stash:files"]
