@@ -1,0 +1,35 @@
+name: Public monitoring network intake
+on:
+  push:
+    branches:
+      - analysis/monitoring-network-intake-20261202
+    paths:
+      - .github/workflows/monitoring-network-intake.yml
+      - prospective/monitoring_network_intake/intake.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq mdbtools
+          python -m pip install requests==2.32.5
+      - name: Public source schema and effort support
+        run: |
+          python -m py_compile prospective/monitoring_network_intake/intake.py
+          python prospective/monitoring_network_intake/intake.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: monitoring-network-intake-results
+          path: monitoring_network_intake/receipt.json
+          retention-days: 30
+          if-no-files-found: warn
