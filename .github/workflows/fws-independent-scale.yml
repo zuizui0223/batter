@@ -1,0 +1,39 @@
+name: Independent FWS recorded-coordinate forest profile scale
+on:
+  push:
+    branches: [analysis/fws-independent-scale-20261202]
+    paths:
+      - '.github/workflows/fws-independent-scale.yml'
+      - 'prospective/macro_community_fd/fws_independent_scale/run.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install read-only Access database reader and numeric tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y mdbtools
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 rasterio==1.4.3 pyproj==3.7.1 requests==2.32.5
+      - name: Reconstruct fixed route records and score identical pairs at four scales
+        run: |
+          python -u prospective/macro_community_fd/fws_independent_scale/run.py
+      - name: Archive aggregate result only
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fws-independent-scale
+          path: fws_independent_scale_result.json
+          retention-days: 30
+          if-no-files-found: error
