@@ -1,0 +1,33 @@
+name: Wing loading ceiling result audit
+on:
+  push:
+    branches:
+      - analysis/wing-loading-ceiling-20261202
+    paths:
+      - .github/workflows/wing-loading-ceiling-audit.yml
+      - prospective/wing_loading_ceiling/audit.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Acquire immutable completed output
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15598676502/zip > ceiling-v1.zip
+          echo '343ebb8e2eb693555e98a4755f5a5294aae6c965c4d56f5943ab88ecae4b02fa  ceiling-v1.zip' | sha256sum -c -
+      - name: Audit and print exact results
+        run: python -u prospective/wing_loading_ceiling/audit.py ceiling-v1.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wing-loading-ceiling-audit
+          path: wing_ceiling_audit/
+          if-no-files-found: warn
+          retention-days: 30
