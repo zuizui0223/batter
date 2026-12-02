@@ -152,7 +152,7 @@ def primary():
         olds=pd.read_csv(ROOT/(prefix+"scores.csv"))
         probs=pd.read_csv(ROOT/(prefix+"predictions.csv"))
         for cutoff in [5,10]:
-            eligible=data[data[score.LAYERS].sum(1)>=cutoff].dropna(subset=required+["tip"])
+            eligible=data[data[score.LAYERS].sum(axis=1)>=cutoff].dropna(subset=required+["tip"])
             for held in score.EFFORT:
                 test=eligible[eligible.forest.eq(held)]
                 train=eligible[eligible.forest.ne(held)&~eligible.species.isin(test.species)]
@@ -177,8 +177,8 @@ def primary():
     olds=pd.read_csv(ROOT/"belarus_scores.csv");probs=pd.read_csv(ROOT/"belarus_predictions.csv")
     ref=pd.read_csv(ROOT/"regional_predictions.csv")
     for cutoff in [5,10]:
-        train=data.loc[data.forest.eq("Amana")&(data[score.LAYERS].sum(1)>=cutoff)].dropna(subset=required+["tip"])
-        eligible={s:set(p.index[p.sum(1)>=cutoff]) for s,p in profiles.items()}
+        train=data.loc[data.forest.eq("Amana")&(data[score.LAYERS].sum(axis=1)>=cutoff)].dropna(subset=required+["tip"])
+        eligible={s:set(p.index[p.sum(axis=1)>=cutoff]) for s,p in profiles.items()}
         for structure,p in profiles.items():
             test=european.drop(columns=score.LAYERS).merge(p,left_on="species",right_index=True,validate="one_to_one")
             for roster,named in [("within_structure",eligible[structure]),("same_species_both",set.intersection(*eligible.values()))]:
@@ -195,7 +195,7 @@ def primary():
                 require(set(take.species)==set(pr.loc[pr.model.eq("base"),"species"]),"Belarus roster mismatch")
                 saved=saved_probs(pr,lookup,["predicted_"+l for l in score.LAYERS])
                 for m in lookup:
-                    refm=ref.query("threshold==@cutoff and roster=='with_call' and held_forest=='Bavarian' and model==@lookup[@m]") if False else ref[(ref.threshold==cutoff)&ref.roster.eq("with_call")&ref.held_forest.eq("Bavarian")&ref.model.eq(lookup[m])]
+                    refm=ref[(ref.threshold==cutoff)&ref.roster.eq("with_call")&ref.held_forest.eq("Bavarian")&ref.model.eq(lookup[m])]
                     refm=refm.set_index("species")[score.LAYERS]
                     shared=saved[m].index.intersection(refm.index)
                     require(np.allclose(saved[m].loc[shared].to_numpy(),refm.loc[shared].to_numpy(),atol=1e-8),"Belarus shared prediction mismatch")
@@ -210,7 +210,7 @@ def swiss_external():
     swiss=sr.set_index(a.species_key(sr.taxon)).join(eu,how="inner")
     olds=pd.read_csv(f.parent/"swiss_vertical.csv")
     for cutoff in [5,10]:
-        train=brazil[brazil[score.LAYERS].sum(1)>=cutoff]
+        train=brazil[brazil[score.LAYERS].sum(axis=1)>=cutoff]
         test=swiss[(swiss.closed_low+swiss.closed_high)>=cutoff]
         require(len(train)==(7 if cutoff==5 else 6) and len(test)==(8 if cutoff==5 else 7),"Swiss support")
         tag={"source":"swiss_two_layer","held_forest":"Swiss","threshold":cutoff}
