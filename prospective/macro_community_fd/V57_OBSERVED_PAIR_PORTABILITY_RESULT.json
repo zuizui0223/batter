@@ -1,0 +1,5646 @@
+{
+  "status": "COMPLETE",
+  "source_commit": "6665e5d3c1ca75b717dc2afd721a5851df4aa1fe",
+  "source_blob": "8c8aa538c031709a78e00c2018c11d683bb769c8",
+  "execution": "Actual in-turn JavaScript calculation on connector-fetched pinned CSV; Node offline wrapper saved but not independently CLI-replayed.",
+  "protocol_commit": "7ca1df3828bdb81978c04b0dce4e5c32331cb260",
+  "code_commit": "4c734870f76af58af1bb00e39ec2041b22265648",
+  "source_rows": 191,
+  "source_species": 94,
+  "source_contexts": 16,
+  "source_studies": 12,
+  "source_landscapes": 10,
+  "within_forest_count_rows": 175,
+  "analyses": {
+    "primary": {
+      "min_total": 5,
+      "pseudocount": 0.5,
+      "eligible_rows": 157,
+      "eligible_contexts": [
+        {
+          "cid": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "study": "Ingle",
+          "eligible_rows": 10
+        },
+        {
+          "cid": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "study": "Duya",
+          "eligible_rows": 8
+        },
+        {
+          "cid": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "study": "Bernard",
+          "eligible_rows": 24
+        },
+        {
+          "cid": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "study": "Gregorin",
+          "eligible_rows": 13
+        },
+        {
+          "cid": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "study": "Peters",
+          "eligible_rows": 6
+        },
+        {
+          "cid": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "study": "Peters",
+          "eligible_rows": 6
+        },
+        {
+          "cid": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "study": "Silva",
+          "eligible_rows": 22
+        },
+        {
+          "cid": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "study": "Silva",
+          "eligible_rows": 25
+        },
+        {
+          "cid": "Europe|acoustic|call_sequences|Thayatal|Plank|forest",
+          "landscape": "Thayatal",
+          "study": "Plank",
+          "eligible_rows": 12
+        },
+        {
+          "cid": "Europe|acoustic|minutes|Bavarian_forest|Mueller|canopy_ground",
+          "landscape": "Bavarian_forest",
+          "study": "Mueller",
+          "eligible_rows": 6
+        },
+        {
+          "cid": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "study": "Yoh",
+          "eligible_rows": 10
+        },
+        {
+          "cid": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "study": "Yoh",
+          "eligible_rows": 10
+        },
+        {
+          "cid": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "study": "Marques",
+          "eligible_rows": 5
+        }
+      ],
+      "support": [
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "eligible_species": 10,
+          "training_candidates": [
+            {
+              "context": "Asia|net|captures|Palanan|Duya|forest",
+              "shared_species": 4
+            }
+          ],
+          "qualifying_train_contexts": 1,
+          "qualifying_train_landscapes": 1,
+          "scored_species": 4,
+          "pairs": 6,
+          "admitted": true
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "eligible_species": 8,
+          "training_candidates": [
+            {
+              "context": "Asia|net|captures|Makiling|Ingle|forest",
+              "shared_species": 4
+            }
+          ],
+          "qualifying_train_contexts": 1,
+          "qualifying_train_landscapes": 1,
+          "scored_species": 4,
+          "pairs": 6,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "eligible_species": 24,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|RioDoce|Gregorin|forest",
+              "shared_species": 5
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|logged",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+              "shared_species": 3
+            }
+          ],
+          "qualifying_train_contexts": 3,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 6,
+          "pairs": 12,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "eligible_species": 13,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|BDFFP|Bernard|primary",
+              "shared_species": 5
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|logged",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|continuous",
+              "shared_species": 6
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|fragments",
+              "shared_species": 6
+            }
+          ],
+          "qualifying_train_contexts": 5,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 8,
+          "pairs": 24,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "eligible_species": 6,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|BDFFP|Bernard|primary",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|RioDoce|Gregorin|forest",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|continuous",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|fragments",
+              "shared_species": 5
+            }
+          ],
+          "qualifying_train_contexts": 4,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 5,
+          "pairs": 10,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "eligible_species": 6,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|BDFFP|Bernard|primary",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|RioDoce|Gregorin|forest",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|continuous",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|fragments",
+              "shared_species": 5
+            }
+          ],
+          "qualifying_train_contexts": 4,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 5,
+          "pairs": 10,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "eligible_species": 22,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|RioDoce|Gregorin|forest",
+              "shared_species": 6
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|logged",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+              "shared_species": 3
+            }
+          ],
+          "qualifying_train_contexts": 3,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 6,
+          "pairs": 15,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "eligible_species": 25,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|RioDoce|Gregorin|forest",
+              "shared_species": 6
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|logged",
+              "shared_species": 5
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+              "shared_species": 5
+            }
+          ],
+          "qualifying_train_contexts": 3,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 8,
+          "pairs": 22,
+          "admitted": true
+        },
+        {
+          "target": "Europe|acoustic|call_sequences|Thayatal|Plank|forest",
+          "eligible_species": 12,
+          "training_candidates": [],
+          "qualifying_train_contexts": 0,
+          "qualifying_train_landscapes": 0,
+          "scored_species": 0,
+          "pairs": 0,
+          "admitted": false
+        },
+        {
+          "target": "Europe|acoustic|minutes|Bavarian_forest|Mueller|canopy_ground",
+          "eligible_species": 6,
+          "training_candidates": [],
+          "qualifying_train_contexts": 0,
+          "qualifying_train_landscapes": 0,
+          "scored_species": 0,
+          "pairs": 0,
+          "admitted": false
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "eligible_species": 10,
+          "training_candidates": [
+            {
+              "context": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+              "shared_species": 5
+            }
+          ],
+          "qualifying_train_contexts": 1,
+          "qualifying_train_landscapes": 1,
+          "scored_species": 5,
+          "pairs": 10,
+          "admitted": true
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "eligible_species": 10,
+          "training_candidates": [
+            {
+              "context": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+              "shared_species": 5
+            }
+          ],
+          "qualifying_train_contexts": 1,
+          "qualifying_train_landscapes": 1,
+          "scored_species": 5,
+          "pairs": 10,
+          "admitted": true
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "eligible_species": 5,
+          "training_candidates": [
+            {
+              "context": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+              "shared_species": 5
+            },
+            {
+              "context": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+              "shared_species": 5
+            }
+          ],
+          "qualifying_train_contexts": 2,
+          "qualifying_train_landscapes": 1,
+          "scored_species": 5,
+          "pairs": 10,
+          "admitted": true
+        }
+      ],
+      "scored_contexts": [
+        {
+          "id": "Asia|net|captures|Makiling|Ingle|forest",
+          "continent": "Asia",
+          "gid": "Asia|net|captures",
+          "landscape": "Makiling",
+          "study": "Ingle",
+          "context": "forest",
+          "scored_species": 4,
+          "pairs": 6,
+          "mse_neutral": 7.835159321953043,
+          "mse_transfer": 8.866473172821653,
+          "gain": -1.0313138508686102,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 2.303289828563666,
+          "mean_abs_predicted": 1.4222995048915366,
+          "mean_train_landscapes": 1
+        },
+        {
+          "id": "Asia|net|captures|Palanan|Duya|forest",
+          "continent": "Asia",
+          "gid": "Asia|net|captures",
+          "landscape": "Palanan",
+          "study": "Duya",
+          "context": "forest",
+          "scored_species": 4,
+          "pairs": 6,
+          "mse_neutral": 2.53598719173732,
+          "mse_transfer": 8.866473172821653,
+          "gain": -6.330485981084333,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 1.4222995048915366,
+          "mean_abs_predicted": 2.303289828563666,
+          "mean_train_landscapes": 1
+        },
+        {
+          "id": "South_America|net|captures|BDFFP|Bernard|primary",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "BDFFP",
+          "study": "Bernard",
+          "context": "primary",
+          "scored_species": 6,
+          "pairs": 12,
+          "mse_neutral": 4.359123309889514,
+          "mse_transfer": 4.412014361330932,
+          "gain": -0.052891051441418035,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 1.8239115783799267,
+          "mean_abs_predicted": 1.7365096527316022,
+          "mean_train_landscapes": 1.0833333333333333
+        },
+        {
+          "id": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "RioDoce",
+          "study": "Gregorin",
+          "context": "forest",
+          "scored_species": 8,
+          "pairs": 24,
+          "mse_neutral": 4.289347239468661,
+          "mse_transfer": 1.9439690473353088,
+          "gain": 2.345378192133352,
+          "sign_concordance": 0.8333333333333334,
+          "mean_abs_observed": 1.7318293854900322,
+          "mean_abs_predicted": 1.599253285800818,
+          "mean_train_landscapes": 1.125
+        },
+        {
+          "id": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "Pinkaiti",
+          "study": "Peters",
+          "context": "logged",
+          "scored_species": 5,
+          "pairs": 10,
+          "mse_neutral": 1.4248190578659372,
+          "mse_transfer": 4.740384248597708,
+          "gain": -3.315565190731771,
+          "sign_concordance": 0.5,
+          "mean_abs_observed": 1.0273109699833438,
+          "mean_abs_predicted": 1.3788567671792487,
+          "mean_train_landscapes": 1.3
+        },
+        {
+          "id": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "Pinkaiti",
+          "study": "Peters",
+          "context": "unlogged",
+          "scored_species": 5,
+          "pairs": 10,
+          "mse_neutral": 2.394778226074353,
+          "mse_transfer": 5.78804571819769,
+          "gain": -3.393267492123337,
+          "sign_concordance": 0.6,
+          "mean_abs_observed": 1.3422887270846136,
+          "mean_abs_predicted": 1.3788567671792487,
+          "mean_train_landscapes": 1.3
+        },
+        {
+          "id": "South_America|net|captures|BDFFP|Silva|continuous",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "BDFFP",
+          "study": "Silva",
+          "context": "continuous",
+          "scored_species": 6,
+          "pairs": 15,
+          "mse_neutral": 3.7718510979364064,
+          "mse_transfer": 1.467190016447763,
+          "gain": 2.3046610814886437,
+          "sign_concordance": 0.8,
+          "mean_abs_observed": 1.6946498577646139,
+          "mean_abs_predicted": 1.6831282371126621,
+          "mean_train_landscapes": 1.2
+        },
+        {
+          "id": "South_America|net|captures|BDFFP|Silva|fragments",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "BDFFP",
+          "study": "Silva",
+          "context": "fragments",
+          "scored_species": 8,
+          "pairs": 22,
+          "mse_neutral": 4.974862561706195,
+          "mse_transfer": 3.587059946700712,
+          "gain": 1.3878026150054832,
+          "sign_concordance": 0.7272727272727273,
+          "mean_abs_observed": 1.782140659991611,
+          "mean_abs_predicted": 1.5135244996362867,
+          "mean_train_landscapes": 1.1363636363636365
+        },
+        {
+          "id": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "continent": "South_America",
+          "gid": "South_America|acoustic|bat_passes",
+          "landscape": "BDFFP",
+          "study": "Yoh",
+          "context": "primary",
+          "scored_species": 5,
+          "pairs": 10,
+          "mse_neutral": 0.5387267924114909,
+          "mse_transfer": 14.262332383862951,
+          "gain": -13.72360559145146,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 0.6307756585607642,
+          "mean_abs_predicted": 3.327723394023624,
+          "mean_train_landscapes": 1
+        },
+        {
+          "id": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "continent": "South_America",
+          "gid": "South_America|acoustic|bat_passes",
+          "landscape": "BDFFP",
+          "study": "Yoh",
+          "context": "secondary",
+          "scored_species": 5,
+          "pairs": 10,
+          "mse_neutral": 0.806978565041448,
+          "mse_transfer": 13.805910899884676,
+          "gain": -12.998932334843229,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 0.7465905387642728,
+          "mean_abs_predicted": 3.327723394023624,
+          "mean_train_landscapes": 1
+        },
+        {
+          "id": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "continent": "South_America",
+          "gid": "South_America|acoustic|bat_passes",
+          "landscape": "Amana",
+          "study": "Marques",
+          "context": "forest",
+          "scored_species": 5,
+          "pairs": 10,
+          "mse_neutral": 17.14768493920969,
+          "mse_transfer": 13.804403271903595,
+          "gain": 3.343281667306094,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 3.327723394023624,
+          "mean_abs_predicted": 0.5625339075568565,
+          "mean_train_landscapes": 1
+        }
+      ],
+      "landscapes": [
+        {
+          "gid": "Asia|net|captures",
+          "continent": "Asia",
+          "landscape": "Makiling",
+          "contexts": 1,
+          "studies": 1,
+          "mse_neutral": 7.835159321953043,
+          "mse_transfer": 8.866473172821653,
+          "gain": -1.0313138508686102,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 2.303289828563666,
+          "mean_abs_predicted": 1.4222995048915366,
+          "mean_train_landscapes": 1
+        },
+        {
+          "gid": "Asia|net|captures",
+          "continent": "Asia",
+          "landscape": "Palanan",
+          "contexts": 1,
+          "studies": 1,
+          "mse_neutral": 2.53598719173732,
+          "mse_transfer": 8.866473172821653,
+          "gain": -6.330485981084333,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 1.4222995048915366,
+          "mean_abs_predicted": 2.303289828563666,
+          "mean_train_landscapes": 1
+        },
+        {
+          "gid": "South_America|net|captures",
+          "continent": "South_America",
+          "landscape": "BDFFP",
+          "contexts": 3,
+          "studies": 2,
+          "mse_neutral": 4.366240069855408,
+          "mse_transfer": 3.469569671452585,
+          "gain": 0.8966703984028227,
+          "sign_concordance": 0.7151515151515151,
+          "mean_abs_observed": 1.7811534186290197,
+          "mean_abs_predicted": 1.6674180105530383,
+          "mean_train_landscapes": 1.1257575757575757
+        },
+        {
+          "gid": "South_America|net|captures",
+          "continent": "South_America",
+          "landscape": "RioDoce",
+          "contexts": 1,
+          "studies": 1,
+          "mse_neutral": 4.289347239468661,
+          "mse_transfer": 1.9439690473353088,
+          "gain": 2.345378192133352,
+          "sign_concordance": 0.8333333333333334,
+          "mean_abs_observed": 1.7318293854900322,
+          "mean_abs_predicted": 1.599253285800818,
+          "mean_train_landscapes": 1.125
+        },
+        {
+          "gid": "South_America|net|captures",
+          "continent": "South_America",
+          "landscape": "Pinkaiti",
+          "contexts": 2,
+          "studies": 1,
+          "mse_neutral": 1.9097986419701451,
+          "mse_transfer": 5.264214983397699,
+          "gain": -3.3544163414275543,
+          "sign_concordance": 0.55,
+          "mean_abs_observed": 1.1847998485339786,
+          "mean_abs_predicted": 1.3788567671792487,
+          "mean_train_landscapes": 1.3
+        },
+        {
+          "gid": "South_America|acoustic|bat_passes",
+          "continent": "South_America",
+          "landscape": "BDFFP",
+          "contexts": 2,
+          "studies": 1,
+          "mse_neutral": 0.6728526787264695,
+          "mse_transfer": 14.034121641873814,
+          "gain": -13.361268963147344,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 0.6886830986625185,
+          "mean_abs_predicted": 3.327723394023624,
+          "mean_train_landscapes": 1
+        },
+        {
+          "gid": "South_America|acoustic|bat_passes",
+          "continent": "South_America",
+          "landscape": "Amana",
+          "contexts": 1,
+          "studies": 1,
+          "mse_neutral": 17.14768493920969,
+          "mse_transfer": 13.804403271903595,
+          "gain": 3.343281667306094,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 3.327723394023624,
+          "mean_abs_predicted": 0.5625339075568565,
+          "mean_train_landscapes": 1
+        }
+      ],
+      "groups": [
+        {
+          "gid": "Asia|net|captures",
+          "continent": "Asia",
+          "landscapes": 2,
+          "mse_neutral": 5.185573256845181,
+          "mse_transfer": 8.866473172821653,
+          "gain": -3.6808999159764717,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 1.8627946667276012,
+          "mean_abs_predicted": 1.8627946667276012,
+          "mean_train_landscapes": 1
+        },
+        {
+          "gid": "South_America|net|captures",
+          "continent": "South_America",
+          "landscapes": 3,
+          "mse_neutral": 3.5217953170980714,
+          "mse_transfer": 3.5592512340618647,
+          "gain": -0.03745591696379321,
+          "sign_concordance": 0.6994949494949495,
+          "mean_abs_observed": 1.5659275508843435,
+          "mean_abs_predicted": 1.5485093545110349,
+          "mean_train_landscapes": 1.1835858585858585
+        },
+        {
+          "gid": "South_America|acoustic|bat_passes",
+          "continent": "South_America",
+          "landscapes": 2,
+          "mse_neutral": 8.91026880896808,
+          "mse_transfer": 13.919262456888704,
+          "gain": -5.008993647920625,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 2.0082032463430712,
+          "mean_abs_predicted": 1.9451286507902403,
+          "mean_train_landscapes": 1
+        }
+      ],
+      "pooled": {
+        "mse_neutral": 5.872545794303778,
+        "mse_transfer": 8.781662287924073,
+        "gain": -2.909116493620297,
+        "sign_concordance": 0.6887205387205387,
+        "mean_abs_observed": 1.8123084879850053,
+        "mean_abs_predicted": 1.7854775573429589,
+        "mean_train_landscapes": 1.061195286195286
+      },
+      "relative_improvement_percent": -49.537570170028594,
+      "scored_species": 19,
+      "distinct_pairs": 47,
+      "scored_pair_instances": 135,
+      "positive_landscapes": 3,
+      "leave_one_landscape": [
+        {
+          "omit": "Makiling",
+          "gid": "Asia|net|captures",
+          "gain": -3.792311848656251
+        },
+        {
+          "omit": "Palanan",
+          "gid": "Asia|net|captures",
+          "gain": -2.025921138584343
+        },
+        {
+          "omit": "BDFFP",
+          "gid": "South_America|net|captures",
+          "gain": -3.0648042128480655
+        },
+        {
+          "omit": "RioDoce",
+          "gid": "South_America|net|captures",
+          "gain": -3.3062555118031542
+        },
+        {
+          "omit": "Pinkaiti",
+          "gid": "South_America|net|captures",
+          "gain": -2.35628975620967
+        },
+        {
+          "omit": "BDFFP",
+          "gid": "South_America|acoustic|bat_passes",
+          "gain": -0.125024721878057
+        },
+        {
+          "omit": "Amana",
+          "gid": "South_America|acoustic|bat_passes",
+          "gain": -5.693208265362536
+        }
+      ],
+      "minimum_omit_gain": -5.693208265362536,
+      "gate": {
+        "landscapes": true,
+        "continents": true,
+        "species": true,
+        "pooled_gain": false,
+        "positive_landscapes": false,
+        "omit_landscape": false
+      },
+      "pass": false,
+      "predictions": [
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "s": "eonycteris_spelaea",
+          "u": "haplonycteris_fischeri",
+          "obs": -0.7308875085427924,
+          "pred": -0.8280664984593162,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "s": "eonycteris_spelaea",
+          "u": "macroglossus_minimus",
+          "obs": 0.41318715420207486,
+          "pred": 1.8607523407150064,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "s": "eonycteris_spelaea",
+          "u": "ptenochirus_jagori",
+          "obs": -3.9497633334109934,
+          "pred": 0.4673405118262517,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "s": "haplonycteris_fischeri",
+          "u": "macroglossus_minimus",
+          "obs": 1.1440746627448672,
+          "pred": 2.6888188391743224,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "s": "haplonycteris_fischeri",
+          "u": "ptenochirus_jagori",
+          "obs": -3.218875824868201,
+          "pred": 1.295407010285568,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "s": "macroglossus_minimus",
+          "u": "ptenochirus_jagori",
+          "obs": -4.362950487613068,
+          "pred": -1.3934118288887547,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "s": "eonycteris_spelaea",
+          "u": "haplonycteris_fischeri",
+          "obs": -0.8280664984593162,
+          "pred": -0.7308875085427924,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "s": "eonycteris_spelaea",
+          "u": "macroglossus_minimus",
+          "obs": 1.8607523407150064,
+          "pred": 0.41318715420207486,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "s": "eonycteris_spelaea",
+          "u": "ptenochirus_jagori",
+          "obs": 0.4673405118262517,
+          "pred": -3.9497633334109934,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "s": "haplonycteris_fischeri",
+          "u": "macroglossus_minimus",
+          "obs": 2.6888188391743224,
+          "pred": 1.1440746627448672,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "s": "haplonycteris_fischeri",
+          "u": "ptenochirus_jagori",
+          "obs": 1.295407010285568,
+          "pred": -3.218875824868201,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "s": "macroglossus_minimus",
+          "u": "ptenochirus_jagori",
+          "obs": -1.3934118288887547,
+          "pred": -4.362950487613068,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_obscurus",
+          "obs": 1.283853555565399,
+          "pred": 0.4747968822316329,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "carollia_perspicillata",
+          "obs": 2.7959383865653744,
+          "pred": 3.5794714843800066,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "sturnira_lilium",
+          "obs": 1.5664205273504095,
+          "pred": 0.03947881097378742,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "trachops_cirrhosus",
+          "obs": 3.17585843978451,
+          "pred": 2.6044281684353243,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 1.5120848309999753,
+          "pred": 1.7467471943401578,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "sturnira_lilium",
+          "obs": 0.28256697178501056,
+          "pred": -0.4353180712578455,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "trachops_cirrhosus",
+          "obs": 1.8920048842191108,
+          "pred": 2.1296312862036912,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "carollia_perspicillata",
+          "u": "sturnira_lilium",
+          "obs": -1.229517859214965,
+          "pred": -3.539992673406219,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "carollia_perspicillata",
+          "u": "trachops_cirrhosus",
+          "obs": 0.3799200532191356,
+          "pred": -0.9750433159446823,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "sturnira_lilium",
+          "u": "trachops_cirrhosus",
+          "obs": 1.6094379124341005,
+          "pred": 2.5649493574615367,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_obscurus",
+          "obs": 2.3236253442105754,
+          "pred": -1.5685391873381431,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "carollia_perspicillata",
+          "obs": 3.8357101752105507,
+          "pred": -1.1797194008062013,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_obscurus",
+          "obs": 0.4747968822316329,
+          "pred": 1.6727431987120447,
+          "training_landscapes": 1,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "carollia_perspicillata",
+          "obs": 3.5794714843800066,
+          "pred": 2.7921133187244296,
+          "training_landscapes": 1,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "sturnira_lilium",
+          "obs": 0.03947881097378742,
+          "pred": 1.5664205273504095,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "trachops_cirrhosus",
+          "obs": 2.6044281684353243,
+          "pred": 3.9771150830349455,
+          "training_landscapes": 1,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 3.1046746021483735,
+          "pred": 0.7540949532721635,
+          "training_landscapes": 2,
+          "training_contexts": 5
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_obscurus",
+          "u": "sturnira_lilium",
+          "obs": -0.4353180712578455,
+          "pred": 0.28256697178501056,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_obscurus",
+          "u": "trachops_cirrhosus",
+          "obs": 2.1296312862036912,
+          "pred": 2.304371884322901,
+          "training_landscapes": 1,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "carollia_perspicillata",
+          "u": "sturnira_lilium",
+          "obs": -3.539992673406219,
+          "pred": -1.229517859214965,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "carollia_perspicillata",
+          "u": "trachops_cirrhosus",
+          "obs": -0.9750433159446823,
+          "pred": 1.1850017643105155,
+          "training_landscapes": 1,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "sturnira_lilium",
+          "u": "trachops_cirrhosus",
+          "obs": 2.5649493574615367,
+          "pred": 1.6094379124341005,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_obscurus",
+          "u": "artibeus_planirostris",
+          "obs": -0.29221722761717217,
+          "pred": -0.4758647127334432,
+          "training_landscapes": 2,
+          "training_contexts": 4
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_planirostris",
+          "u": "carollia_perspicillata",
+          "obs": 3.3968918297655457,
+          "pred": 1.0336023105118115,
+          "training_landscapes": 2,
+          "training_contexts": 4
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_planirostris",
+          "obs": 0.1825796546144607,
+          "pred": 1.8074869453119984,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "desmodus_rotundus",
+          "obs": 2.6927207755810025,
+          "pred": 2.9010359403949773,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_obscurus",
+          "u": "desmodus_rotundus",
+          "obs": 2.2179238933493695,
+          "pred": 1.4082044707556352,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_planirostris",
+          "u": "desmodus_rotundus",
+          "obs": 2.5101411209665416,
+          "pred": 1.7346010553881064,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_planirostris",
+          "u": "trachops_cirrhosus",
+          "obs": 2.4218485138208634,
+          "pred": 2.9708847809733827,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "carollia_perspicillata",
+          "u": "desmodus_rotundus",
+          "obs": -0.8867507087990041,
+          "pred": 0.7821107606948465,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "desmodus_rotundus",
+          "u": "trachops_cirrhosus",
+          "obs": -0.08829260714567821,
+          "pred": 1.0169342576538423,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "glossophaga_soricina",
+          "obs": 1.9002311516887938,
+          "pred": 2.8605187947464836,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_obscurus",
+          "u": "glossophaga_soricina",
+          "obs": 1.425434269457161,
+          "pred": 0.2300845806684444,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_planirostris",
+          "u": "glossophaga_soricina",
+          "obs": 1.717651497074333,
+          "pred": 0.41197978912935806,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "carollia_perspicillata",
+          "u": "glossophaga_soricina",
+          "obs": -1.6792403326912126,
+          "pred": -0.5971325273203567,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "glossophaga_soricina",
+          "u": "trachops_cirrhosus",
+          "obs": 0.7041970167465303,
+          "pred": 2.778254459775459,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_obscurus",
+          "obs": -1.52305329823528,
+          "pred": 1.7654870430766045,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "carollia_perspicillata",
+          "obs": -0.9538286511932205,
+          "pred": 2.9351380125709925,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 0.5692246470420594,
+          "pred": 2.1120223610803794,
+          "training_landscapes": 2,
+          "training_contexts": 4
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "artibeus_planirostris",
+          "obs": -0.7405085929630297,
+          "pred": -0.27318156208193234,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_planirostris",
+          "u": "carollia_perspicillata",
+          "obs": 1.3097332400050892,
+          "pred": 2.1888465676685165,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_planirostris",
+          "obs": -2.2635618911983095,
+          "pred": 1.02545353348172,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "uroderma_bilobatum",
+          "obs": -1.5632597187133204,
+          "pred": 0.38946476676172326,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "uroderma_bilobatum",
+          "obs": -0.04020642047804052,
+          "pred": -0.8178839751809104,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_planirostris",
+          "u": "uroderma_bilobatum",
+          "obs": 0.7003021724849893,
+          "pred": -0.6359887667199968,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "carollia_perspicillata",
+          "u": "uroderma_bilobatum",
+          "obs": -0.6094310675201,
+          "pred": -1.6451010831697115,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_obscurus",
+          "obs": -1.6140250764410065,
+          "pred": 1.7654870430766045,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "carollia_perspicillata",
+          "obs": -1.4056101504191822,
+          "pred": 2.9351380125709925,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 0.20841492602182426,
+          "pred": 2.1120223610803794,
+          "training_landscapes": 2,
+          "training_contexts": 4
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "artibeus_planirostris",
+          "obs": -0.654658464877358,
+          "pred": -0.27318156208193234,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_planirostris",
+          "u": "carollia_perspicillata",
+          "obs": 0.8630733908991822,
+          "pred": 2.1888465676685165,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_planirostris",
+          "obs": -2.2686835413183646,
+          "pred": 1.02545353348172,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "uroderma_bilobatum",
+          "obs": -2.924185122261943,
+          "pred": 0.38946476676172326,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "uroderma_bilobatum",
+          "obs": -1.3101600458209364,
+          "pred": -0.8178839751809104,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_planirostris",
+          "u": "uroderma_bilobatum",
+          "obs": -0.6555015809435784,
+          "pred": -0.6359887667199968,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "carollia_perspicillata",
+          "u": "uroderma_bilobatum",
+          "obs": -1.5185749718427606,
+          "pred": -1.6451010831697115,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_obscurus",
+          "obs": 1.492831469639342,
+          "pred": 0.4747968822316329,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_planirostris",
+          "obs": 1.1664348850068709,
+          "pred": 0.1825796546144607,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "carollia_perspicillata",
+          "obs": 2.1189251797001307,
+          "pred": 3.5794714843800066,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "desmodus_rotundus",
+          "obs": 2.9010359403949773,
+          "pred": 2.6927207755810025,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "trachops_cirrhosus",
+          "obs": 3.9179701980488195,
+          "pred": 2.6044281684353243,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "artibeus_planirostris",
+          "obs": -0.32639658463247123,
+          "pred": -0.49490037826868305,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 0.6260937100607886,
+          "pred": 1.7467471943401578,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "desmodus_rotundus",
+          "obs": 1.4082044707556352,
+          "pred": 2.2179238933493695,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "trachops_cirrhosus",
+          "obs": 2.425138728409477,
+          "pred": 2.1296312862036912,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "carollia_perspicillata",
+          "obs": 0.9524902946932599,
+          "pred": 2.2416475726088407,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "desmodus_rotundus",
+          "obs": 1.7346010553881064,
+          "pred": 2.5101411209665416,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "trachops_cirrhosus",
+          "obs": 2.7515353130419484,
+          "pred": 2.4218485138208634,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "carollia_perspicillata",
+          "u": "desmodus_rotundus",
+          "obs": 0.7821107606948465,
+          "pred": -0.8867507087990041,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "carollia_perspicillata",
+          "u": "trachops_cirrhosus",
+          "obs": 1.7990450183486888,
+          "pred": -0.9750433159446823,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "desmodus_rotundus",
+          "u": "trachops_cirrhosus",
+          "obs": 1.0169342576538423,
+          "pred": -0.08829260714567821,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_obscurus",
+          "obs": 2.630434214078039,
+          "pred": 0.4747968822316329,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_planirostris",
+          "obs": 2.4485390056171257,
+          "pred": 0.1825796546144607,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "carollia_perspicillata",
+          "obs": 3.45765132206684,
+          "pred": 3.5794714843800066,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "glossophaga_soricina",
+          "obs": 2.8605187947464836,
+          "pred": 1.9002311516887938,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "trachops_cirrhosus",
+          "obs": 5.638773254521943,
+          "pred": 2.6044281684353243,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "artibeus_planirostris",
+          "obs": -0.18189520846091367,
+          "pred": -0.49490037826868305,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 0.8272171079888011,
+          "pred": 1.7467471943401578,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "glossophaga_soricina",
+          "obs": 0.2300845806684444,
+          "pred": 1.425434269457161,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "trachops_cirrhosus",
+          "obs": 3.008339040443903,
+          "pred": 2.1296312862036912,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "carollia_perspicillata",
+          "obs": 1.0091123164497149,
+          "pred": 2.2416475726088407,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "glossophaga_soricina",
+          "obs": 0.41197978912935806,
+          "pred": 1.717651497074333,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "trachops_cirrhosus",
+          "obs": 3.190234248904817,
+          "pred": 2.4218485138208634,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "carollia_perspicillata",
+          "u": "glossophaga_soricina",
+          "obs": -0.5971325273203567,
+          "pred": -1.6792403326912126,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "carollia_perspicillata",
+          "u": "trachops_cirrhosus",
+          "obs": 2.181121932455102,
+          "pred": -0.9750433159446823,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "glossophaga_soricina",
+          "u": "trachops_cirrhosus",
+          "obs": 2.778254459775459,
+          "pred": 0.7041970167465303,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_obscurus",
+          "obs": 1.2073487419426336,
+          "pred": -1.5685391873381431,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_planirostris",
+          "obs": 1.02545353348172,
+          "pred": -2.2661227162583373,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "carollia_perspicillata",
+          "obs": 2.0345658499314347,
+          "pred": -1.1797194008062013,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "uroderma_bilobatum",
+          "obs": 0.38946476676172326,
+          "pred": -2.2437224204876314,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "uroderma_bilobatum",
+          "obs": -0.8178839751809104,
+          "pred": -0.6751832331494885,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "uroderma_bilobatum",
+          "obs": -0.6359887667199968,
+          "pred": 0.02240029577070546,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "carollia_perspicillata",
+          "u": "uroderma_bilobatum",
+          "obs": -1.6451010831697115,
+          "pred": -1.0640030196814303,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "eptesicus_brasiliensis",
+          "obs": -0.9191135611523187,
+          "pred": 1.6878842861864207,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "myotis_riparius",
+          "obs": 0.31137634816915405,
+          "pred": 7.459786823559252,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_bilineata",
+          "obs": 0.018739206030395916,
+          "pred": 2.550518068447576,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_leptura",
+          "obs": -0.67415926813048,
+          "pred": 0.8314747454479612,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "myotis_riparius",
+          "obs": 1.2304899093214727,
+          "pred": 5.771902537372831,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_bilineata",
+          "obs": 0.9378527671827146,
+          "pred": 0.8626337822611552,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_leptura",
+          "obs": 0.2449542930218387,
+          "pred": -0.8564095407384595,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_bilineata",
+          "obs": -0.29263714213875813,
+          "pred": -4.909268755111676,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_leptura",
+          "obs": -0.985535616299634,
+          "pred": -6.628312078111291,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "saccopteryx_bilineata",
+          "u": "saccopteryx_leptura",
+          "obs": -0.6928984741608759,
+          "pred": -1.7190433229996147,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "eptesicus_brasiliensis",
+          "obs": 0.4669959023449466,
+          "pred": 1.6878842861864207,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "myotis_riparius",
+          "obs": 0.5649484470989912,
+          "pred": 7.459786823559252,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_bilineata",
+          "obs": -0.06380660731449295,
+          "pred": 2.550518068447576,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_leptura",
+          "obs": -1.0361266449819713,
+          "pred": 0.8314747454479612,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "myotis_riparius",
+          "obs": 0.09795254475404458,
+          "pred": 5.771902537372831,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_bilineata",
+          "obs": -0.5308025096594395,
+          "pred": 0.8626337822611552,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_leptura",
+          "obs": -1.5031225473269179,
+          "pred": -0.8564095407384595,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_bilineata",
+          "obs": -0.6287550544134841,
+          "pred": -4.909268755111676,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_leptura",
+          "obs": -1.6010750920809624,
+          "pred": -6.628312078111291,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "saccopteryx_bilineata",
+          "u": "saccopteryx_leptura",
+          "obs": -0.9723200376674783,
+          "pred": -1.7190433229996147,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "cormura_brevirostris",
+          "u": "eptesicus_brasiliensis",
+          "obs": 1.6878842861864207,
+          "pred": -0.22605882940368605,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "cormura_brevirostris",
+          "u": "myotis_riparius",
+          "obs": 7.459786823559252,
+          "pred": 0.4381623976340726,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_bilineata",
+          "obs": 2.550518068447576,
+          "pred": -0.022533700642048515,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_leptura",
+          "obs": 0.8314747454479612,
+          "pred": -0.8551429565562256,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "eptesicus_brasiliensis",
+          "u": "myotis_riparius",
+          "obs": 5.771902537372831,
+          "pred": 0.6642212270377587,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_bilineata",
+          "obs": 0.8626337822611552,
+          "pred": 0.20352512876163753,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_leptura",
+          "obs": -0.8564095407384595,
+          "pred": -0.6290841271525396,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_bilineata",
+          "obs": -4.909268755111676,
+          "pred": -0.4606960982761211,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_leptura",
+          "obs": -6.628312078111291,
+          "pred": -1.2933053541902981,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "saccopteryx_bilineata",
+          "u": "saccopteryx_leptura",
+          "obs": -1.7190433229996147,
+          "pred": -0.8326092559141771,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        }
+      ]
+    },
+    "count10": {
+      "min_total": 10,
+      "pseudocount": 0.5,
+      "eligible_rows": 118,
+      "eligible_contexts": [
+        {
+          "cid": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "study": "Ingle",
+          "eligible_rows": 6
+        },
+        {
+          "cid": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "study": "Duya",
+          "eligible_rows": 7
+        },
+        {
+          "cid": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "study": "Bernard",
+          "eligible_rows": 13
+        },
+        {
+          "cid": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "study": "Gregorin",
+          "eligible_rows": 9
+        },
+        {
+          "cid": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "study": "Peters",
+          "eligible_rows": 6
+        },
+        {
+          "cid": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "study": "Peters",
+          "eligible_rows": 5
+        },
+        {
+          "cid": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "study": "Silva",
+          "eligible_rows": 18
+        },
+        {
+          "cid": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "study": "Silva",
+          "eligible_rows": 17
+        },
+        {
+          "cid": "Europe|acoustic|call_sequences|Thayatal|Plank|forest",
+          "landscape": "Thayatal",
+          "study": "Plank",
+          "eligible_rows": 8
+        },
+        {
+          "cid": "Europe|acoustic|minutes|Bavarian_forest|Mueller|canopy_ground",
+          "landscape": "Bavarian_forest",
+          "study": "Mueller",
+          "eligible_rows": 4
+        },
+        {
+          "cid": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "study": "Yoh",
+          "eligible_rows": 10
+        },
+        {
+          "cid": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "study": "Yoh",
+          "eligible_rows": 10
+        },
+        {
+          "cid": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "study": "Marques",
+          "eligible_rows": 5
+        }
+      ],
+      "support": [
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "eligible_species": 6,
+          "training_candidates": [
+            {
+              "context": "Asia|net|captures|Palanan|Duya|forest",
+              "shared_species": 3
+            }
+          ],
+          "qualifying_train_contexts": 1,
+          "qualifying_train_landscapes": 1,
+          "scored_species": 3,
+          "pairs": 3,
+          "admitted": true
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "eligible_species": 7,
+          "training_candidates": [
+            {
+              "context": "Asia|net|captures|Makiling|Ingle|forest",
+              "shared_species": 3
+            }
+          ],
+          "qualifying_train_contexts": 1,
+          "qualifying_train_landscapes": 1,
+          "scored_species": 3,
+          "pairs": 3,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "eligible_species": 13,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|RioDoce|Gregorin|forest",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|logged",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+              "shared_species": 3
+            }
+          ],
+          "qualifying_train_contexts": 3,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 4,
+          "pairs": 5,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "eligible_species": 9,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|BDFFP|Bernard|primary",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|logged",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|continuous",
+              "shared_species": 4
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|fragments",
+              "shared_species": 4
+            }
+          ],
+          "qualifying_train_contexts": 5,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 4,
+          "pairs": 6,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "eligible_species": 6,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|BDFFP|Bernard|primary",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|RioDoce|Gregorin|forest",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|continuous",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|fragments",
+              "shared_species": 4
+            }
+          ],
+          "qualifying_train_contexts": 4,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 4,
+          "pairs": 6,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "eligible_species": 5,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|BDFFP|Bernard|primary",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|RioDoce|Gregorin|forest",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|continuous",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|fragments",
+              "shared_species": 4
+            }
+          ],
+          "qualifying_train_contexts": 4,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 4,
+          "pairs": 6,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "eligible_species": 18,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|RioDoce|Gregorin|forest",
+              "shared_species": 4
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|logged",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+              "shared_species": 3
+            }
+          ],
+          "qualifying_train_contexts": 3,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 4,
+          "pairs": 6,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "eligible_species": 17,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|RioDoce|Gregorin|forest",
+              "shared_species": 4
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|logged",
+              "shared_species": 4
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+              "shared_species": 4
+            }
+          ],
+          "qualifying_train_contexts": 3,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 5,
+          "pairs": 9,
+          "admitted": true
+        },
+        {
+          "target": "Europe|acoustic|call_sequences|Thayatal|Plank|forest",
+          "eligible_species": 8,
+          "training_candidates": [],
+          "qualifying_train_contexts": 0,
+          "qualifying_train_landscapes": 0,
+          "scored_species": 0,
+          "pairs": 0,
+          "admitted": false
+        },
+        {
+          "target": "Europe|acoustic|minutes|Bavarian_forest|Mueller|canopy_ground",
+          "eligible_species": 4,
+          "training_candidates": [],
+          "qualifying_train_contexts": 0,
+          "qualifying_train_landscapes": 0,
+          "scored_species": 0,
+          "pairs": 0,
+          "admitted": false
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "eligible_species": 10,
+          "training_candidates": [
+            {
+              "context": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+              "shared_species": 5
+            }
+          ],
+          "qualifying_train_contexts": 1,
+          "qualifying_train_landscapes": 1,
+          "scored_species": 5,
+          "pairs": 10,
+          "admitted": true
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "eligible_species": 10,
+          "training_candidates": [
+            {
+              "context": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+              "shared_species": 5
+            }
+          ],
+          "qualifying_train_contexts": 1,
+          "qualifying_train_landscapes": 1,
+          "scored_species": 5,
+          "pairs": 10,
+          "admitted": true
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "eligible_species": 5,
+          "training_candidates": [
+            {
+              "context": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+              "shared_species": 5
+            },
+            {
+              "context": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+              "shared_species": 5
+            }
+          ],
+          "qualifying_train_contexts": 2,
+          "qualifying_train_landscapes": 1,
+          "scored_species": 5,
+          "pairs": 10,
+          "admitted": true
+        }
+      ],
+      "scored_contexts": [
+        {
+          "id": "Asia|net|captures|Makiling|Ingle|forest",
+          "continent": "Asia",
+          "gid": "Asia|net|captures",
+          "landscape": "Makiling",
+          "study": "Ingle",
+          "context": "forest",
+          "scored_species": 3,
+          "pairs": 3,
+          "mse_neutral": 10.235135122406277,
+          "mse_transfer": 10.527714644011619,
+          "gain": -0.29257952160534195,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 2.908633658408712,
+          "mean_abs_predicted": 1.7925458927828817,
+          "mean_train_landscapes": 1
+        },
+        {
+          "id": "Asia|net|captures|Palanan|Duya|forest",
+          "continent": "Asia",
+          "gid": "Asia|net|captures",
+          "landscape": "Palanan",
+          "study": "Duya",
+          "context": "forest",
+          "scored_species": 3,
+          "pairs": 3,
+          "mse_neutral": 3.6164741990276164,
+          "mse_transfer": 10.527714644011619,
+          "gain": -6.911240444984003,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 1.7925458927828817,
+          "mean_abs_predicted": 2.908633658408712,
+          "mean_train_landscapes": 1
+        },
+        {
+          "id": "South_America|net|captures|BDFFP|Bernard|primary",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "BDFFP",
+          "study": "Bernard",
+          "context": "primary",
+          "scored_species": 4,
+          "pairs": 5,
+          "mse_neutral": 6.37277184764388,
+          "mse_transfer": 8.325408362686947,
+          "gain": -1.952636515043067,
+          "sign_concordance": 0.6,
+          "mean_abs_observed": 2.350242458510375,
+          "mean_abs_predicted": 1.709854829819228,
+          "mean_train_landscapes": 1.2
+        },
+        {
+          "id": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "RioDoce",
+          "study": "Gregorin",
+          "context": "forest",
+          "scored_species": 4,
+          "pairs": 6,
+          "mse_neutral": 5.722442152269161,
+          "mse_transfer": 2.6399033996451,
+          "gain": 3.082538752624061,
+          "sign_concordance": 1,
+          "mean_abs_observed": 1.8384386134595319,
+          "mean_abs_predicted": 1.4226509065443151,
+          "mean_train_landscapes": 1.5
+        },
+        {
+          "id": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "Pinkaiti",
+          "study": "Peters",
+          "context": "logged",
+          "scored_species": 4,
+          "pairs": 6,
+          "mse_neutral": 1.8234939525690301,
+          "mse_transfer": 6.687940222532944,
+          "gain": -4.864446269963914,
+          "sign_concordance": 0.5,
+          "mean_abs_observed": 1.2266517201061646,
+          "mean_abs_predicted": 1.7166881799933575,
+          "mean_train_landscapes": 1.5
+        },
+        {
+          "id": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "Pinkaiti",
+          "study": "Peters",
+          "context": "unlogged",
+          "scored_species": 4,
+          "pairs": 6,
+          "mse_neutral": 1.8241086696821907,
+          "mse_transfer": 7.7735760430765195,
+          "gain": -5.949467373394329,
+          "sign_concordance": 0.5,
+          "mean_abs_observed": 1.1690775916628195,
+          "mean_abs_predicted": 1.7166881799933575,
+          "mean_train_landscapes": 1.5
+        },
+        {
+          "id": "South_America|net|captures|BDFFP|Silva|continuous",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "BDFFP",
+          "study": "Silva",
+          "context": "continuous",
+          "scored_species": 4,
+          "pairs": 6,
+          "mse_neutral": 1.5807876467660098,
+          "mse_transfer": 1.1806242151904873,
+          "gain": 0.4001634315755225,
+          "sign_concordance": 1,
+          "mean_abs_observed": 1.113862020622144,
+          "mean_abs_predicted": 1.453357194407297,
+          "mean_train_landscapes": 1.5
+        },
+        {
+          "id": "South_America|net|captures|BDFFP|Silva|fragments",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "BDFFP",
+          "study": "Silva",
+          "context": "fragments",
+          "scored_species": 5,
+          "pairs": 9,
+          "mse_neutral": 3.6949184323489064,
+          "mse_transfer": 4.570054765487592,
+          "gain": -0.8751363331386859,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 1.6469130333352469,
+          "mean_abs_predicted": 1.5260582745384959,
+          "mean_train_landscapes": 1.3333333333333333
+        },
+        {
+          "id": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "continent": "South_America",
+          "gid": "South_America|acoustic|bat_passes",
+          "landscape": "BDFFP",
+          "study": "Yoh",
+          "context": "primary",
+          "scored_species": 5,
+          "pairs": 10,
+          "mse_neutral": 0.5387267924114909,
+          "mse_transfer": 14.262332383862951,
+          "gain": -13.72360559145146,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 0.6307756585607642,
+          "mean_abs_predicted": 3.327723394023624,
+          "mean_train_landscapes": 1
+        },
+        {
+          "id": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "continent": "South_America",
+          "gid": "South_America|acoustic|bat_passes",
+          "landscape": "BDFFP",
+          "study": "Yoh",
+          "context": "secondary",
+          "scored_species": 5,
+          "pairs": 10,
+          "mse_neutral": 0.806978565041448,
+          "mse_transfer": 13.805910899884676,
+          "gain": -12.998932334843229,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 0.7465905387642728,
+          "mean_abs_predicted": 3.327723394023624,
+          "mean_train_landscapes": 1
+        },
+        {
+          "id": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "continent": "South_America",
+          "gid": "South_America|acoustic|bat_passes",
+          "landscape": "Amana",
+          "study": "Marques",
+          "context": "forest",
+          "scored_species": 5,
+          "pairs": 10,
+          "mse_neutral": 17.14768493920969,
+          "mse_transfer": 13.804403271903595,
+          "gain": 3.343281667306094,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 3.327723394023624,
+          "mean_abs_predicted": 0.5625339075568565,
+          "mean_train_landscapes": 1
+        }
+      ],
+      "landscapes": [
+        {
+          "gid": "Asia|net|captures",
+          "continent": "Asia",
+          "landscape": "Makiling",
+          "contexts": 1,
+          "studies": 1,
+          "mse_neutral": 10.235135122406277,
+          "mse_transfer": 10.527714644011619,
+          "gain": -0.29257952160534195,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 2.908633658408712,
+          "mean_abs_predicted": 1.7925458927828817,
+          "mean_train_landscapes": 1
+        },
+        {
+          "gid": "Asia|net|captures",
+          "continent": "Asia",
+          "landscape": "Palanan",
+          "contexts": 1,
+          "studies": 1,
+          "mse_neutral": 3.6164741990276164,
+          "mse_transfer": 10.527714644011619,
+          "gain": -6.911240444984003,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 1.7925458927828817,
+          "mean_abs_predicted": 2.908633658408712,
+          "mean_train_landscapes": 1
+        },
+        {
+          "gid": "South_America|net|captures",
+          "continent": "South_America",
+          "landscape": "BDFFP",
+          "contexts": 3,
+          "studies": 2,
+          "mse_neutral": 4.505312443600669,
+          "mse_transfer": 5.600373926512994,
+          "gain": -1.0950614829123242,
+          "sign_concordance": 0.7166666666666666,
+          "mean_abs_observed": 1.8653149927445352,
+          "mean_abs_predicted": 1.5997812821460622,
+          "mean_train_landscapes": 1.3083333333333331
+        },
+        {
+          "gid": "South_America|net|captures",
+          "continent": "South_America",
+          "landscape": "RioDoce",
+          "contexts": 1,
+          "studies": 1,
+          "mse_neutral": 5.722442152269161,
+          "mse_transfer": 2.6399033996451,
+          "gain": 3.082538752624061,
+          "sign_concordance": 1,
+          "mean_abs_observed": 1.8384386134595319,
+          "mean_abs_predicted": 1.4226509065443151,
+          "mean_train_landscapes": 1.5
+        },
+        {
+          "gid": "South_America|net|captures",
+          "continent": "South_America",
+          "landscape": "Pinkaiti",
+          "contexts": 2,
+          "studies": 1,
+          "mse_neutral": 1.8238013111256104,
+          "mse_transfer": 7.230758132804732,
+          "gain": -5.406956821679122,
+          "sign_concordance": 0.5,
+          "mean_abs_observed": 1.197864655884492,
+          "mean_abs_predicted": 1.7166881799933575,
+          "mean_train_landscapes": 1.5
+        },
+        {
+          "gid": "South_America|acoustic|bat_passes",
+          "continent": "South_America",
+          "landscape": "BDFFP",
+          "contexts": 2,
+          "studies": 1,
+          "mse_neutral": 0.6728526787264695,
+          "mse_transfer": 14.034121641873814,
+          "gain": -13.361268963147344,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 0.6886830986625185,
+          "mean_abs_predicted": 3.327723394023624,
+          "mean_train_landscapes": 1
+        },
+        {
+          "gid": "South_America|acoustic|bat_passes",
+          "continent": "South_America",
+          "landscape": "Amana",
+          "contexts": 1,
+          "studies": 1,
+          "mse_neutral": 17.14768493920969,
+          "mse_transfer": 13.804403271903595,
+          "gain": 3.343281667306094,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 3.327723394023624,
+          "mean_abs_predicted": 0.5625339075568565,
+          "mean_train_landscapes": 1
+        }
+      ],
+      "groups": [
+        {
+          "gid": "Asia|net|captures",
+          "continent": "Asia",
+          "landscapes": 2,
+          "mse_neutral": 6.925804660716946,
+          "mse_transfer": 10.527714644011619,
+          "gain": -3.6019099832946724,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 2.3505897755957967,
+          "mean_abs_predicted": 2.3505897755957967,
+          "mean_train_landscapes": 1
+        },
+        {
+          "gid": "South_America|net|captures",
+          "continent": "South_America",
+          "landscapes": 3,
+          "mse_neutral": 4.017185302331813,
+          "mse_transfer": 5.157011819654275,
+          "gain": -1.1398265173224618,
+          "sign_concordance": 0.7388888888888889,
+          "mean_abs_observed": 1.63387275402952,
+          "mean_abs_predicted": 1.5797067895612449,
+          "mean_train_landscapes": 1.4361111111111111
+        },
+        {
+          "gid": "South_America|acoustic|bat_passes",
+          "continent": "South_America",
+          "landscapes": 2,
+          "mse_neutral": 8.91026880896808,
+          "mse_transfer": 13.919262456888704,
+          "gain": -5.008993647920625,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 2.0082032463430712,
+          "mean_abs_predicted": 1.9451286507902403,
+          "mean_train_landscapes": 1
+        }
+      ],
+      "pooled": {
+        "mse_neutral": 6.617752924005614,
+        "mse_transfer": 9.867996306851532,
+        "gain": -3.2502433828459196,
+        "sign_concordance": 0.7018518518518517,
+        "mean_abs_observed": 1.9975552586561294,
+        "mean_abs_predicted": 1.958475071982427,
+        "mean_train_landscapes": 1.1453703703703704
+      },
+      "relative_improvement_percent": -49.11400319972361,
+      "scored_species": 13,
+      "distinct_pairs": 22,
+      "scored_pair_instances": 74,
+      "positive_landscapes": 2,
+      "leave_one_landscape": [
+        {
+          "omit": "Makiling",
+          "gid": "Asia|net|captures",
+          "gain": -4.353353536742364
+        },
+        {
+          "omit": "Palanan",
+          "gid": "Asia|net|captures",
+          "gain": -2.147133228949476
+        },
+        {
+          "omit": "BDFFP",
+          "gid": "South_America|net|captures",
+          "gain": -3.257704221914276
+        },
+        {
+          "omit": "RioDoce",
+          "gid": "South_America|net|captures",
+          "gain": -3.9539709278370068
+        },
+        {
+          "omit": "Pinkaiti",
+          "gid": "South_America|net|captures",
+          "gain": -2.5390549987864763
+        },
+        {
+          "omit": "BDFFP",
+          "gid": "South_America|acoustic|bat_passes",
+          "gain": -0.4661516111036799
+        },
+        {
+          "omit": "Amana",
+          "gid": "South_America|acoustic|bat_passes",
+          "gain": -6.03433515458816
+        }
+      ],
+      "minimum_omit_gain": -6.03433515458816,
+      "gate": {
+        "landscapes": true,
+        "continents": true,
+        "species": true,
+        "pooled_gain": false,
+        "positive_landscapes": false,
+        "omit_landscape": false
+      },
+      "pass": false,
+      "predictions": [
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "s": "haplonycteris_fischeri",
+          "u": "macroglossus_minimus",
+          "obs": 1.1440746627448672,
+          "pred": 2.6888188391743224,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "s": "haplonycteris_fischeri",
+          "u": "ptenochirus_jagori",
+          "obs": -3.218875824868201,
+          "pred": 1.295407010285568,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "s": "macroglossus_minimus",
+          "u": "ptenochirus_jagori",
+          "obs": -4.362950487613068,
+          "pred": -1.3934118288887547,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "s": "haplonycteris_fischeri",
+          "u": "macroglossus_minimus",
+          "obs": 2.6888188391743224,
+          "pred": 1.1440746627448672,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "s": "haplonycteris_fischeri",
+          "u": "ptenochirus_jagori",
+          "obs": 1.295407010285568,
+          "pred": -3.218875824868201,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "s": "macroglossus_minimus",
+          "u": "ptenochirus_jagori",
+          "obs": -1.3934118288887547,
+          "pred": -4.362950487613068,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_obscurus",
+          "obs": 1.283853555565399,
+          "pred": 0.4747968822316329,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "carollia_perspicillata",
+          "obs": 2.7959383865653744,
+          "pred": 3.5794714843800066,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 1.5120848309999753,
+          "pred": 1.7467471943401578,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_obscurus",
+          "obs": 2.3236253442105754,
+          "pred": -1.5685391873381431,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "carollia_perspicillata",
+          "obs": 3.8357101752105507,
+          "pred": -1.1797194008062013,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_obscurus",
+          "obs": 0.4747968822316329,
+          "pred": 1.6727431987120447,
+          "training_landscapes": 1,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "carollia_perspicillata",
+          "obs": 3.5794714843800066,
+          "pred": 2.7921133187244296,
+          "training_landscapes": 1,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 3.1046746021483735,
+          "pred": 0.7540949532721635,
+          "training_landscapes": 2,
+          "training_contexts": 5
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_obscurus",
+          "u": "artibeus_planirostris",
+          "obs": -0.29221722761717217,
+          "pred": -0.4758647127334432,
+          "training_landscapes": 2,
+          "training_contexts": 4
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_planirostris",
+          "u": "carollia_perspicillata",
+          "obs": 3.3968918297655457,
+          "pred": 1.0336023105118115,
+          "training_landscapes": 2,
+          "training_contexts": 4
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_planirostris",
+          "obs": 0.1825796546144607,
+          "pred": 1.8074869453119984,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_obscurus",
+          "obs": -1.52305329823528,
+          "pred": 1.7654870430766045,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "carollia_perspicillata",
+          "obs": -0.9538286511932205,
+          "pred": 2.9351380125709925,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 0.5692246470420594,
+          "pred": 2.1120223610803794,
+          "training_landscapes": 2,
+          "training_contexts": 4
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "artibeus_planirostris",
+          "obs": -0.7405085929630297,
+          "pred": -0.27318156208193234,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_planirostris",
+          "u": "carollia_perspicillata",
+          "obs": 1.3097332400050892,
+          "pred": 2.1888465676685165,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_planirostris",
+          "obs": -2.2635618911983095,
+          "pred": 1.02545353348172,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_obscurus",
+          "obs": -1.6140250764410065,
+          "pred": 1.7654870430766045,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "carollia_perspicillata",
+          "obs": -1.4056101504191822,
+          "pred": 2.9351380125709925,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 0.20841492602182426,
+          "pred": 2.1120223610803794,
+          "training_landscapes": 2,
+          "training_contexts": 4
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "artibeus_planirostris",
+          "obs": -0.654658464877358,
+          "pred": -0.27318156208193234,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_planirostris",
+          "u": "carollia_perspicillata",
+          "obs": 0.8630733908991822,
+          "pred": 2.1888465676685165,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_planirostris",
+          "obs": -2.2686835413183646,
+          "pred": 1.02545353348172,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_obscurus",
+          "obs": 1.492831469639342,
+          "pred": 0.4747968822316329,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_planirostris",
+          "obs": 1.1664348850068709,
+          "pred": 0.1825796546144607,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "carollia_perspicillata",
+          "obs": 2.1189251797001307,
+          "pred": 3.5794714843800066,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "artibeus_planirostris",
+          "obs": -0.32639658463247123,
+          "pred": -0.49490037826868305,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 0.6260937100607886,
+          "pred": 1.7467471943401578,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "carollia_perspicillata",
+          "obs": 0.9524902946932599,
+          "pred": 2.2416475726088407,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_obscurus",
+          "obs": 2.630434214078039,
+          "pred": 0.4747968822316329,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_planirostris",
+          "obs": 2.4485390056171257,
+          "pred": 0.1825796546144607,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "carollia_perspicillata",
+          "obs": 3.45765132206684,
+          "pred": 3.5794714843800066,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "artibeus_planirostris",
+          "obs": -0.18189520846091367,
+          "pred": -0.49490037826868305,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 0.8272171079888011,
+          "pred": 1.7467471943401578,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "carollia_perspicillata",
+          "obs": 1.0091123164497149,
+          "pred": 2.2416475726088407,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_obscurus",
+          "obs": 1.2073487419426336,
+          "pred": -1.5685391873381431,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_planirostris",
+          "obs": 1.02545353348172,
+          "pred": -2.2661227162583373,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "carollia_perspicillata",
+          "obs": 2.0345658499314347,
+          "pred": -1.1797194008062013,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "eptesicus_brasiliensis",
+          "obs": -0.9191135611523187,
+          "pred": 1.6878842861864207,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "myotis_riparius",
+          "obs": 0.31137634816915405,
+          "pred": 7.459786823559252,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_bilineata",
+          "obs": 0.018739206030395916,
+          "pred": 2.550518068447576,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_leptura",
+          "obs": -0.67415926813048,
+          "pred": 0.8314747454479612,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "myotis_riparius",
+          "obs": 1.2304899093214727,
+          "pred": 5.771902537372831,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_bilineata",
+          "obs": 0.9378527671827146,
+          "pred": 0.8626337822611552,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_leptura",
+          "obs": 0.2449542930218387,
+          "pred": -0.8564095407384595,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_bilineata",
+          "obs": -0.29263714213875813,
+          "pred": -4.909268755111676,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_leptura",
+          "obs": -0.985535616299634,
+          "pred": -6.628312078111291,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "saccopteryx_bilineata",
+          "u": "saccopteryx_leptura",
+          "obs": -0.6928984741608759,
+          "pred": -1.7190433229996147,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "eptesicus_brasiliensis",
+          "obs": 0.4669959023449466,
+          "pred": 1.6878842861864207,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "myotis_riparius",
+          "obs": 0.5649484470989912,
+          "pred": 7.459786823559252,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_bilineata",
+          "obs": -0.06380660731449295,
+          "pred": 2.550518068447576,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_leptura",
+          "obs": -1.0361266449819713,
+          "pred": 0.8314747454479612,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "myotis_riparius",
+          "obs": 0.09795254475404458,
+          "pred": 5.771902537372831,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_bilineata",
+          "obs": -0.5308025096594395,
+          "pred": 0.8626337822611552,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_leptura",
+          "obs": -1.5031225473269179,
+          "pred": -0.8564095407384595,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_bilineata",
+          "obs": -0.6287550544134841,
+          "pred": -4.909268755111676,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_leptura",
+          "obs": -1.6010750920809624,
+          "pred": -6.628312078111291,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "saccopteryx_bilineata",
+          "u": "saccopteryx_leptura",
+          "obs": -0.9723200376674783,
+          "pred": -1.7190433229996147,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "cormura_brevirostris",
+          "u": "eptesicus_brasiliensis",
+          "obs": 1.6878842861864207,
+          "pred": -0.22605882940368605,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "cormura_brevirostris",
+          "u": "myotis_riparius",
+          "obs": 7.459786823559252,
+          "pred": 0.4381623976340726,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_bilineata",
+          "obs": 2.550518068447576,
+          "pred": -0.022533700642048515,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_leptura",
+          "obs": 0.8314747454479612,
+          "pred": -0.8551429565562256,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "eptesicus_brasiliensis",
+          "u": "myotis_riparius",
+          "obs": 5.771902537372831,
+          "pred": 0.6642212270377587,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_bilineata",
+          "obs": 0.8626337822611552,
+          "pred": 0.20352512876163753,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_leptura",
+          "obs": -0.8564095407384595,
+          "pred": -0.6290841271525396,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_bilineata",
+          "obs": -4.909268755111676,
+          "pred": -0.4606960982761211,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_leptura",
+          "obs": -6.628312078111291,
+          "pred": -1.2933053541902981,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "saccopteryx_bilineata",
+          "u": "saccopteryx_leptura",
+          "obs": -1.7190433229996147,
+          "pred": -0.8326092559141771,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        }
+      ]
+    },
+    "pseudocount1": {
+      "min_total": 5,
+      "pseudocount": 1,
+      "eligible_rows": 157,
+      "eligible_contexts": [
+        {
+          "cid": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "study": "Ingle",
+          "eligible_rows": 10
+        },
+        {
+          "cid": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "study": "Duya",
+          "eligible_rows": 8
+        },
+        {
+          "cid": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "study": "Bernard",
+          "eligible_rows": 24
+        },
+        {
+          "cid": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "study": "Gregorin",
+          "eligible_rows": 13
+        },
+        {
+          "cid": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "study": "Peters",
+          "eligible_rows": 6
+        },
+        {
+          "cid": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "study": "Peters",
+          "eligible_rows": 6
+        },
+        {
+          "cid": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "study": "Silva",
+          "eligible_rows": 22
+        },
+        {
+          "cid": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "study": "Silva",
+          "eligible_rows": 25
+        },
+        {
+          "cid": "Europe|acoustic|call_sequences|Thayatal|Plank|forest",
+          "landscape": "Thayatal",
+          "study": "Plank",
+          "eligible_rows": 12
+        },
+        {
+          "cid": "Europe|acoustic|minutes|Bavarian_forest|Mueller|canopy_ground",
+          "landscape": "Bavarian_forest",
+          "study": "Mueller",
+          "eligible_rows": 6
+        },
+        {
+          "cid": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "study": "Yoh",
+          "eligible_rows": 10
+        },
+        {
+          "cid": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "study": "Yoh",
+          "eligible_rows": 10
+        },
+        {
+          "cid": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "study": "Marques",
+          "eligible_rows": 5
+        }
+      ],
+      "support": [
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "eligible_species": 10,
+          "training_candidates": [
+            {
+              "context": "Asia|net|captures|Palanan|Duya|forest",
+              "shared_species": 4
+            }
+          ],
+          "qualifying_train_contexts": 1,
+          "qualifying_train_landscapes": 1,
+          "scored_species": 4,
+          "pairs": 6,
+          "admitted": true
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "eligible_species": 8,
+          "training_candidates": [
+            {
+              "context": "Asia|net|captures|Makiling|Ingle|forest",
+              "shared_species": 4
+            }
+          ],
+          "qualifying_train_contexts": 1,
+          "qualifying_train_landscapes": 1,
+          "scored_species": 4,
+          "pairs": 6,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "eligible_species": 24,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|RioDoce|Gregorin|forest",
+              "shared_species": 5
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|logged",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+              "shared_species": 3
+            }
+          ],
+          "qualifying_train_contexts": 3,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 6,
+          "pairs": 12,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "eligible_species": 13,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|BDFFP|Bernard|primary",
+              "shared_species": 5
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|logged",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|continuous",
+              "shared_species": 6
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|fragments",
+              "shared_species": 6
+            }
+          ],
+          "qualifying_train_contexts": 5,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 8,
+          "pairs": 24,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "eligible_species": 6,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|BDFFP|Bernard|primary",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|RioDoce|Gregorin|forest",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|continuous",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|fragments",
+              "shared_species": 5
+            }
+          ],
+          "qualifying_train_contexts": 4,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 5,
+          "pairs": 10,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "eligible_species": 6,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|BDFFP|Bernard|primary",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|RioDoce|Gregorin|forest",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|continuous",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|BDFFP|Silva|fragments",
+              "shared_species": 5
+            }
+          ],
+          "qualifying_train_contexts": 4,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 5,
+          "pairs": 10,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "eligible_species": 22,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|RioDoce|Gregorin|forest",
+              "shared_species": 6
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|logged",
+              "shared_species": 3
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+              "shared_species": 3
+            }
+          ],
+          "qualifying_train_contexts": 3,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 6,
+          "pairs": 15,
+          "admitted": true
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "eligible_species": 25,
+          "training_candidates": [
+            {
+              "context": "South_America|net|captures|RioDoce|Gregorin|forest",
+              "shared_species": 6
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|logged",
+              "shared_species": 5
+            },
+            {
+              "context": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+              "shared_species": 5
+            }
+          ],
+          "qualifying_train_contexts": 3,
+          "qualifying_train_landscapes": 2,
+          "scored_species": 8,
+          "pairs": 22,
+          "admitted": true
+        },
+        {
+          "target": "Europe|acoustic|call_sequences|Thayatal|Plank|forest",
+          "eligible_species": 12,
+          "training_candidates": [],
+          "qualifying_train_contexts": 0,
+          "qualifying_train_landscapes": 0,
+          "scored_species": 0,
+          "pairs": 0,
+          "admitted": false
+        },
+        {
+          "target": "Europe|acoustic|minutes|Bavarian_forest|Mueller|canopy_ground",
+          "eligible_species": 6,
+          "training_candidates": [],
+          "qualifying_train_contexts": 0,
+          "qualifying_train_landscapes": 0,
+          "scored_species": 0,
+          "pairs": 0,
+          "admitted": false
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "eligible_species": 10,
+          "training_candidates": [
+            {
+              "context": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+              "shared_species": 5
+            }
+          ],
+          "qualifying_train_contexts": 1,
+          "qualifying_train_landscapes": 1,
+          "scored_species": 5,
+          "pairs": 10,
+          "admitted": true
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "eligible_species": 10,
+          "training_candidates": [
+            {
+              "context": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+              "shared_species": 5
+            }
+          ],
+          "qualifying_train_contexts": 1,
+          "qualifying_train_landscapes": 1,
+          "scored_species": 5,
+          "pairs": 10,
+          "admitted": true
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "eligible_species": 5,
+          "training_candidates": [
+            {
+              "context": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+              "shared_species": 5
+            },
+            {
+              "context": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+              "shared_species": 5
+            }
+          ],
+          "qualifying_train_contexts": 2,
+          "qualifying_train_landscapes": 1,
+          "scored_species": 5,
+          "pairs": 10,
+          "admitted": true
+        }
+      ],
+      "scored_contexts": [
+        {
+          "id": "Asia|net|captures|Makiling|Ingle|forest",
+          "continent": "Asia",
+          "gid": "Asia|net|captures",
+          "landscape": "Makiling",
+          "study": "Ingle",
+          "context": "forest",
+          "scored_species": 4,
+          "pairs": 6,
+          "mse_neutral": 8.341013609958663,
+          "mse_transfer": 8.677922035415877,
+          "gain": -0.33690842545721367,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 2.2485782814708877,
+          "mean_abs_predicted": 1.2336426617639045,
+          "mean_train_landscapes": 1
+        },
+        {
+          "id": "Asia|net|captures|Palanan|Duya|forest",
+          "continent": "Asia",
+          "gid": "Asia|net|captures",
+          "landscape": "Palanan",
+          "study": "Duya",
+          "context": "forest",
+          "scored_species": 4,
+          "pairs": 6,
+          "mse_neutral": 1.9721117735515072,
+          "mse_transfer": 8.677922035415877,
+          "gain": -6.70581026186437,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 1.2336426617639045,
+          "mean_abs_predicted": 2.2485782814708877,
+          "mean_train_landscapes": 1
+        },
+        {
+          "id": "South_America|net|captures|BDFFP|Bernard|primary",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "BDFFP",
+          "study": "Bernard",
+          "context": "primary",
+          "scored_species": 6,
+          "pairs": 12,
+          "mse_neutral": 3.668910832787482,
+          "mse_transfer": 3.871407924099586,
+          "gain": -0.2024970913121038,
+          "sign_concordance": 0.75,
+          "mean_abs_observed": 1.6377654014190213,
+          "mean_abs_predicted": 1.57635294160187,
+          "mean_train_landscapes": 1.0833333333333333
+        },
+        {
+          "id": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "RioDoce",
+          "study": "Gregorin",
+          "context": "forest",
+          "scored_species": 8,
+          "pairs": 24,
+          "mse_neutral": 3.7255950879406883,
+          "mse_transfer": 1.976510874784396,
+          "gain": 1.7490842131562923,
+          "sign_concordance": 0.8333333333333334,
+          "mean_abs_observed": 1.6132629252059927,
+          "mean_abs_predicted": 1.3620100867407423,
+          "mean_train_landscapes": 1.125
+        },
+        {
+          "id": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "Pinkaiti",
+          "study": "Peters",
+          "context": "logged",
+          "scored_species": 5,
+          "pairs": 10,
+          "mse_neutral": 1.1336130582580775,
+          "mse_transfer": 4.08065627627453,
+          "gain": -2.9470432180164523,
+          "sign_concordance": 0.5,
+          "mean_abs_observed": 0.924242430301972,
+          "mean_abs_predicted": 1.3587778319005779,
+          "mean_train_landscapes": 1.3
+        },
+        {
+          "id": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "Pinkaiti",
+          "study": "Peters",
+          "context": "unlogged",
+          "scored_species": 5,
+          "pairs": 10,
+          "mse_neutral": 1.913542669171178,
+          "mse_transfer": 4.959936670997874,
+          "gain": -3.046394001826696,
+          "sign_concordance": 0.6,
+          "mean_abs_observed": 1.2083254790178772,
+          "mean_abs_predicted": 1.3587778319005779,
+          "mean_train_landscapes": 1.3
+        },
+        {
+          "id": "South_America|net|captures|BDFFP|Silva|continuous",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "BDFFP",
+          "study": "Silva",
+          "context": "continuous",
+          "scored_species": 6,
+          "pairs": 15,
+          "mse_neutral": 3.020596147223186,
+          "mse_transfer": 1.8280116924099181,
+          "gain": 1.1925844548132678,
+          "sign_concordance": 0.8,
+          "mean_abs_observed": 1.4928410166958026,
+          "mean_abs_predicted": 1.5926084893715677,
+          "mean_train_landscapes": 1.2
+        },
+        {
+          "id": "South_America|net|captures|BDFFP|Silva|fragments",
+          "continent": "South_America",
+          "gid": "South_America|net|captures",
+          "landscape": "BDFFP",
+          "study": "Silva",
+          "context": "fragments",
+          "scored_species": 8,
+          "pairs": 22,
+          "mse_neutral": 3.9738155891919575,
+          "mse_transfer": 3.1824480211951705,
+          "gain": 0.7913675679967871,
+          "sign_concordance": 0.7272727272727273,
+          "mean_abs_observed": 1.6121308840076412,
+          "mean_abs_predicted": 1.365442247567915,
+          "mean_train_landscapes": 1.1363636363636365
+        },
+        {
+          "id": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "continent": "South_America",
+          "gid": "South_America|acoustic|bat_passes",
+          "landscape": "BDFFP",
+          "study": "Yoh",
+          "context": "primary",
+          "scored_species": 5,
+          "pairs": 10,
+          "mse_neutral": 0.5298505112278183,
+          "mse_transfer": 12.063231009629432,
+          "gain": -11.533380498401613,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 0.6253557802004621,
+          "mean_abs_predicted": 3.007023736119752,
+          "mean_train_landscapes": 1
+        },
+        {
+          "id": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "continent": "South_America",
+          "gid": "South_America|acoustic|bat_passes",
+          "landscape": "BDFFP",
+          "study": "Yoh",
+          "context": "secondary",
+          "scored_species": 5,
+          "pairs": 10,
+          "mse_neutral": 0.8076488010392591,
+          "mse_transfer": 11.765456239936793,
+          "gain": -10.957807438897534,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 0.7468985510358361,
+          "mean_abs_predicted": 3.007023736119752,
+          "mean_train_landscapes": 1
+        },
+        {
+          "id": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "continent": "South_America",
+          "gid": "South_America|acoustic|bat_passes",
+          "landscape": "Amana",
+          "study": "Marques",
+          "context": "forest",
+          "scored_species": 5,
+          "pairs": 10,
+          "mse_neutral": 15.01952138717202,
+          "mse_transfer": 11.688326954094522,
+          "gain": 3.3311944330774974,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 3.007023736119752,
+          "mean_abs_predicted": 0.5611689051520525,
+          "mean_train_landscapes": 1
+        }
+      ],
+      "landscapes": [
+        {
+          "gid": "Asia|net|captures",
+          "continent": "Asia",
+          "landscape": "Makiling",
+          "contexts": 1,
+          "studies": 1,
+          "mse_neutral": 8.341013609958663,
+          "mse_transfer": 8.677922035415877,
+          "gain": -0.33690842545721367,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 2.2485782814708877,
+          "mean_abs_predicted": 1.2336426617639045,
+          "mean_train_landscapes": 1
+        },
+        {
+          "gid": "Asia|net|captures",
+          "continent": "Asia",
+          "landscape": "Palanan",
+          "contexts": 1,
+          "studies": 1,
+          "mse_neutral": 1.9721117735515072,
+          "mse_transfer": 8.677922035415877,
+          "gain": -6.70581026186437,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 1.2336426617639045,
+          "mean_abs_predicted": 2.2485782814708877,
+          "mean_train_landscapes": 1
+        },
+        {
+          "gid": "South_America|net|captures",
+          "continent": "South_America",
+          "landscape": "BDFFP",
+          "contexts": 3,
+          "studies": 2,
+          "mse_neutral": 3.583058350497527,
+          "mse_transfer": 3.188318890451065,
+          "gain": 0.3947394600464618,
+          "sign_concordance": 0.7568181818181818,
+          "mean_abs_observed": 1.5951256758853716,
+          "mean_abs_predicted": 1.5276891550358056,
+          "mean_train_landscapes": 1.1257575757575757
+        },
+        {
+          "gid": "South_America|net|captures",
+          "continent": "South_America",
+          "landscape": "RioDoce",
+          "contexts": 1,
+          "studies": 1,
+          "mse_neutral": 3.7255950879406883,
+          "mse_transfer": 1.976510874784396,
+          "gain": 1.7490842131562923,
+          "sign_concordance": 0.8333333333333334,
+          "mean_abs_observed": 1.6132629252059927,
+          "mean_abs_predicted": 1.3620100867407423,
+          "mean_train_landscapes": 1.125
+        },
+        {
+          "gid": "South_America|net|captures",
+          "continent": "South_America",
+          "landscape": "Pinkaiti",
+          "contexts": 2,
+          "studies": 1,
+          "mse_neutral": 1.5235778637146278,
+          "mse_transfer": 4.520296473636202,
+          "gain": -2.996718609921574,
+          "sign_concordance": 0.55,
+          "mean_abs_observed": 1.0662839546599245,
+          "mean_abs_predicted": 1.3587778319005779,
+          "mean_train_landscapes": 1.3
+        },
+        {
+          "gid": "South_America|acoustic|bat_passes",
+          "continent": "South_America",
+          "landscape": "BDFFP",
+          "contexts": 2,
+          "studies": 1,
+          "mse_neutral": 0.6687496561335387,
+          "mse_transfer": 11.914343624783111,
+          "gain": -11.245593968649573,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 0.6861271656181491,
+          "mean_abs_predicted": 3.007023736119752,
+          "mean_train_landscapes": 1
+        },
+        {
+          "gid": "South_America|acoustic|bat_passes",
+          "continent": "South_America",
+          "landscape": "Amana",
+          "contexts": 1,
+          "studies": 1,
+          "mse_neutral": 15.01952138717202,
+          "mse_transfer": 11.688326954094522,
+          "gain": 3.3311944330774974,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 3.007023736119752,
+          "mean_abs_predicted": 0.5611689051520525,
+          "mean_train_landscapes": 1
+        }
+      ],
+      "groups": [
+        {
+          "gid": "Asia|net|captures",
+          "continent": "Asia",
+          "landscapes": 2,
+          "mse_neutral": 5.156562691755085,
+          "mse_transfer": 8.677922035415877,
+          "gain": -3.5213593436607917,
+          "sign_concordance": 0.6666666666666666,
+          "mean_abs_observed": 1.7411104716173962,
+          "mean_abs_predicted": 1.7411104716173962,
+          "mean_train_landscapes": 1
+        },
+        {
+          "gid": "South_America|net|captures",
+          "continent": "South_America",
+          "landscapes": 3,
+          "mse_neutral": 2.9440771007176143,
+          "mse_transfer": 3.2283754129572215,
+          "gain": -0.2842983122396066,
+          "sign_concordance": 0.7133838383838386,
+          "mean_abs_observed": 1.4248908519170964,
+          "mean_abs_predicted": 1.416159024559042,
+          "mean_train_landscapes": 1.1835858585858585
+        },
+        {
+          "gid": "South_America|acoustic|bat_passes",
+          "continent": "South_America",
+          "landscapes": 2,
+          "mse_neutral": 7.844135521652779,
+          "mse_transfer": 11.801335289438818,
+          "gain": -3.9571997677860375,
+          "sign_concordance": 0.7,
+          "mean_abs_observed": 1.8465754508689507,
+          "mean_abs_predicted": 1.7840963206359022,
+          "mean_train_landscapes": 1
+        }
+      ],
+      "pooled": {
+        "mse_neutral": 5.314925104708493,
+        "mse_transfer": 7.902544245937306,
+        "gain": -2.587619141228812,
+        "sign_concordance": 0.6933501683501685,
+        "mean_abs_observed": 1.6708589248011478,
+        "mean_abs_predicted": 1.6471219389374465,
+        "mean_train_landscapes": 1.061195286195286
+      },
+      "relative_improvement_percent": -48.68590037019411,
+      "scored_species": 19,
+      "distinct_pairs": 47,
+      "scored_pair_instances": 135,
+      "positive_landscapes": 3,
+      "leave_one_landscape": [
+        {
+          "omit": "Makiling",
+          "gid": "Asia|net|captures",
+          "gain": -3.6491027806300047
+        },
+        {
+          "omit": "Palanan",
+          "gid": "Asia|net|captures",
+          "gain": -1.5261355018276193
+        },
+        {
+          "omit": "BDFFP",
+          "gid": "South_America|net|captures",
+          "gain": -2.70079210327649
+        },
+        {
+          "omit": "RioDoce",
+          "gid": "South_America|net|captures",
+          "gain": -2.9265162287947946
+        },
+        {
+          "omit": "Pinkaiti",
+          "gid": "South_America|net|captures",
+          "gain": -2.1355490916151507
+        },
+        {
+          "omit": "BDFFP",
+          "gid": "South_America|acoustic|bat_passes",
+          "gain": -0.1581544076076337
+        },
+        {
+          "omit": "Amana",
+          "gid": "South_America|acoustic|bat_passes",
+          "gain": -5.01708387484999
+        }
+      ],
+      "minimum_omit_gain": -5.01708387484999,
+      "gate": {
+        "landscapes": true,
+        "continents": true,
+        "species": true,
+        "pooled_gain": false,
+        "positive_landscapes": false,
+        "omit_landscape": false
+      },
+      "pass": false,
+      "predictions": [
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "s": "eonycteris_spelaea",
+          "u": "haplonycteris_fischeri",
+          "obs": -0.6931471805599452,
+          "pred": -1.1786549963416464,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "s": "eonycteris_spelaea",
+          "u": "macroglossus_minimus",
+          "obs": -0.04652001563489283,
+          "pred": 1.246532418744732,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "s": "eonycteris_spelaea",
+          "u": "ptenochirus_jagori",
+          "obs": -4.281614174633424,
+          "pred": -0.12629372532429217,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "s": "haplonycteris_fischeri",
+          "u": "macroglossus_minimus",
+          "obs": 0.6466271649250523,
+          "pred": 2.4251874150863784,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "s": "haplonycteris_fischeri",
+          "u": "ptenochirus_jagori",
+          "obs": -3.5884669940734795,
+          "pred": 1.0523612710173542,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Makiling|Ingle|forest",
+          "landscape": "Makiling",
+          "s": "macroglossus_minimus",
+          "u": "ptenochirus_jagori",
+          "obs": -4.235094158998532,
+          "pred": -1.3728261440690241,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "s": "eonycteris_spelaea",
+          "u": "haplonycteris_fischeri",
+          "obs": -1.1786549963416464,
+          "pred": -0.6931471805599452,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "s": "eonycteris_spelaea",
+          "u": "macroglossus_minimus",
+          "obs": 1.246532418744732,
+          "pred": -0.04652001563489283,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "s": "eonycteris_spelaea",
+          "u": "ptenochirus_jagori",
+          "obs": -0.12629372532429217,
+          "pred": -4.281614174633424,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "s": "haplonycteris_fischeri",
+          "u": "macroglossus_minimus",
+          "obs": 2.4251874150863784,
+          "pred": 0.6466271649250523,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "s": "haplonycteris_fischeri",
+          "u": "ptenochirus_jagori",
+          "obs": 1.0523612710173542,
+          "pred": -3.5884669940734795,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "Asia|net|captures|Palanan|Duya|forest",
+          "landscape": "Palanan",
+          "s": "macroglossus_minimus",
+          "u": "ptenochirus_jagori",
+          "obs": -1.3728261440690241,
+          "pred": -4.235094158998532,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_obscurus",
+          "obs": 1.2417131323087829,
+          "pred": 0.4446858212614458,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "carollia_perspicillata",
+          "obs": 2.7568403652716422,
+          "pred": 3.5166072331729827,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "sturnira_lilium",
+          "obs": 1.4350845252893227,
+          "pred": 0.03922071315328133,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "trachops_cirrhosus",
+          "obs": 2.5336968139574325,
+          "pred": 1.9851308622085948,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 1.5151272329628593,
+          "pred": 1.7275912768302721,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "sturnira_lilium",
+          "obs": 0.19337139298053974,
+          "pred": -0.40546510810816444,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "trachops_cirrhosus",
+          "obs": 1.2919836816486496,
+          "pred": 1.540445040947149,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "carollia_perspicillata",
+          "u": "sturnira_lilium",
+          "obs": -1.3217558399823195,
+          "pred": -3.4773865200197016,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "carollia_perspicillata",
+          "u": "trachops_cirrhosus",
+          "obs": -0.2231435513142097,
+          "pred": -1.5314763709643882,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "sturnira_lilium",
+          "u": "trachops_cirrhosus",
+          "obs": 1.0986122886681098,
+          "pred": 1.9459101490553135,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_obscurus",
+          "obs": 2.2633643798407643,
+          "pred": -1.3427886726250757,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Bernard|primary",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "carollia_perspicillata",
+          "obs": 3.7784916128036237,
+          "pred": -0.9595275308760685,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_obscurus",
+          "obs": 0.4446858212614458,
+          "pred": 1.6235533411080945,
+          "training_landscapes": 1,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "carollia_perspicillata",
+          "obs": 3.5166072331729827,
+          "pred": 2.75751849741675,
+          "training_landscapes": 1,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "sturnira_lilium",
+          "obs": 0.03922071315328133,
+          "pred": 1.4350845252893227,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "trachops_cirrhosus",
+          "obs": 1.9851308622085948,
+          "pred": 3.4052906424812877,
+          "training_landscapes": 1,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 3.071921411911537,
+          "pred": 0.7586131490288315,
+          "training_landscapes": 2,
+          "training_contexts": 5
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_obscurus",
+          "u": "sturnira_lilium",
+          "obs": -0.40546510810816444,
+          "pred": 0.19337139298053974,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_obscurus",
+          "u": "trachops_cirrhosus",
+          "obs": 1.540445040947149,
+          "pred": 1.7817373013731932,
+          "training_landscapes": 1,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "carollia_perspicillata",
+          "u": "sturnira_lilium",
+          "obs": -3.4773865200197016,
+          "pred": -1.3217558399823195,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "carollia_perspicillata",
+          "u": "trachops_cirrhosus",
+          "obs": -1.5314763709643882,
+          "pred": 0.6477721450645377,
+          "training_landscapes": 1,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "sturnira_lilium",
+          "u": "trachops_cirrhosus",
+          "obs": 1.9459101490553135,
+          "pred": 1.0986122886681098,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_obscurus",
+          "u": "artibeus_planirostris",
+          "obs": -0.2719337154836418,
+          "pred": -0.4873614509719053,
+          "training_landscapes": 2,
+          "training_contexts": 4
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_planirostris",
+          "u": "carollia_perspicillata",
+          "obs": 3.343855127395179,
+          "pred": 1.0553935616736347,
+          "training_landscapes": 2,
+          "training_contexts": 4
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_planirostris",
+          "obs": 0.17275210577780395,
+          "pred": 1.7027849958807846,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "desmodus_rotundus",
+          "obs": 2.5241273629412815,
+          "pred": 2.2639159518348917,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_obscurus",
+          "u": "desmodus_rotundus",
+          "obs": 2.0794415416798357,
+          "pred": 0.810930216216329,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_planirostris",
+          "u": "desmodus_rotundus",
+          "obs": 2.3513752571634776,
+          "pred": 1.1856236656577397,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_planirostris",
+          "u": "trachops_cirrhosus",
+          "obs": 1.8123787564307907,
+          "pred": 2.5740994751243584,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "carollia_perspicillata",
+          "u": "desmodus_rotundus",
+          "obs": -0.9924798702317013,
+          "pred": 0.15630631765271907,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "desmodus_rotundus",
+          "u": "trachops_cirrhosus",
+          "obs": -0.5389965007326869,
+          "pred": 1.3723081191451505,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_lituratus",
+          "u": "glossophaga_soricina",
+          "obs": 1.7884205679625405,
+          "pred": 2.614959778036198,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_obscurus",
+          "u": "glossophaga_soricina",
+          "obs": 1.3437347467010947,
+          "pred": 0.057158413839948796,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "artibeus_planirostris",
+          "u": "glossophaga_soricina",
+          "obs": 1.6156684621847366,
+          "pred": 0.287682072451781,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "carollia_perspicillata",
+          "u": "glossophaga_soricina",
+          "obs": -1.7281866652104425,
+          "pred": -0.7938238469053451,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|RioDoce|Gregorin|forest",
+          "landscape": "RioDoce",
+          "s": "glossophaga_soricina",
+          "u": "trachops_cirrhosus",
+          "obs": 0.19671029424605435,
+          "pred": 2.302585092994046,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_obscurus",
+          "obs": -1.2992829841302607,
+          "pred": 1.719174823646724,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "carollia_perspicillata",
+          "obs": -0.7404000654104909,
+          "pred": 2.9022295705008005,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 0.5588829187197698,
+          "pred": 2.102943284110096,
+          "training_landscapes": 2,
+          "training_contexts": 4
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "artibeus_planirostris",
+          "obs": -0.715620036412004,
+          "pred": -0.28727113475513166,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_planirostris",
+          "u": "carollia_perspicillata",
+          "obs": 1.2745029551317737,
+          "pred": 2.199633380538126,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_planirostris",
+          "obs": -2.0149030205422647,
+          "pred": 0.9444616088408513,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "uroderma_bilobatum",
+          "obs": -1.3318061758358208,
+          "pred": 0.3566749439387323,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "uroderma_bilobatum",
+          "obs": -0.03252319170556012,
+          "pred": -0.8183103235139513,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_planirostris",
+          "u": "uroderma_bilobatum",
+          "obs": 0.6830968447064438,
+          "pred": -0.5877866649021191,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|logged",
+          "landscape": "Pinkaiti",
+          "s": "carollia_perspicillata",
+          "u": "uroderma_bilobatum",
+          "obs": -0.5914061104253299,
+          "pred": -1.6692925842592452,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_obscurus",
+          "obs": -1.3862943611198906,
+          "pred": 1.719174823646724,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "carollia_perspicillata",
+          "obs": -1.178654996341646,
+          "pred": 2.9022295705008005,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 0.20763936477824446,
+          "pred": 2.102943284110096,
+          "training_landscapes": 2,
+          "training_contexts": 4
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "artibeus_planirostris",
+          "obs": -0.6286086594223742,
+          "pred": -0.28727113475513166,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_planirostris",
+          "u": "carollia_perspicillata",
+          "obs": 0.8362480242006187,
+          "pred": 2.199633380538126,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_planirostris",
+          "obs": -2.0149030205422647,
+          "pred": 0.9444616088408513,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_cinereus",
+          "u": "uroderma_bilobatum",
+          "obs": -2.6026896854443837,
+          "pred": 0.3566749439387323,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_obscurus",
+          "u": "uroderma_bilobatum",
+          "obs": -1.2163953243244932,
+          "pred": -0.8183103235139513,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "artibeus_planirostris",
+          "u": "uroderma_bilobatum",
+          "obs": -0.5877866649021191,
+          "pred": -0.5877866649021191,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|Pinkaiti|Peters|unlogged",
+          "landscape": "Pinkaiti",
+          "s": "carollia_perspicillata",
+          "u": "uroderma_bilobatum",
+          "obs": -1.4240346891027378,
+          "pred": -1.6692925842592452,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_obscurus",
+          "obs": 1.4529857356185627,
+          "pred": 0.4446858212614458,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_planirostris",
+          "obs": 1.078292286177152,
+          "pred": 0.17275210577780395,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "carollia_perspicillata",
+          "obs": 2.1076096341821726,
+          "pred": 3.5166072331729827,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "desmodus_rotundus",
+          "obs": 2.2639159518348917,
+          "pred": 2.5241273629412815,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "trachops_cirrhosus",
+          "obs": 3.636224070980042,
+          "pred": 1.9851308622085948,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "artibeus_planirostris",
+          "obs": -0.3746934494414107,
+          "pred": -0.4720240317004155,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 0.6546238985636099,
+          "pred": 1.7275912768302721,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "desmodus_rotundus",
+          "obs": 0.810930216216329,
+          "pred": 2.0794415416798357,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "trachops_cirrhosus",
+          "obs": 2.1832383353614793,
+          "pred": 1.540445040947149,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "carollia_perspicillata",
+          "obs": 1.0293173480050206,
+          "pred": 2.1996153085306878,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "desmodus_rotundus",
+          "obs": 1.1856236656577397,
+          "pred": 2.3513752571634776,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "trachops_cirrhosus",
+          "obs": 2.55793178480289,
+          "pred": 1.8123787564307907,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "carollia_perspicillata",
+          "u": "desmodus_rotundus",
+          "obs": 0.15630631765271907,
+          "pred": -0.9924798702317013,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "carollia_perspicillata",
+          "u": "trachops_cirrhosus",
+          "obs": 1.5286144367978696,
+          "pred": -1.5314763709643882,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|continuous",
+          "landscape": "BDFFP",
+          "s": "desmodus_rotundus",
+          "u": "trachops_cirrhosus",
+          "obs": 1.3723081191451505,
+          "pred": -0.5389965007326869,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_obscurus",
+          "obs": 2.5578013641962496,
+          "pred": 0.4446858212614458,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "artibeus_planirostris",
+          "obs": 2.327277705584417,
+          "pred": 0.17275210577780395,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "carollia_perspicillata",
+          "obs": 3.4087836249415435,
+          "pred": 3.5166072331729827,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "glossophaga_soricina",
+          "obs": 2.614959778036198,
+          "pred": 1.7884205679625405,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_lituratus",
+          "u": "trachops_cirrhosus",
+          "obs": 4.917544871030244,
+          "pred": 1.9851308622085948,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "artibeus_planirostris",
+          "obs": -0.23052365861183222,
+          "pred": -0.4720240317004155,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "carollia_perspicillata",
+          "obs": 0.8509822607452939,
+          "pred": 1.7275912768302721,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "glossophaga_soricina",
+          "obs": 0.057158413839948796,
+          "pred": 1.3437347467010947,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "trachops_cirrhosus",
+          "obs": 2.3597435068339943,
+          "pred": 1.540445040947149,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "carollia_perspicillata",
+          "obs": 1.0815059193571261,
+          "pred": 2.1996153085306878,
+          "training_landscapes": 2,
+          "training_contexts": 3
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "glossophaga_soricina",
+          "obs": 0.287682072451781,
+          "pred": 1.6156684621847366,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "trachops_cirrhosus",
+          "obs": 2.5902671654458267,
+          "pred": 1.8123787564307907,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "carollia_perspicillata",
+          "u": "glossophaga_soricina",
+          "obs": -0.7938238469053451,
+          "pred": -1.7281866652104425,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "carollia_perspicillata",
+          "u": "trachops_cirrhosus",
+          "obs": 1.5087612460887005,
+          "pred": -1.5314763709643882,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "glossophaga_soricina",
+          "u": "trachops_cirrhosus",
+          "obs": 2.302585092994046,
+          "pred": 0.19671029424605435,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_obscurus",
+          "obs": 1.1749852674526835,
+          "pred": -1.3427886726250757,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "artibeus_planirostris",
+          "obs": 0.9444616088408513,
+          "pred": -2.0149030205422647,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "carollia_perspicillata",
+          "obs": 2.0259675281979774,
+          "pred": -0.9595275308760685,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_cinereus",
+          "u": "uroderma_bilobatum",
+          "obs": 0.3566749439387323,
+          "pred": -1.9672479306401023,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_obscurus",
+          "u": "uroderma_bilobatum",
+          "obs": -0.8183103235139513,
+          "pred": -0.6244592580150267,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "artibeus_planirostris",
+          "u": "uroderma_bilobatum",
+          "obs": -0.5877866649021191,
+          "pred": 0.047655089902162384,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|net|captures|BDFFP|Silva|fragments",
+          "landscape": "BDFFP",
+          "s": "carollia_perspicillata",
+          "u": "uroderma_bilobatum",
+          "obs": -1.6692925842592452,
+          "pred": -1.0077203997640338,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "eptesicus_brasiliensis",
+          "obs": -0.9046093476548607,
+          "pred": 1.050821624831761,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "myotis_riparius",
+          "obs": 0.31260395375687855,
+          "pred": 6.679096546979817,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_bilineata",
+          "obs": 0.017155380682037258,
+          "pred": 1.8778812229779736,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_leptura",
+          "obs": -0.6751969174967956,
+          "pred": 0.2009556363388474,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "myotis_riparius",
+          "obs": 1.2172133014117392,
+          "pred": 5.628274922148056,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_bilineata",
+          "obs": 0.9217647283368979,
+          "pred": 0.8270595981462125,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_leptura",
+          "obs": 0.22941243015806512,
+          "pred": -0.8498659884929136,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_bilineata",
+          "obs": -0.2954485730748413,
+          "pred": -4.801215324001843,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_leptura",
+          "obs": -0.9878008712536741,
+          "pred": -6.4781409106409695,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|primary",
+          "landscape": "BDFFP",
+          "s": "saccopteryx_bilineata",
+          "u": "saccopteryx_leptura",
+          "obs": -0.6923522981788328,
+          "pred": -1.6769255866391262,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "eptesicus_brasiliensis",
+          "obs": 0.46879224205943837,
+          "pred": 1.050821624831761,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "myotis_riparius",
+          "obs": 0.5634108589039741,
+          "pred": 6.679096546979817,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_bilineata",
+          "obs": -0.06543030970198904,
+          "pred": 1.8778812229779736,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_leptura",
+          "obs": -1.0367242428049028,
+          "pred": 0.2009556363388474,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "myotis_riparius",
+          "obs": 0.09461861684453576,
+          "pred": 5.628274922148056,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_bilineata",
+          "obs": -0.5342225517614274,
+          "pred": 0.8270595981462125,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_leptura",
+          "obs": -1.5055164848643412,
+          "pred": -0.8498659884929136,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_bilineata",
+          "obs": -0.6288411686059632,
+          "pred": -4.801215324001843,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_leptura",
+          "obs": -1.600135101708877,
+          "pred": -6.4781409106409695,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|BDFFP|Yoh|secondary",
+          "landscape": "BDFFP",
+          "s": "saccopteryx_bilineata",
+          "u": "saccopteryx_leptura",
+          "obs": -0.9712939331029138,
+          "pred": -1.6769255866391262,
+          "training_landscapes": 1,
+          "training_contexts": 1
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "cormura_brevirostris",
+          "u": "eptesicus_brasiliensis",
+          "obs": 1.050821624831761,
+          "pred": -0.21790855279771115,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "cormura_brevirostris",
+          "u": "myotis_riparius",
+          "obs": 6.679096546979817,
+          "pred": 0.43800740633042634,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_bilineata",
+          "obs": 1.8778812229779736,
+          "pred": -0.024137464509975892,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "cormura_brevirostris",
+          "u": "saccopteryx_leptura",
+          "obs": 0.2009556363388474,
+          "pred": -0.8559605801508492,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "eptesicus_brasiliensis",
+          "u": "myotis_riparius",
+          "obs": 5.628274922148056,
+          "pred": 0.6559159591281375,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_bilineata",
+          "obs": 0.8270595981462125,
+          "pred": 0.19377108828773526,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "eptesicus_brasiliensis",
+          "u": "saccopteryx_leptura",
+          "obs": -0.8498659884929136,
+          "pred": -0.638052027353138,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_bilineata",
+          "obs": -4.801215324001843,
+          "pred": -0.46214487084040223,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "myotis_riparius",
+          "u": "saccopteryx_leptura",
+          "obs": -6.4781409106409695,
+          "pred": -1.2939679864812756,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        },
+        {
+          "target": "South_America|acoustic|bat_passes|Amana|Marques|forest",
+          "landscape": "Amana",
+          "s": "saccopteryx_bilineata",
+          "u": "saccopteryx_leptura",
+          "obs": -1.6769255866391262,
+          "pred": -0.8318231156408733,
+          "training_landscapes": 1,
+          "training_contexts": 2
+        }
+      ]
+    }
+  }
+}
