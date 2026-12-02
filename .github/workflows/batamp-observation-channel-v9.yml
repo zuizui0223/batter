@@ -1,0 +1,45 @@
+name: V9 monthly acoustic count channel challenge
+on:
+  push:
+    branches: [analysis/macro-structural-niche-breadth-20261202]
+    paths: ['.github/workflows/batamp-observation-channel-v9.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: astutespruce/batamp-viz
+          ref: 15e2bf60d63aea0246fcec178ebd152b4164f367
+          path: batamp
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /analysis/README.md
+            /ui/src/config.js
+            /ui/static/data/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 pyarrow==19.0.1 pyproj==3.7.1 requests==2.32.5
+      - name: Verify pinned sources and run frozen models
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python prospective/macro_structural_niche_breadth/observation_channel_v9.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: observation-channel-v9
+          path: v9_output/
+          retention-days: 30
+          if-no-files-found: error
