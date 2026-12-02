@@ -31,18 +31,31 @@ def dryad(rec):
     rec["title"]=j["title"]
     rec["license"]=j.get("license")
     versions=json.loads(get(urllib.parse.urljoin(base,j["_links"]["stash:versions"]["href"]),rec))["_embedded"]["stash:versions"]
-    if len(versions)==1: v=versions[0]
-    else:
-        vv=[x for x in versions if str(x.get("publicationDate",x.get("published",""))).startswith("2025-10-16")]
-        if len(vv)!=1: raise ValueError("ambiguous published version")
-        v=vv[0]
     if "hedgerow" not in j["title"].lower(): raise ValueError("title mismatch")
     if not any(x in str(rec["license"]).lower() for x in ["cc0","cc-zero","publicdomain","cc-by-4.0","creativecommons.org/licenses/by/4.0"]): raise ValueError("license not admitted")
-    rec["version"]=v.get("versionNumber")
-    fl=v["_links"]["stash:files"]["href"]
-    files=json.loads(get(urllib.parse.urljoin(base,fl),rec))["_embedded"]["stash:files"]
-    rec["inventory"]=[{k:f.get(k) for k in ["path","size","digest","digestType"]} for f in files]
     names=["Dataset_hegderow_bat_activity_2025.csv","README.md"]
+    rec["versions"]=[]
+    candidates=[]
+    if len(versions)>12: raise ValueError("too many versions")
+    for v in versions:
+        info={k:v.get(k) for k in ["id","versionNumber","publicationDate","published","created","lastModificationDate","versionDate","status"]}
+        rec["versions"].append(info)
+        files=json.loads(get(urllib.parse.urljoin(base,v["_links"]["stash:files"]["href"]),rec))["_embedded"]["stash:files"]
+        info["inventory"]=[{k:f.get(k) for k in ["path","size","digest","digestType"]} for f in files]
+        by={f["path"]:f for f in files}
+        # Published page reports 691.95 KB and 12.74 KB; accept either display convention.
+        def matches_size(n,display):
+            return any(abs(n/u-display)<0.011 for u in (1000,1024))
+        if set(by)==set(names) and matches_size(by[names[0]]["size"],691.95) and matches_size(by[names[1]]["size"],12.74):
+            candidates.append((v,files))
+        save()
+    if not candidates: raise ValueError("no inventory matches published page")
+    fingerprints={tuple(sorted((f["path"],f["size"],f.get("digest")) for f in ff)) for _,ff in candidates}
+    if len(fingerprints)!=1: raise ValueError("multiple different published-page matching byte inventories")
+    v,files=candidates[0]
+    rec["version"]=v.get("versionNumber")
+    rec["version_id"]=v.get("id")
+    rec["inventory"]=[{k:f.get(k) for k in ["path","size","digest","digestType"]} for f in files]
     for name in names:
         matches=[f for f in files if f["path"]==name]
         assert len(matches)==1,"unexpected file list"
@@ -60,7 +73,23 @@ def envidat(rec):
     x=j["result"]
     rec["title"]=x["title"];rec["license"]=x.get("license_id")
     rec["resources"]=[{k:r.get(k) for k in ["name","format","size","url","hash"]} for r in x["resources"]]
-    rec["status"]="METADATA_ONLY"
+    # Source schema only: do not export raw data or coordinates, fit after semantics review.
+    expected=["Fielddata_2020-02-14_Guilds.csv","Variable description_20220411.csv","R_Script_Publication_20220405.R"]
+    rec["verified"]=[]
+    for name in expected:
+        rr=[r for r in x["resources"] if r["name"]==name]
+        if len(rr)!=1: raise ValueError("missing expected resource "+name)
+        r=rr[0]
+        b=get(r["url"],rec,max(500000,int(r.get("size") or 0)))
+        if len(b)!=int(r["size"]): raise ValueError("advertised byte count mismatch "+name)
+        if b.lstrip().lower().startswith((b"<html",b"<!doctype html")):raise ValueError("HTML response")
+        (OUT/name).write_bytes(b)
+        rec["verified"].append({"name":name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"provider_checksum":r.get("hash") or None})
+    d=pd.read_csv(OUT/expected[0],sep=None,engine="python",encoding="utf-8-sig")
+    rec["schema"]={"rows":len(d),"columns":[{"column":str(c),"nonmissing":int(d[c].notna().sum()),"distinct":int(d[c].nunique())} for c in d.columns]}
+    vd=pd.read_csv(OUT/expected[1],sep=None,engine="python",encoding="utf-8-sig")
+    rec["variable_description"]={"columns":list(vd.columns),"rows":vd.fillna("").astype(str).to_dict("records")}
+    rec["status"]="SCHEMA_READY_REVIEW_REQUIRED"
 def tcu(rec):
     x=json.loads(get("https://repository.tcu.edu/server/api/core/items/af115ad5-6a18-425e-849e-c3d44ffe4f35",rec))
     rec["name"]=x.get("name")
@@ -149,7 +178,7 @@ def analyze():
         allout[t]={"status":"COMPLETE","support":sup,"folds":folds,"equal_region_gain":float(np.mean([a["gain"] for a in folds])),"conditional_cluster_bootstrap_95":np.quantile(bs,[.025,.975]).tolist()}
     R["fits"]=allout
 if __name__=="__main__":
-    for k,fn in [("hedgerow",dryad),("swiss_lidar",envidat),("urban_corridor",tcu)]:
+    for k,fn in [("hedgerow",dryad),("swiss_lidar",envidat)]:
         a={"status":"START"};R["sources"][k]=a;save()
         try:fn(a)
         except Exception as e:a.update(status="SOURCE_STOP",error=type(e).__name__+": "+str(e)[:250])
