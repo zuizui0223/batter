@@ -1,0 +1,31 @@
+name: Curated prey B5 and processed diet audit
+on:
+  push:
+    branches:
+      - analysis/prey-functional-access-20261202
+    paths:
+      - '.github/workflows/prey-functional-b5-analysis.yml'
+      - 'prospective/prey_functional_access_b5/analyse.py'
+permissions:
+  contents: read
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install runtime
+        run: python -m pip install requests==2.32.3 pandas==2.2.3 openpyxl==3.1.5 numpy==1.26.4
+      - name: Execute fixed comparison
+        run: |
+          python -m py_compile prospective/prey_functional_access_b5/analyse.py
+          python prospective/prey_functional_access_b5/analyse.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prey-b5-analysis
+          path: prey-b5-analysis/
+          if-no-files-found: error
+          retention-days: 60
