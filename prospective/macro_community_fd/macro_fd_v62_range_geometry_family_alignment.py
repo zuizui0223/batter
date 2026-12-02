@@ -78,7 +78,9 @@ def groups_for(R,reg,lat,shape):
     perimeter=np.count_nonzero(P[:,1:,:]!=P[:,:-1,:],axis=(1,2))+np.count_nonzero(P[:,:,1:]!=P[:,:,:-1],axis=(1,2))
     assert np.all(perimeter>0)
     pb=np.floor(np.log2(perimeter)).astype(int)
-    mb=np.floor((R@lat/cnt+90)/20).astype(int)
+    occupied=R.any(0)
+    assert np.isfinite(lat[occupied]).all()
+    mb=np.floor((R@np.where(occupied,lat,0.)/cnt+90)/20).astype(int)
     return {"unrestricted":np.zeros(len(R),int),"V11_geography":np.unique(np.c_[dom,ab],axis=0,return_inverse=True)[1],
             "primary_geometry":np.unique(np.c_[dom,ab,pb,mb],axis=0,return_inverse=True)[1]},{
             "area_cell_quantiles":np.quantile(cnt,[0,.25,.5,.75,1]).tolist(),
