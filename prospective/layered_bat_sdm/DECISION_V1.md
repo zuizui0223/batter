@@ -1,0 +1,14 @@
+# V1 layered potential bat range model — execution decision (2026-12-02 JST)
+
+Frozen protocol 4dabf553c7687869a6501c20c87df3ba79324734, code cba9af33e9fcaa1c458e5eeb3dd57637359ed361; run [46877226776](https://github.com/zuizui0223/batter/actions/runs/46877226776) SUCCESS, internal COMPLETE. Artifact [15600952172](https://github.com/zuizui0223/batter/actions/runs/46877226776/artifacts/15600952172), 195134 bytes, GitHub-reported ZIP SHA256 56c09a170cea9e766fdd52e320a0dac8586fe928af2bab0480031d8809797e75. Actual GeoTIFFs, normalized NPZ arrays, per-pair CSVs with conditional count uncertainty, profile manifest, forest mask, quicklook PNGs and transfer table produced. Source grid EPSG:6933, 142 x 360 cells, ~96.5km; 969 admitted forest landscape cells in fixed Neotropical box. Exact-name mapping: Bernard 21/25 (four unmatched names, no synonym rescue), Gregorin 13/13; 29 distinct species, 34 landscape-scenario profiles. 
+
+| Scenario | Shared pairs / all pairs | Mean O2 (shared pairs) | Mean O3 | Mean difference | Relative change |
+|---|---:|---:|---:|---:|---:|
+| Bernard |185/210|.7208817238|.4925663886|.2283153352|31.67%|
+| Gregorin |76/78|.7582836361|.4895960156|.2686876205|35.43%|
+
+Mean shared-support conditional layer overlap .62982184/.61921672. All point overlap identities independently compared to direct in-memory arrays during run, error <=2.23e-16. Conditional posterior draws reflect independent-capture assumptions, not full model uncertainty or independent pair inference. A reduction is mathematically nonnegative by aggregation; no competition, local coexistence, or actual realized 3D distribution conclusion. Both scenarios use fixed species-level height proportions across the mapped domain. The model is a prototype, not a fitted horizontal SDM.
+
+Five shared species enable an effort-adjusted, two-landscape descriptive transfer check. Source species-specific profile vs source equal-species mean predicts target capture allocations with mean log score gains +.0861233451 and +.1133980854 nats/capture (species equal weight); 3/5 positive in each direction. Independent JS calculation from pinned count table matched both gains within 1e-15. Sample and geography inadequate for generalizable calibration. No claim of validated global transfer. Distinct nominal strata heights, noncontemporaneous ranges and GEDI, heterogeneous net placement/detection, absence of locally calibrated horizontal occurrence probability, and no environment-dependent q remain material limitations.
+
+Next: retain this fixed-profile baseline; build horizontal occurrence-intensity models for exact mapped taxa from verified source occurrences with appropriate availability/effort and spatial/source holdouts, and independently verify location-linked repeated stratum observations before fitting q(z|x). Do not substitute a new constant-profile map for environmental validation. No main merge or submission.
