@@ -46,6 +46,10 @@ Kimberleyの古い博物館標本には、greyiiとして登録され後にsanbo
 - コロンビアMagdalenaでは原版Darwin Coreの140出現行と許可拡張を取得。現場では亜樹冠・下層に網を設置したが、個々の出現行に網の層は収録されていなかった。海抜を採餌高度に置換していない。[原データ](https://www.gbif.org/dataset/6a120427-2c98-40f3-bdb8-e0d6766ef955)
 - コスタリカとエクアドルの54種の研究も確認した。翼膜の炭素同位体比から推定した採餌高度は、捕獲高度とも採餌時の直接測位とも異なる。今回の高度の実測値には加えていない。[Rex et al.](https://doi.org/10.1017/S0266467411000022)
 
+## 競争と採餌試行についての追加検証
+
+米国と仏領ギアナでは、系統・自種の直前の活動などを考慮した後、他種の前日の上下配分を加えても翌日の層利用の予測は改善しなかった。仏領ギアナでは音源位置の照合で1時間先の改善幅が大きく縮まり、採餌試行の予測にも改善は見られなかった。[3景観の対象範囲、録音位置の監査、全スコア](lagged_activity/RESULTS_JA.md)
+
 ## 再現
 
 同梱の集計・形質・系統から `python -B analyze.py` と `python -B greensboro.py` で全スコアを再生成する。採餌・音響の評価規則は [採餌観察の設計](DESIGN_JA.md) と [北米3地点の設計](GREENSBORO_DESIGN_JA.md) にある。上流からは `prepare.py WORKSPACE`、姉妹ディレクトリの `multicontinent_observed_strata/make_phylogeny.py PHYLACINE_ZIP OUTPUT_DIR`、`greensboro.py all_2016_2021.csv` の順で実行する。北米の取得ファイルはFigshare v1のMD5で照合し、元表との照合を経て同時記録に限定した。
