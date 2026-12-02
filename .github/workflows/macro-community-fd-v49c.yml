@@ -1,0 +1,49 @@
+name: Macro FD V49c direct range extension
+on:
+  push:
+    branches: [prospective/macro-community-fd-20261127]
+    paths: ['.github/workflows/macro-community-fd-v49c.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout pinned V51B geometry kernel
+        uses: actions/checkout@v4
+        with:
+          repository: zuizui0223/batter
+          ref: fe9f59cdbe1a0fd8cce58bab20e9916d56f00863
+          path: geometry_archive
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/macro_community_fd/macro_fd_v51b_geometry.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned runtime and 7-Zip
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 requests==2.32.5 scipy==1.15.3 pyproj==3.7.1 shapely==2.1.2
+          if ! command -v 7zz >/dev/null && ! command -v 7z >/dev/null; then
+            sudo apt-get update -q
+            sudo apt-get install -y p7zip-full
+          fi
+          python -m py_compile prospective/macro_community_fd/macro_fd_v49c_direct_range.py
+      - name: Execute frozen V49c replay and direct polygon classification
+        run: python prospective/macro_community_fd/macro_fd_v49c_direct_range.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macro-community-fd-v49c-aggregate
+          path: macro_fd_v49c_result.json
+          retention-days: 30
+          if-no-files-found: error
