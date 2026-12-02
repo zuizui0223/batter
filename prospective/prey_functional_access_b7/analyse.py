@@ -5,8 +5,11 @@ from collections import defaultdict
 import pandas as pd
 import numpy as np
 HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE.parent/"prey_functional_access_b6"))
-from analyse import source,mean_dict
+import importlib.util
+spec=importlib.util.spec_from_file_location("b6_source",HERE.parent/"prey_functional_access_b6/analyse.py")
+b6=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(b6)
+source,mean_dict=b6.source,b6.mean_dict
 OUT=Path("prey-b7")
 def profiles(raw,vals):
     order=raw.Order.fillna("").str.strip()
