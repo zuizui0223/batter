@@ -128,7 +128,7 @@ def correlation_function(pairs, axes, adjust_area=False):
     return evaluate
 
 
-def null_simulations(panel, pairs, bm, method):
+def bm_draws(panel, bm, method):
     # Historical REML BM limit at the same cap and exact species/forest roster.
     fits = pd.read_csv(PAPER / "acoustic_resource_validation/expanded_half_life.csv")
     row = fits[(fits.method == method) & (fits.roster == "expanded") & (fits.cutoff == 5) &
@@ -145,7 +145,11 @@ def null_simulations(panel, pairs, bm, method):
     mean = x @ np.linalg.solve(x.T @ ix, ix.T @ eta)
     rng = np.random.default_rng(12029 if method == "capture" else 12028)
     # A single draw supplies each species-by-forest value to every pair containing that row.
-    y = expit(mean[:, None] + np.tril(factor[0]) @ rng.standard_normal((len(panel), N_SIM)))
+    return expit(mean[:, None] + np.tril(factor[0]) @ rng.standard_normal((len(panel), N_SIM)))
+
+
+def null_simulations(panel, pairs, bm, method):
+    y = bm_draws(panel, bm, method)
     evaluate = correlation_function(pairs, AXES)
     i, j = pairs.i.to_numpy(), pairs.j.to_numpy()
     return np.hstack([evaluate(1 - abs(batch[i] - batch[j])) for batch in np.array_split(y, 25, axis=1)])
