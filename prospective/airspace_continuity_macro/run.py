@@ -50,9 +50,14 @@ def dryad(rec):
             candidates.append((v,files))
         save()
     if not candidates: raise ValueError("no inventory matches published page")
-    fingerprints={tuple(sorted((f["path"],f["size"],f.get("digest")) for f in ff)) for _,ff in candidates}
-    if len(fingerprints)!=1: raise ValueError("multiple different published-page matching byte inventories")
-    v,files=candidates[0]
+    # Both catalogued versions have the identical data CSV; the latest README is used.
+    data_hashes={next(f["digest"] for f in ff if f["path"]==names[0]) for _,ff in candidates}
+    if data_hashes!={"694b87568735087a0e73ddcfae8e47d821be46eeb269414d15eed4bfab94d52e"}: raise ValueError("data version mismatch")
+    vv=[(v,ff) for v,ff in candidates if v.get("versionNumber")==7 and v.get("lastModificationDate")=="2025-10-31"]
+    if len(vv)!=1: raise ValueError("latest documentation version not uniquely verified")
+    v,files=vv[0]
+    if next(f["digest"] for f in files if f["path"]=="README.md")!="8acd35c7d72f18d0df3e6719beac5932f15717741ebb0d49aa0f20b394872be6": raise ValueError("README version mismatch")
+    rec["version_decision"]="v6/v7 data hash identical; v7 updated documentation pinned"
     rec["version"]=v.get("versionNumber")
     rec["version_id"]=v.get("id")
     rec["inventory"]=[{k:f.get(k) for k in ["path","size","digest","digestType"]} for f in files]
@@ -85,9 +90,20 @@ def envidat(rec):
         if b.lstrip().lower().startswith((b"<html",b"<!doctype html")):raise ValueError("HTML response")
         (OUT/name).write_bytes(b)
         rec["verified"].append({"name":name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"provider_checksum":r.get("hash") or None})
-    d=pd.read_csv(OUT/expected[0],sep=None,engine="python",encoding="utf-8-sig")
+    # European source includes German umlauts; preserve original bytes.
+    def read_source(name):
+        p=OUT/name
+        try:
+            d=pd.read_csv(p,sep=None,engine="python",encoding="utf-8-sig")
+            encoding="utf-8-sig"
+        except UnicodeDecodeError:
+            d=pd.read_csv(p,sep=None,engine="python",encoding="cp1252")
+            encoding="cp1252"
+        rec.setdefault("encodings",{})[name]=encoding
+        return d
+    d=read_source(expected[0])
     rec["schema"]={"rows":len(d),"columns":[{"column":str(c),"nonmissing":int(d[c].notna().sum()),"distinct":int(d[c].nunique())} for c in d.columns]}
-    vd=pd.read_csv(OUT/expected[1],sep=None,engine="python",encoding="utf-8-sig")
+    vd=read_source(expected[1])
     rec["variable_description"]={"columns":list(vd.columns),"rows":vd.fillna("").astype(str).to_dict("records")}
     rec["status"]="SCHEMA_READY_REVIEW_REQUIRED"
 def tcu(rec):
