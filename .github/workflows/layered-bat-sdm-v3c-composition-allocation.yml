@@ -1,0 +1,37 @@
+name: Layered SDM V3C composition and allocation
+on:
+  push:
+    branches: [analysis/layered-bat-sdm-20261202]
+    paths: ['.github/workflows/layered-bat-sdm-v3c-composition-allocation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned runtime
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 requests==2.32.5
+          python -m py_compile prospective/layered_bat_sdm/composition_allocation_v3c.py
+      - name: Replay V3B and decompose held label allocation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15609589502/zip > v3b.zip
+          python prospective/layered_bat_sdm/composition_allocation_v3c.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: layered-bat-sdm-v3c-composition-allocation
+          path: layered_v3c/
+          if-no-files-found: error
+          retention-days: 90
