@@ -1,0 +1,31 @@
+name: swiss-gap-held-roost
+on:
+  push:
+    branches:
+      - analysis/airspace-continuity-macro-20261202
+    paths:
+      - .github/workflows/swiss-gap-held-roost.yml
+      - prospective/airspace_continuity_macro/swiss_gap.py
+permissions:
+  contents: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==1.26.4 pandas==2.2.3 scipy==1.13.1 requests
+      - run: python prospective/airspace_continuity_macro/swiss_gap.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: swiss-gap-held-roost-receipt
+          path: swiss_gap_result/report.json
+          retention-days: 14
+          if-no-files-found: error
