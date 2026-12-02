@@ -251,14 +251,14 @@ def evaluate(R,rc,reg,shape,eligible,V,clim,cc,vc,family,genus,o):
                             "diagnostics":p@np.c_[rms[ip],mx[ip]],"signed":signed,"absolute":absolute})
                 assert sum(count[k] for k in count if k!="roster")==len(roster)
                 for d in DESIGNS:
-                    all=rows[d];assert len(all)==count["admitted"]
-                    rows_all[str(n)][mode][d][r]=all
+                    rowset=rows[d];assert len(rowset)==count["admitted"]
+                    rows_all[str(n)][mode][d][r]=rowset
                     result[str(n)][mode][d]["regions"][r]={"census":count,"focal_landproxy_cells":int(good.sum()),
                         "all_adjacent_pairs":len(pairs),"ordinary_environment_caliper_pairs":int(cal.sum()),
                         "unique_blocks5":len(all5),"unique_blocks10":len(all10),"unique_endpoints":len(endpoint_set),
                         "species_pair_census_sum":np.array(census).sum(0).tolist(),
                         "species_pair_census_quantiles":np.quantile(census,[0,.25,.5,.75,1],axis=0).tolist(),
-                        "summary":taxsummary(all),"bands":{z:taxsummary([x for x in all if x["band"]==z],compact=True) for z in v66.BANDS}}
+                        "summary":taxsummary(rowset),"bands":{z:taxsummary([x for x in rowset if x["band"]==z],compact=True) for z in v66.BANDS}}
                 print("V70_REGION",r,n,mode,count["admitted"],len(roster),flush=True)
         o["results"]=result;save(o)
     assert len(active_species)==581 and nrows==668
@@ -303,7 +303,7 @@ def main():
         o["status"]="MARGIN_CONTRAST";save(o);evaluate(R,rc,reg,shape,eligible,V,clim,cc,vc,family,genus,o)
         o["status"]="COMPLETE";save(o)
         compact={"status":o["status"],"primary_pass":o["primary_pass"],"eight_neighbor_pass":o["eight_neighbor_pass"],"toy_error":o["toy_error"],"V67_replay":o["V67_replay"],"roster":o["roster"],"metric_order":METRICS,"axis_order":o["axis_order"],"pair_census_order":o["pair_census_order"],
-            "results":{n:{mode:{d:{"assessment":x["assessment"],"regions":{r:{**{k:v for k,v in z.items() if k!="summary"},"summary":{k:v for k,v in z["summary"].items() if k!="species_quantiles"} if z["summary"] else None} for r,z in x["regions"].items()}} for d,x in ds.items()} for mode,ds in ms.items()} for n,ms in o["results"].items()}}
+            "results":{n:{mode:{d:{"assessment":x["assessment"],"regions":{r:{**{k:v for k,v in z.items() if k not in ("summary","bands","species_pair_census_quantiles")},"summary":{k:v for k,v in z["summary"].items() if k not in ("species_quantiles","signed_covariate_difference","absolute_covariate_difference")} if z["summary"] else None,"bands":{b:({k:v for k,v in a.items() if k in ("species","families","weighted_mean")} if a else None) for b,a in z["bands"].items()}} for r,z in x["regions"].items()}} for d,x in ds.items()} for mode,ds in ms.items()} for n,ms in o["results"].items()}}
         print("V70_RESULT="+json.dumps(compact,allow_nan=False),flush=True)
     except Exception as e:
         o["failed_at"]=o["status"];o["status"]="STOP";o["error_type"]=type(e).__name__;save(o);raise
