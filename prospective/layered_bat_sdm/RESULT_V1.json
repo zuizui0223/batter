@@ -1,0 +1,97 @@
+{
+  "status": "COMPLETE",
+  "scope": "potential range mass x relative capture-rate allocation; not occupancy or actual flight height",
+  "profile_species": {
+    "Bernard": 25,
+    "Gregorin": 13
+  },
+  "domain": {
+    "cells": 969,
+    "shape": [
+      142,
+      360
+    ],
+    "crs": "EPSG:6933",
+    "affine": [
+      96486.27222222222,
+      0,
+      -17367529,
+      0,
+      -96514.95774647887,
+      7348382
+    ],
+    "box": [
+      -110,
+      -35,
+      -34,
+      25
+    ],
+    "forest_filter": "RH98>5, cover>=.3, PAI>0, common coverage>=.5"
+  },
+  "scenarios": {
+    "Bernard": {
+      "mapped_species": 21,
+      "missing_names": [
+        "artibeus_cinereus",
+        "artibeus_gnomus",
+        "tonatia_silvicola",
+        "vampyressa_bidens"
+      ],
+      "empty_ranges": [],
+      "all_pairs": 210,
+      "shared_pairs": 185,
+      "mean_O2_shared": 0.7208817238055627,
+      "mean_O3_shared": 0.4925663885738313,
+      "mean_delta_shared": 0.22831533523173148,
+      "median_delta_shared": 0.14912627387192745,
+      "mean_shared_support_overlap": 0.629821837941762,
+      "max_array_replay_error": 2.220446049250313e-16
+    },
+    "Gregorin": {
+      "mapped_species": 13,
+      "missing_names": [],
+      "empty_ranges": [],
+      "all_pairs": 78,
+      "shared_pairs": 76,
+      "mean_O2_shared": 0.7582836361040456,
+      "mean_O3_shared": 0.48959601564445043,
+      "mean_delta_shared": 0.26868762045959516,
+      "median_delta_shared": 0.17377487553904158,
+      "mean_shared_support_overlap": 0.6192167158169426,
+      "max_array_replay_error": 2.220446049250313e-16
+    }
+  },
+  "transfer": {
+    "common_species": [
+      "artibeus_lituratus",
+      "artibeus_obscurus",
+      "carollia_perspicillata",
+      "sturnira_lilium",
+      "trachops_cirrhosus"
+    ],
+    "n_common": 5,
+    "directions": {
+      "Bernard_to_Gregorin": {
+        "mean_nats_per_capture_equal_species": 0.08612334513167166,
+        "positive_species": 3,
+        "n": 5,
+        "neutral_source_q": 0.5571284179796736
+      },
+      "Gregorin_to_Bernard": {
+        "mean_nats_per_capture_equal_species": 0.11339808541378327,
+        "positive_species": 3,
+        "n": 5,
+        "neutral_source_q": 0.65140242885636
+      }
+    },
+    "scope": "two-landscape relative capture-rate transfer, conditional on counts/efforts",
+    "status": "DESCRIPTIVE_ONLY"
+  },
+  "provenance": {
+    "run": 46877226776,
+    "artifact": 15600952172,
+    "artifact_reported_sha256": "56c09a170cea9e766fdd52e320a0dac8586fe928af2bab0480031d8809797e75",
+    "source": "completed CI log; archive bytes not yet independently rehashed",
+    "independent_transfer_replay": "JS reaggregation of pinned capture table matched both scores to <1e-15"
+  }
+}
