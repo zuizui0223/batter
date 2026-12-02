@@ -42,7 +42,12 @@ jobs:
                   # README documentation only; do not output data records.
                   entry["documentation"]=b.decode("utf-8-sig",errors="replace")[:12000]
               else:
-                  d=pd.read_csv(io.BytesIO(b),sep=None,engine="python",dtype=str)
+                  try:
+                      decoded=b.decode("utf-8-sig",errors="strict");encoding="utf-8-sig"
+                  except UnicodeDecodeError:
+                      decoded=b.decode("cp1252",errors="strict");encoding="cp1252"
+                  entry["encoding"]=encoding
+                  d=pd.read_csv(io.StringIO(decoded),sep=None,engine="python",dtype=str)
                   require(len(d.columns)>=2 and len(d)<=10000,"unexpected trait table shape")
                   entry["rows"]=len(d)
                   entry["columns"]=[]
@@ -90,6 +95,7 @@ jobs:
                   report["download_url"]=url
                   b=get(url).content
                   require(len(b)==int(f["size"]),"byte size mismatch")
+                  require(sha(b)=="1635591523c08c3560bf5f2f81d0f7184c8ae7dcb54552601bbc709ae820e7d1","retrieved source SHA256 changed")
                   md5=f.get("computed_md5") or f.get("supplied_md5")
                   require(bool(md5) and hashlib.md5(b).hexdigest()==md5,"source checksum mismatch")
                   report.setdefault("downloads",[]).append({"id":f["id"],"name":f["name"],"sha256":sha(b),"md5":md5})
