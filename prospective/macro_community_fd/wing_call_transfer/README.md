@@ -1,5 +1,7 @@
 # 翼・反響定位音と森林の鉛直構造の全球種間比較
 
+[マクロ解析の結果と論文の方向](MACRO_FINDINGS_AND_PAPER_JA.md)に、全球の翼・採餌戦略、欧米の森林構造、野外の層利用、姉妹種と二層SDMの結果をまとめた。主論文と全球の機能生物地理の別稿について、中心質問と図に使う検証を示した。
+
 [ギアナ2森林での外部予測](functional_layer_manuscript/guianas_layer_forecast/RESULTS_JA.md)では、ブラジルの姉妹種で予測した上層捕獲差を独立資料で評価した。常緑広葉樹と樹冠高を用いた[二層地図](functional_layer_manuscript/guianas_layer_forecast/paired_forest_layers.tif)と、調査森林で同日採集された[両種の遺伝標本](functional_layer_manuscript/guianas_layer_forecast/shared_voucher_dates.csv)を収録した。
 
 [英文原稿・進化比較と採餌予測](functional_layer_manuscript/acoustic_resource_validation/MANUSCRIPT_EN.md)と[日本語原稿](functional_layer_manuscript/MANUSCRIPT_JA.md)を更新した。13景観89種の鉛直ニッチをBM・OUで比較し、イタリアの独立林では区画別の餌情報を使った予測を検証した。洞窟群集、斜面移動、姉妹種の差を、異なる証拠として位置づけた。
