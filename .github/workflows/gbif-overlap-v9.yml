@@ -1,0 +1,45 @@
+name: V9 global GBIF geographic graph
+on:
+  push:
+    branches:
+      - analysis/gbif-overlap-graph-v9-20261202
+    paths:
+      - .github/workflows/gbif-overlap-v9.yml
+      - prospective/gbif_overlap_v9/run.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Get exact previously verified inputs
+        run: |
+          mkdir -p inputs
+          gh api repos/zuizui0223/batter/actions/artifacts/15011316511/zip > inputs/gbif.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15431971976/zip > inputs/membership.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15396445256/zip > inputs/availability.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15572586141/zip > inputs/environment.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15438654466/zip > inputs/traits.zip
+      - run: python -m pip install duckdb requests numpy pandas scipy pyproj
+      - name: Extract original snapshot and evaluate full geographic graph
+        run: |
+          python -m py_compile prospective/gbif_overlap_v9/run.py
+          python prospective/gbif_overlap_v9/run.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gbif-overlap-v9-results
+          path: overlap_v9_results/
+          if-no-files-found: warn
+          retention-days: 30
