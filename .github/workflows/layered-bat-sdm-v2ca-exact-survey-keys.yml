@@ -1,0 +1,38 @@
+name: Layered SDM V2C-A exact survey keys
+on:
+  push:
+    branches: [analysis/layered-bat-sdm-20261202]
+    paths: ['.github/workflows/layered-bat-sdm-v2ca-exact-survey-keys.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned numerical runtime
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 pyproj==3.7.1 affine==2.4.0 requests==2.32.5
+          python -m py_compile prospective/layered_bat_sdm/atlantic_capture_v2ca.py
+      - name: Verify and evaluate independent survey data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15606786551/zip > v2a.zip
+          python prospective/layered_bat_sdm/atlantic_capture_v2ca.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: layered-bat-sdm-v2ca-exact-survey-keys
+          path: layered_v2ca/
+          if-no-files-found: error
+          retention-days: 90
