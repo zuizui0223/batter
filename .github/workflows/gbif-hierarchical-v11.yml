@@ -1,0 +1,52 @@
+name: V11 GBIF individual provider holdout
+on:
+  push:
+    branches:
+      - analysis/gbif-hierarchical-v10-20261202
+    paths:
+      - .github/workflows/gbif-hierarchical-v11.yml
+      - prospective/gbif_hierarchical_v10/lopo.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch pinned data
+        run: |
+          mkdir -p inputs
+          gh api repos/zuizui0223/batter/actions/artifacts/15011316511/zip > inputs/gbif.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15431971976/zip > inputs/membership.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15396445256/zip > inputs/availability.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15572586141/zip > inputs/environment.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15438654466/zip > inputs/traits.zip
+      - run: python -m pip install duckdb requests numpy pandas scipy pyproj
+      - name: Audit single-provider support then fit frozen model if supported
+        run: |
+          python -m py_compile prospective/gbif_hierarchical_v10/lopo.py
+          python prospective/gbif_hierarchical_v10/lopo.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gbif-hierarchical-v11-results
+          path: hierarchical_v11_results/
+          retention-days: 30
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gbif-hierarchical-v11-design-cache
+          path: hierarchical_v11_cache/
+          retention-days: 30
+          if-no-files-found: ignore
