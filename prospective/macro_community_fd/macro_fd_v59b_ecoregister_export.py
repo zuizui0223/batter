@@ -85,7 +85,7 @@ def form_query(b):
     # Hidden values not exported.
     return action,payload
 def norm(s):return re.sub(r"[^a-z0-9]","",s.casefold())
-def missing(v):return not v.strip() or v.strip().casefold() in {"na","n/a","nan","null","none","unknown"}
+def missing(v):return not v.strip() or v.strip().casefold() in {"na","n/a","nan","null","unknown"}
 def audit_rows(headers,rows,tag,enc=None):
     assert len(headers)>=2 and len(set(headers))==len(headers),"ambiguous header"
     fields={h:[] for h in headers}
@@ -100,15 +100,15 @@ def audit_rows(headers,rows,tag,enc=None):
         hit=[h for k in keys for h in by[k]]
         return hit[0] if len(hit)==1 else None
     idcols={k:choose(v) for k,v in {
-        "sample":["sampleno","sampleid","sample number","sample"],
+        "sample":["sampleno","sampleid","samplenumber","sample"],
         "reference":["referenceno","referenceid","referencenumber"],
         "species":["scientificname","speciesname","taxonname","binomial"],
         "genus":["genus"],"epithet":["species","specificepithet"],
-        "habitat":["habitat","habitattype"],"alteration":["alteredhabitat","habitat alteration","alteration"],
+        "habitat":["habitat","habitattype"],"alteration":["alteredhabitat","habitatalteration","alteration"],
         "survey_date":["surveydate","samplingdate","eventdate","collectiondate"],
         "survey_year":["surveyyear","samplingyear","eventyear","collectionyear"],
         "method":["samplingprotocol","samplingmethod","surveymethod","capturemethod"],
-        "effort":["samplingeffort","surveyeffort","trappingeffort","net hours","nethours"],
+        "effort":["samplingeffort","surveyeffort","trappingeffort","nethours"],
         "individual_count":["individualcount","individuals","abundance","count"],
         "latitude":["latitude","decimallatitude"],"longitude":["longitude","decimallongitude"],
         "precision":["coordinateuncertaintyinmeters","coordinateprecision","coordinateaccuracy"],
@@ -123,8 +123,8 @@ def audit_rows(headers,rows,tag,enc=None):
         for a,b in zip(fields[idcols["genus"]],fields[idcols["epithet"]]):
             s=(a.strip()+" "+b.strip()).casefold()
             if re.fullmatch(r"[a-z-]+ [a-z-]+",s):names.append(s)
-    elif idcols["species"]:
-        names=[v.strip().casefold() for v in fields[idcols["species"]] if re.fullmatch(r"[A-Za-z-]+ [A-Za-z-]+",v.strip())]
+    elif idcols["species"] or idcols["epithet"]:
+        names=[v.strip().casefold() for v in fields[idcols["species"] or idcols["epithet"]] if re.fullmatch(r"[A-Za-z-]+ [A-Za-z-]+",v.strip())]
     summary["exact_binomial_rows"]=len(names);summary["exact_binomial_count"]=len(set(names))
     for k in ("survey_date","survey_year"):
         h=idcols[k]
