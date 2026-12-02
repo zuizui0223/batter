@@ -25,11 +25,13 @@ TRAIT_HASH = "f6b1aaace52dcbc1b50b3397b0019c6079f657698bd74fef91f7df83d98f4aaf"
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
-def strict_cherries(tree, translation):
+def strict_cherries(tree, translation, roster):
     for node in tree.find_clades(order="preorder"):
         if len(node.clades) != 2 or not all(c.is_terminal() for c in node.clades):
             continue
         a,b = sorted(translation[c.name] for c in node.clades)
+        if a not in roster or b not in roster:
+            continue
         la,lb = (float(c.branch_length) for c in node.clades)
         if min(la,lb) < 0 or not np.isclose(la,lb,rtol=1e-4,atol=1e-5):
             raise ValueError(f"Non-ultrametric cherry {a}, {b}: {la}, {lb}")
@@ -71,7 +73,7 @@ def main():
         tree=Phylo.read(io.StringIO(trees[i].strip()+";"),"newick")
         assert set(c.name for c in tree.get_terminals())==set(translation)
         candidates=[]
-        for a,b,age in strict_cherries(tree,translation):
+        for a,b,age in strict_cherries(tree,translation,t.index):
             if a in t.index and b in t.index:
                 ages[a,b].append((i,age)); candidates.append((a,b))
                 per_tree.append([i,a,b,age])
