@@ -1,0 +1,36 @@
+name: Independent FWS native-profile support only
+on:
+  push:
+    branches: [analysis/fws-independent-scale-20261202]
+    paths:
+      - '.github/workflows/fws-scale-support-only.yml'
+      - 'prospective/macro_community_fd/fws_independent_scale/support_only.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install read-only and numeric dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y mdbtools
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 rasterio==1.4.3 pyproj==3.7.1 requests==2.32.5
+      - name: Reconcile source and count supported native raster contexts without fitting
+        run: python -u prospective/macro_community_fd/fws_independent_scale/support_only.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fws-scale-support-only
+          path: fws_scale_support_only.json
+          retention-days: 30
+          if-no-files-found: error
