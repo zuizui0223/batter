@@ -20,7 +20,13 @@ common=["var4_fm","Neig","müM","WaldGrProz","DistRoost","AnzahlB","LTemp","LFeu
 cats=["WStruk","WEntwi"]
 endpoints=[("MMY_otherSRE","Myotis myotis","SRE-MMY"),("otherSRE_LRE","SRE-MMY","LRE"),("MRE_LRE","MRE","LRE")]
 def get():
-    for name,uid,fn,sha in FILES:
+    # Documentation was retrieved and rehashed in source audit 46785110600.
+    # Only the numeric source is needed for the fixed analysis. Do not re-request
+    # ancillary documents after a transient 502; preserve their pinned provenance.
+    report["prior_documentation"]={"run_id":46785110600,"artifact_id":15559121552,
+        "artifact_zip_sha256":"4eeb7cc0918555946f8badcbf3951564b5053cb91ff990a249f8551a571aec18",
+        "verified":[{"name":name,"sha256":sha} for name,uid,fn,sha in FILES[1:]]}
+    for name,uid,fn,sha in FILES[:1]:
         u=BASE+uid+"/download/"+fn
         with requests.get(u,stream=True,timeout=(15,40)) as r:
             item={"name":name,"status":r.status_code,"url":u}
