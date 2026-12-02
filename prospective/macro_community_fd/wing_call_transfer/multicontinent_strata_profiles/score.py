@@ -24,7 +24,7 @@ def offsets(frame):
     return np.log(np.array([EFFORT[k] for k in frame.forest]))
 
 
-def predict(train, test, features, kernel):
+def predict(train, test, features, kernel, test_log_effort=None):
     mu, sd = train[features].mean(), train[features].std(ddof=0).replace(0, 1)
     tips = train.tip.to_numpy(int)
     chol = np.linalg.cholesky(kernel[np.ix_(tips, tips)])
@@ -50,7 +50,9 @@ def predict(train, test, features, kernel):
     opt = minimize(loss, np.zeros(x.shape[1]*2), jac=True, method="L-BFGS-B",
                    options={"ftol":1e-15,"gtol":1e-9,"maxiter":1500,"maxls":50})
     assert opt.success and abs(opt.jac).max() < 1e-6, opt.message
-    eta = design(test) @ opt.x.reshape(x.shape[1], 2) @ BASIS + offsets(test)
+    if test_log_effort is None:
+        test_log_effort = offsets(test)
+    eta = design(test) @ opt.x.reshape(x.shape[1], 2) @ BASIS + test_log_effort
     return eta - logsumexp(eta, axis=1, keepdims=True)
 
 
