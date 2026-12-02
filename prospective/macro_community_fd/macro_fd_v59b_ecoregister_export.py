@@ -44,10 +44,16 @@ def text_of(b):
     raise ValueError("unknown text encoding")
 def form_query(b):
     s=BeautifulSoup(b,"html.parser")
-    forms=[]
+    # HTML option value defaults to normalized option text if the value attribute is absent.
+    def option_value(x):return x.get("value") if x.has_attr("value") else " ".join(x.get_text().split())
+    forms=[];diag=[]
     for f in s.find_all("form"):
         sel=f.find("select",attrs={"name":"life_forms"})
-        if sel and sel.find("option",attrs={"value":"bats"}):forms.append(f)
+        has_bats=bool(sel and any(option_value(x)=="bats" for x in sel.find_all("option")))
+        diag.append({"select_names":[x.get("name","") for x in f.find_all("select")],"life_forms_present":sel is not None,
+                     "life_forms_bats":has_bats,"implicit_value_options":sum(not x.has_attr("value") for x in sel.find_all("option")) if sel else 0})
+        if has_bats:forms.append(f)
+    O["form_structure_diagnostic"]=diag;save()
     assert len(forms)==1,"unique bats form not found"
     f=forms[0];method=(f.get("method") or "get").lower();action=urljoin(FORM,f.get("action") or FORM)
     assert method=="get" and allowed(action)
@@ -64,7 +70,7 @@ def form_query(b):
         if x.name=="select":
             assert re.fullmatch(r"life_forms(?:_[2-8])?",name) and not x.has_attr("multiple")
             val="bats" if name=="life_forms" else ""
-            assert x.find("option",attrs={"value":val}) is not None
+            assert any(option_value(o)==val for o in x.find_all("option"))
             seen_select.add(name);payload.append((name,val))
         elif typ=="hidden":
             assert name=="a","unrecognized hidden field"
