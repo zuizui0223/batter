@@ -6,6 +6,8 @@ these sensitivity calculations to preregistered ecological inference.
 import json
 from pathlib import Path
 import numpy as np
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scale_context import run as core
 
 OUT=Path("scale_context_posthoc.json")
