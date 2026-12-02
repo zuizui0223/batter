@@ -1,0 +1,16 @@
+# B0 — Molecular prey identity and trait support (2026-12-02)
+
+Parent A1 stopped without admissible repeated-context contrast. EuroBaTrait diet ranks are not proportions. B0 freezes a new data-intake gate before any prey trait or R50 association calculation. Mechanism candidate: even within the same prey order, predators with different capture strategies may select prey with distinct traits. This is a diet-selection diagnostic; without paired prey availability, diet composition is not preference, and adult diel activity, breeding habitat or larval hosts are not measured capture height or flight/rest state.
+
+## Primary sources
+- France, 357 bats/16 species, 2018, 10.5061/dryad.kv02g: only Table_of_abundance_after_filtering.xlsx (publisher file list, 1.19 MB), no raw sequencing downloads. Retain sample, predator, prey taxon, filtered replicate information only if documented. Controls excluded by source-defined labels, no guesses.
+- Andriollo et al. 2021, 10.5281/zenodo.5076026: Metabarcoding_sequences_with_sampling_information_and_taxonomic_ID.csv, expected publisher MD5 c0c99c954b3e441a6942a9c067b5edd6; three Plecotus species, exact source-defined diet flags. This covers P. auritus but not Rhinolophus.
+- Alberdi et al. 2020, 10.5281/zenodo.3610756: metadata/file inventory only at this stage (seven species, 355 retained bats); no download of unverified large archives.
+- Howell et al. 2023, 10.5285/8f9bb7c8-42b6-46f3-9718-84755810be7a: 925 moth species, official EIDC package. Inspect metadata and numeric/categorical trait fields; OGL requires attribution.
+- Dryad 10.5061/dryad.n5tb2rc3j: European Geometridae diel trait CSV only; exclude phylogeny from intake.
+- GRO.data 10.25625/WF4GFC: European Erebidae Species_Traits.tab, adult diel activity. CC0.
+
+## Intake
+Download only indicated small files via public metadata or official exact URLs. Cap each binary at 12 MB, inspect ZIP contents with cap 24 MB uncompressed, no archive extraction to arbitrary paths. Record metadata endpoint status, filenames, publisher checksums where available, local SHA256, dimensions, column names, file format, and availability. No external personal sample-level metadata in public logs. Stop a source on HTTP denial; do not bypass. Record source-specific license and verify on intake, do not republish raw diet records. Separate acquisition from analysis; B1 needs predeclared taxonomic resolution, exact binomial join (no guessed synonyms), one incidence per independent sample×prey species, comparable within-study predator contrasts and trait coverage. B1 tests within-Lepidoptera trait composition, not diet-order proportions. Diel activity is a trait, not actual prey accessibility.
+
+Future support: at least three predator genera and two capture strategies within a study, >=10 retained independent diet samples per predator, >=20 resolved moth prey taxa and >=50% trait coverage among resolved moth incidences per predator, without selecting on association. Otherwise descriptive only. Same study/primer contrasts; prey availability remains missing unless independently measured. No R50 linkage until adequate matched species and genera; do not merge with main. Cistrone paired height study is prior art, not a novel result (10.1016/j.foreco.2026.124382; raw supplements previously inaccessible).
