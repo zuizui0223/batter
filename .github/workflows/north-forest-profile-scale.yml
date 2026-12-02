@@ -1,0 +1,42 @@
+name: Archive-disjoint northern GVSM profile scale stress test
+on:
+  push:
+    branches: [analysis/north-forest-profile-scale-20261202]
+    paths:
+      - '.github/workflows/north-forest-profile-scale.yml'
+      - 'prospective/macro_community_fd/european_response_partition/north_scale/run.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned numerical and geospatial dependencies
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 rasterio==1.4.3 pyproj==3.7.1
+      - name: Restore exact original northern source and archived data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python prospective/macro_community_fd/european_response_partition/north/input/prepare.py
+      - name: Score fixed northern species-label comparisons at six GVSM context scales
+        run: |
+          cd prospective/macro_community_fd/european_response_partition
+          python -u north_scale/run.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: north-forest-profile-scale
+          path: prospective/macro_community_fd/european_response_partition/north_scale_result.json
+          retention-days: 30
+          if-no-files-found: error
