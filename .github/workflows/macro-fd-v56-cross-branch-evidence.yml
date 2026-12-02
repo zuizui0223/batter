@@ -1,0 +1,33 @@
+name: V56 cross-branch evidence audit
+on:
+  push:
+    branches: [analysis/insect-strata-gedi-20261129]
+    paths: ['.github/workflows/macro-fd-v56-cross-branch-evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned audit runtime
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 requests==2.32.5
+      - name: Verify parallel results and replay independent score arithmetic
+        run: python prospective/macro_community_fd/macro_fd_v56_cross_branch_evidence.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v56-cross-branch-evidence
+          path: v56_cross_branch_evidence.json
+          retention-days: 30
+          if-no-files-found: error
