@@ -1,0 +1,31 @@
+name: Molecular prey and functional trait source intake
+on:
+  push:
+    branches:
+      - analysis/prey-functional-access-20261202
+    paths:
+      - '.github/workflows/prey-functional-access.yml'
+      - 'prospective/prey_functional_access/**'
+permissions:
+  contents: read
+jobs:
+  source-intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install intake dependencies
+        run: python -m pip install requests==2.32.3 pandas==2.2.3 openpyxl==3.1.5
+      - name: Validate and inspect data
+        run: |
+          python -m py_compile prospective/prey_functional_access/intake.py
+          python prospective/prey_functional_access/intake.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prey-functional-source-receipt
+          path: prey-source-intake/receipt.json
+          if-no-files-found: error
+          retention-days: 60
