@@ -1,5 +1,7 @@
 # コウモリの機能形質と森林の鉛直配分
 
+[英文原稿](acoustic_resource_validation/MANUSCRIPT_EN.md)と[追加検証の再現手順](acoustic_resource_validation/README.md)に、13景観89種のBM・OU比較、音響成分、イタリアの餌と林分、洞窟・斜面・種分化への位置づけを収録した。
+
 [論文原稿](MANUSCRIPT_JA.md) ／ [検証設計と追加検証の履歴](DESIGN_JA.md) ／ [森林別の図](validation.png)
 
 ## 同封の入力から再計算する

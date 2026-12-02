@@ -1,6 +1,8 @@
 # 翼・反響定位音と森林の鉛直構造の全球種間比較
 
-[翼・声・内耳・採餌法・食性を統合した論文原稿](functional_layer_manuscript/MANUSCRIPT_JA.md)では、4大陸12景観の野外資料を照合し、未知の森林・種での層配分を検証した。声を加えると種別の検出割合と種間の高さの差で予測成績が分かれた。食性、内耳と体重の照合、採餌バズの塔別感度も収録した。
+[英文原稿・進化比較と採餌予測](functional_layer_manuscript/acoustic_resource_validation/MANUSCRIPT_EN.md)と[日本語原稿](functional_layer_manuscript/MANUSCRIPT_JA.md)を更新した。13景観89種の鉛直ニッチをBM・OUで比較し、イタリアの独立林では区画別の餌情報を使った予測を検証した。洞窟群集、斜面移動、姉妹種の差を、異なる証拠として位置づけた。
+
+前段の4大陸12景観の統合では、翼・声・内耳・採餌法・食性を未知の森林・種で評価した。[資料と再計算](functional_layer_manuscript/README.md)には、内耳と体重の照合、採餌バズの塔別感度も収録した。
 
 同じ7種で別森林への鉛直予測を検証し、近縁2種の平面分布に高さを加えた重複を計算した。林冠まで調べた森林では種間差の誤差が縮まり、亜林冠までの森林では増えた。[森林間の検証、二層SDMの重なりと種分化への接続](integrated_layer_transfer/RESULTS_JA.md)
 

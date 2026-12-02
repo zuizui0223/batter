@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 BASE = HERE.parent / "resource_climate_layers"
 
 
-def extract(work):
+def extract(work, species=None, output=None):
     with ZipFile(work / "phylacine_release.zip") as z:
         raw = z.read("Data/Phylogenies/Complete_phylogeny.nex")
     assert sha256(raw).hexdigest() == "85fbb088e559c6b9d6b2db21b8830b4dd994bb81aa09e512d676b642b545d7c1"
@@ -22,7 +22,9 @@ def extract(work):
     table = text.split("TRANSLATE", 1)[1].split(";", 1)[0]
     labels = {k:v.lower() for k,v in re.findall(r"^\s*(\d+)\s+([A-Za-z_]+),?\s*$",table,re.M)}
     labels = {k: ("perimyotis_subflavus" if v == "pipistrellus_subflavus" else v) for k,v in labels.items()}
-    names = sorted(set(pd.read_csv(BASE/"field.csv").species) & set(labels.values()))
+    if species is None:
+        species = pd.read_csv(BASE/"field.csv").species
+    names = sorted(set(species) & set(labels.values()))
     index = {s:i for i,s in enumerate(names)}
     trees = [line.split("=",1)[1].strip().removeprefix("[&R]").strip() for line in text.splitlines()
              if line.lstrip().upper().startswith("TREE ")]
@@ -51,7 +53,7 @@ def extract(work):
         assert sorted(visit(tree.root)) == list(range(len(names)))
         assert np.isfinite(ages).all() and np.allclose(ages, ages.T) and ages.min() == 0
         matrices.append(ages)
-    np.savez_compressed(HERE/"field_node_ages.npz", names=names, draw_indices=draws, ages_ma=matrices)
+    np.savez_compressed(output or HERE/"field_node_ages.npz", names=names, draw_indices=draws, ages_ma=matrices)
 
 
 if __name__ == "__main__":

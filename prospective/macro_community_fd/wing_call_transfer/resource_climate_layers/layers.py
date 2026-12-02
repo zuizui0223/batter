@@ -79,6 +79,9 @@ def fitted(train,model,eco,cov):
         return w@(np.logaddexp(0,eta)-y*eta)+.5*(pen@pen),x.T@(w*(expit(eta)-y))+pen
     fit=minimize(loss,np.zeros(x.shape[1]),jac=True,method="L-BFGS-B",
                  options={"ftol":1e-14,"gtol":1e-8,"maxiter":1000})
+    if not fit.success or np.max(np.abs(fit.jac))>=1e-3:
+        # L-BFGS line search can stop at roundoff on nearly stationary fits.
+        fit=minimize(loss,fit.x,jac=True,method="BFGS",options={"gtol":1e-7,"maxiter":1000})
     assert fit.success and np.max(np.abs(fit.jac))<1e-3
     return lambda test: design(test)@fit.x
 
