@@ -8,7 +8,7 @@ from intake import get
 from repair import PLECOTUS, PIN, names
 
 EIDC_ZIP="https://data-package.ceh.ac.uk/data/8f9bb7c8-42b6-46f3-9718-84755810be7a.zip"
-EIDC_PIN="0710a0c47ff377a0a54583723f738f11b74c898e574c1a590338b119ec5ccf84"
+EIDC_PINS={"micro":"30b1d67ce2821c63ac8c74bc5efcfcc9a543e1cfa2efcffef8313113ef7e01a2","macro":"a9a5f5ac7862ae9a9bc4ac1e8dbd8bc61440a701211b0545475468c70aa1cced"}
 BAT=["auritus","austriacus","macrobullaris"]
 TRAITS=["AP_diurnal","AP_nocturnal","AP_dawn_dusk","Hab_1_woodland","Hab_3_grassland","forewing"]
 def binary(s):
@@ -20,12 +20,16 @@ def read(url,pin):
     assert hashlib.sha256(b).hexdigest()==pin, "source hash changed"
     return b
 def main():
-    raw=read(EIDC_ZIP,EIDC_PIN)
+    raw,_,_=get(EIDC_ZIP)
+    zip_hash=hashlib.sha256(raw).hexdigest()
     rows=[]; audit={}
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         for kind in ["micro","macro"]:
             path="data/"+kind+"moth_traits_landspaes_2023.csv"
-            d=pd.read_csv(io.BytesIO(z.read(path)),encoding="cp1252",dtype=str)
+            assert z.getinfo(path).file_size < 1000000
+            member=z.read(path)
+            assert hashlib.sha256(member).hexdigest()==EIDC_PINS[kind], "trait CSV source hash changed"
+            d=pd.read_csv(io.BytesIO(member),encoding="cp1252",dtype=str)
             f="FW_len_average" if kind=="micro" else "FW_length_average"
             source=TRAITS[:-1]+[f,"LandSpAES_record"]
             audit[kind]={c:levels(d[c]) if c!=f else {"numeric":int(pd.to_numeric(d[c],errors="coerce").notna().sum())} for c in source}
@@ -45,7 +49,7 @@ def main():
     assert len(d)==3179
     t=d.merge(traits,on="taxon",how="left",validate="many_to_one")
     cross=t.groupby(["Dataset","Colony","Sample_name"]).Bat_species.nunique()
-    result={"source_hashes":{"EIDC":EIDC_PIN,"Plecotus":PIN},"source_coding":audit,
+    result={"source_hashes":{"EIDC_zip":zip_hash,"EIDC_csv":EIDC_PINS,"Plecotus":PIN},"source_coding":audit,
             "cross_predator_sample_keys":int(cross.gt(1).sum()),"by_cohort":{}}
     for cohort in ["all_matched","recorded_only"]:
         q=t.copy()
