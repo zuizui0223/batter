@@ -52,4 +52,6 @@ Kimberleyの古い博物館標本には、greyiiとして登録され後にsanbo
 
 ## 再現
 
+英国の全国調査にこの研究の高さ予測を接続した[低層・林冠の二層地図と英国2森林の外部照合](../woodland_spatial_layers/RESULTS_JA.md)には、系統＋体重、追加形質、欧州同種の実測を各々移した場合の結果をまとめた。
+
 同梱の集計・形質・系統から `python -B analyze.py` と `python -B greensboro.py` で全スコアを再生成する。採餌・音響の評価規則は [採餌観察の設計](DESIGN_JA.md) と [北米3地点の設計](GREENSBORO_DESIGN_JA.md) にある。上流からは `prepare.py WORKSPACE`、姉妹ディレクトリの `multicontinent_observed_strata/make_phylogeny.py PHYLACINE_ZIP OUTPUT_DIR`、`greensboro.py all_2016_2021.csv` の順で実行する。北米の取得ファイルはFigshare v1のMD5で照合し、元表との照合を経て同時記録に限定した。
