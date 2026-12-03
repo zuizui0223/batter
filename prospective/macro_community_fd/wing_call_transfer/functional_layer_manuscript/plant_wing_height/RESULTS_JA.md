@@ -59,4 +59,4 @@
 
 12月3日、リモート290ブランチの参照と最近のPRの更新を確認した。V67/V71の分布域内の構造曝露と、局所の種別捕獲を分けたまま検証をつないだ。V4Bでは29種の二層地図に至る経路を点検し、広域曝露から局所捕獲への移植を支持できなかった。V89ではGBIFの記録で6地域とも広域判定の条件に届かず、V90では判定できた南米で細かい地図と粗い地図の識別力は同じだった。V91も実行を完了し、気候と構造の環境中心性を比べる広域判定はデータの範囲不足により停止した。別ブランチのV3Aで系統を使った捕獲予測は改善方向だったが、未知森林・未知属への共通の判定基準には届かなかった。PR #104のGPSは9パネル7分類群で地形応答を調べ、時間間隔を合わせても共通の地形追随則を確定できなかった。いずれも今回の植物食種の上下捕獲とは応答が異なる。[V4B](https://github.com/zuizui0223/batter/blob/de316019/prospective/layered_bat_sdm/DECISION_V4B.md)・[V89](https://github.com/zuizui0223/batter/blob/d95903a9/prospective/macro_community_fd/V89_RECORDED_AFFINITY_RESULTS.md)・[V90](https://github.com/zuizui0223/batter/blob/4da91023/prospective/macro_community_fd/V90_OBSERVED_MAP_RESOLUTION_RESULTS.md)・[V91の完了記録](https://github.com/zuizui0223/batter/actions/runs/47027634556)・[V3A](https://github.com/zuizui0223/batter/commit/da535e70)・[GPSの観測間隔と地形](../gps_reference_planes/TERRAIN_SCALE_DECISION.md)
 
-[一次資料・再計算](SOURCES_JA.md)
+新たにSalto Moratoの原表を復元した。既存の焦点対の未知森林予測、11森林の順位逆転の系統帰無、2景観の現地資源との照合を次の解析に収録した。[果実の供給高度と種対順位の検証](resource_reversal/RESULTS_JA.md)・[一次資料・再計算](SOURCES_JA.md)
