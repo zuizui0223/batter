@@ -1,0 +1,20 @@
+# FD8 — observation-process partial identification
+Frozen protocol commit `5f45a32c8fb0ee1863f9a5e303b423f9b0eae550` on `analysis/vertical-fd-sdm-20261204`, prior FD1–FD7 commit `6e644b22bc60f999b67835ddbf02cb50cf9f98db`. Decision: **PARTIAL_IDENTIFICATION_ONLY_NO_CALIBRATION**. No new surveys, no fitted parameters, no updated geographic atlas. The full frozen protocol is tracked in this directory on GitHub; the local package refers to the pinned commit.
+
+Primary cohort: 10 external forests, 11 panels, 22 taxa, 67 species-panel rows, 3700 capture records, 3 zero-lower and 14 zero-upper counts. FD4 source and fixed prediction hashes verified; original FD4 and Crane ZIP CRCs passed. Detection multiplier K bounds each species' relative upper/lower detection odds around an arbitrary common panel factor, not a measured range. Thus two species' detection odds can differ by K^2. Conditional binomial sampling and common ordered stratum geometry assumed. Bonferroni simultaneous Clopper–Pearson intervals across 67 rows; repeated captures or heterogeneous sampling kernels can violate the observation model. No claim about physical altitude.
+
+| K | P0 compatible panels / 11 | P2 | P3 | robust pair directions / 274 |
+|---:|---:|---:|---:|---:|
+|1|6|6|7|32|
+|1.5|8|8|7|19|
+|2|8|8|9|13|
+|3|8|9|9|5|
+|5|9|9|11|2|
+|10|11|11|11|0|
+
+At K=5, P0 remains incompatible in Paracou and RioDoce, for Carollia perspicillata versus Molossus sinaloae and Chiroderma villosum respectively. P0 interval break-even K=5.478 and 5.530, P3=3.722 and 4.227. These are conditional sensitivity thresholds, not estimates of detection differences. P3 is not consistently better: e.g., K=1.5 compatibility is worse than P0; K=1 robust subset forest-equal concordance P2=.904762, P3=.723810 (five forests), K=2 P2=.958333, P3=.875 (three forests). Count10 and novel-genus support reduced; all sensitivities retained. No promotion. Of 179 repeated pair comparisons (60 unique pairs, 33 forest pairs), none have a direction of geographical change identified even at K=1, under global or panel-wise simultaneous intervals. Not proof of invariant niches. No new causal inference.
+
+For any observed log odds eta, a common offset b can change latent probabilities to expit(eta-b), preserving all recorded probabilities by adding b back in the observation model. Pair order unchanged, but latent vertical beta fraction tends to zero as b tends to infinity (all upper weights vanish and lower composition tends to the horizontal composition). The numerical witness uses the smoothed actual recorded odds, 280-species fixed log-z physical trait space and equal species weights: forest-equal mean beta fraction 0.06473872 at b=0; 0.003617855 at b=5; 0.00002724181 at b=10; 1.237890e-9 at b=20. Not empirical detection magnitudes. Effort metadata from the pinned multicontinent forest_effort.csv (blob `73697fdbe0eaafc15cbdc2eae611c7fbb9bb848e`) includes nominal RioDoce net-m2-hours (upper/lower 34560/138240=.25), but maximum net heights differ and effective species-specific sampling/geometry is not verified. Not substituted for b. For the remaining primary external panels, no complete matched effort and local height/detection operator has been certified. B13–B17 support gaps remain. Next acquire genuine replicated species×detector-height×local canopy×effort observations, starting with independent sources rather than refitting FD4.
+
+## Reproduction
+Restore prior FD4 local results and ZIP plus original Crane ZIP at pinned paths in run_fd8.py. Run `python run_fd8.py`, then `python audit_fd8.py`. Full pair-level tables in local ZIP, smaller summaries and panel thresholds tracked in GitHub. Two pre-score schema errors corrected: pandas groupby observed attribute shadowing, and exact Crane scientificName.iucn header. No analytical changes. Production 3469 checks; independent audit 65304 checks (binomial-tail inversion rather than beta quantiles, ordered-pair extrema, repeated contrasts and aggregation), max error 2.31e-13. Numerical replay is not independent biological validation.
