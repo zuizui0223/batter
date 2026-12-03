@@ -1,0 +1,8 @@
+# Strategy interaction decision — 2026-12-04 JST
+
+Run 47207210199 completed success, job 144614582514, artifact 15776950274; API archive digest fdad17ead103e2f50fd8c77bafe5bd2775712c67caa413cf62a380b13d9ddadf. Verified complete summary from execution logs; archive bytes not independently checked in this turn. Frozen contract 30f174d7f69e0c48d6c49b6ba0b084f325b3cee5.
+- Kotila aerial hawking: 562 pairs, 23 genera, 8 canonical families; nonhawking has only 3 families, one shared varying family (Vespertilionidae). Primary slopes -0.41600 vs +0.40328, interaction +0.81928; geographic interaction +0.82818. Excluding Vespertilionidae changes interaction to -0.04420 / -0.20810. Insufficient inferential support.
+- Common 205 pairs, Castro/Kotila frequency with Kotila mass: interactions -2.04086/-0.55188; geographic -2.70457/-1.02954. Below support gate.
+- Castro aerial stratum: 1063 pairs, 26 genera, 9 families; other stratum only 19 pairs, 2 families. Interaction +0.14609, geographic +0.16088; insufficient support.
+- Castro oral vs nasal: 1646 pairs, 27 genera, 9 families; primary interaction -0.04776, interval [-0.85013,4.89975], geographic +0.00567, interval [-0.87464,4.96018]. No family with both strategies. Fails registered moderation criterion.
+Decision: CLOSE coexistence-related acoustic divergence route; no supported general or strategy-dependent directional claim. Do not tune subgroup cutoffs. Insufficient coverage is not evidence for absence. Transition to physically explicit, assumption-labeled sensory and observation geometry, without fitting any additional height model to the archived B15/B21 panels.
