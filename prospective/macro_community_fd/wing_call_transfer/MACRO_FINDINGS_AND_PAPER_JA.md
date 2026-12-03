@@ -1,5 +1,7 @@
 # コウモリのマクロ解析で何がわかったか
 
+12月3日更新。V1–V96、並行ブランチ、PR #104の立体SDMと系統比較を通覧し、全系統樹で支持された159姉妹対を13景観と外部2森林に照合した。[独自マクロ解析の総覧と、姉妹種からみた鉛直ニッチ](macro_inventory_20261203/README_JA.md)
+
 2026年12月2日。batter の公開ブランチ282本と、開閉を含むPR 103件の一覧から、コウモリの形質・森林・分布・進化に関わる結果を照合した。PR #104の種間比較に加え、mainの広域解析台帳と並行ブランチの判定を対象とした。この台帳の既存結果に、同じ種における全球戦略と森林内の層差の新規比較を加えた。[日本語の統合原稿](functional_layer_manuscript/MANUSCRIPT_JA.md)・[新しい実測比較](functional_layer_manuscript/global_strategy_layers/RESULTS_JA.md)。[既存の広域台帳](../../../MACRO_VERTICAL_FUNCTIONAL_EVIDENCE_20261128.md)・[各資料の来歴](MANUSCRIPT_PROVENANCE_JA.md)・[PR #104](https://github.com/zuizui0223/batter/pull/104)
 
 ## 全球の採餌戦略から、別の森林で繰り返す種差へ
