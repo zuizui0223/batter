@@ -26,8 +26,9 @@ def author_join(g):
     d=pd.read_csv(io.BytesIO(raw),header=header,dtype=str,keep_default_na=False)
     cols=[str(c) for c in d.columns]
     need(d.shape[0]>0 and len(cols)==len(set(cols)),"supplement table")
-    identities=[c for c in cols if re.search(r"(^id$|animal|individual|tag|bat|identifier|^id_)",norm(c))]
-    temporal=[c for c in cols if re.search(r"time|date",norm(c))]
+    need("indID" in cols and "timestamp" in cols,"publisher exact column names")
+    identities=["indID"]
+    temporal=["timestamp"]
     times={c:[ts(v) for v in d[c]] for c in temporal}
     # Some supplements have separate ISO date and clock fields.
     for a in temporal:
@@ -83,7 +84,7 @@ def author_join(g):
                     spatial.append({"lon_field":a,"lat_field":b,"pairs":len(dist),"distance_quantiles_m":np.quantile(dist,[0,.5,.95,1]).tolist()})
         # If documented exact coordinate fields exist and contradict exact identity/time, stop.
         if spatial and all(x["distance_quantiles_m"][2]>25 for x in spatial):conflict=True;pos=set()
-    r={"header_index_zero_based":header,"source_url":u,"doi":meta["doi"],"bytes":len(raw),"md5":hashlib.md5(raw).hexdigest(),"sha256":sha(raw),"rows":len(d),"fields":cols,"identity_candidates":identities,"time_candidates":list(times),"key_support":{c:{"nonempty":int((d[c].str.strip()!="").sum()),"unique":int(d[c].nunique())} for c in set(identities+temporal)},"crosswalks":candidates,"coordinate_diagnostics":spatial,"mapping_conflict":conflict,"accepted_exact_unique_endpoints":len(pos),"accepted_exact_rows":len(union) if pos else 0,"accepted_individuals":len({event[e]["who"] for e in pos}),"status":"EXACT_POSITIVE_ENDPOINTS_ADMITTED" if pos else "AUTHOR_CROSSWALK_STOP"}
+    r={"header_index_zero_based":header,"source_url":u,"doi":meta["doi"],"bytes":len(raw),"md5":hashlib.md5(raw).hexdigest(),"sha256":sha(raw),"rows":len(d),"fields":cols,"identity_candidates":identities,"time_candidates":list(times),"parsed_time_counts":{k:sum(t is not None for t in v) for k,v in times.items()},"identity_membership":{k:{f:sum((f,i) in g["index"] for i in d[k].str.strip()) for f in ["who","tag"]} for k in identities},"key_support":{c:{"nonempty":int((d[c].str.strip()!="").sum()),"unique":int(d[c].nunique())} for c in set(identities+temporal)},"crosswalks":candidates,"coordinate_diagnostics":spatial,"mapping_conflict":conflict,"accepted_exact_unique_endpoints":len(pos),"accepted_exact_rows":len(union) if pos else 0,"accepted_individuals":len({event[e]["who"] for e in pos}),"status":"EXACT_POSITIVE_ENDPOINTS_ADMITTED" if pos else "AUTHOR_CROSSWALK_STOP"}
     return pos,r
 
 
