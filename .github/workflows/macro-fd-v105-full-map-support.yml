@@ -1,0 +1,50 @@
+name: V105 full MDD map support
+on:
+  push:
+    branches: [analysis/macro-v73-topographic-exposure-20261202]
+    paths: ['.github/workflows/macro-fd-v105-full-map-support.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify original geometry and source code, install runtime
+        run: |
+          test "$(git hash-object prospective/macro_community_fd/macro_fd_v51b_geometry.py)" = 04ed84c47112c5c04c42a32f24384263e81f1d59
+          test "$(git hash-object prospective/macro_community_fd/macro_fd_v51a_polygon_source.py)" = 9b15dc9bcec155f1f6cbe08d9828824e10a363a8
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 requests==2.32.5 pyproj==3.7.1 shapely==2.1.2
+          if ! command -v 7zz >/dev/null && ! command -v 7z >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y p7zip-full
+          fi
+          python -m py_compile prospective/macro_community_fd/macro_fd_v105_full_map_support.py
+      - name: Acquire exact pinned source archives
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15692610316/zip > catalog.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15396445256/zip > availability.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15431971976/zip > membership.zip
+          python prospective/macro_community_fd/macro_fd_v51a_polygon_source.py
+      - name: Replay original membership and classify all archived map taxa
+        run: python prospective/macro_community_fd/macro_fd_v105_full_map_support.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v105-full-map-support
+          path: |
+            v105_full_map/
+            macro_fd_v51a_result.json
+            v51a_extract_stderr.txt
+          retention-days: 90
+          if-no-files-found: error
