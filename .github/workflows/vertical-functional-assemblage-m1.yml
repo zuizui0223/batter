@@ -1,0 +1,48 @@
+name: Macro vertical functional assemblage M1
+on:
+  push:
+    branches: [analysis/vertical-functional-assemblage-20261204]
+    paths:
+      - 'prospective/vertical_functional_assemblage/*.py'
+      - '.github/workflows/vertical-functional-assemblage-m1.yml'
+permissions:
+  contents: read
+jobs:
+  functional:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy
+      - run: python prospective/vertical_functional_assemblage/functional.py --out output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m1-functional
+          path: output/
+          if-no-files-found: error
+  gedi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy 'rasterio>=1.4' pyproj requests earthaccess
+      - run: python prospective/vertical_functional_assemblage/gedi_context.py --out output
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m1-gedi-context
+          path: output/
+          if-no-files-found: error
