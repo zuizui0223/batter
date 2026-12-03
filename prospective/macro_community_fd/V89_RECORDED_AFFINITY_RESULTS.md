@@ -1,0 +1,15 @@
+# V89 — independent-record source diagnostic of mapped affinity
+Run 47025391654 success, artifact 15681691465 ZIP SHA256 c6aa848a154557f5ef9479f8d9949668b17fcb2572662fe57aecddc0a2df4de7, CRC pass, receipt SHA256 965385f363c51a9db01b341a18c2faca7a678fbeb9db7571e8c7c70430a54756; aggregate_block_scores.csv 37884a56e74bb80ad984a4a713323f8f3e4bfb7d8a1c64620f4fe679be66f57b. Internal BROAD_SUPPORT_STOP. Frozen protocol 3035ec2635f89350b223635949cb9d824e28b33e. All 5760 original membership census checks, exact 160 taxa/17 families/71 genera, 167361 native cells, 8 pinned GBIF snapshot objects and object hashes/ETags verified. Historical geographic observation cohort 2000-01-01 to 2023-03-16; 467964 selected records, 466800 after flag/name/key screen, 124736 in native forest cells, 110 exact taxa; 18502 unique dataset-year-cell-species labels. Original 2019-04-17–2023-03-16 sensitivity 5181 labels. Source provenance distinct files but expert maps may incorporate occurrence records; not fully independent biological validation.
+## Exact common guard/grain pair support
+| Region | Historical pairs / 480 blocks / 960 blocks / datasets | Contemporary pairs |
+|---|---|---:|
+| Europe | 531/11/4/28 | 74 |
+| North America | 5/3/3/2 | 4 |
+| East Asia | 0/0/0/0 | 0 |
+| South America | 33/12/7/6 | 14 |
+| Africa | 1/1/1/1 | 0 |
+| Australasia | 2281/5/3/2 | 408 |
+Total 2851/500 historical/contemporary pairs; 0/6 regions pass main gate in either window. No all-swap scores released. Same-family historical Europe only: 483 pairs, 10/4 blocks, 27 datasets, 21 swappable taxa. All four paired settings descriptive only. Guard24 480 km mean observed affinity .818775360, swapped .818656282, difference .000119078, conditional reference interval [-.000015920,.000254076]. Guard24 960 km difference .000758908 [.000634284,.000883533]; guard12 480/960 differences .000119084/.000683632. No broad same-family inference, no independent validation of V88. Preserve strict support and time-window gate, do not rescue by selecting Australasia or European scores. Year-level co-recording is not a simultaneous standardized survey, and recorded non-detection is not absence.
+## Audit
+Production 366 donor matrices, 1098 literal donor count checks and 1932 literal pair-setting comparisons, max 3.33e-16. Independent local audit 14389 checks (13517 synthetic literal swap identities; 332 actual aggregate block rows, all four conditional intervals, all regional admission gates and score identities), max error 3.14419e-16. V89_audit.zip SHA256 4570683b295fee541a05696ae6fb39fc72c98ab8e7df9bef2ada4c3472e2351e supplied in chat; not independent raw GBIF re-extraction or actual pair replay. 
+Decision: stop attempts to infer fine co-recorded association from sparse multi-taxon pairs. Distinct next original macro validation: compare fine versus artificially filled coarse map membership directly against same-source/year label assignment (single-taxon cells eligible). This tests coverage/discrimination tradeoff, not V89 co-recording or V88 concordance. Main unchanged. No single-study reanalysis.
