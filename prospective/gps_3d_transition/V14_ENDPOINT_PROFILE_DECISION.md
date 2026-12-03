@@ -1,0 +1,14 @@
+# V14 endpoint-local GEDI profile test — completed decision
+2026-12-03 JST. Frozen distinct endpoint-local estimand at 7eda92dcf8c4dea885f0ce7f5bd2b113f42e255a, first run 47130989833 stopped on a missing V13 raw_sha256 receipt field (KeyError, no ecological scores). Provenance-only repair defc39306077c47b57215716dea5d917991da99f compares actual GPS SHA256 against V7/V10 plus V13 source-replay and counts, exact GEDI file registry against V13. Corrected run 47131447138 completed both jobs. **H exact endpoint-local prediction evaluated; no robust incremental PAVD improvement. P2023 support STOP. V13 seven-query admission remains STOP for all three panels.**
+## Support
+Same 18 actual ORNL DAAC 2339 1km GEDI full-mission rasters, all metrics >=10 observations, no threshold relaxation. H primary temporal overlap; P near-period diagnostic; E historical panel excluded from this new test as preregistered. Conditional height estimand at actual observed endpoints with data, not full trajectory or map. At least10 anchors/animal and 5 endpoints in each horizon; original 150-anchor/8-individual minimum. H 970 raw endpoints/415 anchors/19 individuals; eligible921 endpoints/379 anchors/14 individuals, 126 distinct eligible pixels; 313/303/305 rows at5/10/20min. P raw464 endpoints/236 anchors/11 individuals; eligible416 endpoints/209 anchors/7 individuals,46 pixels; below8 individuals, no prediction fitted. 
+## H held-individual comparison, all921 endpoints
+| model | continuous NLL | recorded-bin NLL |
+|---|---:|---:|
+| C: prior height/time/motion/terrain |4.740160|0.940382|
+| H: +RH98 |4.739126|0.940786|
+| A: +PAI/zero flag |4.742474|0.945660|
+| V: +profile centroid/0–10m and10–25m fractions |4.773017|0.958759|
+Primary V vs A gain -.030543 [-.098762,.020286],4/14 positive; V vs C gain -.032857 [-.105300,.037279],4/14. Recorded-bin gain C-V -.018377 [-.072174,.036467],6/14. Equal individual/equal horizon, conditional 1999 paired bootstrap. No positive gate, no equivalence claim. All15 strict animal/spatial joint folds unsupported, no spatial transfer scores. Profile aggregation and GPS height uncertainty remain; not direct proof vegetation has no influence or free-air availability. No causal habitat selection. No new 3D map. No further tuning of profile variables on same cohort. New data or independent height calibration needed; retain prior validated movement baselines separately.
+## Audit
+28 summary consistency checks, maximum error 8.881784197001252e-16. Both synthetic gradient checks <1e-7 and ragged weights tests passed. V13 H/P/E ZIPs separately downloaded and SHA256/CRC verified, all three 18-raster support stops confirmed. V14 complete receipts archived from completed workflow logs; registry ZIP digests recorded, not independently downloaded/rehashed in this turn. No main/PR104 edit.
