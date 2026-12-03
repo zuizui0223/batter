@@ -188,7 +188,7 @@ def evaluate(d,prep,c,old):
             if mode=="individual" and anchor is None:
                 ix=np.flatnonzero(te);xy=d["xy"][ix,1];j=ix[np.argmin(np.linalg.norm(xy-np.median(xy,axis=0),axis=1))]
                 pp={"R":R[j].copy()}
-                for k in names[1:]:pp[k]=tilt(R[j],Z[j,:,:len(fits[k]["b"])],fits[k]["b"])
+                for k in names[1:]:pp[k]=tilt(R[j],Z[j,:,:,:len(fits[k]["b"])],fits[k]["b"])
                 anchor=(int(j),tr.copy(),m,pp)
         if not held.any():out[mode]={"status":"SUPPORT_STOP","coverage":0.,"stops":dict(stops),"folds":rows};continue
         uid=sorted(set(ids[held]));groups0=[held&(ids==i) for i in uid]
@@ -258,7 +258,9 @@ def selftest():
     need(fit["b"][0]>.2 and fit["b"][1]<-.2,"synthetic selection recovery")
     z=np.array([[[1.],[np.nan],[3.]]]);r=np.array([[.2,.4,.4]]);cc=centered(z,r)
     need(cc[0,1,0]==0 and abs(np.sum(r*cc[:,:,0]))<1e-12,"neutral missing")
-    return {"gradient_error":er,"recovered_beta":fit["b"].tolist(),"missing_neutral":True}
+    zz=np.zeros((2,3,8,6));rr=np.full((2,3,8),1/8)
+    for p in [3,5,6]:need(tilt(rr[0],zz[0,:,:,:p],np.zeros(p)).shape==(3,8),"anchor axis")
+    return {"gradient_error":er,"recovered_beta":fit["b"].tolist(),"missing_neutral":True,"anchor_axis_test":True}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--panel",choices=PANELS,required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     s=next(x for x in json.loads((v1.SRC/"sources.json").read_text())["sources"] if x["id"]==a.panel)
