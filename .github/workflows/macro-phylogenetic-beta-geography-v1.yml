@@ -29,7 +29,6 @@ jobs:
           sparse-checkout: |
             /Data/Ranges/Current/
             /Data/Ranges/Spatial_metadata.csv
-            **/Complete_phylogeny.nex
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -40,15 +39,9 @@ jobs:
         run: |
           gh api repos/zuizui0223/batter/actions/artifacts/15602752339/zip > v78.zip
           gh api repos/zuizui0223/batter/actions/artifacts/15688351062/zip > prior.zip
-          t=$(find phylacine -type f -name Complete_phylogeny.nex -print -quit)
-          if [ -n "$t" ]; then
-            cp "$t" dated.nex
-          else
-            curl -fsSL --retry 2 --max-time 300 -o dated.zip https://github.com/MegaPast2Future/PHYLACINE_1.2/releases/download/v1.2.1/PHYLACINE_1.2.1.zip
-          fi
+          curl -fsSL --retry 2 --max-time 300 -o dated.zip https://github.com/MegaPast2Future/PHYLACINE_1.2/releases/download/v1.2.1/PHYLACINE_1.2.1.zip
       - run: |
-          if [ -f dated.nex ]; then t=dated.nex; else t=dated.zip; fi
-          python 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/phylogenetic_beta_geography/phylogenetic_beta.py' --phylacine phylacine --trees "$t" --v78 v78.zip --prior prior.zip --out phylogenetic_beta_output
+          python 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/phylogenetic_beta_geography/phylogenetic_beta.py' --phylacine phylacine --trees dated.zip --v78 v78.zip --prior prior.zip --out phylogenetic_beta_output
       - uses: actions/upload-artifact@v4
         if: always()
         with:
