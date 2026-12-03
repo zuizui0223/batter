@@ -1,0 +1,116 @@
+{
+  "execution": "ff7a1a067c589dd71a621c14ccdb1ec13a141399",
+  "run": 47042530857,
+  "job": 144034183897,
+  "registry_artifacts": [
+    {
+      "id": 15688786034,
+      "name": "gps-3d-v4c-author-flight",
+      "digest": "sha256:638cd59c907711f1f07ca210fd3bd44ac6c569a6e5999cda086acb386a7caa73",
+      "size": 1076
+    }
+  ],
+  "status": "V4C_COMPLETE",
+  "not_independent_replication": true,
+  "gps": {
+    "source_sha256": "0fd4d6b0ed304d911f2e4af5b20550e8ec79d6cb8d9fc2130583da0578ed2338",
+    "raw_rows": 18154,
+    "valid_position_events": 17970,
+    "candidate_moving": 2161,
+    "moving_exact_same_tag": 2161,
+    "unmatched_or_ambiguous_moving": 0,
+    "raw_groups": 63
+  },
+  "author": {
+    "header_index_zero_based": 2,
+    "source_url": "https://ndownloader.figshare.com/files/15301208",
+    "doi": "10.3389/fevo.2019.00200.s001",
+    "bytes": 724418,
+    "md5": "c3d0599768e50e14090ce7296a5332b4",
+    "sha256": "a5600d56c4ba978fdf444460a1ac75bf5f41e7b17b59571c8184b844b0c46432",
+    "rows": 3391,
+    "fields": [
+      "timestamp",
+      "wingbeatFrequencyBPS",
+      "PropExplPC1",
+      "PropExplPC2",
+      "PropExplPC3",
+      "odbaAvg",
+      "odbaMedian",
+      "windspeed",
+      "windSupport",
+      "crossWind",
+      "airSpeed",
+      "segmentSpeed",
+      "year",
+      "tagGeneration",
+      "bodyMass",
+      "forearmLength",
+      "TagWeightEObs",
+      "PercBMeObs",
+      "indID",
+      "studySiteID",
+      "seasonID",
+      "sexID",
+      "BatDay",
+      "gpsScedule",
+      "BurstDurationSecs"
+    ],
+    "identity_candidates": [
+      "indID"
+    ],
+    "time_candidates": [
+      "timestamp"
+    ],
+    "parsed_time_counts": {
+      "timestamp": 0
+    },
+    "identity_membership": {
+      "indID": {
+        "who": 3391,
+        "tag": 3391
+      }
+    },
+    "key_support": {
+      "indID": {
+        "nonempty": 3391,
+        "unique": 36
+      },
+      "timestamp": {
+        "nonempty": 3391,
+        "unique": 2204
+      }
+    },
+    "crosswalks": [
+      {
+        "identity_field": "indID",
+        "gps_key": "who",
+        "time_field": "timestamp",
+        "identity_rows": 3391,
+        "parsed_times": 0,
+        "exact": 0,
+        "unique_within_1s_not_exact": 0,
+        "ambiguous_exact": 0
+      },
+      {
+        "identity_field": "indID",
+        "gps_key": "tag",
+        "time_field": "timestamp",
+        "identity_rows": 3391,
+        "parsed_times": 0,
+        "exact": 0,
+        "unique_within_1s_not_exact": 0,
+        "ambiguous_exact": 0
+      }
+    ],
+    "coordinate_diagnostics": [],
+    "mapping_conflict": false,
+    "accepted_exact_unique_endpoints": 0,
+    "accepted_exact_rows": 0,
+    "accepted_individuals": 0,
+    "status": "AUTHOR_CROSSWALK_STOP"
+  },
+  "flight": {
+    "status": "AUTHOR_CROSSWALK_STOP"
+  }
+}
