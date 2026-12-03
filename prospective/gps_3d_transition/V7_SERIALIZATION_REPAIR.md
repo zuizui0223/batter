@@ -1,0 +1,2 @@
+# V7 output-only repair
+Initial run 47047935780, implementation 26bc9f6163a4ab9656090a0de5de07a29e7c4487, failed to serialize numpy.int64 in report (e.g. sum of numpy bool disjoint flags). No interpretable outcome scores recovered from failed jobs. Fix JSON default to convert NumPy scalars with .item(), keep allow_nan=False, write exact serialized payload to receipt and log. No eligibility, models, time horizons, folds, features, thresholds, data or outcome changes. Rerun all panels with identical design.

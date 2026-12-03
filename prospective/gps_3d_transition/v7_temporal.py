@@ -173,5 +173,10 @@ def main():
             if dis.sum()>=150 and len(set(d["ids"][dis]))>=8:r["disjoint_validation"]=evaluate(d,d["Z"],dis)
             r["status"]="TEMPORAL_DECOMPOSITION_COMPLETE"
     except Exception as e:r.update(status="SOURCE_OR_QC_STOP",error_type=type(e).__name__,reason=str(e)[:200])
-    v1.write(b.out/"receipt.json",r);print("GPS_3D_V7_RESULT "+json.dumps(r,allow_nan=False),flush=True)
+    def scalar(x):
+        if isinstance(x,np.generic):return x.item()
+        raise TypeError(type(x).__name__)
+    payload=json.dumps(r,allow_nan=False,default=scalar)
+    (b.out/"receipt.json").write_text(payload+"\n",encoding="utf8")
+    print("GPS_3D_V7_RESULT "+payload,flush=True)
 if __name__=="__main__":main()
