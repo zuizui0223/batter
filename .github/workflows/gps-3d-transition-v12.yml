@@ -1,0 +1,35 @@
+name: GPS native canopy vertical endpoint v12
+on:
+  push:
+    branches: [analysis/gps-3d-transition-sdm-20261203]
+    paths:
+      - 'prospective/gps_3d_transition/v12_vertical_canopy.py'
+      - '.github/workflows/gps-3d-transition-v12.yml'
+permissions:
+  contents: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        panel: [eidolon, hypsignathus, phyllostomus_2023]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy requests rasterio pyproj pylerc
+      - run: python -m py_compile prospective/gps_3d_transition/v12_vertical_canopy.py
+      - run: python prospective/gps_3d_transition/v12_vertical_canopy.py --panel "${{ matrix.panel }}" --out output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gps-3d-v12-${{ matrix.panel }}
+          path: output/receipt.json
+          if-no-files-found: error
