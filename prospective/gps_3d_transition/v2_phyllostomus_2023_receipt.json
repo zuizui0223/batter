@@ -1,0 +1,2244 @@
+{
+  "run": 47035179895,
+  "job": 144009462823,
+  "artifact": 15686081421,
+  "downloaded_archive_sha256": "31e54805a08cc965183449342c5e3f410960e7611227c83ff5d542aa24470471",
+  "panel": "phyllostomus_2023",
+  "status": "V2_MAP_GENERATED",
+  "estimand": "conditional GPS endpoint distribution; nonnegative latent height scenario above modeled surface with assumed error",
+  "synthetic": {
+    "gradient_fd_error": 3.898234859911476e-11,
+    "synthetic_tilt": 1.094185185678862,
+    "kernel_column_sum_error": 2.220446049250313e-16
+  },
+  "raw_sha256": "e45fb6fee5514668deca646ba386dd850c3fcfe3ea2087698992f3c89924c6de",
+  "raw_rows": 16024,
+  "source_counts": {
+    "valid_xy_time_id": 16024,
+    "native_height_present": 16024,
+    "GEDI_latitude_upper_bound": 16024,
+    "GEDI_latitude_and_date_upper_bound": 16024,
+    "nonoverlapping_movement_candidate_pairs": 2576,
+    "movement_pairs_GEDI_time_lat_upper_bound": 2576
+  },
+  "quality_columns": [
+    "visible",
+    "gps:hdop",
+    "gps:satellite-count",
+    "ground-speed"
+  ],
+  "source_date": [
+    "2023-08-12",
+    "2023-08-19"
+  ],
+  "old_pairs": 2576,
+  "interval_pairs": 2024,
+  "lag_seconds": 60,
+  "tolerance_seconds": 3,
+  "nonfinite_height_pairs": 0,
+  "geodesic_outside_grid": 0,
+  "query_unique": 9066,
+  "query_terrain_tiles": 1,
+  "terrain": {
+    "G_tiles": [
+      {
+        "tile": "N09W083",
+        "file_sha256": "ac13a9e6269d2166a685498e995b2973d27cf75470aea618ea07fbc59812f55e",
+        "crs": "EPSG:4326",
+        "dtype": "float32",
+        "pixel_m_approx": [
+          30.471859154657732,
+          30.887499999999946
+        ],
+        "neighborhood_pixels": [
+          3,
+          3
+        ],
+        "scale": 1,
+        "offset": 0,
+        "finite_native": 9066,
+        "sample_sha256": "4444e1dadf2704ed01c121e7789b9ce7a40dc431c91afed88d53c08afc7b368b"
+      }
+    ],
+    "G_tile_stops": []
+  },
+  "geoid": {
+    "us_nga_egm08_25.tif": {
+      "file_sha256": "4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a",
+      "range_m": [
+        10.146158178722356,
+        12.33383851357527
+      ],
+      "sample_sha256": "da4315e503e44ec991ff9874b37f8c2bf78785035ac3b94a2436f3d77ed8d44e"
+    }
+  },
+  "grid_pairs": 2024,
+  "complete_pairs": 2024,
+  "map_coverage": 1,
+  "eligible_pairs": 2005,
+  "eligible_individuals": 20,
+  "height_reference_diagnostics": {
+    "exact_negative": 0.23890274314214463,
+    "exact_quantiles_m": [
+      -567.8311811869137,
+      -35.654765996775666,
+      15.679045278585459,
+      77.16635856839157,
+      471.3023548442465
+    ],
+    "exact_counts": [
+      36,
+      34,
+      409,
+      1293,
+      166,
+      32,
+      16,
+      14,
+      5,
+      0
+    ],
+    "grains": {
+      "1": {
+        "center_minus_exact_rmse_m": 1.5752417886658592,
+        "center_minus_exact_mae_m": 0.5521994983837789,
+        "center_minus_exact_quantiles_m": [
+          -1.5319992065429686,
+          0,
+          1.5799999237060547
+        ],
+        "center_negative_fraction": 0.2399002493765586,
+        "median_width_m": 60,
+        "grid_cells": 11540
+      },
+      "2": {
+        "center_minus_exact_rmse_m": 2.1510246145111336,
+        "center_minus_exact_mae_m": 0.9064588515612847,
+        "center_minus_exact_quantiles_m": [
+          -2.775999641418457,
+          0,
+          2.687999534606933
+        ],
+        "center_negative_fraction": 0.23940149625935161,
+        "median_width_m": 120,
+        "grid_cells": 2948
+      },
+      "4": {
+        "center_minus_exact_rmse_m": 3.9007761231341656,
+        "center_minus_exact_mae_m": 1.6674563470549715,
+        "center_minus_exact_quantiles_m": [
+          -4.554000377655029,
+          0,
+          5.0699998855590795
+        ],
+        "center_negative_fraction": 0.23940149625935161,
+        "median_width_m": 240,
+        "grid_cells": 777
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "primary",
+      "grain": 2,
+      "sigma": 30,
+      "validation": {
+        "individual": {
+          "status": "SCORED",
+          "coverage": 1,
+          "pairs": 2005,
+          "individuals": 20,
+          "folds": [
+            {
+              "train": 1661,
+              "test": 344,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 6.386085169088022e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0007267441860465116,
+                "LG": 0.001937984496124031
+              }
+            },
+            {
+              "train": 1411,
+              "test": 594,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 2.1724857668641712e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0012626262626262627,
+                "LG": 0.0008417508417508417
+              }
+            },
+            {
+              "train": 1550,
+              "test": 455,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 1.552640336887533e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0016483516483516484,
+                "LG": 0.005128205128205128
+              }
+            },
+            {
+              "train": 1551,
+              "test": 454,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 3.9023271234361735e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.0018355359765051395
+              }
+            },
+            {
+              "train": 1847,
+              "test": 158,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 8.983693072861782e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.007911392405063292,
+                "LG": 0.014767932489451477
+              }
+            }
+          ],
+          "stops": {},
+          "vertical_loss": {
+            "E": 1.2155075591170013,
+            "T0": 1.2452636005321365,
+            "L0": 1.2326457849640662,
+            "LS": 1.2296440725835238,
+            "LG": 1.2310745554311566
+          },
+          "joint_loss": {
+            "E": 6.276510702355994,
+            "T0": 6.306266743771129,
+            "L0": 6.2936489282030585,
+            "LS": 6.290647215822516,
+            "LG": 6.292077698670149
+          },
+          "horizontal_loss": 5.061003143238993,
+          "horizontal_uniform_loss": 7.988882253309227,
+          "negative_recorded_fraction": 0.23865979829629907,
+          "expected_negative_recorded": {
+            "E": 0.2442361802693637,
+            "T0": 0.2712431548010311,
+            "L0": 0.34212398213401674,
+            "LS": 0.34113113736532374,
+            "LG": 0.3409133895263583
+          },
+          "contrasts": {
+            "E_minus_LG": {
+              "gain_nats": -0.015566996314155613,
+              "interval": [
+                -0.0328314805039051,
+                0.0018436551098333551
+              ],
+              "positive": 8,
+              "individuals": 20
+            },
+            "LS_minus_LG": {
+              "gain_nats": -0.001430482847633152,
+              "interval": [
+                -0.004340663828757579,
+                0.000608624364761207
+              ],
+              "positive": 11,
+              "individuals": 20
+            },
+            "T0_minus_LG": {
+              "gain_nats": 0.014189045100979781,
+              "interval": [
+                -0.02942936312769899,
+                0.06406904634093248
+              ],
+              "positive": 8,
+              "individuals": 20
+            },
+            "L0_minus_LS": {
+              "gain_nats": 0.0030017123805427537,
+              "interval": [
+                -0.0002599366638247319,
+                0.006448198045828236
+              ],
+              "positive": 11,
+              "individuals": 20
+            },
+            "E_minus_L0": {
+              "gain_nats": -0.017138225847065213,
+              "interval": [
+                -0.033946969216617016,
+                -0.0012296928061835011
+              ],
+              "positive": 6,
+              "individuals": 20
+            }
+          },
+          "LG_vs_E_pass": false,
+          "terrain_pass": false
+        },
+        "joint": {
+          "status": "SCORED",
+          "coverage": 1,
+          "pairs": 2005,
+          "individuals": 20,
+          "folds": [
+            {
+              "train": 296,
+              "test": 149,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 2.1110827892658474e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.01174496644295302,
+                "LG": 0.007829977628635347
+              }
+            },
+            {
+              "train": 289,
+              "test": 269,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 1.586682436259014e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.006505576208178439,
+                "LG": 0.004337050805452293
+              }
+            },
+            {
+              "train": 249,
+              "test": 205,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 8.84555786732796e-8,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.01097560975609756,
+                "LG": 0.00894308943089431
+              }
+            },
+            {
+              "train": 238,
+              "test": 146,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 5.175462791920295e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.0045662100456621
+              }
+            },
+            {
+              "train": 328,
+              "test": 68,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 5.254714438595633e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.01838235294117647,
+                "LG": 0.012254901960784314
+              }
+            },
+            {
+              "train": 523,
+              "test": 95,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 5.151228813855997e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 379,
+              "test": 149,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 2.819951531162499e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0016778523489932886,
+                "LG": 0.0011185682326621924
+              }
+            },
+            {
+              "train": 491,
+              "test": 133,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 7.671498295552832e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.0012531328320802004
+              }
+            },
+            {
+              "train": 432,
+              "test": 149,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 2.86440925183223e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 543,
+              "test": 53,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 7.017229468053179e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.009433962264150943,
+                "LG": 0.006289308176100629
+              }
+            },
+            {
+              "train": 458,
+              "test": 100,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 1.2442021690760394e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.006666666666666667
+              }
+            },
+            {
+              "train": 408,
+              "test": 176,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 7.625920790694379e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 404,
+              "test": 117,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 5.762084494048345e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.011396011396011397
+              }
+            },
+            {
+              "train": 427,
+              "test": 159,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 8.479387560584839e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 467,
+              "test": 37,
+              "train_ids": 16,
+              "test_ids": 3,
+              "max_gradient": 5.154623499190969e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.018018018018018018
+              }
+            }
+          ],
+          "stops": {},
+          "vertical_loss": {
+            "E": 1.232540312079466,
+            "T0": 1.2840514128064915,
+            "L0": 1.2376541069984468,
+            "LS": 1.2341716224367585,
+            "LG": 1.234395375696263
+          },
+          "joint_loss": {
+            "E": 6.312260388385345,
+            "T0": 6.36377148911237,
+            "L0": 6.3173741833043255,
+            "LS": 6.313891698742637,
+            "LG": 6.314115452002142
+          },
+          "horizontal_loss": 5.079720076305879,
+          "horizontal_uniform_loss": 7.988882253309227,
+          "negative_recorded_fraction": 0.23865979829629907,
+          "expected_negative_recorded": {
+            "E": 0.24685261433502065,
+            "T0": 0.2795227422198642,
+            "L0": 0.33940073293680123,
+            "LS": 0.3392448725570832,
+            "LG": 0.33945819082691886
+          },
+          "contrasts": {
+            "E_minus_LG": {
+              "gain_nats": -0.0018550636167966705,
+              "interval": [
+                -0.017572421459579823,
+                0.014428061068568374
+              ],
+              "positive": 9,
+              "individuals": 20
+            },
+            "LS_minus_LG": {
+              "gain_nats": -0.00022375325950425574,
+              "interval": [
+                -0.003276388523245165,
+                0.0021124878521671447
+              ],
+              "positive": 13,
+              "individuals": 20
+            },
+            "T0_minus_LG": {
+              "gain_nats": 0.04965603711022904,
+              "interval": [
+                0.002634242860369412,
+                0.10460342930662589
+              ],
+              "positive": 12,
+              "individuals": 20
+            },
+            "L0_minus_LS": {
+              "gain_nats": 0.003482484561688548,
+              "interval": [
+                -0.00022984607797133682,
+                0.007512674119458582
+              ],
+              "positive": 15,
+              "individuals": 20
+            },
+            "E_minus_L0": {
+              "gain_nats": -0.005113794918980963,
+              "interval": [
+                -0.02017880628902324,
+                0.010307260072015531
+              ],
+              "positive": 6,
+              "individuals": 20
+            }
+          },
+          "LG_vs_E_pass": false,
+          "terrain_pass": false
+        }
+      }
+    },
+    {
+      "name": "coarse4",
+      "grain": 4,
+      "sigma": 30,
+      "validation": {
+        "individual": {
+          "status": "SCORED",
+          "coverage": 1,
+          "pairs": 2005,
+          "individuals": 20,
+          "folds": [
+            {
+              "train": 1661,
+              "test": 344,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 7.368323927706925e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0007267441860465116,
+                "LG": 0.0024224806201550387
+              }
+            },
+            {
+              "train": 1411,
+              "test": 594,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 0.0000011666753382287837,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0012626262626262627,
+                "LG": 0.001122334455667789
+              }
+            },
+            {
+              "train": 1550,
+              "test": 455,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 1.1771824177302868e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0016483516483516484,
+                "LG": 0.005128205128205128
+              }
+            },
+            {
+              "train": 1551,
+              "test": 454,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 4.5440253652884177e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.0025697503671071953
+              }
+            },
+            {
+              "train": 1847,
+              "test": 158,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 1.454461969546451e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.007911392405063292,
+                "LG": 0.012658227848101266
+              }
+            }
+          ],
+          "stops": {},
+          "vertical_loss": {
+            "E": 1.2155075591170013,
+            "T0": 1.2478096945970623,
+            "L0": 1.2326457849640662,
+            "LS": 1.2286567404059126,
+            "LG": 1.2293322638615856
+          },
+          "joint_loss": {
+            "E": 4.9132511835436965,
+            "T0": 4.945553319023757,
+            "L0": 4.930389409390761,
+            "LS": 4.926400364832608,
+            "LG": 4.927075888288281
+          },
+          "horizontal_loss": 3.697743624426695,
+          "horizontal_uniform_loss": 6.655440350367647,
+          "negative_recorded_fraction": 0.23865979829629907,
+          "expected_negative_recorded": {
+            "E": 0.2442361802693637,
+            "T0": 0.2690816549977656,
+            "L0": 0.34212398213401674,
+            "LS": 0.34103351317247416,
+            "LG": 0.34073848579813054
+          },
+          "contrasts": {
+            "E_minus_LG": {
+              "gain_nats": -0.013824704744584481,
+              "interval": [
+                -0.030652194996842994,
+                0.0029611493430586823
+              ],
+              "positive": 9,
+              "individuals": 20
+            },
+            "LS_minus_LG": {
+              "gain_nats": -0.0006755234556732326,
+              "interval": [
+                -0.0024329645431258565,
+                0.0008167655185993523
+              ],
+              "positive": 12,
+              "individuals": 20
+            },
+            "T0_minus_LG": {
+              "gain_nats": 0.018477430735476575,
+              "interval": [
+                -0.023683020527528735,
+                0.06783655661524891
+              ],
+              "positive": 8,
+              "individuals": 20
+            },
+            "L0_minus_LS": {
+              "gain_nats": 0.003989044558153965,
+              "interval": [
+                0.00021303342530908995,
+                0.008150650900299693
+              ],
+              "positive": 13,
+              "individuals": 20
+            },
+            "E_minus_L0": {
+              "gain_nats": -0.017138225847065213,
+              "interval": [
+                -0.033946969216617016,
+                -0.0012296928061835011
+              ],
+              "positive": 6,
+              "individuals": 20
+            }
+          },
+          "LG_vs_E_pass": false,
+          "terrain_pass": false
+        },
+        "joint": {
+          "status": "SCORED",
+          "coverage": 1,
+          "pairs": 2005,
+          "individuals": 20,
+          "folds": [
+            {
+              "train": 296,
+              "test": 149,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 3.151522801986454e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.01174496644295302,
+                "LG": 0.007829977628635347
+              }
+            },
+            {
+              "train": 289,
+              "test": 269,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 8.153271851700549e-8,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.006505576208178439,
+                "LG": 0.004337050805452293
+              }
+            },
+            {
+              "train": 249,
+              "test": 205,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 1.932744076183759e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.01097560975609756,
+                "LG": 0.00894308943089431
+              }
+            },
+            {
+              "train": 238,
+              "test": 146,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 5.372929488931451e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.0045662100456621
+              }
+            },
+            {
+              "train": 328,
+              "test": 68,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 6.983926205340321e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.01838235294117647,
+                "LG": 0.012254901960784314
+              }
+            },
+            {
+              "train": 523,
+              "test": 95,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 3.5577419976056714e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 379,
+              "test": 149,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 0.0000023082074275709232,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0016778523489932886,
+                "LG": 0.0011185682326621924
+              }
+            },
+            {
+              "train": 491,
+              "test": 133,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 0.0000010643821753773036,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.0012531328320802004
+              }
+            },
+            {
+              "train": 432,
+              "test": 149,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 3.501152233128602e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.0011185682326621924
+              }
+            },
+            {
+              "train": 543,
+              "test": 53,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 6.046215907207046e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.009433962264150943,
+                "LG": 0.006289308176100629
+              }
+            },
+            {
+              "train": 458,
+              "test": 100,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 1.6682793870100802e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.006666666666666667
+              }
+            },
+            {
+              "train": 408,
+              "test": 176,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 2.2894943234362877e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.000946969696969697
+              }
+            },
+            {
+              "train": 404,
+              "test": 117,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 1.4908002503571244e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.009971509971509971
+              }
+            },
+            {
+              "train": 427,
+              "test": 159,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 0.0000011879517090832188,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 467,
+              "test": 37,
+              "train_ids": 16,
+              "test_ids": 3,
+              "max_gradient": 0.000003715916993930063,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.02252252252252252
+              }
+            }
+          ],
+          "stops": {},
+          "vertical_loss": {
+            "E": 1.232540312079466,
+            "T0": 1.2850751625598473,
+            "L0": 1.2376541069984468,
+            "LS": 1.2321967062706025,
+            "LG": 1.2334060036354546
+          },
+          "joint_loss": {
+            "E": 4.944628497725101,
+            "T0": 4.997163348205483,
+            "L0": 4.949742292644082,
+            "LS": 4.944284891916237,
+            "LG": 4.9454941892810895
+          },
+          "horizontal_loss": 3.712088185645635,
+          "horizontal_uniform_loss": 6.655440350367647,
+          "negative_recorded_fraction": 0.23865979829629907,
+          "expected_negative_recorded": {
+            "E": 0.24685261433502065,
+            "T0": 0.2707769901284213,
+            "L0": 0.33940073293680123,
+            "LS": 0.340810240273041,
+            "LG": 0.3391733016370351
+          },
+          "contrasts": {
+            "E_minus_LG": {
+              "gain_nats": -0.000865691555988446,
+              "interval": [
+                -0.0166920192882928,
+                0.015395534658673618
+              ],
+              "positive": 8,
+              "individuals": 20
+            },
+            "LS_minus_LG": {
+              "gain_nats": -0.001209297364851969,
+              "interval": [
+                -0.004275792494457261,
+                0.0014616415489987877
+              ],
+              "positive": 11,
+              "individuals": 20
+            },
+            "T0_minus_LG": {
+              "gain_nats": 0.05166915892439272,
+              "interval": [
+                0.006672195474916629,
+                0.1037990370335837
+              ],
+              "positive": 12,
+              "individuals": 20
+            },
+            "L0_minus_LS": {
+              "gain_nats": 0.0054574007278444855,
+              "interval": [
+                0.0009841381665312361,
+                0.010228354614330892
+              ],
+              "positive": 14,
+              "individuals": 20
+            },
+            "E_minus_L0": {
+              "gain_nats": -0.005113794918980963,
+              "interval": [
+                -0.02017880628902324,
+                0.010307260072015531
+              ],
+              "positive": 6,
+              "individuals": 20
+            }
+          },
+          "LG_vs_E_pass": false,
+          "terrain_pass": false
+        }
+      }
+    },
+    {
+      "name": "fine1",
+      "grain": 1,
+      "sigma": 30,
+      "validation": {
+        "individual": {
+          "status": "SCORED",
+          "coverage": 1,
+          "pairs": 2005,
+          "individuals": 20,
+          "folds": [
+            {
+              "train": 1661,
+              "test": 344,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 3.4229245495258007e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0007267441860465116,
+                "LG": 0.0024224806201550387
+              }
+            },
+            {
+              "train": 1411,
+              "test": 594,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 3.710910090761041e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0012626262626262627,
+                "LG": 0.0008417508417508417
+              }
+            },
+            {
+              "train": 1550,
+              "test": 455,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 8.308542387684121e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0016483516483516484,
+                "LG": 0.005128205128205128
+              }
+            },
+            {
+              "train": 1551,
+              "test": 454,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 2.6533899486391645e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.0014684287812041115
+              }
+            },
+            {
+              "train": 1847,
+              "test": 158,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 4.173555942418297e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.007911392405063292,
+                "LG": 0.013713080168776372
+              }
+            }
+          ],
+          "stops": {},
+          "vertical_loss": {
+            "E": 1.2155075591170013,
+            "T0": 1.2457274917964067,
+            "L0": 1.2326457849640662,
+            "LS": 1.2293518307414364,
+            "LG": 1.2304326923180047
+          },
+          "joint_loss": {
+            "E": 7.648500727649219,
+            "T0": 7.678720660328625,
+            "L0": 7.665638953496284,
+            "LS": 7.662344999273655,
+            "LG": 7.663425860850223
+          },
+          "horizontal_loss": 6.432993168532218,
+          "horizontal_uniform_loss": 9.353574540062091,
+          "negative_recorded_fraction": 0.23865979829629907,
+          "expected_negative_recorded": {
+            "E": 0.2442361802693637,
+            "T0": 0.27081610803279654,
+            "L0": 0.34212398213401674,
+            "LS": 0.3411230398012845,
+            "LG": 0.34099442077992437
+          },
+          "contrasts": {
+            "E_minus_LG": {
+              "gain_nats": -0.014925133201003471,
+              "interval": [
+                -0.03219474608353837,
+                0.0024439426337716807
+              ],
+              "positive": 8,
+              "individuals": 20
+            },
+            "LS_minus_LG": {
+              "gain_nats": -0.0010808615765683482,
+              "interval": [
+                -0.0036087106858742747,
+                0.0007277016999672502
+              ],
+              "positive": 11,
+              "individuals": 20
+            },
+            "T0_minus_LG": {
+              "gain_nats": 0.015294799478402305,
+              "interval": [
+                -0.02896899642564084,
+                0.06600542892815443
+              ],
+              "positive": 8,
+              "individuals": 20
+            },
+            "L0_minus_LS": {
+              "gain_nats": 0.003293954222630091,
+              "interval": [
+                0.00037750368489280437,
+                0.006457530416168242
+              ],
+              "positive": 12,
+              "individuals": 20
+            },
+            "E_minus_L0": {
+              "gain_nats": -0.017138225847065213,
+              "interval": [
+                -0.033946969216617016,
+                -0.0012296928061835011
+              ],
+              "positive": 6,
+              "individuals": 20
+            }
+          },
+          "LG_vs_E_pass": false,
+          "terrain_pass": false
+        },
+        "joint": {
+          "status": "SCORED",
+          "coverage": 1,
+          "pairs": 2005,
+          "individuals": 20,
+          "folds": [
+            {
+              "train": 296,
+              "test": 149,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 8.119965966301747e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.01174496644295302,
+                "LG": 0.007829977628635347
+              }
+            },
+            {
+              "train": 289,
+              "test": 269,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 6.355224662878134e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.006505576208178439,
+                "LG": 0.004337050805452293
+              }
+            },
+            {
+              "train": 249,
+              "test": 205,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 8.026815672566414e-8,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.01097560975609756,
+                "LG": 0.00975609756097561
+              }
+            },
+            {
+              "train": 238,
+              "test": 146,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 3.506324724728852e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.00228310502283105
+              }
+            },
+            {
+              "train": 328,
+              "test": 68,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 1.312466058594336e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.01838235294117647,
+                "LG": 0.012254901960784314
+              }
+            },
+            {
+              "train": 523,
+              "test": 95,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 6.424711245118194e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 379,
+              "test": 149,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 6.126571187859125e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0016778523489932886,
+                "LG": 0.0011185682326621924
+              }
+            },
+            {
+              "train": 491,
+              "test": 133,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 0.000004041600144944623,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.0012531328320802004
+              }
+            },
+            {
+              "train": 432,
+              "test": 149,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 2.59143984142438e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 543,
+              "test": 53,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 5.691270625353536e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.009433962264150943,
+                "LG": 0.006289308176100629
+              }
+            },
+            {
+              "train": 458,
+              "test": 100,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 1.7101918349700374e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.006666666666666667
+              }
+            },
+            {
+              "train": 408,
+              "test": 176,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 3.3762969999916875e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 404,
+              "test": 117,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 7.902667225450082e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.011396011396011397
+              }
+            },
+            {
+              "train": 427,
+              "test": 159,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 4.7529215470926563e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 467,
+              "test": 37,
+              "train_ids": 16,
+              "test_ids": 3,
+              "max_gradient": 7.064169540646481e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.02252252252252252
+              }
+            }
+          ],
+          "stops": {},
+          "vertical_loss": {
+            "E": 1.232540312079466,
+            "T0": 1.2892108176533457,
+            "L0": 1.2376541069984468,
+            "LS": 1.2340372885977888,
+            "LG": 1.233460091804861
+          },
+          "joint_loss": {
+            "E": 7.681562765758255,
+            "T0": 7.738233271332135,
+            "L0": 7.686676560677236,
+            "LS": 7.683059742276578,
+            "LG": 7.68248254548365
+          },
+          "horizontal_loss": 6.449022453678789,
+          "horizontal_uniform_loss": 9.353574540062091,
+          "negative_recorded_fraction": 0.23865979829629907,
+          "expected_negative_recorded": {
+            "E": 0.24685261433502065,
+            "T0": 0.2788251887194722,
+            "L0": 0.33940073293680123,
+            "LS": 0.338853327597324,
+            "LG": 0.33919941303797796
+          },
+          "contrasts": {
+            "E_minus_LG": {
+              "gain_nats": -0.0009197797253950978,
+              "interval": [
+                -0.016952321905851515,
+                0.015400258135121112
+              ],
+              "positive": 9,
+              "individuals": 20
+            },
+            "LS_minus_LG": {
+              "gain_nats": 0.0005771967929275145,
+              "interval": [
+                -0.0013499962572056296,
+                0.0022080610735312482
+              ],
+              "positive": 12,
+              "individuals": 20
+            },
+            "T0_minus_LG": {
+              "gain_nats": 0.055750725848484575,
+              "interval": [
+                0.007093666345172333,
+                0.11226005614600722
+              ],
+              "positive": 12,
+              "individuals": 20
+            },
+            "L0_minus_LS": {
+              "gain_nats": 0.00361681840065835,
+              "interval": [
+                0.0001012796799052518,
+                0.007455671431656582
+              ],
+              "positive": 15,
+              "individuals": 20
+            },
+            "E_minus_L0": {
+              "gain_nats": -0.005113794918980963,
+              "interval": [
+                -0.02017880628902324,
+                0.010307260072015531
+              ],
+              "positive": 6,
+              "individuals": 20
+            }
+          },
+          "LG_vs_E_pass": false,
+          "terrain_pass": false
+        }
+      }
+    },
+    {
+      "name": "sigma15",
+      "grain": 2,
+      "sigma": 15,
+      "validation": {
+        "individual": {
+          "status": "SCORED",
+          "coverage": 1,
+          "pairs": 2005,
+          "individuals": 20,
+          "folds": [
+            {
+              "train": 1661,
+              "test": 344,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 6.386085169088022e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0007267441860465116,
+                "LG": 0.001937984496124031
+              }
+            },
+            {
+              "train": 1411,
+              "test": 594,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 1.471416923517913e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0012626262626262627,
+                "LG": 0.0008417508417508417
+              }
+            },
+            {
+              "train": 1550,
+              "test": 455,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 1.680762071565138e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0016483516483516484,
+                "LG": 0.005128205128205128
+              }
+            },
+            {
+              "train": 1551,
+              "test": 454,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 3.9023271234361735e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.0018355359765051395
+              }
+            },
+            {
+              "train": 1847,
+              "test": 158,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 8.983693072861782e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.007911392405063292,
+                "LG": 0.014767932489451477
+              }
+            }
+          ],
+          "stops": {},
+          "vertical_loss": {
+            "E": 1.2155075591170013,
+            "T0": 1.2452636005321365,
+            "L0": 1.236104804649414,
+            "LS": 1.2314536765955193,
+            "LG": 1.2301429914012854
+          },
+          "joint_loss": {
+            "E": 6.276510702355994,
+            "T0": 6.306266743771129,
+            "L0": 6.297107947888406,
+            "LS": 6.292456819834512,
+            "LG": 6.291146134640278
+          },
+          "horizontal_loss": 5.061003143238993,
+          "horizontal_uniform_loss": 7.988882253309227,
+          "negative_recorded_fraction": 0.23865979829629907,
+          "expected_negative_recorded": {
+            "E": 0.2442361802693637,
+            "T0": 0.2712431548010311,
+            "L0": 0.21324645988760044,
+            "LS": 0.21425209387125363,
+            "LG": 0.21344289054995666
+          },
+          "contrasts": {
+            "E_minus_LG": {
+              "gain_nats": -0.01463543228428435,
+              "interval": [
+                -0.06119398948488631,
+                0.02412699328261635
+              ],
+              "positive": 11,
+              "individuals": 20
+            },
+            "LS_minus_LG": {
+              "gain_nats": 0.0013106851942336962,
+              "interval": [
+                -0.003020109687860251,
+                0.004964621953126026
+              ],
+              "positive": 14,
+              "individuals": 20
+            },
+            "T0_minus_LG": {
+              "gain_nats": 0.015120609130851042,
+              "interval": [
+                -0.018734365778778954,
+                0.05460468761296985
+              ],
+              "positive": 11,
+              "individuals": 20
+            },
+            "L0_minus_LS": {
+              "gain_nats": 0.00465112805389471,
+              "interval": [
+                -0.004320213587228716,
+                0.012693702553943616
+              ],
+              "positive": 12,
+              "individuals": 20
+            },
+            "E_minus_L0": {
+              "gain_nats": -0.020597245532412756,
+              "interval": [
+                -0.06477902165933057,
+                0.016706510045609926
+              ],
+              "positive": 12,
+              "individuals": 20
+            }
+          },
+          "LG_vs_E_pass": false,
+          "terrain_pass": false
+        },
+        "joint": {
+          "status": "SCORED",
+          "coverage": 1,
+          "pairs": 2005,
+          "individuals": 20,
+          "folds": [
+            {
+              "train": 296,
+              "test": 149,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 0.0000010198085113169225,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.01174496644295302,
+                "LG": 0.007829977628635347
+              }
+            },
+            {
+              "train": 289,
+              "test": 269,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 1.5745365824316538e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.006505576208178439,
+                "LG": 0.004337050805452293
+              }
+            },
+            {
+              "train": 249,
+              "test": 205,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 1.2251704136245257e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.01097560975609756,
+                "LG": 0.00894308943089431
+              }
+            },
+            {
+              "train": 238,
+              "test": 146,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 4.664200858482334e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.0045662100456621
+              }
+            },
+            {
+              "train": 328,
+              "test": 68,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 2.8773380381138104e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.01838235294117647,
+                "LG": 0.012254901960784314
+              }
+            },
+            {
+              "train": 523,
+              "test": 95,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 3.9037059177196576e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 379,
+              "test": 149,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 5.32671550721093e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0016778523489932886,
+                "LG": 0.0011185682326621924
+              }
+            },
+            {
+              "train": 491,
+              "test": 133,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 7.671498295552832e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.0012531328320802004
+              }
+            },
+            {
+              "train": 432,
+              "test": 149,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 2.3364990751434346e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 543,
+              "test": 53,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 7.806056953199927e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.009433962264150943,
+                "LG": 0.006289308176100629
+              }
+            },
+            {
+              "train": 458,
+              "test": 100,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 4.6624653291026195e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.006666666666666667
+              }
+            },
+            {
+              "train": 408,
+              "test": 176,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 7.625920790694379e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 404,
+              "test": 117,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 4.751728521861214e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.011396011396011397
+              }
+            },
+            {
+              "train": 427,
+              "test": 159,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 8.479387560584839e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 467,
+              "test": 37,
+              "train_ids": 16,
+              "test_ids": 3,
+              "max_gradient": 1.2910453549720008e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.018018018018018018
+              }
+            }
+          ],
+          "stops": {},
+          "vertical_loss": {
+            "E": 1.232540312079466,
+            "T0": 1.2840514128064915,
+            "L0": 1.259994875124097,
+            "LS": 1.2537389000873487,
+            "LG": 1.2532052670471718
+          },
+          "joint_loss": {
+            "E": 6.312260388385345,
+            "T0": 6.36377148911237,
+            "L0": 6.3397149514299755,
+            "LS": 6.333458976393228,
+            "LG": 6.33292534335305
+          },
+          "horizontal_loss": 5.079720076305879,
+          "horizontal_uniform_loss": 7.988882253309227,
+          "negative_recorded_fraction": 0.23865979829629907,
+          "expected_negative_recorded": {
+            "E": 0.24685261433502065,
+            "T0": 0.2795227422198642,
+            "L0": 0.2191720972888945,
+            "LS": 0.2230201436854037,
+            "LG": 0.222989880265078
+          },
+          "contrasts": {
+            "E_minus_LG": {
+              "gain_nats": -0.020664954967706123,
+              "interval": [
+                -0.056930627409168794,
+                0.009310702823430661
+              ],
+              "positive": 10,
+              "individuals": 20
+            },
+            "LS_minus_LG": {
+              "gain_nats": 0.0005336330401764899,
+              "interval": [
+                -0.008786400854708018,
+                0.007801853916137307
+              ],
+              "positive": 14,
+              "individuals": 20
+            },
+            "T0_minus_LG": {
+              "gain_nats": 0.03084614575931959,
+              "interval": [
+                0.002698239463068962,
+                0.06160720024096912
+              ],
+              "positive": 14,
+              "individuals": 20
+            },
+            "L0_minus_LS": {
+              "gain_nats": 0.006255975036748229,
+              "interval": [
+                -0.005728736456437959,
+                0.017712244874531425
+              ],
+              "positive": 14,
+              "individuals": 20
+            },
+            "E_minus_L0": {
+              "gain_nats": -0.027454563044630842,
+              "interval": [
+                -0.06544052185664778,
+                0.005056931904186982
+              ],
+              "positive": 12,
+              "individuals": 20
+            }
+          },
+          "LG_vs_E_pass": false,
+          "terrain_pass": false
+        }
+      }
+    },
+    {
+      "name": "sigma60",
+      "grain": 2,
+      "sigma": 60,
+      "validation": {
+        "individual": {
+          "status": "SCORED",
+          "coverage": 1,
+          "pairs": 2005,
+          "individuals": 20,
+          "folds": [
+            {
+              "train": 1661,
+              "test": 344,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 6.386085169088022e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0007267441860465116,
+                "LG": 0.001937984496124031
+              }
+            },
+            {
+              "train": 1411,
+              "test": 594,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 2.1899752407248893e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0012626262626262627,
+                "LG": 0.0008417508417508417
+              }
+            },
+            {
+              "train": 1550,
+              "test": 455,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 1.552640336887533e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0016483516483516484,
+                "LG": 0.005128205128205128
+              }
+            },
+            {
+              "train": 1551,
+              "test": 454,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 3.9023271234361735e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.0018355359765051395
+              }
+            },
+            {
+              "train": 1847,
+              "test": 158,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 8.983693072861782e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.007911392405063292,
+                "LG": 0.014767932489451477
+              }
+            }
+          ],
+          "stops": {},
+          "vertical_loss": {
+            "E": 1.2155075591170013,
+            "T0": 1.2452636005321365,
+            "L0": 1.4688913978522324,
+            "LS": 1.4688206461425062,
+            "LG": 1.4696299240399149
+          },
+          "joint_loss": {
+            "E": 6.276510702355994,
+            "T0": 6.306266743771129,
+            "L0": 6.529894541091225,
+            "LS": 6.529823789381499,
+            "LG": 6.530633067278908
+          },
+          "horizontal_loss": 5.061003143238993,
+          "horizontal_uniform_loss": 7.988882253309227,
+          "negative_recorded_fraction": 0.23865979829629907,
+          "expected_negative_recorded": {
+            "E": 0.2442361802693637,
+            "T0": 0.2712431548010311,
+            "L0": 0.4166433105996624,
+            "LS": 0.41639127111971935,
+            "LG": 0.41604202482426356
+          },
+          "contrasts": {
+            "E_minus_LG": {
+              "gain_nats": -0.25412236492291373,
+              "interval": [
+                -0.29851079737386926,
+                -0.1983452139614233
+              ],
+              "positive": 1,
+              "individuals": 20
+            },
+            "LS_minus_LG": {
+              "gain_nats": -0.0008092778974088,
+              "interval": [
+                -0.002113606438963559,
+                0.00010050049230637511
+              ],
+              "positive": 11,
+              "individuals": 20
+            },
+            "T0_minus_LG": {
+              "gain_nats": -0.22436632350777833,
+              "interval": [
+                -0.30579205572586676,
+                -0.13014282738886096
+              ],
+              "positive": 4,
+              "individuals": 20
+            },
+            "L0_minus_LS": {
+              "gain_nats": 0.00007075170972624667,
+              "interval": [
+                -0.0004564889620045204,
+                0.0005697489782357418
+              ],
+              "positive": 12,
+              "individuals": 20
+            },
+            "E_minus_L0": {
+              "gain_nats": -0.2533838387352312,
+              "interval": [
+                -0.2985954501547088,
+                -0.19758120866923398
+              ],
+              "positive": 1,
+              "individuals": 20
+            }
+          },
+          "LG_vs_E_pass": false,
+          "terrain_pass": false
+        },
+        "joint": {
+          "status": "SCORED",
+          "coverage": 1,
+          "pairs": 2005,
+          "individuals": 20,
+          "folds": [
+            {
+              "train": 296,
+              "test": 149,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 2.538534783853765e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.01174496644295302,
+                "LG": 0.007829977628635347
+              }
+            },
+            {
+              "train": 289,
+              "test": 269,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 2.0553978099635117e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.006505576208178439,
+                "LG": 0.004337050805452293
+              }
+            },
+            {
+              "train": 249,
+              "test": 205,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 1.2370315131602066e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.01097560975609756,
+                "LG": 0.00894308943089431
+              }
+            },
+            {
+              "train": 238,
+              "test": 146,
+              "train_ids": 14,
+              "test_ids": 4,
+              "max_gradient": 1.7412480009248998e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.0045662100456621
+              }
+            },
+            {
+              "train": 328,
+              "test": 68,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 2.5466731018365763e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.01838235294117647,
+                "LG": 0.012254901960784314
+              }
+            },
+            {
+              "train": 523,
+              "test": 95,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 1.2211023643049468e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 379,
+              "test": 149,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 2.535347132941082e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.0016778523489932886,
+                "LG": 0.0011185682326621924
+              }
+            },
+            {
+              "train": 491,
+              "test": 133,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 7.671498295552832e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.0012531328320802004
+              }
+            },
+            {
+              "train": 432,
+              "test": 149,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 2.3364990751434346e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 543,
+              "test": 53,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 4.060910383633671e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0.009433962264150943,
+                "LG": 0.006289308176100629
+              }
+            },
+            {
+              "train": 458,
+              "test": 100,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 3.3841454226185477e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.006666666666666667
+              }
+            },
+            {
+              "train": 408,
+              "test": 176,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 7.625920790694379e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 404,
+              "test": 117,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 4.126043338294888e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.011396011396011397
+              }
+            },
+            {
+              "train": 427,
+              "test": 159,
+              "train_ids": 16,
+              "test_ids": 4,
+              "max_gradient": 8.479387560584839e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0
+              }
+            },
+            {
+              "train": 467,
+              "test": 37,
+              "train_ids": 16,
+              "test_ids": 3,
+              "max_gradient": 1.23031701236462e-7,
+              "clipped_fraction": {
+                "L0": 0,
+                "LS": 0,
+                "LG": 0.018018018018018018
+              }
+            }
+          ],
+          "stops": {},
+          "vertical_loss": {
+            "E": 1.232540312079466,
+            "T0": 1.2840514128064915,
+            "L0": 1.4694263329372848,
+            "LS": 1.4703079058628388,
+            "LG": 1.4713563606806672
+          },
+          "joint_loss": {
+            "E": 6.312260388385345,
+            "T0": 6.36377148911237,
+            "L0": 6.549146409243164,
+            "LS": 6.550027982168718,
+            "LG": 6.551076436986547
+          },
+          "horizontal_loss": 5.079720076305879,
+          "horizontal_uniform_loss": 7.988882253309227,
+          "negative_recorded_fraction": 0.23865979829629907,
+          "expected_negative_recorded": {
+            "E": 0.24685261433502065,
+            "T0": 0.2795227422198642,
+            "L0": 0.41649469138396944,
+            "LS": 0.41536843723038813,
+            "LG": 0.41494663225263684
+          },
+          "contrasts": {
+            "E_minus_LG": {
+              "gain_nats": -0.2388160486012009,
+              "interval": [
+                -0.2920141482041563,
+                -0.172996510552842
+              ],
+              "positive": 1,
+              "individuals": 20
+            },
+            "LS_minus_LG": {
+              "gain_nats": -0.0010484548178281371,
+              "interval": [
+                -0.0034007361257540267,
+                0.0004248610020123633
+              ],
+              "positive": 11,
+              "individuals": 20
+            },
+            "T0_minus_LG": {
+              "gain_nats": -0.18730494787417523,
+              "interval": [
+                -0.27521731538087413,
+                -0.08555765141031588
+              ],
+              "positive": 4,
+              "individuals": 20
+            },
+            "L0_minus_LS": {
+              "gain_nats": -0.0008815729255542082,
+              "interval": [
+                -0.00210571563754715,
+                0.0002515027240319967
+              ],
+              "positive": 8,
+              "individuals": 20
+            },
+            "E_minus_L0": {
+              "gain_nats": -0.2368860208578186,
+              "interval": [
+                -0.2913229196381761,
+                -0.16998941694523187
+              ],
+              "positive": 1,
+              "individuals": 20
+            }
+          },
+          "LG_vs_E_pass": false,
+          "terrain_pass": false
+        }
+      }
+    }
+  ],
+  "robust_joint": false,
+  "map": {
+    "grid_cells": 2948,
+    "latent_rows": 26532,
+    "recorded_rows": 29480,
+    "latent_mass": 0.9999999999999998,
+    "recorded_mass": 1,
+    "normalization_error": 2.220446049250313e-16,
+    "latent_below_zero_mass": 0,
+    "recorded_below_zero_mass": 0.3436311158865865,
+    "unlocated_ground_mass": 0,
+    "plotted_mass": 0.9500090432239502,
+    "plotted_points": 1060,
+    "horizontal_cell_width_m": 120,
+    "land_mass": {
+      "mapped_land": 0.2917743644556117,
+      "outside_mapped_land": 0.708225635544388
+    },
+    "terrain_receipt": {
+      "G_tiles": [
+        {
+          "tile": "N09W083",
+          "file_sha256": "ac13a9e6269d2166a685498e995b2973d27cf75470aea618ea07fbc59812f55e",
+          "crs": "EPSG:4326",
+          "dtype": "float32",
+          "pixel_m_approx": [
+            30.47162784834629,
+            30.887499999999946
+          ],
+          "neighborhood_pixels": [
+            3,
+            3
+          ],
+          "scale": 1,
+          "offset": 0,
+          "finite_native": 2948,
+          "sample_sha256": "114c8a0a8eb236974d832f8be42d8f8edaf6a633eb18dddc13f251b01b8ad54b"
+        }
+      ],
+      "G_tile_stops": []
+    },
+    "land_receipt": {
+      "sha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc",
+      "version": "5.1.1",
+      "status": "COARSE_LABEL_ONLY"
+    }
+  }
+}
