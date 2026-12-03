@@ -1,0 +1,30 @@
+name: GPS 3D bounded acceleration and author flight join v4b
+on:
+  push:
+    branches: [analysis/gps-3d-transition-sdm-20261203]
+    paths:
+      - 'prospective/gps_3d_transition/v4b_acc_join.py'
+      - '.github/workflows/gps-3d-transition-v4b.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy requests rasterio pyproj pylerc pandas beautifulsoup4
+      - run: python -m py_compile prospective/gps_3d_transition/v4b_acc_join.py
+      - run: python prospective/gps_3d_transition/v4b_acc_join.py --out output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gps-3d-v4b-acc-join
+          path: output/receipt.json
+          if-no-files-found: error
