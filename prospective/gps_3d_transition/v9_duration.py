@@ -116,7 +116,7 @@ def horizontal(cell,tr,ids):
 def fit_all(X,Y,ids,tr):
     c=fit_shared_rows(X,Y,ids,tr,[0,1,2],());s=fit_shared_rows(X,Y,ids,tr,[0,1,2],(6,7))
     ci=fit_shared_rows(X,Y,ids,tr,[0,2],());si=fit_shared_rows(X,Y,ids,tr,[0,2],(6,7))
-    dd=[v7.model(X[tr,h],Y[tr,h],ids[tr]) for h in range(3)]
+    dd=[v7.model(np.ascontiguousarray(X[:,h,:])[tr],np.ascontiguousarray(Y[:,h])[tr],ids[tr]) for h in range(3)]
     fixed=np.array([[scale_fit(Y[tr,h]-X[tr,h,6]-(X[tr,h,7] if g else 0),ids[tr]) for h in range(3)] for g in [False,True]])
     return dict(C=c,S=s,CI=ci,SI=si,D=dd,fixed=fixed)
 def infer(fit,X,Y,te,cell=None,hp=None,ep=None):
@@ -216,7 +216,11 @@ def evaluate(d,X,Y,mask,old,cell=None):
             out[mode]["V8_D_fold_support_same"]=same
             if same:
                 err=max(abs(results["nll"]["by_horizon"][str(int(h))]["D"]-prev["nll"]["loss"][str(int(h))]["PG"]) for h in H)
-                out[mode]["V8_D_max_error"]=err;need(err<1e-7,"V8 D replay")
+                out[mode]["V8_D_max_error"]=err
+                if err>=1e-7:
+                    out[mode]["gate"]=False
+                    out[mode]["status"]="REPLAY_QC_STOP"
+                    out[mode]["V8_D_expected"]={str(int(h)):prev["nll"]["loss"][str(int(h))]["PG"] for h in H}
     return out,anchor
 def interp_prob(a,t):
     u=np.log2(t/600);need(-1<=u<=1,"duration range")
