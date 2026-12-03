@@ -1,0 +1,2 @@
+# V14 provenance key repair
+First run 47130989833 at 8e6e9c050ff1c5923dfb0a56ac50dcf7173cea34: both panels completed synthetic weighted fit/gradient tests; stopped with KeyError because V13 receipt stores source_replay but omits raw_sha256. Repair provenance comparison to exact pinned V7 and V10 GPS hashes plus V13 source-replay flag and V13 anchor/individual counts. Preserve separate exact GEDI file identity comparison against V13. No new altitude scores, no change to eligibility, data, models or thresholds.

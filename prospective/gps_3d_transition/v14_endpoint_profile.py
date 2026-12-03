@@ -98,9 +98,11 @@ def main():
         r["synthetic"]=selftest();s=next(x for x in json.loads((v1.SRC/"sources.json").read_text())["sources"] if x["id"]==a.panel)
         sr={};d,st=v7.prep(s,sr);need(d is not None,"V7 "+st)
         old=json.loads((v1.HERE/("v13_"+a.panel+"_receipt.json")).read_text());old7=json.loads((v1.HERE/("v7_"+a.panel+"_receipt.json")).read_text())
-        need(sr["raw_sha256"]==old["raw_sha256"]==old7["raw_sha256"] and sr["anchor_attrition"]==old7["anchor_attrition"] and len(d["ids"])==old["anchors"] and len(set(d["ids"]))==old["individuals"] and np.max(abs(np.asarray(sr["delta_terrain_sd_m"])-old7["delta_terrain_sd_m"]))<1e-8,"source replay")
+        old10=json.loads((v1.HERE/("v10_"+a.panel+"_receipt.json")).read_text())
+        need(old["source_replay"],"V13 source replay")
+        need(sr["raw_sha256"]==old10["raw_sha256"]==old7["raw_sha256"] and sr["anchor_attrition"]==old7["anchor_attrition"] and len(d["ids"])==old["anchors"] and len(set(d["ids"]))==old["individuals"] and np.max(abs(np.asarray(sr["delta_terrain_sd_m"])-old7["delta_terrain_sd_m"]))<1e-8,"source replay")
         ss={};prep,st=v10.prep_cells(d,ss);need(prep is not None,"V10 "+st);need(int(prep["keep"].sum())==old["anchors"],"V10 roster")
-        r.update(source_replay=True,original_anchors=len(d["ids"]),original_individuals=len(set(d["ids"])))
+        r.update(raw_sha256=sr["raw_sha256"],source_replay=True,original_anchors=len(d["ids"]),original_individuals=len(set(d["ids"])))
         xy,inv=np.unique(d["xy"][:,2:].reshape(-1,2),axis=0,return_inverse=True);rr={};r["gedi"]=rr;raw,pix=g13.fetch_profiles(xy,rr)
         # Exact raster IDs pinned against V13, not a replacement product.
         need(rr["selected"]==old["gedi"]["selected"],"V13 source identity")
