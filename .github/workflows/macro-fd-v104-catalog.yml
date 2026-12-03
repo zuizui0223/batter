@@ -1,0 +1,27 @@
+name: V104 MDD roster catalog
+on:
+  push:
+    branches: [analysis/macro-v73-topographic-exposure-20261202]
+    paths: ['.github/workflows/macro-fd-v104-catalog.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install pandas==2.2.3 requests==2.32.5
+          python prospective/macro_community_fd/macro_fd_v104_catalog.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v104-mdd-catalog
+          path: v104_catalog/
+          retention-days: 90
+          if-no-files-found: error
