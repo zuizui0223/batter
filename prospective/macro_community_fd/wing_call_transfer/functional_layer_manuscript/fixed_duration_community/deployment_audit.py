@@ -44,7 +44,7 @@ def duration(e,prefix):
         if v is not None or u:return None,None
         # Documented fixed two-night deployment; effort text audited separately. Do not convert to hours.
         t=a.norm(e["samplingEffort"])
-        if t and not re.search(r"(?:two|2)\s*(?:consecutive\s*)?night",t):return None,None
+        if t and not re.search(r"(?:two|2)\s*(?:(?:consecutive|recording)\s*)?night",t):return None,None
         return "autonomous_two_full_nights","nominal_protocol"
     # Duration and duty cycle differ from continuous active minutes. Preserve field units.
     if v is None and not u:return "autonomous_48h_duty_cycled","nominal_protocol"
