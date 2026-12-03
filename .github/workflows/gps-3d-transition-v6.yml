@@ -1,0 +1,30 @@
+name: GPS 3D full ACC continuous feature v6
+on:
+  push:
+    branches: [analysis/gps-3d-transition-sdm-20261203]
+    paths:
+      - 'prospective/gps_3d_transition/v6_continuous_acc.py'
+      - '.github/workflows/gps-3d-transition-v6.yml'
+permissions:
+  contents: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy requests rasterio pyproj pylerc pandas beautifulsoup4 matplotlib plotly
+      - run: python -m py_compile prospective/gps_3d_transition/v6_continuous_acc.py
+      - run: python prospective/gps_3d_transition/v6_continuous_acc.py --out output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gps-3d-v6-continuous-acc
+          path: output/
+          if-no-files-found: error
