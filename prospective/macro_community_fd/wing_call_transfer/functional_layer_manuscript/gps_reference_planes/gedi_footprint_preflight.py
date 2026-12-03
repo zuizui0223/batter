@@ -31,8 +31,8 @@ def need(a,msg):
 def points(s):
     req=urllib.request.Request(s["url"],headers={"User-Agent":"batter-gps-gedi-preflight/1.0"})
     with urllib.request.urlopen(req,timeout=120) as r: raw=r.read()
-    r=pre.inventory(raw,s)
-    need(r["counts"]["movement_pairs_GEDI_time_lat_upper_bound"]==EXPECTED[s["id"]],"preflight count mismatch")
+    receipt=pre.inventory(raw,s)
+    need(receipt["counts"]["movement_pairs_GEDI_time_lat_upper_bound"]==EXPECTED[s["id"]],"preflight count mismatch")
     reader=csv.DictReader(io.StringIO(raw.decode("utf-8-sig"),newline=""))
     cols={pre.norm(k):k for k in reader.fieldnames}
     def val(r,k): return r.get(cols.get(pre.norm(k),""),"") or ""
@@ -55,7 +55,7 @@ def points(s):
                 i+=2
             else: i+=1
     need(len(ids)==EXPECTED[s["id"]],"pair reconstruction")
-    return endpoints,ids,r["sha256"]
+    return endpoints,ids,receipt["sha256"]
 
 def query_json(path,params):
     r=requests.get(CMR+path,params=params,timeout=60)
