@@ -79,7 +79,9 @@ def samples(f,sess,xy,r):
     # Open a bounded seekable file using GDAL Python opener, never pass file-like to MemoryFile.
     rr=RangeReader(f["url"],sess)
     def opener(path,mode="rb"):
-        need(unquote(urlsplit(str(path)).path).rsplit("/",1)[-1]==f["name"],"unexpected auxiliary file")
+        name=unquote(urlsplit(str(path)).path).rsplit("/",1)[-1]
+        if name=="test":return io.BytesIO(b"")
+        if name!=f["name"]:raise FileNotFoundError("optional sidecar not supplied")
         rr.seek(0);return rr
     try:
         with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"):
@@ -191,7 +193,19 @@ def evaluate(d,prep,feat,keep):
 def selftest():
     a=np.zeros((3,18,2));a[:,:,1]=15;a[:,0,0]=25;a[:,1,0]=2;a[0,2,0]=.4;a[1,6,0]=.4;a[2,4,1]=3
     x,g,_=profile(a,10);need(g.tolist()==[True,True,False] and x[0,3]==2.5 and x[0,4]==1 and x[1,3]==22.5 and x[1,5]==1 and np.isnan(x[2]).all(),"profile synthetic")
-    return {"stratum_order":True,"count_threshold":True}
+    from rasterio.io import MemoryFile
+    from rasterio.transform import from_origin
+    with MemoryFile() as mem:
+        with mem.open(driver="GTiff",width=16,height=16,count=2,dtype="float32",transform=from_origin(1,2,1,1),crs="EPSG:6933") as dst:dst.write(np.ones((2,16,16),np.float32))
+        raw=mem.read()
+    def toy_opener(path,mode="rb"):
+        name=Path(path).name
+        if name=="test":return io.BytesIO(b"")
+        if name=="synthetic_v13.tif":return io.BytesIO(raw)
+        raise FileNotFoundError("optional sidecar")
+    with rasterio.open("synthetic_v13.tif",opener=toy_opener) as src:
+        need(src.crs.to_epsg()==6933 and src.read(1).sum()==256,"GDAL opener smoke test")
+    return {"stratum_order":True,"count_threshold":True,"opener_probe_smoke_test":True}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--panel",choices=v10.PANELS,required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     r={"panel":a.panel,"status":"START","source_doi":"10.3334/ORNLDAAC/2339","temporal_scope":"retrospective full-mission 2019-04-17–2023-03-16, not date-matched"}
