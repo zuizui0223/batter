@@ -18,16 +18,17 @@ def catalog(r):
     q.raise_for_status();rows=q.json()["feed"]["entry"];hits=int(q.headers.get("CMR-Hits",len(rows)))
     need(hits==len(rows) and 0<hits<=1000,"CMR completeness")
     r["catalog_count"]=hits;out={}
+    r["pavd_mission_1000m_names"]=sorted({unquote(urlsplit(l.get("href","")).path).rsplit("/",1)[-1] for g in rows for l in g.get("links",[]) if "/data#" in l.get("rel","") and "pavd" in l.get("href","").lower() and "20190417" in l.get("href","") and "20230316" in l.get("href","") and l.get("href","").endswith("1000m.tif")})
     for metric in METRICS:
         name=f"gediv002_{metric}_vf_20190417_20230316_1000m.tif"
         matches=[]
         for g in rows:
             for l in g.get("links",[]):
                 url=l.get("href","")
-                if url.startswith("https://") and unquote(urlsplit(url).path).rsplit("/",1)[-1]==name and "/data#" in l.get("rel","") and not l.get("inherited"):
+                if url.startswith("https://") and unquote(urlsplit(url).path).rsplit("/",1)[-1].replace("_","-")==name.replace("_","-") and "/data#" in l.get("rel","") and not l.get("inherited"):
                     matches.append((g["id"],url))
         matches=sorted(set(matches));need(len(matches)==1,"CMR exact file "+metric)
-        out[metric]={"id":matches[0][0],"url":matches[0][1],"name":name}
+        out[metric]={"id":matches[0][0],"url":matches[0][1],"name":unquote(urlsplit(matches[0][1]).path).rsplit("/",1)[-1]}
     r["selected"]=[{"metric":k,"id":v["id"],"filename":v["name"]} for k,v in out.items()]
     return out
 class RangeReader(io.RawIOBase):
