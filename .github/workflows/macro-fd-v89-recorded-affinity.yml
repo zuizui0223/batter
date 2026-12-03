@@ -1,0 +1,41 @@
+name: V89 recorded species affinity
+on:
+  push:
+    branches: [analysis/macro-v73-topographic-exposure-20261202]
+    paths: ['.github/workflows/macro-fd-v89-recorded-affinity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned runtime
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 requests==2.32.5 pyproj==3.7.1 duckdb==2.0.1
+          python -m py_compile prospective/macro_community_fd/macro_fd_v89_recorded_affinity.py
+      - name: Verify sources and run recorded affinity comparison
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15431971976/zip > membership.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15396445256/zip > availability.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15438654466/zip > phylo.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15011316511/zip > snapshot.zip
+          python prospective/macro_community_fd/macro_fd_v89_recorded_affinity.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v89-recorded-affinity
+          path: v89_recorded_affinity/
+          retention-days: 90
+          if-no-files-found: error
