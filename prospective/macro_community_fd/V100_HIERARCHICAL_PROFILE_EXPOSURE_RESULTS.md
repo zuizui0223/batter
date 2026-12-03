@@ -1,0 +1,22 @@
+# V100 — hierarchical full-profile mapped environmental exposure
+Local execution of frozen protocol 7e7fb3561e15ba084e5ba7150e1fb8c2fe1e7b75. COMPLETE_DESCRIPTIVE. Original macroecology only, no single-study reanalysis. Exact V97 ZIP/member pins, three original V83 source archives and V95B complete 16-bin cube rehashed, CRCs checked. All 5760 membership counts and 10240 V97 support rows replayed. Same 125 species-region rows/106 species, 4 regions, all 32 settings, 128 regional partitions and 3552 region/family/genus mixture moments. Each region chooses family/genus/species uniformly at successive levels, then V97 within-range cells by the frozen weighting design. Duplicate physical cells across overlapping maps contribute via the mixture probabilities. No inference of actual habitat selection or animal use.
+## Primary guard24 aligned96 equal native cell
+Equal region average of each regional component fraction (NOT ratios of pooled raw variance).
+| component | centroid location L share | centered profile shape S share |
+|---|---:|---:|
+| between families | .1193119693 | .0654142611 |
+| between genera within family | .0346784985 | .0257045210 |
+| between species within genus | .0546250838 | .0345049145 |
+| between landscapes within species | .4996666392 | .3680211727 |
+| within landscape within species | .2917178091 | .5063551308 |
+Between-species (all three taxonomic components) share L=.2086155516, S=.1256236966; D_species=-.0829918551. Within-species shares L=.7913844484, S=.8743763034. D_local=.2146373216. Total T/L/S equal region mean 9.3688219666/4.7066267210/4.6621952456 m². 
+| region | D_species | D_local |
+|---|---:|---:|
+| North America | -.0161859871 | .1609423083 |
+| East Asia | -.1160333329 | .2114940870 |
+| South America | -.0891711036 | .2686151029 |
+| Africa | -.1105769967 | .2174977882 |
+Both frozen descriptive direction screens pass: all 128 region-setting D_species values negative and D_local values positive, all primary omissions same direction. Equal-region D_species range -.0829918551 to -.0451630080 across 32 settings; D_local .1748392756 to .2146373216. Shape within local landscape has >50% primary mean; do not claim majority at every setting or region. Distinct from V97, which reports means of species-specific within/total ratios. V97 regional background also shows local shape concentration; V99 whole/fragment geometry reference is not supported. Neither V100 taxonomy nor difference of variance shares establishes bat-driven selection, causal ancestry, phylogenetic segregation, real vertical niche, competition or improved SDM. Exact finite-population partition, not independent biological observations or confidence intervals. Prior V98/V96 nulls unchanged.
+## Independent audit
+PASS 18646 numerical checks, all 128 regional partitions and 32 aggregate settings/omissions, exact independently centered quantile integrals on 28 primary mixtures (4 regions, first/last family, genus, species per region), maximum abs discrepancy 2.1970549824e-9, production identity max 6.21725e-15. Reused pinned source loader; not independent source raster extraction or all sensitivity moment re-extraction. Complete local executable archive V100_hierarchical_profile_exposure.zip SHA256 79fbe75b10cf4c24ab923bca0d4c513d1c574da203cca9cac71a4b6c64ad1e88, CRC pass; regional_partition.csv 114080641911bc7dccfb3e097f5feaee1bf7a3dc75f9e7b28100aafb34d86b04; nested_group_moments.csv 1a7d10238e9040387589003539aefd5104b0d90cfe301d4a48f50096fd3969eb; receipt e6c8e3b8ad3487254c14c39b43b05df8f66afcdfc4e74d4c17ad55ab5d9bbeb7; audit e35ca922d7956af8c36e38bd8c2ca70c0eb4ad99400394529e5fd23616f83abd; run.py 28693f673f3bf1359dce5bd706dde889c10a4cc078881facf45485a28eb3120c; audit.py 1707e41cf842371ec90b3e1fdfe3388b33677b566654b69f9be64f1458eadf85. Code and results supplied in local package, not claimed committed as executable files. No raw coordinates or maps redistributed. Main unchanged.
+Decision: robust descriptive exposure hierarchy, not a rescue of V99. Consider integrating V97/V100 with V83/V84 and V67/V71 into one environmental-scale argument; further actual biological mechanisms require independent height-resolved use data or a distinct adequately supported estimand. Do not keep relaxing coherent geometry or fitting the same trait/SDM models.
