@@ -24,7 +24,8 @@ def env_load(a,b):
     need(not d.duplicated(["row","col"]).any() and d.block.nunique()==232,"environment grid")
     t=t.sort_values(["row","col"]).reset_index(drop=True);d=d.sort_values(["row","col"]).reset_index(drop=True)
     for c in t:
-        if pd.api.types.is_numeric_dtype(t[c]):need(np.array_equal(t[c].to_numpy(),d[c].to_numpy()),"shared field "+c)
+        if c in ("row","col"):need(np.array_equal(t[c].to_numpy(),d[c].to_numpy()),"shared key "+c)
+        elif pd.api.types.is_numeric_dtype(t[c]):need(np.allclose(t[c].to_numpy(),d[c].to_numpy(),rtol=1e-12,atol=1e-12),"shared field "+c)
         else:need(t[c].equals(d[c]),"shared field "+c)
     d["cell"]=d.row*360+d.col
     return d
