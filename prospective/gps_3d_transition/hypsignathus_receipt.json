@@ -1,0 +1,466 @@
+{
+  "run": 47033933620,
+  "job": 144005306714,
+  "artifact": 15684417327,
+  "downloaded_archive_sha256": "c73ca9ddfa6c057034c71094f5724e4c11730d233ebeb2cd3a7ca59210c48a6f",
+  "panel": "hypsignathus",
+  "status": "THREE_D_PREDICTION_GENERATED",
+  "estimand": "conditional three-dimensional GPS endpoint use given previous fix and movement duration",
+  "not_species_occupancy": true,
+  "raw_sha256": "e1e7c19818616e76890dd59f0160b25eca5d9adef6df01ee1903d49bca92b5c5",
+  "raw_rows": 32698,
+  "source_counts": {
+    "explicit_flag_excluded": 380,
+    "valid_xy_time_id": 32318,
+    "native_height_present": 32318,
+    "GEDI_latitude_upper_bound": 32318,
+    "GEDI_latitude_and_date_upper_bound": 32318,
+    "nonoverlapping_movement_candidate_pairs": 1372,
+    "movement_pairs_GEDI_time_lat_upper_bound": 1372
+  },
+  "quality_columns": [
+    "visible",
+    "algorithm-marked-outlier",
+    "eobs:horizontal-accuracy-estimate",
+    "eobs:speed-accuracy-estimate",
+    "gps:dop",
+    "gps:satellite-count",
+    "ground-speed",
+    "import-marked-outlier"
+  ],
+  "source_date": [
+    "2020-01-10",
+    "2020-01-31"
+  ],
+  "old_pairs": 1372,
+  "interval_pairs": 1099,
+  "lag_seconds": 300,
+  "tolerance_seconds": 15,
+  "nonfinite_height_pairs": 0,
+  "outside_projected_grid": 0,
+  "observed_surfaces": {
+    "query_unique": 2179,
+    "G_tiles": [
+      {
+        "tile": "N00E014",
+        "file_sha256": "454a753cc897a70ae82a03fa70ab094df44868f2613fc1bd96887a7d6282c84c",
+        "crs": "EPSG:4326",
+        "dtype": "float32",
+        "pixel_m_approx": [
+          30.887292644761466,
+          30.8875
+        ],
+        "neighborhood_pixels": [
+          3,
+          3
+        ],
+        "scale": 1,
+        "offset": 0,
+        "finite_native": 2179,
+        "sample_sha256": "8a12a25c8e8d670eca1cc731d830d8adb0d0aef9b6eec1efed3f591b6e998127"
+      }
+    ],
+    "G_tile_stops": [],
+    "C_transport": "official ETH ArcGIS numeric LERC cache; resampled/compressed distribution, not independently checked against original COG",
+    "C_service": {
+      "item": "2a3dfb00c2c6425f85bd70da420d58eb",
+      "url": "https://tiledimageservices.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/10m_Tree_Canopy_Height/ImageServer",
+      "title": "Global Canopy Height 2020",
+      "owner": "esri_environment",
+      "format": "LERC2D",
+      "bandCount": 1,
+      "pixelType": "U8",
+      "wkid": 4326,
+      "level": 13,
+      "resolution": 0.0000833333333333333,
+      "approx_pixel_m": [
+        9.266187793428452,
+        9.266249999999996
+      ],
+      "neighborhood_pixels": [
+        9,
+        9
+      ],
+      "tiles_requested": 105,
+      "tiles_valid": 105,
+      "tile_hash_manifest_sha256": "87178278d8792f70f9f6b764bc1d3be0c4af262f187cf208b6e1eaa7925d8882",
+      "tile_error_counts": {},
+      "sample_sha256": "68c209350c8e2f1c4648a3976a722a4a8323dfa953e9f638cebe8580746aa529",
+      "finite_native": 2177
+    }
+  },
+  "geoid": {
+    "us_nga_egm08_25.tif": {
+      "file_sha256": "4191d471eefebf24091b56dbc604353cb3b8cf8cc70e448bb9ae56a272bef17a",
+      "range_m": [
+        1.5651703124062595,
+        3.439594789640239
+      ],
+      "sample_sha256": "77dfdf102aed250a7df2b16e3b081e86edf444f1575efc9379d3caeb3fbe6be0"
+    }
+  },
+  "projected_pairs": 1099,
+  "complete_pairs": 1097,
+  "map_coverage": 0.9981801637852593,
+  "grid_cells": 777,
+  "utm_epsg": 32633,
+  "eligible_pairs": 1072,
+  "eligible_individuals": 22,
+  "excluded_low_individual_support": 25,
+  "recorded_height_bin_counts": [
+    4,
+    31,
+    112,
+    589,
+    251,
+    69,
+    13,
+    3,
+    0,
+    0
+  ],
+  "vertical_reference": "GPS orthometric height minus assigned horizontal cell-center modeled ground; not measured point clearance",
+  "height_summary_m": {
+    "start": [
+      -302.04061624866483,
+      -9.898342242238298,
+      29.285516220991923,
+      99.20854202746617,
+      293.8343110003307
+    ],
+    "end_cell_reference": [
+      -215.42772193249186,
+      -25.83796029875921,
+      33.42151296959088,
+      117.40130964303289,
+      248.4082117683257
+    ]
+  },
+  "validation": {
+    "individual": {
+      "status": "SCORED",
+      "coverage": 1,
+      "pairs": 1072,
+      "individuals": 22,
+      "folds": [
+        {
+          "train": 826,
+          "test": 246,
+          "train_ids": 17,
+          "test_ids": 5,
+          "max_gradient": 2.031821455008068e-7
+        },
+        {
+          "train": 823,
+          "test": 249,
+          "train_ids": 17,
+          "test_ids": 5,
+          "max_gradient": 0.000001548353010535279
+        },
+        {
+          "train": 883,
+          "test": 189,
+          "train_ids": 18,
+          "test_ids": 4,
+          "max_gradient": 0.0000016806752602431183
+        },
+        {
+          "train": 823,
+          "test": 249,
+          "train_ids": 18,
+          "test_ids": 4,
+          "max_gradient": 0.0000047334185992888955
+        },
+        {
+          "train": 933,
+          "test": 139,
+          "train_ids": 18,
+          "test_ids": 4,
+          "max_gradient": 0.0000011829751187288626
+        }
+      ],
+      "stops": {},
+      "loss_nats": {
+        "U": 7.977022643594837,
+        "H": 4.6178728228138715,
+        "S": 4.574174398330063,
+        "G": 4.546634590761329,
+        "GC": 4.535959992287354
+      },
+      "contrasts": {
+        "U_minus_H": {
+          "gain_nats": 3.3591498207809654,
+          "interval": [
+            3.3019008649677133,
+            3.422616962787313
+          ],
+          "positive": 22,
+          "individuals": 22
+        },
+        "H_minus_S": {
+          "gain_nats": 0.043698424483806786,
+          "interval": [
+            0.013666027560985207,
+            0.07281150920459885
+          ],
+          "positive": 18,
+          "individuals": 22
+        },
+        "H_minus_GC": {
+          "gain_nats": 0.08191283052651696,
+          "interval": [
+            0.05427203503448489,
+            0.11328258631238478
+          ],
+          "positive": 19,
+          "individuals": 22
+        },
+        "S_minus_G": {
+          "gain_nats": 0.027539807568734975,
+          "interval": [
+            0.011885165094446508,
+            0.04130329694256222
+          ],
+          "positive": 20,
+          "individuals": 22
+        },
+        "G_minus_GC": {
+          "gain_nats": 0.010674598473975198,
+          "interval": [
+            -0.0023913632207408497,
+            0.025108805376816114
+          ],
+          "positive": 12,
+          "individuals": 22
+        }
+      },
+      "joint_3d_increment_pass": true,
+      "canopy_increment_pass": false
+    },
+    "joint": {
+      "status": "SCORED",
+      "coverage": 0.8610074626865671,
+      "pairs": 923,
+      "individuals": 22,
+      "folds": [
+        {
+          "train": 68,
+          "test": 61,
+          "train_ids": 12,
+          "test_ids": 5,
+          "max_gradient": 0.000001014105118590184
+        },
+        {
+          "train": 76,
+          "test": 60,
+          "train_ids": 11,
+          "test_ids": 4,
+          "max_gradient": 5.756844703996844e-7
+        },
+        {
+          "train": 80,
+          "test": 63,
+          "train_ids": 14,
+          "test_ids": 4,
+          "max_gradient": 0.000001935537948694055
+        },
+        {
+          "train": 83,
+          "test": 54,
+          "train_ids": 14,
+          "test_ids": 4,
+          "max_gradient": 7.021548819413593e-7
+        },
+        {
+          "train": 61,
+          "test": 113,
+          "train_ids": 12,
+          "test_ids": 5,
+          "max_gradient": 1.0423626838852856e-7
+        },
+        {
+          "train": 66,
+          "test": 86,
+          "train_ids": 12,
+          "test_ids": 4,
+          "max_gradient": 0.0000040193284021466935
+        },
+        {
+          "train": 52,
+          "test": 133,
+          "train_ids": 12,
+          "test_ids": 4,
+          "max_gradient": 0.0000023229584927269425
+        },
+        {
+          "train": 68,
+          "test": 40,
+          "train_ids": 13,
+          "test_ids": 4,
+          "max_gradient": 5.274581329761663e-7
+        },
+        {
+          "train": 69,
+          "test": 91,
+          "train_ids": 14,
+          "test_ids": 5,
+          "max_gradient": 6.213577954956168e-7
+        },
+        {
+          "train": 73,
+          "test": 76,
+          "train_ids": 15,
+          "test_ids": 5,
+          "max_gradient": 7.748328366471297e-7
+        },
+        {
+          "train": 87,
+          "test": 40,
+          "train_ids": 15,
+          "test_ids": 4,
+          "max_gradient": 0.0000012041597675753468
+        },
+        {
+          "train": 56,
+          "test": 61,
+          "train_ids": 15,
+          "test_ids": 4,
+          "max_gradient": 7.991797812498952e-7
+        },
+        {
+          "train": 91,
+          "test": 45,
+          "train_ids": 17,
+          "test_ids": 4,
+          "max_gradient": 0.0000011730611198731977
+        }
+      ],
+      "stops": {
+        "insufficient_support": 2
+      },
+      "loss_nats": {
+        "U": 8.063745933835968,
+        "H": 4.798271385334783,
+        "S": 4.845401273940418,
+        "G": 5.037140652547044,
+        "GC": 5.148425175724127
+      },
+      "contrasts": {
+        "U_minus_H": {
+          "gain_nats": 3.2654745485011842,
+          "interval": [
+            3.2136505434888907,
+            3.318372270011607
+          ],
+          "positive": 22,
+          "individuals": 22
+        },
+        "H_minus_S": {
+          "gain_nats": -0.047129888605633094,
+          "interval": [
+            -0.1474356882473394,
+            0.04953924831739581
+          ],
+          "positive": 10,
+          "individuals": 22
+        },
+        "H_minus_GC": {
+          "gain_nats": -0.3501537903893429,
+          "interval": [
+            -0.47256921014628567,
+            -0.22507089624721585
+          ],
+          "positive": 4,
+          "individuals": 22
+        },
+        "S_minus_G": {
+          "gain_nats": -0.1917393786066282,
+          "interval": [
+            -0.2934735779936356,
+            -0.09791335962495556
+          ],
+          "positive": 4,
+          "individuals": 22
+        },
+        "G_minus_GC": {
+          "gain_nats": -0.1112845231770816,
+          "interval": [
+            -0.17380859980130095,
+            -0.056266933316806614
+          ],
+          "positive": 6,
+          "individuals": 22
+        }
+      },
+      "joint_3d_increment_pass": false,
+      "canopy_increment_pass": false
+    }
+  },
+  "map": {
+    "grid_cells": 777,
+    "categories": 10,
+    "voxel_rows": 7770,
+    "joint_mass": 1,
+    "max_horizontal_reconstruction_error": 1.3877787807814457e-17,
+    "destination_surface_complete_cells": 777,
+    "destination_surface_complete_probability": 0.9999999999999998,
+    "unlocated_ground_mass": 0,
+    "negative_height_bin_mass": 0.14583242126673526,
+    "above_500_mass": 0.00005792064645246098,
+    "plotted_finite_nonnegative_mass": 0.8541096580868124,
+    "anchor_duration_s": 315,
+    "horizontal_cell_width_m": 1260,
+    "relative_origin": true,
+    "surface_receipt": {
+      "query_unique": 777,
+      "G_tiles": [
+        {
+          "tile": "N00E014",
+          "file_sha256": "454a753cc897a70ae82a03fa70ab094df44868f2613fc1bd96887a7d6282c84c",
+          "crs": "EPSG:4326",
+          "dtype": "float32",
+          "pixel_m_approx": [
+            30.88727584399292,
+            30.8875
+          ],
+          "neighborhood_pixels": [
+            3,
+            3
+          ],
+          "scale": 1,
+          "offset": 0,
+          "finite_native": 777,
+          "sample_sha256": "9b5e2c20cd5d47c692729186be4455fd3df594a90a6b88534092acb3639185b9"
+        }
+      ],
+      "G_tile_stops": [],
+      "C_transport": "official ETH ArcGIS numeric LERC cache; resampled/compressed distribution, not independently checked against original COG",
+      "C_service": {
+        "item": "2a3dfb00c2c6425f85bd70da420d58eb",
+        "url": "https://tiledimageservices.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/10m_Tree_Canopy_Height/ImageServer",
+        "title": "Global Canopy Height 2020",
+        "owner": "esri_environment",
+        "format": "LERC2D",
+        "bandCount": 1,
+        "pixelType": "U8",
+        "wkid": 4326,
+        "level": 13,
+        "resolution": 0.0000833333333333333,
+        "approx_pixel_m": [
+          9.266182753197889,
+          9.266249999999996
+        ],
+        "neighborhood_pixels": [
+          9,
+          9
+        ],
+        "tiles_requested": 240,
+        "tiles_valid": 240,
+        "tile_hash_manifest_sha256": "9e697e83390436370fa62e412d605418504a4792831392b583dad16c485a9ab7",
+        "tile_error_counts": {},
+        "sample_sha256": "528259573ebdbeb3ab76ff1e30d53d4329cf7b8e3684256d04b94b50e8734e97",
+        "finite_native": 777
+      }
+    }
+  }
+}
