@@ -1,0 +1,43 @@
+name: Macro structural opportunity and vertical functional diversity
+on:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths:
+      - '.github/workflows/macro-structural-vertical-diversity-v1.yml'
+      - 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/macro_vertical_geography/structural_diversity.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: v73a-terrain-common-support
+          run-id: 46870741811
+          github-token: ${{ github.token }}
+          path: v73a
+      - uses: actions/download-artifact@v4
+        with:
+          name: v78-fine-climate-breadth
+          run-id: 46879411271
+          github-token: ${{ github.token }}
+          path: v78
+      - run: python -m pip install numpy scipy pandas
+      - run: python 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/macro_vertical_geography/structural_diversity.py' --terrain v73a/full_cell_terrain.csv --climate v78/full_cell_climate.csv --out macro_structural_diversity
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macro-structural-vertical-diversity-v1
+          path: macro_structural_diversity/
+          if-no-files-found: error
