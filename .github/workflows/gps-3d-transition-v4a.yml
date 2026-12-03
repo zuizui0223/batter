@@ -1,0 +1,35 @@
+name: GPS 3D behavior source and speed QC v4a
+on:
+  push:
+    branches: [analysis/gps-3d-transition-sdm-20261203]
+    paths:
+      - 'prospective/gps_3d_transition/v4a_behavior.py'
+      - '.github/workflows/gps-3d-transition-v4a.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [eidolon_sources, phyllostomus_speed]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy requests rasterio pyproj pylerc pandas openpyxl beautifulsoup4
+      - run: python -m py_compile prospective/gps_3d_transition/v4a_behavior.py
+      - run: python prospective/gps_3d_transition/v4a_behavior.py --task "${{ matrix.task }}" --out output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gps-3d-v4a-${{ matrix.task }}
+          path: output/
+          if-no-files-found: error
