@@ -1,0 +1,27 @@
+name: V95A PAVD catalog inventory
+on:
+  push:
+    branches: [analysis/macro-v73-topographic-exposure-20261202]
+    paths: ['.github/workflows/macro-fd-v95a-catalog-inventory.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install requests==2.32.5
+          python prospective/macro_community_fd/macro_fd_v95a_catalog_inventory.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v95a-catalog-inventory
+          path: v95a_catalog/
+          retention-days: 90
+          if-no-files-found: error
