@@ -97,9 +97,25 @@ def samples(f,sess,xy,r):
                 x,y=Transformer.from_crs(4326,6933,always_xy=True).transform(xy[:,0],xy[:,1]);row,col=rasterio.transform.rowcol(p,x,y)
                 row=np.asarray(row);col=np.asarray(col);need(((row>=0)&(row<src.height)&(col>=0)&(col<src.width)).all(),"pixel bounds")
                 a,b=int(row.min()),int(row.max()+1);c,d=int(col.min()),int(col.max()+1)
-                need((b-a)*(d-c)<=1500000,"local window budget")
-                z=src.read([1,8],window=Window(c,a,d-c,b-a),masked=True).astype(float).filled(np.nan)
-                z=z[:,row-a,col-c].T
+                r["bounding_window_pixels"]=(b-a)*(d-c)
+                if (b-a)*(d-c)<=1500000:
+                    z=src.read([1,8],window=Window(c,a,d-c,b-a),masked=True).astype(float).filled(np.nan)
+                    z=z[:,row-a,col-c].T
+                    r.update(window_mode="single",read_windows=1,read_pixels=(b-a)*(d-c))
+                else:
+                    # Sparse native windows within the actual storage blocks, no change of sampled cells.
+                    bh,bw=src.block_shapes[0]
+                    need(src.block_shapes[7]==(bh,bw),"inconsistent band blocks")
+                    groups={}
+                    for j,(y0,x0) in enumerate(zip(row,col)):groups.setdefault((int(y0)//bh,int(x0)//bw),[]).append(j)
+                    need(len(groups)<=300,"sparse storage block budget")
+                    zz=np.full((len(row),2),np.nan);npix=0
+                    for ids0 in groups.values():
+                        ix=np.asarray(ids0,int);y0,y1=int(row[ix].min()),int(row[ix].max()+1);x0,x1=int(col[ix].min()),int(col[ix].max()+1)
+                        npix+=(y1-y0)*(x1-x0);need(npix<=1500000,"sparse total window budget")
+                        v=src.read([1,8],window=Window(x0,y0,x1-x0,y1-y0),masked=True).astype(float).filled(np.nan)
+                        zz[ix]=v[:,row[ix]-y0,col[ix]-x0].T
+                    z=zz;r.update(window_mode="sparse_storage_blocks",read_windows=len(groups),read_pixels=npix,storage_block_shape=[bh,bw])
                 for j,k in enumerate([0,7]):z[:,j]=z[:,j]*src.scales[k]+src.offsets[k]
                 r.update(crs=str(src.crs),affine=list(p),shape=[src.height,src.width],descriptions=list(desc),scale=[src.scales[0],src.scales[7]],offset=[src.offsets[0],src.offsets[7]],sample_sha256=hashlib.sha256(z.tobytes()).hexdigest(),window_shape=[b-a,d-c],unique_pixels=len(set(zip(row,col))))
     finally:
