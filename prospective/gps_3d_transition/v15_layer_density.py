@@ -87,7 +87,8 @@ def selftest():
     for sigma in SIGMAS:
         ker=kernel(sigma)
         for j in [0,5,15,K-1]:
-            integral=quad(lambda z:obs_density([z],sigma)[0][0,j],-np.inf,np.inf,epsabs=1e-8,limit=300)[0]
+            edges=[-np.inf,LB[j]-4*sigma,LB[j],LB[j+1],LB[j+1]+4*sigma,np.inf]
+            integral=sum(quad(lambda z:obs_density([z],sigma)[0][0,j],a,b,epsabs=1e-10,limit=300)[0] for a,b in zip(edges[:-1],edges[1:]))
             error=max(error,abs(integral-1))
         predict(F,X[:10],D[:10],obs_density(y[:10],sigma)[0],ker,True)
     need(error<1e-6,"continuous density integral")

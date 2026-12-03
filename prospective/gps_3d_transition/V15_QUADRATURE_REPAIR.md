@@ -1,0 +1,2 @@
+# V15 synthetic quadrature repair
+First run 47138259901 / job 144366268388 stopped before source acquisition with "continuous density integral". Independent local quadrature reproduced missed 1000–2000m-bin mass at sigma15 when integrating over (-inf,inf) without breakpoints (4.157e-20 instead of1). Splitting at bin bounds and +/-4sigma gives all12 representative checks within4.5e-16 of1. Repair only the numerical integration smoke test; no statistical model, observed likelihood, kernel, data, support or gate changes. No ecological scores were computed in the initial run.
