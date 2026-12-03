@@ -1,0 +1,41 @@
+name: V95 absolute height profile cube
+on:
+  push:
+    branches: [analysis/macro-v73-topographic-exposure-20261202]
+    paths: ['.github/workflows/macro-fd-v95-absolute-height-profile-cube.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned runtime
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 requests==2.32.5 rasterio==1.4.3 earthaccess==1.0.0
+          python -m py_compile prospective/macro_community_fd/macro_fd_v95_absolute_height_profile_cube.py
+      - name: Verify native grid and acquire absolute PAVD profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15431971976/zip > membership.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15396445256/zip > availability.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15572586141/zip > environment.zip
+          python prospective/macro_community_fd/macro_fd_v95_absolute_height_profile_cube.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v95-absolute-height-profile-cube
+          path: v95_absolute_profile/
+          retention-days: 90
+          if-no-files-found: error
