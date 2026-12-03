@@ -1,0 +1,10 @@
+# V82 — macro mapped boundary prediction
+Run 47003006677 success, artifact 15670592554, ZIP SHA256 881e2a1a778d58759e5f0b42f47c8591f5061bb2e9d86a1e354e4e82b503ac93, CRC pass, receipt SHA256 d7b094a7382af8c773e9303c16ae926a87d794b8cc84495c1f598de08060d8f8. Internal COMPLETE, structure_screen=false. 534 of original 668 species-region rows admitted in all frames; full 3204 candidate adjacent cell edges and 15090 discordant species-edge labels (Africa 3725, East Asia 3796, North America 956, South America 6613); common frames 3188 edges/15022 labels. All 12 validation settings passed support, all 5 spatial and 25 simultaneous genus/spatial intersections in each frame/grain admitted, coverage 100%. Independent local support/aggregate audit 5304 checks, 60 conditional intervals, maximum absolute error 9.55e-15; V82_audit.zip supplied in chat. Not independent source raster extraction, edge reconstruction or model refit.
+Primary full10, gain V-H (subgrid normalized PAVD heterogeneity added to geography, mean environment, local climate and terrain variation):
+| Split | V-H | conditional 95% | V-N |
+|---|---:|---|---:|
+| block5 spatial | .01126958 | [.00198108,.02085717] | .01801773 |
+| block5 genus+spatial | -.00043927 | [-.00258795,.00203290] | .00592768 |
+| block10 spatial | -.00470552 | [-.01144530,.00194579] | -.07769892 |
+| block10 genus+spatial | -.00185417 | see receipt | -.00053115 |
+Only 3/12 V-H means positive (the small-block spatial split in every frame); no robust improvement in held genera or larger blocks. Even primary small-block V loses to M (-.67512945 versus -.67034670), and large-block V loses to neutral. The score is conditional on a pair having discordant expert mapped membership, not actual occurrence or flight altitude. Retain all earlier descriptive environmental exposure findings and prior support/negative results. Do not tune V82. User explicitly stops single-study reanalysis. Next: independent map-source resolution sensitivity at 12km, using existing MDD membership and native GEDI/WorldClim archive. Main unchanged.
