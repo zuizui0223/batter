@@ -1,0 +1,33 @@
+name: GPS GEDI stratum-specific latent density tilt v15
+on:
+  push:
+    branches: [analysis/gps-3d-transition-sdm-20261203]
+    paths:
+      - 'prospective/gps_3d_transition/v15_layer_density.py'
+      - '.github/workflows/gps-3d-transition-v15.yml'
+permissions:
+  contents: read
+jobs:
+  layer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'rasterio>=1.4' numpy scipy requests pyproj pylerc earthaccess
+      - run: python -m py_compile prospective/gps_3d_transition/v15_layer_density.py
+      - run: python prospective/gps_3d_transition/v15_layer_density.py --out output
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gps-3d-v15-hypsignathus
+          path: output/receipt.json
+          if-no-files-found: error
