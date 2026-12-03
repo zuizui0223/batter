@@ -1,5 +1,5 @@
 """B9 source-only verification of the original PHYLACINE native mapped ranges."""
-import hashlib,io,json,pathlib,zipfile
+import hashlib,io,json,pathlib,zipfile,subprocess
 import numpy as np,pandas as pd,requests,rasterio
 OUT=pathlib.Path("b9_range");OUT.mkdir(exist_ok=True)
 R={"status":"START","protocol":"f0c849f23a0ec812b6f7c1f7ad2ac6f85b973367"}
@@ -27,15 +27,23 @@ def main():
                 n+=len(x);assert n<=110*1024**2;h.update(x);f.write(x)
     assert n==106362537 and h.hexdigest()=="6f37526e6b5871d1a24fac5aa868835735359af902e1f555d1d7dfd1c8075e01"
     ref="db6f0a5584ef5b0d899770d231476c6589cb16b8"
-    # The Git tree checks are independent of the release ZIP hash.
-    req=requests.get("https://api.github.com/repos/MegaPast2Future/PHYLACINE_1.2/git/trees/"+ref,params={"recursive":"1"},timeout=60);req.raise_for_status()
-    tree=req.json();assert not tree.get("truncated",True)
-    blobs={x["path"]:x["sha"] for x in tree["tree"] if x["type"]=="blob"}
+    # Release metadata is not byte-identical to pinned git metadata: use the exact V4 git blobs.
+    with zipfile.ZipFile(p) as z:
+        R["release_metadata_git_blob"]=gitblob(z.read(unique(z,"Data/Ranges/Spatial_metadata.csv")))
+    checkout=pathlib.Path("phylacine")
+    assert subprocess.check_output(["git","-C",str(checkout),"rev-parse","HEAD"],text=True).strip()==ref
+    blobs={}
+    for line in subprocess.check_output(["git","-C",str(checkout),"ls-tree","-r","HEAD","Data/Ranges/Current","Data/Ranges/Spatial_metadata.csv"],text=True).splitlines():
+        info,path=line.split("\t",1);mode,kind,bs=info.split()
+        if kind=="blob":blobs[path]=bs
     assert len([x for x in blobs if x.startswith("Data/Ranges/Current/")])==5831
     metadata="Data/Ranges/Spatial_metadata.csv"
     assert blobs[metadata]=="f2538374945f602f7c148d1a534be491895cd6e1"
-    with zipfile.ZipFile(p) as z:
-        raw=z.read(unique(z,metadata));assert gitblob(raw)==blobs[metadata]
+    def verified(path):
+        b=(checkout/path).read_bytes();assert gitblob(b)==blobs[path],path;return b
+    R["status"]="PINNED_GIT_RANGE_VERIFY";save()
+    if True:
+        raw=verified(metadata)
         md=pd.read_csv(io.BytesIO(raw));assert len(md)==5831 and md["Binomial.1.2"].is_unique
         md=md[md["Order.1.2"]=="Chiroptera"].copy();assert len(md)==1162
         md["name"]=md["Binomial.1.2"].str.strip().str.lower()
@@ -44,7 +52,7 @@ def main():
         for s in names:
             if s not in md.index:
                 rows.append({"species":s,"status":"NO_EXACT_METADATA","cells":0});continue
-            r=md.loc[s];path="Data/Ranges/Current/"+r["Binomial.1.2"]+".tif";b=z.read(unique(z,path));assert gitblob(b)==blobs[path],path
+            r=md.loc[s];path="Data/Ranges/Current/"+r["Binomial.1.2"]+".tif";b=verified(path)
             with rasterio.MemoryFile(b) as m:
                 with m.open() as ds:
                     assert ds.count==1 and ds.crs.to_epsg()==6933 and ds.shape==(142,360)
