@@ -1,0 +1,47 @@
+name: Acoustic strategy interaction
+on:
+  push:
+    branches: [analysis/acoustic-sister-disparity-20261204]
+    paths: ['.github/workflows/acoustic-strategy-interaction.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout pinned range maps
+        uses: actions/checkout@v4
+        with:
+          repository: MegaPast2Future/PHYLACINE_1.2
+          ref: db6f0a5584ef5b0d899770d231476c6589cb16b8
+          path: phylacine
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Data/Ranges/Current/
+            /Data/Ranges/Spatial_metadata.csv
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install frozen numerical runtime
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5 requests==2.32.5 pyproj==3.7.1 rasterio==1.4.3 scipy==1.15.3 biopython==1.85 beautifulsoup4==4.13.4 python-docx==1.2.0
+      - name: Execute frozen strategy interaction
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python prospective/macro_community_fd/acoustic_strategy_interaction.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acoustic-strategy-interaction
+          path: acoustic_strategy_interaction.json
+          retention-days: 30
+          if-no-files-found: error
