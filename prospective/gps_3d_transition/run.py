@@ -115,8 +115,8 @@ def fit_t(x,y,w):
     b0=np.zeros(X.shape[1]);b0[0]=float(w@y);start=np.r_[b0,np.log(np.clip(np.median(abs(y-b0[0]))*1.5,10,500))]
     def fg(theta):
         b=theta[:-1];ls=theta[-1];sd=np.exp(ls);z=(y-X@b)/sd;den=NU+z*z
-        value=ls+(NU+1)/2*float(w@np.log1p(z*z/NU))+.005*float(b[1:]@b[1:])
-        grad=-X.T@(w*(NU+1)*z/(den*sd));grad[1:]+=.01*b[1:]
+        value=ls+(NU+1)/2*float(w@np.log1p(z*z/NU))+.005*float(b[1:]@b[1:])/100**2
+        grad=-X.T@(w*(NU+1)*z/(den*sd));grad[1:]+=.01*b[1:]/100**2
         return value,np.r_[grad,float(w@(1-(NU+1)*z*z/den))]
     opt=minimize(fg,start,jac=True,method="L-BFGS-B",bounds=[(None,None)]*len(b0)+[(np.log(5),np.log(1000))],options={"maxiter":1000,"ftol":1e-12,"gtol":1e-7})
     need(np.isfinite(opt.x).all() and np.isfinite(opt.fun) and opt.success,"vertical optimizer")
@@ -185,7 +185,8 @@ def make_map(d,anchor,rev,out):
     j,m=anchor;dt=d["dt"][j];offset=VEL*dt;p=d["p"][j,0]+offset;xx,yy=rev.transform(p[:,0],p[:,1]);xy=np.column_stack([xx,yy]);surf={};g,c=surface(xy,surf)
     a=d["x"][j];X=np.column_stack([np.full(NV,a[0]),np.full(NV,a[1]),np.full(NV,a[2]),np.linalg.norm(VEL,axis=1),np.full(NV,a[4]),g-a[4],np.full(NV,a[6]),c])
     good=np.isfinite(g)&np.isfinite(c)
-    z=probs(m["S"],X[:,:4]);z[good]=probs(m["GC"],X[good])
+    z=probs(m["S"],X[:,:4]);
+    if good.any():z[good]=probs(m["GC"],X[good])
     mass=m["h"][:,None]*z
     need(abs(mass.sum()-1)<1e-12 and np.max(abs(mass.sum(1)-m["h"]))<1e-12,"3D joint normalization")
     with (out/"voxel_mass.csv").open("w",newline="") as f:
