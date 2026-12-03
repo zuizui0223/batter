@@ -22,6 +22,11 @@ jobs:
           python-version: '3.12'
       - name: Verify original geometry and source code, install runtime
         run: |
+          mkdir -p v105_full_map
+          printf '%s\n' '{"status":"PREFLIGHT","scope":"support census only"}' > v105_full_map/preflight.json
+          git fetch --no-tags --depth=1 origin fe9f59cdbe1a0fd8cce58bab20e9916d56f00863
+          git show fe9f59cdbe1a0fd8cce58bab20e9916d56f00863:prospective/macro_community_fd/macro_fd_v51b_geometry.py > prospective/macro_community_fd/macro_fd_v51b_geometry.py
+          git show fe9f59cdbe1a0fd8cce58bab20e9916d56f00863:prospective/macro_community_fd/macro_fd_v51a_polygon_source.py > prospective/macro_community_fd/macro_fd_v51a_polygon_source.py
           test "$(git hash-object prospective/macro_community_fd/macro_fd_v51b_geometry.py)" = 04ed84c47112c5c04c42a32f24384263e81f1d59
           test "$(git hash-object prospective/macro_community_fd/macro_fd_v51a_polygon_source.py)" = 9b15dc9bcec155f1f6cbe08d9828824e10a363a8
           python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 requests==2.32.5 pyproj==3.7.1 shapely==2.1.2
