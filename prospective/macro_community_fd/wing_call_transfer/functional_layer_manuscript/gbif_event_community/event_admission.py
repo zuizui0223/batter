@@ -61,7 +61,7 @@ def discover(out):
         enumeration["reason"]="registry budget"
     def candidate(k):
         try:
-            z=session();n=facet[k] if k in facet else int(get(z,"occurrence/search",{**p,"datasetKey":k})["count"])
+            z=session();n=facet[k] if k in facet else (0 if sum(facet.values())==f["count"] else int(get(z,"occurrence/search",{**p,"datasetKey":k})["count"]))
             if n==0 and k not in EXPLICIT:return {"key":k,"indexed_bats_in_period":n,"status":"INDEX_ZERO"}
             d=get(z,"dataset/"+k)
             ep=d.get("endpoints",[]) or get(z,"dataset/"+k+"/endpoint")
@@ -231,7 +231,7 @@ def audit_one(row,refs):
                     label=name or g or norm(o["family"]) or "unresolved bat"
                     # Do not split phonic groups or qualified identifications into species.
                     exact=norm(o["taxonRank"])=="species" and two in pos and not re.search(r"[/+|]|\b(?:cf|aff|complex|group|or|and|sensu lato)\b",name)
-                    if g and g!=tokens[0]:exact=False
+                    if g and (not tokens or g!=tokens[0]):exact=False
                     if o["specificEpithet"] and (len(tokens)<2 or norm(o["specificEpithet"])!=tokens[1]):exact=False
                     d["all"].add(two if exact else label)
                     if exact:d["mapped"].add(two);detected.add(two);c["positive_exact_rows"]+=1
