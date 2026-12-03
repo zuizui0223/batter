@@ -72,7 +72,7 @@ def audit(row,meta,refs):
             coords={(a.num(e["decimalLatitude"]),a.num(e["decimalLongitude"])) for e in events.values()}
             allow_event_site=prefix=="ee4df7bb" and len(events)==len(coords)==165 and all(None not in v for v in coords)
             r["documented_one_event_per_site"]=bool(allow_event_site)
-            r["effort_field_values"]=[{"value":k[0],"unit":k[1],"effort_text":k[2],"count":v} for k,v in sorted(Counter((e["sampleSizeValue"],e["sampleSizeUnit"],e["samplingEffort"][:120]) for e in events.values()).items())][:30]]
+            r["effort_field_values"]=[{"value":k[0],"unit":k[1],"effort_text":k[2],"count":v} for k,v in sorted(Counter((e["sampleSizeValue"],e["sampleSizeUnit"],e["samplingEffort"][:120]) for e in events.values()).items())[:30]]
             r["date_parse_census"]={}
             trans=Transformer.from_crs(4326,6933,always_xy=True)
             attr=Counter();sensitivity=Counter();groups=defaultdict(list);site_groups=defaultdict(set)
