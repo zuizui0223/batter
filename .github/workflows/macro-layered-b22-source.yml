@@ -1,0 +1,66 @@
+name: B22 public original source acquisition
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b22-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve bounded public source documents
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, urllib.error, json, pathlib, hashlib, re, concurrent.futures
+          from html.parser import HTMLParser
+          out=pathlib.Path("b22_public_source");out.mkdir(exist_ok=True)
+          urls=["https://scholarworks.calstate.edu/concern/theses/x633f342f","https://digitalcommons.humboldt.edu/etd/2067/","https://doi.org/10.3161/150811014X683264"]
+          def get(u):
+              rec={"url":u}
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Academic source verification (public research data)"}),timeout=12) as r:
+                      rec.update(http=r.status,final_url=r.geturl(),content_type=r.headers.get("Content-Type"))
+                      b=r.read(25*1024*1024+1)
+                      if len(b)>25*1024*1024:raise ValueError("size cap")
+                      rec.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),pdf=b.startswith(b"%PDF-"))
+                      return rec,b
+              except Exception as e:
+                  rec["error"]=str(e)[:250]
+                  if isinstance(e,urllib.error.HTTPError):rec["http"]=e.code
+                  return rec,b""
+          class Links(HTMLParser):
+              def __init__(self):super().__init__();self.urls=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=="meta" and a.get("name","").lower()=="citation_pdf_url":self.urls.append(a.get("content",""))
+                  if tag=="a" and re.search(r"download|\.pdf(?:\?|$)|viewcontent",a.get("href",""),re.I):self.urls.append(a["href"])
+          records=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:items=list(ex.map(get,urls))
+          more=[]
+          for i,(rec,b) in enumerate(items):
+              records.append(rec)
+              if rec.get("pdf"):(out/f"source_{i}.pdf").write_bytes(b);continue
+              if b:
+                  parser=Links();parser.feed(b.decode("utf8",errors="replace"))
+                  for link in parser.urls:
+                      u=urllib.parse.urljoin(rec["final_url"],link)
+                      host=urllib.parse.urlparse(u).hostname or ""
+                      if u.startswith("https://") and any(host==x or host.endswith("."+x) for x in ("calstate.edu","humboldt.edu","bioone.org")) and u not in more:more.append(u)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:extra=list(ex.map(get,more[:6]))
+          for i,(rec,b) in enumerate(extra):
+              records.append(rec)
+              if rec.get("pdf"):(out/f"linked_{i}.pdf").write_bytes(b)
+          (out/"receipt.json").write_text(json.dumps({"records":records,"pdfs":[p.name for p in out.glob("*.pdf")]},indent=2))
+          print((out/"receipt.json").read_text())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b22-public-source-check
+          path: b22_public_source/
+          retention-days: 30
+          if-no-files-found: error
