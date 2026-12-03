@@ -1,0 +1,62 @@
+{
+  "status": "CONDITIONAL_CAPTURE_DIAGNOSTIC_ONLY",
+  "primary_gate": false,
+  "source": "B4_INPUT_SUBSET.json dc712efcff589ce7687fbd4a21283566abea1541",
+  "source_rows": 72,
+  "source_rows_fnv32": "bd0e0c24",
+  "traits_tree_matched_rows": 72,
+  "traits_tree_matched_taxa": 24,
+  "support": [
+    {
+      "setting": "primary",
+      "forests": 10,
+      "panels": 11,
+      "rows": 67,
+      "taxa": 22,
+      "genera": 17,
+      "captures": 3700
+    },
+    {
+      "setting": "count10",
+      "forests": 5,
+      "panels": 6,
+      "rows": 32,
+      "taxa": 15,
+      "genera": 11,
+      "captures": 3151
+    },
+    {
+      "setting": "species5",
+      "forests": 5,
+      "panels": 5,
+      "rows": 47,
+      "taxa": 20,
+      "genera": 15,
+      "captures": 2622
+    },
+    {
+      "setting": "novel_genus",
+      "forests": 4,
+      "panels": 4,
+      "rows": 23,
+      "taxa": 12,
+      "genera": 10,
+      "captures": 601
+    }
+  ],
+  "audit_checks": 5616,
+  "max_error": 5.995204332975845e-15,
+  "source_limits": [
+    "B4 archived panels previously used for ordinal tests; external to B3 development, not fresh independent surveys.",
+    "Conditional intercept uses observed aggregate upper fraction.",
+    "Half-height and alternative ordered kernels hypothetical, not actual detector geometry; observed allocation is recorded captures not true height use.",
+    "Equal species weight, fixed trait space, no model retuning.",
+    "No PAVD transfer or full SDM validation possible."
+  ],
+  "posthoc_forest_rank_spearman": 0.24848484848484845,
+  "beta_mean_gain_vs_P0_range_all_24_scenarios": {
+    "min": 0.010454705202462,
+    "max": 0.0285594632976532
+  },
+  "correction": "First run used bitwise inversion on scalar bool in novel-genus selection. Replaced with logical not, reran unchanged protocol. Primary results identical; novel-genus cohort corrected to 4 forests, 12 taxa, 601 captures."
+}
