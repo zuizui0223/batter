@@ -1,0 +1,23 @@
+# FD22 — cross-method support and inventory-conditioned vertical FD
+
+Decision: `CROSS_METHOD_HEIGHT_ADMISSION_STOP_INVENTORY_SCENARIO_ONLY`. Frozen protocol commit `016157053bb0769eafac0a5a06aca66ad37cb7af`. Prior FD21 nulls and all previous calibration stops retained. No new height-model fit or atlas update.
+
+## Exact archived overlap
+FD21 pinned field_match.csv (332 rows) from original source, SHA256 `389494143fce36ccb1ac04952c544bcbacfea97f904aa744c38df70756d8a9d6`. Capture/acoustic both in BDFFP and Amana, but forest name is not co-registered station/time/height. At minimum total counts per method 1/5/10/20, exact matched species-forest rows 10/3/1/0, pairs 36/1/0/0. Pseudocount .5: 8/10 same direction after nominal effort offset, and 59.72% pair concordance (half ties, all pairs at Amana) at cutoff1. Cutoff5 one pair agrees; no valid pair at cutoff10/20. No inference that method explains difference: sample time, forest strata, detector characteristics and species-specific capture bias are not held constant. Strict gate fails.
+
+## New inventory data, not co-registered vertical observations
+GitHub Actions run 47274956360 artifact 15813400207, SHA256 `092b3ceaf4afe235d07749f06a03f44c3e41af99e5179238b5a6ec14e361d2ea`. Both original public article PDFs retrieved, SHA256 and CRC verified. Appel et al. DOI 10.3161/15081109ACC2021.23.2.017 Table 1 (printed pp503–504): 60 reported labels, 43 capture, 22 acoustic, five both. 454 captures and 15375 passes reconcile exactly; 50 exact-format binomial labels, 10 unresolved labels (includes two capture genus labels and eight acoustic unresolved labels), no taxonomic rescue. Exact-format does not mean taxonomically harmonized. Ducke uses ground nets, acoustic recording and netting have different hours/units. MacSwiney et al. DOI 10.1111/j.1365-2664.2008.01531.x Table 1 (printed p1367): 37 labels, 32 exact binomials, five phonic types. All 12 printed habitat margins and study-wide 26 capture/19 acoustic/37 union reconcile. Capture pools multiple capture methods. Both studies provide method-specific inventories, not joint height-specific records. Wordley et al. DOI 10.1002/ece3.3942 publisher PDF returned HTTP403; not admitted. Web screenshot attempts failed; original downloaded PDF pages rendered and visually inspected locally; independent Poppler layout extraction checked all 60 Appel rows and MacSwiney method cells. Original PDF files not redistributed in analysis package. Restricted source archive not accessed. No claim of independent new field calibration.
+
+## Composition-only projection
+Exact FD2 roster (245), 146 common F/A/T roster, original standardized source distances and all eight q scenarios. No geometry or trait fitting. Every inventory context fails I3 common-roster gate (acoustic <=2 exact taxa). All six inventory contexts qualify flight-only, three primary forest contexts. P3 reference beta/gamma:
+
+| Context | union | capture | acoustic |
+|---|---:|---:|---:|
+| Ducke | .079224 | .098708 | .201824 |
+| Yucatan CENFOR | .091612 | .141778 | .126744 |
+| Yucatan FOR | .091962 | .093194 | .189100 |
+
+Flight-only acoustic subset > union in all 18 primary context × six P3 scenarios (difference .021832–.146555). Capture difference ranges -.029677 to .055747. Every primary P3 reference observed fraction lies inside its same-size uniform subset central 95% range (all subsets exactly enumerated, not independent inferential tests). Two of three acoustic subsets have fraction > capture reference; don't infer a universal acoustic method effect. The union itself is an incomplete observed roster, not ecological truth. Results are conditional on fixed wing-trained q and selected trait-matched taxa, not observed vertical FD, proof of ecological bias, or actual error correction.
+
+## Reproduction and archive
+`OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python run_fd22.py /path/to/archives`, then `python audit_fd22.py /path/to/archives`. Python NumPy, pandas, SciPy, PyMuPDF, Poppler pdftotext. Six archive hashes enforced; source copies not in this ZIP. Production 4105 checks max 1.5543122344752192e-15; independent audit 4852 checks max 1.3322676295501878e-15; 144 FD rows and 384 exact-enumerated null summaries replayed. Total 8957 numerical checks, same-source computation not biological validation. Source evidence tables, result rows and code in local ZIP. Compact subset of outputs and scripts mirrored to GitHub, full derived tables local. No main merge. Next distinct priority: co-registered independent tracking/acoustic observations or actual detector-source calibration at same heights, rather than tuning on sparse capture/acoustic overlaps; retain uncalibrated atlas until support exists.
