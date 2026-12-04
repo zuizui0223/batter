@@ -83,7 +83,7 @@ def make_predictor(train,K,model,trait_columns=None,*,profile_column=None,profil
         V += .25 * slope * np.outer(u, u)
     L = cho_factor(V,lower=True)
     alpha = cho_solve(L,train.y)
-    def predict(te,interval=False,joint=False):
+    def predict(te,interval=False,joint=False,*,joint_forests=False):
         k = K[np.ix_(te.tip.to_numpy(),tip)]
         znew = (te.canopy.to_numpy()-25)/5 if use_canopy else np.zeros(len(te))
         cross = 9+1.5*k
@@ -104,17 +104,27 @@ def make_predictor(train,K,model,trait_columns=None,*,profile_column=None,profil
             cross += .25 * slope * np.outer(unew, u)
             prior += .25 * slope_diag * unew**2
         mean = cross@alpha
-        if joint:
-            # Species share the same new forest intercept; pair contrasts cancel it.
+        if joint or joint_forests:
             tips = te.tip.to_numpy()
-            if len(set(tips)) != len(tips) or np.ptp(znew) != 0 or (
-                profile_column is not None and np.ptp(unew) != 0
-            ) or (
-                "forest" in te and (te.forest.nunique() != 1 or te.forest.isin(train.forest).any())
-            ):
+            if joint_forests:
+                if "forest" not in te or te.forest.isna().any() or te.forest.isin(train.forest).any():
+                    raise ValueError("Joint forest predictions require named held-out forests")
+                if te.duplicated(["forest","tip"]).any():
+                    raise ValueError("Include each forest and species once in the joint prediction")
+                if use_canopy and te.groupby("forest").canopy.nunique(dropna=False).gt(1).any():
+                    raise ValueError("Canopy must be constant within each forest")
+                if profile_column is not None and te.groupby("forest")[profile_column].nunique(dropna=False).gt(1).any():
+                    raise ValueError("Vegetation must be constant within each forest")
+                forest_cov = np.equal.outer(te.forest.to_numpy(),te.forest.to_numpy()).astype(float)
+            elif len(set(tips)) != len(tips) or np.ptp(znew) != 0 or (
+                    profile_column is not None and np.ptp(unew) != 0
+                ) or ("forest" in te and (te.forest.nunique() != 1 or te.forest.isin(train.forest).any())):
                 raise ValueError("Joint predictions require distinct species in one new forest")
+            else:
+                forest_cov = 1.
             related = K[np.ix_(tips,tips)]
-            covariance = 10 + 1.5*related + .5*np.eye(len(tips))
+            # Each forest shares an intercept, each distinct species-forest row its own residual.
+            covariance = 9 + forest_cov + 1.5*related + .5*np.eye(len(tips))
             if use_canopy:
                 covariance += .25*(1+related)*np.outer(znew,znew)
             if use_traits:
