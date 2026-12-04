@@ -68,7 +68,7 @@ def make_predictor(train,K,model,trait_columns=None):
         V += .25*(traits@traits.T)*(1+np.outer(z,z))
     L = cho_factor(V,lower=True)
     alpha = cho_solve(L,train.y)
-    def predict(te,interval=False):
+    def predict(te,interval=False,joint=False):
         k = K[np.ix_(te.tip.to_numpy(),tip)]
         znew = (te.canopy.to_numpy()-25)/5 if use_canopy else np.zeros(len(te))
         cross = 9+1.5*k
@@ -81,6 +81,22 @@ def make_predictor(train,K,model,trait_columns=None):
             cross += .25*(tnew @ traits.T)*(1+np.outer(znew,z))
             prior += .25*(tnew**2).sum(axis=1)*(1+znew**2)
         mean = cross@alpha
+        if joint:
+            # Species share the same new forest intercept; pair contrasts cancel it.
+            tips = te.tip.to_numpy()
+            if len(set(tips)) != len(tips) or np.ptp(znew) != 0 or (
+                "forest" in te and (te.forest.nunique() != 1 or te.forest.isin(train.forest).any())
+            ):
+                raise ValueError("Joint predictions require distinct species in one new forest")
+            related = K[np.ix_(tips,tips)]
+            covariance = 10 + 1.5*related + .5*np.eye(len(tips))
+            if use_canopy:
+                covariance += .25*(1+related)*np.outer(znew,znew)
+            if use_traits:
+                covariance += .25*(tnew @ tnew.T)*(1+np.outer(znew,znew))
+            assert np.allclose(np.diag(covariance),prior)
+            covariance -= cross @ cho_solve(L,cross.T)
+            return mean, (covariance + covariance.T)/2
         if not interval:
             return mean
         variance = prior - np.sum(cross*cho_solve(L,cross.T).T,axis=1)
