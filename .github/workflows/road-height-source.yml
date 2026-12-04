@@ -1,0 +1,27 @@
+name: Independent road-referenced bat height source intake
+on:
+  push:
+    branches: [analysis/acoustic-sister-disparity-20261204]
+    paths: ['.github/workflows/road-height-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install spreadsheet schema reader
+        run: pip install openpyxl==3.1.5
+      - run: python prospective/macro_community_fd/road_height_source.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: road-height-source
+          path: road_height_source/
+          retention-days: 30
+          if-no-files-found: error
