@@ -10,11 +10,16 @@ pin_name=f"fd28-nulls-panel-{panel}.zip"
 PINS[pin_name]={1:"c640ccb4afb0caf349280219fb9784d8b135db6af117002dc9b1f8068a45211d",2:"ed9e41b1daefe05e0832e9df89dea040f2f4f8577c9fa235d534baf3e8b17e60"}[panel]
 with pin(pin_name) as z:
     oldclusters=pd.read_csv(io.BytesIO(member(z,"clusters.csv")))
-    old=arr(member(z,"draws.npz"))
+    # The archived pandas-derived region field has object dtype. Do not unpickle it.
+    # Region labels are independently recovered from the pinned FD27 sample/cell keys.
+    with np.load(io.BytesIO(member(z,"draws.npz")),allow_pickle=False) as nz:
+        required=["cell","scenarios","conditions","domains","fraction","modes","mobility"]
+        req(set(required)<=set(nz.files),"FD28 required arrays")
+        old={k:nz[k] for k in required}
 req(np.array_equal(oldclusters.species,cn[active]),"FD28 species keys")
 for name,lab in [("phylo_cluster",phy),("trait_cluster",trait),("joint_cluster",joint)]:
     req(np.array_equal(oldclusters[name],lab[active]),"FD28 cluster "+name)
-for k,vals in [("cell",f.cell.to_numpy()[picked]),("region",pr),("scenarios",sc),("conditions",conds),("domains",domains)]:
+for k,vals in [("cell",f.cell.to_numpy()[picked]),("scenarios",sc),("conditions",conds),("domains",domains)]:
     req(np.array_equal(old[k],vals),"FD28 archive axis "+k)
 req(old["fraction"].shape==(6,49,144,8,5,4),"FD28 draw shape")
 oq=old["fraction"][list(old["modes"]).index("Q")]
@@ -83,7 +88,7 @@ for i,k0 in enumerate(picked):
 req(np.array_equal(mov[0],mov[1]) and np.array_equal(mov[0],mov[2]) and np.array_equal(mov[0],mov[3]),"common dose exact match")
 req(np.array_equal(mov[4],mov[5]) and np.array_equal(mov[6],mov[7]),"capacity dose exact match")
 cp=pd.DataFrame(capacity_rows);cp.to_csv(OUT/"capacity.csv",index=False)
-np.savez_compressed(OUT/"swaps.npz",modes=np.array(modes),cell=f.cell.to_numpy()[picked],region=pr,scenarios=np.array(sc),conditions=np.array(conds),domains=np.array(domains),fraction=X,moved=mov,q_tv=tv,distances=dist)
+np.savez_compressed(OUT/"swaps.npz",modes=np.array(modes),cell=f.cell.to_numpy()[picked],region=np.asarray(pr,dtype=str),scenarios=np.array(sc),conditions=np.array(conds),domains=np.array(domains),fraction=X,moved=mov,q_tv=tv,distances=dist)
 # Include original unrestricted full Q solely as reference for the same cells.
 allm=modes+["Q_full"]
 Xall=np.concatenate([X,oq[None]],axis=0)

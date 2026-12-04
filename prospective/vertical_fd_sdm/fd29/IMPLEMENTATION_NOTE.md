@@ -1,2 +1,4 @@
 # Pre-outcome implementation correction
 FD28 initialization executes in FD29's globals and overwrites `src` with the FD26 path. Resolve FD28 summary-kernel source explicitly rather than using the overwritten variable. No change to frozen hypotheses, inputs, swap design, seed, thresholds, outputs or scoring. This correction is made before any FD29 results were inspected.
+
+The first workflow stopped before any null outputs: FD28 stored a pandas-derived object-dtype region array. Read only the required non-object arrays with allow_pickle=False. Validate the exact ordered cell IDs against the pinned FD27 panel and recover region labels from the verified FD27 cell table; FD28 generated region labels from those same IDs. The pinned archive hash and all other required axes remain checked. Store new region labels as plain Unicode strings. No hypothesis or scoring change; no failed run is interpreted as a biological result.
