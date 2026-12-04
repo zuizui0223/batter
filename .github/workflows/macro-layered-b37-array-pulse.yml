@@ -1,0 +1,31 @@
+name: B37 array pulse interval
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b37-array-pulse.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: b34-onboard-source
+          path: recovered
+          run-id: 47263881800
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy openpyxl
+      - run: python prospective/macro_layered_sdm/stage_b37_array_pulse.py recovered b37
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b37-array-pulse
+          path: b37/
+          retention-days: 30
