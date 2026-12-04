@@ -49,7 +49,7 @@ def sites(transform, height, frac):
     return coords.dropna()
 
 
-def make_predictor(train,K,model,trait_columns=None):
+def make_predictor(train,K,model,trait_columns=None,*,profile_column=None,profile_traits=False):
     use_canopy = model not in {"BM", "traits"}
     use_traits = model in {"canopy_traits", "traits"}
     columns = TRAITS if trait_columns is None else list(trait_columns)
@@ -66,6 +66,20 @@ def make_predictor(train,K,model,trait_columns=None):
         mu,sd = trait_table.mean().to_numpy(),trait_table.std(ddof=0).replace(0,1.).to_numpy()
         traits = (train[columns].to_numpy()-mu)/sd
         V += .25*(traits@traits.T)*(1+np.outer(z,z))
+    if profile_traits and (profile_column is None or not use_traits):
+        raise ValueError("Profile by trait effects require a profile and measured traits")
+    if profile_column is not None:
+        if (train.groupby("forest")[profile_column].nunique(dropna=False) != 1).any():
+            raise ValueError("The vegetation profile must be shared within each forest")
+        sites = train.drop_duplicates("forest")[profile_column].to_numpy()
+        center, scale = np.mean(sites), np.std(sites)
+        if not np.isfinite(scale) or scale <= 0:
+            raise ValueError("Training forests need nonconstant finite vegetation profiles")
+        u = (train[profile_column].to_numpy() - center) / scale
+        slope = 1 + q
+        if profile_traits:
+            slope = slope + traits @ traits.T
+        V += .25 * slope * np.outer(u, u)
     L = cho_factor(V,lower=True)
     alpha = cho_solve(L,train.y)
     def predict(te,interval=False,joint=False):
@@ -80,11 +94,21 @@ def make_predictor(train,K,model,trait_columns=None):
             tnew = (te[columns].to_numpy()-mu)/sd
             cross += .25*(tnew @ traits.T)*(1+np.outer(znew,z))
             prior += .25*(tnew**2).sum(axis=1)*(1+znew**2)
+        if profile_column is not None:
+            unew = (te[profile_column].to_numpy() - center) / scale
+            slope, slope_diag = 1 + k, 2.
+            if profile_traits:
+                slope = slope + tnew @ traits.T
+                slope_diag = slope_diag + (tnew**2).sum(axis=1)
+            cross += .25 * slope * np.outer(unew, u)
+            prior += .25 * slope_diag * unew**2
         mean = cross@alpha
         if joint:
             # Species share the same new forest intercept; pair contrasts cancel it.
             tips = te.tip.to_numpy()
             if len(set(tips)) != len(tips) or np.ptp(znew) != 0 or (
+                profile_column is not None and np.ptp(unew) != 0
+            ) or (
                 "forest" in te and (te.forest.nunique() != 1 or te.forest.isin(train.forest).any())
             ):
                 raise ValueError("Joint predictions require distinct species in one new forest")
@@ -94,6 +118,11 @@ def make_predictor(train,K,model,trait_columns=None):
                 covariance += .25*(1+related)*np.outer(znew,znew)
             if use_traits:
                 covariance += .25*(tnew @ tnew.T)*(1+np.outer(znew,znew))
+            if profile_column is not None:
+                slope = 1 + related
+                if profile_traits:
+                    slope = slope + tnew @ tnew.T
+                covariance += .25 * slope * np.outer(unew, unew)
             assert np.allclose(np.diag(covariance),prior)
             covariance -= cross @ cho_solve(L,cross.T)
             return mean, (covariance + covariance.T)/2
