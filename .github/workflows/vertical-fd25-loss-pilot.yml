@@ -1,0 +1,41 @@
+name: FD25A Landsat loss and GEDI pilot
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd25-loss-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    strategy:
+      fail-fast: false
+      matrix:
+        region: [South_America, Africa, East_Asia]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 requests==2.32.5 rasterio==1.4.3 pyproj==3.7.1
+      - name: Run frozen independent pilot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15816194824/zip > annual.zip
+          python -u prospective/vertical_fd_sdm/fd25/run_fd25a.py ${{ matrix.region }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd25a-${{ matrix.region }}
+          path: |
+            fd25_out/receipt.json
+            fd25_out/native_primary.csv
+            fd25_out/summary.csv
+            fd25_out/pairs.csv
+            fd25_out/samples.npz
+          retention-days: 90
