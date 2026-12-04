@@ -10,8 +10,8 @@ OUT = Path(__file__).resolve().parent
 BASE = ["all_files", "own", "others", "elapsed"]
 
 
-def matrix(frame, exposure):
-    columns = BASE + [exposure]
+def matrix(frame, exposure, controls=None):
+    columns = (BASE if controls is None else controls) + [exposure]
     x = frame[columns].to_numpy(float, copy=True)
     for j, column in enumerate(columns):
         if column != "elapsed":
@@ -47,12 +47,12 @@ def fit(x, y, w, absolute=False):
 
 
 class Matched:
-    def __init__(self, frame, exposure):
+    def __init__(self, frame, exposure, controls=None):
         differences, sets = [], []
         for (_, species), d in frame.groupby(["block", "species"], sort=False):
             if d.buzz.nunique() != 2:
                 continue
-            x = matrix(d, exposure)
+            x = matrix(d, exposure, controls)
             pos = d.buzz.to_numpy() == 1
             diff = (x[pos, None, :] - x[None, ~pos, :]).reshape(-1, x.shape[1])
             differences.append(diff)
