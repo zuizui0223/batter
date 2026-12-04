@@ -17,12 +17,16 @@ def save(o):
 def sha(b):return hashlib.sha256(b).hexdigest()
 def load(o):
     with urllib.request.urlopen(urllib.request.Request(URL,headers={"User-Agent":"Academic public data verification"}),timeout=45) as r:
-        b=r.read(2*1024**2+1);assert len(b)<=2*1024**2 and sha(b)==ZIP
+        b=r.read(2*1024**2+1);assert len(b)<=2*1024**2
+    actual=sha(b)
+    o["archive_retrieval"]={"bytes":len(b),"sha256":actual,"initial_sha256":ZIP,"outer_exact":actual==ZIP}
     with zipfile.ZipFile(io.BytesIO(b)) as z:
-        assert z.testzip() is None and set(z.namelist())==set(FILES)
+        assert len(z.namelist())==len(FILES) and set(z.namelist())==set(FILES)
+        assert sum(x.file_size for x in z.infolist())<=2*1024**2
+        assert z.testzip() is None
         d={k:z.read(k) for k in FILES}
     assert {k:sha(v) for k,v in d.items()}==FILES
-    o["source"]={"version":242522,"zip_bytes":len(b),"zip_sha256":ZIP,"members":FILES}
+    o["source"]={"version":242522,"zip_bytes":len(b),"zip_sha256":actual,"initial_zip_sha256":ZIP,"all_member_hashes_verified":True,"members":FILES}
     w=openpyxl.load_workbook(io.BytesIO(d["Microphone-array_data.xlsx"]),read_only=True,data_only=True)
     assert len(w.sheetnames)==38
     rows=[];nom=0
