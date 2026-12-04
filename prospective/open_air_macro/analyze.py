@@ -41,7 +41,7 @@ def save(frame,name):
     frame.to_csv(HERE/name,index=False,float_format="%.10g",lineterminator="\n")
 
 
-def inputs(cache):
+def guild_table(cache):
     cache.mkdir(parents=True,exist_ok=True)
     path = cache/"jung_guilds_12702617.docx"
     if not path.exists():
@@ -55,12 +55,17 @@ def inputs(cache):
     with ZipFile(BytesIO(raw)) as z:
         table = ET.fromstring(z.read("word/document.xml")).find(".//w:tbl",ns)
     rows = [["".join(t.text or "" for t in cell.findall(".//w:t",ns)).strip()
-             for cell in tr.findall("w:tc",ns)[:4]] for tr in table.findall("w:tr",ns)]
-    assert rows[0]==["Genus","species","Dataset","Guild"]
+             for cell in tr.findall("w:tc",ns)] for tr in table.findall("w:tr",ns)]
+    assert rows[0][:4]==["Genus","species","Dataset","Guild"]
     g=pd.DataFrame(rows[1:],columns=rows[0])
     g["family"]=g.Genus.where(g.Genus.str.fullmatch("[A-Z]+IDAE")).ffill().str.lower()
     g=g[g.Genus.str.fullmatch("[A-Z][a-z]+")&g.species.str.fullmatch("[a-z][a-z-]+")].copy()
     g["name"]=(g.Genus+"_"+g.species).str.lower()
+    return g
+
+
+def inputs(cache):
+    g=guild_table(cache)
     assert g.groupby("name").Guild.nunique().max()==1
     guilds=g.drop_duplicates("name").set_index("name").Guild
     families=g.drop_duplicates("name").set_index("name").family

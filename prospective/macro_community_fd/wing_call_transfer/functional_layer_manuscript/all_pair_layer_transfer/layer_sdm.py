@@ -49,32 +49,35 @@ def sites(transform, height, frac):
     return coords.dropna()
 
 
-def make_predictor(train,K,model):
+def make_predictor(train,K,model,trait_columns=None):
+    use_canopy = model not in {"BM", "traits"}
+    use_traits = model in {"canopy_traits", "traits"}
+    columns = TRAITS if trait_columns is None else list(trait_columns)
     tip = train.tip.to_numpy()
     q = K[np.ix_(tip,tip)]
-    z = (train.canopy.to_numpy()-25)/5
+    z = (train.canopy.to_numpy()-25)/5 if use_canopy else np.zeros(len(train))
     forest = train.forest.to_numpy()
     same = forest[:,None]==forest
     V = 9 + 1.5*q + same.astype(float) + .5*(same & (tip[:,None]==tip)) + np.diag(train.v)
-    if model != "BM":
+    if use_canopy:
         V += .25*(1+q)*np.outer(z,z)
-    if model == "canopy_traits":
-        trait_table = train.drop_duplicates("species")[TRAITS]
+    if use_traits:
+        trait_table = train.drop_duplicates("species")[columns]
         mu,sd = trait_table.mean().to_numpy(),trait_table.std(ddof=0).replace(0,1.).to_numpy()
-        traits = (train[TRAITS].to_numpy()-mu)/sd
+        traits = (train[columns].to_numpy()-mu)/sd
         V += .25*(traits@traits.T)*(1+np.outer(z,z))
     L = cho_factor(V,lower=True)
     alpha = cho_solve(L,train.y)
     def predict(te,interval=False):
         k = K[np.ix_(te.tip.to_numpy(),tip)]
-        znew = (te.canopy.to_numpy()-25)/5
+        znew = (te.canopy.to_numpy()-25)/5 if use_canopy else np.zeros(len(te))
         cross = 9+1.5*k
         prior = np.full(len(te),9+1.5+1+.5)
-        if model!="BM":
+        if use_canopy:
             cross += .25*(1+k)*np.outer(znew,z)
             prior += .5*znew**2
-        if model=="canopy_traits":
-            tnew = (te[TRAITS].to_numpy()-mu)/sd
+        if use_traits:
+            tnew = (te[columns].to_numpy()-mu)/sd
             cross += .25*(tnew @ traits.T)*(1+np.outer(znew,z))
             prior += .25*(tnew**2).sum(axis=1)*(1+znew**2)
         mean = cross@alpha
