@@ -117,7 +117,7 @@ support=[];diagnostics=[]
 for r in ["ALL"]+regions:
     take=np.ones(len(pr),bool) if r=="ALL" else pr==r
     sub=cp.loc[take]
-    support.append(dict(region=r,n=len(sub),active_P=int((sub.P>0).sum()),active_T=int((sub.T>0).sum()),active_PT=int((sub.PT>0).sum()),diet=int(good[take].all(1).sum()),mean_n=float(sub.n.mean()),mean_k=float(sub.PT.mean())))
+    support.append(dict(region=r,n=len(sub),active_P=int((sub.P>0).sum()),active_T=int((sub["T"]>0).sum()),active_PT=int((sub.PT>0).sum()),diet=int(good[take].all(1).sum()),mean_n=float(sub.n.mean()),mean_k=float(sub.PT.mean())))
     for j,mode in enumerate(modes):
         vv=mov[j][:,take]
         for s in p3:
