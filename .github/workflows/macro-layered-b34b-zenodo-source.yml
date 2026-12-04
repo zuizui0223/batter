@@ -1,0 +1,86 @@
+name: B34B Zenodo exact replica recovery
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b34b-zenodo-source.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,urllib.error,concurrent.futures,pathlib,json,hashlib,zipfile,io,subprocess,shutil,xml.etree.ElementTree as ET,re
+          out=pathlib.Path("b34b");out.mkdir()
+          expected={"3D_Tracks.7z":(76056,"0b9cfd8b5959ea8de2bbe932889c9b7a"),"AudioDetections.7z":(12618,"a5d6ae049208469da6beab9351562043"),"AudioVideoData.xlsx":(25717,"f29d34ffe0f29ba259a6acbf4f9fa6ef"),"MatlabCode.7z":(50595,"e454c8d7afb22553b0708ef0207a3339"),"README.txt":(1290,"e8fac52193799a42b754ea819ccfee96"),"Scenes.7z":(474555,"473beb5d35ab75f654346d9b5025306f")}
+          receipt={}
+          def get(k,u):
+              r={"url":u};receipt[k]=r
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Academic public data verification","Accept":"*/*"}),timeout=20) as f:
+                      r["http"]=f.status
+                      b=f.read(5*1024*1024+1)
+                      if len(b)>5*1024*1024:raise ValueError("size cap")
+                      r.update(bytes=len(b),md5=hashlib.md5(b).hexdigest(),sha256=hashlib.sha256(b).hexdigest())
+                      (out/k).write_bytes(b)
+                      return b
+              except Exception as e:
+                  r["error"]=str(e)
+                  if isinstance(e,urllib.error.HTTPError):r["http"]=e.code
+                  return b""
+          meta=get("record.json","https://zenodo.org/api/records/5012937")
+          j=json.loads(meta)
+          assert j.get("doi")=="10.5061/dryad.pc1q122"
+          def retrieve(f):
+              k=f["key"]
+              if k not in expected:return
+              b=get(k,f["links"]["self"])
+              if b:
+                  receipt[k]["dryad_exact"]= (len(b),hashlib.md5(b).hexdigest())==expected[k]
+                  assert receipt[k]["dryad_exact"],k
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:list(ex.map(retrieve,j.get("files",[])))
+          if all(receipt.get(k,{}).get("dryad_exact") for k in expected):
+              print("ALL_SIX_EXACT")
+              print("README", (out/"README.txt").read_text(errors="replace"))
+              exe=shutil.which("7z") or shutil.which("7zz")
+              for k in expected:
+                  if k.endswith(".7z") and exe:
+                      p=out/k
+                      t=subprocess.run([exe,"t",str(p)],capture_output=True,text=True)
+                      receipt[k]["archive_test"]=t.returncode
+                      assert t.returncode==0
+                      d=out/k[:-3];d.mkdir()
+                      subprocess.run([exe,"x","-y","-o"+str(d),str(p)],check=True,stdout=subprocess.DEVNULL)
+                      files=[str(x.relative_to(d)) for x in d.rglob("*") if x.is_file()]
+                      print("ARCHIVE_MEMBERS",k,len(files),json.dumps(files[:120]))
+              ns={"m":"http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+              with zipfile.ZipFile(out/"AudioVideoData.xlsx") as z:
+                  assert z.testzip() is None
+                  ss=[]
+                  if "xl/sharedStrings.xml" in z.namelist():ss=["".join(x.itertext()) for x in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si",ns)]
+                  print("WORKBOOK",z.read("xl/workbook.xml").decode()[:6000])
+                  for name in z.namelist():
+                      if not re.fullmatch(r"xl/worksheets/sheet\d+\.xml",name):continue
+                      rows=[]
+                      for row in ET.fromstring(z.read(name)).findall(".//m:row",ns):
+                          rr={}
+                          for c in row.findall("m:c",ns):
+                              val=c.find("m:v",ns)
+                              if val is not None:rr[c.get("r")]=ss[int(val.text)] if c.get("t")=="s" else val.text
+                              elif c.get("t")=="inlineStr":rr[c.get("r")]="".join(c.find("m:is",ns).itertext())
+                          rows.append(rr)
+                      print("WORKBOOK_ROWS",name,len(rows),json.dumps(rows[:12]),"LAST",json.dumps(rows[-3:]))
+                      (out/(name.split("/")[-1]+".json")).write_text(json.dumps(rows))
+              for p in out.glob("MatlabCode/**/*.m"):
+                  if re.search(r"match|detect|audio|main|process|analys",p.name,re.I):
+                      print("CODE",p.name,p.read_text(errors="replace")[:4000])
+          print("B34B_RECEIPT",json.dumps(receipt));(out/"receipt.json").write_text(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b34b-exact-source
+          path: b34b/
+          retention-days: 30
