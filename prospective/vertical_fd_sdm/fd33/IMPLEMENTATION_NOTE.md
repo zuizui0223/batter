@@ -1,0 +1,1 @@
+Initial run 47420340971 replayed 560 archived values and completed pair/triplet/graph calculations, then failed JSON serialization because pandas groupby keys were NumPy int64. Cast group keys and serialize NumPy scalars explicitly. No change in cohort, model, statistic, threshold, or decision rule; deterministic rerun.

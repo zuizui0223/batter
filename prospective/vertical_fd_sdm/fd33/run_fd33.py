@@ -199,11 +199,11 @@ support=[]
 for key,p0 in PS.groupby(["cohort","cut","min_species"]):
     pp=p0[p0.admitted]
     ee=pp[["forest1","forest2"]].drop_duplicates()
-    support.append(dict(zip(["cohort","cut","min_species"],key))|dict(candidate_condition_pairs=len(p0),eligible_condition_pairs=len(pp),edges=len(ee),forests=len(set(ee.forest1)|set(ee.forest2)),roster_min=int(pp.n.min()) if len(pp) else None,roster_max=int(pp.n.max()) if len(pp) else None))
+    support.append(dict(zip(["cohort","cut","min_species"],[str(key[0]),int(key[1]),int(key[2])]))|dict(candidate_condition_pairs=len(p0),eligible_condition_pairs=len(pp),edges=len(ee),forests=len(set(ee.forest1)|set(ee.forest2)),roster_min=int(pp.n.min()) if len(pp) else None,roster_max=int(pp.n.max()) if len(pp) else None))
 trip_s=[]
 if len(TR):
     for key,z0 in TR.groupby(["cohort","kind","grain"]):
         x=z0.rho.dropna()
         trip_s.append(dict(zip(["cohort","kind","grain"],key))|dict(triplets=len(z0),defined=len(x),positive=int((x>0).sum()),min_rho=float(x.min()) if len(x) else None,max_rho=float(x.max()) if len(x) else None,mean_rho=float(x.mean()) if len(x) else None,max_forests=int(z0.n_forests.max())))
 receipt=dict(status="COMPLETE_SHARED_ROSTER_DIAGNOSTIC",source_hashes=PINS,forests=forests,replay_values=replay,checks=checks,max_numeric_error=err,condition_rows=len(R),graph_rows=len(S),gate=gate,support=support,primary=clean(primary),alignment_sensitivity=clean(S.query("target=='d_LA_minus_LF' and predictor=='relative_center'")),triplet_summary=trip_s,limits="Retrospective shared-roster pair contrasts; overlapping edges, no independent study, local vegetation or species-specific detection calibration. Conditional equal-species observed record alignment, not actual ecological FD response.")
-(O/"result.json").write_text(json.dumps(receipt,indent=2,allow_nan=False)+"\n");print("FD33_RESULT "+json.dumps(receipt,allow_nan=False),flush=True)
+(O/"result.json").write_text(json.dumps(receipt,indent=2,allow_nan=False,default=lambda v:v.item() if isinstance(v,np.generic) else str(v))+"\n");print("FD33_RESULT "+json.dumps(receipt,allow_nan=False,default=lambda v:v.item() if isinstance(v,np.generic) else str(v)),flush=True)
