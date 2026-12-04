@@ -1,0 +1,71 @@
+name: B45B original source census
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b45b-original-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,urllib.error,urllib.parse,hashlib,io,csv,json,pathlib,re,concurrent.futures,collections
+          out=pathlib.Path("b45b");out.mkdir();receipt={}
+          def get(k,u,limit=10*1024*1024):
+              r={"url":u};receipt[k]=r
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Academic public data retrieval","Accept":"*/*"}),timeout=20) as f:
+                      r.update(http=f.status,type=f.headers.get("Content-Type"),final_url=f.geturl().split("?")[0]);b=f.read(limit+1)
+                      if len(b)>limit:raise ValueError("byte cap")
+                      r.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest());(out/k).write_bytes(b);return b
+              except Exception as e:
+                  r["error"]=str(e)
+                  if isinstance(e,urllib.error.HTTPError):r["http"]=e.code
+                  return b""
+          def drone():
+              base="https://reposit.haw-hamburg.de"
+              b=get("bat_activity_transects_EN.txt",base+"/bitstream/20.500.12738/19247.2/3/bat_activity_transects_EN.txt")
+              s=get("analysis.R",base+"/bitstream/20.500.12738/19247.2/4/analysis.R",1024*1024)
+              if s:print("DRONE_R",s.decode(errors="replace")[:26000])
+              if not b:return
+              t=b.decode("utf-8-sig");assert not t.lstrip().startswith("<")
+              dia=csv.Sniffer().sniff(t[:16384],delimiters="\t,;")
+              rd=csv.DictReader(io.StringIO(t),dialect=dia);rows=list(rd);assert rows and all(None not in x for x in rows)
+              fields=rd.fieldnames;rec={"header":fields,"rows":len(rows),"first":rows[:3],"last":rows[-1:],"columns":{}}
+              for f in fields:
+                  c=collections.Counter(r[f] for r in rows)
+                  rec["columns"][f]={"unique":len(c),"top":c.most_common(12),"empty":c.get("",0)}
+              receipt["drone_schema"]=rec;print("DRONE_SCHEMA",json.dumps(rec,ensure_ascii=False)[:35000])
+          def vora():
+              b=get("vora_community.json","https://zenodo.org/api/communities/vora")
+              if not b:return
+              j=json.loads(b);url=j.get("links",{}).get("records")
+              if not url:url="https://zenodo.org/api/communities/"+str(j["id"])+"/records"
+              u=url+("&" if "?" in url else "?")+"size=20"
+              b=get("vora_records.json",u)
+              if not b:return
+              d=json.loads(b);h=d.get("hits",{}).get("hits",[])
+              rec=[{"id":a.get("id"),"doi":a.get("doi"),"title":a.get("metadata",{}).get("title"),"description":str(a.get("metadata",{}).get("description",""))[:1800],"files":[{"key":f.get("key"),"size":f.get("size"),"checksum":f.get("checksum"),"links":f.get("links")} for f in a.get("files",[])]} for a in h]
+              receipt["vora_records_census"]={"total":d.get("hits",{}).get("total"),"hits":rec,"next":d.get("links",{}).get("next")}
+              print("VORA_RECORDS",json.dumps(receipt["vora_records_census"],ensure_ascii=False)[:24000])
+          def italy():
+              b=get("italy_article.html","https://www.sciencedirect.com/science/article/pii/S0378112726008807",4*1024*1024)
+              if b:
+                  s=b.decode(errors="replace");a=sorted(set(re.findall(r'https?[^"\s<>\\]+(?:mmc[0-9]+|supplementary)[^"\s<>\\]*',s,re.I)))
+                  receipt["italy_links"]=a[:30];print("ITALY_LINKS",json.dumps(a[:30]))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+              for f in [ex.submit(drone),ex.submit(vora),ex.submit(italy)]:
+                  try:f.result()
+                  except Exception as e:receipt["exception_"+str(len(receipt))]=str(e)
+          (out/"receipt.json").write_text(json.dumps(receipt,indent=2,ensure_ascii=False))
+          print("B45B_RECEIPT",json.dumps({k:v for k,v in receipt.items() if k not in {"drone_schema","vora_records_census"}},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b45b-original-source
+          path: b45b/
+          retention-days: 30
