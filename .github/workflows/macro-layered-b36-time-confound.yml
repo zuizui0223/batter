@@ -1,0 +1,31 @@
+name: B36 time confounding
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b36-time-confound.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: b35-onboard-analysis
+          path: recovered
+          run-id: 47274248919
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - run: python prospective/macro_layered_sdm/stage_b36_time_confound.py recovered b36 prospective/macro_layered_sdm/STAGE_B35_ONBOARD_PULSE_RESULT.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b36-time-confound
+          path: b36/
+          retention-days: 30
