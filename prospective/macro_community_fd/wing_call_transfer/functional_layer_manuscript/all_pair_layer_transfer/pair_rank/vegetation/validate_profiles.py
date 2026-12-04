@@ -39,7 +39,7 @@ def matched(field, cutoff, column, trait_roster):
     return sample(panel, cutoff).assign(vegetation=lambda f: f[column])
 
 
-def evaluate(panel, kernel, scenario, trait_roster, models=None):
+def evaluate(panel, kernel, scenario, trait_roster, models=None, trait_columns=None, excluded_genus=None):
     if models is None:
         models = ["BM","profile_BM","canopy_BM","canopy_profile_BM"]
         if trait_roster:
@@ -52,12 +52,21 @@ def evaluate(panel, kernel, scenario, trait_roster, models=None):
             excluded = {forest} if split == "one_forest" else EXTERNAL
             train = panel[~panel.forest.isin(excluded)]
             test = panel[panel.forest == forest]
+            if excluded_genus is not None:
+                test = test[test.species.str.split("_").str[0] == excluded_genus]
+                test = test[test.groupby("condition").species.transform("size")>=2]
+                if test.empty:
+                    continue
             ref = reference_orders(train)
+            if excluded_genus is not None:
+                train = train[train.species.str.split("_").str[0] != excluded_genus]
+                train = train[train.groupby(["forest","condition"]).species.transform("size")>=2]
+                assert train.forest.nunique()>=2 and set(train.species).isdisjoint(test.species)
             in_range = train.vegetation.min() <= test.vegetation.iat[0] <= train.vegetation.max()
             fits = {}
             for model in models:
                 base, use_profile, interact = MODELS[model]
-                fits[model] = make_predictor(train, kernel, base,
+                fits[model] = make_predictor(train, kernel, base, trait_columns=trait_columns,
                                              profile_column="vegetation" if use_profile else None,
                                              profile_traits=interact)
             for condition,g in test.groupby("condition"):
