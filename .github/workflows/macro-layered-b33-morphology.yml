@@ -1,0 +1,75 @@
+name: B33 morphology table source gate
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b33-morphology.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,urllib.error,json,pathlib,hashlib,collections,re
+          out=pathlib.Path("b33_morphology");out.mkdir()
+          rec={};inventory=[];matches=[]
+          def get(key,url,cap=5*1024*1024):
+              r={"url":url};rec[key]=r
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Academic public data verification"}),timeout=12) as f:
+                      r.update(http=f.status,type=f.headers.get("Content-Type"))
+                      b=f.read(cap+1)
+                      if len(b)>cap:raise ValueError("size cap")
+                      r.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),md5=hashlib.md5(b).hexdigest())
+                      return b
+              except Exception as e:
+                  r["error"]=str(e)
+                  if isinstance(e,urllib.error.HTTPError):r["http"]=e.code
+                  return b""
+          def obj(b):
+              try:return json.loads(b)
+              except:return {}
+          def link(x):return (x.get("href") or x.get("url")) if isinstance(x,dict) else x
+          for node in ["znvry","rqyh8"]:
+              queue=collections.deque();seen=set()
+              for typ in ["registrations","nodes"]:
+                  k=node+"_"+typ
+                  b=get(k,"https://api.osf.io/v2/"+typ+"/"+node+"/")
+                  if not b:continue
+                  (out/(k+".json")).write_bytes(b)
+                  d=obj(b).get("data",{})
+                  u=link(d.get("relationships",{}).get("files",{}).get("links",{}).get("related"))
+                  if u:queue.append(u)
+              while queue and len(seen)<40:
+                  u=queue.popleft()
+                  if u in seen:continue
+                  seen.add(u);key=node+"_list_"+str(len(seen));b=get(key,u)
+                  if not b:continue
+                  (out/(key+".json")).write_bytes(b)
+                  j=obj(b)
+                  for f in j.get("data",[]):
+                      a=f.get("attributes",{});name=a.get("name","");kind=a.get("kind");path=a.get("materialized_path")
+                      dl=link(f.get("links",{}).get("download"));rel=link(f.get("relationships",{}).get("files",{}).get("links",{}).get("related"))
+                      x={"node":node,"name":name,"path":path,"kind":kind,"size":a.get("size"),"download":dl,"hashes":a.get("extra",{}).get("hashes")}
+                      inventory.append(x)
+                      if rel and not re.search(r"bat images|sound transmission recordings|rig design|thermal detections$",name,re.I):queue.append(rel)
+                      if kind=="file" and dl and re.search(r"thermal.*detect.*\.(csv|tsv|xlsx)$|bio.?sounds tags\.csv$",name,re.I) and (x["size"] or 0)<5*1024*1024:
+                          k=node+"_"+name.replace(" ","_");data=get(k,dl)
+                          if data:
+                              (out/k).write_bytes(data)
+                              x=dict(x,file=k,sha256=hashlib.sha256(data).hexdigest())
+                              x["sha256_match"]=x["sha256"]==(x["hashes"] or {}).get("sha256")
+                              matches.append(x)
+                  nxt=link(j.get("links",{}).get("next"))
+                  if nxt:queue.append(nxt)
+          result={"inventory":inventory,"matches":matches,"receipt":rec}
+          (out/"receipt.json").write_text(json.dumps(result,indent=2))
+          print("MORPHOLOGY_RECEIPT",json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b33-morphology-source
+          path: b33_morphology/
