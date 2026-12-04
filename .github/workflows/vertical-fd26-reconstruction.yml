@@ -1,0 +1,49 @@
+name: FD26 source reconstruction and continuous gradient
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd26-reconstruction.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconstruction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 rasterio==1.4.3 pyproj==3.7.1
+          python -m py_compile prospective/vertical_fd_sdm/fd26/run_fd26.py
+      - name: Download pinned sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p fd26_inputs
+          while read -r id filename; do
+            gh api repos/zuizui0223/batter/actions/artifacts/$id/zip > "fd26_inputs/$filename"
+          done <<'EOF'
+          15743585403 b9-native-range-support.zip
+          15686265288 v95b-absolute-height-profile-cube.zip
+          15069663941 crane-physical-lsa-crosswalk.zip
+          15738118665 b8-pinned-phylacine.zip
+          15310012081 global-acoustic-traits-329.zip
+          15786941482 fd12-elton-pinned.zip
+          15816194824 fd24-annual-gedi-native.zip
+          15826725528 fd25c-geometry.zip
+          EOF
+      - run: python -u prospective/vertical_fd_sdm/fd26/run_fd26.py fd26_inputs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd26-reconstructed-metrics
+          path: fd26_out/
+          if-no-files-found: warn
+          retention-days: 90
