@@ -35,7 +35,26 @@ jobs:
               if isinstance(x,dict):return x.get("href") or x.get("url")
               return x
           def walk(node):
-              queue=collections.deque(["https://api.osf.io/v2/nodes/"+node+"/files/"]);seen=set();n=0
+              queue=collections.deque();seen=set();n=0
+              for typ in ("registrations","nodes"):
+                  u="https://api.osf.io/v2/"+typ+"/"+node+"/"
+                  key=node+"_"+typ+"_meta"
+                  b=get(key,u)
+                  if b:
+                      (out/(key+".json")).write_bytes(b)
+                      j=obj(b).get("data",{})
+                      if isinstance(j,dict):
+                          rel=j.get("relationships",{})
+                          l=link(rel.get("files",{}).get("links",{}).get("related"))
+                          if l:queue.append(l)
+                          else:queue.append(u+"files/")
+              key=node+"_datacite"
+              b=get(key,"https://api.datacite.org/dois/10.17605/OSF.IO/"+node.upper())
+              if b:
+                  (out/(key+".json")).write_bytes(b)
+                  a=obj(b).get("data",{}).get("attributes",{})
+                  print("DATACITE",node,json.dumps({k:a.get(k) for k in ("url","titles","types","relatedIdentifiers","rightsList")}))
+
               while queue and len(seen)<100 and n<1000:
                   u=queue.popleft()
                   if not u or u in seen:continue
