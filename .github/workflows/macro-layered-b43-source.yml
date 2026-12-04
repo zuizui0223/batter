@@ -1,0 +1,36 @@
+name: B43 environment schema
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b43-source.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15572586141/zip > environment.zip
+          python - <<'PY'
+          import hashlib,zipfile,numpy as np,io,json
+          b=open("environment.zip","rb").read()
+          assert hashlib.sha256(b).hexdigest()=="843aa6ed59384ed801c2cbf20801dfcf9e4d370432bbe6a9d419e2c47cec48e7"
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+              assert z.testzip() is None
+              print("MEMBERS",z.namelist())
+              v=z.read("native_environment_cache.npz")
+              assert hashlib.sha256(v).hexdigest()=="6190a7cfe4156a3d6fb495ddd0d007d195224c91e05471d4d4658e54fd421fdf"
+              with np.load(io.BytesIO(v),allow_pickle=False) as a:
+                  print("B43_SCHEMA",json.dumps({k:{"shape":list(a[k].shape),"dtype":str(a[k].dtype),"sample":a[k].reshape(-1)[:30].tolist()} for k in a.files},default=str))
+              for n in z.namelist():
+                  if n.endswith(".json"):
+                      print("METADATA",n,z.read(n).decode()[:16000])
+          PY
