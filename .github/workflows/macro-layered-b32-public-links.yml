@@ -1,0 +1,57 @@
+name: B32 public landing file links
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b32-public-links.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,urllib.error,urllib.parse,html.parser,json,pathlib,hashlib,concurrent.futures
+          root=pathlib.Path("source");root.mkdir()
+          receipt={}
+          def fetch(k,u,cap=5*1024*1024):
+              rec={"url":u};receipt[k]=rec
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Academic public data verification"}),timeout=15) as f:
+                      rec.update(status=f.status,final_url=f.geturl().split("?")[0],content_type=f.headers.get("Content-Type"))
+                      b=f.read(cap+1)
+                      if len(b)>cap:raise ValueError("size cap")
+                      rec.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),md5=hashlib.md5(b).hexdigest())
+                      (root/k).write_bytes(b)
+                      return b
+              except Exception as e:
+                  rec["error"]=str(e)
+                  if isinstance(e,urllib.error.HTTPError):rec["status"]=e.code
+                  return b""
+          url="https://datadryad.org/dataset/doi:10.5061/dryad.pc1q122"
+          class Links(html.parser.HTMLParser):
+              def __init__(self):super().__init__();self.links=[];self.cur=None
+              def handle_starttag(self,t,attrs):
+                  if t=="a":self.cur=[dict(attrs),""]
+              def handle_data(self,d):
+                  if self.cur:self.cur[1]+=d
+              def handle_endtag(self,t):
+                  if t=="a" and self.cur:self.links.append(self.cur);self.cur=None
+          p=Links();p.feed(fetch("landing.html",url).decode(errors="replace"))
+          names={"3D_Tracks.7z","AudioDetections.7z","AudioVideoData.xlsx","MatlabCode.7z","README.txt","Scenes.7z"}
+          receipt["explicit_links"]=[{"text":t.strip(),"href":a.get("href")} for a,t in p.links if any(n in t or n in str(a) for n in names)]
+          jobs=[]
+          for a,t in p.links:
+              for n in names:
+                  if n in t and a.get("href"):
+                      u=urllib.parse.urljoin(url,a["href"])
+                      if urllib.parse.urlparse(u).hostname=="datadryad.org" and "download" in u and (n,u) not in jobs:jobs.append((n,u))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:list(ex.map(lambda j:fetch(*j),jobs))
+          print(json.dumps(receipt,indent=2));(root/"receipt.json").write_text(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b32-public-links
+          path: source/
