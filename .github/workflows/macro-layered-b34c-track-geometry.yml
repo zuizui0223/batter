@@ -1,0 +1,31 @@
+name: B34C visual track geometry
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b34c-track-geometry.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: b34b-exact-source
+          path: recovered
+          run-id: 47264027685
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy openpyxl
+      - run: python prospective/macro_layered_sdm/stage_b34c_track_geometry.py recovered b34c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b34c-track-analysis
+          path: b34c/
+          retention-days: 30
