@@ -1,0 +1,62 @@
+name: B39 macro source census
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b39-source.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas
+      - name: Obtain immutable input archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir inputs
+          gh api repos/zuizui0223/batter/actions/artifacts/15743585403/zip > inputs/range.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15686265288/zip > inputs/gedi.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15069663941/zip > inputs/traits.zip
+          python - <<'PY'
+          import pathlib,hashlib,zipfile,io,json,urllib.request,numpy as np,pandas as pd
+          out=pathlib.Path("inputs")
+          pins={"range.zip":("2840ee598d8436baa010829bf639498928d01675d2925daf72fbeb2a0a8be60e","source_ranges.npz","71c9b92f4058dd4fb89486d57bb7c5d4a109ceff267898ed3ff637dce6f2b0f8"),"gedi.zip":("c3d722fb48fd011d48be777026461a787ef386919b979a98ca36a771cde637b3","gedi_absolute_profiles.npz","1088918e48b7326fcab7c69bc514feb05d3556feeb2864d47ed968f58aa81c77"),"traits.zip":("fa45d435204439bd4600143540bc6960e0b814405cec938c3275c19ebbd2fb09","primary_LSA_physical.csv","99a19c169e18a0bafa4a518b7f844b56d2fe846cac13d5c035f4eae562a74c7b")}
+          rec={}
+          for f,(zpin,n,pin) in pins.items():
+              b=(out/f).read_bytes();assert hashlib.sha256(b).hexdigest()==zpin,f
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert z.testzip() is None
+                  hits=[x for x in z.namelist() if x.endswith(n)];assert len(hits)==1
+                  b=z.read(hits[0]);assert hashlib.sha256(b).hexdigest()==pin,n
+              (out/n).write_bytes(b)
+              if n.endswith("npz"):
+                  with np.load(io.BytesIO(b),allow_pickle=False) as a:
+                      rec[n]={k:{"shape":list(a[k].shape),"dtype":str(a[k].dtype),"sample":a[k].reshape(-1)[:6].tolist()} for k in a.files}
+              else:
+                  d=pd.read_csv(io.BytesIO(b));rec[n]={"rows":len(d),"columns":list(d.columns),"first":d.head(2).to_dict("records")}
+          try:
+              u="https://raw.githubusercontent.com/MegaPast2Future/PHYLACINE_1.2/db6f0a5584ef5b0d899770d231476c6589cb16b8/Data/Ranges/Spatial_metadata.csv"
+              b=urllib.request.urlopen(u,timeout=30).read()
+              assert hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()=="f2538374945f602f7c148d1a534be491895cd6e1"
+              (out/"taxonomy.csv").write_bytes(b)
+              d=pd.read_csv(io.BytesIO(b));rec["taxonomy"]={"rows":len(d),"columns":list(d.columns)}
+          except Exception as e:rec["taxonomy"]={"error":str(e)}
+          (out/"census.json").write_text(json.dumps(rec,indent=2,default=str))
+          print("B39_SOURCE",json.dumps(rec,default=str))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b39-exact-inputs
+          path: |
+            inputs/source_ranges.npz
+            inputs/gedi_absolute_profiles.npz
+            inputs/primary_LSA_physical.csv
+            inputs/taxonomy.csv
+            inputs/census.json
+          retention-days: 30
