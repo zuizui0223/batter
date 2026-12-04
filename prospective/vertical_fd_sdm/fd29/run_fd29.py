@@ -21,7 +21,7 @@ oq=old["fraction"][list(old["modes"]).index("Q")]
 om=old["mobility"][list(old["modes"]).index("Q")]
 # Import only the FD28 pure summary functions, preserving exact original metrics.
 from ast import parse,Module,FunctionDef
-tree_ast=parse(src.read_text());nodes=[n for n in tree_ast.body if isinstance(n,FunctionDef) and n.name in ["regional","vecs","fidelity"]]
+tree_ast=parse((pathlib.Path(__file__).resolve().parents[1]/"fd28"/"run_fd28.py").read_text());nodes=[n for n in tree_ast.body if isinstance(n,FunctionDef) and n.name in ["regional","vecs","fidelity"]]
 req(len(nodes)==3,"FD28 summary kernels")
 exec(compile(Module(body=nodes,type_ignores=[]),"fd28_summary_kernel","exec"),globals())
 p3=[i for i,s in enumerate(sc) if s.startswith("P3_")]
