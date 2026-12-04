@@ -1,0 +1,25 @@
+name: FD15 matched diet and environmental insect intake
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd15-intake.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5
+      - run: python prospective/vertical_fd_sdm/fd15/acquire.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd15-diet-prey-intake
+          path: fd15_intake/
+          retention-days: 90
