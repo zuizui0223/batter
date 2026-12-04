@@ -1,0 +1,118 @@
+name: B32 track linked source admission
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b32-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Official Dryad file manifest and small file recovery
+        run: |
+          python - <<'PY'
+          import urllib.request,urllib.error,urllib.parse,json,pathlib,hashlib,concurrent.futures,re,subprocess,shutil,zipfile,xml.etree.ElementTree as ET
+          base="https://datadryad.org"
+          out=pathlib.Path("b32_source");out.mkdir(exist_ok=True)
+          receipt={}
+          def get(k,u,cap=5*1024*1024):
+              rec={"url":u};receipt[k]=rec
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Academic public data verification","Accept":"*/*"}),timeout=20) as r:
+                      rec.update(http=r.status,final_url=r.geturl().split("?")[0],content_type=r.headers.get("Content-Type"))
+                      b=r.read(cap+1)
+                      if len(b)>cap:raise ValueError("size cap")
+                      rec.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
+                      (out/k).write_bytes(b)
+                      return b
+              except Exception as e:
+                  rec["error"]=str(e)[:200]
+                  if isinstance(e,urllib.error.HTTPError):rec["http"]=e.code
+                  return b""
+          def obj(b):
+              try:return json.loads(b)
+              except:return {}
+          def href(d,k):
+              return urllib.parse.urljoin(base,d.get("_links",{}).get(k,{}).get("href",""))
+          meta=obj(get("metadata.json",base+"/api/v2/datasets/doi%3A"+urllib.parse.quote("10.5061/dryad.pc1q122",safe="")))
+          vers=href(meta,"stash:versions")
+          versions=obj(get("versions.json",vers)) if vers.startswith(base+"/api/") else {}
+          vs=versions.get("_embedded",{}).get("stash:versions",[])
+          if not vs:
+              vu=href(meta,"stash:version")
+              if vu.startswith(base+"/api/"):vs=[obj(get("version.json",vu))]
+          receipt["version_inventory"]=[{k:v.get(k) for k in ("id","versionNumber","publicationDate","storageSize")} for v in vs]
+          if vs:
+              v=sorted(vs,key=lambda v:int(v.get("versionNumber") or 9999))[0]
+              vid=v.get("id")
+              if not vid:
+                  m=re.search(r"/versions/(\d+)",href(v,"self"));vid=int(m.group(1)) if m else None
+              if vid:
+                  receipt["chosen_version"]=vid
+                  fl=href(v,"stash:files")
+                  if not fl.startswith(base+"/api/"):fl=base+"/api/v2/versions/"+str(vid)+"/files"
+                  files=obj(get("files.json",fl))
+                  fs=files.get("_embedded",{}).get("stash:files",[])
+                  receipt["file_inventory"]=[{k:f.get(k) for k in ("path","size","digest","digestType","id")} for f in fs]
+                  wanted={"3D_Tracks.7z","AudioDetections.7z","AudioVideoData.xlsx","MatlabCode.7z","README.txt","Scenes.7z"}
+                  def recover(f):
+                      name=f.get("path","").split("/")[-1]
+                      if name not in wanted:return
+                      dl=href(f,"stash:download")
+                      if not dl.startswith(base+"/api/"):
+                          fid=f.get("id")
+                          if not fid:
+                              m=re.search(r"/files/(\d+)",href(f,"self"));fid=int(m.group(1)) if m else None
+                          if not fid:return
+                          dl=base+"/api/v2/files/"+str(fid)+"/download"
+                      b=get(name,dl)
+                      if b:
+                          rec=receipt[name]
+                          typ=str(f.get("digestType") or "").lower().replace("-","")
+                          digest=f.get("digest")
+                          rec["official_size_match"]=len(b)==f.get("size") if f.get("size") is not None else None
+                          rec["official_digest_match"]=hashlib.new(typ,b).hexdigest()==digest if typ in hashlib.algorithms_available and digest else None
+                  with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:list(ex.map(recover,fs))
+          (out/"receipt.json").write_text(json.dumps(receipt,indent=2))
+          print(json.dumps(receipt,indent=2))
+          if (out/"README.txt").exists():print("README:",(out/"README.txt").read_text(errors="replace")[:12000])
+          ns={"m":"http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+          p=out/"AudioVideoData.xlsx"
+          if p.exists() and zipfile.is_zipfile(p):
+              with zipfile.ZipFile(p) as z:
+                  print("XLSX CRC",z.testzip())
+                  print("WORKBOOK",z.read("xl/workbook.xml").decode()[:6000])
+                  ss=[]
+                  if "xl/sharedStrings.xml" in z.namelist():
+                      ss=["".join(x.itertext()) for x in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si",ns)]
+                  for name in z.namelist():
+                      if re.fullmatch(r"xl/worksheets/sheet\d+\.xml",name):
+                          rows=[]
+                          for row in ET.fromstring(z.read(name)).findall(".//m:row",ns):
+                              rr={}
+                              for c in row.findall("m:c",ns):
+                                  val=c.find("m:v",ns)
+                                  if val is not None:rr[c.get("r")]=ss[int(val.text)] if c.get("t")=="s" else val.text
+                                  elif c.get("t")=="inlineStr":rr[c.get("r")]="".join(c.find("m:is",ns).itertext())
+                              rows.append(rr)
+                          print("SHEET",name,len(rows),"FIRST 12 ROWS",json.dumps(rows[:12]))
+                          (out/(name.split("/")[-1]+".json")).write_text(json.dumps(rows))
+          exe=shutil.which("7z") or shutil.which("7zz")
+          for p in out.glob("*.7z"):
+              if exe:
+                  result=subprocess.run([exe,"t",str(p)],capture_output=True,text=True)
+                  print("7Z",p.name,result.returncode,result.stdout[-600:])
+                  ls=subprocess.run([exe,"l",str(p)],capture_output=True,text=True)
+                  (out/(p.name+".listing.txt")).write_text(ls.stdout)
+                  print("LISTING",p.name,ls.stdout[:5000])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b32-track-source
+          path: b32_source/
+          retention-days: 30
+          if-no-files-found: error
