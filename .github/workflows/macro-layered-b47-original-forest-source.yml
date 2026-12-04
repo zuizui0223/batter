@@ -1,0 +1,47 @@
+name: B47 original forest source
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b47-original-forest-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          python - <<'PY'
+          import pathlib,urllib.request,urllib.error,hashlib,concurrent.futures,json,subprocess,re
+          out=pathlib.Path("b47");out.mkdir();receipt={}
+          urls={"hodgkison_bu":"https://www.bu.edu/cecb/files/2009/08/hodgkison-et-aljte04.pdf","hodgkison_author":"https://www.researchgate.net/publication/profile/Akbar-Zubaid/publication/232025915_Habitat_structure_wing_morphology_and_the_vertical_stratification_of_Malaysian_fruit_bats_Megachiroptera_Pteropodidae/links/0deec51e7939ac63a4000000/Habitat-structure-wing-morphology-and-the-vertical-stratification-of-Malaysian-fruit-bats-Megachiroptera-Pteropodidae.pdf","marques":"https://www.mamiraua.org.br/pdf/de9a187ce1b1f7004ea2d5f24da754bd.pdf"}
+          def get(key,url):
+              r={"url":url};receipt[key]=r
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Academic public source retrieval","Accept":"application/pdf,*/*"}),timeout=20) as f:
+                      r.update(http=f.status,content_type=f.headers.get("Content-Type"),final_url=f.geturl().split("?")[0]);b=f.read(15*1024*1024+1)
+                  if len(b)>15*1024*1024:raise ValueError("byte cap")
+                  r.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),pdf=b.startswith(b"%PDF"))
+                  if not r["pdf"]:return
+                  p=out/(key+".pdf");p.write_bytes(b)
+                  for mode in ["layout","raw"]:
+                      t=out/(key+"_"+mode+".txt")
+                      subprocess.run(["pdftotext","-"+mode,str(p),str(t)],check=True)
+                      pages=t.read_text(errors="replace").split("\f");r[mode+"_pages"]=sum(bool(a.strip()) for a in pages)
+                      sel=[(i+1,a) for i,a in enumerate(pages) if re.search(r"Table\s*[123]|mist.net.hours|mist net hours|sampling effort",a,re.I)]
+                      print("SOURCE_TEXT",key,mode,json.dumps(sel,ensure_ascii=False)[:28000])
+                  r["pdfinfo"]=subprocess.run(["pdfinfo",str(p)],capture_output=True,text=True).stdout
+              except Exception as e:
+                  r["error"]=str(e)
+                  if isinstance(e,urllib.error.HTTPError):r["http"]=e.code
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              list(pool.map(lambda k:get(k,urls[k]),urls))
+          (out/"receipt.json").write_text(json.dumps(receipt,indent=2))
+          print("B47_SOURCE",json.dumps(receipt))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b47-original-forest-source
+          path: b47/
+          retention-days: 30
