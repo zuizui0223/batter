@@ -1,0 +1,15 @@
+// node stage_b27_preview_audit.cjs belarus_matched_nights.csv
+const fs=require('node:fs');
+function audit(a,codes){
+ const uni=x=>[...new Set(x)].sort(),sum=x=>x.reduce((s,v)=>s+v,0),dates=uni(a.map(x=>x.date)),structures=["closed canopy","gap"],heights=["low","mid","high"];
+ const key=r=>[r.plot_def,r.date,r.structure,r.height].join("|");
+ if(new Set(a.map(key)).size!==a.length)throw Error("duplicate");
+ let checks=0;
+ for(let d of dates){let rr=a.filter(x=>x.date===d);if(rr.length!==6)throw Error("date count");for(let s of structures)for(let h of heights){if(rr.filter(x=>x.structure===s&&x.height===h).length!==1)throw Error("missing cell");checks++}}
+ for(let r of a)for(let code of Object.keys(codes)){if(r[code]===""||!Number.isInteger(+r[code])||+r[code]<0)throw Error("count");checks++}
+ const tax=Object.entries(codes).map(([code,species])=>{let y={code,species,records:sum(a.map(r=>+r[code])),positive_sessions:a.filter(r=>+r[code]>0).length,conditions:[]};for(let period of ["I","II"])for(let s of structures){const rr=a.filter(r=>r.structure===s&&(r.date<="2015-07-03"?"I":"II")===period);let n=heights.map(h=>sum(rr.filter(r=>r.height===h).map(r=>+r[code])));y.conditions.push({period,structure:s,counts:n,total:sum(n),positive_layers:n.filter(x=>x>0).length,matched_nights:uni(rr.map(r=>r.date)).length})}if(sum(y.conditions.map(v=>v.total))!==y.records)throw Error("total");checks++;return y});
+ let conditions=[];for(let period of ["I","II"])for(let s of structures){let rr=a.filter(r=>r.structure===s&&(r.date<="2015-07-03"?"I":"II")===period),tt=tax.map(t=>t.conditions.find(c=>c.period===period&&c.structure===s));conditions.push({period,structure:s,nights:uni(rr.map(r=>r.date)).length,sessions:rr.length,identified_species_min5:tt.filter(c=>c.total>=5).length,identified_species_min5_all3:tt.filter(c=>c.total>=5&&c.positive_layers===3).length,identified_species_positive:tt.filter(c=>c.total>0).length,sum_taxon_activity:sum(tt.map(c=>c.total))})}
+ let thresholds=[1,5,10].map(n=>({n,both_structures_and_periods:tax.filter(t=>t.conditions.every(c=>c.total>=n)).map(t=>t.species),both_structures_pooled:tax.filter(t=>structures.every(s=>sum(t.conditions.filter(c=>c.structure===s).map(c=>c.total))>=n)).map(t=>t.species)}));
+ return {checks,source_rows:a.length,plot_ids:uni(a.map(r=>r.plot_def)),dates,conditions,tax,thresholds,local_PAVD_rows:0,measured_instrument_height_rows:0,matched_site_replication:0}
+}
+const codes={"Pnat":"pipistrellus_nathusii","Ppyg":"pipistrellus_pygmaeus","Vmur":"vespertilio_murinus","Mnat":"myotis_nattereri","Mdas":"myotis_dasycneme","Bbar":"barbastella_barbastellus","Mdau":"myotis_daubentonii","Ppip":"pipistrellus_pipistrellus","Enil":"eptesicus_nilssonii","Nlei":"nyctalus_leisleri","Nnoc":"nyctalus_noctula","Eser":"eptesicus_serotinus","Malc":"myotis_alcathoe"};const rr=fs.readFileSync(process.argv[2],'utf8').trim().split(/\r?\n/),head=rr.shift().split(','),rows=rr.map(s=>Object.fromEntries(s.split(',').map((v,i)=>[head[i],v])));console.log(JSON.stringify(audit(rows,codes),null,2));
