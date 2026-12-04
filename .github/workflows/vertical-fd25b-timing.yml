@@ -1,0 +1,39 @@
+name: FD25B frozen annual timing diagnostic
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd25b-timing.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  timing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3
+          python -m py_compile prospective/vertical_fd_sdm/fd25/run_fd25b.py
+          python prospective/vertical_fd_sdm/fd25/run_fd25b.py --selftest
+      - name: Download pinned completed FD25A artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p fd25b_inputs
+          for id in 15825590059 15823912844 15824447525; do
+            gh api repos/zuizui0223/batter/actions/artifacts/$id/zip > fd25b_inputs/$id.zip
+          done
+      - name: Run temporal diagnostic
+        run: python -u prospective/vertical_fd_sdm/fd25/run_fd25b.py fd25b_inputs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd25b-timing
+          path: fd25b_out/
+          if-no-files-found: warn
+          retention-days: 90
