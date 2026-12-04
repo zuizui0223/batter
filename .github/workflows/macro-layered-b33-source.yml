@@ -1,0 +1,89 @@
+name: B33 OSF multimodal source admission
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b33-source.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,urllib.error,urllib.parse,pathlib,json,hashlib,csv,io,re,collections
+          out=pathlib.Path("b33");out.mkdir()
+          receipt={}; inventory=[]; recovered=[]
+          def get(k,u,cap=5*1024*1024):
+              rec={"url":u};receipt[k]=rec
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Academic public data verification","Accept":"*/*"}),timeout=18) as f:
+                      rec.update(http=f.status,final_url=f.geturl().split("?")[0],type=f.headers.get("Content-Type"))
+                      b=f.read(cap+1)
+                      if len(b)>cap:raise ValueError("size cap")
+                      rec.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),md5=hashlib.md5(b).hexdigest())
+                      return b
+              except Exception as e:
+                  rec["error"]=str(e)
+                  if isinstance(e,urllib.error.HTTPError):rec["http"]=e.code
+                  return b""
+          def obj(b):
+              try:return json.loads(b)
+              except:return {}
+          def link(x):
+              if isinstance(x,dict):return x.get("href") or x.get("url")
+              return x
+          def walk(node):
+              queue=collections.deque(["https://api.osf.io/v2/nodes/"+node+"/files/"]);seen=set();n=0
+              while queue and len(seen)<100 and n<1000:
+                  u=queue.popleft()
+                  if not u or u in seen:continue
+                  seen.add(u);n+=1
+                  b=get(node+"_listing_"+str(n),u)
+                  if not b:continue
+                  (out/(node+"_listing_"+str(n)+".json")).write_bytes(b)
+                  j=obj(b)
+                  for f in j.get("data",[]):
+                      a=f.get("attributes",{});l=f.get("links",{}); rel=f.get("relationships",{})
+                      related=link(rel.get("files",{}).get("links",{}).get("related"))
+                      name=a.get("name","")
+                      entry={"node":node,"id":f.get("id"),"name":name,"kind":a.get("kind"),"size":a.get("size"),"path":a.get("materialized_path"),"download":link(l.get("download")),"hashes":a.get("extra",{}).get("hashes")}
+                      inventory.append(entry)
+                      if related:queue.append(related)
+                      if a.get("kind")!="file":continue
+                      if not re.search(r"\.(csv|tsv|xlsx|r|txt)$",name,re.I):continue
+                      if not re.search(r"(bio.?sounds|plot|survey|observation|detect|technical|readme|thermal)",name,re.I):continue
+                      if not entry["download"] or (entry["size"] or 0)>5*1024*1024:continue
+                      key=node+"_"+str(len(recovered))+"_"+re.sub(r"[^A-Za-z0-9_.-]","_",name)
+                      data=get(key,entry["download"])
+                      if not data:continue
+                      (out/key).write_bytes(data)
+                      rec=dict(entry,file=key,bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),md5=hashlib.md5(data).hexdigest())
+                      rec["size_match"]=entry["size"]==len(data) if entry["size"] is not None else None
+                      hashes=entry["hashes"] or {}
+                      rec["hash_matches"]={k:hashlib.new(k,data).hexdigest()==v for k,v in hashes.items() if k in hashlib.algorithms_available}
+                      if name.lower().endswith((".csv",".tsv")):
+                          s=data.decode("utf-8-sig",errors="replace")
+                          try:dialect=csv.Sniffer().sniff(s[:5000],delimiters=",;\t")
+                          except:dialect=csv.excel
+                          rows=list(csv.reader(io.StringIO(s),dialect))
+                          rec["rows"]=len(rows)-1;rec["header"]=rows[0] if rows else [];rec["sample"]=rows[1:4]
+                          # Small metadata/annotation tables only; log rows for source audit.
+                          if len(rows)<=1500 and len(data)<300000:print("CSV_FULL",key,json.dumps(rows,ensure_ascii=False))
+                      elif name.lower().endswith((".r",".txt")):rec["text_excerpt"]=data.decode(errors="replace")[:30000]
+                      recovered.append(rec)
+                  nxt=link(j.get("links",{}).get("next"))
+                  if nxt:queue.append(nxt)
+          walk("zhp3w")
+          if not recovered:walk("znvry")
+          result={"inventory":inventory,"recovered":recovered,"receipt":receipt}
+          (out/"receipt.json").write_text(json.dumps(result,indent=2,ensure_ascii=False))
+          print("INVENTORY_AND_RECEIPT",json.dumps(result,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b33-multimodal-source
+          path: b33/
+          retention-days: 30
