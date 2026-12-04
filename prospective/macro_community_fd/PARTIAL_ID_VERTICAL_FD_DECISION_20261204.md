@@ -1,0 +1,9 @@
+# Partial identification and geographic univariate capacity — decision 2026-12-04
+
+Completed run 47233986654, artifact 15787546793, ZIP SHA256 4d1fd1947751da6f97078e12b686f89c0e5bc3691b0483b1fbf5e5631aec9b8c independently verified, ZIP CRC passed, output status COMPLETE_PARTIAL_ID_ATLAS. GeoTIFF recorded SHA256 c18ca7f8f94d33c05fe9b2b793f714b13d6701868ea6ad02f1b2d5b6b89c2d6d, 19 bands. Frozen implementation 680d1a0ee6914133f423d8e39c405d070478a3af.
+
+Independent LP reproduces 66 finite endpoints each at 32 and 64 bins, max absolute errors 4.107825191113079e-15 and 5.828670879282072e-14; 33/41 feasible at exact observed shares, median 64-bin width .5957109659822339; 13 full-width. At tolerances .05/.10, 37/38 feasible, median widths .52385949/.63559755 (changing feasible cohort; not CIs). Full-roster frequency variance-partition maxima Amanã .480155 (unconstrained .748716), BDFFP .163192 (.788324), Aargau .603363 (.603363); zero lower in all three. Other three forests have incompatible panels and must not be labeled exact full-roster solutions.
+
+Geographic scope: 262 acoustic species, 8373 cells; 147 joint wing/acoustic species, 6590 cells. Broad acoustic mean fraction cap .7279018884, mean absolute log PF variance cap .1213550579. On joint support separate trait mean fraction caps log PF .7431744243, AR .7938895328, log WL .7753861736. These are potential maxima under arbitrary two-layer assignments, no actual vertical observations or feasible habitat model. All geographic lower bounds zero; separate maxima need not be achieved by one assignment. Retain all previous empirical failures and do not represent these limits as calibrated SDMs.
+
+Next distinct estimand: simultaneous sensory/flight capacity under one species allocation, with rigorous numerical brackets and same-roster geographic contrasts.
