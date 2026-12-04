@@ -1,0 +1,1636 @@
+{
+  "design": "ee6cd7133b1d33a69ef3852cec8d62630b9a6365",
+  "code": "d474d94c06528b554ed3cc4d29086f812eedc70e",
+  "workflow": "c248a516604c9172b52188d2355b99afa80bcf72",
+  "run": 47046017878,
+  "job": 144045859352,
+  "artifact_id": 15688944514,
+  "independent_audit": {
+    "archive_sha256": "e2f8ff743ee52ae7c5fd300e84174f7713725345e7121eb0f3357f22d21bc114",
+    "archive_bytes": 1561793,
+    "crc": "PASS",
+    "members": {
+      "all_eligible_cells.csv": "6b16187cd6e7c0fa725f67e8c95b4beeb3db8f1f1b08f1fe412fbd932b800f8d",
+      "all_rook_edges.csv": "e0be816eddcf8aa7b665935ab91c68b07d9740a0f7bae84780c2b36b1b3a640d",
+      "rook_held_new_regions.csv": "ad1d670d46f9b8b1af1488db5650252eb180e244281d5adfe2b81bdb66d1411e",
+      "queen_held_new_regions.csv": "dd8a9b2fd725668160a418a45e9fb07751632e098d7ba551487d8d8d0b0a6d89",
+      "richer_held_new_regions.csv": "09d626e92bee1e31f204c35da84f0f57928c573e5be58cd5485643730d782a1c",
+      "result.json": "3fd4a519daa3f2a5d8afe56ae61e389afadf2c5d90f381397bfa0a33b3b3563d"
+    },
+    "score_checks": 39,
+    "max_arithmetic_error": 1.1796119636642288e-16,
+    "unique_primary_endpoints": 2851,
+    "primary_zero_edges": 486,
+    "scope": "Independent held-prediction squared-error, hierarchical score, improvement count and census audit; not independent source extraction or model refit."
+  },
+  "status": "COMPLETE",
+  "source": {
+    "stage": "COMPLETE",
+    "environment_replay_error": 4.643789176855771e-16,
+    "counts": {
+      "Africa": 538,
+      "Australasia": 39,
+      "East_Asia": 608,
+      "Europe": 91,
+      "North_America": 453,
+      "South_America": 888,
+      "South_Southeast_Asia": 409,
+      "other": 12
+    },
+    "unassigned_cells": 12,
+    "all_eligible_cells": 3038,
+    "edge_replay_error": 5.551115123125783e-15,
+    "support": {
+      "rook": [
+        {
+          "region": "Africa",
+          "eligible_cells": 538,
+          "edges": 843,
+          "zero_species_edges": 48,
+          "blockpairs": 101,
+          "species": 190,
+          "admit": true,
+          "environment_cells": 538,
+          "assigned_testblocks": 47,
+          "extension_admit": true
+        },
+        {
+          "region": "Australasia",
+          "eligible_cells": 39,
+          "edges": 25,
+          "zero_species_edges": 8,
+          "blockpairs": 8,
+          "species": 76,
+          "admit": false,
+          "environment_cells": 39,
+          "assigned_testblocks": 0,
+          "extension_admit": false
+        },
+        {
+          "region": "East_Asia",
+          "eligible_cells": 608,
+          "edges": 949,
+          "zero_species_edges": 67,
+          "blockpairs": 128,
+          "species": 211,
+          "admit": true,
+          "environment_cells": 608,
+          "assigned_testblocks": 59,
+          "extension_admit": true
+        },
+        {
+          "region": "Europe",
+          "eligible_cells": 91,
+          "edges": 76,
+          "zero_species_edges": 9,
+          "blockpairs": 24,
+          "species": 35,
+          "admit": false,
+          "environment_cells": 91,
+          "assigned_testblocks": 0,
+          "extension_admit": false
+        },
+        {
+          "region": "North_America",
+          "eligible_cells": 453,
+          "edges": 664,
+          "zero_species_edges": 268,
+          "blockpairs": 103,
+          "species": 162,
+          "admit": true,
+          "environment_cells": 453,
+          "assigned_testblocks": 49,
+          "extension_admit": true
+        },
+        {
+          "region": "South_America",
+          "eligible_cells": 888,
+          "edges": 1528,
+          "zero_species_edges": 71,
+          "blockpairs": 144,
+          "species": 273,
+          "admit": true,
+          "environment_cells": 888,
+          "assigned_testblocks": 61,
+          "extension_admit": true
+        },
+        {
+          "region": "South_Southeast_Asia",
+          "eligible_cells": 409,
+          "edges": 557,
+          "zero_species_edges": 32,
+          "blockpairs": 104,
+          "species": 321,
+          "admit": true,
+          "environment_cells": 409,
+          "assigned_testblocks": 54,
+          "extension_admit": true
+        }
+      ],
+      "queen": [
+        {
+          "region": "Africa",
+          "eligible_cells": 538,
+          "edges": 1631,
+          "zero_species_edges": 56,
+          "blockpairs": 133,
+          "species": 190,
+          "admit": true,
+          "environment_cells": 538,
+          "assigned_testblocks": 47,
+          "extension_admit": true
+        },
+        {
+          "region": "Australasia",
+          "eligible_cells": 39,
+          "edges": 42,
+          "zero_species_edges": 11,
+          "blockpairs": 11,
+          "species": 82,
+          "admit": false,
+          "environment_cells": 39,
+          "assigned_testblocks": 0,
+          "extension_admit": false
+        },
+        {
+          "region": "East_Asia",
+          "eligible_cells": 608,
+          "edges": 1802,
+          "zero_species_edges": 97,
+          "blockpairs": 165,
+          "species": 211,
+          "admit": true,
+          "environment_cells": 608,
+          "assigned_testblocks": 60,
+          "extension_admit": true
+        },
+        {
+          "region": "Europe",
+          "eligible_cells": 91,
+          "edges": 132,
+          "zero_species_edges": 9,
+          "blockpairs": 32,
+          "species": 35,
+          "admit": true,
+          "environment_cells": 91,
+          "assigned_testblocks": 16,
+          "extension_admit": false
+        },
+        {
+          "region": "North_America",
+          "eligible_cells": 453,
+          "edges": 1258,
+          "zero_species_edges": 434,
+          "blockpairs": 128,
+          "species": 162,
+          "admit": true,
+          "environment_cells": 453,
+          "assigned_testblocks": 50,
+          "extension_admit": true
+        },
+        {
+          "region": "South_America",
+          "eligible_cells": 888,
+          "edges": 2993,
+          "zero_species_edges": 94,
+          "blockpairs": 199,
+          "species": 273,
+          "admit": true,
+          "environment_cells": 888,
+          "assigned_testblocks": 63,
+          "extension_admit": true
+        },
+        {
+          "region": "South_Southeast_Asia",
+          "eligible_cells": 409,
+          "edges": 1032,
+          "zero_species_edges": 42,
+          "blockpairs": 127,
+          "species": 325,
+          "admit": true,
+          "environment_cells": 409,
+          "assigned_testblocks": 55,
+          "extension_admit": true
+        }
+      ],
+      "richer": [
+        {
+          "region": "Africa",
+          "eligible_cells": 536,
+          "edges": 841,
+          "zero_species_edges": 48,
+          "blockpairs": 101,
+          "species": 190,
+          "admit": true,
+          "environment_cells": 538,
+          "assigned_testblocks": 47,
+          "extension_admit": true
+        },
+        {
+          "region": "Australasia",
+          "eligible_cells": 32,
+          "edges": 24,
+          "zero_species_edges": 7,
+          "blockpairs": 7,
+          "species": 75,
+          "admit": false,
+          "environment_cells": 39,
+          "assigned_testblocks": 0,
+          "extension_admit": false
+        },
+        {
+          "region": "East_Asia",
+          "eligible_cells": 495,
+          "edges": 788,
+          "zero_species_edges": 26,
+          "blockpairs": 105,
+          "species": 211,
+          "admit": true,
+          "environment_cells": 608,
+          "assigned_testblocks": 48,
+          "extension_admit": true
+        },
+        {
+          "region": "Europe",
+          "eligible_cells": 91,
+          "edges": 76,
+          "zero_species_edges": 9,
+          "blockpairs": 24,
+          "species": 35,
+          "admit": false,
+          "environment_cells": 91,
+          "assigned_testblocks": 0,
+          "extension_admit": false
+        },
+        {
+          "region": "North_America",
+          "eligible_cells": 316,
+          "edges": 457,
+          "zero_species_edges": 135,
+          "blockpairs": 72,
+          "species": 162,
+          "admit": true,
+          "environment_cells": 453,
+          "assigned_testblocks": 36,
+          "extension_admit": true
+        },
+        {
+          "region": "South_America",
+          "eligible_cells": 876,
+          "edges": 1516,
+          "zero_species_edges": 70,
+          "blockpairs": 141,
+          "species": 269,
+          "admit": true,
+          "environment_cells": 888,
+          "assigned_testblocks": 59,
+          "extension_admit": true
+        },
+        {
+          "region": "South_Southeast_Asia",
+          "eligible_cells": 407,
+          "edges": 554,
+          "zero_species_edges": 32,
+          "blockpairs": 104,
+          "species": 321,
+          "admit": true,
+          "environment_cells": 409,
+          "assigned_testblocks": 54,
+          "extension_admit": true
+        }
+      ]
+    }
+  },
+  "range_audit": {
+    "positive_maps": 1141,
+    "zero_maps": 21,
+    "occupied_cells": 15206,
+    "range_count_sum": 335117
+  },
+  "settings": [
+    {
+      "setting": "rook",
+      "support": [
+        {
+          "region": "Africa",
+          "eligible_cells": 538,
+          "edges": 843,
+          "zero_species_edges": 48,
+          "blockpairs": 101,
+          "species": 190,
+          "admit": true,
+          "environment_cells": 538,
+          "assigned_testblocks": 47,
+          "extension_admit": true
+        },
+        {
+          "region": "Australasia",
+          "eligible_cells": 39,
+          "edges": 25,
+          "zero_species_edges": 8,
+          "blockpairs": 8,
+          "species": 76,
+          "admit": false,
+          "environment_cells": 39,
+          "assigned_testblocks": 0,
+          "extension_admit": false
+        },
+        {
+          "region": "East_Asia",
+          "eligible_cells": 608,
+          "edges": 949,
+          "zero_species_edges": 67,
+          "blockpairs": 128,
+          "species": 211,
+          "admit": true,
+          "environment_cells": 608,
+          "assigned_testblocks": 59,
+          "extension_admit": true
+        },
+        {
+          "region": "Europe",
+          "eligible_cells": 91,
+          "edges": 76,
+          "zero_species_edges": 9,
+          "blockpairs": 24,
+          "species": 35,
+          "admit": false,
+          "environment_cells": 91,
+          "assigned_testblocks": 0,
+          "extension_admit": false
+        },
+        {
+          "region": "North_America",
+          "eligible_cells": 453,
+          "edges": 664,
+          "zero_species_edges": 268,
+          "blockpairs": 103,
+          "species": 162,
+          "admit": true,
+          "environment_cells": 453,
+          "assigned_testblocks": 49,
+          "extension_admit": true
+        },
+        {
+          "region": "South_America",
+          "eligible_cells": 888,
+          "edges": 1528,
+          "zero_species_edges": 71,
+          "blockpairs": 144,
+          "species": 273,
+          "admit": true,
+          "environment_cells": 888,
+          "assigned_testblocks": 61,
+          "extension_admit": true
+        },
+        {
+          "region": "South_Southeast_Asia",
+          "eligible_cells": 409,
+          "edges": 557,
+          "zero_species_edges": 32,
+          "blockpairs": 104,
+          "species": 321,
+          "admit": true,
+          "environment_cells": 409,
+          "assigned_testblocks": 54,
+          "extension_admit": true
+        }
+      ],
+      "edges": 4541,
+      "old_edges": 3984,
+      "new_edges": 557,
+      "new_regions": [
+        "South_Southeast_Asia"
+      ],
+      "status": "EVALUATED",
+      "old_species": 730,
+      "new_species": 321,
+      "new_only_species": 186,
+      "shared_species": 135,
+      "regional_effects": {
+        "Africa": {
+          "status": "EVALUATED",
+          "rank": 12,
+          "blockpairs": 101,
+          "climate_residual_sd": 0.6289692578927103,
+          "vertical_residual_sd": 0.7206886564323536,
+          "effects": {
+            "climate": {
+              "recent_0_10": 0.0013046674407946844,
+              "middle_10_30": 0.0009562668476325916,
+              "deep_30_60": 0.0009391959666515117
+            },
+            "vertical": {
+              "recent_0_10": -0.0014190966937264735,
+              "middle_10_30": -0.0025571634849339575,
+              "deep_30_60": -0.0020810060677918345
+            }
+          },
+          "vertical_minus_climate": {
+            "recent_0_10": -0.002723764134521158,
+            "middle_10_30": -0.003513430332566549,
+            "deep_30_60": -0.0030202020344433462
+          },
+          "regression_replay_error": 9.73613550891983e-17,
+          "specificity": 0.0002964378999221881
+        },
+        "East_Asia": {
+          "status": "EVALUATED",
+          "rank": 12,
+          "blockpairs": 128,
+          "climate_residual_sd": 0.7173993991074907,
+          "vertical_residual_sd": 0.48393761509134087,
+          "effects": {
+            "climate": {
+              "recent_0_10": -0.00012328508497526803,
+              "middle_10_30": -0.0003823714925676627,
+              "deep_30_60": 0.0028832583790314122
+            },
+            "vertical": {
+              "recent_0_10": 0.0005747044978485546,
+              "middle_10_30": 0.0006899711746628464,
+              "deep_30_60": -0.0030186343806627484
+            }
+          },
+          "vertical_minus_climate": {
+            "recent_0_10": 0.0006979895828238226,
+            "middle_10_30": 0.0010723426672305091,
+            "deep_30_60": -0.005901892759694161
+          },
+          "regression_replay_error": 6.74807432154978e-16,
+          "specificity": 0.006599882342517983
+        },
+        "North_America": {
+          "status": "EVALUATED",
+          "rank": 12,
+          "blockpairs": 103,
+          "climate_residual_sd": 0.6441693530363986,
+          "vertical_residual_sd": 0.7190810514933779,
+          "effects": {
+            "climate": {
+              "recent_0_10": -0.00018088969516294462,
+              "middle_10_30": -0.0005953789921345556,
+              "deep_30_60": -0.0017313161303181268
+            },
+            "vertical": {
+              "recent_0_10": -0.0003959839345303246,
+              "middle_10_30": -0.0002307969813318577,
+              "deep_30_60": -0.0008053253193772242
+            }
+          },
+          "vertical_minus_climate": {
+            "recent_0_10": -0.00021509423936737996,
+            "middle_10_30": 0.00036458201080269794,
+            "deep_30_60": 0.0009259908109409027
+          },
+          "regression_replay_error": 2.7321894746634712e-17,
+          "specificity": -0.0011410850503082827
+        },
+        "South_America": {
+          "status": "EVALUATED",
+          "rank": 12,
+          "blockpairs": 144,
+          "climate_residual_sd": 0.5415243938573179,
+          "vertical_residual_sd": 0.6561424124954045,
+          "effects": {
+            "climate": {
+              "recent_0_10": -0.0004005507467868489,
+              "middle_10_30": -0.0012930946127972438,
+              "deep_30_60": -0.0021364939110741984
+            },
+            "vertical": {
+              "recent_0_10": 0.00028121057191547104,
+              "middle_10_30": 0.0002582614767484364,
+              "deep_30_60": 0.0005009256086378121
+            }
+          },
+          "vertical_minus_climate": {
+            "recent_0_10": 0.0006817613187023199,
+            "middle_10_30": 0.0015513560895456802,
+            "deep_30_60": 0.0026374195197120106
+          },
+          "regression_replay_error": 4.651227319962814e-17,
+          "specificity": -0.0019556582010096905
+        },
+        "South_Southeast_Asia": {
+          "status": "EVALUATED",
+          "rank": 12,
+          "blockpairs": 104,
+          "climate_residual_sd": 0.6554907786573704,
+          "vertical_residual_sd": 0.6809397914528207,
+          "effects": {
+            "climate": {
+              "recent_0_10": 0.00038005206093252517,
+              "middle_10_30": 0.00044481050392964966,
+              "deep_30_60": 0.00046803097915102613
+            },
+            "vertical": {
+              "recent_0_10": -0.00048509415620577156,
+              "middle_10_30": -0.002357212826167814,
+              "deep_30_60": -0.0017904656290880895
+            }
+          },
+          "vertical_minus_climate": {
+            "recent_0_10": -0.0008651462171382967,
+            "middle_10_30": -0.0028020233300974635,
+            "deep_30_60": -0.002258496608239116
+          },
+          "regression_replay_error": 1.5027042110649091e-16,
+          "specificity": 0.001393350391100819
+        }
+      },
+      "old_to_new": {
+        "MSE": {
+          "N": 0.003161660010214397,
+          "B": 0.001286597473311263,
+          "BC": 0.0012858206234087426,
+          "BV": 0.0012872110490713832,
+          "BCV": 0.001286529977380897
+        },
+        "regional_MSE": {
+          "South_Southeast_Asia": {
+            "err_N": 0.003161660010214397,
+            "err_B": 0.001286597473311263,
+            "err_BC": 0.0012858206234087426,
+            "err_BV": 0.0012872110490713832,
+            "err_BCV": 0.001286529977380897
+          }
+        },
+        "contrasts": {
+          "vertical_given_climate": {
+            "gain": -7.093539721544452e-7,
+            "relative_gain": -0.0005516741287551681,
+            "positive_blockpairs": 41,
+            "blockpairs": 104,
+            "regional_gain": {
+              "South_Southeast_Asia": -7.093539721544452e-7
+            },
+            "omit_region_gain_range": null
+          },
+          "climate_given_vertical": {
+            "gain": 6.810716904860336e-7,
+            "relative_gain": 0.0005291064670221489,
+            "positive_blockpairs": 70,
+            "blockpairs": 104,
+            "regional_gain": {
+              "South_Southeast_Asia": 6.810716904860336e-7
+            },
+            "omit_region_gain_range": null
+          },
+          "both_given_base": {
+            "gain": 6.749593036593321e-8,
+            "relative_gain": 0.0000524607981641855,
+            "positive_blockpairs": 65,
+            "blockpairs": 104,
+            "regional_gain": {
+              "South_Southeast_Asia": 6.749593036593321e-8
+            },
+            "omit_region_gain_range": null
+          }
+        },
+        "training_regions": [
+          "Africa",
+          "East_Asia",
+          "North_America",
+          "South_America"
+        ],
+        "test_regions": [
+          "South_Southeast_Asia"
+        ],
+        "training_edges": 3984,
+        "test_edges": 557,
+        "out_of_train_range_fraction": {
+          "terrain": 0.003590664272890485,
+          "amount": 0,
+          "local_climate": 0,
+          "richness_ratio": 0.005385996409335727,
+          "log_richness": 0,
+          "shot_diff": 0,
+          "shot_mean": 0,
+          "step": 0,
+          "row_step": 0,
+          "col_step": 0,
+          "species_T": 0.005385996409335727,
+          "climate": 0.003590664272890485,
+          "vertical": 0
+        },
+        "normal_eq_error": 9.053088140253962e-18,
+        "MSE_replay_error": 4.336808689942018e-19
+      },
+      "leave_region_out": {
+        "Africa": {
+          "MSE": {
+            "N": 0.0022602284494970108,
+            "B": 0.00044049152904082563,
+            "BC": 0.00044210911971543986,
+            "BV": 0.0004420514891272044,
+            "BCV": 0.0004435062499365029
+          },
+          "regional_MSE": {
+            "Africa": {
+              "err_N": 0.0022602284494970108,
+              "err_B": 0.00044049152904082563,
+              "err_BC": 0.00044210911971543986,
+              "err_BV": 0.0004420514891272044,
+              "err_BCV": 0.0004435062499365029
+            }
+          },
+          "contrasts": {
+            "vertical_given_climate": {
+              "gain": -0.0000013971302210630108,
+              "relative_gain": -0.00316014793352886,
+              "positive_blockpairs": 52,
+              "blockpairs": 101,
+              "regional_gain": {
+                "Africa": -0.0000013971302210630108
+              },
+              "omit_region_gain_range": null
+            },
+            "climate_given_vertical": {
+              "gain": -0.0000014547608092984998,
+              "relative_gain": -0.003290930683597084,
+              "positive_blockpairs": 46,
+              "blockpairs": 101,
+              "regional_gain": {
+                "Africa": -0.0000014547608092984998
+              },
+              "omit_region_gain_range": null
+            },
+            "both_given_base": {
+              "gain": -0.0000030147208956772844,
+              "relative_gain": -0.0068439928963943235,
+              "positive_blockpairs": 44,
+              "blockpairs": 101,
+              "regional_gain": {
+                "Africa": -0.0000030147208956772844
+              },
+              "omit_region_gain_range": null
+            }
+          },
+          "training_regions": [
+            "East_Asia",
+            "North_America",
+            "South_America",
+            "South_Southeast_Asia"
+          ],
+          "test_regions": [
+            "Africa"
+          ],
+          "training_edges": 3698,
+          "test_edges": 843,
+          "out_of_train_range_fraction": {
+            "terrain": 0,
+            "amount": 0,
+            "local_climate": 0.0035587188612099642,
+            "richness_ratio": 0,
+            "log_richness": 0,
+            "shot_diff": 0.0011862396204033216,
+            "shot_mean": 0,
+            "step": 0,
+            "row_step": 0,
+            "col_step": 0,
+            "species_T": 0,
+            "climate": 0,
+            "vertical": 0
+          },
+          "normal_eq_error": 4.8138576458356397e-17,
+          "MSE_replay_error": 1.0842021724855044e-19
+        },
+        "East_Asia": {
+          "MSE": {
+            "N": 0.009347433108689152,
+            "B": 0.0012706321387799394,
+            "BC": 0.001261577635693405,
+            "BV": 0.001270021459902832,
+            "BCV": 0.0012607441858628909
+          },
+          "regional_MSE": {
+            "East_Asia": {
+              "err_N": 0.009347433108689152,
+              "err_B": 0.0012706321387799394,
+              "err_BC": 0.001261577635693405,
+              "err_BV": 0.001270021459902832,
+              "err_BCV": 0.0012607441858628909
+            }
+          },
+          "contrasts": {
+            "vertical_given_climate": {
+              "gain": 8.334498305141865e-7,
+              "relative_gain": 0.0006606409363432436,
+              "positive_blockpairs": 49,
+              "blockpairs": 128,
+              "regional_gain": {
+                "East_Asia": 8.334498305141865e-7
+              },
+              "omit_region_gain_range": null
+            },
+            "climate_given_vertical": {
+              "gain": 0.00000927727403994116,
+              "relative_gain": 0.0073048167553412474,
+              "positive_blockpairs": 90,
+              "blockpairs": 128,
+              "regional_gain": {
+                "East_Asia": 0.00000927727403994116
+              },
+              "omit_region_gain_range": null
+            },
+            "both_given_base": {
+              "gain": 0.000009887952917048468,
+              "relative_gain": 0.007781916272433403,
+              "positive_blockpairs": 90,
+              "blockpairs": 128,
+              "regional_gain": {
+                "East_Asia": 0.000009887952917048468
+              },
+              "omit_region_gain_range": null
+            }
+          },
+          "training_regions": [
+            "Africa",
+            "North_America",
+            "South_America",
+            "South_Southeast_Asia"
+          ],
+          "test_regions": [
+            "East_Asia"
+          ],
+          "training_edges": 3592,
+          "test_edges": 949,
+          "out_of_train_range_fraction": {
+            "terrain": 0,
+            "amount": 0.003161222339304531,
+            "local_climate": 0,
+            "richness_ratio": 0,
+            "log_richness": 0,
+            "shot_diff": 0.001053740779768177,
+            "shot_mean": 0,
+            "step": 0,
+            "row_step": 0,
+            "col_step": 0,
+            "species_T": 0,
+            "climate": 0,
+            "vertical": 0.001053740779768177
+          },
+          "normal_eq_error": 9.540979117872439e-18,
+          "MSE_replay_error": 1.734723475976807e-18
+        },
+        "North_America": {
+          "MSE": {
+            "N": 0.0031163033984350067,
+            "B": 0.0006411235558964597,
+            "BC": 0.0006419027328652255,
+            "BV": 0.0006415101928029607,
+            "BCV": 0.0006422863558842723
+          },
+          "regional_MSE": {
+            "North_America": {
+              "err_N": 0.0031163033984350067,
+              "err_B": 0.0006411235558964597,
+              "err_BC": 0.0006419027328652255,
+              "err_BV": 0.0006415101928029607,
+              "err_BCV": 0.0006422863558842723
+            }
+          },
+          "contrasts": {
+            "vertical_given_climate": {
+              "gain": -3.8362301904674376e-7,
+              "relative_gain": -0.0005976341888036323,
+              "positive_blockpairs": 54,
+              "blockpairs": 103,
+              "regional_gain": {
+                "North_America": -3.8362301904674376e-7
+              },
+              "omit_region_gain_range": null
+            },
+            "climate_given_vertical": {
+              "gain": -7.761630813116019e-7,
+              "relative_gain": -0.001209899842620271,
+              "positive_blockpairs": 49,
+              "blockpairs": 103,
+              "regional_gain": {
+                "North_America": -7.761630813116019e-7
+              },
+              "omit_region_gain_range": null
+            },
+            "both_given_base": {
+              "gain": -0.0000011627999878126097,
+              "relative_gain": -0.0018136909447769532,
+              "positive_blockpairs": 52,
+              "blockpairs": 103,
+              "regional_gain": {
+                "North_America": -0.0000011627999878126097
+              },
+              "omit_region_gain_range": null
+            }
+          },
+          "training_regions": [
+            "Africa",
+            "East_Asia",
+            "South_America",
+            "South_Southeast_Asia"
+          ],
+          "test_regions": [
+            "North_America"
+          ],
+          "training_edges": 3877,
+          "test_edges": 664,
+          "out_of_train_range_fraction": {
+            "terrain": 0,
+            "amount": 0,
+            "local_climate": 0.0015060240963855422,
+            "richness_ratio": 0,
+            "log_richness": 0,
+            "shot_diff": 0,
+            "shot_mean": 0,
+            "step": 0,
+            "row_step": 0,
+            "col_step": 0,
+            "species_T": 0,
+            "climate": 0,
+            "vertical": 0
+          },
+          "normal_eq_error": 9.974659986866641e-18,
+          "MSE_replay_error": 2.168404344971009e-19
+        },
+        "South_America": {
+          "MSE": {
+            "N": 0.0015688307975206574,
+            "B": 0.0002646734550783628,
+            "BC": 0.0002624548727342398,
+            "BV": 0.0002707877235001695,
+            "BCV": 0.0002695989973617429
+          },
+          "regional_MSE": {
+            "South_America": {
+              "err_N": 0.0015688307975206574,
+              "err_B": 0.0002646734550783628,
+              "err_BC": 0.0002624548727342398,
+              "err_BV": 0.0002707877235001695,
+              "err_BCV": 0.0002695989973617429
+            }
+          },
+          "contrasts": {
+            "vertical_given_climate": {
+              "gain": -0.000007144124627503068,
+              "relative_gain": -0.02722039241670763,
+              "positive_blockpairs": 43,
+              "blockpairs": 144,
+              "regional_gain": {
+                "South_America": -0.000007144124627503068
+              },
+              "omit_region_gain_range": null
+            },
+            "climate_given_vertical": {
+              "gain": 0.000001188726138426617,
+              "relative_gain": 0.004389881945389865,
+              "positive_blockpairs": 107,
+              "blockpairs": 144,
+              "regional_gain": {
+                "South_America": 0.000001188726138426617
+              },
+              "omit_region_gain_range": null
+            },
+            "both_given_base": {
+              "gain": -0.00000492554228338008,
+              "relative_gain": -0.018609883948965556,
+              "positive_blockpairs": 102,
+              "blockpairs": 144,
+              "regional_gain": {
+                "South_America": -0.00000492554228338008
+              },
+              "omit_region_gain_range": null
+            }
+          },
+          "training_regions": [
+            "Africa",
+            "East_Asia",
+            "North_America",
+            "South_Southeast_Asia"
+          ],
+          "test_regions": [
+            "South_America"
+          ],
+          "training_edges": 3013,
+          "test_edges": 1528,
+          "out_of_train_range_fraction": {
+            "terrain": 0.0013089005235602095,
+            "amount": 0.001963350785340314,
+            "local_climate": 0,
+            "richness_ratio": 0,
+            "log_richness": 0.7460732984293194,
+            "shot_diff": 0,
+            "shot_mean": 0.004581151832460733,
+            "step": 0,
+            "row_step": 0,
+            "col_step": 0,
+            "species_T": 0,
+            "climate": 0.001963350785340314,
+            "vertical": 0.001963350785340314
+          },
+          "normal_eq_error": 3.382710778154774e-17,
+          "MSE_replay_error": 2.168404344971009e-19
+        },
+        "South_Southeast_Asia": {
+          "MSE": {
+            "N": 0.003161660010214397,
+            "B": 0.001286597473311263,
+            "BC": 0.0012858206234087426,
+            "BV": 0.0012872110490713832,
+            "BCV": 0.001286529977380897
+          },
+          "regional_MSE": {
+            "South_Southeast_Asia": {
+              "err_N": 0.003161660010214397,
+              "err_B": 0.001286597473311263,
+              "err_BC": 0.0012858206234087426,
+              "err_BV": 0.0012872110490713832,
+              "err_BCV": 0.001286529977380897
+            }
+          },
+          "contrasts": {
+            "vertical_given_climate": {
+              "gain": -7.093539721544452e-7,
+              "relative_gain": -0.0005516741287551681,
+              "positive_blockpairs": 41,
+              "blockpairs": 104,
+              "regional_gain": {
+                "South_Southeast_Asia": -7.093539721544452e-7
+              },
+              "omit_region_gain_range": null
+            },
+            "climate_given_vertical": {
+              "gain": 6.810716904860336e-7,
+              "relative_gain": 0.0005291064670221489,
+              "positive_blockpairs": 70,
+              "blockpairs": 104,
+              "regional_gain": {
+                "South_Southeast_Asia": 6.810716904860336e-7
+              },
+              "omit_region_gain_range": null
+            },
+            "both_given_base": {
+              "gain": 6.749593036593321e-8,
+              "relative_gain": 0.0000524607981641855,
+              "positive_blockpairs": 65,
+              "blockpairs": 104,
+              "regional_gain": {
+                "South_Southeast_Asia": 6.749593036593321e-8
+              },
+              "omit_region_gain_range": null
+            }
+          },
+          "training_regions": [
+            "Africa",
+            "East_Asia",
+            "North_America",
+            "South_America"
+          ],
+          "test_regions": [
+            "South_Southeast_Asia"
+          ],
+          "training_edges": 3984,
+          "test_edges": 557,
+          "out_of_train_range_fraction": {
+            "terrain": 0.003590664272890485,
+            "amount": 0,
+            "local_climate": 0,
+            "richness_ratio": 0.005385996409335727,
+            "log_richness": 0,
+            "shot_diff": 0,
+            "shot_mean": 0,
+            "step": 0,
+            "row_step": 0,
+            "col_step": 0,
+            "species_T": 0.005385996409335727,
+            "climate": 0.003590664272890485,
+            "vertical": 0
+          },
+          "normal_eq_error": 9.053088140253962e-18,
+          "MSE_replay_error": 4.336808689942018e-19
+        }
+      }
+    },
+    {
+      "setting": "queen",
+      "support": [
+        {
+          "region": "Africa",
+          "eligible_cells": 538,
+          "edges": 1631,
+          "zero_species_edges": 56,
+          "blockpairs": 133,
+          "species": 190,
+          "admit": true,
+          "environment_cells": 538,
+          "assigned_testblocks": 47,
+          "extension_admit": true
+        },
+        {
+          "region": "Australasia",
+          "eligible_cells": 39,
+          "edges": 42,
+          "zero_species_edges": 11,
+          "blockpairs": 11,
+          "species": 82,
+          "admit": false,
+          "environment_cells": 39,
+          "assigned_testblocks": 0,
+          "extension_admit": false
+        },
+        {
+          "region": "East_Asia",
+          "eligible_cells": 608,
+          "edges": 1802,
+          "zero_species_edges": 97,
+          "blockpairs": 165,
+          "species": 211,
+          "admit": true,
+          "environment_cells": 608,
+          "assigned_testblocks": 60,
+          "extension_admit": true
+        },
+        {
+          "region": "Europe",
+          "eligible_cells": 91,
+          "edges": 132,
+          "zero_species_edges": 9,
+          "blockpairs": 32,
+          "species": 35,
+          "admit": true,
+          "environment_cells": 91,
+          "assigned_testblocks": 16,
+          "extension_admit": false
+        },
+        {
+          "region": "North_America",
+          "eligible_cells": 453,
+          "edges": 1258,
+          "zero_species_edges": 434,
+          "blockpairs": 128,
+          "species": 162,
+          "admit": true,
+          "environment_cells": 453,
+          "assigned_testblocks": 50,
+          "extension_admit": true
+        },
+        {
+          "region": "South_America",
+          "eligible_cells": 888,
+          "edges": 2993,
+          "zero_species_edges": 94,
+          "blockpairs": 199,
+          "species": 273,
+          "admit": true,
+          "environment_cells": 888,
+          "assigned_testblocks": 63,
+          "extension_admit": true
+        },
+        {
+          "region": "South_Southeast_Asia",
+          "eligible_cells": 409,
+          "edges": 1032,
+          "zero_species_edges": 42,
+          "blockpairs": 127,
+          "species": 325,
+          "admit": true,
+          "environment_cells": 409,
+          "assigned_testblocks": 55,
+          "extension_admit": true
+        }
+      ],
+      "edges": 8716,
+      "old_edges": 7684,
+      "new_edges": 1032,
+      "new_regions": [
+        "South_Southeast_Asia"
+      ],
+      "status": "EVALUATED",
+      "old_species": 730,
+      "new_species": 325,
+      "new_only_species": 190,
+      "shared_species": 135,
+      "regional_effects": {
+        "Africa": {
+          "status": "EVALUATED",
+          "rank": 13,
+          "blockpairs": 133,
+          "climate_residual_sd": 0.5849201516776978,
+          "vertical_residual_sd": 0.7994997356893109,
+          "effects": {
+            "climate": {
+              "recent_0_10": 0.0021782048814501095,
+              "middle_10_30": 0.003716750952299605,
+              "deep_30_60": 0.0029777003591615094
+            },
+            "vertical": {
+              "recent_0_10": -0.0011574429744473412,
+              "middle_10_30": -0.002421548416430109,
+              "deep_30_60": -0.0024340524643078243
+            }
+          },
+          "vertical_minus_climate": {
+            "recent_0_10": -0.0033356478558974507,
+            "middle_10_30": -0.006138299368729714,
+            "deep_30_60": -0.005411752823469333
+          },
+          "regression_replay_error": 1.2793585635328952e-16,
+          "specificity": 0.0020761049675718825
+        },
+        "East_Asia": {
+          "status": "EVALUATED",
+          "rank": 13,
+          "blockpairs": 165,
+          "climate_residual_sd": 0.7148325622306339,
+          "vertical_residual_sd": 0.5154905030815682,
+          "effects": {
+            "climate": {
+              "recent_0_10": -0.000766244811486086,
+              "middle_10_30": -0.0024735186353509967,
+              "deep_30_60": -0.000981178454295565
+            },
+            "vertical": {
+              "recent_0_10": 0.00018376558224951836,
+              "middle_10_30": 0.0020465918885712335,
+              "deep_30_60": -0.0016984010487446008
+            }
+          },
+          "vertical_minus_climate": {
+            "recent_0_10": 0.0009500103937356044,
+            "middle_10_30": 0.00452011052392223,
+            "deep_30_60": -0.0007172225944490358
+          },
+          "regression_replay_error": 3.3924685977071434e-16,
+          "specificity": 0.0016672329881846403
+        },
+        "North_America": {
+          "status": "EVALUATED",
+          "rank": 13,
+          "blockpairs": 128,
+          "climate_residual_sd": 0.6690300380892902,
+          "vertical_residual_sd": 0.6973740382375223,
+          "effects": {
+            "climate": {
+              "recent_0_10": -0.0003581288259874465,
+              "middle_10_30": -0.0013421359838403522,
+              "deep_30_60": -0.0014139228565671525
+            },
+            "vertical": {
+              "recent_0_10": -0.00024630097357818126,
+              "middle_10_30": 0.0002508917634977759,
+              "deep_30_60": -0.0013802971517067433
+            }
+          },
+          "vertical_minus_climate": {
+            "recent_0_10": 0.00011182785240926524,
+            "middle_10_30": 0.0015930277473381281,
+            "deep_30_60": 0.00003362570486040921
+          },
+          "regression_replay_error": 1.9174115420406146e-16,
+          "specificity": 0.00007820214754885603
+        },
+        "South_America": {
+          "status": "EVALUATED",
+          "rank": 13,
+          "blockpairs": 199,
+          "climate_residual_sd": 0.5413829424319242,
+          "vertical_residual_sd": 0.6839908191898546,
+          "effects": {
+            "climate": {
+              "recent_0_10": -0.0011431021446776028,
+              "middle_10_30": -0.0022281826264144897,
+              "deep_30_60": -0.0021944192318149925
+            },
+            "vertical": {
+              "recent_0_10": 0.00042521595443913217,
+              "middle_10_30": 0.00019730982710027749,
+              "deep_30_60": 0.0004336644536066771
+            }
+          },
+          "vertical_minus_climate": {
+            "recent_0_10": 0.001568318099116735,
+            "middle_10_30": 0.002425492453514767,
+            "deep_30_60": 0.0026280836854216698
+          },
+          "regression_replay_error": 2.8189256484623115e-17,
+          "specificity": -0.0010597655863049348
+        },
+        "South_Southeast_Asia": {
+          "status": "EVALUATED",
+          "rank": 13,
+          "blockpairs": 127,
+          "climate_residual_sd": 0.6694132428734646,
+          "vertical_residual_sd": 0.6471334878207452,
+          "effects": {
+            "climate": {
+              "recent_0_10": 0.0009848449882435086,
+              "middle_10_30": 0.00023112726650560038,
+              "deep_30_60": -0.00014928583641549316
+            },
+            "vertical": {
+              "recent_0_10": -0.0010640763494539187,
+              "middle_10_30": -0.0014099055665519429,
+              "deep_30_60": 0.00005705970731759895
+            }
+          },
+          "vertical_minus_climate": {
+            "recent_0_10": -0.0020489213376974273,
+            "middle_10_30": -0.0016410328330575433,
+            "deep_30_60": 0.0002063455437330921
+          },
+          "regression_replay_error": 1.0104764247564901e-16,
+          "specificity": -0.0022552668814305194
+        }
+      },
+      "old_to_new": {
+        "MSE": {
+          "N": 0.0035595950456379696,
+          "B": 0.0015336594158976658,
+          "BC": 0.0015239325725277908,
+          "BV": 0.0015349209419106874,
+          "BCV": 0.0015249765862712641
+        },
+        "regional_MSE": {
+          "South_Southeast_Asia": {
+            "err_N": 0.0035595950456379696,
+            "err_B": 0.0015336594158976658,
+            "err_BC": 0.0015239325725277908,
+            "err_BV": 0.0015349209419106874,
+            "err_BCV": 0.0015249765862712641
+          }
+        },
+        "contrasts": {
+          "vertical_given_climate": {
+            "gain": -0.0000010440137434733797,
+            "relative_gain": -0.0006850786985553069,
+            "positive_blockpairs": 56,
+            "blockpairs": 127,
+            "regional_gain": {
+              "South_Southeast_Asia": -0.0000010440137434733797
+            },
+            "omit_region_gain_range": null
+          },
+          "climate_given_vertical": {
+            "gain": 0.000009944355639423113,
+            "relative_gain": 0.006478741261451723,
+            "positive_blockpairs": 76,
+            "blockpairs": 127,
+            "regional_gain": {
+              "South_Southeast_Asia": 0.000009944355639423113
+            },
+            "omit_region_gain_range": null
+          },
+          "both_given_base": {
+            "gain": 0.000008682829626401512,
+            "relative_gain": 0.005661510982423282,
+            "positive_blockpairs": 79,
+            "blockpairs": 127,
+            "regional_gain": {
+              "South_Southeast_Asia": 0.000008682829626401512
+            },
+            "omit_region_gain_range": null
+          }
+        },
+        "training_regions": [
+          "Africa",
+          "East_Asia",
+          "North_America",
+          "South_America"
+        ],
+        "test_regions": [
+          "South_Southeast_Asia"
+        ],
+        "training_edges": 7684,
+        "test_edges": 1032,
+        "out_of_train_range_fraction": {
+          "terrain": 0.007751937984496124,
+          "amount": 0,
+          "local_climate": 0,
+          "richness_ratio": 0.005813953488372093,
+          "log_richness": 0,
+          "shot_diff": 0,
+          "shot_mean": 0,
+          "step": 0,
+          "row_step": 0,
+          "col_step": 0,
+          "species_T": 0.0048449612403100775,
+          "climate": 0.007751937984496124,
+          "vertical": 0
+        },
+        "normal_eq_error": 2.4936649967166602e-17,
+        "MSE_replay_error": 8.673617379884035e-19
+      }
+    },
+    {
+      "setting": "richer",
+      "support": [
+        {
+          "region": "Africa",
+          "eligible_cells": 536,
+          "edges": 841,
+          "zero_species_edges": 48,
+          "blockpairs": 101,
+          "species": 190,
+          "admit": true,
+          "environment_cells": 538,
+          "assigned_testblocks": 47,
+          "extension_admit": true
+        },
+        {
+          "region": "Australasia",
+          "eligible_cells": 32,
+          "edges": 24,
+          "zero_species_edges": 7,
+          "blockpairs": 7,
+          "species": 75,
+          "admit": false,
+          "environment_cells": 39,
+          "assigned_testblocks": 0,
+          "extension_admit": false
+        },
+        {
+          "region": "East_Asia",
+          "eligible_cells": 495,
+          "edges": 788,
+          "zero_species_edges": 26,
+          "blockpairs": 105,
+          "species": 211,
+          "admit": true,
+          "environment_cells": 608,
+          "assigned_testblocks": 48,
+          "extension_admit": true
+        },
+        {
+          "region": "Europe",
+          "eligible_cells": 91,
+          "edges": 76,
+          "zero_species_edges": 9,
+          "blockpairs": 24,
+          "species": 35,
+          "admit": false,
+          "environment_cells": 91,
+          "assigned_testblocks": 0,
+          "extension_admit": false
+        },
+        {
+          "region": "North_America",
+          "eligible_cells": 316,
+          "edges": 457,
+          "zero_species_edges": 135,
+          "blockpairs": 72,
+          "species": 162,
+          "admit": true,
+          "environment_cells": 453,
+          "assigned_testblocks": 36,
+          "extension_admit": true
+        },
+        {
+          "region": "South_America",
+          "eligible_cells": 876,
+          "edges": 1516,
+          "zero_species_edges": 70,
+          "blockpairs": 141,
+          "species": 269,
+          "admit": true,
+          "environment_cells": 888,
+          "assigned_testblocks": 59,
+          "extension_admit": true
+        },
+        {
+          "region": "South_Southeast_Asia",
+          "eligible_cells": 407,
+          "edges": 554,
+          "zero_species_edges": 32,
+          "blockpairs": 104,
+          "species": 321,
+          "admit": true,
+          "environment_cells": 409,
+          "assigned_testblocks": 54,
+          "extension_admit": true
+        }
+      ],
+      "edges": 4156,
+      "old_edges": 3602,
+      "new_edges": 554,
+      "new_regions": [
+        "South_Southeast_Asia"
+      ],
+      "status": "EVALUATED",
+      "old_species": 726,
+      "new_species": 321,
+      "new_only_species": 186,
+      "shared_species": 135,
+      "regional_effects": {
+        "Africa": {
+          "status": "EVALUATED",
+          "rank": 12,
+          "blockpairs": 101,
+          "climate_residual_sd": 0.6286791607076297,
+          "vertical_residual_sd": 0.7207017460708314,
+          "effects": {
+            "climate": {
+              "recent_0_10": 0.0012997126706328806,
+              "middle_10_30": 0.0009532655837304407,
+              "deep_30_60": 0.0010014006102125744
+            },
+            "vertical": {
+              "recent_0_10": -0.0014118281054862668,
+              "middle_10_30": -0.0024851986029257177,
+              "deep_30_60": -0.0019708447472134424
+            }
+          },
+          "vertical_minus_climate": {
+            "recent_0_10": -0.0027115407761191474,
+            "middle_10_30": -0.0034384641866561584,
+            "deep_30_60": -0.002972245357426017
+          },
+          "regression_replay_error": 6.418476861114186e-17,
+          "specificity": 0.00026070458130686945
+        },
+        "East_Asia": {
+          "status": "EVALUATED",
+          "rank": 12,
+          "blockpairs": 105,
+          "climate_residual_sd": 0.7191202415925798,
+          "vertical_residual_sd": 0.48555973736737473,
+          "effects": {
+            "climate": {
+              "recent_0_10": 0.0008724821737954471,
+              "middle_10_30": 0.002457876414917924,
+              "deep_30_60": 0.0035469613270775364
+            },
+            "vertical": {
+              "recent_0_10": 0.0006102438769507602,
+              "middle_10_30": 0.001856290458791844,
+              "deep_30_60": -0.0024097707525153316
+            }
+          },
+          "vertical_minus_climate": {
+            "recent_0_10": -0.0002622382968446869,
+            "middle_10_30": -0.0006015859561260802,
+            "deep_30_60": -0.005956732079592868
+          },
+          "regression_replay_error": 4.358492733391728e-17,
+          "specificity": 0.0056944937827481815
+        },
+        "North_America": {
+          "status": "EVALUATED",
+          "rank": 12,
+          "blockpairs": 72,
+          "climate_residual_sd": 0.6540681802522549,
+          "vertical_residual_sd": 0.7522541380713252,
+          "effects": {
+            "climate": {
+              "recent_0_10": -0.0008208154173490619,
+              "middle_10_30": -0.0022846344741696226,
+              "deep_30_60": -0.0025417227986113283
+            },
+            "vertical": {
+              "recent_0_10": -0.00043384584013602887,
+              "middle_10_30": -0.0003285900144649257,
+              "deep_30_60": -0.001016293849857683
+            }
+          },
+          "vertical_minus_climate": {
+            "recent_0_10": 0.00038696957721303304,
+            "middle_10_30": 0.0019560444597046967,
+            "deep_30_60": 0.0015254289487536452
+          },
+          "regression_replay_error": 9.063930161978817e-17,
+          "specificity": -0.0011384593715406122
+        },
+        "South_America": {
+          "status": "EVALUATED",
+          "rank": 12,
+          "blockpairs": 141,
+          "climate_residual_sd": 0.5425970911950849,
+          "vertical_residual_sd": 0.6574364422794265,
+          "effects": {
+            "climate": {
+              "recent_0_10": -0.0004250090732970122,
+              "middle_10_30": -0.001328806658963789,
+              "deep_30_60": -0.0019541800719653055
+            },
+            "vertical": {
+              "recent_0_10": 0.00022954830818408144,
+              "middle_10_30": 0.0001814989034383617,
+              "deep_30_60": 0.00011261216627868326
+            }
+          },
+          "vertical_minus_climate": {
+            "recent_0_10": 0.0006545573814810936,
+            "middle_10_30": 0.0015103055624021507,
+            "deep_30_60": 0.002066792238243989
+          },
+          "regression_replay_error": 7.090682208055199e-17,
+          "specificity": -0.001412234856762895
+        },
+        "South_Southeast_Asia": {
+          "status": "EVALUATED",
+          "rank": 12,
+          "blockpairs": 104,
+          "climate_residual_sd": 0.6642885185123834,
+          "vertical_residual_sd": 0.68206979388638,
+          "effects": {
+            "climate": {
+              "recent_0_10": 0.0004681448221387479,
+              "middle_10_30": 0.0006107279647499873,
+              "deep_30_60": 0.0006994494327763592
+            },
+            "vertical": {
+              "recent_0_10": -0.0005578784166633951,
+              "middle_10_30": -0.0024078154178844404,
+              "deep_30_60": -0.001759831775670461
+            }
+          },
+          "vertical_minus_climate": {
+            "recent_0_10": -0.001026023238802143,
+            "middle_10_30": -0.003018543382634428,
+            "deep_30_60": -0.0024592812084468204
+          },
+          "regression_replay_error": 6.299214622140781e-17,
+          "specificity": 0.0014332579696446773
+        }
+      },
+      "old_to_new": {
+        "MSE": {
+          "N": 0.002147642969965091,
+          "B": 0.0006230280382243635,
+          "BC": 0.0006272062960588619,
+          "BV": 0.0006233367660484536,
+          "BCV": 0.0006277230201756218
+        },
+        "regional_MSE": {
+          "South_Southeast_Asia": {
+            "err_N": 0.002147642969965091,
+            "err_B": 0.0006230280382243635,
+            "err_BC": 0.0006272062960588619,
+            "err_BV": 0.0006233367660484536,
+            "err_BCV": 0.0006277230201756218
+          }
+        },
+        "contrasts": {
+          "vertical_given_climate": {
+            "gain": -5.167241167598186e-7,
+            "relative_gain": -0.0008238503344222253,
+            "positive_blockpairs": 41,
+            "blockpairs": 104,
+            "regional_gain": {
+              "South_Southeast_Asia": -5.167241167598186e-7
+            },
+            "omit_region_gain_range": null
+          },
+          "climate_given_vertical": {
+            "gain": -0.00000438625412716815,
+            "relative_gain": -0.007036732575513115,
+            "positive_blockpairs": 32,
+            "blockpairs": 104,
+            "regional_gain": {
+              "South_Southeast_Asia": -0.00000438625412716815
+            },
+            "omit_region_gain_range": null
+          },
+          "both_given_base": {
+            "gain": -0.0000046949819512581284,
+            "relative_gain": -0.007535747451493317,
+            "positive_blockpairs": 33,
+            "blockpairs": 104,
+            "regional_gain": {
+              "South_Southeast_Asia": -0.0000046949819512581284
+            },
+            "omit_region_gain_range": null
+          }
+        },
+        "training_regions": [
+          "Africa",
+          "East_Asia",
+          "North_America",
+          "South_America"
+        ],
+        "test_regions": [
+          "South_Southeast_Asia"
+        ],
+        "training_edges": 3602,
+        "test_edges": 554,
+        "out_of_train_range_fraction": {
+          "terrain": 0.0036101083032490976,
+          "amount": 0,
+          "local_climate": 0,
+          "richness_ratio": 0,
+          "log_richness": 0,
+          "shot_diff": 0,
+          "shot_mean": 0,
+          "step": 0,
+          "row_step": 0,
+          "col_step": 0,
+          "species_T": 0,
+          "climate": 0.0036101083032490976,
+          "vertical": 0
+        },
+        "normal_eq_error": 3.5128150388530344e-17,
+        "MSE_replay_error": 2.168404344971009e-19
+      }
+    }
+  ],
+  "dated_replay_error": 1.7763568394002505e-15,
+  "primary_gate": false
+}
