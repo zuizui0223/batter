@@ -24,7 +24,7 @@ def getfile(layer,tile):
         with p.open("wb") as f:
             for b in r.iter_content(1024*1024):
                 if not b:continue
-                n+=len(b);require(n<=750*1024**2,"tile cap 750 MiB");hh.update(b);f.write(b)
+                n+=len(b);require(n<=2*1024**3,"tile cap 2 GiB");hh.update(b);f.write(b)
         if r.headers.get("Content-Length") and not r.headers.get("Content-Encoding"):
             require(n==int(r.headers["Content-Length"]),"length")
         generation=r.headers.get("x-goog-generation")

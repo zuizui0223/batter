@@ -1,0 +1,2 @@
+# East Asia retry
+Run 47301776061 completed Africa and South America, but East Asia stopped at the 750 MiB download cap. This is a source-size stop, not a zero-loss observation. Raise the cap to 2 GiB (native tile uncompressed pixel payload is 1.6 GB) and rerun the identical East Asia tile selection and analysis. No exposure, matching, outcome, or threshold changed. Preserve the original two completed region artifacts.
