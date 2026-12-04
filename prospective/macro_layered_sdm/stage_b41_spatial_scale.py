@@ -144,5 +144,5 @@ for i,o in enumerate(outcomes):
   conditions={"regions":sum(np.sign(a)==sgn for a in reg)>=4,"sensitivity":all(np.sign(a)==sgn for a in sens.values()),"restricted_nulls":all(a<=.05 for a in pa.values()),"deviation_sign":all(np.sign(v["deviation"][i][j])==sgn for v in null.values())}
   tests.append({"outcome":o,"component":label,"value":float(obs[i,j]),"regions_same_sign":int(sum(np.sign(a)==sgn for a in reg)),"sensitivity":sens,"p_maxT":pa,"conditions":conditions,"eligible":all(conditions.values())})
 report={"source":source,"parents":len(df),"native":int(df.native_n.sum()),"taxa":213,"outcomes":outcomes,"components":labels,"settings":settings,"null":null,"cv":cv,"cv_support":cv_support,"tests":tests,"audit":A41,"limits":"Fixed mapped range support; weighted residual covariance partition, not a realized ecological response scale or causal effect."}
-(out/"result.json").write_text(json.dumps(report,indent=2,allow_nan=False))
-print("B41_RESULT",json.dumps(report,allow_nan=False),flush=True)
+(out/"result.json").write_text(json.dumps(report,indent=2,allow_nan=False,default=lambda x:x.item() if isinstance(x,np.generic) else (_ for _ in ()).throw(TypeError(type(x).__name__))))
+print("B41_RESULT",json.dumps(report,allow_nan=False,default=lambda x:x.item() if isinstance(x,np.generic) else (_ for _ in ()).throw(TypeError(type(x).__name__))),flush=True)
