@@ -1,0 +1,46 @@
+name: FD31B observed trait-layer assignment diagnostic
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd31b-observed-assignment.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  observed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3
+          python -m py_compile prospective/vertical_fd_sdm/fd31/run_fd31b.py
+      - name: Retrieve exact archived sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p fd31b_inputs
+          while read -r id filename; do
+            gh api repos/zuizui0223/batter/actions/artifacts/$id/zip > "fd31b_inputs/$filename"
+          done <<'EOF'
+          15807953977 fd21-pinned-forest-input.zip
+          15069663941 crane-physical-lsa-crosswalk.zip
+          15310012081 global-acoustic-traits-329.zip
+          15826588805 fd26-reconstructed-metrics.zip
+          15786941482 fd12-elton-pinned.zip
+          EOF
+      - run: python -u prospective/vertical_fd_sdm/fd31/run_fd31b.py fd31b_inputs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd31b-observed-assignment
+          path: fd31b_out/
+          if-no-files-found: warn
+          retention-days: 90
