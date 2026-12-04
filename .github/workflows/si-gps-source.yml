@@ -1,0 +1,23 @@
+name: Independent sympatric bat GPS source census
+on:
+  push:
+    branches: [analysis/acoustic-sister-disparity-20261204]
+    paths: ['.github/workflows/si-gps-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Acquire official source and audit schema
+        run: python prospective/macro_community_fd/si_gps_source.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: si-gps-source
+          path: si_gps_source/
+          retention-days: 30
+          if-no-files-found: error
