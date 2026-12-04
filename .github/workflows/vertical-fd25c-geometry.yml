@@ -1,0 +1,38 @@
+name: FD25C exact geometry and exposure coverage
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd25c-geometry.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3
+          python -m py_compile prospective/vertical_fd_sdm/fd25/run_fd25c.py
+          python prospective/vertical_fd_sdm/fd25/run_fd25c.py --selftest
+      - name: Download pinned annual native, range and loss pilot artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p fd25c_inputs
+          for id in 15816194824 15743585403 15825590059 15823912844 15824447525; do
+            gh api repos/zuizui0223/batter/actions/artifacts/$id/zip > fd25c_inputs/$id.zip
+          done
+      - run: python -u prospective/vertical_fd_sdm/fd25/run_fd25c.py fd25c_inputs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd25c-geometry
+          path: fd25c_out/
+          if-no-files-found: warn
+          retention-days: 90
