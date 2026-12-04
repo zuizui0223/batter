@@ -14,7 +14,15 @@ def main():
         assert z.testzip() is None
         b=z.read("native_environment_cache.npz")
     assert sha(b)=="6190a7cfe4156a3d6fb495ddd0d007d195224c91e05471d4d4658e54fd421fdf"
+    env=np.load(io.BytesIO(b),allow_pickle=False)
+    b=pathlib.Path("geometry.zip").read_bytes()
+    assert sha(b)=="c3d722fb48fd011d48be777026461a787ef386919b979a98ca36a771cde637b3"
+    with zipfile.ZipFile(io.BytesIO(b)) as z:
+        assert z.testzip() is None
+        b=z.read("gedi_absolute_profiles.npz")
+    assert sha(b)=="1088918e48b7326fcab7c69bc514feb05d3556feeb2864d47ed968f58aa81c77"
     a=np.load(io.BytesIO(b),allow_pickle=False)
+    assert all(np.array_equal(env[k],a[k]) for k in ["row","col","region","regions"])
     assert len(a["row"])==167361 and tuple(a["shape"])==(965,2881) and int(a["epsg"])==6933
     assert sha(np.c_[a["row"],a["col"],a["region"]].astype("<i4").tobytes())=="863ca3028a3f66eff358c9082021c9510d542fc62fee998d13ef75080954d38f"
     r=requests.get("https://cmr.earthdata.nasa.gov/search/granules.json",params={"collection_concept_id":R["collection"],"page_size":2000},timeout=(20,90));r.raise_for_status()
