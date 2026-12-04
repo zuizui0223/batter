@@ -1,0 +1,83 @@
+name: B29 paired forest source recovery
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b29-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Public Dryad version recovery and related dataset metadata
+        run: |
+          python - <<'PY'
+          import urllib.request,urllib.error,urllib.parse,json,pathlib,hashlib,zipfile,io,re
+          out=pathlib.Path("b29_source");out.mkdir(exist_ok=True)
+          base="https://datadryad.org"
+          doi="10.5061/dryad.0vt4b8h2d"
+          records={}
+          def get(k,u,cap=40*1024*1024,save=True):
+              rec={"url":u}
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Academic public data verification","Accept":"*/*"}),timeout=20) as r:
+                      rec.update(http=r.status,final_url=r.geturl().split("?")[0],content_type=r.headers.get("Content-Type"))
+                      b=r.read(cap+1)
+                      if len(b)>cap:raise ValueError("size cap")
+                      rec.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),zip=zipfile.is_zipfile(io.BytesIO(b)))
+                      if rec["zip"]:
+                          with zipfile.ZipFile(io.BytesIO(b)) as z:rec.update(members=z.namelist(),crc=z.testzip())
+                      if save:(out/(k+".bin")).write_bytes(b)
+                      records[k]=rec
+                      return b
+              except Exception as e:
+                  rec["error"]=str(e)[:200]
+                  if isinstance(e,urllib.error.HTTPError):rec["http"]=e.code
+                  records[k]=rec
+                  return b""
+          m=get("yoh_meta",base+"/api/v2/datasets/doi%3A"+urllib.parse.quote(doi,safe=""))
+          def obj(b):
+              try:return json.loads(b)
+              except:return {}
+          def href(d,k):
+              return urllib.parse.urljoin(base,d.get("_links",{}).get(k,{}).get("href",""))
+          meta=obj(m)
+          vers=href(meta,"stash:versions")
+          if vers.startswith(base+"/api/"):vm=obj(get("yoh_versions",vers))
+          else:vm={}
+          lst=vm.get("_embedded",{}).get("stash:versions",[])
+          if not lst:
+              vu=href(meta,"stash:version")
+              if vu.startswith(base+"/api/"):lst=[obj(get("yoh_version",vu))]
+          # Choose earliest published version with explicit clean data for compact recovery.
+          vs=[v for v in lst if v.get("versionNumber") is not None or v.get("id") is not None]
+          records["version_inventory"]=[{k:v.get(k) for k in ("id","versionNumber","publicationDate","lastModificationDate","storageSize")} for v in vs]
+          vs.sort(key=lambda v:(int(v.get("versionNumber") or 9999),str(v.get("publicationDate") or "")))
+          if vs:
+              v=vs[0]; vid=v.get("id")
+              if not vid:
+                  h=href(v,"self"); z=re.search(r"/versions/(\d+)",h);vid=int(z.group(1)) if z else None
+              if vid:
+                  records["chosen_version"]=vid
+                  fl=href(v,"stash:files")
+                  if not fl.startswith(base+"/api/"):fl=base+"/api/v2/versions/"+str(vid)+"/files"
+                  get("yoh_files",fl)
+                  dl=href(v,"stash:download")
+                  if not dl.startswith(base+"/api/"):dl=base+"/api/v2/versions/"+str(vid)+"/download"
+                  get("yoh_archive",dl)
+          # Public DataCite metadata search for related dataset title/DOI (bounded and no inferred data).
+          for k,q in [("muller_doi",'relatedIdentifiers.relatedIdentifier:"10.1016/j.foreco.2013.06.043"'),("muller_title",'titles.title:"From ground to above canopy"')]:
+              get(k,"https://api.datacite.org/dois?"+urllib.parse.urlencode({"query":q,"page[size]":25}),cap=2*1024*1024)
+          (out/"receipt.json").write_text(json.dumps(records,indent=2))
+          print((out/"receipt.json").read_text())
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b29-paired-source
+          path: b29_source/
+          retention-days: 30
+          if-no-files-found: error
