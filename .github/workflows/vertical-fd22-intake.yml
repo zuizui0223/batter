@@ -1,0 +1,24 @@
+name: FD22 public paired-method publication intake
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd22-intake.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5
+      - run: python prospective/vertical_fd_sdm/fd22/acquire.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fd22-public-source-intake
+          path: fd22_intake/
+          retention-days: 90
