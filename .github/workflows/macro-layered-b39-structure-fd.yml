@@ -1,0 +1,38 @@
+name: B39 macro structural functional diversity
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b39-structure-fd.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy pandas
+      - name: Retrieve exact sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15743585403/zip > recovered/range.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15686265288/zip > recovered/gedi.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15069663941/zip > recovered/trait.zip
+          curl -fL --max-time 30 'https://raw.githubusercontent.com/MegaPast2Future/PHYLACINE_1.2/db6f0a5584ef5b0d899770d231476c6589cb16b8/Data/Ranges/Spatial_metadata.csv' -o recovered/taxonomy.csv || rm -f recovered/taxonomy.csv
+      - run: python prospective/macro_layered_sdm/stage_b39_macro_structural_functional.py recovered b39
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b39-structure-fd
+          path: b39/
+          retention-days: 90
+          if-no-files-found: warn
