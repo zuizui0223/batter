@@ -49,7 +49,9 @@ def sample_exact(ds,lon,lat):
     chk=np.array([next(ds.sample([(float(lon[i]),float(lat[i]))]))[0] for i in ii])
     require(np.array_equal(vals[ii],chk),"independent sample mismatch")
     return vals
-def avg(d,c):return float(d[c].mean()) if len(d) else None
+def avg(d,c):
+    v=float(d[c].mean()) if len(d) else float("nan")
+    return v if math.isfinite(v) else None
 def match(df,high,case):
     # Row/column ordering, block-based exact match, no response used.
     t=df[df.loss>=high].sort_values(["row","col"])
@@ -117,7 +119,8 @@ def main():
         p=getfile(layer,tile)
         with rasterio.open(p) as ds:
             require(ds.count==1 and ds.dtypes[0]=="uint8" and ds.crs.to_epsg()==4326,"GFC schema")
-            require(abs(ds.transform.a-1/3600)<1e-10 and abs(ds.transform.e+1/3600)<1e-10,"resolution")
+            receipt["files"][-1].update(transform=list(ds.transform),width=ds.width,height=ds.height,crs=str(ds.crs),nodata=ds.nodata);save()
+            require(ds.width==40000 and ds.height==40000 and abs(ds.transform.a-.00025)<1e-10 and abs(ds.transform.e+.00025)<1e-10,"resolution: expected native 0.00025-degree tile")
             g=(tuple(ds.transform),ds.width,ds.height,str(ds.crs))
             if geom is None:geom=g
             else:require(g==geom,"layer geometry mismatch")
