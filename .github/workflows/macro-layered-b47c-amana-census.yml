@@ -1,0 +1,39 @@
+name: B47C Amana workbook census
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b47c-amana-census.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: b47b-archive-recovery
+          path: recovered
+          run-id: 47323699125
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl
+      - run: |
+          python - <<'PY'
+          import pathlib,hashlib,zipfile,json,collections
+          from openpyxl import load_workbook
+          p=pathlib.Path("recovered/figshare_0_data_Amana.xlsx")
+          b=p.read_bytes()
+          assert len(b)==14070 and hashlib.sha256(b).hexdigest()=="a5ada47665050bf01eb8a915f23169c93d9d90a8ebf584d02140d8427f8c0a4a"
+          assert hashlib.md5(b).hexdigest()=="aaa617cb69ed98dbbd437ed852ef9807"
+          with zipfile.ZipFile(p) as z:assert z.testzip() is None
+          w=load_workbook(p,read_only=True,data_only=True)
+          r={}
+          for s in w:
+              a=[list(x) for x in s.values]
+              r[s.title]={"rows":len(a),"columns":s.max_column,"first":a[:12],"last":a[-4:],"column_census":[{"index":i,"nonempty":sum(len(row)>i and row[i] is not None for row in a),"top":collections.Counter(str(row[i]) for row in a if len(row)>i and row[i] is not None).most_common(10)} for i in range(s.max_column)]}
+          print("B47C_SCHEMA",json.dumps(r,default=str,ensure_ascii=False))
+          PY
