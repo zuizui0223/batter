@@ -12,6 +12,7 @@ from affine import Affine
 from netCDF4 import Dataset
 from pyproj import CRS, Transformer
 from scipy.linalg import cho_factor, cho_solve
+from scipy.optimize import minimize_scalar
 from scipy.ndimage import binary_dilation
 from scipy.special import expit
 from threadpoolctl import threadpool_limits
@@ -49,7 +50,7 @@ def sites(transform, height, frac):
     return coords.dropna()
 
 
-def make_predictor(train,K,model,trait_columns=None,*,profile_column=None,profile_traits=()):
+def make_predictor(train,K,model,trait_columns=None,*,profile_column=None,profile_traits=(),fit_forest_species=False):
     use_canopy = model not in {"BM", "traits"}
     use_traits = model in {"canopy_traits", "traits"}
     columns = TRAITS if trait_columns is None else list(trait_columns)
@@ -58,7 +59,9 @@ def make_predictor(train,K,model,trait_columns=None,*,profile_column=None,profil
     z = (train.canopy.to_numpy()-25)/5 if use_canopy else np.zeros(len(train))
     forest = train.forest.to_numpy()
     same = forest[:,None]==forest
-    V = 9 + 1.5*q + same.astype(float) + .5*(same & (tip[:,None]==tip)) + np.diag(train.v)
+    same_forest_species = same & (tip[:,None]==tip)
+    residual_variance = .5
+    V = 9 + 1.5*q + same.astype(float) + residual_variance*same_forest_species + np.diag(train.v)
     if use_canopy:
         V += .25*(1+q)*np.outer(z,z)
     if use_traits:
@@ -81,13 +84,24 @@ def make_predictor(train,K,model,trait_columns=None,*,profile_column=None,profil
         if profile_traits:
             slope = slope + traits[:,interacting] @ traits[:,interacting].T
         V += .25 * slope * np.outer(u, u)
+    if fit_forest_species:
+        base_cov = V - residual_variance*same_forest_species
+        response = train.y.to_numpy()
+        def objective(variance):
+            factor = cho_factor(base_cov + variance*same_forest_species,lower=True)
+            return 2*np.log(np.diag(factor[0])).sum() + response@cho_solve(factor,response)
+        best = minimize_scalar(objective,bounds=(0.,16.),method="bounded",options={"xatol":1e-6})
+        if not best.success:
+            raise RuntimeError("Could not estimate forest-by-species variance on the training data")
+        residual_variance = min((0.,best.x,16.),key=objective)
+        V = base_cov + residual_variance*same_forest_species
     L = cho_factor(V,lower=True)
     alpha = cho_solve(L,train.y)
     def predict(te,interval=False,joint=False,*,joint_forests=False):
         k = K[np.ix_(te.tip.to_numpy(),tip)]
         znew = (te.canopy.to_numpy()-25)/5 if use_canopy else np.zeros(len(te))
         cross = 9+1.5*k
-        prior = np.full(len(te),9+1.5+1+.5)
+        prior = np.full(len(te),9+1.5+1+residual_variance)
         if use_canopy:
             cross += .25*(1+k)*np.outer(znew,z)
             prior += .5*znew**2
@@ -124,7 +138,7 @@ def make_predictor(train,K,model,trait_columns=None,*,profile_column=None,profil
                 forest_cov = 1.
             related = K[np.ix_(tips,tips)]
             # Each forest shares an intercept, each distinct species-forest row its own residual.
-            covariance = 9 + forest_cov + 1.5*related + .5*np.eye(len(tips))
+            covariance = 9 + forest_cov + 1.5*related + residual_variance*np.eye(len(tips))
             if use_canopy:
                 covariance += .25*(1+related)*np.outer(znew,znew)
             if use_traits:
@@ -142,6 +156,7 @@ def make_predictor(train,K,model,trait_columns=None,*,profile_column=None,profil
         variance = prior - np.sum(cross*cho_solve(L,cross.T).T,axis=1)
         assert np.min(variance)>-1e-7
         return mean,np.sqrt(np.maximum(variance,0))
+    predict.forest_species_variance = residual_variance
     return predict
 
 
