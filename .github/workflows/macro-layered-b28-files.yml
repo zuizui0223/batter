@@ -1,0 +1,72 @@
+name: B28 Dryad official file inventory
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b28-files.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect public file manifest and linked public files
+        run: |
+          python - <<'PY'
+          import urllib.request,urllib.error,urllib.parse,json,pathlib,hashlib,zipfile,io,concurrent.futures
+          from html.parser import HTMLParser
+          out=pathlib.Path("b28_source");out.mkdir(exist_ok=True)
+          base="https://datadryad.org"
+          urls={"files":base+"/api/v2/versions/186362/files","landing":base+"/dataset/doi:10.5061/dryad.cjsxksn6m","version_download":base+"/api/v2/versions/186362/download"}
+          records={}
+          def get(k,u):
+              rec={"url":u}
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Academic data source verification","Accept":"*/*"}),timeout=15) as r:
+                      rec.update(http=r.status,final_url=r.geturl(),content_type=r.headers.get("Content-Type"))
+                      b=r.read(3*1024*1024+1)
+                      if len(b)>3*1024*1024:raise ValueError("size cap")
+                      rec.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),zip=zipfile.is_zipfile(io.BytesIO(b)))
+                      if rec["zip"]:
+                          with zipfile.ZipFile(io.BytesIO(b)) as z:rec.update(members=z.namelist(),crc=z.testzip())
+                      (out/(k+".bin")).write_bytes(b)
+                      return rec,b
+              except Exception as e:
+                  rec["error"]=str(e)[:250]
+                  if isinstance(e,urllib.error.HTTPError):rec["http"]=e.code
+                  return rec,b""
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+              fs=list(ex.map(lambda kv:get(*kv),urls.items()))
+          for k,(r,b) in zip(urls,fs):records[k]=r
+          class PublicLinks(HTMLParser):
+              def __init__(self):super().__init__();self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=="a" and "href" in a:
+                      h=a["href"]
+                      if ("file_stream" in h or "download" in h) and not h.startswith("#"):
+                          u=urllib.parse.urljoin(base,h)
+                          if urllib.parse.urlparse(u).hostname=="datadryad.org":self.links.append(u)
+          parser=PublicLinks()
+          if fs[1][1]:parser.feed(fs[1][1].decode("utf8",errors="replace"))
+          links=list(dict.fromkeys(parser.links))
+          # The normal public dataset page's own links only; never construct alternate paths or supply credentials.
+          # No retry on unauthorized API endpoints. Use ordinary explicitly linked UI downloads if available.
+          records["public_link_inventory"]=links
+          for i,u in enumerate(links[:6]):
+              k="public_link_"+str(i)
+              r,b=get(k,u)
+              records[k]=r
+              if r.get("http") in (401,403):break
+          (out/"receipt.json").write_text(json.dumps(records,indent=2))
+          print((out/"receipt.json").read_text())
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b28-file-inventory
+          path: b28_source/
+          retention-days: 30
+          if-no-files-found: error
