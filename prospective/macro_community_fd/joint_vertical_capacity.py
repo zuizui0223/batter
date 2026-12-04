@@ -89,7 +89,15 @@ def selftest():
             r=evaluate(z,True)
             if r is None:continue
             v,e=r;err=max(err,max(e));n+=1
-            if np.linalg.matrix_rank(z-z.mean(0))==1:assert v["w50_cost_upper"]<1e-9
+            if np.linalg.matrix_rank(z-z.mean(0))==1:
+                # Exact cost is zero for collinear domains; the *certified interval*
+                # may retain nonzero width from the direction-net approximation.
+                A,W=domains(z)
+                exact_cost=.5*(exhaust(A)+exhaust(W))-exhaust(np.c_[A,W]/np.sqrt(2))
+                assert abs(exact_cost)<1e-10
+                assert v["w50_cost_lower"]-1e-10<=exact_cost<=v["w50_cost_upper"]+1e-10
+                err_bound=.5*(1/(4*M*M-1))+2/(4*M*M-2)+1e-10
+                assert v["w50_cost_upper"]<=err_bound
     # One domain is constant: correctly not estimable.
     assert evaluate(np.c_[np.ones(5),rng.normal(size=(5,2))]) is None
     return {"synthetic_exhaustive_cases":n,"max_distance_from_exact_to_interval_endpoint":err}

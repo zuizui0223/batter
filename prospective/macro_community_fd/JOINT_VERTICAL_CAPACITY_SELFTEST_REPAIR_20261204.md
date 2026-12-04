@@ -1,0 +1,3 @@
+# Self-test repair, 2026-12-04
+
+Run 47234945487 stopped at synthetic rank-one assertion (no empirical scores): the true joint coordination cost of collinear normalized domains is zero, but a certified approximation interval may have a positive upper endpoint. The previous assertion incorrectly required the endpoint to equal the true cost. Replace only that check: independently enumerate exact separate and joint maxima for the synthetic collinear cases, verify exact cost zero, confirm interval inclusion and its theoretical width bound. No change to the solver, original data, direction grid, weights, support, objectives, or decision thresholds. Rerun full workflow. Original failed run preserved.

@@ -34,7 +34,7 @@ jobs:
       - name: Install frozen numerical runtime
         run: |
           python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5 requests==2.32.5 pyproj==3.7.1 rasterio==1.4.3 scipy==1.15.3 biopython==1.85 beautifulsoup4==4.13.4 python-docx==1.2.0
-      - name: Execute certified joint capacity atlas
+      - name: Execute certified joint capacity atlas after collinear-test correction
         env:
           GH_TOKEN: ${{ github.token }}
         run: python prospective/macro_community_fd/joint_vertical_capacity.py
