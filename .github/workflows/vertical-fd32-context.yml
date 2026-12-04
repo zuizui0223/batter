@@ -1,0 +1,45 @@
+name: FD32 exact forest structure context diagnostic
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd32-context.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 pyproj==3.7.1
+          python -m py_compile prospective/vertical_fd_sdm/fd32/run_fd32.py
+      - name: Retrieve exact archived source data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p fd32_inputs
+          while read -r id file; do
+            gh api repos/zuizui0223/batter/actions/artifacts/$id/zip > "fd32_inputs/$file"
+          done <<'EOF'
+          15838994500 fd31b.zip
+          15686265288 v95b.zip
+          15743585403 b9.zip
+          15572586141 v83.zip
+          EOF
+      - run: python -u prospective/vertical_fd_sdm/fd32/run_fd32.py fd32_inputs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd32-forest-context
+          path: fd32_out/
+          if-no-files-found: warn
+          retention-days: 90
