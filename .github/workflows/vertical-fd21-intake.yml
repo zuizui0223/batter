@@ -1,0 +1,33 @@
+name: FD21 pinned forest source intake
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd21-intake.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 09f83760f33b2ec4b83a3a40074a27c7942d7062
+          path: source
+      - uses: actions/checkout@v4
+        with:
+          ref: 3afa348d5405ce0ac9a627e45f4320d1dd08876f
+          path: geometry
+      - run: |
+          mkdir fd21_input
+          cp source/prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/global_strategy_layers/field_match.csv fd21_input/field_match.csv
+          cp geometry/prospective/macro_layered_sdm/B15_ACOUSTIC_INPUT.json fd21_input/B15_ACOUSTIC_INPUT.json
+          sha256sum fd21_input/*
+          echo "389494143fce36ccb1ac04952c544bcbacfea97f904aa744c38df70756d8a9d6  fd21_input/field_match.csv" | sha256sum -c
+          git -C source hash-object prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/global_strategy_layers/field_match.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fd21-pinned-forest-input
+          path: fd21_input/
+          retention-days: 90
