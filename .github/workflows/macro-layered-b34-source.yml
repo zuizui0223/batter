@@ -1,0 +1,108 @@
+name: B34 onboard source recovery
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b34-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          python - <<'PY'
+          import urllib.request,urllib.error,urllib.parse,json,hashlib,pathlib,zipfile,io,csv,xml.etree.ElementTree as ET,re,concurrent.futures
+          out=pathlib.Path("b34");out.mkdir()
+          receipt={}
+          def get(key,url,cap=5*1024*1024):
+              r={"url":url};receipt[key]=r
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Academic public data verification","Accept":"*/*"}),timeout=18) as f:
+                      r.update(http=f.status,final_url=f.geturl().split("?")[0],type=f.headers.get("Content-Type"))
+                      b=f.read(cap+1)
+                      if len(b)>cap:raise ValueError("size cap")
+                      r.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),md5=hashlib.md5(b).hexdigest())
+                      (out/key).write_bytes(b)
+                      return b
+              except Exception as e:
+                  r["error"]=str(e)
+                  if isinstance(e,urllib.error.HTTPError):r["http"]=e.code
+                  return b""
+          def obj(b):
+              try:return json.loads(b)
+              except:return {}
+          base="https://datadryad.org"
+          def href(d,k):return urllib.parse.urljoin(base,d.get("_links",{}).get(k,{}).get("href",""))
+          def xlsx(name,b):
+              ns={"m":"http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert z.testzip() is None
+                  wb=ET.fromstring(z.read("xl/workbook.xml"));ss=[]
+                  if "xl/sharedStrings.xml" in z.namelist():ss=["".join(t.itertext()) for t in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si",ns)]
+                  print("XLSX_SHEETS",name,[(t.get("name"),t.get("sheetId")) for t in wb.findall(".//m:sheet",ns)])
+                  for key in z.namelist():
+                      if re.fullmatch(r"xl/worksheets/sheet\d+\.xml",key):
+                          rr=[]
+                          for row in ET.fromstring(z.read(key)).findall(".//m:row",ns):
+                              cells={}
+                              for c in row.findall("m:c",ns):
+                                  v=c.find("m:v",ns)
+                                  if v is not None:cells[c.get("r")]=ss[int(v.text)] if c.get("t")=="s" else v.text
+                                  elif c.get("t")=="inlineStr":cells[c.get("r")]="".join(c.find("m:is",ns).itertext())
+                              rr.append(cells)
+                          print("SHEET_SCHEMA",name,key,len(rr),json.dumps(rr[:10],ensure_ascii=False), "LAST",json.dumps(rr[-3:]))
+                          (out/(re.sub(r"[^A-Za-z0-9_.-]","_",name)+"_"+key.split("/")[-1]+".json")).write_text(json.dumps(rr))
+          def primary():
+              doi="10.5061/dryad.mgqnk993n"
+              m=obj(get("metadata.json",base+"/api/v2/datasets/doi%3A"+urllib.parse.quote(doi,safe="")))
+              v=href(m,"stash:versions")
+              vs=obj(get("versions.json",v)).get("_embedded",{}).get("stash:versions",[]) if v.startswith(base+"/api/") else []
+              if not vs:return
+              vv=sorted(vs,key=lambda x:int(x.get("versionNumber") or 9999))[0]
+              vid=vv.get("id")
+              if not vid:
+                  ma=re.search(r"/versions/(\d+)",href(vv,"self"));vid=int(ma.group(1)) if ma else None
+              if not vid:return
+              fl=href(vv,"stash:files")
+              if not fl.startswith(base+"/api/"):fl=base+"/api/v2/versions/"+str(vid)+"/files"
+              fs=obj(get("files.json",fl)).get("_embedded",{}).get("stash:files",[])
+              receipt["version_id"]=vid
+              receipt["manifest"]=[{k:f.get(k) for k in ("path","size","digest","digestType")} for f in fs]
+              dl=href(vv,"stash:download")
+              if not dl.startswith(base+"/api/"):dl=base+"/api/v2/versions/"+str(vid)+"/download"
+              b=get("niga.zip",dl)
+              if not b or not zipfile.is_zipfile(io.BytesIO(b)):return
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert z.testzip() is None
+                  receipt["archive_crc"]="PASS";receipt["members"]=[]
+                  for f in fs:
+                      path=f.get("path","");candidates=[n for n in z.namelist() if n==path or n.endswith("/"+path)]
+                      if len(candidates)!=1:continue
+                      d=z.read(candidates[0]);typ=str(f.get("digestType") or "").lower().replace("-","")
+                      md={"path":path,"bytes":len(d),"size_match":len(d)==f.get("size"),"sha256":hashlib.sha256(d).hexdigest(),"official_digest_match":hashlib.new(typ,d).hexdigest()==f.get("digest") if typ in hashlib.algorithms_available else None}
+                      receipt["members"].append(md)
+                      (out/re.sub(r"[^A-Za-z0-9_.-]","_",path)).write_bytes(d)
+                      if path.lower().endswith(".csv"):
+                          s=d.decode("utf-8-sig",errors="replace");rows=list(csv.reader(io.StringIO(s)));print("CSV_SCHEMA",path,len(rows),json.dumps(rows[:10]),"LAST",json.dumps(rows[-3:]))
+                      elif path.lower().endswith(".xlsx"):xlsx(path,d)
+                      elif path.lower().endswith((".txt",".md")):print("README",d.decode(errors="replace")[:6000])
+          def search():
+              q=urllib.parse.urlencode({"query":'relatedIdentifiers.relatedIdentifier:"10.1038/s41598-021-97628-2" OR titles.title:"Silence and reduced echolocation during flight"',"page[size]":25})
+              j=obj(get("corcoran2021_datacite.json","https://api.datacite.org/dois?"+q))
+              receipt["corcoran2021_candidates"]=[{k:a.get(k) for k in ("doi","url","titles","publisher","types")} for a in [d.get("attributes",{}) for d in j.get("data",[])]]
+              q=urllib.parse.urlencode({"q":'doi:"10.5061/dryad.pc1q122" OR title:"Inconspicuous echolocation in hoary bats"',"size":10})
+              j=obj(get("corcoran2018_zenodo.json","https://zenodo.org/api/records?"+q))
+              receipt["zenodo_candidates"]=[{"id":d.get("id"),"doi":d.get("doi"),"title":d.get("metadata",{}).get("title"),"files":[{"key":f.get("key"),"size":f.get("size"),"links":f.get("links")} for f in d.get("files",[])]} for d in j.get("hits",{}).get("hits",[])]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+              for f in [ex.submit(primary),ex.submit(search)]:
+                  try:f.result()
+                  except Exception as e:receipt["exception"]=str(e)
+          print("B34_RECEIPT",json.dumps(receipt,ensure_ascii=False));(out/"receipt.json").write_text(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b34-onboard-source
+          path: b34/
+          retention-days: 30
