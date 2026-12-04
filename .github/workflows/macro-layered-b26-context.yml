@@ -1,0 +1,29 @@
+name: B26 pinned context inputs
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b26-context.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 09f83760f33b2ec4b83a3a40074a27c7942d7062
+          fetch-depth: 1
+      - run: |
+          mkdir -p b26_source
+          test "$(git hash-object 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/plant_wing_height/canopy_cells.csv')" = 4006f053bddead56bd214f30c9d46da708cb307b
+          test "$(git hash-object 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/plant_wing_height/southern_canopy_cells.csv')" = ae1417e115587298ab256ecbcd6e3eb79bd19a10
+          cp 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/plant_wing_height/canopy_cells.csv' 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/plant_wing_height/southern_canopy_cells.csv' b26_source/
+          git fetch --depth=1 origin 6c793d506c8a36fed62614163317628ae943558f
+          git show FETCH_HEAD:prospective/macro_layered_sdm/B14_REPEATED_PAIR_INPUT.json > b26_source/B14_REPEATED_PAIR_INPUT.json
+          test "$(git hash-object b26_source/B14_REPEATED_PAIR_INPUT.json)" = 58fd6810d2bd78901a6e7cdc3298d9aa985aa01e
+          sha256sum b26_source/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b26-context-source
+          path: b26_source/
+          retention-days: 30
