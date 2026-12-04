@@ -1,0 +1,35 @@
+name: B50 guild source census
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b50-source.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: b28-dryad-version-recovery
+          path: recovered
+          run-id: 47247473763
+          github-token: ${{ github.token }}
+      - run: |
+          python - <<'PY'
+          import pathlib,zipfile,hashlib,csv,io,json,collections
+          root=pathlib.Path("recovered")
+          p=[x for x in root.rglob("*") if x.is_file() and hashlib.sha256(x.read_bytes()).hexdigest()=="25fc6d17a14af570a4c2ac908a945e98d0206e900fb5520aa2f7b02998c8b05e"]
+          assert len(p)==1,[str(x) for x in root.rglob("*")]
+          with zipfile.ZipFile(p[0]) as z:
+              assert z.testzip() is None
+              for name,h in [("guildact.csv","db11b3f442c5b192bcf02440b53df649f747de6e9296d3f3bec902cd9ccf40a3"),("species_act.csv","4c15238f71d03c29ea431cd1c213e5d1482c24af6c9452d46c37d6b9223668d7"),("README_verticalstrat_models.txt","7fd0476274201fe74490f0454888dd8a5f9c90a841a577e3e6f4c0a8b366f5b3")]:
+                  b=z.read(name);assert hashlib.sha256(b).hexdigest()==h
+                  t=b.decode("utf-8-sig")
+                  if name.endswith(".txt"):print("B50_README",t);continue
+                  d=csv.Sniffer().sniff(t[:4096],delimiters=",;\t")
+                  r=csv.DictReader(io.StringIO(t),dialect=d);a=list(r)
+                  print("B50_SCHEMA",name,json.dumps({"headers":r.fieldnames,"rows":len(a),"first":a[:4],"columns":{k:{"n":len(set(x[k] for x in a)),"top":collections.Counter(x[k] for x in a).most_common(10)} for k in r.fieldnames}}))
+          PY
