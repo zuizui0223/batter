@@ -1,0 +1,48 @@
+name: FD33 shared-roster foliage and trait alignment
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd33-shared-roster.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  matched:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3
+          python -m py_compile prospective/vertical_fd_sdm/fd33/run_fd33.py
+      - name: Retrieve pinned source archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p fd33_inputs
+          while read -r id file; do
+            gh api repos/zuizui0223/batter/actions/artifacts/$id/zip > "fd33_inputs/$file"
+          done <<'EOF'
+          15807953977 fd21-pinned-forest-input.zip
+          15069663941 crane-physical-lsa-crosswalk.zip
+          15310012081 global-acoustic-traits-329.zip
+          15826588805 fd26-reconstructed-metrics.zip
+          15786941482 fd12-elton-pinned.zip
+          15838994500 fd31b.zip
+          15884786790 fd32.zip
+          EOF
+      - run: python -u prospective/vertical_fd_sdm/fd33/run_fd33.py fd33_inputs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd33-shared-roster
+          path: fd33_out/
+          if-no-files-found: warn
+          retention-days: 90
