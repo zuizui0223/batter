@@ -18,13 +18,15 @@ SCENARIOS = [
     ("measured_traits",5,"profile"),
 ]
 MODELS = {
-    "BM": ("BM", False, False),
-    "profile_BM": ("BM", True, False),
-    "canopy_BM": ("canopy_BM", False, False),
-    "canopy_profile_BM": ("canopy_BM", True, False),
-    "traits_canopy": ("canopy_traits", False, False),
-    "traits_canopy_profile": ("canopy_traits", True, False),
-    "traits_canopy_profile_interaction": ("canopy_traits", True, True),
+    "BM": ("BM", False, ()),
+    "profile_BM": ("BM", True, ()),
+    "canopy_BM": ("canopy_BM", False, ()),
+    "canopy_profile_BM": ("canopy_BM", True, ()),
+    "traits_canopy": ("canopy_traits", False, ()),
+    "traits_canopy_profile": ("canopy_traits", True, ()),
+    "traits_canopy_profile_interaction": ("canopy_traits", True, TRAITS),
+    "wing_interaction": ("canopy_traits", True, ["log_AR"]),
+    "call_interaction": ("canopy_traits", True, ["log_PF"]),
 }
 COMPARISONS = [("profile_BM","BM"),("canopy_profile_BM","canopy_BM"),
                ("traits_canopy_profile","traits_canopy"),
@@ -37,10 +39,11 @@ def matched(field, cutoff, column, trait_roster):
     return sample(panel, cutoff).assign(vegetation=lambda f: f[column])
 
 
-def evaluate(panel, kernel, scenario, trait_roster):
-    models = ["BM","profile_BM","canopy_BM","canopy_profile_BM"]
-    if trait_roster:
-        models += ["traits_canopy","traits_canopy_profile","traits_canopy_profile_interaction"]
+def evaluate(panel, kernel, scenario, trait_roster, models=None):
+    if models is None:
+        models = ["BM","profile_BM","canopy_BM","canopy_profile_BM"]
+        if trait_roster:
+            models += ["traits_canopy","traits_canopy_profile","traits_canopy_profile_interaction"]
     rows = []
     nodes, weights = normal_grid()
     for split in ["one_forest","five_together"]:
@@ -84,7 +87,7 @@ def evaluate(panel, kernel, scenario, trait_roster):
                                       "p_a p_tie p_b rank_brier p_reverse reversed reverse_brier").split())
 
 
-def aggregate(d):
+def aggregate(d, comparisons=COMPARISONS):
     keys = ["scenario","holdout","model","forest","in_range"]
     metrics = ["rank_brier","reverse_brier","p_reverse","reversed"]
     pairs = d.groupby(keys+["a","b"])[metrics].mean().reset_index()
@@ -92,7 +95,7 @@ def aggregate(d):
                                     **{m:(m,"mean") for m in metrics}).reset_index()
     contrasts = []
     for (scenario,split),g in sites.groupby(["scenario","holdout"]):
-        for this,base in COMPARISONS:
+        for this,base in comparisons:
             if this not in set(g.model):
                 continue
             left = g[g.model==this].set_index("forest")
@@ -112,13 +115,18 @@ def aggregate(d):
     return sites,pd.DataFrame(contrasts,columns=cols)
 
 
-def main():
+def prepared():
     field, kernel = inputs()
     profiles = pd.read_csv(OUT/"sites.csv")[["forest","profile","alternative","neighborhood"]]
     field = field.merge(profiles,on="forest",validate="many_to_one")
     traits = pd.read_csv(BASE.parent.parent/"sister_vertical_contact/macro_traits/conenna_species.csv").set_index("species")
     for col,t in zip(TRAITS,["aspect.ratio","peak.f"]):
         field[col] = np.log(field.species.map(traits[t].where(traits[t]>0)))
+    return field, kernel
+
+
+def main():
+    field, kernel = prepared()
     results = []
     for name,n,col in SCENARIOS:
         trait_roster = name=="measured_traits"

@@ -49,7 +49,7 @@ def sites(transform, height, frac):
     return coords.dropna()
 
 
-def make_predictor(train,K,model,trait_columns=None,*,profile_column=None,profile_traits=False):
+def make_predictor(train,K,model,trait_columns=None,*,profile_column=None,profile_traits=()):
     use_canopy = model not in {"BM", "traits"}
     use_traits = model in {"canopy_traits", "traits"}
     columns = TRAITS if trait_columns is None else list(trait_columns)
@@ -68,6 +68,7 @@ def make_predictor(train,K,model,trait_columns=None,*,profile_column=None,profil
         V += .25*(traits@traits.T)*(1+np.outer(z,z))
     if profile_traits and (profile_column is None or not use_traits):
         raise ValueError("Profile by trait effects require a profile and measured traits")
+    interacting = [columns.index(name) for name in profile_traits]
     if profile_column is not None:
         if (train.groupby("forest")[profile_column].nunique(dropna=False) != 1).any():
             raise ValueError("The vegetation profile must be shared within each forest")
@@ -78,7 +79,7 @@ def make_predictor(train,K,model,trait_columns=None,*,profile_column=None,profil
         u = (train[profile_column].to_numpy() - center) / scale
         slope = 1 + q
         if profile_traits:
-            slope = slope + traits @ traits.T
+            slope = slope + traits[:,interacting] @ traits[:,interacting].T
         V += .25 * slope * np.outer(u, u)
     L = cho_factor(V,lower=True)
     alpha = cho_solve(L,train.y)
@@ -98,8 +99,8 @@ def make_predictor(train,K,model,trait_columns=None,*,profile_column=None,profil
             unew = (te[profile_column].to_numpy() - center) / scale
             slope, slope_diag = 1 + k, 2.
             if profile_traits:
-                slope = slope + tnew @ traits.T
-                slope_diag = slope_diag + (tnew**2).sum(axis=1)
+                slope = slope + tnew[:,interacting] @ traits[:,interacting].T
+                slope_diag = slope_diag + (tnew[:,interacting]**2).sum(axis=1)
             cross += .25 * slope * np.outer(unew, u)
             prior += .25 * slope_diag * unew**2
         mean = cross@alpha
@@ -121,7 +122,7 @@ def make_predictor(train,K,model,trait_columns=None,*,profile_column=None,profil
             if profile_column is not None:
                 slope = 1 + related
                 if profile_traits:
-                    slope = slope + tnew @ tnew.T
+                    slope = slope + tnew[:,interacting] @ tnew[:,interacting].T
                 covariance += .25 * slope * np.outer(unew, unew)
             assert np.allclose(np.diag(covariance),prior)
             covariance -= cross @ cho_solve(L,cross.T)
