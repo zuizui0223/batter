@@ -1,0 +1,39 @@
+name: FD41 identifiable plant area allocation and spatial pooling
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd41-physical-allocation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  physical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3
+          python -m py_compile prospective/vertical_fd_sdm/fd41/run_fd41.py
+      - name: Retrieve exact measured profile and reference height archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p fd41_inputs
+          gh api repos/zuizui0223/batter/actions/artifacts/15686265288/zip > fd41_inputs/v95b.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15572586141/zip > fd41_inputs/v83.zip
+      - run: python -u prospective/vertical_fd_sdm/fd41/run_fd41.py fd41_inputs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd41-physical-allocation
+          path: fd41_out/
+          retention-days: 90
+          if-no-files-found: warn
