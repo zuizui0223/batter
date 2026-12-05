@@ -1,0 +1,43 @@
+name: MD-SDM4E measured flight source
+on:
+  push:
+    branches: [analysis/md-sdm4-observation-operator-20261205]
+    paths: [.github/workflows/md-sdm4e-flight-source.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pandas
+      - run: |
+          mkdir -p md4e
+          python - <<'PY'
+          import requests,hashlib,json,io
+          import pandas as pd
+          from pathlib import Path
+          r={"doi":"10.5281/zenodo.10149959","status":"SOURCE_STOP"}
+          try:
+              q=requests.get("https://zenodo.org/api/records/10149959",timeout=(10,25));q.raise_for_status();m=q.json()
+              f=[x for x in m["files"] if x["key"]=="data_bats_barre et al 2023.csv"]
+              assert len(f)==1;f=f[0];assert f["size"]<30_000_000 and f["checksum"]=="md5:60ce63b79fd8a5b9bc4771997de97839"
+              q=requests.get(f["links"]["self"],timeout=(10,40));q.raise_for_status();b=q.content
+              assert len(b)==f["size"] and hashlib.md5(b).hexdigest()==f["checksum"][4:]
+              Path("md4e/source.csv").write_bytes(b)
+              d=pd.read_csv(io.BytesIO(b),sep=None,engine="python")
+              r.update(status="INSPECTED",sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),rows=len(d),columns=list(d.columns),nonmissing={k:int(d[k].notna().sum()) for k in d},dtypes={k:str(v) for k,v in d.dtypes.items()})
+          except Exception as e:r["error"]=str(e)[:500]
+          Path("md4e/receipt.json").write_text(json.dumps(r,indent=2)+"\n");print(json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4e-original-flight-source
+          path: md4e/
+          retention-days: 90
