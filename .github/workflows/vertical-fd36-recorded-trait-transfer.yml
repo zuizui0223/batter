@@ -1,0 +1,56 @@
+name: FD36 European recorded-label trait transfer
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd36-recorded-trait-transfer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    strategy:
+      fail-fast: false
+      matrix:
+        design: [spatial, source_block, genus_block, bands]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: gvsm-fixed-snapshot-environment
+          run-id: 45591426116
+          github-token: ${{ github.token }}
+          path: environment
+      - uses: actions/download-artifact@v4
+        with:
+          name: gvsm-fixed-snapshot-observation-audit
+          run-id: 45593509220
+          github-token: ${{ github.token }}
+          path: audit
+      - run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3
+          python -m py_compile prospective/vertical_fd_sdm/fd36/run_fd36.py
+      - name: Retrieve exact trait and lineage inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15069663941/zip > wing.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15310012081/zip > acoustic.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15738118665/zip > phylo.zip
+      - run: python -u prospective/vertical_fd_sdm/fd36/run_fd36.py ${{ matrix.design }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd36-${{ matrix.design }}
+          path: fd36_out/
+          if-no-files-found: warn
+          retention-days: 90
