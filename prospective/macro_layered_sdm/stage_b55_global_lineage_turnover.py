@@ -93,7 +93,7 @@ def support(p,cv,global_all=False,gedi=False):
   a=rg==g;j=ok&a
   blocks=len(set(zip(rr[j]//8,cc[j]//8)));admit=(global_all or (g!="other" and j.sum()>=100 and blocks>=10))
   if admit:sel|=j
-  info[g]={"all_positive_cells":int(a.sum()),"eligible":int(j.sum()),"blocks":blocks,"admitted":admit}
+  info[g]={"all_positive_cells":int(a.sum()),"eligible":int(j.sum()),"blocks":blocks,"admitted":bool(admit)}
  return sel,info
 def grouped(d,X,w,grain):
  if grain==1:return X,w
