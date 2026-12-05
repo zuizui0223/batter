@@ -1,0 +1,3624 @@
+{
+  "status": "EXPLORATORY_WITHIN_TAXON_CANOPY_TILT",
+  "census": {
+    "rows": 25,
+    "species": 10,
+    "captures": 946,
+    "H_design_forest_correlation": -0.9530561374308281,
+    "centered_H_residual_variance_fraction": 0.1865515016421336,
+    "design_slope_m": -7.232089011039676,
+    "by_species": [
+      {
+        "s": "artibeus_planirostris",
+        "n": 3,
+        "forests": [
+          "Amana",
+          "Madre_Selva",
+          "Mocoa"
+        ],
+        "Hspan": 3.5722789759999998,
+        "captures": 198
+      },
+      {
+        "s": "carollia_brevicauda",
+        "n": 3,
+        "forests": [
+          "Amana",
+          "Madre_Selva",
+          "Mocoa"
+        ],
+        "Hspan": 3.5722789759999998,
+        "captures": 33
+      },
+      {
+        "s": "carollia_perspicillata",
+        "n": 5,
+        "forests": [
+          "Amana",
+          "Madre_Selva",
+          "Mocoa",
+          "Paranapiacaba",
+          "SaltoMorato"
+        ],
+        "Hspan": 10.096078873,
+        "captures": 374
+      },
+      {
+        "s": "phyllostomus_hastatus",
+        "n": 2,
+        "forests": [
+          "Amana",
+          "Madre_Selva"
+        ],
+        "Hspan": 3.5722789759999998,
+        "captures": 19
+      },
+      {
+        "s": "platyrrhinus_helleri",
+        "n": 2,
+        "forests": [
+          "Amana",
+          "Madre_Selva"
+        ],
+        "Hspan": 3.5722789759999998,
+        "captures": 39
+      },
+      {
+        "s": "rhinophylla_pumilio",
+        "n": 2,
+        "forests": [
+          "Amana",
+          "Madre_Selva"
+        ],
+        "Hspan": 3.5722789759999998,
+        "captures": 54
+      },
+      {
+        "s": "trachops_cirrhosus",
+        "n": 2,
+        "forests": [
+          "Amana",
+          "SaltoMorato"
+        ],
+        "Hspan": 5.8239746100000005,
+        "captures": 40
+      },
+      {
+        "s": "uroderma_bilobatum",
+        "n": 2,
+        "forests": [
+          "Amana",
+          "Madre_Selva"
+        ],
+        "Hspan": 3.5722789759999998,
+        "captures": 23
+      },
+      {
+        "s": "myotis_nigricans",
+        "n": 2,
+        "forests": [
+          "Mocoa",
+          "SaltoMorato"
+        ],
+        "Hspan": 6.742532730000001,
+        "captures": 42
+      },
+      {
+        "s": "sturnira_lilium",
+        "n": 2,
+        "forests": [
+          "Paranapiacaba",
+          "SaltoMorato"
+        ],
+        "Hspan": 0.6998252869999995,
+        "captures": 124
+      }
+    ]
+  },
+  "audit": {
+    "fits": 460,
+    "max_gradient": 9.999499395310163e-9,
+    "finite_diff": 1.429552309861748e-11
+  },
+  "gate": {
+    "positive_full": true,
+    "positive_delete_forest": true,
+    "main_transfer": true,
+    "design_transfer": true,
+    "design_beta": true,
+    "critical_sensitivity": false
+  },
+  "pass": false,
+  "results": {
+    "primary": {
+      "rows": 25,
+      "species": 10,
+      "captures": 946,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5661877438939528,
+            "slope:carollia_brevicauda": -0.02256229878980371,
+            "slope:carollia_perspicillata": -0.29080270581616974,
+            "slope:myotis_nigricans": -0.4814588551738768,
+            "slope:phyllostomus_hastatus": 0.3111195148823073,
+            "slope:platyrrhinus_helleri": 0.4404062176861022,
+            "slope:rhinophylla_pumilio": 0.21467140447605065,
+            "slope:sturnira_lilium": -0.0888194162072595,
+            "slope:trachops_cirrhosus": -0.44385991848201,
+            "slope:uroderma_bilobatum": 0.5553710107693871,
+            "curve": 0.24881025551038807,
+            "PAVD": -0.3488385088470522,
+            "PAVD:t": 0.11889923558359483
+          },
+          "trainCE": 0.7097441616592142,
+          "heldCE": 0.8069892352616919,
+          "by_forest": {
+            "Amana": 0.6521617201899774,
+            "Madre_Selva": 0.8934847118679748,
+            "Mocoa": 0.6082131320410546,
+            "Paranapiacaba": 0.9785446075800929,
+            "SaltoMorato": 0.9025420046293594
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.4596072687326375,
+          "coef": {
+            "slope:artibeus_planirostris": 0.588301880501121,
+            "slope:carollia_brevicauda": -0.008142706114223958,
+            "slope:carollia_perspicillata": -0.28594381988910017,
+            "slope:myotis_nigricans": -0.4826404132854876,
+            "slope:phyllostomus_hastatus": 0.33230686945287913,
+            "slope:platyrrhinus_helleri": 0.4641014174879413,
+            "slope:rhinophylla_pumilio": 0.2340188864187883,
+            "slope:sturnira_lilium": -0.08185267927651167,
+            "slope:trachops_cirrhosus": -0.44041313093015133,
+            "slope:uroderma_bilobatum": 0.5802135756115838,
+            "curve": 0.258086832677719,
+            "PAVD": -0.3637955379955124,
+            "PAVD:t": 0.07008773307368815,
+            "canopy:t": 0.4596072687326375
+          },
+          "trainCE": 0.6942799513165102,
+          "heldCE": 0.7920551420975425,
+          "by_forest": {
+            "Amana": 0.7140891416121931,
+            "Madre_Selva": 0.8092861069430904,
+            "Mocoa": 0.653977704210468,
+            "Paranapiacaba": 0.9465197746370976,
+            "SaltoMorato": 0.8364029830848632
+          },
+          "beta_leaveout": {
+            "Amana": 0.4722390742715446,
+            "Madre_Selva": 0.4408597676153449,
+            "Mocoa": 0.6137173548806861,
+            "Paranapiacaba": 0.2699698416253444,
+            "SaltoMorato": 0.4519654917884485
+          },
+          "gain": 0.014934093164149398,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5637020413997681,
+            "slope:carollia_brevicauda": -0.026041088635897117,
+            "slope:carollia_perspicillata": -0.3149626218846743,
+            "slope:myotis_nigricans": -0.5036425683651593,
+            "slope:phyllostomus_hastatus": 0.31006523588710616,
+            "slope:platyrrhinus_helleri": 0.43967342952112426,
+            "slope:rhinophylla_pumilio": 0.21379772285934837,
+            "slope:sturnira_lilium": -0.09399889429165967,
+            "slope:trachops_cirrhosus": -0.45161093848683304,
+            "slope:uroderma_bilobatum": 0.5547917645110821,
+            "curve": 0.2426306957466933,
+            "PAVD": -0.324017571858013,
+            "PAVD:t": 0.12314769415164342,
+            "design:t": -0.5145847878018035
+          },
+          "trainCE": 0.6920458801511612,
+          "heldCE": 0.7860375480155009,
+          "by_forest": {
+            "Amana": 0.6628896285228786,
+            "Madre_Selva": 0.8615648005369747,
+            "Mocoa": 0.6743727266940721,
+            "Paranapiacaba": 0.9382327693440539,
+            "SaltoMorato": 0.793127814979525
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.3389171597611752,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5812592280460657,
+            "slope:carollia_brevicauda": -0.013925675610689161,
+            "slope:carollia_perspicillata": -0.31403673267896887,
+            "slope:myotis_nigricans": -0.5055396009598982,
+            "slope:phyllostomus_hastatus": 0.32662404213183177,
+            "slope:platyrrhinus_helleri": 0.4579892093258884,
+            "slope:rhinophylla_pumilio": 0.2289701414694262,
+            "slope:sturnira_lilium": -0.08732321438817978,
+            "slope:trachops_cirrhosus": -0.4561044333770464,
+            "slope:uroderma_bilobatum": 0.5738908242340901,
+            "curve": 0.25161695745081225,
+            "PAVD": -0.336276598173497,
+            "PAVD:t": 0.0865649341641536,
+            "design:t": -0.42663100386701636,
+            "canopy:t": 0.3389171597611752
+          },
+          "trainCE": 0.6852574193966785,
+          "heldCE": 0.7846253775209507,
+          "by_forest": {
+            "Amana": 0.7133847090824255,
+            "Madre_Selva": 0.8070376949457725,
+            "Mocoa": 0.7141735691411026,
+            "Paranapiacaba": 0.9227234685388453,
+            "SaltoMorato": 0.7658074458966077
+          },
+          "beta_leaveout": {
+            "Amana": 0.36025828927477516,
+            "Madre_Selva": 0.3291072107211158,
+            "Mocoa": 0.4782292224366407,
+            "Paranapiacaba": 0.18471400288459636,
+            "SaltoMorato": 0.38111656270087074
+          },
+          "gain": 0.0014121704945501135,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 8,
+          "train_repeat_species": 5
+        },
+        "Madre_Selva": {
+          "test_species": 7,
+          "train_repeat_species": 6
+        },
+        "Mocoa": {
+          "test_species": 4,
+          "train_repeat_species": 9
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 9
+        },
+        "SaltoMorato": {
+          "test_species": 4,
+          "train_repeat_species": 7
+        }
+      }
+    },
+    "omit_salto": {
+      "rows": 18,
+      "species": 7,
+      "captures": 573,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5538509347419577,
+            "slope:carollia_brevicauda": -0.16735662948310606,
+            "slope:carollia_perspicillata": -0.6310614239921536,
+            "slope:phyllostomus_hastatus": 0.27915640461351565,
+            "slope:platyrrhinus_helleri": 0.41760600476802,
+            "slope:rhinophylla_pumilio": 0.15605005035684932,
+            "slope:uroderma_bilobatum": 0.5469486771331223,
+            "curve": 0.08145237169815901,
+            "PAVD": -0.3654023792967979,
+            "PAVD:t": 0.07547296125892175
+          },
+          "trainCE": 0.6758725740441807,
+          "heldCE": 0.8534346198578673,
+          "by_forest": {
+            "Amana": 0.7493330228871772,
+            "Madre_Selva": 0.7931398284172262,
+            "Mocoa": 0.7055148655467888,
+            "Paranapiacaba": 1.1657507625802768
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null
+          }
+        },
+        "H": {
+          "beta": 0.7085206185233651,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5899327622476752,
+            "slope:carollia_brevicauda": -0.14674650440553982,
+            "slope:carollia_perspicillata": -0.5881774112556403,
+            "slope:phyllostomus_hastatus": 0.3162660723443109,
+            "slope:platyrrhinus_helleri": 0.4590995656754696,
+            "slope:rhinophylla_pumilio": 0.18886980434798425,
+            "slope:uroderma_bilobatum": 0.5903775759375678,
+            "curve": 0.08755742730524776,
+            "PAVD": -0.3917299844240565,
+            "PAVD:t": -0.019280154977114983,
+            "canopy:t": 0.7085206185233651
+          },
+          "trainCE": 0.6421727196241503,
+          "heldCE": 0.8716636713437536,
+          "by_forest": {
+            "Amana": 0.8748764209585868,
+            "Madre_Selva": 0.6940833423177519,
+            "Mocoa": 0.7208273494627183,
+            "Paranapiacaba": 1.1968675726359574
+          },
+          "beta_leaveout": {
+            "Amana": 0.959393448163568,
+            "Madre_Selva": 0.8512817371590693,
+            "Mocoa": 0.903235652465235,
+            "Paranapiacaba": -0.08819138332852416
+          },
+          "gain": -0.018229051485886272,
+          "positive_forests": 1,
+          "scored_forests": 4
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5317551134157321,
+            "slope:carollia_brevicauda": -0.19497080006743234,
+            "slope:carollia_perspicillata": -0.636659765839349,
+            "slope:phyllostomus_hastatus": 0.2650274700339759,
+            "slope:platyrrhinus_helleri": 0.40475130393767844,
+            "slope:rhinophylla_pumilio": 0.1426269933564,
+            "slope:uroderma_bilobatum": 0.5348925002235957,
+            "curve": 0.04770730875938193,
+            "PAVD": -0.31959086898266054,
+            "PAVD:t": 0.06408159082392136,
+            "design:t": -0.9623392290753673
+          },
+          "trainCE": 0.6235772728470557,
+          "heldCE": 0.8242206621128464,
+          "by_forest": {
+            "Amana": 0.7279027079931467,
+            "Madre_Selva": 0.7353668967473702,
+            "Mocoa": 0.667862281130592,
+            "Paranapiacaba": 1.1657507625802768
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null
+          }
+        },
+        "GH": {
+          "beta": 0.5428210374936623,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5628160597624217,
+            "slope:carollia_brevicauda": -0.17502231358010606,
+            "slope:carollia_perspicillata": -0.6169216114441949,
+            "slope:phyllostomus_hastatus": 0.29579674849671245,
+            "slope:platyrrhinus_helleri": 0.43868062045289385,
+            "slope:rhinophylla_pumilio": 0.1700854222802474,
+            "slope:uroderma_bilobatum": 0.5701677796301057,
+            "curve": 0.05745351094389479,
+            "PAVD": -0.3440741748467882,
+            "PAVD:t": -0.006986962893855838,
+            "design:t": -0.849764119318186,
+            "canopy:t": 0.5428210374936623
+          },
+          "trainCE": 0.6084418677513098,
+          "heldCE": 0.8462101388921924,
+          "by_forest": {
+            "Amana": 0.8234896065465485,
+            "Madre_Selva": 0.6766636273692405,
+            "Mocoa": 0.6878197490170231,
+            "Paranapiacaba": 1.1968675726359574
+          },
+          "beta_leaveout": {
+            "Amana": 0.739514229177808,
+            "Madre_Selva": 0.6676720082116434,
+            "Mocoa": 0.7046141018933166,
+            "Paranapiacaba": -0.08819138332852416
+          },
+          "gain": -0.02198947677934604,
+          "positive_forests": 1,
+          "scored_forests": 4
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 7,
+          "train_repeat_species": 3
+        },
+        "Madre_Selva": {
+          "test_species": 7,
+          "train_repeat_species": 3
+        },
+        "Mocoa": {
+          "test_species": 3,
+          "train_repeat_species": 7
+        },
+        "Paranapiacaba": {
+          "test_species": 1,
+          "train_repeat_species": 7
+        }
+      }
+    },
+    "count10": {
+      "rows": 11,
+      "species": 4,
+      "captures": 730,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.34503725548603864,
+            "slope:carollia_perspicillata": -0.20888885823969444,
+            "slope:platyrrhinus_helleri": 0.5849168271928203,
+            "slope:sturnira_lilium": -0.0786193642243235,
+            "curve": 0.21378839961816873,
+            "PAVD": -0.3535910792739325,
+            "PAVD:t": 0.14076540078200275
+          },
+          "trainCE": 0.7749686493508265,
+          "heldCE": 0.8558913874229029,
+          "by_forest": {
+            "Amana": 0.6658836000920126,
+            "Madre_Selva": 1.0088058967716507,
+            "Mocoa": 0.6058006862251779,
+            "Paranapiacaba": 0.9955397826234027,
+            "SaltoMorato": 1.0034269714022706
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.7217667644026596,
+          "coef": {
+            "slope:artibeus_planirostris": 0.4155920164096917,
+            "slope:carollia_perspicillata": -0.22748970302969096,
+            "slope:platyrrhinus_helleri": 0.6593903832231466,
+            "slope:sturnira_lilium": -0.045836325105429745,
+            "curve": 0.2570550967683489,
+            "PAVD": -0.36500846209720605,
+            "PAVD:t": 0.06637216942672837,
+            "canopy:t": 0.7217667644026596
+          },
+          "trainCE": 0.7383971387896014,
+          "heldCE": 0.8180769716658818,
+          "by_forest": {
+            "Amana": 0.7460479610134612,
+            "Madre_Selva": 0.8694767950440674,
+            "Mocoa": 0.6108475526749781,
+            "Paranapiacaba": 0.9248764874366078,
+            "SaltoMorato": 0.9391360621602944
+          },
+          "beta_leaveout": {
+            "Amana": 0.8352756349412569,
+            "Madre_Selva": 0.5747658625839108,
+            "Mocoa": 0.862788075670719,
+            "Paranapiacaba": 0.5273080225148984,
+            "SaltoMorato": 0.652186708532869
+          },
+          "gain": 0.03781441575702116,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.3511693441234042,
+            "slope:carollia_perspicillata": -0.322916219974156,
+            "slope:platyrrhinus_helleri": 0.5911661505607673,
+            "slope:sturnira_lilium": -0.07653625732395661,
+            "curve": 0.21782966340600804,
+            "PAVD": -0.3192148962258943,
+            "PAVD:t": 0.14506565073293423,
+            "design:t": -0.7037957952779084
+          },
+          "trainCE": 0.7411108616262096,
+          "heldCE": 0.8148607822031941,
+          "by_forest": {
+            "Amana": 0.6444881332660403,
+            "Madre_Selva": 0.949094673908109,
+            "Mocoa": 0.6289985308235972,
+            "Paranapiacaba": 0.9252008899188443,
+            "SaltoMorato": 0.9265216830993798
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.5649759213545543,
+          "coef": {
+            "slope:artibeus_planirostris": 0.4050067018119785,
+            "slope:carollia_perspicillata": -0.33088766329742664,
+            "slope:platyrrhinus_helleri": 0.6478924299411062,
+            "slope:sturnira_lilium": -0.052254046512374655,
+            "curve": 0.24974204439581327,
+            "PAVD": -0.33145495783927786,
+            "PAVD:t": 0.08324944993380176,
+            "design:t": -0.5619384223110095,
+            "canopy:t": 0.5649759213545543
+          },
+          "trainCE": 0.7239050595790633,
+          "heldCE": 0.7987734933919146,
+          "by_forest": {
+            "Amana": 0.7047079632688931,
+            "Madre_Selva": 0.8690006080120397,
+            "Mocoa": 0.6319230741204575,
+            "Paranapiacaba": 0.8870425917107637,
+            "SaltoMorato": 0.9011932298474197
+          },
+          "beta_leaveout": {
+            "Amana": 0.6428010640373687,
+            "Madre_Selva": 0.39352803911445866,
+            "Mocoa": 0.6564839714541105,
+            "Paranapiacaba": 0.4148499697384702,
+            "SaltoMorato": 0.5726902583560809
+          },
+          "gain": 0.01608728881127952,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 3,
+          "train_repeat_species": 2
+        },
+        "Madre_Selva": {
+          "test_species": 3,
+          "train_repeat_species": 2
+        },
+        "Mocoa": {
+          "test_species": 1,
+          "train_repeat_species": 4
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 3
+        },
+        "SaltoMorato": {
+          "test_species": 2,
+          "train_repeat_species": 3
+        }
+      }
+    },
+    "salto15": {
+      "rows": 25,
+      "species": 10,
+      "captures": 946,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5719855010719487,
+            "slope:carollia_brevicauda": -0.01602431778786522,
+            "slope:carollia_perspicillata": -0.2549666278412786,
+            "slope:myotis_nigricans": -0.4444567102831076,
+            "slope:phyllostomus_hastatus": 0.31308348051382984,
+            "slope:platyrrhinus_helleri": 0.44215968930191685,
+            "slope:rhinophylla_pumilio": 0.21651846867724964,
+            "slope:sturnira_lilium": -0.08784679872739688,
+            "slope:trachops_cirrhosus": -0.4064259710362289,
+            "slope:uroderma_bilobatum": 0.5570131557710299,
+            "curve": 0.2614123494764,
+            "PAVD": -0.4007368159689491,
+            "PAVD:t": 0.1584874581517099
+          },
+          "trainCE": 0.7141684336207582,
+          "heldCE": 0.8131650745696805,
+          "by_forest": {
+            "Amana": 0.6517114086094862,
+            "Madre_Selva": 0.8984915882763503,
+            "Mocoa": 0.6173106418951257,
+            "Paranapiacaba": 0.9780598207739222,
+            "SaltoMorato": 0.9202519132935174
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.4393790421573896,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5937477751042253,
+            "slope:carollia_brevicauda": -0.0015313959272197873,
+            "slope:carollia_perspicillata": -0.26311964992965625,
+            "slope:myotis_nigricans": -0.45808492923165356,
+            "slope:phyllostomus_hastatus": 0.33433318168579396,
+            "slope:platyrrhinus_helleri": 0.4657462621069962,
+            "slope:rhinophylla_pumilio": 0.23597731507941277,
+            "slope:sturnira_lilium": -0.080200457057367,
+            "slope:trachops_cirrhosus": -0.4163571568147478,
+            "slope:uroderma_bilobatum": 0.5816412409966877,
+            "curve": 0.27061141053310167,
+            "PAVD": -0.40476385570874596,
+            "PAVD:t": 0.10441024986309576,
+            "canopy:t": 0.4393790421573896
+          },
+          "trainCE": 0.6996583823815042,
+          "heldCE": 0.801660295626078,
+          "by_forest": {
+            "Amana": 0.712386704949517,
+            "Madre_Selva": 0.8176019691668667,
+            "Mocoa": 0.6640092878350119,
+            "Paranapiacaba": 0.9499154781864483,
+            "SaltoMorato": 0.8643880379925463
+          },
+          "beta_leaveout": {
+            "Amana": 0.4566727134632658,
+            "Madre_Selva": 0.426968466499713,
+            "Mocoa": 0.6014416112755048,
+            "Paranapiacaba": 0.22076382428268052,
+            "SaltoMorato": 0.4519654917884485
+          },
+          "gain": 0.011504778943602467,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5707549069922818,
+            "slope:carollia_brevicauda": -0.018263978708923715,
+            "slope:carollia_perspicillata": -0.29675059869447146,
+            "slope:myotis_nigricans": -0.48450566375913706,
+            "slope:phyllostomus_hastatus": 0.3135733541199327,
+            "slope:platyrrhinus_helleri": 0.442943715796727,
+            "slope:rhinophylla_pumilio": 0.21709257750249147,
+            "slope:sturnira_lilium": -0.0930411420636025,
+            "slope:trachops_cirrhosus": -0.43546251931045915,
+            "slope:uroderma_bilobatum": 0.5579296244833397,
+            "curve": 0.2562697319274874,
+            "PAVD": -0.3612582823164582,
+            "PAVD:t": 0.15179373697381648,
+            "design:t": -0.4958066610296229
+          },
+          "trainCE": 0.6976068318725147,
+          "heldCE": 0.7975383370789043,
+          "by_forest": {
+            "Amana": 0.6656838499610156,
+            "Madre_Selva": 0.8704661432538118,
+            "Mocoa": 0.6849529728128001,
+            "Paranapiacaba": 0.9410124397667112,
+            "SaltoMorato": 0.825576279600183
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.337523689719041,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5883050592221922,
+            "slope:carollia_brevicauda": -0.006089548686424864,
+            "slope:carollia_perspicillata": -0.30036353168900276,
+            "slope:myotis_nigricans": -0.4911270547537,
+            "slope:phyllostomus_hastatus": 0.3303547273472608,
+            "slope:platyrrhinus_helleri": 0.4614472531189538,
+            "slope:rhinophylla_pumilio": 0.23248770095561247,
+            "slope:sturnira_lilium": -0.08583453806895079,
+            "slope:trachops_cirrhosus": -0.44451642882958564,
+            "slope:uroderma_bilobatum": 0.5771865643083377,
+            "curve": 0.26505585957850863,
+            "PAVD": -0.3692516039019588,
+            "PAVD:t": 0.11219909584823991,
+            "design:t": -0.4168197970750136,
+            "canopy:t": 0.337523689719041
+          },
+          "trainCE": 0.6904602373072992,
+          "heldCE": 0.796369163412208,
+          "by_forest": {
+            "Amana": 0.7167674351811065,
+            "Madre_Selva": 0.8151003004901257,
+            "Mocoa": 0.7271628882543502,
+            "Paranapiacaba": 0.9250421987625714,
+            "SaltoMorato": 0.7977729943728863
+          },
+          "beta_leaveout": {
+            "Amana": 0.3566069005328305,
+            "Madre_Selva": 0.32823700500271474,
+            "Mocoa": 0.4811476479371639,
+            "Paranapiacaba": 0.16795254734323264,
+            "SaltoMorato": 0.38111656270087074
+          },
+          "gain": 0.0011691736666963326,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 8,
+          "train_repeat_species": 5
+        },
+        "Madre_Selva": {
+          "test_species": 7,
+          "train_repeat_species": 6
+        },
+        "Mocoa": {
+          "test_species": 4,
+          "train_repeat_species": 9
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 9
+        },
+        "SaltoMorato": {
+          "test_species": 4,
+          "train_repeat_species": 7
+        }
+      }
+    },
+    "salto35": {
+      "rows": 25,
+      "species": 10,
+      "captures": 946,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5538718019649148,
+            "slope:carollia_brevicauda": -0.03865966607989585,
+            "slope:carollia_perspicillata": -0.34548180852522403,
+            "slope:myotis_nigricans": -0.5255143689159558,
+            "slope:phyllostomus_hastatus": 0.3035129299111567,
+            "slope:platyrrhinus_helleri": 0.4341077321581287,
+            "slope:rhinophylla_pumilio": 0.2079866337066266,
+            "slope:sturnira_lilium": -0.12361138696964773,
+            "slope:trachops_cirrhosus": -0.4852627992797691,
+            "slope:uroderma_bilobatum": 0.5497218479465259,
+            "curve": 0.2230691377993219,
+            "PAVD": -0.2872969769251673,
+            "PAVD:t": 0.1610723781430741
+          },
+          "trainCE": 0.7071713403030384,
+          "heldCE": 0.8021369672730441,
+          "by_forest": {
+            "Amana": 0.655509584980804,
+            "Madre_Selva": 0.8716707199166497,
+            "Mocoa": 0.5932780120464395,
+            "Paranapiacaba": 0.9906862800887688,
+            "SaltoMorato": 0.899540239332558
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.47355149585406925,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5797681778557024,
+            "slope:carollia_brevicauda": -0.020036027608774796,
+            "slope:carollia_perspicillata": -0.31858556380611613,
+            "slope:myotis_nigricans": -0.5114133870608846,
+            "slope:phyllostomus_hastatus": 0.32692534912207427,
+            "slope:platyrrhinus_helleri": 0.45991127745672455,
+            "slope:rhinophylla_pumilio": 0.22920535516185045,
+            "slope:sturnira_lilium": -0.12020672976078127,
+            "slope:trachops_cirrhosus": -0.46719861995481254,
+            "slope:uroderma_bilobatum": 0.5766755306096426,
+            "curve": 0.23913954247371125,
+            "PAVD": -0.3184094438406802,
+            "PAVD:t": 0.09816444924383604,
+            "canopy:t": 0.47355149585406925
+          },
+          "trainCE": 0.6914826314950993,
+          "heldCE": 0.7849378263910045,
+          "by_forest": {
+            "Amana": 0.7177290723709574,
+            "Madre_Selva": 0.7894507911967215,
+            "Mocoa": 0.6380241168660821,
+            "Paranapiacaba": 0.9558941128367483,
+            "SaltoMorato": 0.8235910386845136
+          },
+          "beta_leaveout": {
+            "Amana": 0.4787060251680839,
+            "Madre_Selva": 0.48252777303620287,
+            "Mocoa": 0.6183210163618353,
+            "Paranapiacaba": 0.2784175030036108,
+            "SaltoMorato": 0.4519654917884485
+          },
+          "gain": 0.017199140882039554,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5562212515963814,
+            "slope:carollia_brevicauda": -0.03546477252379714,
+            "slope:carollia_perspicillata": -0.3340837118748412,
+            "slope:myotis_nigricans": -0.5206926456151617,
+            "slope:phyllostomus_hastatus": 0.3053899014099925,
+            "slope:platyrrhinus_helleri": 0.43567525623842707,
+            "slope:rhinophylla_pumilio": 0.20962766157056165,
+            "slope:sturnira_lilium": -0.12135140034409042,
+            "slope:trachops_cirrhosus": -0.46483329517280464,
+            "slope:uroderma_bilobatum": 0.5511345449077178,
+            "curve": 0.22761144899792135,
+            "PAVD": -0.2917725785916124,
+            "PAVD:t": 0.14117113431080963,
+            "design:t": -0.5290537280721428
+          },
+          "trainCE": 0.6888278625859364,
+          "heldCE": 0.7788259995978553,
+          "by_forest": {
+            "Amana": 0.6621079678107463,
+            "Madre_Selva": 0.8473361883507575,
+            "Mocoa": 0.6629756739952832,
+            "Paranapiacaba": 0.9461903157110715,
+            "SaltoMorato": 0.7755198521214175
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.3349785379620701,
+          "coef": {
+            "slope:artibeus_planirostris": 0.574491735692502,
+            "slope:carollia_brevicauda": -0.022490981641161322,
+            "slope:carollia_perspicillata": -0.32838578110860006,
+            "slope:myotis_nigricans": -0.5190158210783579,
+            "slope:phyllostomus_hastatus": 0.32220848223094023,
+            "slope:platyrrhinus_helleri": 0.4542136074433278,
+            "slope:rhinophylla_pumilio": 0.22499584006947343,
+            "slope:sturnira_lilium": -0.11915585204558833,
+            "slope:trachops_cirrhosus": -0.4663040631017724,
+            "slope:uroderma_bilobatum": 0.5704629682162801,
+            "curve": 0.23826686912727843,
+            "PAVD": -0.307134876894667,
+            "PAVD:t": 0.10261304444077131,
+            "design:t": -0.43691859816048345,
+            "canopy:t": 0.3349785379620701
+          },
+          "trainCE": 0.6825451546892317,
+          "heldCE": 0.7773102596875825,
+          "by_forest": {
+            "Amana": 0.7117743444593736,
+            "Madre_Selva": 0.7948763927362592,
+            "Mocoa": 0.69886173343117,
+            "Paranapiacaba": 0.9313372214109292,
+            "SaltoMorato": 0.7497016064001805
+          },
+          "beta_leaveout": {
+            "Amana": 0.3584952900508955,
+            "Madre_Selva": 0.3401126147795317,
+            "Mocoa": 0.4647700817009153,
+            "Paranapiacaba": 0.17368114939338047,
+            "SaltoMorato": 0.38111656270087074
+          },
+          "gain": 0.001515739910272762,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 8,
+          "train_repeat_species": 5
+        },
+        "Madre_Selva": {
+          "test_species": 7,
+          "train_repeat_species": 6
+        },
+        "Mocoa": {
+          "test_species": 4,
+          "train_repeat_species": 9
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 9
+        },
+        "SaltoMorato": {
+          "test_species": 4,
+          "train_repeat_species": 7
+        }
+      }
+    },
+    "no_profile": {
+      "rows": 25,
+      "species": 10,
+      "captures": 946,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5850517049057575,
+            "slope:carollia_brevicauda": -0.00980223512099824,
+            "slope:carollia_perspicillata": -0.2896733635599235,
+            "slope:myotis_nigricans": -0.4858058391615398,
+            "slope:phyllostomus_hastatus": 0.33743876843966564,
+            "slope:platyrrhinus_helleri": 0.4679327813610579,
+            "slope:rhinophylla_pumilio": 0.2400400905731359,
+            "slope:sturnira_lilium": -0.09536087022373574,
+            "slope:trachops_cirrhosus": -0.43705083207365036,
+            "slope:uroderma_bilobatum": 0.5833492315590371,
+            "curve": 0.2529774811974638
+          },
+          "trainCE": 0.7142275633191367,
+          "heldCE": 0.8063917280687141,
+          "by_forest": {
+            "Amana": 0.654609644019332,
+            "Madre_Selva": 0.8846709602669913,
+            "Mocoa": 0.5935383489354549,
+            "Paranapiacaba": 0.9890614183137634,
+            "SaltoMorato": 0.9100782688080288
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.45701863172192436,
+          "coef": {
+            "slope:artibeus_planirostris": 0.6096453460060539,
+            "slope:carollia_brevicauda": 0.004856950250083889,
+            "slope:carollia_perspicillata": -0.28343871918811464,
+            "slope:myotis_nigricans": -0.4878910402091761,
+            "slope:phyllostomus_hastatus": 0.3593773846697807,
+            "slope:platyrrhinus_helleri": 0.49324440770209765,
+            "slope:rhinophylla_pumilio": 0.2601977940523636,
+            "slope:sturnira_lilium": -0.08866963619910402,
+            "slope:trachops_cirrhosus": -0.43032503276532313,
+            "slope:uroderma_bilobatum": 0.6103503829097702,
+            "curve": 0.2641297580340848,
+            "canopy:t": 0.45701863172192436
+          },
+          "trainCE": 0.6986204288605339,
+          "heldCE": 0.7926614915693599,
+          "by_forest": {
+            "Amana": 0.7202727606579735,
+            "Madre_Selva": 0.8018473056386937,
+            "Mocoa": 0.6395090541967854,
+            "Paranapiacaba": 0.9572880351576856,
+            "SaltoMorato": 0.8443903021956622
+          },
+          "beta_leaveout": {
+            "Amana": 0.4864404899827706,
+            "Madre_Selva": 0.44540525923649965,
+            "Mocoa": 0.6088553338033351,
+            "Paranapiacaba": 0.26564273641124153,
+            "SaltoMorato": 0.44317650858507973
+          },
+          "gain": 0.01373023649935412,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5807936839237756,
+            "slope:carollia_brevicauda": -0.014346673294565898,
+            "slope:carollia_perspicillata": -0.31232682668479295,
+            "slope:myotis_nigricans": -0.5098979211800101,
+            "slope:phyllostomus_hastatus": 0.3343438595061937,
+            "slope:platyrrhinus_helleri": 0.4649652063665943,
+            "slope:rhinophylla_pumilio": 0.2371471265283956,
+            "slope:sturnira_lilium": -0.0999697143450832,
+            "slope:trachops_cirrhosus": -0.44277286542829025,
+            "slope:uroderma_bilobatum": 0.5804567699405142,
+            "curve": 0.24620809549954203,
+            "design:t": -0.5276376134072656
+          },
+          "trainCE": 0.6956213152441897,
+          "heldCE": 0.7868078439663406,
+          "by_forest": {
+            "Amana": 0.6638070573464396,
+            "Madre_Selva": 0.8534438081024516,
+            "Mocoa": 0.6718225701401519,
+            "Paranapiacaba": 0.9470680423278665,
+            "SaltoMorato": 0.797897741914794
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.3360960209760801,
+          "coef": {
+            "slope:artibeus_planirostris": 0.6002812556929866,
+            "slope:carollia_brevicauda": -0.0018944974070886466,
+            "slope:carollia_perspicillata": -0.3106920052084004,
+            "slope:myotis_nigricans": -0.5121849635564356,
+            "slope:phyllostomus_hastatus": 0.35166143772124964,
+            "slope:platyrrhinus_helleri": 0.48464308007379064,
+            "slope:rhinophylla_pumilio": 0.25313544427677537,
+            "slope:sturnira_lilium": -0.09351779611168388,
+            "slope:trachops_cirrhosus": -0.4449930945840761,
+            "slope:uroderma_bilobatum": 0.6012830563826869,
+            "curve": 0.2566510238341251,
+            "design:t": -0.4424373669628072,
+            "canopy:t": 0.3360960209760801
+          },
+          "trainCE": 0.6886857937251126,
+          "heldCE": 0.7864697634617096,
+          "by_forest": {
+            "Amana": 0.71811592831047,
+            "Madre_Selva": 0.7996993280217656,
+            "Mocoa": 0.7123687990998556,
+            "Paranapiacaba": 0.9316370700909065,
+            "SaltoMorato": 0.7705276917855501
+          },
+          "beta_leaveout": {
+            "Amana": 0.3753478769806013,
+            "Madre_Selva": 0.33157914955213763,
+            "Mocoa": 0.47141381877567584,
+            "Paranapiacaba": 0.1814508559471333,
+            "SaltoMorato": 0.37207523868529535
+          },
+          "gain": 0.000338080504631022,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 8,
+          "train_repeat_species": 5
+        },
+        "Madre_Selva": {
+          "test_species": 7,
+          "train_repeat_species": 6
+        },
+        "Mocoa": {
+          "test_species": 4,
+          "train_repeat_species": 9
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 9
+        },
+        "SaltoMorato": {
+          "test_species": 4,
+          "train_repeat_species": 7
+        }
+      }
+    },
+    "species_curvature": {
+      "rows": 25,
+      "species": 10,
+      "captures": 946,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.15181653765546907,
+            "slope:carollia_brevicauda": -0.11280124388508211,
+            "slope:carollia_perspicillata": -0.009604079601219699,
+            "slope:myotis_nigricans": -0.3211394063934965,
+            "slope:phyllostomus_hastatus": 0.20512238100730257,
+            "slope:platyrrhinus_helleri": 0.24681844815840814,
+            "slope:rhinophylla_pumilio": 0.061287714547334476,
+            "slope:sturnira_lilium": -0.0952039914985091,
+            "slope:trachops_cirrhosus": -0.33497716134264144,
+            "slope:uroderma_bilobatum": 0.31305417148439546,
+            "curve:artibeus_planirostris": -0.39583858634066027,
+            "curve:carollia_brevicauda": 0.11122844389472421,
+            "curve:carollia_perspicillata": 0.5656958333857037,
+            "curve:myotis_nigricans": 0.5345353216263032,
+            "curve:phyllostomus_hastatus": 0.009607874471250737,
+            "curve:platyrrhinus_helleri": -0.1855674792895884,
+            "curve:rhinophylla_pumilio": -0.10511870725016544,
+            "curve:sturnira_lilium": 0.24031288117090582,
+            "curve:trachops_cirrhosus": 0.5854143892882222,
+            "curve:uroderma_bilobatum": -0.3050929714142045,
+            "PAVD": -0.25939634054374955,
+            "PAVD:t": 0.016471975092290442
+          },
+          "trainCE": 0.6532753508223013,
+          "heldCE": 0.7488987673147341,
+          "by_forest": {
+            "Amana": 0.6167573019021588,
+            "Madre_Selva": 0.7763621745460163,
+            "Mocoa": 0.5137040258322734,
+            "Paranapiacaba": 0.9643145129801048,
+            "SaltoMorato": 0.8733558213131172
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.3744683261275591,
+          "coef": {
+            "slope:artibeus_planirostris": 0.16642288133291197,
+            "slope:carollia_brevicauda": -0.10298912825888254,
+            "slope:carollia_perspicillata": -0.023881816911383316,
+            "slope:myotis_nigricans": -0.3210639195274199,
+            "slope:phyllostomus_hastatus": 0.22305870624853738,
+            "slope:platyrrhinus_helleri": 0.26539497400348977,
+            "slope:rhinophylla_pumilio": 0.07721158880753519,
+            "slope:sturnira_lilium": -0.09599460433968066,
+            "slope:trachops_cirrhosus": -0.34355767624442973,
+            "slope:uroderma_bilobatum": 0.3316523628427717,
+            "curve:artibeus_planirostris": -0.3938688854671107,
+            "curve:carollia_brevicauda": 0.11718167255854096,
+            "curve:carollia_perspicillata": 0.5532590651408185,
+            "curve:myotis_nigricans": 0.5392163532247527,
+            "curve:phyllostomus_hastatus": 0.019930210820544827,
+            "curve:platyrrhinus_helleri": -0.17936603810376492,
+            "curve:rhinophylla_pumilio": -0.09592902336905032,
+            "curve:sturnira_lilium": 0.23914446941905287,
+            "curve:trachops_cirrhosus": 0.5678859769375554,
+            "curve:uroderma_bilobatum": -0.30241617608151694,
+            "PAVD": -0.266915123053277,
+            "PAVD:t": -0.007125741525784651,
+            "canopy:t": 0.3744683261275591
+          },
+          "trainCE": 0.6446124797035072,
+          "heldCE": 0.7470004810779421,
+          "by_forest": {
+            "Amana": 0.678069020617419,
+            "Madre_Selva": 0.7471513298312435,
+            "Mocoa": 0.5362767767085858,
+            "Paranapiacaba": 0.9434102463988229,
+            "SaltoMorato": 0.8300950318336395
+          },
+          "beta_leaveout": {
+            "Amana": 0.5121770881555048,
+            "Madre_Selva": 0.3719161335251616,
+            "Mocoa": 0.45525063811572747,
+            "Paranapiacaba": 0.19980268726230066,
+            "SaltoMorato": 0.3625008768185305
+          },
+          "gain": 0.0018982862367920017,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.1531846345797668,
+            "slope:carollia_brevicauda": -0.11163092032604102,
+            "slope:carollia_perspicillata": -0.05827040451197967,
+            "slope:myotis_nigricans": -0.32500266877213047,
+            "slope:phyllostomus_hastatus": 0.20614569017240872,
+            "slope:platyrrhinus_helleri": 0.24789013315777464,
+            "slope:rhinophylla_pumilio": 0.06273995484915412,
+            "slope:sturnira_lilium": -0.09569650759065959,
+            "slope:trachops_cirrhosus": -0.35904828436174213,
+            "slope:uroderma_bilobatum": 0.3140103422875079,
+            "curve:artibeus_planirostris": -0.39494774960866647,
+            "curve:carollia_brevicauda": 0.1123893000440392,
+            "curve:carollia_perspicillata": 0.537841989263893,
+            "curve:myotis_nigricans": 0.547942645426403,
+            "curve:phyllostomus_hastatus": 0.008519551365548515,
+            "curve:platyrrhinus_helleri": -0.18651773678753886,
+            "curve:rhinophylla_pumilio": -0.10522844770587453,
+            "curve:sturnira_lilium": 0.24159247610728682,
+            "curve:trachops_cirrhosus": 0.5492168655681853,
+            "curve:uroderma_bilobatum": -0.30617903891952486,
+            "PAVD": -0.23001770810700609,
+            "PAVD:t": 0.03047806392394227,
+            "design:t": -0.48859456115295047
+          },
+          "trainCE": 0.6393802578908059,
+          "heldCE": 0.7312646171038164,
+          "by_forest": {
+            "Amana": 0.6323818737291549,
+            "Madre_Selva": 0.7505420928859755,
+            "Mocoa": 0.5582852728724412,
+            "Paranapiacaba": 0.9284717823037565,
+            "SaltoMorato": 0.786642063727754
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.26657797129484206,
+          "coef": {
+            "slope:artibeus_planirostris": 0.16345790132001378,
+            "slope:carollia_brevicauda": -0.10470067653792041,
+            "slope:carollia_perspicillata": -0.0671165479693219,
+            "slope:myotis_nigricans": -0.32744312109018314,
+            "slope:phyllostomus_hastatus": 0.21885123096992612,
+            "slope:platyrrhinus_helleri": 0.26102526511613017,
+            "slope:rhinophylla_pumilio": 0.07400119861241593,
+            "slope:sturnira_lilium": -0.09620530524599027,
+            "slope:trachops_cirrhosus": -0.36813445304370734,
+            "slope:uroderma_bilobatum": 0.3271517583672644,
+            "curve:artibeus_planirostris": -0.39360722421570604,
+            "curve:carollia_brevicauda": 0.11646915493575904,
+            "curve:carollia_perspicillata": 0.5347585181023008,
+            "curve:myotis_nigricans": 0.5523878469305197,
+            "curve:phyllostomus_hastatus": 0.015837117331324858,
+            "curve:platyrrhinus_helleri": -0.18210227716664107,
+            "curve:rhinophylla_pumilio": -0.09878256481507036,
+            "curve:sturnira_lilium": 0.2406707948331711,
+            "curve:trachops_cirrhosus": 0.5427301385550864,
+            "curve:uroderma_bilobatum": -0.30422427702128463,
+            "PAVD": -0.2368810854862248,
+            "PAVD:t": 0.011492797304870557,
+            "design:t": -0.4262159025433646,
+            "canopy:t": 0.26657797129484206
+          },
+          "trainCE": 0.6360388567395753,
+          "heldCE": 0.7382134406521093,
+          "by_forest": {
+            "Amana": 0.6873215438262179,
+            "Madre_Selva": 0.7339343386626916,
+            "Mocoa": 0.5815252587154579,
+            "Paranapiacaba": 0.9192497474865918,
+            "SaltoMorato": 0.7690363145695869
+          },
+          "beta_leaveout": {
+            "Amana": 0.4054557762582405,
+            "Madre_Selva": 0.2781330844753367,
+            "Mocoa": 0.3443882182925801,
+            "Paranapiacaba": 0.12413576358563441,
+            "SaltoMorato": 0.3021919583662206
+          },
+          "gain": -0.006948823548292848,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 8,
+          "train_repeat_species": 5
+        },
+        "Madre_Selva": {
+          "test_species": 7,
+          "train_repeat_species": 6
+        },
+        "Mocoa": {
+          "test_species": 4,
+          "train_repeat_species": 9
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 9
+        },
+        "SaltoMorato": {
+          "test_species": 4,
+          "train_repeat_species": 7
+        }
+      }
+    },
+    "penalty01": {
+      "rows": 25,
+      "species": 10,
+      "captures": 946,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.8687185453270142,
+            "slope:carollia_brevicauda": 0.017672139524527654,
+            "slope:carollia_perspicillata": -0.3745201895303037,
+            "slope:myotis_nigricans": -1.0084019119583878,
+            "slope:phyllostomus_hastatus": 0.5231667161906517,
+            "slope:platyrrhinus_helleri": 0.7230777450187318,
+            "slope:rhinophylla_pumilio": 0.3788907821930826,
+            "slope:sturnira_lilium": -0.10152252730178159,
+            "slope:trachops_cirrhosus": -1.0898948421603123,
+            "slope:uroderma_bilobatum": 0.9145066513751839,
+            "curve": 0.3184774938802862,
+            "PAVD": -0.555687101986044,
+            "PAVD:t": 0.7491671121558785
+          },
+          "trainCE": 0.6634698031639235,
+          "heldCE": 0.7895070682728765,
+          "by_forest": {
+            "Amana": 0.7187971055733,
+            "Madre_Selva": 0.8429836843207282,
+            "Mocoa": 0.6023136946674228,
+            "Paranapiacaba": 0.9571820625435976,
+            "SaltoMorato": 0.8262587942593344
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 1.38408557688277,
+          "coef": {
+            "slope:artibeus_planirostris": 0.9745326541822008,
+            "slope:carollia_brevicauda": 0.1154202677728228,
+            "slope:carollia_perspicillata": -0.34809183755088313,
+            "slope:myotis_nigricans": -1.020614250290884,
+            "slope:phyllostomus_hastatus": 0.6530165669426441,
+            "slope:platyrrhinus_helleri": 0.8507197949200273,
+            "slope:rhinophylla_pumilio": 0.4998232779732877,
+            "slope:sturnira_lilium": -0.012924222686445438,
+            "slope:trachops_cirrhosus": -1.0228826809718985,
+            "slope:uroderma_bilobatum": 1.0356368536623477,
+            "curve": 0.36934292268659985,
+            "PAVD": -0.5304756249739758,
+            "PAVD:t": 0.2080061604453782,
+            "canopy:t": 1.38408557688277
+          },
+          "trainCE": 0.6278650450208844,
+          "heldCE": 0.7457827329004212,
+          "by_forest": {
+            "Amana": 0.7536304254358545,
+            "Madre_Selva": 0.669734469427228,
+            "Mocoa": 0.7244109596497927,
+            "Paranapiacaba": 0.8643523796549129,
+            "SaltoMorato": 0.7167854303343184
+          },
+          "beta_leaveout": {
+            "Amana": 1.3440071114210772,
+            "Madre_Selva": 1.4884921757781653,
+            "Mocoa": 1.8006305124711097,
+            "Paranapiacaba": 0.8215937251689831,
+            "SaltoMorato": 1.4767864955961056
+          },
+          "gain": 0.04372433537245535,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.8504761342396253,
+            "slope:carollia_brevicauda": -0.00953781433823009,
+            "slope:carollia_perspicillata": -0.5442929805309902,
+            "slope:myotis_nigricans": -1.2044667228114436,
+            "slope:phyllostomus_hastatus": 0.5207396667898591,
+            "slope:platyrrhinus_helleri": 0.722476041178038,
+            "slope:rhinophylla_pumilio": 0.3762327874970084,
+            "slope:sturnira_lilium": -0.1570262191395832,
+            "slope:trachops_cirrhosus": -1.0979456418149234,
+            "slope:uroderma_bilobatum": 0.9145478816409315,
+            "curve": 0.284396857447416,
+            "PAVD": -0.3740058661275532,
+            "PAVD:t": 0.6445688914222975,
+            "design:t": -1.3342513868353603
+          },
+          "trainCE": 0.6279790227125142,
+          "heldCE": 0.7661884289179771,
+          "by_forest": {
+            "Amana": 0.7402833216850511,
+            "Madre_Selva": 0.7682271278464189,
+            "Mocoa": 0.7631935226553468,
+            "Paranapiacaba": 0.8666802846307512,
+            "SaltoMorato": 0.6925578877723176
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.9179665523561455,
+          "coef": {
+            "slope:artibeus_planirostris": 0.929249020600423,
+            "slope:carollia_brevicauda": 0.06708876014767977,
+            "slope:carollia_perspicillata": -0.5099375238834108,
+            "slope:myotis_nigricans": -1.183082138401012,
+            "slope:phyllostomus_hastatus": 0.611503730023918,
+            "slope:platyrrhinus_helleri": 0.8109984481346384,
+            "slope:rhinophylla_pumilio": 0.4612356532592836,
+            "slope:sturnira_lilium": -0.07977613881385472,
+            "slope:trachops_cirrhosus": -1.1010797704438888,
+            "slope:uroderma_bilobatum": 0.998239457613628,
+            "curve": 0.32986667283517335,
+            "PAVD": -0.39971519723991716,
+            "PAVD:t": 0.32208218379489967,
+            "design:t": -0.9123665434128894,
+            "canopy:t": 0.9179665523561455
+          },
+          "trainCE": 0.6193246513576999,
+          "heldCE": 0.7568060467022164,
+          "by_forest": {
+            "Amana": 0.7430063538245287,
+            "Madre_Selva": 0.6817871461682464,
+            "Mocoa": 0.8381255332801063,
+            "Paranapiacaba": 0.8367333646476338,
+            "SaltoMorato": 0.684377835590567
+          },
+          "beta_leaveout": {
+            "Amana": 0.8010903423367962,
+            "Madre_Selva": 0.9543628935322932,
+            "Mocoa": 1.2956728846709469,
+            "Paranapiacaba": 0.5053153575304786,
+            "SaltoMorato": 1.0208187038882217
+          },
+          "gain": 0.00938238221576071,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 8,
+          "train_repeat_species": 5
+        },
+        "Madre_Selva": {
+          "test_species": 7,
+          "train_repeat_species": 6
+        },
+        "Mocoa": {
+          "test_species": 4,
+          "train_repeat_species": 9
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 9
+        },
+        "SaltoMorato": {
+          "test_species": 4,
+          "train_repeat_species": 7
+        }
+      }
+    },
+    "penalty10": {
+      "rows": 25,
+      "species": 10,
+      "captures": 946,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.40068568240485164,
+            "slope:carollia_brevicauda": -0.027228841152987175,
+            "slope:carollia_perspicillata": -0.22647457599028625,
+            "slope:myotis_nigricans": -0.31191700118007365,
+            "slope:phyllostomus_hastatus": 0.2043116250875142,
+            "slope:platyrrhinus_helleri": 0.29542028218351635,
+            "slope:rhinophylla_pumilio": 0.13870967589320224,
+            "slope:sturnira_lilium": -0.06858559806927673,
+            "slope:trachops_cirrhosus": -0.2766074187870139,
+            "slope:uroderma_bilobatum": 0.3763273907831238,
+            "curve": 0.2175808944079193,
+            "PAVD": -0.2346601310027547,
+            "PAVD:t": 0.04360146335026197
+          },
+          "trainCE": 0.7412724325014073,
+          "heldCE": 0.827936770928704,
+          "by_forest": {
+            "Amana": 0.6768880943812179,
+            "Madre_Selva": 0.8950795185049015,
+            "Mocoa": 0.6225575606287144,
+            "Paranapiacaba": 0.9984644611069853,
+            "SaltoMorato": 0.9466942200217006
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.24339297643075164,
+          "coef": {
+            "slope:artibeus_planirostris": 0.4079151905151391,
+            "slope:carollia_brevicauda": -0.0230053037807261,
+            "slope:carollia_perspicillata": -0.22593917625744167,
+            "slope:myotis_nigricans": -0.31275297569792704,
+            "slope:phyllostomus_hastatus": 0.2102324511753428,
+            "slope:platyrrhinus_helleri": 0.3024018149800707,
+            "slope:rhinophylla_pumilio": 0.14428175452089145,
+            "slope:sturnira_lilium": -0.06756625626435267,
+            "slope:trachops_cirrhosus": -0.2764195244877016,
+            "slope:uroderma_bilobatum": 0.3840184090111302,
+            "curve": 0.22023250776999437,
+            "PAVD": -0.23917561524370445,
+            "PAVD:t": 0.032054873260522296,
+            "canopy:t": 0.24339297643075164
+          },
+          "trainCE": 0.7334774883277171,
+          "heldCE": 0.8215483317063045,
+          "by_forest": {
+            "Amana": 0.7206971727086239,
+            "Madre_Selva": 0.8474368390181273,
+            "Mocoa": 0.6502463894208269,
+            "Paranapiacaba": 0.9825309013156497,
+            "SaltoMorato": 0.9068303560682945
+          },
+          "beta_leaveout": {
+            "Amana": 0.264771172082837,
+            "Madre_Selva": 0.2382061299077204,
+            "Mocoa": 0.32848874686717916,
+            "Paranapiacaba": 0.13392417614205615,
+            "SaltoMorato": 0.2259951641909827
+          },
+          "gain": 0.006388439222399511,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.39968489992624395,
+            "slope:carollia_brevicauda": -0.028364426569340767,
+            "slope:carollia_perspicillata": -0.23495271786095231,
+            "slope:myotis_nigricans": -0.31842832353367484,
+            "slope:phyllostomus_hastatus": 0.20377597621450408,
+            "slope:platyrrhinus_helleri": 0.2949439563561233,
+            "slope:rhinophylla_pumilio": 0.13827520077018418,
+            "slope:sturnira_lilium": -0.06996360535028513,
+            "slope:trachops_cirrhosus": -0.28007513686108454,
+            "slope:uroderma_bilobatum": 0.3758745622148215,
+            "curve": 0.21485638132822005,
+            "PAVD": -0.2260736124407045,
+            "PAVD:t": 0.04712444566903448,
+            "design:t": -0.30817506768243097
+          },
+          "trainCE": 0.729951644596046,
+          "heldCE": 0.8143285433235988,
+          "by_forest": {
+            "Amana": 0.6851707342048265,
+            "Madre_Selva": 0.8772791477134987,
+            "Mocoa": 0.6676098760063631,
+            "Paranapiacaba": 0.9728869729748628,
+            "SaltoMorato": 0.8686959857184433
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.1914747978024869,
+          "coef": {
+            "slope:artibeus_planirostris": 0.40576706176746646,
+            "slope:carollia_brevicauda": -0.024634464444619083,
+            "slope:carollia_perspicillata": -0.23553627343949163,
+            "slope:myotis_nigricans": -0.31961113122183926,
+            "slope:phyllostomus_hastatus": 0.20871336530049156,
+            "slope:platyrrhinus_helleri": 0.30070570187325874,
+            "slope:rhinophylla_pumilio": 0.14291719417740645,
+            "slope:sturnira_lilium": -0.06879655170164235,
+            "slope:trachops_cirrhosus": -0.28185626557402177,
+            "slope:uroderma_bilobatum": 0.3821887804505442,
+            "curve": 0.21778483036429455,
+            "PAVD": -0.22978844423517492,
+            "PAVD:t": 0.03762735935946428,
+            "design:t": -0.274324489185436,
+            "canopy:t": 0.1914747978024869
+          },
+          "trainCE": 0.7258636462556781,
+          "heldCE": 0.8135083232841985,
+          "by_forest": {
+            "Amana": 0.723671510702292,
+            "Madre_Selva": 0.8422749297126952,
+            "Mocoa": 0.6928607514184425,
+            "Paranapiacaba": 0.9638869685102041,
+            "SaltoMorato": 0.844847456077359
+          },
+          "beta_leaveout": {
+            "Amana": 0.22103625696270807,
+            "Madre_Selva": 0.1923715371295083,
+            "Mocoa": 0.27144178529475466,
+            "Paranapiacaba": 0.09618695760698866,
+            "SaltoMorato": 0.20172609975370998
+          },
+          "gain": 0.000820220039400299,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 8,
+          "train_repeat_species": 5
+        },
+        "Madre_Selva": {
+          "test_species": 7,
+          "train_repeat_species": 6
+        },
+        "Mocoa": {
+          "test_species": 4,
+          "train_repeat_species": 9
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 9
+        },
+        "SaltoMorato": {
+          "test_species": 4,
+          "train_repeat_species": 7
+        }
+      }
+    },
+    "two_stratum": {
+      "rows": 17,
+      "species": 7,
+      "captures": 555,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.38944966148727034,
+            "slope:carollia_brevicauda": -0.4544213699054777,
+            "slope:carollia_perspicillata": -0.2994086410731651,
+            "slope:phyllostomus_hastatus": 0.1582883015815705,
+            "slope:platyrrhinus_helleri": 0.3240182232430787,
+            "slope:rhinophylla_pumilio": 0.0274712460101208,
+            "slope:uroderma_bilobatum": 0.47699731886163715,
+            "curve": -0.2004278697457598,
+            "PAVD": -0.15158418245925084,
+            "PAVD:t": -0.010691611079166217
+          },
+          "trainCE": 0.6023376997672824,
+          "heldCE": 0.6665239006234789,
+          "by_forest": {
+            "Amana": 0.7064975402097368,
+            "Madre_Selva": 0.6464549809120049,
+            "Mocoa": 0.646619180748695
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null
+          }
+        },
+        "H": {
+          "beta": -0.08819138332852416,
+          "coef": {
+            "slope:artibeus_planirostris": 0.38279749604788776,
+            "slope:carollia_brevicauda": -0.45928468823832796,
+            "slope:carollia_perspicillata": -0.30487253289067934,
+            "slope:phyllostomus_hastatus": 0.15177616135767136,
+            "slope:platyrrhinus_helleri": 0.3170265363530449,
+            "slope:rhinophylla_pumilio": 0.021561540669918843,
+            "slope:uroderma_bilobatum": 0.46988038953849104,
+            "curve": -0.2035871024947222,
+            "PAVD": -0.14458200362928098,
+            "PAVD:t": 0.0004143208469323835,
+            "canopy:t": -0.08819138332852416
+          },
+          "trainCE": 0.6021936285314036,
+          "heldCE": 0.6694772071729389,
+          "by_forest": {
+            "Amana": 0.7130836225187975,
+            "Madre_Selva": 0.6464643020860475,
+            "Mocoa": 0.6488836969139715
+          },
+          "beta_leaveout": {
+            "Amana": 0.07350703843825694,
+            "Madre_Selva": 0.014681277432566074,
+            "Mocoa": -0.14359850340602043
+          },
+          "gain": -0.002953306549460022,
+          "positive_forests": 0,
+          "scored_forests": 3
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 7,
+          "train_repeat_species": 3
+        },
+        "Madre_Selva": {
+          "test_species": 7,
+          "train_repeat_species": 3
+        },
+        "Mocoa": {
+          "test_species": 3,
+          "train_repeat_species": 7
+        }
+      }
+    },
+    "omit_species:artibeus_planirostris": {
+      "rows": 22,
+      "species": 9,
+      "captures": 748,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:carollia_brevicauda": 0.05394971011450978,
+            "slope:carollia_perspicillata": -0.14619286234432854,
+            "slope:myotis_nigricans": -0.46510644018498215,
+            "slope:phyllostomus_hastatus": 0.3759816794029399,
+            "slope:platyrrhinus_helleri": 0.5114441215150423,
+            "slope:rhinophylla_pumilio": 0.27346607619601465,
+            "slope:sturnira_lilium": -0.01080378391785304,
+            "slope:trachops_cirrhosus": -0.4154293846120049,
+            "slope:uroderma_bilobatum": 0.6324274414046219,
+            "curve": 0.3596660557760502,
+            "PAVD": -0.42282359612907305,
+            "PAVD:t": 0.1187937022849868
+          },
+          "trainCE": 0.6917750429612631,
+          "heldCE": 0.7986303591168332,
+          "by_forest": {
+            "Amana": 0.6128254379156262,
+            "Madre_Selva": 1.0865209314306832,
+            "Mocoa": 0.5017395082764021,
+            "Paranapiacaba": 0.9325815260807775,
+            "SaltoMorato": 0.8594843918806773
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.4838507853924619,
+          "coef": {
+            "slope:carollia_brevicauda": 0.07549230136223425,
+            "slope:carollia_perspicillata": -0.14873180304416536,
+            "slope:myotis_nigricans": -0.47056732861114187,
+            "slope:phyllostomus_hastatus": 0.4032930785594033,
+            "slope:platyrrhinus_helleri": 0.5408225761033523,
+            "slope:rhinophylla_pumilio": 0.29882378258229586,
+            "slope:sturnira_lilium": -0.0004047906555954311,
+            "slope:trachops_cirrhosus": -0.416724045024268,
+            "slope:uroderma_bilobatum": 0.6623124539052604,
+            "curve": 0.37422295906192343,
+            "PAVD": -0.4372104324832603,
+            "PAVD:t": 0.06784646341697581,
+            "canopy:t": 0.4838507853924619
+          },
+          "trainCE": 0.6740701955140502,
+          "heldCE": 0.7871338033121568,
+          "by_forest": {
+            "Amana": 0.7048164974250641,
+            "Madre_Selva": 0.9887322453340232,
+            "Mocoa": 0.5488535572355786,
+            "Paranapiacaba": 0.8983660862126618,
+            "SaltoMorato": 0.7949006303534564
+          },
+          "beta_leaveout": {
+            "Amana": 0.5494398202026866,
+            "Madre_Selva": 0.37330629961494066,
+            "Mocoa": 0.6323743900027664,
+            "Paranapiacaba": 0.29552504417308284,
+            "SaltoMorato": 0.5082202698489661
+          },
+          "gain": 0.011496555804676456,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:carollia_brevicauda": 0.05221407101764507,
+            "slope:carollia_perspicillata": -0.18508629792519546,
+            "slope:myotis_nigricans": -0.49536524891996464,
+            "slope:phyllostomus_hastatus": 0.3766186282859612,
+            "slope:platyrrhinus_helleri": 0.5123961312373531,
+            "slope:rhinophylla_pumilio": 0.2741957179032013,
+            "slope:sturnira_lilium": -0.014451865387136659,
+            "slope:trachops_cirrhosus": -0.4301637949959123,
+            "slope:uroderma_bilobatum": 0.6334940702461472,
+            "curve": 0.35592718865396794,
+            "PAVD": -0.3957395482368557,
+            "PAVD:t": 0.12687096512385948,
+            "design:t": -0.4817800038464838
+          },
+          "trainCE": 0.6756175128509561,
+          "heldCE": 0.7880659868633705,
+          "by_forest": {
+            "Amana": 0.6268293113600125,
+            "Madre_Selva": 1.0486877204335687,
+            "Mocoa": 0.6006180492690265,
+            "Paranapiacaba": 0.8977434607992559,
+            "SaltoMorato": 0.7664513924549892
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.37057707706111975,
+          "coef": {
+            "slope:carollia_brevicauda": 0.07009542503290013,
+            "slope:carollia_perspicillata": -0.18560476841609472,
+            "slope:myotis_nigricans": -0.49819387280273053,
+            "slope:phyllostomus_hastatus": 0.3982412365982338,
+            "slope:platyrrhinus_helleri": 0.5354989519976348,
+            "slope:rhinophylla_pumilio": 0.2942991082327102,
+            "slope:sturnira_lilium": -0.0050078820136046165,
+            "slope:trachops_cirrhosus": -0.43668964091580226,
+            "slope:uroderma_bilobatum": 0.656924572253438,
+            "curve": 0.369049214278953,
+            "PAVD": -0.409377725018405,
+            "PAVD:t": 0.08644421139028327,
+            "design:t": -0.38315443144846884,
+            "canopy:t": 0.37057707706111975
+          },
+          "trainCE": 0.6670540335730676,
+          "heldCE": 0.7899072655655371,
+          "by_forest": {
+            "Amana": 0.7037816426059332,
+            "Madre_Selva": 0.987049453272782,
+            "Mocoa": 0.6393313124837009,
+            "Paranapiacaba": 0.8795844765374016,
+            "SaltoMorato": 0.7397894429278676
+          },
+          "beta_leaveout": {
+            "Amana": 0.4377444767220807,
+            "Madre_Selva": 0.2699297103055004,
+            "Mocoa": 0.4888599367065478,
+            "Paranapiacaba": 0.22369546994584494,
+            "SaltoMorato": 0.4384686626019782
+          },
+          "gain": -0.00184127870216666,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 7,
+          "train_repeat_species": 4
+        },
+        "Madre_Selva": {
+          "test_species": 6,
+          "train_repeat_species": 5
+        },
+        "Mocoa": {
+          "test_species": 3,
+          "train_repeat_species": 8
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 8
+        },
+        "SaltoMorato": {
+          "test_species": 4,
+          "train_repeat_species": 6
+        }
+      }
+    },
+    "omit_species:carollia_brevicauda": {
+      "rows": 22,
+      "species": 9,
+      "captures": 913,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.6188841350653487,
+            "slope:carollia_perspicillata": -0.27611958354717364,
+            "slope:myotis_nigricans": -0.5532197544880112,
+            "slope:phyllostomus_hastatus": 0.3191612058102287,
+            "slope:platyrrhinus_helleri": 0.4580174356043072,
+            "slope:rhinophylla_pumilio": 0.22009438033376594,
+            "slope:sturnira_lilium": -0.1042377228976617,
+            "slope:trachops_cirrhosus": -0.4603675033419509,
+            "slope:uroderma_bilobatum": 0.5808299739563355,
+            "curve": 0.22611324220506976,
+            "PAVD": -0.3537467643467482,
+            "PAVD:t": 0.1218044467343793
+          },
+          "trainCE": 0.7034837987242205,
+          "heldCE": 0.8115045987708296,
+          "by_forest": {
+            "Amana": 0.6917432665519313,
+            "Madre_Selva": 0.8805653521934991,
+            "Mocoa": 0.589452372658789,
+            "Paranapiacaba": 0.9913470431910522,
+            "SaltoMorato": 0.9044149592588762
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.43579929999350275,
+          "coef": {
+            "slope:artibeus_planirostris": 0.6441976961951373,
+            "slope:carollia_perspicillata": -0.2762122924417472,
+            "slope:myotis_nigricans": -0.5597450808879613,
+            "slope:phyllostomus_hastatus": 0.34261738568197575,
+            "slope:platyrrhinus_helleri": 0.4838078359616268,
+            "slope:rhinophylla_pumilio": 0.2416433190511352,
+            "slope:sturnira_lilium": -0.09471375487536643,
+            "slope:trachops_cirrhosus": -0.45773338865870317,
+            "slope:uroderma_bilobatum": 0.6075035190709196,
+            "curve": 0.23915412379473963,
+            "PAVD": -0.36822526735607297,
+            "PAVD:t": 0.07573045441039739,
+            "canopy:t": 0.43579929999350275
+          },
+          "trainCE": 0.6885504043289887,
+          "heldCE": 0.8010636689248042,
+          "by_forest": {
+            "Amana": 0.7553125786546881,
+            "Madre_Selva": 0.7970085776680929,
+            "Mocoa": 0.6516904426763385,
+            "Paranapiacaba": 0.9625085650029104,
+            "SaltoMorato": 0.8387981806219912
+          },
+          "beta_leaveout": {
+            "Amana": 0.44772759783720484,
+            "Madre_Selva": 0.43984638152600786,
+            "Mocoa": 0.6222662045856008,
+            "Paranapiacaba": 0.22558961094074814,
+            "SaltoMorato": 0.4429607771026863
+          },
+          "gain": 0.010440929846025404,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.6191320240966611,
+            "slope:carollia_perspicillata": -0.3096352788005688,
+            "slope:myotis_nigricans": -0.5867318167844863,
+            "slope:phyllostomus_hastatus": 0.3201975081399167,
+            "slope:platyrrhinus_helleri": 0.45931637945443915,
+            "slope:rhinophylla_pumilio": 0.22119107084146641,
+            "slope:sturnira_lilium": -0.10629216752989916,
+            "slope:trachops_cirrhosus": -0.47014554543668496,
+            "slope:uroderma_bilobatum": 0.5822371904283118,
+            "curve": 0.22451673775233993,
+            "PAVD": -0.3294725203172339,
+            "PAVD:t": 0.1270393879937509,
+            "design:t": -0.48815599671838195
+          },
+          "trainCE": 0.6862816452216413,
+          "heldCE": 0.797223686302696,
+          "by_forest": {
+            "Amana": 0.704332812396306,
+            "Madre_Selva": 0.8511890446962994,
+            "Mocoa": 0.6840820846568487,
+            "Paranapiacaba": 0.9531319013113744,
+            "SaltoMorato": 0.7933825884526514
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.3139512859727177,
+          "coef": {
+            "slope:artibeus_planirostris": 0.6380710467108751,
+            "slope:carollia_perspicillata": -0.30930606028941465,
+            "slope:myotis_nigricans": -0.5897551319545548,
+            "slope:phyllostomus_hastatus": 0.3376259433818526,
+            "slope:platyrrhinus_helleri": 0.4783309309976129,
+            "slope:rhinophylla_pumilio": 0.23724254617654023,
+            "slope:sturnira_lilium": -0.0985135907797997,
+            "slope:trachops_cirrhosus": -0.47398428392111197,
+            "slope:uroderma_bilobatum": 0.6018233068249478,
+            "curve": 0.2351221289099653,
+            "PAVD": -0.3414624432450914,
+            "PAVD:t": 0.0929283812258389,
+            "design:t": -0.402841685126776,
+            "canopy:t": 0.3139512859727177
+          },
+          "trainCE": 0.6800026832554299,
+          "heldCE": 0.798631378090586,
+          "by_forest": {
+            "Amana": 0.7533999263849476,
+            "Madre_Selva": 0.7975308618915732,
+            "Mocoa": 0.7350943798646378,
+            "Paranapiacaba": 0.9401150089000356,
+            "SaltoMorato": 0.7670167134117358
+          },
+          "beta_leaveout": {
+            "Amana": 0.33057088813356134,
+            "Madre_Selva": 0.3244147517183263,
+            "Mocoa": 0.4762708288784287,
+            "Paranapiacaba": 0.14595047043154083,
+            "SaltoMorato": 0.367706748415156
+          },
+          "gain": -0.0014076917878900197,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 7,
+          "train_repeat_species": 4
+        },
+        "Madre_Selva": {
+          "test_species": 6,
+          "train_repeat_species": 5
+        },
+        "Mocoa": {
+          "test_species": 3,
+          "train_repeat_species": 8
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 8
+        },
+        "SaltoMorato": {
+          "test_species": 4,
+          "train_repeat_species": 6
+        }
+      }
+    },
+    "omit_species:carollia_perspicillata": {
+      "rows": 20,
+      "species": 9,
+      "captures": 572,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5803769672060235,
+            "slope:carollia_brevicauda": -0.08552286959887154,
+            "slope:myotis_nigricans": -0.6368428049993174,
+            "slope:phyllostomus_hastatus": 0.29664062074336495,
+            "slope:platyrrhinus_helleri": 0.4373626444597155,
+            "slope:rhinophylla_pumilio": 0.19899535858801423,
+            "slope:sturnira_lilium": -0.24809844888045698,
+            "slope:trachops_cirrhosus": -0.5615749236778108,
+            "slope:uroderma_bilobatum": 0.5612308064382238,
+            "curve": 0.16258287953819633,
+            "PAVD": -0.2377606912776959,
+            "PAVD:t": 0.06832654616317356
+          },
+          "trainCE": 0.7100225720428348,
+          "heldCE": 0.7866416023856937,
+          "by_forest": {
+            "Amana": 0.6514236261218105,
+            "Madre_Selva": 0.7166193205259842,
+            "Mocoa": 0.5675559433132848,
+            "Paranapiacaba": 1.0527518667965345,
+            "SaltoMorato": 0.9448572551708541
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.046797644337467574,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5828629375607304,
+            "slope:carollia_brevicauda": -0.08376072875253104,
+            "slope:myotis_nigricans": -0.6365800968336521,
+            "slope:phyllostomus_hastatus": 0.2989502391197766,
+            "slope:platyrrhinus_helleri": 0.4399136847044118,
+            "slope:rhinophylla_pumilio": 0.20112064896730802,
+            "slope:sturnira_lilium": -0.24664363355747723,
+            "slope:trachops_cirrhosus": -0.5596956907926733,
+            "slope:uroderma_bilobatum": 0.563871915908841,
+            "curve": 0.1637425377792945,
+            "PAVD": -0.24057604891947443,
+            "PAVD:t": 0.06343727632849779,
+            "canopy:t": 0.046797644337467574
+          },
+          "trainCE": 0.7096974232638639,
+          "heldCE": 0.7863177758984126,
+          "by_forest": {
+            "Amana": 0.6408163335933439,
+            "Madre_Selva": 0.7020073214843784,
+            "Mocoa": 0.5823315491990119,
+            "Paranapiacaba": 1.0521332261823497,
+            "SaltoMorato": 0.9543004490329787
+          },
+          "beta_leaveout": {
+            "Amana": -0.09905366752584388,
+            "Madre_Selva": 0.1498474986228288,
+            "Mocoa": 0.15165791514829616,
+            "Paranapiacaba": 0.031355203729912316,
+            "SaltoMorato": -0.05413377692579791
+          },
+          "gain": 0.0003238264872811314,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5798568021599231,
+            "slope:carollia_brevicauda": -0.08616199914611813,
+            "slope:myotis_nigricans": -0.6402473650035138,
+            "slope:phyllostomus_hastatus": 0.29628445723413216,
+            "slope:platyrrhinus_helleri": 0.4370429649637192,
+            "slope:rhinophylla_pumilio": 0.19866654687671886,
+            "slope:sturnira_lilium": -0.2489569649548628,
+            "slope:trachops_cirrhosus": -0.5571122761990414,
+            "slope:uroderma_bilobatum": 0.5609313231925394,
+            "curve": 0.16174697535481014,
+            "PAVD": -0.2368240184433293,
+            "PAVD:t": 0.06903852279018666,
+            "design:t": -0.10302625773765398
+          },
+          "trainCE": 0.7094637381385465,
+          "heldCE": 0.7910275115725846,
+          "by_forest": {
+            "Amana": 0.6503722807010901,
+            "Madre_Selva": 0.7158517122229768,
+            "Mocoa": 0.5909766393727721,
+            "Paranapiacaba": 1.0530796703952297,
+            "SaltoMorato": 0.9448572551708541
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.031140878650981692,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5815532751862327,
+            "slope:carollia_brevicauda": -0.08493995787447345,
+            "slope:myotis_nigricans": -0.6400546725691605,
+            "slope:phyllostomus_hastatus": 0.29785351138607435,
+            "slope:platyrrhinus_helleri": 0.43877016251806356,
+            "slope:rhinophylla_pumilio": 0.20011152197755738,
+            "slope:sturnira_lilium": -0.24792980738208384,
+            "slope:trachops_cirrhosus": -0.5562794416918118,
+            "slope:uroderma_bilobatum": 0.5627167850438713,
+            "curve": 0.1625805897120691,
+            "PAVD": -0.23869323456346037,
+            "PAVD:t": 0.06575597937928623,
+            "design:t": -0.09808579954015287,
+            "canopy:t": 0.031140878650981692
+          },
+          "trainCE": 0.7092878507895061,
+          "heldCE": 0.7911004919628803,
+          "by_forest": {
+            "Amana": 0.6406794069270766,
+            "Madre_Selva": 0.7030397642913114,
+            "Mocoa": 0.604586412409061,
+            "Paranapiacaba": 1.0528964271539738,
+            "SaltoMorato": 0.9543004490329787
+          },
+          "beta_leaveout": {
+            "Amana": -0.09280470395911536,
+            "Madre_Selva": 0.1332708047450789,
+            "Mocoa": 0.13654416164739794,
+            "Paranapiacaba": 0.00897154047078422,
+            "SaltoMorato": -0.05413377692579791
+          },
+          "gain": -0.00007298039029579595,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 7,
+          "train_repeat_species": 4
+        },
+        "Madre_Selva": {
+          "test_species": 6,
+          "train_repeat_species": 5
+        },
+        "Mocoa": {
+          "test_species": 3,
+          "train_repeat_species": 8
+        },
+        "Paranapiacaba": {
+          "test_species": 1,
+          "train_repeat_species": 8
+        },
+        "SaltoMorato": {
+          "test_species": 3,
+          "train_repeat_species": 6
+        }
+      }
+    },
+    "omit_species:myotis_nigricans": {
+      "rows": 23,
+      "species": 9,
+      "captures": 904,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5914593266360083,
+            "slope:carollia_brevicauda": -0.07950844309846684,
+            "slope:carollia_perspicillata": -0.39871804257468835,
+            "slope:phyllostomus_hastatus": 0.2779121276536068,
+            "slope:platyrrhinus_helleri": 0.40888967680001975,
+            "slope:rhinophylla_pumilio": 0.18359452565552528,
+            "slope:sturnira_lilium": -0.1315097848720117,
+            "slope:trachops_cirrhosus": -0.5517047253800926,
+            "slope:uroderma_bilobatum": 0.524850373745843,
+            "curve": 0.17211817870186139,
+            "PAVD": -0.3198759948932943,
+            "PAVD:t": 0.11702766668850544
+          },
+          "trainCE": 0.7267223866299417,
+          "heldCE": 0.8307996501224275,
+          "by_forest": {
+            "Amana": 0.6594542585277298,
+            "Madre_Selva": 0.8168911473143063,
+            "Mocoa": 0.7198640523738453,
+            "Paranapiacaba": 1.0012210353182056,
+            "SaltoMorato": 0.9565677570780504
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.5301772535116053,
+          "coef": {
+            "slope:artibeus_planirostris": 0.6159317388188018,
+            "slope:carollia_brevicauda": -0.06466746834258566,
+            "slope:carollia_perspicillata": -0.39402366225872104,
+            "slope:phyllostomus_hastatus": 0.29984477835728374,
+            "slope:platyrrhinus_helleri": 0.4341724868550104,
+            "slope:rhinophylla_pumilio": 0.20345527437197938,
+            "slope:sturnira_lilium": -0.1271275829261785,
+            "slope:trachops_cirrhosus": -0.5371996357310205,
+            "slope:uroderma_bilobatum": 0.5518250803911041,
+            "curve": 0.17863088398791135,
+            "PAVD": -0.3338977871146713,
+            "PAVD:t": 0.06167587524874381,
+            "canopy:t": 0.5301772535116053
+          },
+          "trainCE": 0.7076760058704461,
+          "heldCE": 0.8081523934287471,
+          "by_forest": {
+            "Amana": 0.7285307452802281,
+            "Madre_Selva": 0.7313778748049137,
+            "Mocoa": 0.7310242492066163,
+            "Paranapiacaba": 0.9601874079162507,
+            "SaltoMorato": 0.889641689935726
+          },
+          "beta_leaveout": {
+            "Amana": 0.5433094008964363,
+            "Madre_Selva": 0.5694431603837382,
+            "Mocoa": 0.6516656901861796,
+            "Paranapiacaba": 0.3627918248345573,
+            "SaltoMorato": 0.4238695715898647
+          },
+          "gain": 0.022647256693680395,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5831158853501658,
+            "slope:carollia_brevicauda": -0.0898845041949263,
+            "slope:carollia_perspicillata": -0.43630067743021744,
+            "slope:phyllostomus_hastatus": 0.2734535195750228,
+            "slope:platyrrhinus_helleri": 0.4049730046600959,
+            "slope:rhinophylla_pumilio": 0.17955260298299935,
+            "slope:sturnira_lilium": -0.1433796606236524,
+            "slope:trachops_cirrhosus": -0.5465341220751675,
+            "slope:uroderma_bilobatum": 0.5212237113511333,
+            "curve": 0.15777239054578587,
+            "PAVD": -0.2854894827158598,
+            "PAVD:t": 0.1179121564020695,
+            "design:t": -0.6673150826688711
+          },
+          "trainCE": 0.6992880458232074,
+          "heldCE": 0.7849076835745417,
+          "by_forest": {
+            "Amana": 0.6712821671505139,
+            "Madre_Selva": 0.7770814897333072,
+            "Mocoa": 0.700098437411094,
+            "Paranapiacaba": 0.9422918557834672,
+            "SaltoMorato": 0.8337844677943258
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.3877245364786893,
+          "coef": {
+            "slope:artibeus_planirostris": 0.6028548558005934,
+            "slope:carollia_brevicauda": -0.0768968459183723,
+            "slope:carollia_perspicillata": -0.439435020406992,
+            "slope:phyllostomus_hastatus": 0.2908129529305746,
+            "slope:platyrrhinus_helleri": 0.42468530255733994,
+            "slope:rhinophylla_pumilio": 0.19536556771569516,
+            "slope:sturnira_lilium": -0.1381053291761225,
+            "slope:trachops_cirrhosus": -0.5504654922947573,
+            "slope:uroderma_bilobatum": 0.5421029592008685,
+            "curve": 0.16529404967095626,
+            "PAVD": -0.29577040673347754,
+            "PAVD:t": 0.07763974768654361,
+            "design:t": -0.5765130965467568,
+            "canopy:t": 0.3877245364786893
+          },
+          "trainCE": 0.6912793252071125,
+          "heldCE": 0.7793252990820646,
+          "by_forest": {
+            "Amana": 0.7319884802047473,
+            "Madre_Selva": 0.7232489683518168,
+            "Mocoa": 0.7145525733082675,
+            "Paranapiacaba": 0.9220810702970893,
+            "SaltoMorato": 0.8047554032484019
+          },
+          "beta_leaveout": {
+            "Amana": 0.422604382064069,
+            "Madre_Selva": 0.42970515007517907,
+            "Mocoa": 0.495228598253568,
+            "Paranapiacaba": 0.24643175065942796,
+            "SaltoMorato": 0.3501184461134638
+          },
+          "gain": 0.005582384492477055,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 8,
+          "train_repeat_species": 4
+        },
+        "Madre_Selva": {
+          "test_species": 7,
+          "train_repeat_species": 5
+        },
+        "Mocoa": {
+          "test_species": 3,
+          "train_repeat_species": 9
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 8
+        },
+        "SaltoMorato": {
+          "test_species": 3,
+          "train_repeat_species": 7
+        }
+      }
+    },
+    "omit_species:phyllostomus_hastatus": {
+      "rows": 23,
+      "species": 9,
+      "captures": 927,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5629746086363875,
+            "slope:carollia_brevicauda": -0.025751704519112708,
+            "slope:carollia_perspicillata": -0.26518165425210194,
+            "slope:myotis_nigricans": -0.4864943275548226,
+            "slope:platyrrhinus_helleri": 0.47040497055712605,
+            "slope:rhinophylla_pumilio": 0.2318037783915027,
+            "slope:sturnira_lilium": -0.0952051734490785,
+            "slope:trachops_cirrhosus": -0.4529766025326351,
+            "slope:uroderma_bilobatum": 0.5933186188851407,
+            "curve": 0.24359788327699003,
+            "PAVD": -0.3063420544902776,
+            "PAVD:t": 0.17408133596602937
+          },
+          "trainCE": 0.7024947400393394,
+          "heldCE": 0.800906633428484,
+          "by_forest": {
+            "Amana": 0.5859459712456336,
+            "Madre_Selva": 0.924340594665353,
+            "Mocoa": 0.5984422911865299,
+            "Paranapiacaba": 0.9889205973571554,
+            "SaltoMorato": 0.9068837126877479
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.5319235297236271,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5903595959011281,
+            "slope:carollia_brevicauda": -0.008551954286019407,
+            "slope:carollia_perspicillata": -0.2650389018069893,
+            "slope:myotis_nigricans": -0.48787039457520465,
+            "slope:platyrrhinus_helleri": 0.5005965717155226,
+            "slope:rhinophylla_pumilio": 0.25641894555147304,
+            "slope:sturnira_lilium": -0.08625079405168626,
+            "slope:trachops_cirrhosus": -0.4515286887997907,
+            "slope:uroderma_bilobatum": 0.6248637244464795,
+            "curve": 0.255995220287011,
+            "PAVD": -0.31761022525649407,
+            "PAVD:t": 0.11991957869100528,
+            "canopy:t": 0.5319235297236271
+          },
+          "trainCE": 0.6823283753572805,
+          "heldCE": 0.7772142616313901,
+          "by_forest": {
+            "Amana": 0.6298853877150048,
+            "Madre_Selva": 0.8276040330538149,
+            "Mocoa": 0.6535354424664678,
+            "Paranapiacaba": 0.9469737609592299,
+            "SaltoMorato": 0.8280726839624335
+          },
+          "beta_leaveout": {
+            "Amana": 0.4989198665965397,
+            "Madre_Selva": 0.44501283366165867,
+            "Mocoa": 0.7026551608106554,
+            "Paranapiacaba": 0.3441851551421387,
+            "SaltoMorato": 0.5416891867765263
+          },
+          "gain": 0.023692371797093936,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5611570580447758,
+            "slope:carollia_brevicauda": -0.02872243133276215,
+            "slope:carollia_perspicillata": -0.2963720042263446,
+            "slope:myotis_nigricans": -0.5091128097965076,
+            "slope:platyrrhinus_helleri": 0.4701566838001533,
+            "slope:rhinophylla_pumilio": 0.2313409995130713,
+            "slope:sturnira_lilium": -0.09999794429642186,
+            "slope:trachops_cirrhosus": -0.46495439334267763,
+            "slope:uroderma_bilobatum": 0.5932447659722025,
+            "curve": 0.238130236056384,
+            "PAVD": -0.27854924229913175,
+            "PAVD:t": 0.17792947020140615,
+            "design:t": -0.5244598356253813
+          },
+          "trainCE": 0.6836803569423909,
+          "heldCE": 0.779988770012255,
+          "by_forest": {
+            "Amana": 0.6002074402815833,
+            "Madre_Selva": 0.8879809492433015,
+            "Mocoa": 0.6715996140136727,
+            "Paranapiacaba": 0.9467270055550288,
+            "SaltoMorato": 0.7934288409676883
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.41069027220191956,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5836827885718399,
+            "slope:carollia_brevicauda": -0.013719961926575442,
+            "slope:carollia_perspicillata": -0.2973808726681502,
+            "slope:myotis_nigricans": -0.5110275192589012,
+            "slope:platyrrhinus_helleri": 0.4944166627865618,
+            "slope:rhinophylla_pumilio": 0.25140603181195015,
+            "slope:sturnira_lilium": -0.09131766225241976,
+            "slope:trachops_cirrhosus": -0.47128805471857493,
+            "slope:uroderma_bilobatum": 0.6184590533258894,
+            "curve": 0.2501233077273784,
+            "PAVD": -0.2894616121661048,
+            "PAVD:t": 0.1354655095112016,
+            "design:t": -0.4155598647179756,
+            "canopy:t": 0.41069027220191956
+          },
+          "trainCE": 0.6739609733036481,
+          "heldCE": 0.7732075648249113,
+          "by_forest": {
+            "Amana": 0.6375362757445739,
+            "Madre_Selva": 0.8255989805139282,
+            "Mocoa": 0.718250703955151,
+            "Paranapiacaba": 0.9242541819829443,
+            "SaltoMorato": 0.7603976819279588
+          },
+          "beta_leaveout": {
+            "Amana": 0.380490854841296,
+            "Madre_Selva": 0.3310290456656737,
+            "Mocoa": 0.5608409182341987,
+            "Paranapiacaba": 0.26244613621930674,
+            "SaltoMorato": 0.4689257481151697
+          },
+          "gain": 0.0067812051873437085,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 7,
+          "train_repeat_species": 5
+        },
+        "Madre_Selva": {
+          "test_species": 6,
+          "train_repeat_species": 6
+        },
+        "Mocoa": {
+          "test_species": 4,
+          "train_repeat_species": 8
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 8
+        },
+        "SaltoMorato": {
+          "test_species": 4,
+          "train_repeat_species": 6
+        }
+      }
+    },
+    "omit_species:platyrrhinus_helleri": {
+      "rows": 23,
+      "species": 9,
+      "captures": 907,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5816889814327593,
+            "slope:carollia_brevicauda": -0.004977444804427833,
+            "slope:carollia_perspicillata": -0.2360670507260639,
+            "slope:myotis_nigricans": -0.46830150178653823,
+            "slope:phyllostomus_hastatus": 0.346034467491978,
+            "slope:rhinophylla_pumilio": 0.24576651510997938,
+            "slope:sturnira_lilium": -0.07436623554813918,
+            "slope:trachops_cirrhosus": -0.4423517048134862,
+            "slope:uroderma_bilobatum": 0.6067369233468436,
+            "curve": 0.27334326283748817,
+            "PAVD": -0.29898889837544035,
+            "PAVD:t": 0.14280366342056355
+          },
+          "trainCE": 0.7049319729435259,
+          "heldCE": 0.7985934848722392,
+          "by_forest": {
+            "Amana": 0.614901341963651,
+            "Madre_Selva": 0.9000606421199302,
+            "Mocoa": 0.6063456266451974,
+            "Paranapiacaba": 0.975480634682879,
+            "SaltoMorato": 0.8961791789495388
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.5017345149534322,
+          "coef": {
+            "slope:artibeus_planirostris": 0.6075412904870222,
+            "slope:carollia_brevicauda": 0.011706978857840038,
+            "slope:carollia_perspicillata": -0.23582298297599424,
+            "slope:myotis_nigricans": -0.4690352585293494,
+            "slope:phyllostomus_hastatus": 0.37188429915724086,
+            "slope:rhinophylla_pumilio": 0.269455143361741,
+            "slope:sturnira_lilium": -0.06592891098779011,
+            "slope:trachops_cirrhosus": -0.4413770275506195,
+            "slope:uroderma_bilobatum": 0.6365616926635853,
+            "curve": 0.28505822776608186,
+            "PAVD": -0.3093783465362256,
+            "PAVD:t": 0.09159286982362991,
+            "canopy:t": 0.5017345149534322
+          },
+          "trainCE": 0.6869271622950069,
+          "heldCE": 0.7794478288606629,
+          "by_forest": {
+            "Amana": 0.6637848228324924,
+            "Madre_Selva": 0.814774663991368,
+            "Mocoa": 0.6556868614389932,
+            "Paranapiacaba": 0.9383765843833116,
+            "SaltoMorato": 0.824616211657149
+          },
+          "beta_leaveout": {
+            "Amana": 0.5013592761041871,
+            "Madre_Selva": 0.44507316441965555,
+            "Mocoa": 0.6650622877189126,
+            "Paranapiacaba": 0.3091146755226531,
+            "SaltoMorato": 0.5007457768449892
+          },
+          "gain": 0.019145656011576362,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5797395725413346,
+            "slope:carollia_brevicauda": -0.00809362878071748,
+            "slope:carollia_perspicillata": -0.2684982788275978,
+            "slope:myotis_nigricans": -0.4904705928477021,
+            "slope:phyllostomus_hastatus": 0.3453711863313597,
+            "slope:rhinophylla_pumilio": 0.24526646624603418,
+            "slope:sturnira_lilium": -0.0794770564568893,
+            "slope:trachops_cirrhosus": -0.45545857994185485,
+            "slope:uroderma_bilobatum": 0.6066313031641959,
+            "curve": 0.267456420309034,
+            "PAVD": -0.27060548857268674,
+            "PAVD:t": 0.14735996669323995,
+            "design:t": -0.522632580787728
+          },
+          "trainCE": 0.6863516226141946,
+          "heldCE": 0.7776401737142035,
+          "by_forest": {
+            "Amana": 0.6294417578871963,
+            "Madre_Selva": 0.865316808523722,
+            "Mocoa": 0.6721626772075138,
+            "Paranapiacaba": 0.9341827907297584,
+            "SaltoMorato": 0.787096834222827
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.37902112517653347,
+          "coef": {
+            "slope:artibeus_planirostris": 0.6006084605557618,
+            "slope:carollia_brevicauda": 0.006153274024310613,
+            "slope:carollia_perspicillata": -0.2694074060460665,
+            "slope:myotis_nigricans": -0.4920406843513421,
+            "slope:phyllostomus_hastatus": 0.3659297024935239,
+            "slope:rhinophylla_pumilio": 0.2641653874115948,
+            "slope:sturnira_lilium": -0.07138239945776167,
+            "slope:trachops_cirrhosus": -0.4615920083694471,
+            "slope:uroderma_bilobatum": 0.6299888050388369,
+            "curve": 0.27867114427539463,
+            "PAVD": -0.28053323250351364,
+            "PAVD:t": 0.10799999313980393,
+            "design:t": -0.4226270966936772,
+            "canopy:t": 0.37902112517653347
+          },
+          "trainCE": 0.6781308053882104,
+          "heldCE": 0.7738448225573129,
+          "by_forest": {
+            "Amana": 0.6710260894766291,
+            "Madre_Selva": 0.8110189544571704,
+            "Mocoa": 0.7143811328307251,
+            "Paranapiacaba": 0.915206097394585,
+            "SaltoMorato": 0.7575918386274547
+          },
+          "beta_leaveout": {
+            "Amana": 0.3828129823875227,
+            "Madre_Selva": 0.33108921480101705,
+            "Mocoa": 0.5233890113583268,
+            "Paranapiacaba": 0.22475359846439613,
+            "SaltoMorato": 0.42769032623460784
+          },
+          "gain": 0.0037953511568905585,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 7,
+          "train_repeat_species": 5
+        },
+        "Madre_Selva": {
+          "test_species": 6,
+          "train_repeat_species": 6
+        },
+        "Mocoa": {
+          "test_species": 4,
+          "train_repeat_species": 8
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 8
+        },
+        "SaltoMorato": {
+          "test_species": 4,
+          "train_repeat_species": 6
+        }
+      }
+    },
+    "omit_species:rhinophylla_pumilio": {
+      "rows": 23,
+      "species": 9,
+      "captures": 892,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5731530452020708,
+            "slope:carollia_brevicauda": -0.011948211219346484,
+            "slope:carollia_perspicillata": -0.2428193614068966,
+            "slope:myotis_nigricans": -0.4720465999931874,
+            "slope:phyllostomus_hastatus": 0.3386289317938425,
+            "slope:platyrrhinus_helleri": 0.47657556716777866,
+            "slope:sturnira_lilium": -0.07813798740169801,
+            "slope:trachops_cirrhosus": -0.4463926320932013,
+            "slope:uroderma_bilobatum": 0.598831544712359,
+            "curve": 0.26464756362217906,
+            "PAVD": -0.3410820055735349,
+            "PAVD:t": 0.11346859703202163
+          },
+          "trainCE": 0.705593706780866,
+          "heldCE": 0.8011219431803551,
+          "by_forest": {
+            "Amana": 0.6454373555435057,
+            "Madre_Selva": 0.8785101139244722,
+            "Mocoa": 0.6069418661017789,
+            "Paranapiacaba": 0.9768685651593717,
+            "SaltoMorato": 0.8978518151726477
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.4688177347156795,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5973368653258817,
+            "slope:carollia_brevicauda": 0.003983726140403352,
+            "slope:carollia_perspicillata": -0.2421715653079982,
+            "slope:myotis_nigricans": -0.4722740535000161,
+            "slope:phyllostomus_hastatus": 0.3630047316635335,
+            "slope:platyrrhinus_helleri": 0.5034806332041262,
+            "slope:sturnira_lilium": -0.0700422369252713,
+            "slope:trachops_cirrhosus": -0.4455389722256179,
+            "slope:uroderma_bilobatum": 0.6266669963629209,
+            "curve": 0.27579711211120106,
+            "PAVD": -0.35206532563694265,
+            "PAVD:t": 0.06399823598819977,
+            "canopy:t": 0.4688177347156795
+          },
+          "trainCE": 0.6892731551553556,
+          "heldCE": 0.7873341862014807,
+          "by_forest": {
+            "Amana": 0.7136435530388194,
+            "Madre_Selva": 0.7949491727468102,
+            "Mocoa": 0.6533141721872134,
+            "Paranapiacaba": 0.9439128550422148,
+            "SaltoMorato": 0.8308511779923453
+          },
+          "beta_leaveout": {
+            "Amana": 0.5008000357358167,
+            "Madre_Selva": 0.4443534895925322,
+            "Mocoa": 0.6281973853188614,
+            "Paranapiacaba": 0.27229612141921294,
+            "SaltoMorato": 0.4598575331539477
+          },
+          "gain": 0.013787756978874466,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5711949921253506,
+            "slope:carollia_brevicauda": -0.015088810796384345,
+            "slope:carollia_perspicillata": -0.275727283327562,
+            "slope:myotis_nigricans": -0.4942325193068758,
+            "slope:phyllostomus_hastatus": 0.3379820009362724,
+            "slope:platyrrhinus_helleri": 0.4763156380143064,
+            "slope:sturnira_lilium": -0.08332808669205072,
+            "slope:trachops_cirrhosus": -0.46031309607231174,
+            "slope:uroderma_bilobatum": 0.5987447082149818,
+            "curve": 0.25867056334580796,
+            "PAVD": -0.31242114644881497,
+            "PAVD:t": 0.11852494176837203,
+            "design:t": -0.5207979338425374
+          },
+          "trainCE": 0.6871336404453863,
+          "heldCE": 0.7800814203548005,
+          "by_forest": {
+            "Amana": 0.659865236084325,
+            "Madre_Selva": 0.8440021273702013,
+            "Mocoa": 0.6725792668715236,
+            "Paranapiacaba": 0.9356862162732752,
+            "SaltoMorato": 0.7882742551746778
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.34351335979892467,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5901455169000344,
+            "slope:carollia_brevicauda": -0.0019088566967848442,
+            "slope:carollia_perspicillata": -0.2762585798082705,
+            "slope:myotis_nigricans": -0.49537819847605835,
+            "slope:phyllostomus_hastatus": 0.3567835755395189,
+            "slope:platyrrhinus_helleri": 0.49685896045284866,
+            "slope:sturnira_lilium": -0.075811922414143,
+            "slope:trachops_cirrhosus": -0.4659514178403889,
+            "slope:uroderma_bilobatum": 0.6198974693385209,
+            "curve": 0.26901692785992803,
+            "PAVD": -0.32233931704977037,
+            "PAVD:t": 0.08158609548318259,
+            "design:t": -0.4297637663555453,
+            "canopy:t": 0.34351335979892467
+          },
+          "trainCE": 0.680091821535432,
+          "heldCE": 0.7799255178804188,
+          "by_forest": {
+            "Amana": 0.7161422721051267,
+            "Madre_Selva": 0.7910041248889561,
+            "Mocoa": 0.711362284710416,
+            "Paranapiacaba": 0.9199751946444633,
+            "SaltoMorato": 0.7611437130531313
+          },
+          "beta_leaveout": {
+            "Amana": 0.3822749835524451,
+            "Madre_Selva": 0.3302547893037047,
+            "Mocoa": 0.4841988885412906,
+            "Paranapiacaba": 0.1845804764501963,
+            "SaltoMorato": 0.3858376454081726
+          },
+          "gain": 0.00015590247438179716,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 7,
+          "train_repeat_species": 5
+        },
+        "Madre_Selva": {
+          "test_species": 6,
+          "train_repeat_species": 6
+        },
+        "Mocoa": {
+          "test_species": 4,
+          "train_repeat_species": 8
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 8
+        },
+        "SaltoMorato": {
+          "test_species": 4,
+          "train_repeat_species": 6
+        }
+      }
+    },
+    "omit_species:sturnira_lilium": {
+      "rows": 23,
+      "species": 9,
+      "captures": 822,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.6195277285621785,
+            "slope:carollia_brevicauda": 0.03365722210173463,
+            "slope:carollia_perspicillata": -0.4584104079299339,
+            "slope:myotis_nigricans": -0.4638974045560931,
+            "slope:phyllostomus_hastatus": 0.34663482589072686,
+            "slope:platyrrhinus_helleri": 0.4744113445053812,
+            "slope:rhinophylla_pumilio": 0.24800474487374422,
+            "slope:trachops_cirrhosus": -0.48442045022003116,
+            "slope:uroderma_bilobatum": 0.5885264864901263,
+            "curve": 0.33876716978257304,
+            "PAVD": -0.40754590651109124,
+            "PAVD:t": 0.16835991497172786
+          },
+          "trainCE": 0.650093444974653,
+          "heldCE": 0.8044915311429672,
+          "by_forest": {
+            "Amana": 0.6683753985068481,
+            "Madre_Selva": 1.0487283961275546,
+            "Mocoa": 0.6543710960149669,
+            "Paranapiacaba": 0.8681045701916827,
+            "SaltoMorato": 0.7828781948737843
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.6668204861007108,
+          "coef": {
+            "slope:artibeus_planirostris": 0.6455714343112182,
+            "slope:carollia_brevicauda": 0.048788613748689,
+            "slope:carollia_perspicillata": -0.4194886540253047,
+            "slope:myotis_nigricans": -0.4610849513227388,
+            "slope:phyllostomus_hastatus": 0.3736628650748209,
+            "slope:platyrrhinus_helleri": 0.5050963387995522,
+            "slope:rhinophylla_pumilio": 0.27250885190288127,
+            "slope:trachops_cirrhosus": -0.47613483368865994,
+            "slope:uroderma_bilobatum": 0.6208509173856074,
+            "curve": 0.3423525770627127,
+            "PAVD": -0.4267675391348829,
+            "PAVD:t": 0.0898829235832006,
+            "canopy:t": 0.6668204861007108
+          },
+          "trainCE": 0.6200695424679088,
+          "heldCE": 0.7651040249003618,
+          "by_forest": {
+            "Amana": 0.7583728144314837,
+            "Madre_Selva": 0.8956763749912116,
+            "Mocoa": 0.6995747316500253,
+            "Paranapiacaba": 0.7963809181114755,
+            "SaltoMorato": 0.6755152853176127
+          },
+          "beta_leaveout": {
+            "Amana": 0.6776806617481904,
+            "Madre_Selva": 0.5975536676602707,
+            "Mocoa": 0.8162245984280044,
+            "Paranapiacaba": 0.3651165913481342,
+            "SaltoMorato": 0.7289774364740071
+          },
+          "gain": 0.03938750624260545,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.6048646593764898,
+            "slope:carollia_brevicauda": 0.017308952768194663,
+            "slope:carollia_perspicillata": -0.45947844151749967,
+            "slope:myotis_nigricans": -0.4945952261782945,
+            "slope:phyllostomus_hastatus": 0.33775458194796615,
+            "slope:platyrrhinus_helleri": 0.46625945808734515,
+            "slope:rhinophylla_pumilio": 0.23982816901266596,
+            "slope:trachops_cirrhosus": -0.49553012903501137,
+            "slope:uroderma_bilobatum": 0.5807313657774479,
+            "curve": 0.3110365881060316,
+            "PAVD": -0.36420809174278485,
+            "PAVD:t": 0.16655626998950113,
+            "design:t": -0.7426174869270495
+          },
+          "trainCE": 0.6152388313226592,
+          "heldCE": 0.7506499863226684,
+          "by_forest": {
+            "Amana": 0.6804274144728071,
+            "Madre_Selva": 0.9727275683556246,
+            "Mocoa": 0.7093365150906878,
+            "Paranapiacaba": 0.7742695496765896,
+            "SaltoMorato": 0.616488884017633
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.4809855342157003,
+          "coef": {
+            "slope:artibeus_planirostris": 0.628285123957532,
+            "slope:carollia_brevicauda": 0.03315630970367489,
+            "slope:carollia_perspicillata": -0.44659061309352577,
+            "slope:myotis_nigricans": -0.4971310957603159,
+            "slope:phyllostomus_hastatus": 0.3605097889902756,
+            "slope:platyrrhinus_helleri": 0.49147952270592327,
+            "slope:rhinophylla_pumilio": 0.2606224437835938,
+            "slope:trachops_cirrhosus": -0.5039717955274026,
+            "slope:uroderma_bilobatum": 0.6070261055515531,
+            "curve": 0.3213131106543676,
+            "PAVD": -0.37949976417328973,
+            "PAVD:t": 0.11113732962545222,
+            "design:t": -0.6067640358808849,
+            "canopy:t": 0.4809855342157003
+          },
+          "trainCE": 0.6032646024174739,
+          "heldCE": 0.7458179685509874,
+          "by_forest": {
+            "Amana": 0.7574116296033567,
+            "Madre_Selva": 0.880508581882885,
+            "Mocoa": 0.7615287584217962,
+            "Paranapiacaba": 0.7422179543129699,
+            "SaltoMorato": 0.5874229185339285
+          },
+          "beta_leaveout": {
+            "Amana": 0.5052921435595961,
+            "Madre_Selva": 0.44184235749597284,
+            "Mocoa": 0.6327850238120258,
+            "Paranapiacaba": 0.24523501523972088,
+            "SaltoMorato": 0.5764830950730734
+          },
+          "gain": 0.004832017771681074,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 8,
+          "train_repeat_species": 4
+        },
+        "Madre_Selva": {
+          "test_species": 7,
+          "train_repeat_species": 5
+        },
+        "Mocoa": {
+          "test_species": 4,
+          "train_repeat_species": 8
+        },
+        "Paranapiacaba": {
+          "test_species": 1,
+          "train_repeat_species": 9
+        },
+        "SaltoMorato": {
+          "test_species": 3,
+          "train_repeat_species": 7
+        }
+      }
+    },
+    "omit_species:trachops_cirrhosus": {
+      "rows": 23,
+      "species": 9,
+      "captures": 906,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5148236640185971,
+            "slope:carollia_brevicauda": -0.07125487519563778,
+            "slope:carollia_perspicillata": -0.3798426343196705,
+            "slope:myotis_nigricans": -0.5625124479450803,
+            "slope:phyllostomus_hastatus": 0.3028300307608611,
+            "slope:platyrrhinus_helleri": 0.4274970672408077,
+            "slope:rhinophylla_pumilio": 0.18781395991509398,
+            "slope:sturnira_lilium": -0.12042444739059706,
+            "slope:uroderma_bilobatum": 0.5439872302141794,
+            "curve": 0.18378195615237924,
+            "PAVD": -0.3500621997722657,
+            "PAVD:t": 0.06676379285511119
+          },
+          "trainCE": 0.7360173046340813,
+          "heldCE": 0.8206016272728525,
+          "by_forest": {
+            "Amana": 0.7339981217764082,
+            "Madre_Selva": 0.8397980008100828,
+            "Mocoa": 0.5895814957413246,
+            "Paranapiacaba": 1.0007541853902753,
+            "SaltoMorato": 0.9388763326461718
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.43750858609642324,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5379039217388321,
+            "slope:carollia_brevicauda": -0.0557188738795063,
+            "slope:carollia_perspicillata": -0.36653231309074624,
+            "slope:myotis_nigricans": -0.5550761493823658,
+            "slope:phyllostomus_hastatus": 0.32608787177564436,
+            "slope:platyrrhinus_helleri": 0.4528487425504741,
+            "slope:rhinophylla_pumilio": 0.20881136695305005,
+            "slope:sturnira_lilium": -0.1128699343439418,
+            "slope:uroderma_bilobatum": 0.5702795071902241,
+            "curve": 0.19377244034360117,
+            "PAVD": -0.372655257575859,
+            "PAVD:t": 0.015673284933963735,
+            "canopy:t": 0.43750858609642324
+          },
+          "trainCE": 0.7219531862321686,
+          "heldCE": 0.813014600929117,
+          "by_forest": {
+            "Amana": 0.8011975083195069,
+            "Madre_Selva": 0.767889518557592,
+            "Mocoa": 0.6327846284785347,
+            "Paranapiacaba": 0.9714489889456794,
+            "SaltoMorato": 0.8917523603442716
+          },
+          "beta_leaveout": {
+            "Amana": 0.5155434976329712,
+            "Madre_Selva": 0.4341108756096244,
+            "Mocoa": 0.5753777294737583,
+            "Paranapiacaba": 0.2451877146481314,
+            "SaltoMorato": 0.44238964959988475
+          },
+          "gain": 0.007587026343735426,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.513219041251695,
+            "slope:carollia_brevicauda": -0.07339748505517366,
+            "slope:carollia_perspicillata": -0.3916206247838937,
+            "slope:myotis_nigricans": -0.5716540464837584,
+            "slope:phyllostomus_hastatus": 0.3020926731716944,
+            "slope:platyrrhinus_helleri": 0.4269105703112659,
+            "slope:rhinophylla_pumilio": 0.18714989666733606,
+            "slope:sturnira_lilium": -0.12364644370915148,
+            "slope:uroderma_bilobatum": 0.543479175037771,
+            "curve": 0.18000389117308505,
+            "PAVD": -0.336587872682997,
+            "PAVD:t": 0.06506909236151988,
+            "design:t": -0.5186556470904546
+          },
+          "trainCE": 0.7189246623942045,
+          "heldCE": 0.8040406646066547,
+          "by_forest": {
+            "Amana": 0.7220260406205923,
+            "Madre_Selva": 0.8119593666776304,
+            "Mocoa": 0.6614012586795703,
+            "Paranapiacaba": 0.9607639409137196,
+            "SaltoMorato": 0.8640527161417608
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.32576327851637016,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5312061196826908,
+            "slope:carollia_brevicauda": -0.06082214710187111,
+            "slope:carollia_perspicillata": -0.3880656335113971,
+            "slope:myotis_nigricans": -0.5702605601228938,
+            "slope:phyllostomus_hastatus": 0.32008195657068733,
+            "slope:platyrrhinus_helleri": 0.44638093364858467,
+            "slope:rhinophylla_pumilio": 0.2034603521802814,
+            "slope:sturnira_lilium": -0.11699721582300115,
+            "slope:uroderma_bilobatum": 0.5635900765199219,
+            "curve": 0.18878334683851597,
+            "PAVD": -0.35352009798155887,
+            "PAVD:t": 0.026547319152011056,
+            "design:t": -0.44013686646085903,
+            "canopy:t": 0.32576327851637016
+          },
+          "trainCE": 0.7125787640821485,
+          "heldCE": 0.8064331611185201,
+          "by_forest": {
+            "Amana": 0.7733117653347636,
+            "Madre_Selva": 0.7640498452468022,
+            "Mocoa": 0.7021411395805821,
+            "Paranapiacaba": 0.9465324707504059,
+            "SaltoMorato": 0.846130584680046
+          },
+          "beta_leaveout": {
+            "Amana": 0.3871200120554999,
+            "Madre_Selva": 0.3315820689281033,
+            "Mocoa": 0.4599189603652882,
+            "Paranapiacaba": 0.16481485511062335,
+            "SaltoMorato": 0.37084858398626697
+          },
+          "gain": -0.0023924965118654606,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 7,
+          "train_repeat_species": 5
+        },
+        "Madre_Selva": {
+          "test_species": 7,
+          "train_repeat_species": 5
+        },
+        "Mocoa": {
+          "test_species": 4,
+          "train_repeat_species": 8
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 8
+        },
+        "SaltoMorato": {
+          "test_species": 3,
+          "train_repeat_species": 7
+        }
+      }
+    },
+    "omit_species:uroderma_bilobatum": {
+      "rows": 23,
+      "species": 9,
+      "captures": 923,
+      "forests": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "SaltoMorato"
+      ],
+      "models": {
+        "A": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5926028037335256,
+            "slope:carollia_brevicauda": 0.006510045811743197,
+            "slope:carollia_perspicillata": -0.22058473392575811,
+            "slope:myotis_nigricans": -0.4587564920104041,
+            "slope:phyllostomus_hastatus": 0.35483856327512886,
+            "slope:platyrrhinus_helleri": 0.4928094006238305,
+            "slope:rhinophylla_pumilio": 0.2540740701886804,
+            "slope:sturnira_lilium": -0.06346789327145286,
+            "slope:trachops_cirrhosus": -0.4363797782019067,
+            "curve": 0.2896999416806682,
+            "PAVD": -0.2855490979790219,
+            "PAVD:t": 0.13432436943893952
+          },
+          "trainCE": 0.7088100149762647,
+          "heldCE": 0.7980845108454687,
+          "by_forest": {
+            "Amana": 0.6239846393040567,
+            "Madre_Selva": 0.8965029642772093,
+            "Mocoa": 0.6104462087877457,
+            "Paranapiacaba": 0.9687468017752652,
+            "SaltoMorato": 0.8907419400830665
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "H": {
+          "beta": 0.4940291099531799,
+          "coef": {
+            "slope:artibeus_planirostris": 0.6180510046514486,
+            "slope:carollia_brevicauda": 0.023093965072183954,
+            "slope:carollia_perspicillata": -0.2203576990414864,
+            "slope:myotis_nigricans": -0.45928523597982507,
+            "slope:phyllostomus_hastatus": 0.38043335558584307,
+            "slope:platyrrhinus_helleri": 0.5211573106419559,
+            "slope:rhinophylla_pumilio": 0.2775555774959632,
+            "slope:sturnira_lilium": -0.05518089293487846,
+            "slope:trachops_cirrhosus": -0.4355976495042937,
+            "curve": 0.3012186433475225,
+            "PAVD": -0.2956933846106939,
+            "PAVD:t": 0.0838860326967744,
+            "canopy:t": 0.4940291099531799
+          },
+          "trainCE": 0.6914488691395729,
+          "heldCE": 0.7801201136231143,
+          "by_forest": {
+            "Amana": 0.6716560247251768,
+            "Madre_Selva": 0.8164048162222977,
+            "Mocoa": 0.6577966902120469,
+            "Paranapiacaba": 0.93306249225226,
+            "SaltoMorato": 0.8216805447037901
+          },
+          "beta_leaveout": {
+            "Amana": 0.5026580097392525,
+            "Madre_Selva": 0.44529268427106167,
+            "Mocoa": 0.6546996364074783,
+            "Paranapiacaba": 0.29990839928311697,
+            "SaltoMorato": 0.4894964026901912
+          },
+          "gain": 0.017964397222354433,
+          "positive_forests": 3,
+          "scored_forests": 5
+        },
+        "G": {
+          "beta": null,
+          "coef": {
+            "slope:artibeus_planirostris": 0.5905925783383195,
+            "slope:carollia_brevicauda": 0.003333837306085589,
+            "slope:carollia_perspicillata": -0.25351823480516705,
+            "slope:myotis_nigricans": -0.48069438287287464,
+            "slope:phyllostomus_hastatus": 0.3541549531022076,
+            "slope:platyrrhinus_helleri": 0.49251245439435803,
+            "slope:rhinophylla_pumilio": 0.25355495406531225,
+            "slope:sturnira_lilium": -0.06871438745571151,
+            "slope:trachops_cirrhosus": -0.44985122648348413,
+            "curve": 0.2836280738284833,
+            "PAVD": -0.25695860894243994,
+            "PAVD:t": 0.13910401240358472,
+            "design:t": -0.5221046879103589
+          },
+          "trainCE": 0.6903228440073916,
+          "heldCE": 0.7771471773156533,
+          "by_forest": {
+            "Amana": 0.6386927223281902,
+            "Madre_Selva": 0.8624833889661744,
+            "Mocoa": 0.6728108092043473,
+            "Paranapiacaba": 0.9278669185892202,
+            "SaltoMorato": 0.7838820474903347
+          },
+          "beta_leaveout": {
+            "Amana": null,
+            "Madre_Selva": null,
+            "Mocoa": null,
+            "Paranapiacaba": null,
+            "SaltoMorato": null
+          }
+        },
+        "GH": {
+          "beta": 0.37125715969722306,
+          "coef": {
+            "slope:artibeus_planirostris": 0.6110542322665201,
+            "slope:carollia_brevicauda": 0.017424415186089323,
+            "slope:carollia_perspicillata": -0.2544481719029833,
+            "slope:myotis_nigricans": -0.482181523327795,
+            "slope:phyllostomus_hastatus": 0.37440949670390256,
+            "slope:platyrrhinus_helleri": 0.5147168529761476,
+            "slope:rhinophylla_pumilio": 0.27219326416110473,
+            "slope:sturnira_lilium": -0.060765572707304656,
+            "slope:trachops_cirrhosus": -0.45598490847656453,
+            "curve": 0.2946536331025019,
+            "PAVD": -0.2666354139144961,
+            "PAVD:t": 0.10052791278198872,
+            "design:t": -0.42447034590359267,
+            "canopy:t": 0.37125715969722306
+          },
+          "trainCE": 0.6825266455481702,
+          "heldCE": 0.7741070999211513,
+          "by_forest": {
+            "Amana": 0.6796050580378137,
+            "Madre_Selva": 0.8118366556017653,
+            "Mocoa": 0.7136923234662755,
+            "Paranapiacaba": 0.9098502909959032,
+            "SaltoMorato": 0.7555511715039985
+          },
+          "beta_leaveout": {
+            "Amana": 0.3840754771396145,
+            "Madre_Selva": 0.3312983353700202,
+            "Mocoa": 0.5137146003016597,
+            "Paranapiacaba": 0.21509814056598694,
+            "SaltoMorato": 0.41657147238809533
+          },
+          "gain": 0.003040077394501961,
+          "positive_forests": 3,
+          "scored_forests": 5
+        }
+      },
+      "fold_support": {
+        "Amana": {
+          "test_species": 7,
+          "train_repeat_species": 5
+        },
+        "Madre_Selva": {
+          "test_species": 6,
+          "train_repeat_species": 6
+        },
+        "Mocoa": {
+          "test_species": 4,
+          "train_repeat_species": 8
+        },
+        "Paranapiacaba": {
+          "test_species": 2,
+          "train_repeat_species": 8
+        },
+        "SaltoMorato": {
+          "test_species": 4,
+          "train_repeat_species": 6
+        }
+      }
+    }
+  },
+  "input_commit": "d2c5cd72950225e32e5fd27b936d37399b3d9524",
+  "input_blobs": {
+    "prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v1/RESULT_20261205.json": "0a681092fe49203325dba08a5cc8c67c83c68d47",
+    "prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/wing_convergence/JDF29_INPUT_20261205.json": "5de1ad8d9c84116a60469168f30d7e85d203c71d",
+    "prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/field_inventory.csv": "e5a8e8e7ca22604c4d9805e2ab46a0655d397d3d",
+    "prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/plant_wing_height/southern_tables.csv": "2bea0e78993fc2fefaf269cb7d14d02663ec6e2f",
+    "prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/plant_wing_height/resource_reversal/salto_captures.csv": "a95e516c7bb4d636f90badce91aab150e71ffb05"
+  },
+  "protocol_commit": "c66eca396333d7f5690456681d0b578de59b8889"
+}
