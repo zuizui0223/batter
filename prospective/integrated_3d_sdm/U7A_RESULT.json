@@ -1,0 +1,6768 @@
+{
+  "status": "OBSERVED_STRATUM_FD_SCALE_DIAGNOSTIC",
+  "settings": [
+    {
+      "id": "primary",
+      "cut": 5,
+      "pc": 0,
+      "wt": "equal",
+      "alt": false,
+      "draws": 1999
+    },
+    {
+      "id": "cut1",
+      "cut": 1,
+      "pc": 0,
+      "wt": "equal",
+      "alt": false,
+      "draws": 999
+    },
+    {
+      "id": "cut10",
+      "cut": 10,
+      "pc": 0,
+      "wt": "equal",
+      "alt": false,
+      "draws": 999
+    },
+    {
+      "id": "pc05",
+      "cut": 5,
+      "pc": 0.5,
+      "wt": "equal",
+      "alt": false,
+      "draws": 999
+    },
+    {
+      "id": "count_weights",
+      "cut": 5,
+      "pc": 0,
+      "wt": "count",
+      "alt": false,
+      "draws": 999
+    },
+    {
+      "id": "alt_split",
+      "cut": 5,
+      "pc": 0,
+      "wt": "equal",
+      "alt": true,
+      "draws": 999
+    }
+  ],
+  "trait_reference": {
+    "wing": {
+      "n": 236,
+      "mean": [
+        1.86909013281312,
+        2.2938578974747235
+      ],
+      "sd": [
+        0.16376558445520387,
+        0.5041290123845497
+      ]
+    },
+    "acoustic": {
+      "n": 67,
+      "mean": [
+        3.9731884341836734
+      ],
+      "sd": [
+        0.4325224700219485
+      ]
+    },
+    "skeletal": {
+      "n": 29,
+      "source": "JDF29 standardized digit ratios"
+    }
+  },
+  "source_totals": {
+    "Paranapiacaba": {
+      "n": 14,
+      "captures": 117
+    },
+    "Salto": {
+      "n": 25,
+      "captures": 1200
+    },
+    "SanRafael": {
+      "n": 29,
+      "captures": 448
+    },
+    "Silva_cf": {
+      "n": 45,
+      "captures": 1279
+    },
+    "Silva_f": {
+      "n": 45,
+      "captures": 1741
+    }
+  },
+  "silva_rejected": [
+    "artibeus_cinereus"
+  ],
+  "audit": {
+    "decomposition": 2.220446049250313e-16,
+    "rao": 7.771561172376096e-16,
+    "monotonicity": 0,
+    "coarse_invariance": 0,
+    "margin_checks": 2883507,
+    "draws": 209820
+  },
+  "aggregate": [
+    {
+      "setting": "primary",
+      "domain": "wing",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.09305290852237426,
+      "full": 0.1276973500296144,
+      "delta": 0.03464444150724013,
+      "full_null": {
+        "mean": 0.042121850779497955,
+        "q025": 0.00940140175791179,
+        "q975": 0.09887214170579328,
+        "median": 0.03871277969883686
+      },
+      "increment_null": {
+        "mean": 0.01942422452179337,
+        "q025": 0.0042050780813819525,
+        "q975": 0.042076750139196054,
+        "median": 0.020693694948356555
+      },
+      "full_positive": 3,
+      "increment_positive": 3,
+      "full_above": 1,
+      "increment_above": 0,
+      "full_excess": 0.08557549925011645,
+      "increment_excess": 0.01522021698544676
+    },
+    {
+      "setting": "primary",
+      "domain": "acoustic",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.023152780560331505,
+      "full": 0.03765028514983782,
+      "delta": 0.014497504589506318,
+      "full_null": {
+        "mean": 0.023764896146911876,
+        "q025": 0.004745672809629636,
+        "q975": 0.05642019648025472,
+        "median": 0.021244438975105504
+      },
+      "increment_null": {
+        "mean": 0.014883648853336099,
+        "q025": 0.0016216587778853726,
+        "q975": 0.04239054996217591,
+        "median": 0.012166176164459483
+      },
+      "full_positive": 2,
+      "increment_positive": 1,
+      "full_above": 1,
+      "increment_above": 1,
+      "full_excess": 0.013885389002925946,
+      "increment_excess": -0.00038614426382978066
+    },
+    {
+      "setting": "primary",
+      "domain": "skeletal",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.08550152844539703,
+      "full": 0.1020802929659186,
+      "delta": 0.01657876452052157,
+      "full_null": {
+        "mean": 0.03827692122079854,
+        "q025": 0.010440756418945051,
+        "q975": 0.08601675283406748,
+        "median": 0.03406923167760734
+      },
+      "increment_null": {
+        "mean": 0.015056137352364597,
+        "q025": 0.00440243239744289,
+        "q975": 0.03684347361988425,
+        "median": 0.012950528665405444
+      },
+      "full_positive": 2,
+      "increment_positive": 2,
+      "full_above": 1,
+      "increment_above": 0,
+      "full_excess": 0.06380337174512006,
+      "increment_excess": 0.001522627168156973
+    },
+    {
+      "setting": "cut1",
+      "domain": "wing",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.059816723721371555,
+      "full": 0.13372495440052404,
+      "delta": 0.07390823067915248,
+      "full_null": {
+        "mean": 0.11589118036737028,
+        "q025": 0.05050525261463516,
+        "q975": 0.22264953923416694,
+        "median": 0.10729033307915554
+      },
+      "increment_null": {
+        "mean": 0.05751156828837122,
+        "q025": 0.02396572892794065,
+        "q975": 0.09945172181571077,
+        "median": 0.05577908189467554
+      },
+      "full_positive": 1,
+      "increment_positive": 2,
+      "full_above": 1,
+      "increment_above": 0,
+      "full_excess": 0.017833774033153754,
+      "increment_excess": 0.016396662390781254
+    },
+    {
+      "setting": "cut1",
+      "domain": "acoustic",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.04977444549150414,
+      "full": 0.10469064362796399,
+      "delta": 0.05491619813645985,
+      "full_null": {
+        "mean": 0.09077971091198725,
+        "q025": 0.030592926745552466,
+        "q975": 0.17501663586673388,
+        "median": 0.0869901814399525
+      },
+      "increment_null": {
+        "mean": 0.07630157339812052,
+        "q025": 0.0159289410969224,
+        "q975": 0.17169241651360595,
+        "median": 0.07077951770604234
+      },
+      "full_positive": 1,
+      "increment_positive": 1,
+      "full_above": 0,
+      "increment_above": 0,
+      "full_excess": 0.013910932715976737,
+      "increment_excess": -0.02138537526166067
+    },
+    {
+      "setting": "cut1",
+      "domain": "skeletal",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.05522158217934209,
+      "full": 0.11269789472002556,
+      "delta": 0.05747631254068348,
+      "full_null": {
+        "mean": 0.1002602268937363,
+        "q025": 0.04120361682838941,
+        "q975": 0.18315421528583664,
+        "median": 0.0948790321220041
+      },
+      "increment_null": {
+        "mean": 0.04685538838993073,
+        "q025": 0.013442209611281933,
+        "q975": 0.10966072664693902,
+        "median": 0.04172953513182246
+      },
+      "full_positive": 2,
+      "increment_positive": 2,
+      "full_above": 0,
+      "increment_above": 0,
+      "full_excess": 0.012437667826289259,
+      "increment_excess": 0.010620924150752747
+    },
+    {
+      "setting": "cut10",
+      "domain": "wing",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.22675777391139895,
+      "full": 0.24288774062260207,
+      "delta": 0.01612996671120312,
+      "full_null": {
+        "mean": 0.024047117688750768,
+        "q025": 0.004798943658744361,
+        "q975": 0.0687451806149126,
+        "median": 0.021149002190353136
+      },
+      "increment_null": {
+        "mean": 0.008685002118180036,
+        "q025": 0.003433730033047634,
+        "q975": 0.020698371000113874,
+        "median": 0.007652987616939169
+      },
+      "full_positive": 3,
+      "increment_positive": 3,
+      "full_above": 2,
+      "increment_above": 1,
+      "full_excess": 0.21884062293385131,
+      "increment_excess": 0.007444964593023084
+    },
+    {
+      "setting": "cut10",
+      "domain": "acoustic",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.02450790133105071,
+      "full": 0.04169977515785445,
+      "delta": 0.017191873826803743,
+      "full_null": {
+        "mean": 0.021229164985017066,
+        "q025": 0.004815199794392084,
+        "q975": 0.04905928665909182,
+        "median": 0.019173507841105983
+      },
+      "increment_null": {
+        "mean": 0.013216820210044148,
+        "q025": 0.0015799447576292818,
+        "q975": 0.0376277858390493,
+        "median": 0.011177776330509648
+      },
+      "full_positive": 2,
+      "increment_positive": 2,
+      "full_above": 1,
+      "increment_above": 0,
+      "full_excess": 0.020470610172837387,
+      "increment_excess": 0.003975053616759596
+    },
+    {
+      "setting": "cut10",
+      "domain": "skeletal",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.1246774907365879,
+      "full": 0.14133004870421806,
+      "delta": 0.016652557967630155,
+      "full_null": {
+        "mean": 0.030962461357161315,
+        "q025": 0.00660076408186005,
+        "q975": 0.07560833388365314,
+        "median": 0.026885248446289232
+      },
+      "increment_null": {
+        "mean": 0.011863186172263838,
+        "q025": 0.003037073768855409,
+        "q975": 0.030228506218885984,
+        "median": 0.010214054501077265
+      },
+      "full_positive": 2,
+      "increment_positive": 2,
+      "full_above": 2,
+      "increment_above": 0,
+      "full_excess": 0.11036758734705675,
+      "increment_excess": 0.004789371795366317
+    },
+    {
+      "setting": "pc05",
+      "domain": "wing",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.07316389471828418,
+      "full": 0.09349800765566252,
+      "delta": 0.02033411293737834,
+      "full_null": {
+        "mean": 0.030836068119636635,
+        "q025": 0.0064709286784519655,
+        "q975": 0.07174357077715221,
+        "median": 0.02770711140507871
+      },
+      "increment_null": {
+        "mean": 0.01204491097753557,
+        "q025": 0.0027692821362361574,
+        "q975": 0.02813395674157211,
+        "median": 0.01070284867808329
+      },
+      "full_positive": 3,
+      "increment_positive": 3,
+      "full_above": 1,
+      "increment_above": 0,
+      "full_excess": 0.06266193953602589,
+      "increment_excess": 0.008289201959842769
+    },
+    {
+      "setting": "pc05",
+      "domain": "acoustic",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.019359302458168078,
+      "full": 0.029729704287453872,
+      "delta": 0.010370401829285792,
+      "full_null": {
+        "mean": 0.017646040119389084,
+        "q025": 0.0038701251601486897,
+        "q975": 0.04490945637774013,
+        "median": 0.01568155988095925
+      },
+      "increment_null": {
+        "mean": 0.010765883220358574,
+        "q025": 0.0013047268030979327,
+        "q975": 0.03245305336198838,
+        "median": 0.008740202349947676
+      },
+      "full_positive": 2,
+      "increment_positive": 1,
+      "full_above": 1,
+      "increment_above": 1,
+      "full_excess": 0.012083664168064789,
+      "increment_excess": -0.0003954813910727814
+    },
+    {
+      "setting": "pc05",
+      "domain": "skeletal",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.06441736448994463,
+      "full": 0.0735851850752663,
+      "delta": 0.009167820585321661,
+      "full_null": {
+        "mean": 0.027752900329692718,
+        "q025": 0.007894141755633754,
+        "q975": 0.0644658968881621,
+        "median": 0.024611808942902838
+      },
+      "increment_null": {
+        "mean": 0.011045902355066424,
+        "q025": 0.002984144818427821,
+        "q975": 0.029160508167471743,
+        "median": 0.009947939991068199
+      },
+      "full_positive": 2,
+      "increment_positive": 1,
+      "full_above": 1,
+      "increment_above": 0,
+      "full_excess": 0.04583228474557359,
+      "increment_excess": -0.001878081769744763
+    },
+    {
+      "setting": "count_weights",
+      "domain": "wing",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.19224428253516837,
+      "full": 0.2041035346198353,
+      "delta": 0.01185925208466696,
+      "full_null": {
+        "mean": 0.022114450636932077,
+        "q025": 0.004719769137519363,
+        "q975": 0.05989009260500629,
+        "median": 0.0188865085761477
+      },
+      "increment_null": {
+        "mean": 0.006273455722895179,
+        "q025": 0.002263316017998371,
+        "q975": 0.015546642127297113,
+        "median": 0.005225614702240484
+      },
+      "full_positive": 2,
+      "increment_positive": 3,
+      "full_above": 2,
+      "increment_above": 1,
+      "full_excess": 0.18198908398290323,
+      "increment_excess": 0.005585796361771781
+    },
+    {
+      "setting": "count_weights",
+      "domain": "acoustic",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.010800785687786002,
+      "full": 0.018618210374618523,
+      "delta": 0.00781742468683252,
+      "full_null": {
+        "mean": 0.015522482206846393,
+        "q025": 0.002832789137821523,
+        "q975": 0.04072033517038573,
+        "median": 0.013221074296485022
+      },
+      "increment_null": {
+        "mean": 0.009832975865912526,
+        "q025": 0.0009235274696311983,
+        "q975": 0.03282881684227261,
+        "median": 0.007016634280849224
+      },
+      "full_positive": 1,
+      "increment_positive": 2,
+      "full_above": 1,
+      "increment_above": 0,
+      "full_excess": 0.0030957281677721302,
+      "increment_excess": -0.002015551179080007
+    },
+    {
+      "setting": "count_weights",
+      "domain": "skeletal",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.07393385657614734,
+      "full": 0.08209173980243621,
+      "delta": 0.00815788322628887,
+      "full_null": {
+        "mean": 0.021159199318706804,
+        "q025": 0.004210434024993145,
+        "q975": 0.06059009106526272,
+        "median": 0.017506293407722834
+      },
+      "increment_null": {
+        "mean": 0.006510348916741961,
+        "q025": 0.0020347652948485844,
+        "q975": 0.014240800920961654,
+        "median": 0.006145753080241488
+      },
+      "full_positive": 3,
+      "increment_positive": 2,
+      "full_above": 2,
+      "increment_above": 0,
+      "full_excess": 0.06093254048372941,
+      "increment_excess": 0.0016475343095469098
+    },
+    {
+      "setting": "alt_split",
+      "domain": "wing",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.09707814507658712,
+      "full": 0.1276973500296144,
+      "delta": 0.030619204953027293,
+      "full_null": {
+        "mean": 0.04287096405298786,
+        "q025": 0.010662919152814953,
+        "q975": 0.09207016282018934,
+        "median": 0.03878065150957366
+      },
+      "increment_null": {
+        "mean": 0.023606964124209054,
+        "q025": 0.0023735003830623338,
+        "q975": 0.07183406655680817,
+        "median": 0.018732744419120928
+      },
+      "full_positive": 3,
+      "increment_positive": 1,
+      "full_above": 1,
+      "increment_above": 0,
+      "full_excess": 0.08482638597662655,
+      "increment_excess": 0.007012240828818239
+    },
+    {
+      "setting": "alt_split",
+      "domain": "acoustic",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.00031185987351571516,
+      "full": 0.03765028514983782,
+      "delta": 0.037338425276322106,
+      "full_null": {
+        "mean": 0.02386400842754336,
+        "q025": 0.005501696995207714,
+        "q975": 0.05836642311503823,
+        "median": 0.0213865236751479
+      },
+      "increment_null": {
+        "mean": 0.013936468744054072,
+        "q025": 0.0015139996475990276,
+        "q975": 0.041012615077904054,
+        "median": 0.011414852305250911
+      },
+      "full_positive": 2,
+      "increment_positive": 2,
+      "full_above": 1,
+      "increment_above": 1,
+      "full_excess": 0.01378627672229446,
+      "increment_excess": 0.023401956532268033
+    },
+    {
+      "setting": "alt_split",
+      "domain": "skeletal",
+      "forests": [
+        "Paranapiacaba",
+        "Salto",
+        "SanRafael"
+      ],
+      "n_forests": 3,
+      "coarse": 0.053013297139306303,
+      "full": 0.1020802929659186,
+      "delta": 0.0490669958266123,
+      "full_null": {
+        "mean": 0.03805088213561011,
+        "q025": 0.010663794720473251,
+        "q975": 0.08661476062713436,
+        "median": 0.033464788843666694
+      },
+      "increment_null": {
+        "mean": 0.021221760323474247,
+        "q025": 0.002843636429853049,
+        "q975": 0.06282906332429003,
+        "median": 0.016374492799563222
+      },
+      "full_positive": 2,
+      "increment_positive": 1,
+      "full_above": 1,
+      "increment_above": 0,
+      "full_excess": 0.0640294108303085,
+      "increment_excess": 0.027845235503138055
+    }
+  ],
+  "results": [
+    {
+      "setting": "primary",
+      "domain": "wing",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 6,
+        "eligible_captures": 96,
+        "matched": 2,
+        "matched_captures": 44
+      },
+      "n": 2,
+      "captures": 44,
+      "species": [
+        "carollia_perspicillata",
+        "artibeus_lituratus"
+      ],
+      "layer_totals": [
+        30,
+        6,
+        8
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.19486583039044358,
+      "trait_range": [
+        [
+          -0.41963252386990757,
+          -0.38937673409158624
+        ],
+        [
+          0.2695189661985856,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.24615384615384617,
+      "full": 0.259946949602122,
+      "delta": 0.013793103448275834,
+      "share": 0.05306122448979581,
+      "full_null": {
+        "mean": 0.04844315075764342,
+        "q025": 0.005819652046067139,
+        "q975": 0.1610818862556698,
+        "median": 0.04153776160145584
+      },
+      "increment_null": {
+        "mean": 0.010396895362381536,
+        "q025": 0.007894736842105232,
+        "q975": 0.013793103448275834,
+        "median": 0.007894736842105232
+      },
+      "full_excess": 0.2115037988444786,
+      "increment_excess": 0.003396208085894298,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "primary",
+      "domain": "wing",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 17,
+        "eligible_captures": 1185,
+        "matched": 4,
+        "matched_captures": 428
+      },
+      "n": 4,
+      "captures": 428,
+      "species": [
+        "carollia_perspicillata",
+        "trachops_cirrhosus",
+        "artibeus_lituratus",
+        "myotis_nigricans"
+      ],
+      "layer_totals": [
+        179,
+        145,
+        104
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.697628128419695,
+      "trait_range": [
+        [
+          -0.41963252386990757,
+          0.002729739945706337
+        ],
+        [
+          -0.9765232682436226,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.030522035714094183,
+      "full": 0.10336480259302983,
+      "delta": 0.07284276687893565,
+      "share": 0.7047153871684328,
+      "full_null": {
+        "mean": 0.059818742356435944,
+        "q025": 0.0030253090116061166,
+        "q975": 0.19234684429979262,
+        "median": 0.046237301419879306
+      },
+      "increment_null": {
+        "mean": 0.035337206436244065,
+        "q025": 0.0007246701880889647,
+        "q975": 0.09956474639264873,
+        "median": 0.044567800010015445
+      },
+      "full_excess": 0.04354606023659388,
+      "increment_excess": 0.037505560442691585,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "primary",
+      "domain": "wing",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 14,
+        "eligible_captures": 414,
+        "matched": 5,
+        "matched_captures": 186
+      },
+      "n": 5,
+      "captures": 186,
+      "species": [
+        "artibeus_lituratus",
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "chiroderma_villosum",
+        "phyllostomus_hastatus"
+      ],
+      "layer_totals": [
+        46,
+        50,
+        55,
+        35
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.7220094849705753,
+      "trait_range": [
+        [
+          -0.9638952983264525,
+          0.9504876113329406
+        ],
+        [
+          0.2695189661985856,
+          1.8484793750550232
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.0024828436991824712,
+      "full": 0.019780297893691384,
+      "delta": 0.017297454194508913,
+      "share": 0.8744789531216143,
+      "full_null": {
+        "mean": 0.018103659224414113,
+        "q025": 0.0024997972186538257,
+        "q975": 0.05126959435250362,
+        "median": 0.014974700302771206
+      },
+      "increment_null": {
+        "mean": 0.012538571766754568,
+        "q025": 0.001226666581927749,
+        "q975": 0.04072380606742492,
+        "median": 0.00946582118180765
+      },
+      "full_excess": 0.0016766386692772701,
+      "increment_excess": 0.004758882427754345,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "primary",
+      "domain": "wing",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 23,
+        "eligible_captures": 1236,
+        "matched": 6,
+        "matched_captures": 556
+      },
+      "n": 6,
+      "captures": 556,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        464,
+        41,
+        33,
+        18
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.25297046296651327,
+      "trait_range": [
+        [
+          -0.9638952983264525,
+          0.20553939534144622
+        ],
+        [
+          0.2695189661985856,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.03168079659368865,
+      "full": 0.040689880699514715,
+      "delta": 0.009009084105826064,
+      "share": 0.22140846694430122,
+      "full_null": {
+        "mean": 0.021140995249235968,
+        "q025": 0.002231388056300708,
+        "q975": 0.0593711102624324,
+        "median": 0.01757897170005794
+      },
+      "increment_null": {
+        "mean": 0.010878367467005327,
+        "q025": 0.0007893601760184384,
+        "q975": 0.03838860539173063,
+        "median": 0.007675468987009562
+      },
+      "full_excess": 0.019548885450278747,
+      "increment_excess": -0.001869283361179263,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "primary",
+      "domain": "wing",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 25,
+        "eligible_captures": 1711,
+        "matched": 8,
+        "matched_captures": 1028
+      },
+      "n": 8,
+      "captures": 1028,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "uroderma_bilobatum",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "choeroniscus_minor",
+        "glossophaga_soricina"
+      ],
+      "layer_totals": [
+        796,
+        105,
+        114,
+        13
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.2562665623918221,
+      "trait_range": [
+        [
+          -0.9638952983264525,
+          0.11458877652863361
+        ],
+        [
+          0.03146354212961355,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.04642337681145568,
+      "full": 0.19524811722790256,
+      "delta": 0.1488247404164469,
+      "share": 0.762233933568393,
+      "full_null": {
+        "mean": 0.020253608468590395,
+        "q025": 0.003955526378497392,
+        "q975": 0.051396716835045486,
+        "median": 0.017310891677554046
+      },
+      "increment_null": {
+        "mean": 0.016159703284378827,
+        "q025": 0.003945250058986543,
+        "q975": 0.046363858122522396,
+        "median": 0.013349098992880455
+      },
+      "full_excess": 0.17499450875931216,
+      "increment_excess": 0.13266503713206806,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "primary",
+      "domain": "acoustic",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 6,
+        "eligible_captures": 96,
+        "matched": 3,
+        "matched_captures": 69
+      },
+      "n": 3,
+      "captures": 69,
+      "species": [
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "sturnira_lilium"
+      ],
+      "layer_totals": [
+        44,
+        13,
+        12
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.134695714226444,
+      "trait_range": [
+        [
+          0.35816225878091246,
+          1.167176276687583
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.017985445440911137,
+      "full": 0.03354060265835641,
+      "delta": 0.01555515721744527,
+      "share": 0.4637709517592646,
+      "full_null": {
+        "mean": 0.028832649814616734,
+        "q025": 0.0009943588974718875,
+        "q975": 0.1021292051984934,
+        "median": 0.01819364359362137
+      },
+      "increment_null": {
+        "mean": 0.016106329052110447,
+        "q025": 0.0005877289543961411,
+        "q975": 0.07672032123352693,
+        "median": 0.005806151884409288
+      },
+      "full_excess": 0.004707952843739673,
+      "increment_excess": -0.0005511718346651769,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "primary",
+      "domain": "acoustic",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 17,
+        "eligible_captures": 1185,
+        "matched": 7,
+        "matched_captures": 849
+      },
+      "n": 7,
+      "captures": 849,
+      "species": [
+        "carollia_perspicillata",
+        "trachops_cirrhosus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "sturnira_lilium",
+        "sturnira_tildae",
+        "myotis_riparius"
+      ],
+      "layer_totals": [
+        360,
+        298,
+        191
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.10293636391688939,
+      "trait_range": [
+        [
+          0.11771058887932291,
+          1.167176276687583
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.046458497304765846,
+      "full": 0.062450569560892726,
+      "delta": 0.01599207225612688,
+      "share": 0.2560756830333426,
+      "full_null": {
+        "mean": 0.005308141718783346,
+        "q025": 0.00013244064624839423,
+        "q975": 0.019733246491607032,
+        "median": 0.003714852477579037
+      },
+      "increment_null": {
+        "mean": 0.0034719182032586725,
+        "q025": 0.0000034099324126953696,
+        "q975": 0.015480186453417977,
+        "median": 0.0017106280071768828
+      },
+      "full_excess": 0.05714242784210938,
+      "increment_excess": 0.012520154052868207,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "primary",
+      "domain": "acoustic",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 14,
+        "eligible_captures": 414,
+        "matched": 6,
+        "matched_captures": 194
+      },
+      "n": 6,
+      "captures": 194,
+      "species": [
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "carollia_perspicillata",
+        "chiroderma_trinitatum",
+        "chiroderma_villosum",
+        "phyllostomus_hastatus"
+      ],
+      "layer_totals": [
+        42,
+        65,
+        53,
+        34
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.20090772586788186,
+      "trait_range": [
+        [
+          -0.203273060148495,
+          1.1370501078928903
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.005014398935317534,
+      "full": 0.016959683230264342,
+      "delta": 0.011945284294946807,
+      "share": 0.7043341631305116,
+      "full_null": {
+        "mean": 0.037153896907335636,
+        "q025": 0.002674230405813731,
+        "q975": 0.11002352500058246,
+        "median": 0.029971293597548028
+      },
+      "increment_null": {
+        "mean": 0.0250726993046394,
+        "q025": 0.0006439472039423915,
+        "q975": 0.08583294401516381,
+        "median": 0.017962251154646273
+      },
+      "full_excess": -0.020194213677071294,
+      "increment_excess": -0.013127415009692594,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "primary",
+      "domain": "acoustic",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 23,
+        "eligible_captures": 1236,
+        "matched": 9,
+        "matched_captures": 652
+      },
+      "n": 9,
+      "captures": 652,
+      "species": [
+        "carollia_perspicillata",
+        "ametrida_centurio",
+        "artibeus_concolor",
+        "artibeus_gnomus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        497,
+        56,
+        59,
+        40
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.18233655286290276,
+      "trait_range": [
+        [
+          -0.8244910184829143,
+          0.7833535579462612
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.0019061864906809746,
+      "full": 0.07782883254327018,
+      "delta": 0.07592264605258921,
+      "share": 0.9755079649997166,
+      "full_null": {
+        "mean": 0.010647083508538314,
+        "q025": 0.0007053338390312388,
+        "q975": 0.034145017021696006,
+        "median": 0.008180630701820095
+      },
+      "increment_null": {
+        "mean": 0.009439752670732965,
+        "q025": 0.00023193474073457184,
+        "q975": 0.03850925098567117,
+        "median": 0.005712253616809047
+      },
+      "full_excess": 0.06718174903473187,
+      "increment_excess": 0.06648289338185624,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "primary",
+      "domain": "acoustic",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 25,
+        "eligible_captures": 1711,
+        "matched": 12,
+        "matched_captures": 1150
+      },
+      "n": 12,
+      "captures": 1150,
+      "species": [
+        "carollia_perspicillata",
+        "ametrida_centurio",
+        "artibeus_concolor",
+        "artibeus_gnomus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "sturnira_tildae",
+        "uroderma_bilobatum",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "trinycteris_nicefori",
+        "glossophaga_soricina"
+      ],
+      "layer_totals": [
+        819,
+        131,
+        168,
+        32
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.2784239410448806,
+      "trait_range": [
+        [
+          -0.8244910184829143,
+          1.2771527741288067
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.026091781473619676,
+      "full": 0.06063177608074657,
+      "delta": 0.034539994607126895,
+      "share": 0.5696681977636304,
+      "full_null": {
+        "mean": 0.018416264239521855,
+        "q025": 0.0018995797288341,
+        "q975": 0.05174822892005152,
+        "median": 0.015483169417170423
+      },
+      "increment_null": {
+        "mean": 0.013116070212669194,
+        "q025": 0.00032196849131486163,
+        "q975": 0.043644257989750614,
+        "median": 0.00961302981570673
+      },
+      "full_excess": 0.04221551184122471,
+      "increment_excess": 0.0214239243944577,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "primary",
+      "domain": "skeletal",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 6,
+        "eligible_captures": 96,
+        "matched": 2,
+        "matched_captures": 43
+      },
+      "n": 2,
+      "captures": 43,
+      "species": [
+        "carollia_perspicillata",
+        "sturnira_lilium"
+      ],
+      "layer_totals": [
+        31,
+        8,
+        4
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.008112331534541,
+      "trait_range": [
+        [
+          0.7872436426256099,
+          0.9059183284928024
+        ],
+        [
+          0.7859763820361528,
+          0.9214962885904564
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.19824337124348387,
+      "full": 0.20418284797558373,
+      "delta": 0.005939476732099852,
+      "share": 0.02908900914542096,
+      "full_null": {
+        "mean": 0.04934202743692529,
+        "q025": 0.004049163292363925,
+        "q975": 0.16877045348293593,
+        "median": 0.043385315317784404
+      },
+      "increment_null": {
+        "mean": 0.011516915464040081,
+        "q025": 0.005939476732099852,
+        "q975": 0.02270534143157174,
+        "median": 0.005939476732099852
+      },
+      "full_excess": 0.15484082053865844,
+      "increment_excess": -0.0055774387319402294,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "primary",
+      "domain": "skeletal",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 17,
+        "eligible_captures": 1185,
+        "matched": 5,
+        "matched_captures": 297
+      },
+      "n": 5,
+      "captures": 297,
+      "species": [
+        "carollia_perspicillata",
+        "anoura_geoffroyi",
+        "trachops_cirrhosus",
+        "sturnira_lilium",
+        "myotis_nigricans"
+      ],
+      "layer_totals": [
+        180,
+        79,
+        38
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 1.21008943464746,
+      "trait_range": [
+        [
+          -1.4824248511473421,
+          0.9128753071122581
+        ],
+        [
+          -0.4979192611885043,
+          0.9214962885904564
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.05750117623647404,
+      "full": 0.08689190713811012,
+      "delta": 0.029390730901636082,
+      "share": 0.338244744184531,
+      "full_null": {
+        "mean": 0.047089314683979186,
+        "q025": 0.007044342344615106,
+        "q975": 0.1267205200258955,
+        "median": 0.041552752855384754
+      },
+      "increment_null": {
+        "mean": 0.021207545968393377,
+        "q025": 0.004615978223977912,
+        "q975": 0.08275270177639948,
+        "median": 0.020887603976564854
+      },
+      "full_excess": 0.03980259245413094,
+      "increment_excess": 0.008183184933242705,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "primary",
+      "domain": "skeletal",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 14,
+        "eligible_captures": 414,
+        "matched": 5,
+        "matched_captures": 271
+      },
+      "n": 5,
+      "captures": 271,
+      "species": [
+        "artibeus_planirostris",
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "phyllostomus_hastatus",
+        "rhinophylla_pumilio"
+      ],
+      "layer_totals": [
+        65,
+        89,
+        70,
+        47
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.8832375057461317,
+      "trait_range": [
+        [
+          -0.5337299262369145,
+          1.4295374239705416
+        ],
+        [
+          -0.733138142392975,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.0007600378562331762,
+      "full": 0.015166123784061951,
+      "delta": 0.014406085927828775,
+      "share": 0.9498858200648541,
+      "full_null": {
+        "mean": 0.018399421541490785,
+        "q025": 0.0017262820614624916,
+        "q975": 0.05495625889091988,
+        "median": 0.014866742154282499
+      },
+      "increment_null": {
+        "mean": 0.01244395062466019,
+        "q025": 0.0005365942592413514,
+        "q975": 0.042840229157154394,
+        "median": 0.008966819937291677
+      },
+      "full_excess": -0.0032332977574288345,
+      "increment_excess": 0.0019621353031685843,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "primary",
+      "domain": "skeletal",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 23,
+        "eligible_captures": 1236,
+        "matched": 10,
+        "matched_captures": 761
+      },
+      "n": 10,
+      "captures": 761,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "rhinophylla_pumilio",
+        "artibeus_concolor",
+        "artibeus_planirostris",
+        "phyllostomus_discolor",
+        "phyllostomus_elongatus",
+        "tonatia_saurophila",
+        "trachops_cirrhosus",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        638,
+        57,
+        50,
+        16
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 1.0572853397867226,
+      "trait_range": [
+        [
+          -1.6233465985489435,
+          1.4295374239705416
+        ],
+        [
+          -0.5239153210380891,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.008507924900221005,
+      "full": 0.022637289294170124,
+      "delta": 0.014129364393949118,
+      "share": 0.6241632648829519,
+      "full_null": {
+        "mean": 0.018203640065915513,
+        "q025": 0.002754030706538584,
+        "q975": 0.05456492941153045,
+        "median": 0.014849579665556502
+      },
+      "increment_null": {
+        "mean": 0.011061979834788111,
+        "q025": 0.0006821741474799104,
+        "q975": 0.037989075033610285,
+        "median": 0.00822378794831502
+      },
+      "full_excess": 0.004433649228254611,
+      "increment_excess": 0.003067384559161007,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "primary",
+      "domain": "skeletal",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 25,
+        "eligible_captures": 1711,
+        "matched": 11,
+        "matched_captures": 1390
+      },
+      "n": 11,
+      "captures": 1390,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "rhinophylla_pumilio",
+        "artibeus_concolor",
+        "artibeus_planirostris",
+        "uroderma_bilobatum",
+        "phyllostomus_discolor",
+        "phyllostomus_elongatus",
+        "tonatia_saurophila",
+        "trachops_cirrhosus",
+        "glossophaga_soricina"
+      ],
+      "layer_totals": [
+        1063,
+        129,
+        171,
+        27
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.5615946863748079,
+      "trait_range": [
+        [
+          -0.541789193524859,
+          1.4295374239705416
+        ],
+        [
+          -0.5239153210380891,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.014166530292611602,
+      "full": 0.09391077745377065,
+      "delta": 0.07974424716115905,
+      "share": 0.8491490468217523,
+      "full_null": {
+        "mean": 0.007104231672200777,
+        "q025": 0.0012419339099232285,
+        "q975": 0.01875118680579553,
+        "median": 0.006077941120494377
+      },
+      "increment_null": {
+        "mean": 0.004659527007478612,
+        "q025": 0.0004320253982000258,
+        "q975": 0.014464218735418283,
+        "median": 0.0035603126039397796
+      },
+      "full_excess": 0.08680654578156988,
+      "increment_excess": 0.07508472015368044,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "cut1",
+      "domain": "wing",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 14,
+        "eligible_captures": 117,
+        "matched": 5,
+        "matched_captures": 49
+      },
+      "n": 5,
+      "captures": 49,
+      "species": [
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "myotis_albescens",
+        "desmodus_rotundus",
+        "myotis_nigricans"
+      ],
+      "layer_totals": [
+        33,
+        8,
+        8
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.8114677468582843,
+      "trait_range": [
+        [
+          -0.41963252386990757,
+          0.3547319016065069
+        ],
+        [
+          -0.9765232682436226,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.07316216043397486,
+      "full": 0.12596308757115432,
+      "delta": 0.05280092713717946,
+      "share": 0.419177777833948,
+      "full_null": {
+        "mean": 0.17629912247158191,
+        "q025": 0.039608566072274164,
+        "q975": 0.46366441496501504,
+        "median": 0.14228277099719633
+      },
+      "increment_null": {
+        "mean": 0.07608220241593182,
+        "q025": 0.04058314510797484,
+        "q975": 0.11163854333004014,
+        "median": 0.09255409756954172
+      },
+      "full_excess": -0.050336034900427595,
+      "increment_excess": -0.02328127527875236,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut1",
+      "domain": "wing",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 25,
+        "eligible_captures": 1200,
+        "matched": 7,
+        "matched_captures": 433
+      },
+      "n": 7,
+      "captures": 433,
+      "species": [
+        "carollia_perspicillata",
+        "desmodus_rotundus",
+        "chrotopterus_auritus",
+        "trachops_cirrhosus",
+        "artibeus_lituratus",
+        "vampyrodes_caraccioli",
+        "myotis_nigricans"
+      ],
+      "layer_totals": [
+        182,
+        146,
+        105
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.6082946592142137,
+      "trait_range": [
+        [
+          -1.0470616698575375,
+          0.20553939534144622
+        ],
+        [
+          -0.9765232682436226,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.08419124983205986,
+      "full": 0.20006858259458896,
+      "delta": 0.1158773327625291,
+      "share": 0.5791880527155947,
+      "full_null": {
+        "mean": 0.09102819026482056,
+        "q025": 0.018568975098368235,
+        "q975": 0.194395653506185,
+        "median": 0.08530366656786187
+      },
+      "increment_null": {
+        "mean": 0.05050048965990613,
+        "q025": 0.011215184563485456,
+        "q975": 0.11621822834862014,
+        "median": 0.054667714744992435
+      },
+      "full_excess": 0.10904039232976839,
+      "increment_excess": 0.06537684310262296,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "cut1",
+      "domain": "wing",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 29,
+        "eligible_captures": 448,
+        "matched": 10,
+        "matched_captures": 197
+      },
+      "n": 10,
+      "captures": 197,
+      "species": [
+        "artibeus_lituratus",
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "chiroderma_villosum",
+        "choeroniscus_minor",
+        "chrotopterus_auritus",
+        "desmodus_rotundus",
+        "phyllostomus_hastatus",
+        "saccopteryx_bilineata",
+        "uroderma_bilobatum"
+      ],
+      "layer_totals": [
+        50,
+        53,
+        56,
+        38
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.8342313214261168,
+      "trait_range": [
+        [
+          -1.0470616698575375,
+          0.9504876113329406
+        ],
+        [
+          -1.0340235036221421,
+          1.8484793750550232
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.02209676089807994,
+      "full": 0.07514319303582881,
+      "delta": 0.05304643213774887,
+      "share": 0.7059379565153154,
+      "full_null": {
+        "mean": 0.08034622836570839,
+        "q025": 0.019040122548082093,
+        "q975": 0.18048508107726344,
+        "median": 0.07199071857227175
+      },
+      "increment_null": {
+        "mean": 0.04595201278927526,
+        "q025": 0.003767440048134875,
+        "q975": 0.15451139613799392,
+        "median": 0.03040028382880584
+      },
+      "full_excess": -0.005203035329879577,
+      "increment_excess": 0.007094419348473616,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut1",
+      "domain": "wing",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 41,
+        "eligible_captures": 1279,
+        "matched": 12,
+        "matched_captures": 570
+      },
+      "n": 12,
+      "captures": 570,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "uroderma_bilobatum",
+        "chrotopterus_auritus",
+        "micronycteris_megalotis",
+        "phyllostomus_discolor",
+        "phyllostomus_hastatus",
+        "trachops_cirrhosus",
+        "choeroniscus_minor",
+        "glossophaga_soricina",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        474,
+        41,
+        36,
+        19
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.6729432265855356,
+      "trait_range": [
+        [
+          -1.0470616698575375,
+          0.9504876113329406
+        ],
+        [
+          -0.5983639724082706,
+          1.8484793750550232
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.02356042226689481,
+      "full": 0.026780808181939116,
+      "delta": 0.003220385915044307,
+      "share": 0.1202497659206612,
+      "full_null": {
+        "mean": 0.0783171758693601,
+        "q025": 0.005366026324980402,
+        "q975": 0.3744610570725094,
+        "median": 0.0291243232589594
+      },
+      "increment_null": {
+        "mean": 0.039678063799608594,
+        "q025": 0.0010840973525294375,
+        "q975": 0.3141236506157737,
+        "median": 0.014459310737506822
+      },
+      "full_excess": -0.05153636768742098,
+      "increment_excess": -0.03645767788456429,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut1",
+      "domain": "wing",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 39,
+        "eligible_captures": 1741,
+        "matched": 12,
+        "matched_captures": 1039
+      },
+      "n": 12,
+      "captures": 1039,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "uroderma_bilobatum",
+        "chrotopterus_auritus",
+        "micronycteris_megalotis",
+        "phyllostomus_discolor",
+        "phyllostomus_hastatus",
+        "trachops_cirrhosus",
+        "choeroniscus_minor",
+        "glossophaga_soricina",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        804,
+        106,
+        116,
+        13
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.6729432265855356,
+      "trait_range": [
+        [
+          -1.0470616698575375,
+          0.9504876113329406
+        ],
+        [
+          -0.5983639724082706,
+          1.8484793750550232
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.07829011551446062,
+      "full": 0.17458763447620956,
+      "delta": 0.09629751896174894,
+      "share": 0.5515712452984238,
+      "full_null": {
+        "mean": 0.05037201283811977,
+        "q025": 0.004469183595361717,
+        "q975": 0.15285197730880157,
+        "median": 0.03920441446681207
+      },
+      "increment_null": {
+        "mean": 0.030529225797346234,
+        "q025": 0.0011398181821884602,
+        "q975": 0.10321514185384306,
+        "median": 0.0222930977439212
+      },
+      "full_excess": 0.1242156216380898,
+      "increment_excess": 0.0657682931644027,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "cut1",
+      "domain": "acoustic",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 14,
+        "eligible_captures": 117,
+        "matched": 7,
+        "matched_captures": 81
+      },
+      "n": 7,
+      "captures": 81,
+      "species": [
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "eptesicus_brasiliensis",
+        "sturnira_lilium",
+        "artibeus_obscurus",
+        "myotis_albescens",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        48,
+        19,
+        14
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.3762849347958449,
+      "trait_range": [
+        [
+          -0.9753213378033093,
+          1.167176276687583
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.12011580085486309,
+      "full": 0.1867685411969917,
+      "delta": 0.06665274034212862,
+      "share": 0.3568734858394996,
+      "full_null": {
+        "mean": 0.06073825289312961,
+        "q025": 0.0035431887047004396,
+        "q975": 0.2079398605778078,
+        "median": 0.048906741207809835
+      },
+      "increment_null": {
+        "mean": 0.052013444069601324,
+        "q025": 0.000034428900687139,
+        "q975": 0.23416671380479148,
+        "median": 0.023511391087413958
+      },
+      "full_excess": 0.1260302883038621,
+      "increment_excess": 0.014639296272527295,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut1",
+      "domain": "acoustic",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 25,
+        "eligible_captures": 1200,
+        "matched": 10,
+        "matched_captures": 856
+      },
+      "n": 10,
+      "captures": 856,
+      "species": [
+        "carollia_perspicillata",
+        "desmodus_rotundus",
+        "trachops_cirrhosus",
+        "lampronycteris_brachyotis",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "sturnira_lilium",
+        "sturnira_tildae",
+        "myotis_riparius",
+        "eptesicus_brasiliensis"
+      ],
+      "layer_totals": [
+        362,
+        299,
+        195
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.3724242591246518,
+      "trait_range": [
+        [
+          -0.9753213378033093,
+          1.4353466701203352
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.0004936806954659824,
+      "full": 0.07113559827406783,
+      "delta": 0.07064191757860185,
+      "share": 0.9930600050123434,
+      "full_null": {
+        "mean": 0.10613942305392321,
+        "q025": 0.017474808153299746,
+        "q975": 0.23917398178935806,
+        "median": 0.10079406135418945
+      },
+      "increment_null": {
+        "mean": 0.11811325702284158,
+        "q025": 0.006274408394893666,
+        "q975": 0.34048225529011117,
+        "median": 0.1060647964080059
+      },
+      "full_excess": -0.03500382477985538,
+      "increment_excess": -0.04747133944423973,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut1",
+      "domain": "acoustic",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 29,
+        "eligible_captures": 448,
+        "matched": 11,
+        "matched_captures": 202
+      },
+      "n": 11,
+      "captures": 202,
+      "species": [
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "carollia_perspicillata",
+        "chiroderma_trinitatum",
+        "chiroderma_villosum",
+        "desmodus_rotundus",
+        "phyllostomus_hastatus",
+        "saccopteryx_bilineata",
+        "sturnira_lilium",
+        "sturnira_tildae",
+        "uroderma_bilobatum"
+      ],
+      "layer_totals": [
+        46,
+        67,
+        53,
+        36
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.2862064481577624,
+      "trait_range": [
+        [
+          -0.3462897247963332,
+          1.2771527741288067
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.028713854924183352,
+      "full": 0.05616779141283243,
+      "delta": 0.027453936488649078,
+      "share": 0.48878433347793676,
+      "full_null": {
+        "mean": 0.10546145678890924,
+        "q025": 0.009917000269463782,
+        "q975": 0.28678500683154867,
+        "median": 0.08874866151316237
+      },
+      "increment_null": {
+        "mean": 0.05877801910191836,
+        "q025": 0.001453960491393003,
+        "q975": 0.21409895915998448,
+        "median": 0.03998635674141979
+      },
+      "full_excess": -0.04929366537607681,
+      "increment_excess": -0.031324082613269286,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut1",
+      "domain": "acoustic",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 41,
+        "eligible_captures": 1279,
+        "matched": 16,
+        "matched_captures": 671
+      },
+      "n": 16,
+      "captures": 671,
+      "species": [
+        "carollia_perspicillata",
+        "ametrida_centurio",
+        "artibeus_concolor",
+        "artibeus_gnomus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "chiroderma_trinitatum",
+        "sturnira_tildae",
+        "uroderma_bilobatum",
+        "micronycteris_megalotis",
+        "phyllostomus_discolor",
+        "phyllostomus_hastatus",
+        "trachops_cirrhosus",
+        "trinycteris_nicefori",
+        "glossophaga_soricina",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        507,
+        58,
+        62,
+        44
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.31709320140372765,
+      "trait_range": [
+        [
+          -0.8244910184829143,
+          1.4168025359619987
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.025156837413305003,
+      "full": 0.11038112974824447,
+      "delta": 0.08522429233493947,
+      "share": 0.7720911403001371,
+      "full_null": {
+        "mean": 0.04970831634364627,
+        "q025": 0.0042980972486084635,
+        "q975": 0.15157395709764718,
+        "median": 0.03777337731123818
+      },
+      "increment_null": {
+        "mean": 0.02987886475781325,
+        "q025": 0.0008513502025320056,
+        "q975": 0.11434040333180968,
+        "median": 0.01743454569473591
+      },
+      "full_excess": 0.06067281340459821,
+      "increment_excess": 0.055345427577126224,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut1",
+      "domain": "acoustic",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 39,
+        "eligible_captures": 1741,
+        "matched": 18,
+        "matched_captures": 1162
+      },
+      "n": 18,
+      "captures": 1162,
+      "species": [
+        "carollia_castanea",
+        "carollia_perspicillata",
+        "ametrida_centurio",
+        "artibeus_concolor",
+        "artibeus_gnomus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "sturnira_tildae",
+        "uroderma_bilobatum",
+        "lampronycteris_brachyotis",
+        "micronycteris_hirsuta",
+        "micronycteris_megalotis",
+        "phyllostomus_discolor",
+        "phyllostomus_hastatus",
+        "trachops_cirrhosus",
+        "trinycteris_nicefori",
+        "glossophaga_soricina",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        828,
+        132,
+        170,
+        32
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.3451477663603747,
+      "trait_range": [
+        [
+          -0.8244910184829143,
+          1.4353466701203352
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.09882306452849422,
+      "full": 0.1733897810542184,
+      "delta": 0.07456671652572418,
+      "share": 0.4300525444599726,
+      "full_null": {
+        "mean": 0.04444702475767715,
+        "q025": 0.004091069747343353,
+        "q975": 0.13828664220474648,
+        "median": 0.036689035896452414
+      },
+      "increment_null": {
+        "mean": 0.021510329771906814,
+        "q025": 0.0006745235318569631,
+        "q975": 0.07464435572872023,
+        "median": 0.01642368546822942
+      },
+      "full_excess": 0.12894275629654126,
+      "increment_excess": 0.05305638675381737,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "cut1",
+      "domain": "skeletal",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 14,
+        "eligible_captures": 117,
+        "matched": 6,
+        "matched_captures": 51
+      },
+      "n": 6,
+      "captures": 51,
+      "species": [
+        "carollia_perspicillata",
+        "sturnira_lilium",
+        "anoura_geoffroyi",
+        "myotis_albescens",
+        "desmodus_rotundus",
+        "myotis_nigricans"
+      ],
+      "layer_totals": [
+        34,
+        13,
+        4
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 1.6721038976832208,
+      "trait_range": [
+        [
+          -1.6233465985489435,
+          0.9128753071122581
+        ],
+        [
+          -0.4979192611885043,
+          0.9214962885904564
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.034624969859030366,
+      "full": 0.06132409036175394,
+      "delta": 0.02669912050272357,
+      "share": 0.43537735896650237,
+      "full_null": {
+        "mean": 0.12269466415974245,
+        "q025": 0.026058587449694845,
+        "q975": 0.3266735855577082,
+        "median": 0.09096227430516977
+      },
+      "increment_null": {
+        "mean": 0.05719496586323288,
+        "q025": 0.008091289800130956,
+        "q975": 0.28520117096865427,
+        "median": 0.04938418643583428
+      },
+      "full_excess": -0.06137057379798851,
+      "increment_excess": -0.03049584536050931,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut1",
+      "domain": "skeletal",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 25,
+        "eligible_captures": 1200,
+        "matched": 6,
+        "matched_captures": 299
+      },
+      "n": 6,
+      "captures": 299,
+      "species": [
+        "carollia_perspicillata",
+        "desmodus_rotundus",
+        "anoura_geoffroyi",
+        "trachops_cirrhosus",
+        "sturnira_lilium",
+        "myotis_nigricans"
+      ],
+      "layer_totals": [
+        182,
+        79,
+        38
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 1.5654234375943927,
+      "trait_range": [
+        [
+          -1.6233465985489435,
+          0.9128753071122581
+        ],
+        [
+          -0.4979192611885043,
+          0.9214962885904564
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.10500342271478878,
+      "full": 0.12393621968551889,
+      "delta": 0.01893279697073011,
+      "share": 0.1527624210159952,
+      "full_null": {
+        "mean": 0.06595563715732548,
+        "q025": 0.006818193939805344,
+        "q975": 0.18803140068170465,
+        "median": 0.05479555247251954
+      },
+      "increment_null": {
+        "mean": 0.01455794872187783,
+        "q025": 0.0029735013677737593,
+        "q975": 0.05398480297369605,
+        "median": 0.01345603986909695
+      },
+      "full_excess": 0.05798058252819341,
+      "increment_excess": 0.00437484824885228,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut1",
+      "domain": "skeletal",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 29,
+        "eligible_captures": 448,
+        "matched": 11,
+        "matched_captures": 284
+      },
+      "n": 11,
+      "captures": 284,
+      "species": [
+        "artibeus_planirostris",
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "desmodus_rotundus",
+        "phyllostomus_elongatus",
+        "phyllostomus_hastatus",
+        "rhinophylla_pumilio",
+        "saccopteryx_bilineata",
+        "sturnira_lilium",
+        "tonatia_saurophila",
+        "uroderma_bilobatum"
+      ],
+      "layer_totals": [
+        71,
+        91,
+        72,
+        50
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 1.1629588978119185,
+      "trait_range": [
+        [
+          -1.6233465985489435,
+          1.4295374239705416
+        ],
+        [
+          -0.733138142392975,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.02603635396420711,
+      "full": 0.15283337411280387,
+      "delta": 0.12679702014859676,
+      "share": 0.8296422223526251,
+      "full_null": {
+        "mean": 0.11213037936414104,
+        "q025": 0.01802295880647574,
+        "q975": 0.24643570216514507,
+        "median": 0.10491062839278417
+      },
+      "increment_null": {
+        "mean": 0.0688132505846818,
+        "q025": 0.004967747607734492,
+        "q975": 0.2101746138332758,
+        "median": 0.05491864070008158
+      },
+      "full_excess": 0.04070299474866283,
+      "increment_excess": 0.05798376956391496,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut1",
+      "domain": "skeletal",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 41,
+        "eligible_captures": 1279,
+        "matched": 15,
+        "matched_captures": 770
+      },
+      "n": 15,
+      "captures": 770,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "rhinophylla_pumilio",
+        "artibeus_concolor",
+        "artibeus_planirostris",
+        "uroderma_bilobatum",
+        "vampyressa_thyone",
+        "micronycteris_megalotis",
+        "phyllostomus_discolor",
+        "phyllostomus_elongatus",
+        "phyllostomus_hastatus",
+        "tonatia_saurophila",
+        "trachops_cirrhosus",
+        "glossophaga_soricina",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        643,
+        58,
+        52,
+        17
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.9682933475058308,
+      "trait_range": [
+        [
+          -1.6233465985489435,
+          1.4295374239705416
+        ],
+        [
+          -0.733138142392975,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.025043136648388788,
+      "full": 0.08318992404239882,
+      "delta": 0.05814678739401003,
+      "share": 0.6989643044315652,
+      "full_null": {
+        "mean": 0.03589756338609309,
+        "q025": 0.0030421091045012344,
+        "q975": 0.13613084189144783,
+        "median": 0.020924505296724124
+      },
+      "increment_null": {
+        "mean": 0.019083343043012683,
+        "q025": 0.0009164012404374814,
+        "q975": 0.09820879695311487,
+        "median": 0.009213943469707567
+      },
+      "full_excess": 0.04729236065630573,
+      "increment_excess": 0.039063444350997345,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut1",
+      "domain": "skeletal",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 39,
+        "eligible_captures": 1741,
+        "matched": 15,
+        "matched_captures": 1400
+      },
+      "n": 15,
+      "captures": 1400,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_castanea",
+        "carollia_perspicillata",
+        "rhinophylla_pumilio",
+        "artibeus_concolor",
+        "artibeus_planirostris",
+        "uroderma_bilobatum",
+        "micronycteris_megalotis",
+        "phyllostomus_discolor",
+        "phyllostomus_elongatus",
+        "phyllostomus_hastatus",
+        "tonatia_saurophila",
+        "trachops_cirrhosus",
+        "glossophaga_soricina",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        1070,
+        130,
+        173,
+        27
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.9605300531450742,
+      "trait_range": [
+        [
+          -1.6233465985489435,
+          1.4295374239705416
+        ],
+        [
+          -0.733138142392975,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.018629328936202394,
+      "full": 0.07134841006904481,
+      "delta": 0.05271908113284242,
+      "share": 0.7388963689846131,
+      "full_null": {
+        "mean": 0.03141110171365832,
+        "q025": 0.005843874319921995,
+        "q975": 0.096696071730646,
+        "median": 0.022494852128544386
+      },
+      "increment_null": {
+        "mean": 0.01926944723158184,
+        "q025": 0.002257721025614403,
+        "q975": 0.07469118025495353,
+        "median": 0.01242956057226553
+      },
+      "full_excess": 0.039937308355386496,
+      "increment_excess": 0.03344963390126058,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut10",
+      "domain": "wing",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 4,
+        "eligible_captures": 83,
+        "matched": 2,
+        "matched_captures": 44
+      },
+      "n": 2,
+      "captures": 44,
+      "species": [
+        "carollia_perspicillata",
+        "artibeus_lituratus"
+      ],
+      "layer_totals": [
+        30,
+        6,
+        8
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.19486583039044358,
+      "trait_range": [
+        [
+          -0.41963252386990757,
+          -0.38937673409158624
+        ],
+        [
+          0.2695189661985856,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.24615384615384617,
+      "full": 0.259946949602122,
+      "delta": 0.013793103448275834,
+      "share": 0.05306122448979581,
+      "full_null": {
+        "mean": 0.04698247055341152,
+        "q025": 0.005819652046067139,
+        "q975": 0.17934131736526948,
+        "median": 0.04153776160145584
+      },
+      "increment_null": {
+        "mean": 0.010392243423096316,
+        "q025": 0.007894736842105232,
+        "q975": 0.013793103448275834,
+        "median": 0.007894736842105232
+      },
+      "full_excess": 0.21296447904871046,
+      "increment_excess": 0.0034008600251795185,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "cut10",
+      "domain": "wing",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 13,
+        "eligible_captures": 1156,
+        "matched": 2,
+        "matched_captures": 415
+      },
+      "n": 2,
+      "captures": 415,
+      "species": [
+        "carollia_perspicillata",
+        "artibeus_lituratus"
+      ],
+      "layer_totals": [
+        168,
+        143,
+        104
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.19486583039044358,
+      "trait_range": [
+        [
+          -0.41963252386990757,
+          -0.38937673409158624
+        ],
+        [
+          0.2695189661985856,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.43107137986613425,
+      "full": 0.4480822341419535,
+      "delta": 0.01701085427581922,
+      "share": 0.037963688313583405,
+      "full_null": {
+        "mean": 0.004946155238099083,
+        "q025": 0.00017216048015492188,
+        "q975": 0.017883863458213443,
+        "median": 0.0033785646068670515
+      },
+      "increment_null": {
+        "mean": 0.001835821163677082,
+        "q025": 0.00002427331985233039,
+        "q975": 0.009784768122389875,
+        "median": 0.000688824086808093
+      },
+      "full_excess": 0.44313607890385437,
+      "increment_excess": 0.015175033112142139,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "cut10",
+      "domain": "wing",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 9,
+        "eligible_captures": 383,
+        "matched": 4,
+        "matched_captures": 181
+      },
+      "n": 4,
+      "captures": 181,
+      "species": [
+        "artibeus_lituratus",
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "phyllostomus_hastatus"
+      ],
+      "layer_totals": [
+        44,
+        49,
+        53,
+        35
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.888294009171222,
+      "trait_range": [
+        [
+          -0.9638952983264525,
+          0.9504876113329406
+        ],
+        [
+          0.2695189661985856,
+          1.8484793750550232
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.003048095714216329,
+      "full": 0.020634038123730634,
+      "delta": 0.017585942409514305,
+      "share": 0.8522782745704633,
+      "full_null": {
+        "mean": 0.02021272727474149,
+        "q025": 0.0023147480475534036,
+        "q975": 0.05873880774956365,
+        "median": 0.017179461434880663
+      },
+      "increment_null": {
+        "mean": 0.013826941767766684,
+        "q025": 0.0009439861123977273,
+        "q975": 0.04698184580003823,
+        "median": 0.009676348880355215
+      },
+      "full_excess": 0.000421310848989144,
+      "increment_excess": 0.0037590006417476205,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut10",
+      "domain": "wing",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 19,
+        "eligible_captures": 1209,
+        "matched": 5,
+        "matched_captures": 548
+      },
+      "n": 5,
+      "captures": 548,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus"
+      ],
+      "layer_totals": [
+        456,
+        41,
+        33,
+        18
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.23365968169093154,
+      "trait_range": [
+        [
+          -0.9638952983264525,
+          0.11458877652863361
+        ],
+        [
+          0.2695189661985856,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.0926917905916546,
+      "full": 0.1339636601734248,
+      "delta": 0.04127186958177019,
+      "share": 0.3080825764863474,
+      "full_null": {
+        "mean": 0.017000098180969536,
+        "q025": 0.0025028268725144098,
+        "q975": 0.04752070830532126,
+        "median": 0.013967538736358125
+      },
+      "increment_null": {
+        "mean": 0.008869762043493507,
+        "q025": 0.0009078728391884866,
+        "q975": 0.028562255705177387,
+        "median": 0.006511935913377009
+      },
+      "full_excess": 0.11696356199245525,
+      "increment_excess": 0.03240210753827669,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "cut10",
+      "domain": "wing",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 17,
+        "eligible_captures": 1658,
+        "matched": 5,
+        "matched_captures": 1009
+      },
+      "n": 5,
+      "captures": 1009,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus"
+      ],
+      "layer_totals": [
+        781,
+        105,
+        110,
+        13
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.23365968169093154,
+      "trait_range": [
+        [
+          -0.9638952983264525,
+          0.11458877652863361
+        ],
+        [
+          0.2695189661985856,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.11621513264625742,
+      "full": 0.265539806737461,
+      "delta": 0.1493246740912036,
+      "share": 0.562343838108012,
+      "full_null": {
+        "mean": 0.011548987839942735,
+        "q025": 0.0022530246585971314,
+        "q975": 0.030359408179516954,
+        "median": 0.009642072167200205
+      },
+      "increment_null": {
+        "mean": 0.005921131776666194,
+        "q025": 0.000399381634145421,
+        "q975": 0.020149929230795137,
+        "median": 0.004384804183589844
+      },
+      "full_excess": 0.2539908188975183,
+      "increment_excess": 0.1434035423145374,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "cut10",
+      "domain": "acoustic",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 4,
+        "eligible_captures": 83,
+        "matched": 3,
+        "matched_captures": 69
+      },
+      "n": 3,
+      "captures": 69,
+      "species": [
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "sturnira_lilium"
+      ],
+      "layer_totals": [
+        44,
+        13,
+        12
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.134695714226444,
+      "trait_range": [
+        [
+          0.35816225878091246,
+          1.167176276687583
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.017985445440911137,
+      "full": 0.03354060265835641,
+      "delta": 0.01555515721744527,
+      "share": 0.4637709517592646,
+      "full_null": {
+        "mean": 0.02912065362692372,
+        "q025": 0.0009916847370756807,
+        "q975": 0.10245681577838435,
+        "median": 0.018538125216975974
+      },
+      "increment_null": {
+        "mean": 0.0153596748294568,
+        "q025": 0.0005877289543961411,
+        "q975": 0.07215175881899089,
+        "median": 0.005806151884409288
+      },
+      "full_excess": 0.004419949031432686,
+      "increment_excess": 0.00019548238798846977,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut10",
+      "domain": "acoustic",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 13,
+        "eligible_captures": 1156,
+        "matched": 6,
+        "matched_captures": 842
+      },
+      "n": 6,
+      "captures": 842,
+      "species": [
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "sturnira_lilium",
+        "sturnira_tildae",
+        "myotis_riparius"
+      ],
+      "layer_totals": [
+        353,
+        298,
+        191
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.12005948079805767,
+      "trait_range": [
+        [
+          0.11771058887932291,
+          1.167176276687583
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.05049236735822765,
+      "full": 0.06648882776573631,
+      "delta": 0.015996460407508656,
+      "share": 0.24058869655319917,
+      "full_null": {
+        "mean": 0.0065593079735529304,
+        "q025": 0.0002679957367602436,
+        "q975": 0.02376367250463352,
+        "median": 0.004498944663346295
+      },
+      "increment_null": {
+        "mean": 0.003516398868364043,
+        "q025": 0.0000036222984257438395,
+        "q975": 0.016325836149883494,
+        "median": 0.0016674800943786428
+      },
+      "full_excess": 0.059929519792183375,
+      "increment_excess": 0.012480061539144613,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "cut10",
+      "domain": "acoustic",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 9,
+        "eligible_captures": 383,
+        "matched": 5,
+        "matched_captures": 189
+      },
+      "n": 5,
+      "captures": 189,
+      "species": [
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "carollia_perspicillata",
+        "chiroderma_trinitatum",
+        "phyllostomus_hastatus"
+      ],
+      "layer_totals": [
+        40,
+        64,
+        51,
+        34
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.18587930996837598,
+      "trait_range": [
+        [
+          -0.203273060148495,
+          1.1370501078928903
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.00504589119401335,
+      "full": 0.02506989504947066,
+      "delta": 0.020024003855457308,
+      "share": 0.7987270714912749,
+      "full_null": {
+        "mean": 0.028007533354574503,
+        "q025": 0.0020870830552833846,
+        "q975": 0.08543254634834854,
+        "median": 0.02292875627180309
+      },
+      "increment_null": {
+        "mean": 0.020774386932311543,
+        "q025": 0.0005566171387992714,
+        "q975": 0.07235354103273295,
+        "median": 0.014376966492510163
+      },
+      "full_excess": -0.0029376383051038443,
+      "increment_excess": -0.0007503830768542351,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut10",
+      "domain": "acoustic",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 19,
+        "eligible_captures": 1209,
+        "matched": 8,
+        "matched_captures": 644
+      },
+      "n": 8,
+      "captures": 644,
+      "species": [
+        "carollia_perspicillata",
+        "ametrida_centurio",
+        "artibeus_concolor",
+        "artibeus_gnomus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus"
+      ],
+      "layer_totals": [
+        489,
+        56,
+        59,
+        40
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.20505095468364457,
+      "trait_range": [
+        [
+          -0.8244910184829143,
+          0.7833535579462612
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.0016140682904878289,
+      "full": 0.07844408832405064,
+      "delta": 0.07683002003356282,
+      "share": 0.9794239652092055,
+      "full_null": {
+        "mean": 0.01210441552420683,
+        "q025": 0.0009059144067942723,
+        "q975": 0.037642959448334776,
+        "median": 0.009588963539170464
+      },
+      "increment_null": {
+        "mean": 0.010363539107153518,
+        "q025": 0.00025487308786727603,
+        "q975": 0.04268068391800663,
+        "median": 0.006205935173380612
+      },
+      "full_excess": 0.06633967279984382,
+      "increment_excess": 0.0664664809264093,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "cut10",
+      "domain": "acoustic",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 17,
+        "eligible_captures": 1658,
+        "matched": 7,
+        "matched_captures": 1116
+      },
+      "n": 7,
+      "captures": 1116,
+      "species": [
+        "carollia_perspicillata",
+        "artibeus_concolor",
+        "artibeus_gnomus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus"
+      ],
+      "layer_totals": [
+        807,
+        125,
+        155,
+        29
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.19822755849035037,
+      "trait_range": [
+        [
+          -0.8244910184829143,
+          0.5992230320950712
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.08514330417334982,
+      "full": 0.10304391949068553,
+      "delta": 0.017900615317335708,
+      "share": 0.17371830774501743,
+      "full_null": {
+        "mean": 0.00691696629195126,
+        "q025": 0.0006139982035911916,
+        "q975": 0.020354122737200667,
+        "median": 0.005630407014073894
+      },
+      "increment_null": {
+        "mean": 0.004861533586696221,
+        "q025": 0.00015109409875249877,
+        "q975": 0.01828498582886261,
+        "median": 0.003121670229579418
+      },
+      "full_excess": 0.09612695319873427,
+      "increment_excess": 0.013039081730639487,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "cut10",
+      "domain": "skeletal",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 4,
+        "eligible_captures": 83,
+        "matched": 2,
+        "matched_captures": 43
+      },
+      "n": 2,
+      "captures": 43,
+      "species": [
+        "carollia_perspicillata",
+        "sturnira_lilium"
+      ],
+      "layer_totals": [
+        31,
+        8,
+        4
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.008112331534541,
+      "trait_range": [
+        [
+          0.7872436426256099,
+          0.9059183284928024
+        ],
+        [
+          0.7859763820361528,
+          0.9214962885904564
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.19824337124348387,
+      "full": 0.20418284797558373,
+      "delta": 0.005939476732099852,
+      "share": 0.02908900914542096,
+      "full_null": {
+        "mean": 0.0480818810499989,
+        "q025": 0.004049163292363925,
+        "q975": 0.16877045348293593,
+        "median": 0.029468253911270337
+      },
+      "increment_null": {
+        "mean": 0.011679142124711944,
+        "q025": 0.005939476732099852,
+        "q975": 0.02270534143157174,
+        "median": 0.005939476732099852
+      },
+      "full_excess": 0.15610096692558484,
+      "increment_excess": -0.005739665392612092,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "cut10",
+      "domain": "skeletal",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 13,
+        "eligible_captures": 1156,
+        "matched": 3,
+        "matched_captures": 284
+      },
+      "n": 3,
+      "captures": 284,
+      "species": [
+        "carollia_perspicillata",
+        "anoura_geoffroyi",
+        "sturnira_lilium"
+      ],
+      "layer_totals": [
+        169,
+        77,
+        38
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.2810580074662442,
+      "trait_range": [
+        [
+          0.7872436426256099,
+          0.9128753071122581
+        ],
+        [
+          -0.2580321216615714,
+          0.9214962885904564
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.17502906311004665,
+      "full": 0.2046411743530085,
+      "delta": 0.02961211124296184,
+      "share": 0.14470260609373065,
+      "full_null": {
+        "mean": 0.02617536247183998,
+        "q025": 0.0011469977979204336,
+        "q975": 0.089111994273512,
+        "median": 0.01708250494352698
+      },
+      "increment_null": {
+        "mean": 0.011655077545545492,
+        "q025": 0.000005108285558025338,
+        "q975": 0.05709529518821149,
+        "median": 0.004114495909392918
+      },
+      "full_excess": 0.1784658118811685,
+      "increment_excess": 0.01795703369741635,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "cut10",
+      "domain": "skeletal",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 9,
+        "eligible_captures": 383,
+        "matched": 5,
+        "matched_captures": 271
+      },
+      "n": 5,
+      "captures": 271,
+      "species": [
+        "artibeus_planirostris",
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "phyllostomus_hastatus",
+        "rhinophylla_pumilio"
+      ],
+      "layer_totals": [
+        65,
+        89,
+        70,
+        47
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.8832375057461317,
+      "trait_range": [
+        [
+          -0.5337299262369145,
+          1.4295374239705416
+        ],
+        [
+          -0.733138142392975,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.0007600378562331762,
+      "full": 0.015166123784061951,
+      "delta": 0.014406085927828775,
+      "share": 0.9498858200648541,
+      "full_null": {
+        "mean": 0.0186301405496454,
+        "q025": 0.0018921372514407561,
+        "q975": 0.0586814074481135,
+        "median": 0.014635582314885529
+      },
+      "increment_null": {
+        "mean": 0.012255338846534257,
+        "q025": 0.0005359215899085526,
+        "q975": 0.04394594909989964,
+        "median": 0.008661821967589939
+      },
+      "full_excess": -0.0034640167655834476,
+      "increment_excess": 0.0021507470812945177,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "cut10",
+      "domain": "skeletal",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 19,
+        "eligible_captures": 1209,
+        "matched": 9,
+        "matched_captures": 753
+      },
+      "n": 9,
+      "captures": 753,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "rhinophylla_pumilio",
+        "artibeus_concolor",
+        "artibeus_planirostris",
+        "phyllostomus_discolor",
+        "phyllostomus_elongatus",
+        "tonatia_saurophila",
+        "trachops_cirrhosus"
+      ],
+      "layer_totals": [
+        630,
+        57,
+        50,
+        16
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.6552984511277213,
+      "trait_range": [
+        [
+          -0.541789193524859,
+          1.4295374239705416
+        ],
+        [
+          -0.5239153210380891,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.02047185102508782,
+      "full": 0.05111695173591808,
+      "delta": 0.030645100710830257,
+      "share": 0.5995095495746674,
+      "full_null": {
+        "mean": 0.011804509249626087,
+        "q025": 0.0018746968391078595,
+        "q975": 0.030587367861687215,
+        "median": 0.009680378160049855
+      },
+      "increment_null": {
+        "mean": 0.010735946934227435,
+        "q025": 0.0007088402397843754,
+        "q975": 0.03855615751203264,
+        "median": 0.007145818412850356
+      },
+      "full_excess": 0.03931244248629199,
+      "increment_excess": 0.019909153776602823,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "cut10",
+      "domain": "skeletal",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 17,
+        "eligible_captures": 1658,
+        "matched": 8,
+        "matched_captures": 1371
+      },
+      "n": 8,
+      "captures": 1371,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "rhinophylla_pumilio",
+        "artibeus_concolor",
+        "artibeus_planirostris",
+        "phyllostomus_discolor",
+        "tonatia_saurophila",
+        "trachops_cirrhosus"
+      ],
+      "layer_totals": [
+        1048,
+        129,
+        167,
+        27
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.7070859685617429,
+      "trait_range": [
+        [
+          -0.541789193524859,
+          1.4295374239705416
+        ],
+        [
+          -0.5239153210380891,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.013881185365244395,
+      "full": 0.1193709242408196,
+      "delta": 0.10548973887557521,
+      "share": 0.8837138486316785,
+      "full_null": {
+        "mean": 0.005819831403920449,
+        "q025": 0.0009105948465386941,
+        "q975": 0.016083032260338286,
+        "median": 0.004871958135364933
+      },
+      "increment_null": {
+        "mean": 0.003943398421868663,
+        "q025": 0.0003503620058824908,
+        "q975": 0.013451601945144831,
+        "median": 0.0028449404159213362
+      },
+      "full_excess": 0.11355109283689915,
+      "increment_excess": 0.10154634045370654,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "pc05",
+      "domain": "wing",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 6,
+        "eligible_captures": 96,
+        "matched": 2,
+        "matched_captures": 44
+      },
+      "n": 2,
+      "captures": 44,
+      "species": [
+        "carollia_perspicillata",
+        "artibeus_lituratus"
+      ],
+      "layer_totals": [
+        30,
+        6,
+        8
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.19486583039044358,
+      "trait_range": [
+        [
+          -0.41963252386990757,
+          -0.38937673409158624
+        ],
+        [
+          0.2695189661985856,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.19461416239414242,
+      "full": 0.20688099815442207,
+      "delta": 0.012266835760279649,
+      "share": 0.05929416364824053,
+      "full_null": {
+        "mean": 0.03867735952084451,
+        "q025": 0.0038829480228505,
+        "q975": 0.13209329026499608,
+        "median": 0.034241632449919124
+      },
+      "increment_null": {
+        "mean": 0.007692355727830789,
+        "q025": 0.004468362121343661,
+        "q975": 0.012266835760279649,
+        "median": 0.004468362121343661
+      },
+      "full_excess": 0.16820363863357757,
+      "increment_excess": 0.004574480032448859,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "pc05",
+      "domain": "wing",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 17,
+        "eligible_captures": 1185,
+        "matched": 4,
+        "matched_captures": 428
+      },
+      "n": 4,
+      "captures": 428,
+      "species": [
+        "carollia_perspicillata",
+        "trachops_cirrhosus",
+        "artibeus_lituratus",
+        "myotis_nigricans"
+      ],
+      "layer_totals": [
+        179,
+        145,
+        104
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.697628128419695,
+      "trait_range": [
+        [
+          -0.41963252386990757,
+          0.002729739945706337
+        ],
+        [
+          -0.9765232682436226,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.02271930735103115,
+      "full": 0.05693347486325626,
+      "delta": 0.03421416751222511,
+      "share": 0.6009499261093979,
+      "full_null": {
+        "mean": 0.03846377667373746,
+        "q025": 0.0017356682109115746,
+        "q975": 0.11935864709115382,
+        "median": 0.029522113416819228
+      },
+      "increment_null": {
+        "mean": 0.017977103994926334,
+        "q025": 0.0008525002567165083,
+        "q975": 0.05967816795547696,
+        "median": 0.017041209661754403
+      },
+      "full_excess": 0.018469698189518803,
+      "increment_excess": 0.01623706351729878,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "pc05",
+      "domain": "wing",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 14,
+        "eligible_captures": 414,
+        "matched": 5,
+        "matched_captures": 186
+      },
+      "n": 5,
+      "captures": 186,
+      "species": [
+        "artibeus_lituratus",
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "chiroderma_villosum",
+        "phyllostomus_hastatus"
+      ],
+      "layer_totals": [
+        46,
+        50,
+        55,
+        35
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.7220094849705753,
+      "trait_range": [
+        [
+          -0.9638952983264525,
+          0.9504876113329406
+        ],
+        [
+          0.2695189661985856,
+          1.8484793750550232
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.002158214409678968,
+      "full": 0.01667954994930922,
+      "delta": 0.014521335539630252,
+      "share": 0.8706071556943688,
+      "full_null": {
+        "mean": 0.015367068164328175,
+        "q025": 0.0022528279817388744,
+        "q975": 0.045094254667419086,
+        "median": 0.012267055887316669
+      },
+      "increment_null": {
+        "mean": 0.01046527320984971,
+        "q025": 0.0008474391910180745,
+        "q975": 0.032626884696648546,
+        "median": 0.007988849266481161
+      },
+      "full_excess": 0.0013124817849810445,
+      "increment_excess": 0.004056062329780542,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "pc05",
+      "domain": "wing",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 23,
+        "eligible_captures": 1236,
+        "matched": 6,
+        "matched_captures": 556
+      },
+      "n": 6,
+      "captures": 556,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        464,
+        41,
+        33,
+        18
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.25297046296651327,
+      "trait_range": [
+        [
+          -0.9638952983264525,
+          0.20553939534144622
+        ],
+        [
+          0.2695189661985856,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.03773738404786251,
+      "full": 0.04770341454426597,
+      "delta": 0.00996603049640346,
+      "share": 0.2089165019236845,
+      "full_null": {
+        "mean": 0.014985172321540495,
+        "q025": 0.0017402459626656422,
+        "q975": 0.04420123233660276,
+        "median": 0.011998034207423236
+      },
+      "increment_null": {
+        "mean": 0.008191877870351092,
+        "q025": 0.0004955951734041094,
+        "q975": 0.033869162482500444,
+        "median": 0.005294022004765697
+      },
+      "full_excess": 0.03271824222272548,
+      "increment_excess": 0.001774152626052369,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "pc05",
+      "domain": "wing",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 25,
+        "eligible_captures": 1711,
+        "matched": 8,
+        "matched_captures": 1028
+      },
+      "n": 8,
+      "captures": 1028,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "uroderma_bilobatum",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "choeroniscus_minor",
+        "glossophaga_soricina"
+      ],
+      "layer_totals": [
+        796,
+        105,
+        114,
+        13
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.2562665623918221,
+      "trait_range": [
+        [
+          -0.9638952983264525,
+          0.11458877652863361
+        ],
+        [
+          0.03146354212961355,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.030352975459398652,
+      "full": 0.12508480898730298,
+      "delta": 0.09473183352790433,
+      "share": 0.7573408337500064,
+      "full_null": {
+        "mean": 0.01733843173612459,
+        "q025": 0.004039541897770954,
+        "q975": 0.042783779399232356,
+        "median": 0.015155430940113753
+      },
+      "increment_null": {
+        "mean": 0.013879474094809741,
+        "q025": 0.0018248023111945507,
+        "q975": 0.03965859957682152,
+        "median": 0.011111343365502093
+      },
+      "full_excess": 0.10774637725117839,
+      "increment_excess": 0.08085235943309459,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "pc05",
+      "domain": "acoustic",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 6,
+        "eligible_captures": 96,
+        "matched": 3,
+        "matched_captures": 69
+      },
+      "n": 3,
+      "captures": 69,
+      "species": [
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "sturnira_lilium"
+      ],
+      "layer_totals": [
+        44,
+        13,
+        12
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.134695714226444,
+      "trait_range": [
+        [
+          0.35816225878091246,
+          1.167176276687583
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.014248818198653045,
+      "full": 0.027539576647993697,
+      "delta": 0.013290758449340651,
+      "share": 0.48260576475887496,
+      "full_null": {
+        "mean": 0.02404966021716709,
+        "q025": 0.0007714145396267748,
+        "q975": 0.08311359600600485,
+        "median": 0.015162197337750722
+      },
+      "increment_null": {
+        "mean": 0.013691359912381795,
+        "q025": 0.0005535696077625697,
+        "q975": 0.0633076461910281,
+        "median": 0.00465203343941244
+      },
+      "full_excess": 0.003489916430826606,
+      "increment_excess": -0.00040060146304114405,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "pc05",
+      "domain": "acoustic",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 17,
+        "eligible_captures": 1185,
+        "matched": 7,
+        "matched_captures": 849
+      },
+      "n": 7,
+      "captures": 849,
+      "species": [
+        "carollia_perspicillata",
+        "trachops_cirrhosus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "sturnira_lilium",
+        "sturnira_tildae",
+        "myotis_riparius"
+      ],
+      "layer_totals": [
+        360,
+        298,
+        191
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.10293636391688939,
+      "trait_range": [
+        [
+          0.11771058887932291,
+          1.167176276687583
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.04090144853272494,
+      "full": 0.05392945967929913,
+      "delta": 0.01302801114657419,
+      "share": 0.24157503568638578,
+      "full_null": {
+        "mean": 0.00448550148335904,
+        "q025": 0.0000874079234946343,
+        "q975": 0.01602610595685406,
+        "median": 0.00321210451574629
+      },
+      "increment_null": {
+        "mean": 0.0027501274426680973,
+        "q025": 0.000006011070644783637,
+        "q975": 0.012177966811554166,
+        "median": 0.001204257820489149
+      },
+      "full_excess": 0.049443958195940094,
+      "increment_excess": 0.010277883703906091,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "pc05",
+      "domain": "acoustic",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 14,
+        "eligible_captures": 414,
+        "matched": 6,
+        "matched_captures": 194
+      },
+      "n": 6,
+      "captures": 194,
+      "species": [
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "carollia_perspicillata",
+        "chiroderma_trinitatum",
+        "chiroderma_villosum",
+        "phyllostomus_hastatus"
+      ],
+      "layer_totals": [
+        42,
+        65,
+        53,
+        34
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.20090772586788186,
+      "trait_range": [
+        [
+          -0.203273060148495,
+          1.1370501078928903
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.00292764064312625,
+      "full": 0.007720076535068785,
+      "delta": 0.004792435891942535,
+      "share": 0.6207756969989463,
+      "full_null": {
+        "mean": 0.024402958657641072,
+        "q025": 0.0020271331625603575,
+        "q975": 0.07462882986666897,
+        "median": 0.01950045867458222
+      },
+      "increment_null": {
+        "mean": 0.015856162306025812,
+        "q025": 0.000399549308440311,
+        "q975": 0.05756107148754589,
+        "median": 0.011153511687787363
+      },
+      "full_excess": -0.01668288212257229,
+      "increment_excess": -0.011063726414083278,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "pc05",
+      "domain": "acoustic",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 23,
+        "eligible_captures": 1236,
+        "matched": 9,
+        "matched_captures": 652
+      },
+      "n": 9,
+      "captures": 652,
+      "species": [
+        "carollia_perspicillata",
+        "ametrida_centurio",
+        "artibeus_concolor",
+        "artibeus_gnomus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        497,
+        56,
+        59,
+        40
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.18233655286290276,
+      "trait_range": [
+        [
+          -0.8244910184829143,
+          0.7833535579462612
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.0025238730786905513,
+      "full": 0.06566022208462363,
+      "delta": 0.06313634900593308,
+      "share": 0.9615616122126764,
+      "full_null": {
+        "mean": 0.008558024118512707,
+        "q025": 0.0006875405760604792,
+        "q975": 0.02720384352614107,
+        "median": 0.006996102274607181
+      },
+      "increment_null": {
+        "mean": 0.00723966741779816,
+        "q025": 0.00013670084649948278,
+        "q975": 0.029819787334641686,
+        "median": 0.004451161819371481
+      },
+      "full_excess": 0.05710219796611092,
+      "increment_excess": 0.05589668158813492,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "pc05",
+      "domain": "acoustic",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 25,
+        "eligible_captures": 1711,
+        "matched": 12,
+        "matched_captures": 1150
+      },
+      "n": 12,
+      "captures": 1150,
+      "species": [
+        "carollia_perspicillata",
+        "ametrida_centurio",
+        "artibeus_concolor",
+        "artibeus_gnomus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "sturnira_tildae",
+        "uroderma_bilobatum",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "trinycteris_nicefori",
+        "glossophaga_soricina"
+      ],
+      "layer_totals": [
+        819,
+        131,
+        168,
+        32
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.2784239410448806,
+      "trait_range": [
+        [
+          -0.8244910184829143,
+          1.2771527741288067
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.017313153057211463,
+      "full": 0.029183311805014985,
+      "delta": 0.011870158747803523,
+      "share": 0.4067447460080149,
+      "full_null": {
+        "mean": 0.013952474622594933,
+        "q025": 0.0010931950519613976,
+        "q975": 0.040391727833036996,
+        "median": 0.011192070177048787
+      },
+      "increment_null": {
+        "mean": 0.010044693570194397,
+        "q025": 0.0002618444840813446,
+        "q975": 0.036999448837818395,
+        "median": 0.006892388924597717
+      },
+      "full_excess": 0.015230837182420052,
+      "increment_excess": 0.0018254651776091254,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "pc05",
+      "domain": "skeletal",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 6,
+        "eligible_captures": 96,
+        "matched": 2,
+        "matched_captures": 43
+      },
+      "n": 2,
+      "captures": 43,
+      "species": [
+        "carollia_perspicillata",
+        "sturnira_lilium"
+      ],
+      "layer_totals": [
+        31,
+        8,
+        4
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.008112331534541,
+      "trait_range": [
+        [
+          0.7872436426256099,
+          0.9059183284928024
+        ],
+        [
+          0.7859763820361528,
+          0.9214962885904564
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.15291336340786624,
+      "full": 0.15463855278641966,
+      "delta": 0.0017251893785534267,
+      "share": 0.01115626955547228,
+      "full_null": {
+        "mean": 0.03834340907724944,
+        "q025": 0.003606017972224743,
+        "q975": 0.12321454955631561,
+        "median": 0.03609048003599631
+      },
+      "increment_null": {
+        "mean": 0.008829848136296442,
+        "q025": 0.0017251893785534267,
+        "q975": 0.022539131017806496,
+        "median": 0.0017251893785534267
+      },
+      "full_excess": 0.11629514370917023,
+      "increment_excess": -0.007104658757743016,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "pc05",
+      "domain": "skeletal",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 17,
+        "eligible_captures": 1185,
+        "matched": 5,
+        "matched_captures": 297
+      },
+      "n": 5,
+      "captures": 297,
+      "species": [
+        "carollia_perspicillata",
+        "anoura_geoffroyi",
+        "trachops_cirrhosus",
+        "sturnira_lilium",
+        "myotis_nigricans"
+      ],
+      "layer_totals": [
+        180,
+        79,
+        38
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 1.21008943464746,
+      "trait_range": [
+        [
+          -1.4824248511473421,
+          0.9128753071122581
+        ],
+        [
+          -0.4979192611885043,
+          0.9214962885904564
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.03966168870613331,
+      "full": 0.05258025686653568,
+      "delta": 0.01291856816040237,
+      "share": 0.24569237448180475,
+      "full_null": {
+        "mean": 0.028789651306417165,
+        "q025": 0.005784384665032131,
+        "q975": 0.10151583983850967,
+        "median": 0.017154779645684688
+      },
+      "increment_null": {
+        "mean": 0.013548195256313662,
+        "q025": 0.004961801581807299,
+        "q975": 0.06059534722383545,
+        "median": 0.007555203056340942
+      },
+      "full_excess": 0.023790605560118517,
+      "increment_excess": -0.0006296270959112917,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "pc05",
+      "domain": "skeletal",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 14,
+        "eligible_captures": 414,
+        "matched": 5,
+        "matched_captures": 271
+      },
+      "n": 5,
+      "captures": 271,
+      "species": [
+        "artibeus_planirostris",
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "phyllostomus_hastatus",
+        "rhinophylla_pumilio"
+      ],
+      "layer_totals": [
+        65,
+        89,
+        70,
+        47
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.8832375057461317,
+      "trait_range": [
+        [
+          -0.5337299262369145,
+          1.4295374239705416
+        ],
+        [
+          -0.733138142392975,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.0006770413558343544,
+      "full": 0.013536745572843541,
+      "delta": 0.012859704217009186,
+      "share": 0.9499849242056683,
+      "full_null": {
+        "mean": 0.016125640605411475,
+        "q025": 0.0014837364120678363,
+        "q975": 0.04548307254316661,
+        "median": 0.013132496646436063
+      },
+      "increment_null": {
+        "mean": 0.010759663672589124,
+        "q025": 0.00038878886324428204,
+        "q975": 0.03838787704343877,
+        "median": 0.007692779765962764
+      },
+      "full_excess": -0.0025888950325679335,
+      "increment_excess": 0.002100040544420062,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "pc05",
+      "domain": "skeletal",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 23,
+        "eligible_captures": 1236,
+        "matched": 10,
+        "matched_captures": 761
+      },
+      "n": 10,
+      "captures": 761,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "rhinophylla_pumilio",
+        "artibeus_concolor",
+        "artibeus_planirostris",
+        "phyllostomus_discolor",
+        "phyllostomus_elongatus",
+        "tonatia_saurophila",
+        "trachops_cirrhosus",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        638,
+        57,
+        50,
+        16
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 1.0572853397867226,
+      "trait_range": [
+        [
+          -1.6233465985489435,
+          1.4295374239705416
+        ],
+        [
+          -0.5239153210380891,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.006515167313342946,
+      "full": 0.014084824948504934,
+      "delta": 0.007569657635161988,
+      "share": 0.5374335614987878,
+      "full_null": {
+        "mean": 0.013641020663924542,
+        "q025": 0.0013953260413374726,
+        "q975": 0.04727517815424743,
+        "median": 0.009181537511169428
+      },
+      "increment_null": {
+        "mean": 0.008065482647983048,
+        "q025": 0.0006750230308034858,
+        "q975": 0.0322184401742702,
+        "median": 0.005083761599457299
+      },
+      "full_excess": 0.00044380428458039127,
+      "increment_excess": -0.0004958250128210603,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "pc05",
+      "domain": "skeletal",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 25,
+        "eligible_captures": 1711,
+        "matched": 11,
+        "matched_captures": 1390
+      },
+      "n": 11,
+      "captures": 1390,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "rhinophylla_pumilio",
+        "artibeus_concolor",
+        "artibeus_planirostris",
+        "uroderma_bilobatum",
+        "phyllostomus_discolor",
+        "phyllostomus_elongatus",
+        "tonatia_saurophila",
+        "trachops_cirrhosus",
+        "glossophaga_soricina"
+      ],
+      "layer_totals": [
+        1063,
+        129,
+        171,
+        27
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.5615946863748079,
+      "trait_range": [
+        [
+          -0.541789193524859,
+          1.4295374239705416
+        ],
+        [
+          -0.5239153210380891,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.010458928364155086,
+      "full": 0.07095407449321074,
+      "delta": 0.060495146129055655,
+      "share": 0.8525958031465007,
+      "full_null": {
+        "mean": 0.0041816144043614,
+        "q025": 0.000699713350044902,
+        "q975": 0.010897764640148843,
+        "median": 0.003517130800852314
+      },
+      "increment_null": {
+        "mean": 0.0030367615913246414,
+        "q025": 0.0004816429830159987,
+        "q975": 0.009197272997697828,
+        "median": 0.002404650833533162
+      },
+      "full_excess": 0.06677246008884934,
+      "increment_excess": 0.057458384537731014,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "count_weights",
+      "domain": "wing",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 6,
+        "eligible_captures": 96,
+        "matched": 2,
+        "matched_captures": 44
+      },
+      "n": 2,
+      "captures": 44,
+      "species": [
+        "carollia_perspicillata",
+        "artibeus_lituratus"
+      ],
+      "layer_totals": [
+        30,
+        6,
+        8
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.1884239847577017,
+      "trait_range": [
+        [
+          -0.41963252386990757,
+          -0.38937673409158624
+        ],
+        [
+          0.2695189661985856,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.22010582010582008,
+      "full": 0.22905982905982902,
+      "delta": 0.00895400895400894,
+      "share": 0.039090262970859935,
+      "full_null": {
+        "mean": 0.046084118306340946,
+        "q025": 0.005769230769230765,
+        "q975": 0.16246438746438743,
+        "median": 0.041025641025641026
+      },
+      "increment_null": {
+        "mean": 0.006663969626932711,
+        "q025": 0.0050366300366300465,
+        "q975": 0.00895400895400894,
+        "median": 0.0050366300366300465
+      },
+      "full_excess": 0.18297571075348806,
+      "increment_excess": 0.0022900393270762296,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "count_weights",
+      "domain": "wing",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 17,
+        "eligible_captures": 1185,
+        "matched": 4,
+        "matched_captures": 428
+      },
+      "n": 4,
+      "captures": 428,
+      "species": [
+        "carollia_perspicillata",
+        "trachops_cirrhosus",
+        "artibeus_lituratus",
+        "myotis_nigricans"
+      ],
+      "layer_totals": [
+        179,
+        145,
+        104
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.22865777551590094,
+      "trait_range": [
+        [
+          -0.41963252386990757,
+          0.002729739945706337
+        ],
+        [
+          -0.9765232682436226,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.3542917011575517,
+      "full": 0.3680015236297873,
+      "delta": 0.013709822472235567,
+      "share": 0.0372547981242267,
+      "full_null": {
+        "mean": 0.004616954267920794,
+        "q025": 0.0001416660915537563,
+        "q975": 0.01731933393442881,
+        "median": 0.00300355821452623
+      },
+      "increment_null": {
+        "mean": 0.0012183827943643957,
+        "q025": 0.000005907857410558659,
+        "q975": 0.005756475663252603,
+        "median": 0.000633696984233989
+      },
+      "full_excess": 0.36338456936186647,
+      "increment_excess": 0.01249143967787117,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "count_weights",
+      "domain": "wing",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 14,
+        "eligible_captures": 414,
+        "matched": 5,
+        "matched_captures": 186
+      },
+      "n": 5,
+      "captures": 186,
+      "species": [
+        "artibeus_lituratus",
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "chiroderma_villosum",
+        "phyllostomus_hastatus"
+      ],
+      "layer_totals": [
+        46,
+        50,
+        55,
+        35
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.7178626883804181,
+      "trait_range": [
+        [
+          -0.9638952983264525,
+          0.9504876113329406
+        ],
+        [
+          0.2695189661985856,
+          1.8484793750550232
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.0023353263421332536,
+      "full": 0.015249251169889622,
+      "delta": 0.012913924827756367,
+      "share": 0.8468563265096932,
+      "full_null": {
+        "mean": 0.015642279336534854,
+        "q025": 0.001990593827893554,
+        "q975": 0.04532937523224664,
+        "median": 0.012422346192603483
+      },
+      "increment_null": {
+        "mean": 0.010938014747388546,
+        "q025": 0.0008269574892031937,
+        "q975": 0.03834482636776918,
+        "median": 0.00770568840233815
+      },
+      "full_excess": -0.00039302816664523246,
+      "increment_excess": 0.001975910080367821,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "count_weights",
+      "domain": "wing",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 23,
+        "eligible_captures": 1236,
+        "matched": 6,
+        "matched_captures": 556
+      },
+      "n": 6,
+      "captures": 556,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        464,
+        41,
+        33,
+        18
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.1452029624712612,
+      "trait_range": [
+        [
+          -0.9638952983264525,
+          0.20553939534144622
+        ],
+        [
+          0.2695189661985856,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.055823583793360686,
+      "full": 0.06698908301014139,
+      "delta": 0.011165499216780707,
+      "share": 0.16667640031869635,
+      "full_null": {
+        "mean": 0.0054271518802391245,
+        "q025": 0.0010448140251341266,
+        "q975": 0.01437650128564997,
+        "median": 0.004470981719122449
+      },
+      "increment_null": {
+        "mean": 0.004225163537170324,
+        "q025": 0.00040318231521557676,
+        "q975": 0.013443162135887051,
+        "median": 0.0032261539651788004
+      },
+      "full_excess": 0.06156193112990227,
+      "increment_excess": 0.0069403356796103825,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "count_weights",
+      "domain": "wing",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 25,
+        "eligible_captures": 1711,
+        "matched": 8,
+        "matched_captures": 1028
+      },
+      "n": 8,
+      "captures": 1028,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "uroderma_bilobatum",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "choeroniscus_minor",
+        "glossophaga_soricina"
+      ],
+      "layer_totals": [
+        796,
+        105,
+        114,
+        13
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.10463562366628967,
+      "trait_range": [
+        [
+          -0.9638952983264525,
+          0.11458877652863361
+        ],
+        [
+          0.03146354212961355,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.128873158257207,
+      "full": 0.26137289988349705,
+      "delta": 0.13249974162629005,
+      "share": 0.5069375657742244,
+      "full_null": {
+        "mean": 0.0030262092740339724,
+        "q025": 0.0005134917949141044,
+        "q975": 0.008520744201532749,
+        "median": 0.002632947866349532
+      },
+      "increment_null": {
+        "mean": 0.002709235983126249,
+        "q025": 0.0002609139742786565,
+        "q975": 0.009649171622796859,
+        "median": 0.001976379281913715
+      },
+      "full_excess": 0.2583466906094631,
+      "increment_excess": 0.1297905056431638,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "count_weights",
+      "domain": "acoustic",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 6,
+        "eligible_captures": 96,
+        "matched": 3,
+        "matched_captures": 69
+      },
+      "n": 3,
+      "captures": 69,
+      "species": [
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "sturnira_lilium"
+      ],
+      "layer_totals": [
+        44,
+        13,
+        12
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.14209083604385164,
+      "trait_range": [
+        [
+          0.35816225878091246,
+          1.167176276687583
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.009400062702936108,
+      "full": 0.028000479467123116,
+      "delta": 0.018600416764187007,
+      "share": 0.6642892235480027,
+      "full_null": {
+        "mean": 0.028716513791958026,
+        "q025": 0.0007732335848031375,
+        "q975": 0.10144712268830314,
+        "median": 0.01919676605011349
+      },
+      "increment_null": {
+        "mean": 0.017691023318824734,
+        "q025": 0.000607057600488058,
+        "q975": 0.08160069502907344,
+        "median": 0.006208456395790433
+      },
+      "full_excess": -0.0007160343248349098,
+      "increment_excess": 0.0009093934453622728,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "count_weights",
+      "domain": "acoustic",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 17,
+        "eligible_captures": 1185,
+        "matched": 7,
+        "matched_captures": 849
+      },
+      "n": 7,
+      "captures": 849,
+      "species": [
+        "carollia_perspicillata",
+        "trachops_cirrhosus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "sturnira_lilium",
+        "sturnira_tildae",
+        "myotis_riparius"
+      ],
+      "layer_totals": [
+        360,
+        298,
+        191
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.08251422523297272,
+      "trait_range": [
+        [
+          0.11771058887932291,
+          1.167176276687583
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.02154854355572601,
+      "full": 0.023116598577495852,
+      "delta": 0.0015680550217698416,
+      "share": 0.06783242856915604,
+      "full_null": {
+        "mean": 0.002425404497790487,
+        "q025": 0.00006320714506067608,
+        "q975": 0.008399162061621465,
+        "median": 0.00174125480817097
+      },
+      "increment_null": {
+        "mean": 0.0011786070761425163,
+        "q025": 7.676071158110518e-7,
+        "q975": 0.005566725459900654,
+        "median": 0.0005377272002611358
+      },
+      "full_excess": 0.020691194079705363,
+      "increment_excess": 0.00038944794562732537,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "count_weights",
+      "domain": "acoustic",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 14,
+        "eligible_captures": 414,
+        "matched": 6,
+        "matched_captures": 194
+      },
+      "n": 6,
+      "captures": 194,
+      "species": [
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "carollia_perspicillata",
+        "chiroderma_trinitatum",
+        "chiroderma_villosum",
+        "phyllostomus_hastatus"
+      ],
+      "layer_totals": [
+        42,
+        65,
+        53,
+        34
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.11830793315839293,
+      "trait_range": [
+        [
+          -0.203273060148495,
+          1.1370501078928903
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.0014537508046958906,
+      "full": 0.004737553079236603,
+      "delta": 0.003283802274540712,
+      "share": 0.6931431098751627,
+      "full_null": {
+        "mean": 0.015425528330790719,
+        "q025": 0.001134459575775072,
+        "q975": 0.04807123354261417,
+        "median": 0.012027596461146003
+      },
+      "increment_null": {
+        "mean": 0.010629297202770277,
+        "q025": 0.00020952434455019965,
+        "q975": 0.03829515188014929,
+        "median": 0.007457816061429398
+      },
+      "full_excess": -0.010687975251554117,
+      "increment_excess": -0.007345494928229565,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "count_weights",
+      "domain": "acoustic",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 23,
+        "eligible_captures": 1236,
+        "matched": 9,
+        "matched_captures": 652
+      },
+      "n": 9,
+      "captures": 652,
+      "species": [
+        "carollia_perspicillata",
+        "ametrida_centurio",
+        "artibeus_concolor",
+        "artibeus_gnomus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        497,
+        56,
+        59,
+        40
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.08712166276644971,
+      "trait_range": [
+        [
+          -0.8244910184829143,
+          0.7833535579462612
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.043839910770019704,
+      "full": 0.09770951470418812,
+      "delta": 0.05386960393416842,
+      "share": 0.5513240353025661,
+      "full_null": {
+        "mean": 0.0044178267982629,
+        "q025": 0.0004007930166248129,
+        "q975": 0.01364748226072752,
+        "median": 0.0035327501150818714
+      },
+      "increment_null": {
+        "mean": 0.006092548827129159,
+        "q025": 0.00013317665714625735,
+        "q975": 0.028733327237793597,
+        "median": 0.0033438791101393917
+      },
+      "full_excess": 0.09329168790592522,
+      "increment_excess": 0.04777705510703926,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "count_weights",
+      "domain": "acoustic",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 25,
+        "eligible_captures": 1711,
+        "matched": 12,
+        "matched_captures": 1150
+      },
+      "n": 12,
+      "captures": 1150,
+      "species": [
+        "carollia_perspicillata",
+        "ametrida_centurio",
+        "artibeus_concolor",
+        "artibeus_gnomus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "sturnira_tildae",
+        "uroderma_bilobatum",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "trinycteris_nicefori",
+        "glossophaga_soricina"
+      ],
+      "layer_totals": [
+        819,
+        131,
+        168,
+        32
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.09910378535032544,
+      "trait_range": [
+        [
+          -0.8244910184829143,
+          1.2771527741288067
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.07758345451092293,
+      "full": 0.09675978922932821,
+      "delta": 0.019176334718405283,
+      "share": 0.19818495752358328,
+      "full_null": {
+        "mean": 0.00274349038828311,
+        "q025": 0.00019691887808151863,
+        "q975": 0.008235725340525616,
+        "median": 0.00215849772851869
+      },
+      "increment_null": {
+        "mean": 0.0030828410349835597,
+        "q025": 0.00006064128280048667,
+        "q975": 0.013066640935049001,
+        "median": 0.001793981223746785
+      },
+      "full_excess": 0.09401629884104509,
+      "increment_excess": 0.016093493683421722,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "count_weights",
+      "domain": "skeletal",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 6,
+        "eligible_captures": 96,
+        "matched": 2,
+        "matched_captures": 43
+      },
+      "n": 2,
+      "captures": 43,
+      "species": [
+        "carollia_perspicillata",
+        "sturnira_lilium"
+      ],
+      "layer_totals": [
+        31,
+        8,
+        4
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.00789734816775219,
+      "trait_range": [
+        [
+          0.7872436426256099,
+          0.9059183284928024
+        ],
+        [
+          0.7859763820361528,
+          0.9214962885904564
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.17878733572281963,
+      "full": 0.18276881720430108,
+      "delta": 0.003981481481481447,
+      "share": 0.021784249317709933,
+      "full_null": {
+        "mean": 0.04595056526060116,
+        "q025": 0.003987455197132617,
+        "q975": 0.16157706093189964,
+        "median": 0.0274910394265233
+      },
+      "increment_null": {
+        "mean": 0.008058614169725269,
+        "q025": 0.003981481481481447,
+        "q975": 0.01592592592592587,
+        "median": 0.003981481481481447
+      },
+      "full_excess": 0.13681825194369993,
+      "increment_excess": -0.004077132688243822,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "count_weights",
+      "domain": "skeletal",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 17,
+        "eligible_captures": 1185,
+        "matched": 5,
+        "matched_captures": 297
+      },
+      "n": 5,
+      "captures": 297,
+      "species": [
+        "carollia_perspicillata",
+        "anoura_geoffroyi",
+        "trachops_cirrhosus",
+        "sturnira_lilium",
+        "myotis_nigricans"
+      ],
+      "layer_totals": [
+        180,
+        79,
+        38
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "T": 0.22779922307404915,
+      "trait_range": [
+        [
+          -1.4824248511473421,
+          0.9128753071122581
+        ],
+        [
+          -0.4979192611885043,
+          0.9214962885904564
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.04115730413699855,
+      "full": 0.049464562358563974,
+      "delta": 0.008307258221565424,
+      "share": 0.1679436312677122,
+      "full_null": {
+        "mean": 0.006738132054212177,
+        "q025": 0.0009811686380090403,
+        "q975": 0.01955624642573894,
+        "median": 0.00575056090071211
+      },
+      "increment_null": {
+        "mean": 0.003960850324742233,
+        "q025": 0.00035661217345931556,
+        "q975": 0.014797418607214195,
+        "median": 0.002523772916120541
+      },
+      "full_excess": 0.042726430304351797,
+      "increment_excess": 0.00434640789682319,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "count_weights",
+      "domain": "skeletal",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 14,
+        "eligible_captures": 414,
+        "matched": 5,
+        "matched_captures": 271
+      },
+      "n": 5,
+      "captures": 271,
+      "species": [
+        "artibeus_planirostris",
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "phyllostomus_hastatus",
+        "rhinophylla_pumilio"
+      ],
+      "layer_totals": [
+        65,
+        89,
+        70,
+        47
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.5507497644554297,
+      "trait_range": [
+        [
+          -0.5337299262369145,
+          1.4295374239705416
+        ],
+        [
+          -0.733138142392975,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.0018569298686238393,
+      "full": 0.014041839844443581,
+      "delta": 0.012184909975819742,
+      "share": 0.8677573673254338,
+      "full_null": {
+        "mean": 0.01078890064130714,
+        "q025": 0.0010497052374552776,
+        "q975": 0.034121334141912395,
+        "median": 0.008886098659577905
+      },
+      "increment_null": {
+        "mean": 0.007511582255758408,
+        "q025": 0.00027207351955278454,
+        "q975": 0.026983544235876417,
+        "median": 0.005255960157589411
+      },
+      "full_excess": 0.0032529392031364415,
+      "increment_excess": 0.004673327720061334,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "count_weights",
+      "domain": "skeletal",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 23,
+        "eligible_captures": 1236,
+        "matched": 10,
+        "matched_captures": 761
+      },
+      "n": 10,
+      "captures": 761,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "rhinophylla_pumilio",
+        "artibeus_concolor",
+        "artibeus_planirostris",
+        "phyllostomus_discolor",
+        "phyllostomus_elongatus",
+        "tonatia_saurophila",
+        "trachops_cirrhosus",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        638,
+        57,
+        50,
+        16
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.41956271143376334,
+      "trait_range": [
+        [
+          -1.6233465985489435,
+          1.4295374239705416
+        ],
+        [
+          -0.5239153210380891,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.0037812217395866744,
+      "full": 0.009200774475306091,
+      "delta": 0.005419552735719417,
+      "share": 0.5890322331304745,
+      "full_null": {
+        "mean": 0.003852864772393617,
+        "q025": 0.0004954598125723607,
+        "q975": 0.011554981696652871,
+        "median": 0.0030243246744847026
+      },
+      "increment_null": {
+        "mean": 0.0034927186913203336,
+        "q025": 0.0002459627189866064,
+        "q975": 0.012620635726156213,
+        "median": 0.0025188157724260344
+      },
+      "full_excess": 0.005347909702912474,
+      "increment_excess": 0.0019268340443990835,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "count_weights",
+      "domain": "skeletal",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 25,
+        "eligible_captures": 1711,
+        "matched": 11,
+        "matched_captures": 1390
+      },
+      "n": 11,
+      "captures": 1390,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "rhinophylla_pumilio",
+        "artibeus_concolor",
+        "artibeus_planirostris",
+        "uroderma_bilobatum",
+        "phyllostomus_discolor",
+        "phyllostomus_elongatus",
+        "tonatia_saurophila",
+        "trachops_cirrhosus",
+        "glossophaga_soricina"
+      ],
+      "layer_totals": [
+        1063,
+        129,
+        171,
+        27
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "T": 0.38171694671808354,
+      "trait_range": [
+        [
+          -0.541789193524859,
+          1.4295374239705416
+        ],
+        [
+          -0.5239153210380891,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.018324515159934548,
+      "full": 0.09501502140820345,
+      "delta": 0.0766905062482689,
+      "share": 0.8071408616411422,
+      "full_null": {
+        "mean": 0.0022074506321878794,
+        "q025": 0.0003103873452621295,
+        "q975": 0.006491631913461892,
+        "median": 0.0017161478098391
+      },
+      "increment_null": {
+        "mean": 0.0020476568546967566,
+        "q025": 0.00012464630114619632,
+        "q975": 0.007509000241425216,
+        "median": 0.001324363183691668
+      },
+      "full_excess": 0.09280757077601556,
+      "increment_excess": 0.07464284939357214,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "alt_split",
+      "domain": "wing",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 6,
+        "eligible_captures": 96,
+        "matched": 2,
+        "matched_captures": 44
+      },
+      "n": 2,
+      "captures": 44,
+      "species": [
+        "carollia_perspicillata",
+        "artibeus_lituratus"
+      ],
+      "layer_totals": [
+        30,
+        6,
+        8
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "T": 0.19486583039044358,
+      "trait_range": [
+        [
+          -0.41963252386990757,
+          -0.38937673409158624
+        ],
+        [
+          0.2695189661985856,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.1818181818181818,
+      "full": 0.259946949602122,
+      "delta": 0.0781287677839402,
+      "share": 0.30055658627087206,
+      "full_null": {
+        "mean": 0.04861409181748522,
+        "q025": 0.005819652046067139,
+        "q975": 0.17934131736526948,
+        "median": 0.04153776160145584
+      },
+      "increment_null": {
+        "mean": 0.023466958947543647,
+        "q025": 0,
+        "q975": 0.0781287677839402,
+        "median": 0.016779539478925992
+      },
+      "full_excess": 0.21133285778463679,
+      "increment_excess": 0.054661808836396555,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "alt_split",
+      "domain": "wing",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 17,
+        "eligible_captures": 1185,
+        "matched": 4,
+        "matched_captures": 428
+      },
+      "n": 4,
+      "captures": 428,
+      "species": [
+        "carollia_perspicillata",
+        "trachops_cirrhosus",
+        "artibeus_lituratus",
+        "myotis_nigricans"
+      ],
+      "layer_totals": [
+        179,
+        145,
+        104
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "T": 0.697628128419695,
+      "trait_range": [
+        [
+          -0.41963252386990757,
+          0.002729739945706337
+        ],
+        [
+          -0.9765232682436226,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.10216673913083871,
+      "full": 0.10336480259302983,
+      "delta": 0.001198063462191118,
+      "share": 0.011590632711873496,
+      "full_null": {
+        "mean": 0.06143035231557717,
+        "q025": 0.0026666452021935757,
+        "q975": 0.1875742455001053,
+        "median": 0.04802126671201578
+      },
+      "increment_null": {
+        "mean": 0.03456367414725396,
+        "q025": 0.00023506142243406858,
+        "q975": 0.15319872058689982,
+        "median": 0.017517116302038532
+      },
+      "full_excess": 0.041934450277452656,
+      "increment_excess": -0.033365610685062844,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "alt_split",
+      "domain": "wing",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 14,
+        "eligible_captures": 414,
+        "matched": 5,
+        "matched_captures": 186
+      },
+      "n": 5,
+      "captures": 186,
+      "species": [
+        "artibeus_lituratus",
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "chiroderma_villosum",
+        "phyllostomus_hastatus"
+      ],
+      "layer_totals": [
+        46,
+        50,
+        55,
+        35
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "T": 0.7220094849705753,
+      "trait_range": [
+        [
+          -0.9638952983264525,
+          0.9504876113329406
+        ],
+        [
+          0.2695189661985856,
+          1.8484793750550232
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.007249514280740825,
+      "full": 0.019780297893691384,
+      "delta": 0.012530783612950559,
+      "share": 0.6334982253703598,
+      "full_null": {
+        "mean": 0.018568448025901123,
+        "q025": 0.002802077954570587,
+        "q975": 0.054353317363732556,
+        "median": 0.014989588182841294
+      },
+      "increment_null": {
+        "mean": 0.012790259277829417,
+        "q025": 0.001202982453115774,
+        "q975": 0.04283014385399383,
+        "median": 0.009483050452379831
+      },
+      "full_excess": 0.0012118498677902607,
+      "increment_excess": -0.0002594756648788589,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "alt_split",
+      "domain": "wing",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 23,
+        "eligible_captures": 1236,
+        "matched": 6,
+        "matched_captures": 556
+      },
+      "n": 6,
+      "captures": 556,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        464,
+        41,
+        33,
+        18
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "T": 0.25297046296651327,
+      "trait_range": [
+        [
+          -0.9638952983264525,
+          0.20553939534144622
+        ],
+        [
+          0.2695189661985856,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.028341710598276636,
+      "full": 0.040689880699514715,
+      "delta": 0.012348170101238079,
+      "share": 0.30347029504525797,
+      "full_null": {
+        "mean": 0.021706632132276648,
+        "q025": 0.0024360693820097415,
+        "q975": 0.06343522618079038,
+        "median": 0.018156863204036613
+      },
+      "increment_null": {
+        "mean": 0.008476328202019845,
+        "q025": 0.0008413759078941028,
+        "q975": 0.028195640841728372,
+        "median": 0.006237423575394675
+      },
+      "full_excess": 0.018983248567238067,
+      "increment_excess": 0.0038718418992182337,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "alt_split",
+      "domain": "wing",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 25,
+        "eligible_captures": 1711,
+        "matched": 8,
+        "matched_captures": 1028
+      },
+      "n": 8,
+      "captures": 1028,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "uroderma_bilobatum",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "choeroniscus_minor",
+        "glossophaga_soricina"
+      ],
+      "layer_totals": [
+        796,
+        105,
+        114,
+        13
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "T": 0.2562665623918221,
+      "trait_range": [
+        [
+          -0.9638952983264525,
+          0.11458877652863361
+        ],
+        [
+          0.03146354212961355,
+          1.1518725850763372
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.16250343858054886,
+      "full": 0.19524811722790256,
+      "delta": 0.0327446786473537,
+      "share": 0.16770803791737776,
+      "full_null": {
+        "mean": 0.020118022947713428,
+        "q025": 0.004146424700269549,
+        "q975": 0.049070241765098166,
+        "median": 0.017203277343082447
+      },
+      "increment_null": {
+        "mean": 0.01658304834443344,
+        "q025": 0.0018406461501068313,
+        "q975": 0.05193216782559893,
+        "median": 0.012834142628372874
+      },
+      "full_excess": 0.17513009428018914,
+      "increment_excess": 0.016161630302920258,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "alt_split",
+      "domain": "acoustic",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 6,
+        "eligible_captures": 96,
+        "matched": 3,
+        "matched_captures": 69
+      },
+      "n": 3,
+      "captures": 69,
+      "species": [
+        "carollia_perspicillata",
+        "artibeus_lituratus",
+        "sturnira_lilium"
+      ],
+      "layer_totals": [
+        44,
+        13,
+        12
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "T": 0.134695714226444,
+      "trait_range": [
+        [
+          0.35816225878091246,
+          1.167176276687583
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.000291316421757455,
+      "full": 0.03354060265835641,
+      "delta": 0.03324928623659895,
+      "share": 0.991314514389476,
+      "full_null": {
+        "mean": 0.028100219116682295,
+        "q025": 0.0010199100740566356,
+        "q975": 0.10153163099211308,
+        "median": 0.017993602224752932
+      },
+      "increment_null": {
+        "mean": 0.015498115683942739,
+        "q025": 0.00015821642138778911,
+        "q975": 0.08192471709751502,
+        "median": 0.0075910275929894355
+      },
+      "full_excess": 0.005440383541674112,
+      "increment_excess": 0.017751170552656213,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "alt_split",
+      "domain": "acoustic",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 17,
+        "eligible_captures": 1185,
+        "matched": 7,
+        "matched_captures": 849
+      },
+      "n": 7,
+      "captures": 849,
+      "species": [
+        "carollia_perspicillata",
+        "trachops_cirrhosus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "sturnira_lilium",
+        "sturnira_tildae",
+        "myotis_riparius"
+      ],
+      "layer_totals": [
+        360,
+        298,
+        191
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "T": 0.10293636391688939,
+      "trait_range": [
+        [
+          0.11771058887932291,
+          1.167176276687583
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.00024460982248288666,
+      "full": 0.062450569560892726,
+      "delta": 0.06220595973840984,
+      "share": 0.9960831450505127,
+      "full_null": {
+        "mean": 0.005577794902615375,
+        "q025": 0.00014257017679901985,
+        "q975": 0.020759689299640973,
+        "median": 0.0037928420243268767
+      },
+      "increment_null": {
+        "mean": 0.0021753514667103477,
+        "q025": 0.000002926571746354113,
+        "q975": 0.010676796946571254,
+        "median": 0.0009130241472847535
+      },
+      "full_excess": 0.05687277465827735,
+      "increment_excess": 0.06003060827169949,
+      "full_above": true,
+      "increment_above": true
+    },
+    {
+      "setting": "alt_split",
+      "domain": "acoustic",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 14,
+        "eligible_captures": 414,
+        "matched": 6,
+        "matched_captures": 194
+      },
+      "n": 6,
+      "captures": 194,
+      "species": [
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "carollia_perspicillata",
+        "chiroderma_trinitatum",
+        "chiroderma_villosum",
+        "phyllostomus_hastatus"
+      ],
+      "layer_totals": [
+        42,
+        65,
+        53,
+        34
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "T": 0.20090772586788186,
+      "trait_range": [
+        [
+          -0.203273060148495,
+          1.1370501078928903
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.00039965337630680384,
+      "full": 0.016959683230264342,
+      "delta": 0.016560029853957537,
+      "share": 0.9764350919247343,
+      "full_null": {
+        "mean": 0.03791401126333236,
+        "q025": 0.00241992080803378,
+        "q975": 0.106381861170986,
+        "median": 0.03184899151575547
+      },
+      "increment_null": {
+        "mean": 0.02413593908150912,
+        "q025": 0.0006099462762416594,
+        "q975": 0.08900130965112694,
+        "median": 0.01635987835337888
+      },
+      "full_excess": -0.02095432803306802,
+      "increment_excess": -0.007575909227551584,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "alt_split",
+      "domain": "acoustic",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 23,
+        "eligible_captures": 1236,
+        "matched": 9,
+        "matched_captures": 652
+      },
+      "n": 9,
+      "captures": 652,
+      "species": [
+        "carollia_perspicillata",
+        "ametrida_centurio",
+        "artibeus_concolor",
+        "artibeus_gnomus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        497,
+        56,
+        59,
+        40
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "T": 0.18233655286290276,
+      "trait_range": [
+        [
+          -0.8244910184829143,
+          0.7833535579462612
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.02362337047179218,
+      "full": 0.07782883254327018,
+      "delta": 0.054205462071478,
+      "share": 0.6964701936308965,
+      "full_null": {
+        "mean": 0.010784583994717054,
+        "q025": 0.000790884437584563,
+        "q975": 0.03421551808595212,
+        "median": 0.008490151894084072
+      },
+      "increment_null": {
+        "mean": 0.014592569418685596,
+        "q025": 0.00045190116679253296,
+        "q975": 0.054688104973262944,
+        "median": 0.010159790538892328
+      },
+      "full_excess": 0.06704424854855312,
+      "increment_excess": 0.0396128926527924,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "alt_split",
+      "domain": "acoustic",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 25,
+        "eligible_captures": 1711,
+        "matched": 12,
+        "matched_captures": 1150
+      },
+      "n": 12,
+      "captures": 1150,
+      "species": [
+        "carollia_perspicillata",
+        "ametrida_centurio",
+        "artibeus_concolor",
+        "artibeus_gnomus",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "sturnira_tildae",
+        "uroderma_bilobatum",
+        "phyllostomus_discolor",
+        "trachops_cirrhosus",
+        "trinycteris_nicefori",
+        "glossophaga_soricina"
+      ],
+      "layer_totals": [
+        819,
+        131,
+        168,
+        32
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "T": 0.2784239410448806,
+      "trait_range": [
+        [
+          -0.8244910184829143,
+          1.2771527741288067
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.04354991157873725,
+      "full": 0.06063177608074657,
+      "delta": 0.017081864502009318,
+      "share": 0.2817312242224356,
+      "full_null": {
+        "mean": 0.01821916372262552,
+        "q025": 0.0019176506418697203,
+        "q975": 0.046867644676418595,
+        "median": 0.015544100506465023
+      },
+      "increment_null": {
+        "mean": 0.013975704685184288,
+        "q025": 0.0005310350869271258,
+        "q975": 0.047336967410102314,
+        "median": 0.010529313771193885
+      },
+      "full_excess": 0.04241261235812105,
+      "increment_excess": 0.00310615981682503,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "alt_split",
+      "domain": "skeletal",
+      "forest": "Paranapiacaba",
+      "coverage": {
+        "eligible": 6,
+        "eligible_captures": 96,
+        "matched": 2,
+        "matched_captures": 43
+      },
+      "n": 2,
+      "captures": 43,
+      "species": [
+        "carollia_perspicillata",
+        "sturnira_lilium"
+      ],
+      "layer_totals": [
+        31,
+        8,
+        4
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "T": 0.008112331534541,
+      "trait_range": [
+        [
+          0.7872436426256099,
+          0.9059183284928024
+        ],
+        [
+          0.7859763820361528,
+          0.9214962885904564
+        ]
+      ],
+      "sparse": true,
+      "coarse": 0.08695652173913045,
+      "full": 0.20418284797558373,
+      "delta": 0.11722632623645328,
+      "share": 0.5741242587157529,
+      "full_null": {
+        "mean": 0.05059227741965176,
+        "q025": 0.004049163292363925,
+        "q975": 0.18272196389056802,
+        "median": 0.043385315317784404
+      },
+      "increment_null": {
+        "mean": 0.025339115471529783,
+        "q025": 0.0013872105354015979,
+        "q975": 0.11722632623645328,
+        "median": 0.007243395990199061
+      },
+      "full_excess": 0.15359057055593195,
+      "increment_excess": 0.0918872107649235,
+      "full_above": true,
+      "increment_above": false
+    },
+    {
+      "setting": "alt_split",
+      "domain": "skeletal",
+      "forest": "Salto",
+      "coverage": {
+        "eligible": 17,
+        "eligible_captures": 1185,
+        "matched": 5,
+        "matched_captures": 297
+      },
+      "n": 5,
+      "captures": 297,
+      "species": [
+        "carollia_perspicillata",
+        "anoura_geoffroyi",
+        "trachops_cirrhosus",
+        "sturnira_lilium",
+        "myotis_nigricans"
+      ],
+      "layer_totals": [
+        180,
+        79,
+        38
+      ],
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "T": 1.21008943464746,
+      "trait_range": [
+        [
+          -1.4824248511473421,
+          0.9128753071122581
+        ],
+        [
+          -0.4979192611885043,
+          0.9214962885904564
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.06406150393922436,
+      "full": 0.08689190713811012,
+      "delta": 0.022830403198885768,
+      "share": 0.26274487407208175,
+      "full_null": {
+        "mean": 0.04580432562102641,
+        "q025": 0.006756980875672951,
+        "q975": 0.11711811999678598,
+        "median": 0.04111622044629275
+      },
+      "increment_null": {
+        "mean": 0.0255394136844271,
+        "q025": 0.00029587534112005627,
+        "q975": 0.09185850252601309,
+        "median": 0.015764964898391937
+      },
+      "full_excess": 0.041087581517083714,
+      "increment_excess": -0.0027090104855413306,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "alt_split",
+      "domain": "skeletal",
+      "forest": "SanRafael",
+      "coverage": {
+        "eligible": 14,
+        "eligible_captures": 414,
+        "matched": 5,
+        "matched_captures": 271
+      },
+      "n": 5,
+      "captures": 271,
+      "species": [
+        "artibeus_planirostris",
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "phyllostomus_hastatus",
+        "rhinophylla_pumilio"
+      ],
+      "layer_totals": [
+        65,
+        89,
+        70,
+        47
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "T": 0.8832375057461317,
+      "trait_range": [
+        [
+          -0.5337299262369145,
+          1.4295374239705416
+        ],
+        [
+          -0.733138142392975,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.008021865739564085,
+      "full": 0.015166123784061951,
+      "delta": 0.007144258044497866,
+      "share": 0.4710668425379564,
+      "full_null": {
+        "mean": 0.01775604336615229,
+        "q025": 0.0015704254036104522,
+        "q975": 0.052425585915627,
+        "median": 0.013850395736884834
+      },
+      "increment_null": {
+        "mean": 0.012786751814465716,
+        "q025": 0.0005328181951244307,
+        "q975": 0.04648329073882012,
+        "median": 0.00911779693251064
+      },
+      "full_excess": -0.0025899195820903408,
+      "increment_excess": -0.00564249376996785,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "alt_split",
+      "domain": "skeletal",
+      "forest": "Silva_cf",
+      "coverage": {
+        "eligible": 23,
+        "eligible_captures": 1236,
+        "matched": 10,
+        "matched_captures": 761
+      },
+      "n": 10,
+      "captures": 761,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "rhinophylla_pumilio",
+        "artibeus_concolor",
+        "artibeus_planirostris",
+        "phyllostomus_discolor",
+        "phyllostomus_elongatus",
+        "tonatia_saurophila",
+        "trachops_cirrhosus",
+        "desmodus_rotundus"
+      ],
+      "layer_totals": [
+        638,
+        57,
+        50,
+        16
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "T": 1.0572853397867226,
+      "trait_range": [
+        [
+          -1.6233465985489435,
+          1.4295374239705416
+        ],
+        [
+          -0.5239153210380891,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.016847750154734584,
+      "full": 0.022637289294170124,
+      "delta": 0.005789539139435539,
+      "share": 0.2557523148730773,
+      "full_null": {
+        "mean": 0.01794661969042605,
+        "q025": 0.002977575261267496,
+        "q975": 0.051902072169353226,
+        "median": 0.015079620353353227
+      },
+      "increment_null": {
+        "mean": 0.00788556918898481,
+        "q025": 0.0003600757233356183,
+        "q975": 0.026042956984461185,
+        "median": 0.005750828338206632
+      },
+      "full_excess": 0.004690669603744074,
+      "increment_excess": -0.0020960300495492714,
+      "full_above": false,
+      "increment_above": false
+    },
+    {
+      "setting": "alt_split",
+      "domain": "skeletal",
+      "forest": "Silva_f",
+      "coverage": {
+        "eligible": 25,
+        "eligible_captures": 1711,
+        "matched": 11,
+        "matched_captures": 1390
+      },
+      "n": 11,
+      "captures": 1390,
+      "species": [
+        "carollia_brevicauda",
+        "carollia_perspicillata",
+        "rhinophylla_pumilio",
+        "artibeus_concolor",
+        "artibeus_planirostris",
+        "uroderma_bilobatum",
+        "phyllostomus_discolor",
+        "phyllostomus_elongatus",
+        "tonatia_saurophila",
+        "trachops_cirrhosus",
+        "glossophaga_soricina"
+      ],
+      "layer_totals": [
+        1063,
+        129,
+        171,
+        27
+      ],
+      "groups": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "T": 0.5615946863748079,
+      "trait_range": [
+        [
+          -0.541789193524859,
+          1.4295374239705416
+        ],
+        [
+          -0.5239153210380891,
+          1.095294303491077
+        ]
+      ],
+      "sparse": false,
+      "coarse": 0.04308890144519976,
+      "full": 0.09391077745377065,
+      "delta": 0.05082187600857089,
+      "share": 0.5411719228241819,
+      "full_null": {
+        "mean": 0.007054973421736968,
+        "q025": 0.001226018654186927,
+        "q975": 0.01773951207789823,
+        "median": 0.0060668274055877365
+      },
+      "increment_null": {
+        "mean": 0.0055866684034463375,
+        "q025": 0.000355454345070615,
+        "q975": 0.02032572650606752,
+        "median": 0.004094318503772773
+      },
+      "full_excess": 0.08685580403203368,
+      "increment_excess": 0.045235207605124554,
+      "full_above": true,
+      "increment_above": true
+    }
+  ],
+  "notes": "Raw capture allocation only. Equal taxon weights primary. Three nominal-effort campaigns, distinct rosters; unknown-effort Silva kept separate. Null conditional on margins; no ecological p-values. No true height or atlas inference."
+}
