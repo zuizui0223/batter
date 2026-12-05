@@ -1,0 +1,38 @@
+name: MD-SDM1 fitted multidimensional cube
+on:
+  push:
+    branches: [analysis/joint-digit-frequency-layer-20261205]
+    paths: [.github/workflows/md-sdm1.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy matplotlib netCDF4
+      - name: Recover exact measured height profiles and horizontal atlas
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15686265288/zip > profiles.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15908734548/zip > atlas.zip
+          gh api repos/zuizui0223/batter/git/blobs/d902450a2400135b86a0cfcc205a988a2d09b7b5 --jq .content | base64 -d > sites.csv
+          echo "c3d722fb48fd011d48be777026461a787ef386919b979a98ca36a771cde637b3  profiles.zip" | sha256sum -c -
+          echo "78896221559adf436113d6ccf9484eaf1e19e4b9c44ffb6b0b46b2ae052b92e4  atlas.zip" | sha256sum -c -
+      - name: Fit observed strata and construct absolute-height cube
+        run: python prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v1/fit_multidimensional_sdm.py profiles.zip atlas.zip sites.csv md_sdm1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md-sdm1-multidimensional-cube
+          path: md_sdm1/
+          retention-days: 30
