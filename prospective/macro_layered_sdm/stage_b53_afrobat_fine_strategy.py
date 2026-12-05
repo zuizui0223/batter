@@ -20,12 +20,24 @@ with zipfile.ZipFile(io.BytesIO(raw)) as az:
   tt=pd.read_csv(io.StringIO(ss0),dtype=str,keep_default_na=False)
   assert len(tt)==320 and tt.Code.is_unique and tt.SpeciesEpithet.is_unique
   assert (tt.Order=="Chiroptera").all()
-  assert np.array_equal(tt.SpeciesEpithet.to_numpy(),(tt.Genus+"_"+tt.Species).to_numpy())
   tabs[pathlib.Path(n).stem.removeprefix("AfroBaT_")]=tt.set_index("Code").sort_index()
 ref=tabs["morphology"]
-for t in tabs.values():assert t[keys[1:]].equals(ref[keys[1:]])
+# Original source diagnosis: quarantine all non-format taxonomy conflicts, do not choose a spelling.
+quarantine=set();name_conflicts=[]
+for tab,t in tabs.items():
+ assert t.index.equals(ref.index)
+ bad=t.SpeciesEpithet.map(norm)!=(t.Genus+"_"+t.Species).map(norm)
+ cross_bad=(t[keys[1:]]!=ref[keys[1:]]).any(axis=1)
+ for k in t.index[bad|cross_bad]:
+  quarantine.add(k)
+  name_conflicts.append({"table":tab,"code":k,"genus":t.loc[k,"Genus"],"species":t.loc[k,"Species"],"name":t.loc[k,"SpeciesEpithet"]})
+assert quarantine=={"YIN040003002","YIN050003001","YAN070109001","YAN070301007"}
+for t in tabs.values():
+ keep=~t.index.isin(quarantine)
+ assert t.loc[keep,keys[1:]].equals(ref.loc[keep,keys[1:]])
+ assert (t.loc[keep,"SpeciesEpithet"].map(norm)==(t.loc[keep,"Genus"]+"_"+t.loc[keep,"Species"]).map(norm)).all()
 an=ref.SpeciesEpithet.map(norm).to_numpy();assert len(set(an))==320
-afidx={n:i for i,n in enumerate(an)}
+afidx={n:i for i,n in enumerate(an) if ref.index[i] not in quarantine}
 align=np.array([afidx.get(n,-1) for n in names]);matched=align>=0
 records={};scoremat={};census={}
 for dom,cols in domains.items():
@@ -51,11 +63,11 @@ for axis,values,j in [("AR",rawar,0),("WL",rawwl,1)]:
  ii=matched&np.isfinite(values[np.maximum(align,0)])&(values[np.maximum(align,0)]>0)
  morph[axis]={"source_positive":int((np.isfinite(values)&(values>0)).sum()),"overlap":int(ii.sum()),"spearman":float(spearmanr(z[ii,j],values[align[ii]]).statistic) if ii.sum()>=3 else None}
 family_disagree=[{"species":n,"PHYLACINE":str(family[i]),"AfroBaT":str(ref.Family.iloc[align[i]])} for i,n in enumerate(names) if matched[i] and str(family[i]).casefold()!=str(ref.Family.iloc[align[i]]).casefold()]
-source53={"Afro_species":len(an),"encodings":encodings,"LSA_exact":int(matched.sum()),"COMBINE_LSA_Afro":int((matched&(strategy!="")).sum()),"family_disagreements":family_disagree,"domains":census,"cross_tab_COMBINE_stratum_Afro_space":cross,"morphology":morph,"source_sha256":sha(raw),"B44_census_checks":census_checks}
+source53={"Afro_species":len(an),"encodings":encodings,"quarantined_codes":sorted(quarantine),"taxonomically_eligible":320-len(quarantine),"name_conflicts":name_conflicts,"LSA_exact":int(matched.sum()),"COMBINE_LSA_Afro":int((matched&(strategy!="")).sum()),"family_disagreements":family_disagree,"domains":census,"cross_tab_COMBINE_stratum_Afro_space":cross,"morphology":morph,"source_sha256":sha(raw),"B44_census_checks":census_checks}
 rows=[]
 for i,n in enumerate(an):
- j=np.flatnonzero(names==n);q=int(j[0]) if len(j) else None
- rr={"species":n,"Afro_family":str(ref.Family.iloc[i]),"LSA_match":q is not None,"COMBINE_strategy":str(strategy[q]) if q is not None else "","Jung_code":str(jung[q]) if q is not None else ""}
+ j=np.flatnonzero(names==n);q=int(j[0]) if len(j) and ref.index[i] not in quarantine else None
+ rr={"species":n,"source_code":str(ref.index[i]),"taxonomic_quarantine":bool(ref.index[i] in quarantine),"Afro_family":str(ref.Family.iloc[i]),"LSA_match":q is not None,"COMBINE_strategy":str(strategy[q]) if q is not None else "","Jung_code":str(jung[q]) if q is not None else ""}
  for dom,v in records.items():rr[dom]=[int(x) if np.isfinite(x) else None for x in v["source_scores"][i]]
  rows.append(rr)
 (out/"species_source_mapping.json").write_text(json.dumps(rows,indent=2,allow_nan=False))
