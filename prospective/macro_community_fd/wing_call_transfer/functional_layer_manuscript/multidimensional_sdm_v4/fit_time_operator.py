@@ -72,11 +72,30 @@ def fit(m,x,y):
             if np.isfinite(fit_.fun):
                 cand.append(fit_)
         assert cand
+        def pgerr(b):
+            g=obj(m,b,x,y)[1]
+            return float(abs(b-np.clip(b-g,np.array(bounds[m])[:,0],np.array(bounds[m])[:,1])).max())
         fit_=min(cand,key=lambda f:f.fun)
+        if pgerr(fit_.x)>=2e-5:
+            # Boundary convergence is not sufficient. Recover with a derivative-free
+            # multistart and a nested 1D profile of the same fixed objective.
+            alt=[minimize(lambda b:obj(m,b,x,y)[0],start,bounds=bounds[m],
+                          method="Nelder-Mead",options={"maxiter":2500,"xatol":1e-10,"fatol":1e-12})
+                 for start in starts+[fit_.x.tolist()]]
+            cand.extend(v for v in alt if np.isfinite(v.fun))
+            if m in ("HC","HF","W"):
+                low,high=bounds[m][1]
+                def profile(v):return scalar_opt(lambda e:obj(m,[e,v],x,y)[0],-12,8)
+                _,v=scalar_opt(lambda v:profile(v)[0],low,high)
+                _,e=profile(v)
+                from scipy.optimize import OptimizeResult
+                cand.append(OptimizeResult(x=np.array([e,v]),fun=obj(m,[e,v],x,y)[0],message="nested scalar profile"))
+            fit_=min(cand,key=lambda f:f.fun)
+            # Prefer a stationary solution at numerical objective ties.
+            near=[v for v in cand if v.fun<=fit_.fun+1e-9]
+            fit_=min(near,key=lambda v:pgerr(v.x))
         b=fit_.x;f=float(fit_.fun)
-        # Projected gradient is valid at a constrained boundary.
-        g=obj(m,b,x,y)[1];project=b-np.clip(b-g,np.array(bounds[m])[:,0],np.array(bounds[m])[:,1])
-        err=float(abs(project).max())
+        err=pgerr(b)
         audit["projected_gradient_max"]=max(audit["projected_gradient_max"],err)
         assert err<2e-5,(m,b,err,fit_.message)
         if m=="H":
