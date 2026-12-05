@@ -1,0 +1,43 @@
+name: MD-SDM3C Atlantic Bats source intake
+on:
+  push:
+    branches: [analysis/md-sdm3-observation-support-20261205]
+    paths: [.github/workflows/md-sdm3c-atlantic-intake.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl
+      - name: Obtain pinned original public author workbook
+        run: |
+          mkdir -p atlantic_intake
+          curl --fail --location --max-time 90 'https://raw.githubusercontent.com/LEEClab/Atlantic_series/a626237ba85b74c09c871df98cbe44fac2fef754/ATLANTIC_BATS/DATASET/2018_02_d21/ATLANTIC_BATS_2020_comp.xlsx' -o atlantic_intake/ATLANTIC_BATS_2020_comp.xlsx
+          test "$(git hash-object atlantic_intake/ATLANTIC_BATS_2020_comp.xlsx)" = 2bdfc0a8eccd1906471881ec852d380e0ad28f34
+          sha256sum atlantic_intake/ATLANTIC_BATS_2020_comp.xlsx
+          python - <<'PY'
+          import openpyxl,json
+          p='atlantic_intake/ATLANTIC_BATS_2020_comp.xlsx'
+          w=openpyxl.load_workbook(p,read_only=True,data_only=True)
+          a=[]
+          for s in w:
+              row=next(s.values,())
+              a.append(dict(sheet=s.title,rows=s.max_row,cols=s.max_column,header=[str(v) if v is not None else None for v in row]))
+          print(json.dumps(a,ensure_ascii=False))
+          open('atlantic_intake/schema.json','w').write(json.dumps(a,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: md-sdm3c-atlantic-source
+          path: atlantic_intake/
+          retention-days: 90
