@@ -12,9 +12,12 @@ keys=["Code","Class","Order","Suborder","Family","Subfamily","Genus","Species","
 with zipfile.ZipFile(io.BytesIO(raw)) as az:
  assert az.testzip() is None
  files=[n for n in az.namelist() if n.endswith(".csv")];assert len(files)==11
- tabs={}
+ tabs={};encodings={}
  for n in files:
-  tt=pd.read_csv(io.BytesIO(az.read(n)),dtype=str,keep_default_na=False)
+  bb0=az.read(n)
+  try: ss0=bb0.decode("utf-8-sig");encodings[n]="utf-8-sig"
+  except UnicodeDecodeError: ss0=bb0.decode("cp1252");encodings[n]="cp1252"
+  tt=pd.read_csv(io.StringIO(ss0),dtype=str,keep_default_na=False)
   assert len(tt)==320 and tt.Code.is_unique and tt.SpeciesEpithet.is_unique
   assert (tt.Order=="Chiroptera").all()
   assert np.array_equal(tt.SpeciesEpithet.to_numpy(),(tt.Genus+"_"+tt.Species).to_numpy())
@@ -48,7 +51,7 @@ for axis,values,j in [("AR",rawar,0),("WL",rawwl,1)]:
  ii=matched&np.isfinite(values[np.maximum(align,0)])&(values[np.maximum(align,0)]>0)
  morph[axis]={"source_positive":int((np.isfinite(values)&(values>0)).sum()),"overlap":int(ii.sum()),"spearman":float(spearmanr(z[ii,j],values[align[ii]]).statistic) if ii.sum()>=3 else None}
 family_disagree=[{"species":n,"PHYLACINE":str(family[i]),"AfroBaT":str(ref.Family.iloc[align[i]])} for i,n in enumerate(names) if matched[i] and str(family[i]).casefold()!=str(ref.Family.iloc[align[i]]).casefold()]
-source53={"Afro_species":len(an),"LSA_exact":int(matched.sum()),"COMBINE_LSA_Afro":int((matched&(strategy!="")).sum()),"family_disagreements":family_disagree,"domains":census,"cross_tab_COMBINE_stratum_Afro_space":cross,"morphology":morph,"source_sha256":sha(raw),"B44_census_checks":census_checks}
+source53={"Afro_species":len(an),"encodings":encodings,"LSA_exact":int(matched.sum()),"COMBINE_LSA_Afro":int((matched&(strategy!="")).sum()),"family_disagreements":family_disagree,"domains":census,"cross_tab_COMBINE_stratum_Afro_space":cross,"morphology":morph,"source_sha256":sha(raw),"B44_census_checks":census_checks}
 rows=[]
 for i,n in enumerate(an):
  j=np.flatnonzero(names==n);q=int(j[0]) if len(j) else None
