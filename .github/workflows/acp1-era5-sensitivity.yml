@@ -1,0 +1,57 @@
+name: ACP1-S1 ERA5 held-forest sensitivity
+on:
+  push:
+    branches:
+      - analysis/acoustic-propagation-preregister-20261205
+    paths:
+      - '.github/workflows/acp1-era5-sensitivity.yml'
+      - 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/pair_rank/vegetation/directional_separation/acoustic_propagation/score_era5_sensitivity.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy pandas threadpoolctl
+      - uses: actions/download-artifact@v4
+        with:
+          name: acp1-weather-recovery
+          run-id: 47477896574
+          github-token: ${{ github.token }}
+          path: raw_weather
+      - uses: actions/download-artifact@v4
+        with:
+          name: acp1-goerlitz-reference
+          run-id: 47477896574
+          github-token: ${{ github.token }}
+          path: raw_reference
+      - name: Rebuild validated predictors
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          for name in ('weather','reference'):
+              with ZipFile(name+'.zip','w') as z:
+                  for p in Path('raw_'+name).rglob('*'):
+                      if p.is_file(): z.write(p,p.name)
+          PY
+          mkdir -p acp1_output
+          python 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/pair_rank/vegetation/directional_separation/acoustic_propagation/build_candidate_windows.py' weather.zip reference.zip --out acp1_output/physical.json
+      - name: Score fixed model comparison on held forests
+        run: |
+          python 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/pair_rank/vegetation/directional_separation/acoustic_propagation/score_era5_sensitivity.py' acp1_output/physical.json --out acp1_output/scoring
+          python 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/pair_rank/vegetation/directional_separation/acoustic_propagation/score_era5_sensitivity.py' acp1_output/physical.json --out acp1_output/replay --power 12 --seed 9301 --primary-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acp1-s1-scores
+          path: acp1_output/
+          retention-days: 30
+          if-no-files-found: warn
