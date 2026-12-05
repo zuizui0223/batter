@@ -1,0 +1,27 @@
+name: FD38A national woodland bat survey public source audit
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd38a-nwbs-intake.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: requests==2.32.5 pandas==2.2.3 numpy==2.2.6 beautifulsoup4==4.13.4 pypdf==5.4.0
+      - run: python -u prospective/vertical_fd_sdm/fd38/intake.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd38a-nwbs-intake
+          path: fd38a_out/
+          if-no-files-found: warn
+          retention-days: 90
