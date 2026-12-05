@@ -1,0 +1,48 @@
+name: FD35 native mapped functional replacement
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd35-native-replacement.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3
+          python -m py_compile prospective/vertical_fd_sdm/fd35/run_fd35.py
+      - name: Retrieve exact archived inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p fd35_inputs
+          while read -r id file; do
+            gh api repos/zuizui0223/batter/actions/artifacts/$id/zip > "fd35_inputs/$file"
+          done <<'EOF'
+          15431971976 membership.zip
+          15396445256 availability.zip
+          15572586141 v83.zip
+          15686265288 v95b.zip
+          15069663941 wing.zip
+          15310012081 acoustic.zip
+          15786941482 elton.zip
+          EOF
+      - run: python -u prospective/vertical_fd_sdm/fd35/run_fd35.py fd35_inputs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd35-native-replacement
+          path: fd35_out/
+          if-no-files-found: warn
+          retention-days: 90
