@@ -1,0 +1,27 @@
+name: FD38C ReForeSt national woodland structure source admission
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd38c-reforest-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install requests==2.32.5 beautifulsoup4==4.13.4
+          python -u prospective/vertical_fd_sdm/fd38/reforest_intake.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd38c-reforest-source
+          path: fd38c_out/
+          if-no-files-found: warn
+          retention-days: 90
