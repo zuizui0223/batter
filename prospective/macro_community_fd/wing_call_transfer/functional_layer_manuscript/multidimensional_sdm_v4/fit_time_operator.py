@@ -42,9 +42,15 @@ def loss(y,p):return -y*np.log(p)-(1-y)*np.log1p(-p)
 def obj(m,b,x,y,smooth=True):
     if smooth:
         x=np.r_[x,10.];y=np.r_[y,.5]
-    q,J=pg(m,np.asarray(b),x);p=np.clip(q,1e-12,1-1e-12)
-    J=J*((q>1e-12)&(q<1-1e-12))[:,None]
-    return float(loss(y,p).sum()),J.T@((p-y)/(p*(1-p)))
+    q,J=pg(m,np.asarray(b),x)
+    # Floor only the probability of the observed outcome, not both tails at once.
+    # At HC c=1, saturated matched events still have a nonzero feasible derivative
+    # with respect to c. Masking the entire Jacobian at q≈1 was incorrect.
+    ep=1e-12
+    u=np.maximum(q,ep);v=np.maximum(1-q,ep)
+    value=float((-y*np.log(u)-(1-y)*np.log(v)).sum())
+    slope=-y/u*(q>ep)+(1-y)/v*((1-q)>ep)
+    return value,J.T@slope
 def scalar_opt(fun,lo,hi):
     grid=np.linspace(lo,hi,81);vals=np.array([fun(v) for v in grid]);cand=[(vals[0],lo),(vals[-1],hi)]
     # bracket every grid local minimum; retain endpoints and exact grid minima.
