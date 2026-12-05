@@ -1,0 +1,52 @@
+name: MD-SDM3E expanded observation and modern source admission
+on:
+  push:
+    branches: [analysis/md-sdm3-observation-support-20261205]
+    paths: [.github/workflows/md-sdm3e-observation-intake.yml, prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v3/audit_expanded_observation_support.py, prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v3/intake_modern_surveys.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  expanded:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install duckdb numpy pandas requests netCDF4 pyproj
+      - run: |
+          mkdir -p md3e_input
+          gh api repos/zuizui0223/batter/actions/artifacts/15924749724/zip > md3e_input/md3d.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15011316511/zip > md3e_input/gbif.zip
+          python -m py_compile prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v3/audit_expanded_observation_support.py
+          python -u prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v3/audit_expanded_observation_support.py md3e_input md3e_result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md3e-expanded-gbif-support
+          path: md3e_result/
+          retention-days: 90
+          if-no-files-found: warn
+  surveys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests openpyxl
+      - run: python -u prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v3/intake_modern_surveys.py md3e_surveys
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md3e-modern-survey-intake
+          path: md3e_surveys/
+          retention-days: 90
+          if-no-files-found: warn
