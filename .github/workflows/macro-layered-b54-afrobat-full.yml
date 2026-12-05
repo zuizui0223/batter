@@ -1,0 +1,56 @@
+name: B54 full African macro habitat
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b54-afrobat-full.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MegaPast2Future/PHYLACINE_1.2
+          ref: db6f0a5584ef5b0d899770d231476c6589cb16b8
+          path: phylacine
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Data/Ranges/Current/
+            /Data/Ranges/Spatial_metadata.csv
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 pyproj==3.7.1 rasterio==1.4.3
+      - name: Recover verified original AfroBaT and GEDI sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15686265288/zip > recovered/gedi.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15572586141/zip > recovered/environment.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15907937969/zip > recovered/afro-artifact.zip
+          python - <<'PY'
+          import pathlib,zipfile,hashlib
+          p=pathlib.Path("recovered/afro-artifact.zip")
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="1341e3f9c6a47673439d03f8e56251e41dac711e6de93a14464e4ed3b5c23240"
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              n=[x for x in z.namelist() if x.endswith("41975886_AfroBaT pre-imputation dataset.zip")]
+              assert len(n)==1
+              pathlib.Path("recovered/afro.zip").write_bytes(z.read(n[0]))
+          PY
+      - run: python prospective/macro_layered_sdm/stage_b54_afrobat_full_macro.py recovered b54
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b54-afrobat-full-macro
+          path: b54/
+          retention-days: 30
