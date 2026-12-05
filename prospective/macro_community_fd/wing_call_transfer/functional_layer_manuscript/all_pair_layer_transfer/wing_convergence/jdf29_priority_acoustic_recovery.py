@@ -19,7 +19,7 @@ assert sha(archive.read_bytes())=='4082b14bbfa6829a47a2b933da4861d499d67babec2b1
 old=json.loads(pin(here/'JDF29_KNOWLEDGE_GAP_RESULT_20261205.json','5f085bf8d15a6d80006599cd16e0932610088d8b').read_text())
 pp=pin(here.parent/'other_axes/nouragues_counts.csv','f12c522c7c874d6a4f6547dbed089b05fd9eb203')
 pin(here.parent/'other_axes/prepare.py','67a76ef1c8b615429e9fdbb85c8fc75c996cb7c5')
-lag=here.parents[3]/'foraging_transfer/lagged_activity'
+lag=here.parents[2]/'foraging_transfer/lagged_activity'
 fp=pin(lag/'file_positions.csv.gz','b95537013559898fc7dc391c6f24c2fbc582303a')
 wp=pin(lag/'recording_checked/paired_windows.csv.gz','3e46cc068927af121028775334eda98d9fb58029')
 # Verify already archived paired counts independently of remote acquisition.
