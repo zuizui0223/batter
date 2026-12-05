@@ -1,0 +1,35 @@
+name: JDF29 FD decomposition
+on:
+  push:
+    branches: ['analysis/joint-digit-frequency-layer-20261205']
+    paths: ['.github/workflows/jdf29-fd-decomposition.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  decomposition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy matplotlib
+      - name: Recover exact previous scenario artifact
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15908734548/zip > previous.zip
+          echo "78896221559adf436113d6ccf9484eaf1e19e4b9c44ffb6b0b46b2ae052b92e4  previous.zip" | sha256sum -c -
+      - name: Replay and decompose
+        run: python prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/wing_convergence/jdf29_decomposition.py previous.zip jdf29_decomposition
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jdf29-fd-decomposition
+          path: jdf29_decomposition/
+          retention-days: 30
