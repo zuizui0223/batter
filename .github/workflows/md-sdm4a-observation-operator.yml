@@ -1,0 +1,50 @@
+name: MD-SDM4A atlas detection bounds and empirical intake
+on:
+  push:
+    branches: [analysis/md-sdm4-observation-operator-20261205]
+    paths: [.github/workflows/md-sdm4a-observation-operator.yml, prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v4/atlas_bounds.py, prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v4/gilmour_intake.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bounds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas h5py matplotlib
+      - run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15924749724/zip > md3d.zip
+          python -u prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v4/atlas_bounds.py md3d.zip md4a
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4a-detection-robustness-atlas
+          path: md4a/
+          retention-days: 90
+          if-no-files-found: warn
+  empirical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests openpyxl
+      - run: python -u prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v4/gilmour_intake.py gilmour
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4a-gilmour-empirical-intake
+          path: gilmour/
+          retention-days: 90
+          if-no-files-found: warn
