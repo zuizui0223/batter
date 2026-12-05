@@ -1,0 +1,476 @@
+{
+  "runs": [
+    47470581570,
+    47470689791
+  ],
+  "artifacts": [
+    {
+      "id": 15912110176,
+      "name": "jdf29-atlantic-census",
+      "digest": "sha256:435ebf1f185820e4226dbf4223573635b7118b7ecc598bfdf9cdb2f72e696852",
+      "size_in_bytes": 1459,
+      "run": 47470581570
+    },
+    {
+      "id": 15911786849,
+      "name": "jdf29-atlantic-census",
+      "digest": "sha256:95598dfb45189bddeb4e82802b0f526b3e22aa550df71e68208095f90ac72508",
+      "size_in_bytes": 2282,
+      "run": 47470689791
+    }
+  ],
+  "first_atlantic_status": {
+    "status": "STOP",
+    "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe3 in position 205: invalid continuation byte"
+  },
+  "atlantic": {
+    "status": "COMPLETE",
+    "result": {
+      "source_blobs": {
+        "ATLANTIC_BATS_Capture.csv": "ef1af2d4f2a3ead54bdef403c05eca6bd5fdb6b8",
+        "ATLANTIC_BATS_Reference.csv": "cee57b2287a1aabe8241f0c671de5ea76bd88524",
+        "ATLANTIC_BATS_Study_site.csv": "b16f12a538ba92b8455905ab16a7a72f3f19a528"
+      },
+      "encodings": {
+        "ATLANTIC_BATS_Capture.csv": "utf-8",
+        "ATLANTIC_BATS_Reference.csv": "cp1252 (strict reversible)",
+        "ATLANTIC_BATS_Study_site.csv": "cp1252 (strict reversible)"
+      },
+      "schema": [
+        "ID",
+        "Year_start",
+        "Year_finish",
+        "Duration",
+        "Season",
+        "Method",
+        "Strata_sampling",
+        "Nights",
+        "hours_per_night",
+        "number_of_mistnets",
+        "effort_straube_bianconi",
+        "Sampling_habitat",
+        "Community",
+        "Class",
+        "Order",
+        "Superfamily",
+        "Family",
+        "Capture_number",
+        "Species",
+        "Status"
+      ],
+      "reference_columns": [
+        "ID",
+        "Authors",
+        "Type",
+        "References",
+        "Voucher_Specimens"
+      ],
+      "site_columns": [
+        "ID",
+        "Country",
+        "State",
+        "Municipality",
+        "Study_location",
+        "Latitude",
+        "Longitude",
+        "Precision",
+        "Reserve_Area",
+        "Altitude",
+        "Altitude1km",
+        "Annual_mean_temperature",
+        "Annual_rainfall",
+        "Olsong200r",
+        "Olsoneconame",
+        "ribeirovegtype",
+        "BSRs",
+        "uc",
+        "protectedtype"
+      ],
+      "all": {
+        "rows": 21320,
+        "sites": 205,
+        "capture_sum": 91880,
+        "zero_rows": 18803,
+        "missing_or_invalid_count_rows": 0,
+        "positive_species": 104
+      },
+      "campaign_fields": [
+        "ID",
+        "Year_start",
+        "Year_finish",
+        "Duration",
+        "Season",
+        "Method",
+        "Community"
+      ],
+      "campaigns": 205,
+      "strata": {
+        "BC": {
+          "rows": 104,
+          "sites": 1,
+          "capture_sum": 153,
+          "zero_rows": 86,
+          "missing_or_invalid_count_rows": 0,
+          "positive_species": 18
+        },
+        "C": {
+          "rows": 104,
+          "sites": 1,
+          "capture_sum": 168,
+          "zero_rows": 82,
+          "missing_or_invalid_count_rows": 0,
+          "positive_species": 22
+        },
+        "NA": {
+          "rows": 104,
+          "sites": 1,
+          "capture_sum": 56,
+          "zero_rows": 98,
+          "missing_or_invalid_count_rows": 0,
+          "positive_species": 6
+        },
+        "U": {
+          "rows": 20280,
+          "sites": 195,
+          "capture_sum": 85882,
+          "zero_rows": 17916,
+          "missing_or_invalid_count_rows": 0,
+          "positive_species": 103
+        },
+        "UC": {
+          "rows": 728,
+          "sites": 7,
+          "capture_sum": 5621,
+          "zero_rows": 621,
+          "missing_or_invalid_count_rows": 0,
+          "positive_species": 56
+        }
+      },
+      "campaign_strata_combinations": {
+        "U": 195,
+        "UC": 7,
+        "NA": 1,
+        "BC": 1,
+        "C": 1
+      },
+      "multi_strata_campaigns": [],
+      "multi_label_site_count": 0,
+      "duplicate_campaign_strata_species_keys": 0,
+      "unmatched_capture_site_ids": [],
+      "unmatched_capture_reference_ids": [
+        "bat1205"
+      ],
+      "non_U_candidate_sites": [
+        {
+          "site": "bat1108",
+          "labels": [
+            "UC"
+          ],
+          "counts": {
+            "rows": 104,
+            "sites": 1,
+            "capture_sum": 95,
+            "zero_rows": 95,
+            "missing_or_invalid_count_rows": 0,
+            "positive_species": 9
+          },
+          "references": [
+            {
+              "type": "Article",
+              "reference": "Weber, M., A. Forest, M. D. M. Weber, J. L. Steindorff, and D. Arruda. 2011. Resources partitioning in a fruit bat community of the southern Atlantic Forest , Brazil Resources partitioning in a fruit bat community of the; Camilotti, V. L., G. Graciolli, M. M. Weber, J. L. S. Arruda, and N. C. Cáceres. 2010. Bat flies from the deciduous Atlantic Forest in southern Brazil: Host-parasite relationships and parasitism rates. Acta Parasitologica 55:194–200."
+            }
+          ],
+          "site_key_rows": 1
+        },
+        {
+          "site": "bat1131",
+          "labels": [
+            "UC"
+          ],
+          "counts": {
+            "rows": 104,
+            "sites": 1,
+            "capture_sum": 3,
+            "zero_rows": 103,
+            "missing_or_invalid_count_rows": 0,
+            "positive_species": 1
+          },
+          "references": [
+            {
+              "type": "Article",
+              "reference": "Graipel, M. E., J. J. Cherem, D. A. Machado, P. C. Garcia, M. E. Menezes, and M. Soldateli. 1997. Vertebrados da Ilha de Ratones Grande, Santa Catarina, Brasil. Biotemas 10:105–122."
+            }
+          ],
+          "site_key_rows": 1
+        },
+        {
+          "site": "bat1145",
+          "labels": [
+            "BC"
+          ],
+          "counts": {
+            "rows": 104,
+            "sites": 1,
+            "capture_sum": 153,
+            "zero_rows": 86,
+            "missing_or_invalid_count_rows": 0,
+            "positive_species": 18
+          },
+          "references": [
+            {
+              "type": "Article",
+              "reference": "Carvalho, F., M. E. Fabián, and J. O. Menegheti. 2013. Vertical structure of an assemblage of bats (Mammalia: Chiroptera) in a fragment of Atlantic Forest in Southern Brazil. Zoologia 30:491–498."
+            }
+          ],
+          "site_key_rows": 1
+        },
+        {
+          "site": "bat1146",
+          "labels": [
+            "C"
+          ],
+          "counts": {
+            "rows": 104,
+            "sites": 1,
+            "capture_sum": 168,
+            "zero_rows": 82,
+            "missing_or_invalid_count_rows": 0,
+            "positive_species": 22
+          },
+          "references": [
+            {
+              "type": "Article",
+              "reference": "Carvalho, F., M. E. Fabián, and J. O. Menegheti. 2013. Vertical structure of an assemblage of bats (Mammalia: Chiroptera) in a fragment of Atlantic Forest in Southern Brazil. Zoologia 30:491–498."
+            }
+          ],
+          "site_key_rows": 1
+        },
+        {
+          "site": "bat1171",
+          "labels": [
+            "UC"
+          ],
+          "counts": {
+            "rows": 104,
+            "sites": 1,
+            "capture_sum": 3491,
+            "zero_rows": 67,
+            "missing_or_invalid_count_rows": 0,
+            "positive_species": 37
+          },
+          "references": [
+            {
+              "type": "Database",
+              "reference": "Database on bat diversity from the Bat Diversity Laboratory LADIM , Esbérard, C. E. L., T. Jordão-Nogueira, J. L. Luz, G. G. D. S. Melo, R. Mangolin, N. Jucá, D. S. L. Raíces, C. Enrici, and H. D. G. Bergallo. 2006. Morcegos da ilha Grande, Angra dos Reis, RJ, Sudeste do Brasil. Revista Brasileira de Zoociências 8:147–153."
+            }
+          ],
+          "site_key_rows": 1
+        },
+        {
+          "site": "bat1199",
+          "labels": [
+            "UC"
+          ],
+          "counts": {
+            "rows": 104,
+            "sites": 1,
+            "capture_sum": 1726,
+            "zero_rows": 81,
+            "missing_or_invalid_count_rows": 0,
+            "positive_species": 23
+          },
+          "references": [
+            {
+              "type": "Thesis",
+              "reference": "Nunes. 2013. Estratificação vertical da comunidade de morcegos em uma área de Mata Atlântica no nordeste do Brasil. Universidade Federal da Paraiba."
+            }
+          ],
+          "site_key_rows": 1
+        },
+        {
+          "site": "bat1201",
+          "labels": [
+            "UC"
+          ],
+          "counts": {
+            "rows": 104,
+            "sites": 1,
+            "capture_sum": 117,
+            "zero_rows": 90,
+            "missing_or_invalid_count_rows": 0,
+            "positive_species": 14
+          },
+          "references": [
+            {
+              "type": "Thesis",
+              "reference": "Pereira, L. de A. 2016. Uso do Espaço por morcegos em Floresta Ombrófila Mista no Sul do Brasil. Universidade Federal do Paraná."
+            }
+          ],
+          "site_key_rows": 1
+        },
+        {
+          "site": "bat1202",
+          "labels": [
+            "UC"
+          ],
+          "counts": {
+            "rows": 104,
+            "sites": 1,
+            "capture_sum": 82,
+            "zero_rows": 90,
+            "missing_or_invalid_count_rows": 0,
+            "positive_species": 14
+          },
+          "references": [
+            {
+              "type": "Thesis",
+              "reference": "Pereira, L. de A. 2016. Uso do Espaço por morcegos em Floresta Ombrófila Mista no Sul do Brasil. Universidade Federal do Paraná."
+            }
+          ],
+          "site_key_rows": 1
+        },
+        {
+          "site": "bat1203",
+          "labels": [
+            "UC"
+          ],
+          "counts": {
+            "rows": 104,
+            "sites": 1,
+            "capture_sum": 107,
+            "zero_rows": 95,
+            "missing_or_invalid_count_rows": 0,
+            "positive_species": 9
+          },
+          "references": [
+            {
+              "type": "Article",
+              "reference": "Pires, D. P. de S., and M. E. Fabián. 2013. Diversidade, riqueza e estratificação vertical de espécies de morcegos em um remanescente de Mata Atlântica no Sul do Brasil. Biotemas 26:121–131."
+            }
+          ],
+          "site_key_rows": 1
+        }
+      ]
+    }
+  },
+  "panama_brazil": {
+    "status": "COMPLETE",
+    "result": {
+      "archive_sha256": "212e710dfc865b35031498df4e662ee36acb9056644af478eda07ce51ee5ac3d",
+      "member_sha256": "cedbffc32950d7a5473efe02eb7327c64664644613bbdc16be2f9bd1432d4368",
+      "Panama": {
+        "rows": 3747,
+        "net_type_counts": {
+          "GN": 3747
+        },
+        "code_count": 24,
+        "mapping_conflicts": {},
+        "unmatched_codes": {},
+        "exact_JDF29_species_counts": {
+          "carollia_perspicillata": 83,
+          "artibeus_jamaicensis": 2896,
+          "uroderma_bilobatum": 179,
+          "glossophaga_soricina": 146,
+          "carollia_castanea": 53,
+          "tonatia_saurophila": 15,
+          "trachops_cirrhosus": 8,
+          "pteronotus_parnellii": 39,
+          "carollia_brevicauda": 1,
+          "desmodus_rotundus": 1
+        },
+        "native_datetime_rows": 3747,
+        "native_datetime_range": [
+          "2003-10-14",
+          "2005-10-27"
+        ],
+        "unique_sites": 14,
+        "unique_site2": null,
+        "date_site_key_count": 101
+      },
+      "BDFFP": {
+        "rows": 1892,
+        "net_type_counts": {
+          "G": 1892
+        },
+        "code_count": 41,
+        "mapping_conflicts": {},
+        "unmatched_codes": {
+          "agno": 16
+        },
+        "exact_JDF29_species_counts": {
+          "rhinophylla_pumilio": 269,
+          "carollia_perspicillata": 873,
+          "tonatia_saurophila": 57,
+          "glossophaga_soricina": 7,
+          "artibeus_planirostris": 18,
+          "artibeus_concolor": 12,
+          "carollia_castanea": 1,
+          "pteronotus_parnellii": 166,
+          "carollia_brevicauda": 44,
+          "phyllostomus_elongatus": 18,
+          "trachops_cirrhosus": 88,
+          "micronycteris_megalotis": 2,
+          "phyllostomus_discolor": 6,
+          "desmodus_rotundus": 9,
+          "phyllostomus_hastatus": 2,
+          "uroderma_bilobatum": 1
+        },
+        "native_datetime_rows": 1607,
+        "native_datetime_range": [
+          "2011-08-02",
+          "2013-12-05"
+        ],
+        "unique_sites": 3,
+        "unique_site2": 17,
+        "date_site_key_count": 137
+      }
+    }
+  },
+  "yoh": {
+    "status": "COMPLETE",
+    "result": {
+      "archive_sha256": "946e7e054125424b3e1fc60f13be4ccea9790e736268f27969a759daf67a9e5f",
+      "member_sha256": {
+        "Auto_UC_species_clean.csv": "cd4dd59e8e6ad93ed60bcd2c568f997cd97b7872846f1377bdd47f84749900c7",
+        "Auto_UC_orginial.csv": "ee4e5f78392e936ae1120832dd45040a60c7cec031e39db0d623e8dcff3dbe1e"
+      },
+      "raw_rows": 287699,
+      "clean_rows": 2664,
+      "raw_sum": 287699,
+      "clean_sum": 287699,
+      "raw_keys": 2664,
+      "clean_keys": 2664,
+      "common_keys": 2664,
+      "raw_only_keys": 0,
+      "raw_only_passes": 0,
+      "clean_only_keys": 0,
+      "clean_only_passes": 0,
+      "common_count_mismatch_keys": 0,
+      "common_absolute_count_difference": 0,
+      "clean_duplicate_keys": 0,
+      "raw_unique_filenames": 192252,
+      "raw_repeated_filename_rows": 95447,
+      "raw_filename_token_counts": {
+        "8digit_token": 287699,
+        "14digit_token": 0,
+        "YYYYMMDD_HHMMSS": 287699
+      },
+      "unique_codes": 284,
+      "codes_mapping_to_multiple_point_seasons": 0,
+      "points_with_multiple_codes": 103,
+      "raw_support": {
+        "positive_station_season_contexts": 136,
+        "both_layer_contexts": 99,
+        "nominal_station_keys": 72,
+        "at_least_5_sonotypes_and_both_layers": 99
+      },
+      "clean_support": {
+        "positive_station_season_contexts": 136,
+        "both_layer_contexts": 99,
+        "nominal_station_keys": 72,
+        "at_least_5_sonotypes_and_both_layers": 99
+      }
+    }
+  },
+  "ecological_fit": false
+}
