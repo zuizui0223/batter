@@ -1,0 +1,32 @@
+name: MD-SDM4E2 flight persistence
+on:
+  push:
+    branches: [analysis/md-sdm4-observation-operator-20261205]
+    paths: [.github/workflows/md-sdm4e2-flight-persistence.yml, prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v4/analyze_flight_persistence.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas
+      - run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15956317205/zip > original.zip
+          python -u prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v4/analyze_flight_persistence.py original.zip md4e2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4e2-flight-persistence
+          path: md4e2/
+          retention-days: 90
+          if-no-files-found: warn
