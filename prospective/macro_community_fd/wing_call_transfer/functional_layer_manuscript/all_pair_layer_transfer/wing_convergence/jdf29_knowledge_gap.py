@@ -89,6 +89,11 @@ sites=pd.concat([sites,pd.DataFrame(extra,columns=sites.columns)],ignore_index=T
 assert sites.forest.is_unique and len(sites)==18
 sites.to_csv(out/"source_coordinates.csv",index=False)
 rows=pd.read_csv(check(here.parent/"field_inventory.csv","e5a8e8e7ca22604c4d9805e2ab46a0655d397d3d"))
+# Missing source counts are not zero, and never qualifying evidence.
+missing=rows[rows[["low","high","records"]].isna().any(axis=1)].copy()
+assert len(missing)==2 and missing.forest.eq("Pinkaiti").all() and missing.species.eq("glossophaga_soricina").all()
+missing.to_csv(out/"excluded_missing_counts.csv",index=False)
+rows=rows.drop(index=missing.index).copy()
 assert (rows.low+rows.high==rows.records).all() and (rows.effort_ratio>0).all()
 excluded_sites=sorted(set(rows.forest)-set(sites.forest))
 rows=rows[rows.forest.isin(sites.forest)].copy()
@@ -107,7 +112,7 @@ r=rows[rows.species.isin(names)&exact].copy()
 r.to_csv(out/"exact_layer_records.csv",index=False)
 ambig={"sturnira_lilium","myotis_nigricans","pteronotus_parnellii","tonatia_saurophila"}
 source_summary={"capture_forests":17,"acoustic_forests":3,"unique_landscape_references":len(sites),
-    "excluded_forests":excluded_sites,"all_rows_in_region":len(rows),"exact_roster_rows":len(r),
+    "excluded_forests":excluded_sites,"all_rows_in_region":len(rows),"exact_roster_rows":len(r),"excluded_missing_count_rows":missing[["forest","method","condition","species"]].to_dict("records"),
     "nonexact_roster_rows":rows.loc[rows.species.isin(names)&~exact,["forest","species","source_species","records"]].to_dict("records"),
     "capture_exact_taxa":int(r[(r.method=="capture")&(r.records>0)].species.nunique()),
     "acoustic_exact_taxa":int(r[(r.method=="acoustic")&(r.records>0)].species.nunique()),
