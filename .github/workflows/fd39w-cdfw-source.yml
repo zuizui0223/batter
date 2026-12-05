@@ -15,7 +15,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install --only-binary=:all: requests pandas numpy pyogrio geopandas shapely pyproj
+      - run: |
+          python -m pip install --only-binary=:all: requests pandas numpy pyogrio geopandas shapely pyproj
       - run: python prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/wing_convergence/cdfw_source_gate.py
       - uses: actions/upload-artifact@v4
         if: always()
