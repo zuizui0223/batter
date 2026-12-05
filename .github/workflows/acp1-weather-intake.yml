@@ -1,0 +1,30 @@
+name: ACP1 candidate-month reanalysis intake
+on:
+  push:
+    branches:
+      - analysis/acoustic-propagation-preregister-20261205
+    paths:
+      - '.github/workflows/acp1-weather-intake.yml'
+      - 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/pair_rank/vegetation/directional_separation/acoustic_propagation/fetch_weather.py'
+      - 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/pair_rank/vegetation/directional_separation/acoustic_propagation/ACP1_SURVEY_INTAKE.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate candidate-month request plan
+        run: python 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/pair_rank/vegetation/directional_separation/acoustic_propagation/fetch_weather.py' --output weather_raw
+      - name: Retrieve public reanalysis
+        run: python 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/pair_rank/vegetation/directional_separation/acoustic_propagation/fetch_weather.py' --fetch --output weather_raw
+      - name: Archive raw responses and validation manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: acp1-weather-raw
+          path: weather_raw/
+          retention-days: 30
+          if-no-files-found: warn
