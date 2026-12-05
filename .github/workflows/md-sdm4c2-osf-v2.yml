@@ -1,0 +1,26 @@
+name: MD-SDM4C2 updated thermal reference archive
+on:
+  push:
+    branches: [analysis/md-sdm4-observation-operator-20261205]
+    paths: [.github/workflows/md-sdm4c2-osf-v2.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python -u prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v4/recover_event_reference_v2.py md4c_v2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4c2-osf-v2
+          path: md4c_v2/
+          retention-days: 90
+          if-no-files-found: warn
