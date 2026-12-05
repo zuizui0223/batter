@@ -1,0 +1,28 @@
+name: ACP3 independent height source intake
+on:
+  push:
+    branches: [analysis/acoustic-propagation-preregister-20261205]
+    paths:
+      - '.github/workflows/acp3-independent-intake.yml'
+      - 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/pair_rank/vegetation/directional_separation/acoustic_propagation/independent_source_intake.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pandas openpyxl
+      - run: python 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/pair_rank/vegetation/directional_separation/acoustic_propagation/independent_source_intake.py'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acp3-independent-source-audit
+          path: acp3_intake/
+          retention-days: 30
+          if-no-files-found: warn
