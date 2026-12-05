@@ -27,7 +27,7 @@ jobs:
           gh api repos/zuizui0223/batter/actions/artifacts/15914489593/zip > design.zip
           echo "78896221559adf436113d6ccf9484eaf1e19e4b9c44ffb6b0b46b2ae052b92e4  map.zip" | sha256sum -c -
           echo "ad8a49b154ff180a9aa18cff214a1aef0d48802eb5082eeae95919b6da1178c5  design.zip" | sha256sum -c -
-      - name: Map archived evidence gaps
+      - name: Map archived evidence gaps after explicit missing-count exclusion
         run: python prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/wing_convergence/jdf29_knowledge_gap.py map.zip design.zip jdf29_gaps
       - uses: actions/upload-artifact@v4
         if: always()
