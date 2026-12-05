@@ -20,7 +20,16 @@ G=d.groupby("Trajectory_identifier",sort=False)
 assert G[keys].nunique().max().eq(1).all()
 assert G.Speed.first().eq(999).all()
 # Source times are coarse, not precise subsecond timestamps.
-d["time_s"]=pd.to_datetime(d.date.str.replace(":","-")+"T"+d.time,format="ISO8601",utc=True).astype("int64")/1e9
+# Pandas >=3 may infer microsecond-resolution datetime. Explicit nanosecond unit
+# before integer conversion; validate independently against Python timestamps.
+parsed=pd.to_datetime(d.date.str.replace(":","-")+"T"+d.time,format="ISO8601",utc=True)
+d["time_s"]=parsed.dt.as_unit("ns").astype("int64")/1e9
+from datetime import datetime
+check=d[["date","time","time_s"]].drop_duplicates()
+expected=np.array([datetime.fromisoformat(x.replace(":","-")+"T"+y).timestamp() for x,y in zip(check.date,check.time)])
+assert np.array_equal(check.time_s.to_numpy(),expected)
+assert d.time_s.between(1.66e9,1.67e9).all()
+assert np.all(d.time_s%1==0)
 species=["Pipkuh","Pipnat","Pippip","Pippyg","Nyclei","Pleaus"]
 R={"status":"START","protocol":"ee946e382a7ba6b2fcd11397b5ebacbda1b0bf1d","source_sha256":sha(raw),
    "source_rows":len(d),"source_trajectories":G.ngroups,"source_site_nights":d.id_site.nunique(),"source_dates":d.date.nunique(),
