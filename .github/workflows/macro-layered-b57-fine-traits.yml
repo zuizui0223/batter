@@ -1,0 +1,42 @@
+name: B57 fine trait geography
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: ['.github/workflows/macro-layered-b57-fine-traits.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy pandas pyproj
+      - name: Recover verified B54 range cache and COMBINE originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/b54.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15686265288/zip > recovered/gedi.zip
+          curl -fLsS --max-time 40 https://raw.githubusercontent.com/MegaPast2Future/PHYLACINE_1.2/db6f0a5584ef5b0d899770d231476c6589cb16b8/Data/Ranges/Spatial_metadata.csv > recovered/taxonomy.csv
+          curl -fLsS --max-time 60 https://figshare.com/ndownloader/files/27703263 > recovered/combine_reported.csv
+          curl -fLsS --max-time 60 https://figshare.com/ndownloader/files/27703260 > recovered/combine_sources.csv
+          gh api repos/zuizui0223/batter/actions/artifacts/15069663941/zip > recovered/trait.zip
+          gh api repos/zuizui0223/batter/git/blobs/dad26417db5402ef2dbfe41e6e4da4d38b3e62e6 --jq .content | base64 -d > recovered/digits.csv
+          curl -fLsS --max-time 60 https://figshare.com/ndownloader/files/12702617 > recovered/guild.docx
+      - run: python prospective/macro_layered_sdm/stage_b57_fine_trait_geography.py recovered b57
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b57-fine-trait-geography
+          path: b57/
+          retention-days: 30
+
