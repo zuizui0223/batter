@@ -1,0 +1,25 @@
+name: JDF29 continental strata census
+on:
+  push:
+    branches: [analysis/joint-digit-frequency-layer-20261205]
+    paths: [.github/workflows/jdf29-atlantic-census.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl
+      - run: python prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/wing_convergence/jdf29_atlantic_census.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jdf29-atlantic-census
+          path: jdf29_atlantic_census/
+          retention-days: 30
