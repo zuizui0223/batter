@@ -1,0 +1,98 @@
+name: JDF29 decomposition readback
+on:
+  push:
+    branches: ['analysis/joint-digit-frequency-layer-20261205']
+    paths: ['.github/workflows/jdf29-decomposition-readback.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover exact decomposition artifact
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15910020142/zip > decomp.zip
+          echo "9bdcc93d9e8bf35d7aa3687968ed626db1bbb514142f60ef60bfcd1151a2f728  decomp.zip" | sha256sum -c -
+      - name: Independent stdlib readback and fixed joint direction contrasts
+        run: |
+          python - <<'PY'
+          import csv,io,json,math,collections,gzip,zipfile,itertools,statistics
+          from pathlib import Path
+          with zipfile.ZipFile("decomp.zip") as z:
+              assert z.testzip() is None
+              mem={Path(x).name:x for x in z.namelist() if not x.endswith("/")}
+              assert len(mem)==sum(not x.endswith("/") for x in z.namelist())
+              old=json.loads(z.read(mem["result.json"]))
+              rows=list(csv.DictReader(io.StringIO(z.read(mem["parent_profile_contrasts.csv"]).decode())))
+              with z.open(mem["cell_decomposition.csv.gz"]) as b:
+                  with gzip.open(b,"rt") as f: cells=list(csv.DictReader(f))
+          tol=1e-10
+          def s(x):return 1 if x>tol else -1 if x< -tol else 0
+          groups=collections.defaultdict(dict)
+          checks=0;err=0.;sherr=0.
+          for r in rows:
+              m=r["model"];w=float(r["share"]);key=(int(r["parent_row"]),int(r["parent_col"]))
+              assert key not in groups[m,w]
+              vals=[]
+              for d in ["skeletal","acoustic","signed_pf"]:
+                  a,b,x=[float(r[d+"_"+k]) for k in ["p10","p90","delta"]]
+                  err=max(err,abs(b-a-x));checks+=1
+                  vals.append(s(x))
+              groups[m,w][key]=tuple(vals)
+          keys=set(groups["J",.5]);assert len(keys)==411
+          assert all(set(v)==keys for v in groups.values())
+          out={"n_parents":len(keys),"fixed_scenario_tables":{},"stable":{}}
+          for (m,w),g in sorted(groups.items()):
+              prev=old["models"][f"{w}_{m}"]["local"]["signs"]
+              for i,d in enumerate(["skeletal","acoustic","signed_pf"]):
+                  for ss,label in [(1,"increase"),(-1,"decrease"),(0,"tie")]:
+                      assert sum(v[i]==ss for v in g.values())==prev[d][label];checks+=1
+              cross=collections.Counter(str(v[0])+","+str(v[1]) for v in g.values())
+              out["fixed_scenario_tables"][f"{w}_{m}"]=dict(cross)
+          def stable(models):
+              pairs=[(m,w) for m in models for w in [.25,.5,.75]]
+              def ct(pred):return sum(all(pred(groups[g][k]) for g in pairs) for k in keys)
+              return {"acoustic_up_all":ct(lambda v:v[1]==1),"skeletal_up_all":ct(lambda v:v[0]==1),"skeletal_down_all":ct(lambda v:v[0]==-1),"both_up_all":ct(lambda v:v[:2]==(1,1)),"skeletal_down_acoustic_up_all":ct(lambda v:v[:2]==(-1,1)),"signed_pf_down_all":ct(lambda v:v[2]==-1)}
+          for m in ["A","J"]:out["stable"][m]=stable([m])
+          out["stable"]["A_and_J"]=stable(["A","J"])
+          # Check every cell against its exact algebraic two- and three-factor decomposition.
+          agg=collections.defaultdict(list)
+          for r in cells:
+              for d in ["skeletal","acoustic"]:
+                  y=float(r[d+"_actual"]);ref=float(r[d+"_ref"]);C=float(r[d+"_phi_C"]);E=float(r[d+"_phi_E"])
+                  sherr=max(sherr,abs(y-ref-C-E));checks+=1
+                  if r["factorial_support"].lower()=="true":
+                      sherr=max(sherr,abs(y-ref-sum(float(r[d+"_phi3_"+k]) for k in "CHP")));checks+=1
+              if r["share"]=="0.5" and r["model"]=="J":
+                  agg[(r["parent_row"],r["parent_col"])].append(r)
+          assert len(cells)==17007*9 and len(agg)==481
+          # Direct parent-equal covariance contribution, independent readback for primary J.
+          out["primary_covariance_replay"]={}
+          for d in ["skeletal","acoustic"]:
+              v=[]
+              for g in agg.values():
+                  for r in g:
+                      v.append((1/(len(agg)*len(g)),float(r[d+"_actual"]),float(r[d+"_phi_C"]),float(r[d+"_phi_E"])))
+              means=[sum(r[0]*r[i] for r in v) for i in (1,2,3)]
+              var=sum(w*(y-means[0])**2 for w,y,c,e in v)
+              vals=[sum(r[0]*(r[1]-means[0])*(r[i]-means[i-1]) for r in v)/var for i in (2,3)]
+              expected=old["models"]["0.5_J"]["two_factor"][d]["parent_equal"]["shares"]
+              assert max(abs(vals[0]-expected["C"]),abs(vals[1]-expected["E"]))<1e-10
+              out["primary_covariance_replay"][d]=dict(zip(["C","E"],vals));checks+=2
+          assert err<1e-10 and sherr<1e-9
+          out["audit"]={"rows":len(rows),"cell_rows":len(cells),"checks":checks,"parent_change_max_error":err,"cell_closure_max_error_pp":sherr}
+          Path("readback").mkdir(exist_ok=True)
+          Path("readback/result.json").write_text(json.dumps(out,indent=2))
+          print("JDF29_READBACK "+json.dumps(out))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jdf29-decomposition-readback
+          path: readback/
+          retention-days: 30
