@@ -1,0 +1,44 @@
+name: FD38B public survey documentation and footprint admission
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd38b-nwbs-support.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: requests==2.32.5 pandas==2.2.3 numpy==2.2.6 beautifulsoup4==4.13.4 pypdf==5.4.0 shapely==2.1.1 pyproj==3.7.1
+      - name: Download pinned public sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p fd38_inputs
+          while read -r id name; do
+            gh api repos/zuizui0223/batter/actions/artifacts/$id/zip > "fd38_inputs/$name"
+          done <<'EOF'
+          15911955018 nwbs.zip
+          15069663941 wing.zip
+          15310012081 acoustic.zip
+          15738118665 phylo.zip
+          15686265288 v95b.zip
+          EOF
+      - run: python -u prospective/vertical_fd_sdm/fd38/support.py fd38_inputs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd38b-nwbs-support
+          path: fd38b_out/
+          if-no-files-found: warn
+          retention-days: 90
