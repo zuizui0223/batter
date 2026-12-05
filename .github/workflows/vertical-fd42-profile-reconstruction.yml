@@ -1,0 +1,39 @@
+name: FD42 absolute height profile reconstruction
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd42-profile-reconstruction.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 rasterio==1.4.3
+          python -m py_compile prospective/vertical_fd_sdm/fd42/run_fd42.py
+      - name: Retrieve original absolute profiles and environment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p fd42_inputs
+          gh api repos/zuizui0223/batter/actions/artifacts/15686265288/zip > fd42_inputs/v95b.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15572586141/zip > fd42_inputs/v83.zip
+      - run: python -u prospective/vertical_fd_sdm/fd42/run_fd42.py fd42_inputs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd42-absolute-profile-reconstruction
+          path: fd42_out/
+          retention-days: 90
+          if-no-files-found: warn
