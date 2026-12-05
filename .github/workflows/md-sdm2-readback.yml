@@ -1,0 +1,29 @@
+name: MD-SDM2 readback and viewer
+on:
+  push:
+    branches: [analysis/joint-digit-frequency-layer-20261205]
+    paths: [.github/workflows/md-sdm2-readback.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas netCDF4
+      - run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15920803303/zip > md2.zip
+          python prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v2/verify_and_view.py md2.zip md2_viewer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: md-sdm2-offline-viewer
+          path: md2_viewer/
+          retention-days: 90
