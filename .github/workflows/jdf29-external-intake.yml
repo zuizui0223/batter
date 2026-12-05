@@ -1,0 +1,24 @@
+name: JDF29 external intake
+on:
+  push:
+    branches: ['analysis/joint-digit-frequency-layer-20261205']
+    paths: ['.github/workflows/jdf29-external-intake.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/wing_convergence/jdf29_external_intake.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jdf29-external-intake
+          path: jdf29_external_intake/
+          retention-days: 30
