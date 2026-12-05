@@ -1,0 +1,26 @@
+name: JDF29 Erasmy external source census
+on:
+  push:
+    branches: [analysis/joint-digit-frequency-layer-20261205]
+    paths: [.github/workflows/jdf29-erasmy-census.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect pinned original source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15909018309/zip > intake.zip
+          python prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/wing_convergence/jdf29_external_census.py intake.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jdf29-erasmy-census
+          path: jdf29_erasmy_census/
+          retention-days: 30
