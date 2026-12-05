@@ -1,0 +1,39 @@
+name: MD-SDM3A exact observation-channel support
+on:
+  push:
+    branches: [analysis/md-sdm3-observation-support-20261205]
+    paths: [.github/workflows/md-sdm3a-observation-support.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install duckdb numpy pandas requests netCDF4 pyproj
+      - name: Recover exact pinned MD2 cube and original snapshot inventory
+        run: |
+          mkdir -p md3_input
+          gh api repos/zuizui0223/batter/actions/artifacts/15920803303/zip > md3_input/md2.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15011316511/zip > md3_input/gbif.zip
+      - name: Scan original fixed GBIF snapshot without ecological fitting
+        run: |
+          python -m py_compile prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v3/audit_observation_support.py
+          python -u prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v3/audit_observation_support.py md3_input md3a_result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md-sdm3a-observation-support
+          path: md3a_result/
+          retention-days: 90
+          if-no-files-found: warn
