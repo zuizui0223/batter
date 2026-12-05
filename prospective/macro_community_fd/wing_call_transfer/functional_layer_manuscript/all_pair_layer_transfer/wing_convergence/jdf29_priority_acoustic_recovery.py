@@ -78,7 +78,14 @@ def zenodo():
         (out/('source_'+n)).write_bytes(b)
         if n.endswith('.txt'):
             r['files'][n]={'md5':dig,'text':b.decode('utf-8',errors='replace')[:4500]};continue
-        df=pd.read_csv(io.BytesIO(b),low_memory=False);r['files'][n]={'md5':dig,**schema(df)}
+        # Original exports have mixed text encodings. Strict reversible decoding; no label repair.
+        try:
+            txt=b.decode('utf-8-sig');enc='utf-8-sig' if b.startswith(b'\xef\xbb\xbf') else 'utf-8'
+        except UnicodeDecodeError:
+            try:txt=b.decode('cp1252');enc='cp1252'
+            except UnicodeDecodeError:txt=b.decode('latin-1');enc='latin-1'
+        assert txt.encode(enc)==b
+        df=pd.read_csv(io.StringIO(txt),low_memory=False);r['files'][n]={'md5':dig,'encoding':enc,**schema(df)}
         cols={str(c).casefold():c for c in df.columns}
         if 'manual_id' in cols and 'position_color' in cols:
             df['label']=df[cols['manual_id']].astype(str).str.lower()
@@ -177,10 +184,12 @@ def bdffp():
             n=Path(f['path']).name;raw=z.read(files[n]);assert len(raw)==int(f['size']) and verified(raw,str(f['digestType']).lower().replace('-',''),f['digest'])
             if n.lower().startswith('readme'):r['readme']=raw.decode('utf-8',errors='replace')[:5000]
             if n.lower().endswith('.csv'):
-                df=pd.read_csv(io.BytesIO(raw),low_memory=False)
+                df=pd.read_csv(io.BytesIO(raw),sep=';',low_memory=False)
+                assert set(['Location','Type','Size','Habitat','Date','Hour_12','Species'])<=set(df.columns)
                 r['table']=schema(df)
                 r['table']['label_census']={str(c):{str(k):int(v) for k,v in df[c].astype(str).value_counts().head(100).items()} for c in df.columns if re.search('species|sonotype|height|layer|strat|habitat|method|position',str(c),re.I) and df[c].nunique()<=100}
                 r['table']['explicit_height_fields']=[str(c) for c in df.columns if re.search('height|layer|strat|canopy|understor|above.?ground',str(c),re.I)]
+                r['table']['target_literal_counts']={s:int((df.Species.map(norm)==s).sum()) for s in targets}
         r['status']='ORIGINAL_ARCHIVE_AUDITED'
     return r
 def guard(f):
