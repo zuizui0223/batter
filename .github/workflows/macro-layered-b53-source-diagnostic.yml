@@ -1,0 +1,45 @@
+name: B53 AfroBaT key diagnostic
+on:
+  push:
+    branches: [prospective/macro-layered-sdm-20261203]
+    paths: [.github/workflows/macro-layered-b53-source-diagnostic.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: b52-afrobat-source
+          path: recovered
+          run-id: 47463945636
+          github-token: ${{ github.token }}
+      - run: |
+          python - <<'PY'
+          import csv,io,zipfile,pathlib,hashlib,json,collections,re
+          for p in pathlib.Path('recovered').rglob('*'):
+              if p.is_file():
+                  print('FILE',str(p),p.stat().st_size,hashlib.sha256(p.read_bytes()).hexdigest())
+          p=next(p for p in pathlib.Path('recovered').rglob('*') if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()=='1635591523c08c3560bf5f2f81d0f7184c8ae7dcb54552601bbc709ae820e7d1')
+          tabs={}
+          def norm(s): return re.sub(r'\s+','_',s.strip().casefold()).replace(' ','_')
+          with zipfile.ZipFile(p) as z:
+              for n in z.namelist():
+                  if not n.lower().endswith('.csv'): continue
+                  b=z.read(n)
+                  try: s=b.decode('utf-8-sig'); enc='utf8'
+                  except UnicodeDecodeError: s=b.decode('cp1252'); enc='cp1252'
+                  rows=list(csv.DictReader(io.StringIO(s)))
+                  print('TABLE',n,enc,len(rows),list(rows[0]))
+                  if 'Code' not in rows[0] or 'SpeciesEpithet' not in rows[0]: continue
+                  ks=[r['Code'] for r in rows]
+                  assert len(set(ks))==len(ks)
+                  tabs[n]={r['Code']:r for r in rows}
+                  print('MISMATCH',json.dumps([{'code':r['Code'],'genus':r['Genus'],'species':r['Species'],'name':r['SpeciesEpithet'],'norm_equal':norm(r['SpeciesEpithet'])==norm(r['Genus']+'_'+r['Species'])} for r in rows if r['SpeciesEpithet']!=r['Genus']+'_'+r['Species']],ensure_ascii=True))
+          keys=['Genus','Species','SpeciesEpithet','Family']
+          ref=next(iter(tabs.values()))
+          for n,t in tabs.items():
+              print('CROSS',n,'keydelta',list(set(ref)^set(t)),'diffs',json.dumps([{'code':k,'values':{a:[ref[k].get(a),t[k].get(a)] for a in keys if ref[k].get(a)!=t[k].get(a)}} for k in set(ref)&set(t) if any(ref[k].get(a)!=t[k].get(a) for a in keys)],ensure_ascii=True))
+          PY
