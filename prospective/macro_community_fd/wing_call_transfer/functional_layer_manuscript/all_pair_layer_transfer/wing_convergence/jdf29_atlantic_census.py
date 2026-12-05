@@ -26,7 +26,13 @@ def excel(raw,sheet):
     wb=load_workbook(io.BytesIO(raw),read_only=True,data_only=True)
     return [r for r in wb[sheet].values if any(x is not None and str(x).strip() for x in r)]
 def table(raw):
-    t=raw.decode("utf-8-sig")
+    try:
+        t=raw.decode("utf-8-sig")
+        enc="utf-8-sig" if raw.startswith(b"\xef\xbb\xbf") else "utf-8"
+    except UnicodeDecodeError:
+        t=raw.decode("cp1252",errors="strict")
+        enc="cp1252"
+    assert t.encode(enc)==raw
     a=list(csv.reader(io.StringIO(t)))
     if len(a[0])==1 and "," in a[0][0]:
         assert all(len(x)==1 for x in a)
@@ -36,10 +42,14 @@ def table(raw):
 def atlantic():
     base="https://raw.githubusercontent.com/LEEClab/Atlantic_series/136aa78f49e14a4160b40b4456f21b7677c625c4/ATLANTIC_BATS/DATASET/2018_02_d21/"
     pins={"ATLANTIC_BATS_Capture.csv":"ef1af2d4f2a3ead54bdef403c05eca6bd5fdb6b8","ATLANTIC_BATS_Reference.csv":"cee57b2287a1aabe8241f0c671de5ea76bd88524","ATLANTIC_BATS_Study_site.csv":"b16f12a538ba92b8455905ab16a7a72f3f19a528"}
-    rows={}
+    rows={}; encodings={}
     for f,h in pins.items():
         b=get(base+f,10*1024**2)
         assert hashlib.sha1(("blob "+str(len(b))+"\0").encode()+b).hexdigest()==h
+        try:
+            b.decode("utf-8-sig"); encodings[f]="utf-8-sig" if b.startswith(b"\xef\xbb\xbf") else "utf-8"
+        except UnicodeDecodeError:
+            encodings[f]="cp1252 (strict reversible)"
         rows[f]=table(b)[0]
     a,ref,site=[rows[f] for f in pins]
     assert all(k in a[0] for k in ["ID","Strata_sampling","Species","Capture_number","Year_start","Year_finish","Method","Community"])
@@ -76,7 +86,7 @@ def atlantic():
         if not any(x.casefold() not in ("u","","na","n/a","unknown") for x in lab):continue
         upper.append({"site":id,"labels":sorted(lab),"counts":counts([r for r in a if r["ID"]==id]),"references":[{"type":r["Type"],"reference":r["References"]} for r in refs[id]],"site_key_rows":len(sites[id])})
     duplicate=collections.Counter(tuple(r[k] for k in campaign+["Strata_sampling","Species"]) for r in a)
-    return {"source_blobs":pins,"schema":list(a[0]),"reference_columns":list(ref[0]),"site_columns":list(site[0]),"all":counts(a),"campaign_fields":campaign,"campaigns":len(G),"strata":{k:counts(v) for k,v in sorted(S.items())},"campaign_strata_combinations":dict(combos),"multi_strata_campaigns":candidates,"multi_label_site_count":sum(len(v)>1 for v in site_labels.values()),"duplicate_campaign_strata_species_keys":sum(v>1 for v in duplicate.values()),"unmatched_capture_site_ids":sorted(set(site_labels)-set(sites)),"unmatched_capture_reference_ids":sorted(set(site_labels)-set(refs)),"non_U_candidate_sites":upper}
+    return {"source_blobs":pins,"encodings":encodings,"schema":list(a[0]),"reference_columns":list(ref[0]),"site_columns":list(site[0]),"all":counts(a),"campaign_fields":campaign,"campaigns":len(G),"strata":{k:counts(v) for k,v in sorted(S.items())},"campaign_strata_combinations":dict(combos),"multi_strata_campaigns":candidates,"multi_label_site_count":sum(len(v)>1 for v in site_labels.values()),"duplicate_campaign_strata_species_keys":sum(v>1 for v in duplicate.values()),"unmatched_capture_site_ids":sorted(set(site_labels)-set(sites)),"unmatched_capture_reference_ids":sorted(set(site_labels)-set(refs)),"non_U_candidate_sites":upper}
 def panama():
     f="Bat capture data_Panama&Brazil.xlsx"
     data,h=read_archive(29669,{f:"cedbffc32950d7a5473efe02eb7327c64664644613bbdc16be2f9bd1432d4368"},10*1024**2)
@@ -134,8 +144,11 @@ def yoh():
 def guard(fun):
     try:return {"status":"COMPLETE","result":fun()}
     except Exception as e:return {"status":"STOP","error":type(e).__name__+": "+str(e)[:300]}
-with ThreadPoolExecutor(max_workers=3) as pool:
-    a,b,c=pool.map(guard,[atlantic,panama,yoh])
-o={"atlantic":a,"panama_brazil":b,"yoh":c,"ecological_fit":False}
+if __import__("sys").argv[1:]==["--atlantic-only"]:
+    o={"atlantic":guard(atlantic),"ecological_fit":False}
+else:
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        a,b,c=pool.map(guard,[atlantic,panama,yoh])
+    o={"atlantic":a,"panama_brazil":b,"yoh":c,"ecological_fit":False}
 (OUT/"receipt.json").write_text(json.dumps(o,indent=2,ensure_ascii=False,default=str))
 print("JDF29_ATLANTIC_CENSUS_RESULT",json.dumps(o,ensure_ascii=False,default=str),flush=True)
