@@ -1,0 +1,37 @@
+name: JDF29 fixed-budget information design
+on:
+  push:
+    branches: [analysis/joint-digit-frequency-layer-20261205]
+    paths: [.github/workflows/jdf29-monitoring-design.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy matplotlib
+      - name: Recover exact original and sensitivity atlases
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15908734548/zip > map.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15912961398/zip > leverage.zip
+          echo "78896221559adf436113d6ccf9484eaf1e19e4b9c44ffb6b0b46b2ae052b92e4  map.zip" | sha256sum -c -
+          echo "2019f3d05328752985d0bce2f1d7b54744e889c570d23383926d9bc78cf06972  leverage.zip" | sha256sum -c -
+      - name: Compare fixed species budgets
+        run: python prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/wing_convergence/jdf29_monitoring_design.py map.zip leverage.zip jdf29_design
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jdf29-monitoring-design
+          path: jdf29_design/
+          retention-days: 30
