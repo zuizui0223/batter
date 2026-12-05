@@ -1,0 +1,35 @@
+name: JDF29 layer FD scenario
+on:
+  push:
+    branches: ['analysis/joint-digit-frequency-layer-20261205']
+    paths: ['.github/workflows/jdf29-layer-fd-map.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy netCDF4
+      - name: Recover pinned GEDI source
+        run: |
+          gh api repos/zuizui0223/batter/git/blobs/97d0133b82bccb891dcffe4468f83765b949e7d3 --jq .content | base64 -d > map_environment.csv.gz
+          test "$(git hash-object map_environment.csv.gz)" = 97d0133b82bccb891dcffe4468f83765b949e7d3
+          test "$(git hash-object prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/wing_convergence/../bat_layer_sdm.nc)" = c12bda019154a175907be581927563987136111b
+      - name: Fit replay and conditional projection
+        run: python prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/wing_convergence/jdf29_map.py map_environment.csv.gz jdf29_map
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jdf29-layer-fd-map
+          path: jdf29_map/
+          retention-days: 30
