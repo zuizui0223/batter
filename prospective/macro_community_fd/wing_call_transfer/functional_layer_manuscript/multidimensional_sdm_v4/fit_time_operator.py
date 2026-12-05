@@ -27,7 +27,7 @@ bounds={"C":[(-15,15)],"H":[(-12,8)],"W":[(-12,8),(0,4)],
 def pg(m,b,x):
     v=np.log(x/10)
     if m in ("C","L"):
-        h=expit(b[0]+(b[1]*v if m=="L" else 0))
+        h=expit(b[0]+(b[1]*v if m=="L" else np.zeros_like(v)))
         d=h*(1-h)
         return h,np.c_[d,d*v] if m=="L" else d[:,None]
     f=np.exp(b[0]+(b[1]*v if m=="W" else v))
