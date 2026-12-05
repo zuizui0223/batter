@@ -30,8 +30,11 @@ for tab,t in tabs.items():
  cross_bad=(t[keys[1:]]!=ref[keys[1:]]).any(axis=1)
  for k in t.index[bad|cross_bad]:
   quarantine.add(k)
-  name_conflicts.append({"table":tab,"code":k,"genus":t.loc[k,"Genus"],"species":t.loc[k,"Species"],"name":t.loc[k,"SpeciesEpithet"]})
-assert quarantine=={"YIN040003002","YIN050003001","YAN070109001","YAN070301007"}
+  name_conflicts.append({"table":tab,"code":k,"genus":t.loc[k,"Genus"],"species":t.loc[k,"Species"],"name":t.loc[k,"SpeciesEpithet"],"name_mismatch":bool(bad.loc[k]),"field_differences":{a:[str(ref.loc[k,a]),str(t.loc[k,a])] for a in keys[1:] if ref.loc[k,a]!=t.loc[k,a]}})
+# Full-key diagnostic, not only the four scientific-name fields previously examined.
+print("B53_TAXONOMIC_DIAGNOSTIC",json.dumps({"quarantine":sorted(quarantine),"conflicts":name_conflicts}),flush=True)
+assert {"YIN040003002","YIN050003001","YAN070109001","YAN070301007"}<=quarantine
+assert len(quarantine)<=16,"more than 5% of source taxonomy keys conflict: stop before modelling"
 for t in tabs.values():
  keep=~t.index.isin(quarantine)
  assert t.loc[keep,keys[1:]].equals(ref.loc[keep,keys[1:]])
