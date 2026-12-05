@@ -24,7 +24,7 @@ jobs:
         run: |
           gh api repos/zuizui0223/batter/actions/artifacts/15916176578/zip > gap.zip
           echo "4082b14bbfa6829a47a2b933da4861d499d67babec2b1480e344aa85ea4185f1  gap.zip" | sha256sum -c -
-      - name: Original-source recovery and fixed census refresh
+      - name: Original-source recovery and fixed census refresh (correct paired-window path)
         run: python prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/wing_convergence/jdf29_priority_acoustic_recovery.py gap.zip jdf29_priority_recovery
       - uses: actions/upload-artifact@v4
         if: always()
