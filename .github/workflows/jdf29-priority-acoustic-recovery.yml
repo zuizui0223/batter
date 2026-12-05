@@ -1,0 +1,34 @@
+name: JDF29 priority acoustic recovery
+on:
+  push:
+    branches: [analysis/joint-digit-frequency-layer-20261205]
+    paths: [.github/workflows/jdf29-priority-acoustic-recovery.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy openpyxl
+      - name: Recover exact E8 archive
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15916176578/zip > gap.zip
+          echo "4082b14bbfa6829a47a2b933da4861d499d67babec2b1480e344aa85ea4185f1  gap.zip" | sha256sum -c -
+      - name: Original-source recovery and fixed census refresh
+        run: python prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/wing_convergence/jdf29_priority_acoustic_recovery.py gap.zip jdf29_priority_recovery
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jdf29-priority-acoustic-recovery
+          path: jdf29_priority_recovery/
+          retention-days: 30
