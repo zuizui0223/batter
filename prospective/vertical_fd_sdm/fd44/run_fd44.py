@@ -125,8 +125,10 @@ for i,k in enumerate(meta0.cell):
   # Actual pooled joint TV; absolute mapping is a contraction, compare both.
   pp={w:profiles(q,B) for w,q in qs.items()}
   tvs=[float(.5*np.mean(np.sum(abs(pp["M"][h]-pp["R"][h]),1))) for h in [0,1]]
-  req(tvs[1]<=tvs[0]+1e-10,"data processing")
-  if allcov:req(tvs[0]<=jointbound+1e-9,"conditional TV bound")
+  native_tv=float(.5*np.abs(qs["M"]-qs["R"]).sum(-1).mean())
+  # Native height operators differ. Both pooled TVs contract relative to mean native TV, not to one another.
+  req(max(tvs)<=native_tv+1e-10,"native-to-pooled data processing")
+  if allcov:req(native_tv<=jointbound+1e-9,"conditional TV bound")
   if dose==0:
    close(np.array(tvs),np.zeros(2));close(np.array(jointbound),np.array(0.))
   for h,coord in enumerate(coords):
