@@ -1,0 +1,27 @@
+name: FD38D exact official ReForeSt distribution route
+on:
+  push:
+    branches: [analysis/vertical-fd-sdm-20261204]
+    paths: ['.github/workflows/vertical-fd38d-reforest-route.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install requests==2.32.5 beautifulsoup4==4.13.4
+          python -u prospective/vertical_fd_sdm/fd38/reforest_route.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fd38d-reforest-route
+          path: fd38d_out/
+          retention-days: 90
+          if-no-files-found: warn
