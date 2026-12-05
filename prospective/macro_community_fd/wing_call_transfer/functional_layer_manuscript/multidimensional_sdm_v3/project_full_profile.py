@@ -167,6 +167,9 @@ def main():
     audit={"H_old":mx(H[:,oldi],oldH[order]),"q_old":mx(q[oldi],oldq),"canopy_old":mx(can[oldi],oldcanopy),
            "flags_old_equal":bool(np.array_equal(flag[oldi],oldflags)),"old_hull_inside":int(hull[oldi].sum()),
            "q_closure":float(np.nanmax(abs(q.sum(2)-1))),"S_closure":0.,"S_old":0.,"FD_old":0.,"height_old":0.,"FD_identity":0.,"Rao_check":0.}
+    R["audit"]=audit
+    audit["old_flag_mismatch_count"]=int(np.count_nonzero(flag[oldi]!=oldflags))
+    print("MD3D_REPLAY_DIAGNOSTIC",json.dumps(audit),flush=True)
     need(audit["H_old"]<3e-6 and audit["q_old"]<3e-6 and audit["flags_old_equal"] and hull[oldi].all(),"old prediction/flag replay")
     Q=np.nan_to_num(q,nan=0);Q/=np.where(common,Q.sum(2),1)[:,:,None]
     regions=E["regions"][E["region"][ii]]
@@ -255,7 +258,7 @@ def main():
             audit["readback_H"]=max(audit["readback_H"],mx(hh,H[k]))
             audit["readback_S"]=max(audit["readback_S"],mx(ss.sum(2),hh))
     for k,v in audit.items():
-        if k in ("flags_old_equal","old_hull_inside"):continue
+        if k in ("flags_old_equal","old_hull_inside","old_flag_mismatch_count"):continue
         # Height in meters, float32 readback can exceed 1e-6.
         need(v<(1e-5 if k in ("height_old","canopy_old") else 3e-6),"numerical check "+k)
     df=pd.DataFrame({"row":rr[ii],"col":cc[ii],"lat":lat,"lon":lon,"parent_row":pr[ii],"parent_col":pc[ii],"region":regions,
