@@ -116,6 +116,18 @@ def main():
         need(len(bx)==shape[1] and len(by)==shape[0] and mx(bx,px)<.1 and mx(by,py)<.1,"base parent axes")
         canopy=get(nc,"woody_canopy_height")[pr,pc].astype(float)
     need(mx(canopy[oi],oldcanopy)<1e-5 and np.isfinite(canopy[oi]).all(),"old canopy replay")
+    # MD1 used decimal-roundtripped atlas canopy. At a training-range boundary,
+    # a 5e-11 m representation difference can flip all seven marginal flags.
+    # Preserve exact archived canopy for every native cell sharing an old parent;
+    # retain original coarse source value for parents with no historical counterpart.
+    R["canopy_source_old_max_difference_m"]=mx(canopy[oi],oldcanopy)
+    need(R["canopy_source_old_max_difference_m"]<1e-8,"old canopy precision mismatch")
+    for parent in np.unique(inv[oi]):
+        vv=oldcanopy[inv[oi]==parent]
+        need(np.all(vv==vv[0]),"inconsistent old parent canopy")
+        canopy[inv==parent]=vv[0]
+    need(np.array_equal(canopy[oi],oldcanopy),"canonical archived canopy")
+    R["canonical_old_canopy_parents"]=int(len(np.unique(inv[oi])))
     Y=np.column_stack([masks[s][parents[:,0],parents[:,1]] for s in names])
     range_support=Y[inv]&keep_taxa[None,:]
     rich=range_support.sum(1)
