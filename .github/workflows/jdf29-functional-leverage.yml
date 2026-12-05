@@ -1,0 +1,35 @@
+name: JDF29 functional leverage and sensitivity
+on:
+  push:
+    branches: [analysis/joint-digit-frequency-layer-20261205]
+    paths: [.github/workflows/jdf29-functional-leverage.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  leverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy matplotlib
+      - name: Recover exact previously archived map
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15908734548/zip > map.zip
+          echo "78896221559adf436113d6ccf9484eaf1e19e4b9c44ffb6b0b46b2ae052b92e4  map.zip" | sha256sum -c -
+      - name: Fixed share vulnerability computation
+        run: python prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/wing_convergence/jdf29_functional_leverage.py map.zip jdf29_leverage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jdf29-functional-leverage
+          path: jdf29_leverage/
+          retention-days: 30
