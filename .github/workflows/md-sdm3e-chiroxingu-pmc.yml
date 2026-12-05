@@ -1,0 +1,78 @@
+name: MD-SDM3E ChiroXingu public supplement recovery
+on:
+  push:
+    branches: [analysis/md-sdm3-observation-support-20261205]
+    paths: [.github/workflows/md-sdm3e-chiroxingu-pmc.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests openpyxl
+      - name: Recover official NCBI open access supplement, without altering prior support gate
+        run: |
+          mkdir -p chiroxingu
+          python - <<'PY'
+          import requests,xml.etree.ElementTree as ET,io,tarfile,zipfile,hashlib,json,openpyxl
+          from pathlib import Path
+          out=Path("chiroxingu")
+          r={"pmcid":"PMC11150423","doi":"10.1002/ece3.11392","attempts":[],"status":"SOURCE_STOP"}
+          def get(u,maxbytes=100_000_000):
+              with requests.get(u,stream=True,timeout=(12,25)) as q:
+                  q.raise_for_status()
+                  data=bytearray()
+                  for chunk in q.iter_content(1024*1024):
+                      data.extend(chunk)
+                      if len(data)>maxbytes:raise ValueError("size cap")
+                  return bytes(data)
+          def workbook(b,source):
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert z.testzip() is None
+              w=openpyxl.load_workbook(io.BytesIO(b),read_only=True,data_only=True)
+              sheets=[]
+              for s in w:
+                  preview=[]
+                  for row in s.iter_rows(min_row=1,max_row=min(5,s.max_row),values_only=True):
+                      preview.append([str(x)[:180] if isinstance(x,str) else None for x in row[:60]])
+                  sheets.append({"sheet":s.title,"rows":s.max_row,"columns":s.max_column,"text_header_preview":preview})
+              w.close()
+              r.update(status="INSPECTED",source=source,bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),sheets=sheets)
+              (out/"ECE3-14-e11392-s013.xlsx").write_bytes(b)
+          try:
+              raw=get("https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id=PMC11150423",1_000_000)
+              root=ET.fromstring(raw)
+              rec=root.find(".//record")
+              if rec is None:raise ValueError("no OA record")
+              r["oa_record"]=dict(rec.attrib)
+              links=[a.attrib["href"] for a in rec.findall("link") if a.attrib.get("format")=="tgz"]
+              if len(links)!=1:raise ValueError("no unique OA tar package")
+              u=links[0].replace("ftp://","https://",1)
+              b=get(u)
+              r["archive_sha256"]=hashlib.sha256(b).hexdigest()
+              with tarfile.open(fileobj=io.BytesIO(b),mode="r:gz") as t:
+                  files=[m for m in t.getmembers() if m.isfile() and m.name.lower().endswith(".xlsx") and "11392" in m.name.lower()]
+                  if len(files)!=1:raise ValueError("no unique supplement")
+                  if files[0].size>2_000_000:raise ValueError("workbook size")
+                  workbook(t.extractfile(files[0]).read(),u)
+          except Exception as e:r["attempts"].append({"route":"NCBI OA package","stop":str(e)[:500]})
+          if r["status"]!="INSPECTED":
+              u="https://pmc.ncbi.nlm.nih.gov/articles/instance/11150423/bin/ECE3-14-e11392-s013.xlsx"
+              try:workbook(get(u,2_000_000),u)
+              except Exception as e:r["attempts"].append({"route":"PMC supplemental file","stop":str(e)[:500]})
+          (out/"receipt.json").write_text(json.dumps(r,indent=2,ensure_ascii=False)+"\n")
+          print("CHIROXINGU",json.dumps(r,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md3e-chiroxingu-pmc
+          path: chiroxingu/
+          retention-days: 90
+          if-no-files-found: warn
