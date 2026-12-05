@@ -1,0 +1,43 @@
+name: MD-SDM3D full measured profile projection
+on:
+  push:
+    branches: [analysis/md-sdm3-observation-support-20261205]
+    paths: [.github/workflows/md-sdm3d-full-projection.yml, prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v3/project_full_profile.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  project:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy affine rasterio netCDF4 pyproj matplotlib
+      - name: Recover pinned original profiles and existing fitted coefficients
+        run: |
+          mkdir -p md3d_input
+          gh api repos/zuizui0223/batter/actions/artifacts/15686265288/zip > md3d_input/v95b.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15572586141/zip > md3d_input/v83.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15917376579/zip > md3d_input/md1.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15920803303/zip > md3d_input/md2.zip
+          curl --fail --location --max-time 180 --max-filesize 130000000 --output md3d_input/phylacine.zip https://github.com/MegaPast2Future/PHYLACINE_1.2/releases/download/v1.2.1/PHYLACINE_1.2.1.zip
+          echo "6f37526e6b5871d1a24fac5aa868835735359af902e1f555d1d7dfd1c8075e01  md3d_input/phylacine.zip" | sha256sum -c -
+      - name: Project fixed models on exact expanded native support
+        run: |
+          python -m py_compile prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v3/project_full_profile.py
+          python -u prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v3/project_full_profile.py md3d_input md3d_result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md-sdm3d-full-profile-cube
+          path: md3d_result/
+          retention-days: 90
+          if-no-files-found: warn
