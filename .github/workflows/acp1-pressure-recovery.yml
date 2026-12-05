@@ -1,0 +1,41 @@
+name: ACP1 pressure recovery and reference data
+on:
+  push:
+    branches:
+      - analysis/acoustic-propagation-preregister-20261205
+    paths:
+      - '.github/workflows/acp1-pressure-recovery.yml'
+      - 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/pair_rank/vegetation/directional_separation/acoustic_propagation/recover_weather.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diagnose pressure and retrieve ERA5 sensitivity
+        run: python 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/pair_rank/vegetation/directional_separation/acoustic_propagation/recover_weather.py' --out weather_recovery
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acp1-weather-recovery
+          path: weather_recovery/
+          retention-days: 30
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Retrieve author-published reference matrix
+        run: |
+          mkdir -p reference
+          curl -fL --retry 2 --max-time 120 'https://zenodo.org/records/5017693/files/Goerlitz_2018_ECOL_EVOL_Fig_02_atmospheric_attenuation.mat?download=1' -o reference/Goerlitz_2018_ECOL_EVOL_Fig_02_atmospheric_attenuation.mat
+          echo 'c3bfe9dea6ea83c3cbaa502f0297dd38  reference/Goerlitz_2018_ECOL_EVOL_Fig_02_atmospheric_attenuation.mat' | md5sum -c -
+          sha256sum reference/*
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acp1-goerlitz-reference
+          path: reference/
+          retention-days: 30
