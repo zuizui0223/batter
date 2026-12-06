@@ -1,0 +1,97 @@
+name: B58U independent isotope context and direct height source audit
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58u-context.yml','prospective/macro_layered_sdm/stage_b58u_isotope_context.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  isotope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5
+      - name: Recover immutable original workbook
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b58u
+          gh api repos/zuizui0223/batter/actions/artifacts/15976440619/zip > recovered/b58t.zip
+      - run: python prospective/macro_layered_sdm/stage_b58u_isotope_context.py recovered b58u
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b58u-isotope-context
+          path: b58u/
+          retention-days: 30
+          if-no-files-found: warn
+  height_source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 openpyxl==3.1.5 requests==2.32.5
+      - name: Inspect exact published archives for actual flower or feeding height fields
+        run: |
+          mkdir b58u_height_source
+          python - <<'PY'
+          import io,json,zipfile,hashlib,re
+          from pathlib import Path
+          import requests,openpyxl,pandas as pd
+          out=Path("b58u_height_source")
+          sources=[(7814619,"ugomd/spatiotemporal-bats-flowers-v.1.0.zip",97673,"65c833f162b9339d2aa61bbe24ac39b0"),(7567633,"ugomd/bat_pollination_network_cerrado-v1.1.zip",475646,"dc8b2158870962b516dc2a23b8dec772")]
+          receipt={}
+          for rid,name,size,pin in sources:
+              try:
+                  a=requests.get("https://zenodo.org/api/records/"+str(rid),timeout=30);a.raise_for_status()
+                  f=[f for f in a.json()["files"] if f["key"]==name];assert len(f)==1
+                  assert f[0]["size"]==size and f[0]["checksum"]=="md5:"+pin
+                  url=f[0]["links"]["self"]
+                  q=requests.get(url,timeout=60);q.raise_for_status();b=q.content
+                  assert len(b)==size and hashlib.md5(b).hexdigest()==pin
+                  record={"status":"PASS","source_sha256":hashlib.sha256(b).hexdigest(),"tables":[],"height_candidate_fields":[]}
+                  (out/(str(rid)+"_source.zip")).write_bytes(b)
+                  with zipfile.ZipFile(io.BytesIO(b)) as z:
+                      assert z.testzip() is None
+                      for n in z.namelist():
+                          if n.endswith("/"):continue
+                          if n.lower().endswith(".xlsx"):
+                              w=openpyxl.load_workbook(io.BytesIO(z.read(n)),read_only=True,data_only=True)
+                              for s in w:
+                                  rows=[list(x) for x in s.iter_rows(min_row=1,max_row=min(8,s.max_row or 8),values_only=True)]
+                                  record["tables"].append({"path":n,"sheet":s.title,"rows":s.max_row,"cols":s.max_column,"first_rows":rows[:3]})
+                                  for i,row in enumerate(rows):
+                                      for cell in row:
+                                          if isinstance(cell,str) and re.search(r"height|altura|vertical|pedicel|peduncle|flower.position",cell,re.I):
+                                              record["height_candidate_fields"].append({"file":n,"sheet":s.title,"row":i+1,"field":cell})
+                          elif n.lower().endswith((".csv",".txt",".tsv")):
+                              t=z.read(n).decode("utf-8",errors="replace").splitlines()
+                              record["tables"].append({"path":n,"lines":len(t),"header":t[0] if t else ""})
+                              for line in t[:8]:
+                                  if re.search(r"height|altura|vertical|pedicel|peduncle|flower.position",line,re.I):
+                                      record["height_candidate_fields"].append({"file":n,"field":line[:300]})
+                          elif n.lower().endswith("readme.md"):
+                              record["readme"]=z.read(n).decode("utf-8",errors="replace")
+                  receipt[str(rid)]=record
+              except Exception as e:receipt[str(rid)]={"status":"SOURCE_STOP","error":type(e).__name__+": "+str(e)[:200]}
+              (out/"source_receipt.json").write_text(json.dumps(receipt,indent=2,default=str))
+              r=receipt[str(rid)]
+              print("B58U_HEIGHT",rid,json.dumps({k:v for k,v in r.items() if k not in ["tables","readme"]},default=str),flush=True)
+              print("B58U_TABLES",rid,json.dumps([{"path":t["path"],"sheet":t.get("sheet"),"header":t.get("first_rows",[t.get("header")])[0]} for t in r.get("tables",[])],default=str),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b58u-height-source-audit
+          path: b58u_height_source/
+          retention-days: 30
+          if-no-files-found: error
