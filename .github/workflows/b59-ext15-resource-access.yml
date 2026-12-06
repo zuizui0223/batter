@@ -1,0 +1,28 @@
+name: EXT15 direct resource by openness association
+on:
+  push:
+    branches: [prospective/dual-role-foliage-external-20261206]
+    paths: ['.github/workflows/b59-ext15-resource-access.yml']
+permissions:
+  contents: read
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip -q install numpy==2.2.6 pandas==2.2.3
+      - run: python prospective/macro_layered_sdm/stage_b59_ext15_resource_access.py ext15
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ext15-resource-access
+          path: ext15/
+          retention-days: 30
+          if-no-files-found: warn
