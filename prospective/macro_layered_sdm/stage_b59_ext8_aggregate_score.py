@@ -98,8 +98,8 @@ def audit():
                             if eq is not None:cmp(eq,v["equal_subcell"],"subcell replay")
                             # Separate scalar arithmetic and direct independent integral for selected rows.
                             for j in np.linspace(0,n-1,min(n,8),dtype=int):
-                                q,valid,_=e.relative(P[j],height[j]);edges=np.arange(17)*5;cum=np.r_[0,np.cumsum(5*P[j])]
-                                a=np.diff(np.interp(np.linspace(0,height[j],6),edges,cum));err=max(err,float(np.max(abs(q[0]-a/a.sum()))));req(valid[0] and err<=1e-9,"independent integral")
+                                qrel,valid,_=e.relative(P[j],height[j]);edges=np.arange(17)*5;cum=np.r_[0,np.cumsum(5*P[j])]
+                                a=np.diff(np.interp(np.linspace(0,height[j],6),edges,cum));err=max(err,float(np.max(abs(qrel[0]-a/a.sum()))));req(valid[0] and err<=1e-9,"independent integral")
                             row.update({k:float(m[k]) for k in m if k!="cover_quantiles"})
                             row["raw_sha256"]=v["raw_sha256"]
                             if eq:row.update({"eq_"+k:float(eq[k]) for k in KEYS})
