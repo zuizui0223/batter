@@ -94,9 +94,21 @@ jobs:
               b=get("https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12696349/supplementaryFiles",30000000)
               with zipfile.ZipFile(io.BytesIO(b)) as z:
                   assert z.testzip() is None
-                  n=[x for x in z.namelist() if x.endswith("ele70274-sup-0003-DatasetS2.xlsx")]
-                  assert len(n)==1, z.namelist()
-                  raw=z.read(n[0])
+                  # Europe PMC normalizes publisher attachment filenames. Identify
+                  # Dataset S2 by its actual documented schema, not a guessed filename.
+                  found=[]
+                  for n in z.namelist():
+                      if not n.lower().endswith(".xlsx"):continue
+                      bb=z.read(n)
+                      ww=openpyxl.load_workbook(io.BytesIO(bb),read_only=True,data_only=True)
+                      for ss in ww:
+                          for row in ss.iter_rows(min_row=1,max_row=10,values_only=True):
+                              if "WCVP_plant_species_name" in row and "Mean_Fruit_width" in row and "Mean_Seed_width" in row:
+                                  found.append((n,bb));break
+                      ww.close()
+                  assert len(found)==1, [x[0] for x in found]
+                  member_name,raw=found[0]
+                  print("B58O_SUPPLEMENT_MEMBER",member_name,flush=True)
               (out/"Guerra2025_DatasetS2.xlsx").write_bytes(raw)
               w=openpyxl.load_workbook(io.BytesIO(raw),read_only=True,data_only=True)
               schema={s.title:{"rows":s.max_row,"cols":s.max_column,"first_rows":[list(r) for r in s.iter_rows(min_row=1,max_row=5,values_only=True)]} for s in w}
