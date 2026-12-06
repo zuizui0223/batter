@@ -1,0 +1,36 @@
+name: B64A independent trait support audit
+on:
+  push:
+    branches: [analysis/old-world-resource-geography-20261206]
+    paths: ['.github/workflows/macro-layered-b64a-support-audit.yml','prospective/macro_layered_sdm/stage_b64a_support_audit.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  support_audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15985682256/zip > recovered/b63b_verified_remote.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15972673685/zip > recovered/b58p_expanded_support.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15973510988/zip > recovered/b58o_sources.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970516029/zip > recovered/b58f.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970310725/zip > recovered/neobat.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978095178/zip > recovered/b59b.zip
+          python prospective/macro_layered_sdm/stage_b64a_support_audit.py recovered b64a_support
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b64a-independent-trait-support-audit
+          path: b64a_support/
+          retention-days: 30
+          if-no-files-found: warn
