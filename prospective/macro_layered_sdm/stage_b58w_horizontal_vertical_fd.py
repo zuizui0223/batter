@@ -133,7 +133,10 @@ def weights(d,equal=False):
     close("weights",np.array([w.sum()]),np.array([1.]))
     return w
 def rho(a,b,w):
-    x=rankdata(np.asarray(a,float));y=rankdata(np.asarray(b,float));x=x-w@x;y=y-w@y
+    # Suppress rank correlations of purely floating-point cancellation residuals.
+    a,b=np.asarray(a,float),np.asarray(b,float)
+    if np.ptp(a)<=1e-12 or np.ptp(b)<=1e-12:return None
+    x=rankdata(a);y=rankdata(b);x=x-w@x;y=y-w@y
     den=np.sqrt((w@(x*x))*(w@(y*y)))
     return float(w@(x*y)/den) if den>1e-12 else None
 def top(v,ids):
