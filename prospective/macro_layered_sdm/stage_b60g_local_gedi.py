@@ -1,7 +1,7 @@
 """B60G: official authenticated 1-km local GEDI source gate; range-only, no ecological score."""
-import io,json,os,re,sys
+import io,json,os,re,sys,traceback
 from pathlib import Path
-import numpy as np,pandas as pd,requests,tifffile,zarr,earthaccess
+import numpy as np,pandas as pd,requests,tifffile,earthaccess
 from pyproj import Transformer
 from urllib.parse import urlparse
 from xml.etree import ElementTree as ET
@@ -99,12 +99,36 @@ try:
                 c0=int(np.floor((xmin-x0)/1000));c1=int(np.ceil((xmax-x0)/1000));r0=int(np.floor((y0-ymax)/1000));r1=int(np.ceil((y0-ymin)/1000))
                 req(0<=r0<r1<=11553 and 0<=c0<c1<=34545,"window")
                 g=[r0,r1,c0,c1,x0,y0];req(grid is None or grid==g,"common native grid");grid=g
-                store=series.aszarr()
-                try:
-                    arr=zarr.open(store,mode="r")
-                    req(series.axes in ["YXS","SYX"],"unexpected axes")
-                    v=np.stack([np.asarray(arr[r0:r1,c0:c1,band[k]]) if series.axes=="YXS" else np.asarray(arr[band[k],r0:r1,c0:c1]) for k in ["mean","count"]])
-                finally:store.close()
+                # Direct tiled GeoTIFF decoding; avoids the aszarr compatibility layer.
+                req(series.axes=="YXS" and page.is_tiled and int(page.planarconfig)==1 and page.imagedepth==1,"contiguous tiled YXS")
+                th,tw=int(page.tilelength),int(page.tilewidth)
+                nx=(page.imagewidth+tw-1)//tw;ny=(page.imagelength+th-1)//th
+                offsets=page.dataoffsets;counts=page.databytecounts
+                req(len(offsets)==len(counts)==nx*ny,"tile census")
+                rec.update(tile_shape=[th,tw],tiles_total=len(offsets),compression=str(page.compression),tile_decoder="tifffile page.decode")
+                v=np.full((2,r1-r0,c1-c0),np.nan,dtype=np.float32)
+                filled=np.zeros((r1-r0,c1-c0),bool);tiles=[]
+                for iy in range(r0//th,(r1-1)//th+1):
+                    for ix in range(c0//tw,(c1-1)//tw+1):
+                        j=iy*nx+ix;off=int(offsets[j]);n=int(counts[j])
+                        req(off>0 and n>0 and off+n<=reader.size,"stored nonempty tile")
+                        reader.seek(off);buf=reader.read(n);req(len(buf)==n,"tile byte count")
+                        data,position,decoded_shape=page.decode(buf,j,jpegtables=page.jpegtables)
+                        req(data is not None,"tile decode")
+                        req(tuple(position)==(0,0,iy*th,ix*tw,0),"decoded tile position")
+                        req(data.ndim==4 and data.shape[0]==1 and data.shape[-1]==8,"decoded tile dimensions")
+                        tile=data[0]
+                        ya,yb=max(r0,iy*th),min(r1,(iy+1)*th)
+                        xa,xb=max(c0,ix*tw),min(c1,(ix+1)*tw)
+                        req(yb-iy*th<=tile.shape[0] and xb-ix*tw<=tile.shape[1],"tile extent")
+                        crop=tile[ya-iy*th:yb-iy*th,xa-ix*tw:xb-ix*tw,:]
+                        dst=(slice(ya-r0,yb-r0),slice(xa-c0,xb-c0))
+                        req(not filled[dst].any(),"no duplicate pixels")
+                        v[:,dst[0],dst[1]]=np.moveaxis(crop[:,:,[band["mean"],band["count"]]],-1,0)
+                        filled[dst]=True
+                        tiles.append({"index":j,"stored_bytes":n,"crop_pixels":int((yb-ya)*(xb-xa))})
+                req(filled.all(),"window tiling coverage")
+                rec["decoded_tiles"]=tiles
                 req(v.shape==(2,r1-r0,c1-c0),"window result")
                 mean,count=v.astype(float);valid=np.isfinite(mean)&(mean>=0)&np.isfinite(count)&(count>=10)&(abs(count-np.rint(count))<1e-5)
                 rr,cc=np.indices(mean.shape);xx=x0+(cc+c0+.5)*1000;yy=y0-(rr+r0+.5)*1000
@@ -114,7 +138,7 @@ try:
                 rec.update(status="WINDOW_READY",window=g,window_cells=len(tab),valid_ge10=int(valid.sum()),count_positive=int((count>0).sum()),mean_range=[float(mean[valid].min()),float(mean[valid].max())] if valid.any() else None)
         except Exception as err:
             # Do not expose signed URLs, cookie values, or auth error body.
-            rec.update(status="SOURCE_STOP",error_type=type(err).__name__,reason=str(err)[:180] if isinstance(err,ValueError) and "http" not in str(err).lower() else ("range request or parser stop" if reader is None else "remote range/format stop"))
+            rec.update(status="SOURCE_STOP",error_type=type(err).__name__,traceback_frames=[{"function":f.name,"line":f.lineno,"file":Path(f.filename).name} for f in traceback.extract_tb(err.__traceback__)[-5:]],reason=str(err)[:180] if isinstance(err,ValueError) and "http" not in str(err).lower() else ("range request or parser stop" if reader is None else "remote range/format stop"))
         finally:
             if reader is not None:rec.update(range_bytes=reader.bytes,range_calls=reader.calls,last_http=reader.http)
         if rec["status"]!="WINDOW_READY":break
