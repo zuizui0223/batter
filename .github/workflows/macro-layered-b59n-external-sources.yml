@@ -1,0 +1,71 @@
+name: B59N independent paired resource source census
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59n-external-sources.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pandas==2.2.3 openpyxl==3.1.5
+      - name: Recover public paired studies and inspect schemas
+        run: |
+          mkdir b59n
+          python - <<'PY'
+          import io,json,zipfile,hashlib
+          from pathlib import Path
+          import requests,pandas as pd,openpyxl
+          o=Path("b59n");res={}
+          def get(url,cap=20000000):
+              with requests.get(url,stream=True,timeout=(12,25)) as r:
+                  r.raise_for_status();b=bytearray()
+                  for c in r.iter_content(65536):
+                      b.extend(c)
+                      if len(b)>cap:raise ValueError("byte cap")
+                  return bytes(b)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def schema(n,b):
+              if n.lower().endswith(".csv"):
+                  d=pd.read_csv(io.BytesIO(b),encoding="utf-8-sig",dtype=str,keep_default_na=False)
+                  return {"rows":len(d),"columns":list(d),"first_rows":d.head(2).to_dict("records")}
+              if n.lower().endswith(".xlsx"):
+                  w=openpyxl.load_workbook(io.BytesIO(b),read_only=True,data_only=True)
+                  return {s.title:{"rows":s.max_row,"cols":s.max_column,"first_rows":[list(x)[:50] for x in s.iter_rows(min_row=1,max_row=3,values_only=True)]} for s in w}
+              if n.lower().endswith(".zip"):
+                  with zipfile.ZipFile(io.BytesIO(b)) as z:
+                      assert z.testzip() is None
+                      return {"members":[{"name":f.filename,"size":f.file_size} for f in z.infolist()],"tables":{f.filename:schema(f.filename,z.read(f)) for f in z.infolist() if f.filename.lower().endswith((".csv",".xlsx")) and f.file_size<10000000 and not f.filename.startswith("__MACOSX")}}
+              if n.lower().endswith((".txt",".r",".rmd",".md")):return {"preview":b[:6000].decode("utf-8",errors="replace")}
+              return {}
+          for tag,id in [("urban",19287614),("LED",24311368)]:
+              try:
+                  a=json.loads(get("https://api.figshare.com/v2/articles/"+str(id),2000000));assert a["id"]==id
+                  (o/(tag+"_metadata.json")).write_text(json.dumps(a,indent=2))
+                  v={"doi":a.get("doi"),"title":a.get("title"),"version":a.get("version"),"files":[]}
+                  for f in a["files"]:
+                      r={"name":f["name"],"id":f["id"],"size":f["size"]}
+                      if f["size"]<=20000000 and f["name"].lower().endswith((".csv",".xlsx",".zip",".txt",".md",".r",".rmd")):
+                          try:
+                              b=get(f.get("downloadUrl") or f.get("download_url") or ("https://figshare.com/ndownloader/files/"+str(f["id"])))
+                              assert len(b)==f["size"] and hashlib.md5(b).hexdigest()==(f.get("computed_md5") or f.get("supplied_md5"))
+                              p=o/(tag+"_"+str(f["id"])+"_"+Path(f["name"]).name);p.write_bytes(b)
+                              r.update(status="PASS",sha256=sha(b),local_name=p.name,schema=schema(f["name"],b))
+                          except Exception as e:r.update(status="SOURCE_STOP",reason=type(e).__name__+": "+str(e)[:200])
+                      v["files"].append(r)
+                  res[tag]=v
+              except Exception as e:res[tag]={"status":"SOURCE_STOP","reason":type(e).__name__+": "+str(e)[:200]}
+              print("B59N_SOURCE",tag,json.dumps(res[tag],default=str)[:30000],flush=True)
+              (o/"receipt.json").write_text(json.dumps(res,indent=2,default=str))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b59n-independent-paired-sources
+          path: b59n/
+          retention-days: 30
+          if-no-files-found: error
