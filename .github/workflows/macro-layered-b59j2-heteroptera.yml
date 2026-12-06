@@ -1,0 +1,70 @@
+name: B59J2 aquatic catalogue taxonomic sensitivity
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59j2-heteroptera.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sensitivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - name: Recover exact inputs and replay only source rank sensitivity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b59j2
+          gh api repos/zuizui0223/batter/actions/artifacts/15979693105/zip > recovered/b59i.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978629043/zip > recovered/b59e.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15979437378/zip > recovered/b59f.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15979763698/zip > recovered/b59j.zip
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p=Path("prospective/macro_layered_sdm/stage_b59j_aquatic_prey_catalogue.py")
+          b=p.read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()=="7edd3f7f8ec0961bd4b338da86d8f774edd0a171"
+          s=b.decode()
+          old='D["order"]=D.Group.map(lambda x:oi.get(norm(x),""))'
+          assert s.count(old)==1
+          s=s.replace(old,'D["order"]=D.Group.map(lambda x:"Hemiptera" if norm(x)=="heteroptera" else oi.get(norm(x),""))')
+          Path("replay.py").write_text(s)
+          PY
+          python replay.py recovered b59j2
+      - name: Audit fixed roster and compare stored primary results
+        run: |
+          python - <<'PY'
+          import json,zipfile,io,hashlib
+          from pathlib import Path
+          import pandas as pd
+          b=Path("recovered/b59j.zip").read_bytes()
+          assert hashlib.sha256(b).hexdigest()=="204969ff1e7281b13615116cd49c9c27bfcacc016204b505763a01fcc05f7a2b"
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+              assert z.testzip() is None
+              def read(n):
+                  h=[x for x in z.namelist() if x.endswith(n)];assert len(h)==1;return z.read(h[0])
+              a=json.loads(read("result.json"))
+              old=pd.read_csv(io.BytesIO(read("held_predictions.csv")))
+          c=json.loads(Path("b59j2/result.json").read_text());new=pd.read_csv("b59j2/held_predictions.csv")
+          out={}
+          for k in ["catalogue_share_consensus_3_unit","catalogue_share_consensus_3_region","family_share_consensus_3_unit","family_share_consensus_3_region"]:
+              x=old[old.arm==k];y=new[new.arm==k];cols=["bat","unit","region"]
+              assert set(map(tuple,x[cols].to_numpy()))==set(map(tuple,y[cols].to_numpy()))
+              out[k]={"strict":a["arms"][k],"harmonized":c["arms"][k]}
+          r={"strict_source":a["source"],"harmonized_source":c["source"],"comparison":out}
+          Path("b59j2/sensitivity_comparison.json").write_text(json.dumps(r,indent=2,allow_nan=False))
+          print("B59J2_COMPARE",json.dumps(out),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b59j2-heteroptera-sensitivity
+          path: b59j2/
+          retention-days: 30
+          if-no-files-found: error
