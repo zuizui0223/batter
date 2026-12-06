@@ -1,0 +1,43 @@
+name: B58Y congeneric wing and ecological disparity
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths:
+      - '.github/workflows/macro-layered-b58y-congeneric-matching.yml'
+      - 'prospective/macro_layered_sdm/stage_b58y_congeneric_functional_matching.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  matching:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3
+      - name: Recover immutable inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b58y
+          gh api repos/zuizui0223/batter/actions/artifacts/15977169590/zip > recovered/b58x.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/range.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911971675/zip > recovered/b57.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911455028/zip > recovered/b55.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15907937969/zip > recovered/afro_artifact.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15968568878/zip > recovered/combine.zip
+      - run: python prospective/macro_layered_sdm/stage_b58y_congeneric_functional_matching.py recovered b58y
+      - run: cp prospective/macro_layered_sdm/STAGE_B58Y_CONGENERIC_FUNCTIONAL_MATCHING_PROTOCOL.md b58y/PROTOCOL.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b58y-congeneric-functional-matching
+          path: b58y/
+          retention-days: 30
+          if-no-files-found: warn
