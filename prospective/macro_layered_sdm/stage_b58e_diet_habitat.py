@@ -163,7 +163,7 @@ def afro():
         # Shuffle whole ordinal habitat vectors within family × exact trophic profile; derive openness.
         # Openness is a linear contrast; shuffling full-vector preserves that contrast exactly.
         coef=np.column_stack([-sp,np.zeros_like(sp),sp]);vv,ii=permutation(H,group,coef,[b.SEED,4,55],np.sum(sp*open0,axis=0))
-        nn=null_summary(vv[:,0:1]-np.sum(sp*ref,axis=0),obs)
+        nn=null_summary(vv.sum(1)[:,None]-np.sum(sp*ref,axis=0),obs)
         result[arm]={**support,"status":"PASS","active_taxa":int(active.sum()),"weighted_coverage":float(w@cover),"diet_scores":diets,
             "openness_parts":["total","family","trophic_within_family","species_within_family_trophic"],
             "openness":q0out,"null":{**nn,"exchangeability":ii}}
