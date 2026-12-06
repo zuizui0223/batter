@@ -1,0 +1,91 @@
+name: B59A additional behavioral source census
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59a-behavior-source.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pandas==2.2.3 openpyxl==3.1.5
+      - name: Inspect immutable published source versions
+        run: |
+          mkdir b59a
+          python - <<'PY'
+          import hashlib,io,json,zipfile,re
+          from pathlib import Path
+          import requests,pandas as pd,openpyxl
+          o=Path("b59a");result={}
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def get(url,limit):
+              with requests.get(url,stream=True,timeout=(12,45)) as r:
+                  r.raise_for_status();b=bytearray()
+                  for c in r.iter_content(65536):
+                      b.extend(c)
+                      if len(b)>limit:raise ValueError("byte limit")
+                  return bytes(b)
+          def inspect(n,b):
+              if n.lower().endswith(".csv"):
+                  for enc in ["utf-8-sig","cp1252"]:
+                      try:
+                          d=pd.read_csv(io.BytesIO(b),encoding=enc,sep=None,engine="python",nrows=5);break
+                      except UnicodeDecodeError:continue
+                  return {"columns":list(d.columns),"sample":d.fillna("").to_dict("records")}
+              if n.lower().endswith(".xlsx"):
+                  w=openpyxl.load_workbook(io.BytesIO(b),read_only=True,data_only=True)
+                  return {"sheets":[{"name":s.title,"rows":s.max_row,"columns":s.max_column,"first_rows":[list(x) for x in s.iter_rows(min_row=1,max_row=3,values_only=True)]} for s in w]}
+              if n.lower().endswith(".zip"):
+                  with zipfile.ZipFile(io.BytesIO(b)) as z:
+                      assert z.testzip() is None
+                      d={"members":[{"name":x.filename,"size":x.file_size} for x in z.infolist()]}
+                      d["table_headers"]={x.filename:inspect(x.filename,z.read(x)) for x in z.infolist() if x.filename.lower().endswith((".csv",".xlsx")) and x.file_size<20000000 and re.search("taxon|trait.*desc|foraging|diet|guild|metadata",x.filename,re.I)}
+                      return d
+              return {}
+          def run(tag,fn):
+              try:result[tag]=fn()
+              except Exception as e:result[tag]={"status":"SOURCE_STOP","reason":type(e).__name__+": "+str(e)[:200]}
+              (o/"source_receipt.json").write_text(json.dumps(result,indent=2,default=str))
+              print("B59A_SOURCE",tag,json.dumps(result[tag],default=str)[:28000],flush=True)
+          def euro():
+              a=json.loads(get("https://api.figshare.com/v2/articles/21777161/versions/2",2000000))
+              assert a["id"]==21777161 and a["version"]==2
+              (o/"euro_metadata.json").write_text(json.dumps(a,indent=2))
+              f=[]
+              for x in a["files"]:
+                  item={k:x.get(k) for k in ["id","name","size","computed_md5","supplied_md5","downloadUrl"]}
+                  if x["size"]<=50000000 and x["name"].lower().endswith((".zip",".xlsx",".csv")):
+                      b=get(x["downloadUrl"],50000000);assert len(b)==x["size"]
+                      md=x.get("computed_md5") or x.get("supplied_md5")
+                      if md:assert hashlib.md5(b).hexdigest()==md
+                      (o/("euro_"+str(x["id"])+"_"+Path(x["name"]).name)).write_bytes(b)
+                      item.update(status="PASS",sha256=sha(b),schema=inspect(x["name"],b))
+                  f.append(item)
+              return {"status":"CATALOGUE","doi":a["doi"],"title":a["title"],"license":a.get("license"),"files":f}
+          def dryad(doi):
+              a=json.loads(get("https://datadryad.org/api/v2/datasets/doi:"+doi,2000000))
+              (o/("dryad_"+doi.split(".")[-1]+".json")).write_text(json.dumps(a,indent=2))
+              return {"status":"CATALOGUE","doi":doi,"title":a.get("title"),"links":a.get("_links"),"version":a.get("versionNumber")}
+          def jung():
+              b=get("https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6125892/supplementaryFiles",15000000)
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert z.testzip() is None
+                  return {"status":"CATALOGUE","members":z.namelist(),"sha256":sha(b)}
+          run("EuroBaTrait_v2",euro)
+          run("Myotis_ecomorph",lambda:dryad("10.5061/dryad.17vp4f3"))
+          run("Jung2018_supplement",jung)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59a-behavior-source-census
+          path: b59a/
+          retention-days: 30
+          if-no-files-found: error
