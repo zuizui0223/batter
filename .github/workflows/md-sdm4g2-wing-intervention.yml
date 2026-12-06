@@ -1,0 +1,62 @@
+name: MD-SDM4G2 wing geometry intervention
+on:
+  push:
+    branches: [analysis/md-sdm4-observation-operator-20261205]
+    paths: [.github/workflows/md-sdm4g2-wing-intervention.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: |
+          mkdir -p md4g2
+          python - <<'PY'
+          import requests,hashlib,json,zipfile,io
+          from pathlib import Path
+          root=Path("md4g2");r={"status":"SOURCE_STOP","records":[]}
+          def get(u,limit):
+              with requests.get(u,stream=True,timeout=(10,25)) as q:
+                  q.raise_for_status();b=bytearray()
+                  for c in q.iter_content(65536):
+                      b.extend(c)
+                      if len(b)>limit:raise ValueError("size cap")
+                  return bytes(b)
+          for aid in [19596787,20067173]:
+              a={"id":aid,"files":[],"stops":[]};r["records"].append(a)
+              try:
+                  m=json.loads(get(f"https://api.figshare.com/v2/articles/{aid}/versions/1",2000000))
+                  a.update(title=m["title"],doi=m.get("doi"),license=m.get("license"),description=m.get("description"),inventory=[{"name":f["name"],"size":f["size"],"md5":f.get("computed_md5")} for f in m["files"]])
+                  for f in m["files"]:
+                      try:
+                          assert 0<f["size"]<=30000000
+                          b=get(f["downloadUrl"],30000000)
+                          assert len(b)==f["size"]
+                          for k in ["computed_md5","supplied_md5"]:
+                              if f.get(k):assert hashlib.md5(b).hexdigest()==f[k]
+                          dst=root/str(aid);dst.mkdir(exist_ok=True)
+                          name=Path(f["name"]).name
+                          (dst/name).write_bytes(b)
+                          entry={"name":name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+                          if zipfile.is_zipfile(io.BytesIO(b)):
+                              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                                  assert z.testzip() is None
+                                  entry["members"]=[{"name":x.filename,"size":x.file_size} for x in z.infolist()]
+                          a["files"].append(entry)
+                      except Exception as e:a["stops"].append({"name":f["name"],"error":str(e)[:300]})
+              except Exception as e:a["stops"].append({"error":str(e)[:300]})
+          if any(a["files"] for a in r["records"]):r["status"]="SOURCE_FILES_OBTAINED_SCHEMA_PENDING"
+          (root/"receipt.json").write_text(json.dumps(r,indent=2)+"\n");print(json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4g2-wing-intervention-source
+          path: md4g2/
+          retention-days: 90
