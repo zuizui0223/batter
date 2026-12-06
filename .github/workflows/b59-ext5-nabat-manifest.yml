@@ -16,6 +16,8 @@ jobs:
           python -m pip -q install requests duckdb==1.4.3
           python - <<'PY'
           import requests,hashlib,json,os,duckdb
+          from urllib.parse import urlparse
+          import re
           from pathlib import Path
           out={}
           base="https://www.sciencebase.gov/catalog/item/6ace802b1ba49b69a5819e47?format=json"
@@ -31,20 +33,27 @@ jobs:
                   filename=f"nabat-acoustic-data-{name}-20260925.parquet"
                   f=next(x for x in a["files"] if x["name"]==filename)
                   assert f["size"]==size,(filename,f["size"])
-                  u=f.get("url") or f.get("downloadUri")
+                  u=f.get("downloadUri") or f.get("url")
+                  meta={"official_link":"downloadUri" if f.get("downloadUri") else "url","same_link":f.get("downloadUri")==f.get("url")}
                   p=root/(name+".parquet");h=hashlib.sha256();n=0
                   try:
                       with s.get(u,stream=True,timeout=(15,80)) as res:
+                          meta.update(response_status=res.status_code,content_type=res.headers.get("Content-Type"),content_length=res.headers.get("Content-Length"),effective_host=urlparse(res.url).hostname)
                           res.raise_for_status()
                           with p.open("wb") as w:
                               for b in res.iter_content(1048576):
+                                  if n==0 and b[:4]!=b"PAR1":
+                                      title=re.search(rb"<title[^>]*>(.*?)</title>",b,re.I|re.S)
+                                      meta["response_title"]=title.group(1).decode("utf-8","replace")[:150] if title else None
+                                      n+=len(b)
+                                      raise ValueError("response is not Parquet")
                                   n+=len(b)
                                   if n>size:raise ValueError("unexpected byte count")
                                   h.update(b);w.write(b)
-                      assert n==size
-                      out["files"][name]={"bytes":n,"sha256":h.hexdigest(),"status":"ACQUIRED"}
+                      if n!=size:raise ValueError(f"expected {size} bytes; got {n}")
+                      out["files"][name]={**meta,"bytes":n,"sha256":h.hexdigest(),"status":"ACQUIRED"}
                   except Exception as e:
-                      out["files"][name]={"status":"STOP","error":str(e),"received_bytes":n}
+                      out["files"][name]={**meta,"status":"STOP","error":type(e).__name__+": "+str(e),"received_bytes":n}
                       save();raise
                   save()
               c=duckdb.connect("census.duckdb")
