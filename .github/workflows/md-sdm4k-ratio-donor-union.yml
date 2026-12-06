@@ -1,0 +1,34 @@
+name: MD-SDM4K ratio donor union
+on:
+  push:
+    branches: [analysis/md-sdm4-observation-operator-20261205]
+    paths: [.github/workflows/md-sdm4k-ratio-donor-union.yml, prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v4/analyze_ratio_donor_union.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas
+      - run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15964171843/zip > ct.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15965475088/zip > old.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15069663941/zip > physical.zip
+          python -u prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v4/analyze_ratio_donor_union.py ct.zip old.zip physical.zip md4k
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4k-ratio-donor-union-results
+          path: md4k/
+          retention-days: 90
+          if-no-files-found: warn
