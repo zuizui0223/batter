@@ -1,0 +1,33 @@
+name: B61C missing measured wing audit and resource readout
+on:
+  push:
+    branches: [analysis/old-world-resource-geography-20261206]
+    paths: ['.github/workflows/macro-layered-b61c-wing-source-audit.yml','prospective/macro_layered_sdm/stage_b61c_wing_source_audit.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15983379454/zip > recovered/b61b.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15981091100/zip > recovered/b61a.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15069213234/zip > recovered/crane.zip
+          python prospective/macro_layered_sdm/stage_b61c_wing_source_audit.py recovered b61c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b61c-target-trait-audit-global-readout
+          path: b61c/
+          retention-days: 30
+          if-no-files-found: warn
