@@ -1,0 +1,248 @@
+{
+  "stage": "B59-EXT14",
+  "status": "COMPLETE",
+  "scope": "Presentation of archived readout only",
+  "post_outcome": true,
+  "new_model_fit": false,
+  "new_test": false,
+  "new_interval": false,
+  "new_bootstrap": false,
+  "joint_contrast_interval": null,
+  "joint_contrast_interval_status": "JOINT_DRAWS_NOT_ARCHIVED",
+  "script": {
+    "file": "plot_ecological_associations.py",
+    "bytes": 15121,
+    "sha256": "658f8434273eff739f7710ef9635ba275392f54f5f23f0b1209780abdd1f4a6f"
+  },
+  "data_files": {
+    "full_roster_associations.csv": {
+      "file": "full_roster_associations.csv",
+      "bytes": 9202,
+      "sha256": "0fb9008db9837b12cdd649007c182c36dea0d26a09c59e4776617c238bfca62a"
+    },
+    "conditional_plant_associations.csv": {
+      "file": "conditional_plant_associations.csv",
+      "bytes": 5534,
+      "sha256": "524e9d63366dfa24088369b644a8075b205096a34feea05d39dfcbfe972037ed"
+    }
+  },
+  "source_receipt": {
+    "file": "b58e_saved_draw_audit.json",
+    "bytes": 9887,
+    "sha256": "0c05c17eb6791ca929d3e7fb3269321b81b723c69deb6c244bfdcbad8e9b21db"
+  },
+  "original_source": {
+    "artifact_id": 15970036152,
+    "run_id": 47607681357,
+    "executed_commit": "25fbcc95b37a06d46eba61531d05824dc25ed301",
+    "archive_sha256": "21239b35813c27bc69813f263398b0e9f650f85fe17e262db934feb6471e4465"
+  },
+  "panel_A": {
+    "cells": 3774,
+    "regions": [
+      "Africa",
+      "Australasia",
+      "East_Asia",
+      "Europe",
+      "North_America",
+      "South_America"
+    ],
+    "component_order": [
+      "total",
+      "plant",
+      "invertebrate",
+      "vertebrate",
+      "unknown"
+    ],
+    "response": "Additive allocation of log(1 + full mapped richness)",
+    "standardization": "The common total-response SD within the original region/draw",
+    "not_independent_guild_slopes": true,
+    "exact_plotted_values": [
+      {
+        "component": "total",
+        "scope": "global",
+        "F": 0.1525309213236257,
+        "ci95_lower": -0.3463465732613067,
+        "ci95_upper": 0.4948501500077573,
+        "cells": 3774,
+        "regions": 6,
+        "positive_regions": 3.0,
+        "source_path": "result.json:diet_all.diet.mean.richness.total",
+        "units": "F coefficient allocating log1p(mapped richness); common original total-response SD",
+        "interval_scope": "original marginal pointwise 95% interval"
+      },
+      {
+        "component": "plant",
+        "scope": "global",
+        "F": 0.1949353589217376,
+        "ci95_lower": -0.0101815724649064,
+        "ci95_upper": 0.3276706743170605,
+        "cells": 3774,
+        "regions": 6,
+        "positive_regions": 4.0,
+        "source_path": "result.json:diet_all.diet.mean.richness.plant",
+        "units": "F coefficient allocating log1p(mapped richness); common original total-response SD",
+        "interval_scope": "original marginal pointwise 95% interval"
+      },
+      {
+        "component": "invertebrate",
+        "scope": "global",
+        "F": -0.1849905692157591,
+        "ci95_lower": -0.7282632620587145,
+        "ci95_upper": 0.2527430023324771,
+        "cells": 3774,
+        "regions": 6,
+        "positive_regions": 2.0,
+        "source_path": "result.json:diet_all.diet.mean.richness.invertebrate",
+        "units": "F coefficient allocating log1p(mapped richness); common original total-response SD",
+        "interval_scope": "original marginal pointwise 95% interval"
+      },
+      {
+        "component": "vertebrate",
+        "scope": "global",
+        "F": -0.0181174107872896,
+        "ci95_lower": -0.0545420945908839,
+        "ci95_upper": 0.0181848008023588,
+        "cells": 3774,
+        "regions": 6,
+        "positive_regions": 3.0,
+        "source_path": "result.json:diet_all.diet.mean.richness.vertebrate",
+        "units": "F coefficient allocating log1p(mapped richness); common original total-response SD",
+        "interval_scope": "original marginal pointwise 95% interval"
+      },
+      {
+        "component": "unknown",
+        "scope": "global",
+        "F": 0.1607035424049388,
+        "ci95_lower": -0.0138790137350733,
+        "ci95_upper": 0.3616461769163084,
+        "cells": 3774,
+        "regions": 6,
+        "positive_regions": 5.0,
+        "source_path": "result.json:diet_all.diet.mean.richness.unknown",
+        "units": "F coefficient allocating log1p(mapped richness); common original total-response SD",
+        "interval_scope": "original marginal pointwise 95% interval"
+      }
+    ],
+    "x_limits": [
+      -0.82,
+      0.6
+    ],
+    "zero_crossing": "All five saved global marginal intervals contain zero"
+  },
+  "panel_B": {
+    "cells": 3119,
+    "regions": [
+      "Africa",
+      "East_Asia",
+      "North_America",
+      "South_America"
+    ],
+    "component_order": [
+      "total",
+      "family",
+      "genus_within_family",
+      "species_within_genus"
+    ],
+    "response": "Conditional mean reported plant-diet score among classifiable species",
+    "standardization": "Original plant-score response SD, distinct from panel A",
+    "exact_plotted_values": [
+      {
+        "component": "total",
+        "scope": "global",
+        "F": 0.3594524051415587,
+        "ci95_lower": 0.0197168019543138,
+        "ci95_upper": 0.6299447203615759,
+        "cells": 3119,
+        "regions": 4,
+        "positive_regions": 3.0,
+        "source_path": "result.json:conditional_plant_share.mean.plant_share.total",
+        "units": "F coefficient of known-species mean plant diet; original conditional-response SD",
+        "interval_scope": "original marginal pointwise 95% interval"
+      },
+      {
+        "component": "family",
+        "scope": "global",
+        "F": 0.1066272041954413,
+        "ci95_lower": -0.2103745857071383,
+        "ci95_upper": 0.4029085329442012,
+        "cells": 3119,
+        "regions": 4,
+        "positive_regions": 2.0,
+        "source_path": "result.json:conditional_plant_share.mean.plant_share.family",
+        "units": "F coefficient of known-species mean plant diet; original conditional-response SD",
+        "interval_scope": "original marginal pointwise 95% interval"
+      },
+      {
+        "component": "genus_within_family",
+        "scope": "global",
+        "F": 0.2413770646984873,
+        "ci95_lower": 0.0941505070258616,
+        "ci95_upper": 0.3248710710993125,
+        "cells": 3119,
+        "regions": 4,
+        "positive_regions": 3.0,
+        "source_path": "result.json:conditional_plant_share.mean.plant_share.genus_within_family",
+        "units": "F coefficient of known-species mean plant diet; original conditional-response SD",
+        "interval_scope": "original marginal pointwise 95% interval"
+      },
+      {
+        "component": "species_within_genus",
+        "scope": "global",
+        "F": 0.0114481362476313,
+        "ci95_lower": -0.0032039217318648,
+        "ci95_upper": 0.028841861735646,
+        "cells": 3119,
+        "regions": 4,
+        "positive_regions": 1.0,
+        "source_path": "result.json:conditional_plant_share.mean.plant_share.species_within_genus",
+        "units": "F coefficient of known-species mean plant diet; original conditional-response SD",
+        "interval_scope": "original marginal pointwise 95% interval"
+      }
+    ],
+    "x_limits": [
+      -0.27,
+      0.72
+    ],
+    "negative_regional_total_point_estimate": [
+      "East_Asia"
+    ]
+  },
+  "figure": {
+    "inches": [
+      14.4,
+      8.0
+    ],
+    "png_dpi": 300,
+    "caption": [
+      "Points and whiskers show saved equal-region means and marginal intervals. Counts show positive regional point estimates; labels round coefficients to three decimals (full precision in tables).",
+      "A: diet-fraction allocations sum to log(1 + mapped richness) and share its SD; these components are not independent guild-richness slopes. Unknown diet is classification status.",
+      "B: conditional mean reported plant-diet score among classifiable species, adjusting for richness, coverage and the original covariates; response SD and geographic support differ from A.",
+      "This readout is post hoc. No joint contrast interval is available. An interval crossing zero does not establish no effect; neither panel identifies a causal food-resource or flight-space pathway."
+    ],
+    "point_display_decimals": 3,
+    "raw_values_modified": false,
+    "axes": "Separate linear axes for distinct responses; no axis break; no interval clipping",
+    "positive_region_counts": "Copied from original saved summary; checked against literal regional F > 0"
+  },
+  "checks": {
+    "source_archive_receipt_pin": true,
+    "CSV_row_and_support_counts": true,
+    "stored_regional_mean_agreement": true,
+    "original_positive_region_counts": true,
+    "finite_ordered_intervals": true,
+    "no_clipped_intervals": true
+  },
+  "outputs": {
+    "forest_trophic_evidence.png": {
+      "file": "forest_trophic_evidence.png",
+      "bytes": 597396,
+      "sha256": "8eab8daf641ddd96da253c45fe0a3111399c0c234616a981bfd881c285977464"
+    },
+    "forest_trophic_evidence.svg": {
+      "file": "forest_trophic_evidence.svg",
+      "bytes": 30408,
+      "sha256": "5e6d561474a5be25f5f8668eaaebdd5f505ad64c97f62cb7b9958849f45d08f6"
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "source_artifact_id": 15970036152,
+  "source_run_id": 47607681357,
+  "archive_path": "/workspace/scratch/4b5e3f556b4b/prospective/macro_layered_sdm/ext14_ecological_trophic_claim/sources/b58e_original.zip",
+  "archive_sha256": "21239b35813c27bc69813f263398b0e9f650f85fe17e262db934feb6471e4465",
+  "archive_crc": "PASS",
+  "exact_member_count": 4,
+  "members": {
+    "result.json": {
+      "sha256": "c9e35dee30ffe147a6a540b6bab91e0521212e8016667d5c0d28af2965bf7cfb",
+      "bytes": 40750
+    },
+    "diet_only.json": {
+      "sha256": "b07a49e44630c9f0e624127ff5d2b32a033f83c8a5cdc87dcd20c035ed962399",
+      "bytes": 15876
+    },
+    "plant_family_null.csv": {
+      "sha256": "9f51c4c0e1a793edd01f0d0b5109e35c3ab13b7bbd5a2b5e2ed80d0480ce3d27",
+      "bytes": 41422
+    },
+    "plant_genus_null.csv": {
+      "sha256": "234bc6c023e837bd5d8e461c2fecd0bb07fb166e79be42c895a70b1aca5ee0fe",
+      "bytes": 42293
+    }
+  },
+  "shared_result_diet_only_summaries": "EXACTLY_EQUAL",
+  "saved_null_files": {
+    "plant_family_null.csv": {
+      "rows": 1999,
+      "columns": [
+        "plant_residual"
+      ],
+      "meaning": "Saved conditional plant-composition permutation residuals; not richness-component bootstrap draws",
+      "new_null_statistic_calculated": false
+    },
+    "plant_genus_null.csv": {
+      "rows": 1999,
+      "columns": [
+        "plant_residual"
+      ],
+      "meaning": "Saved conditional plant-composition permutation residuals; not richness-component bootstrap draws",
+      "new_null_statistic_calculated": false
+    }
+  },
+  "joint_richness_component_bootstrap_draws_archived": false,
+  "plant_joint_is_draw_matrix": false,
+  "script": {
+    "path": "/workspace/scratch/4b5e3f556b4b/prospective/macro_layered_sdm/ext14_ecological_trophic_claim/readout_ecological_contrast.py",
+    "sha256": "cbe74988cd45491a2e83d6f773cf38eaf39d54e0d484fb2a03e00273b6144f0c",
+    "code_commit": "310c9858f818effd75e0d1064240042a986dd6eb"
+  },
+  "protocol": {
+    "path": "/workspace/scratch/4b5e3f556b4b/prospective/macro_layered_sdm/STAGE_B59_EXT14_ECOLOGICAL_TROPHIC_CLAIM_PROTOCOL.md",
+    "sha256": "58f5ebc598d912c9382ef0a7447db1c6c98291a99cd70432f06f9b869b6c25a5",
+    "commit": "310c9858f818effd75e0d1064240042a986dd6eb"
+  },
+  "software": {
+    "python": "3.12.16",
+    "dependencies": "Python standard library only"
+  },
+  "source_support": {
+    "full_roster_cells": 3774,
+    "full_roster_regions": [
+      "Africa",
+      "Australasia",
+      "East_Asia",
+      "Europe",
+      "North_America",
+      "South_America"
+    ],
+    "conditional_cells": 3119,
+    "conditional_regions": [
+      "Africa",
+      "East_Asia",
+      "North_America",
+      "South_America"
+    ],
+    "conditional_exclusions": [
+      {
+        "scope": "Africa",
+        "source_listed": true,
+        "admitted": true,
+        "status": "PASS",
+        "reason": "",
+        "cells": 821,
+        "active_taxa": 184,
+        "source_path": "result.json:conditional_plant_share.regions_all.Africa",
+        "support_note": "Original known richness >=5 and known coverage >=0.80 support; no new mask"
+      },
+      {
+        "scope": "Australasia",
+        "source_listed": false,
+        "admitted": false,
+        "status": "NOT_REPORTED",
+        "reason": "Absent from original regions_all; not a zero response",
+        "cells": null,
+        "active_taxa": null,
+        "source_path": "",
+        "support_note": "Original known richness >=5 and known coverage >=0.80 support; no new mask"
+      },
+      {
+        "scope": "East_Asia",
+        "source_listed": true,
+        "admitted": true,
+        "status": "PASS",
+        "reason": "",
+        "cells": 588,
+        "active_taxa": 186,
+        "source_path": "result.json:conditional_plant_share.regions_all.East_Asia",
+        "support_note": "Original known richness >=5 and known coverage >=0.80 support; no new mask"
+      },
+      {
+        "scope": "Europe",
+        "source_listed": true,
+        "admitted": false,
+        "status": "STOP",
+        "reason": "constant diet share",
+        "cells": null,
+        "active_taxa": null,
+        "source_path": "result.json:conditional_plant_share.regions_all.Europe",
+        "support_note": "Original known richness >=5 and known coverage >=0.80 support; no new mask"
+      },
+      {
+        "scope": "North_America",
+        "source_listed": true,
+        "admitted": true,
+        "status": "PASS",
+        "reason": "",
+        "cells": 629,
+        "active_taxa": 164,
+        "source_path": "result.json:conditional_plant_share.regions_all.North_America",
+        "support_note": "Original known richness >=5 and known coverage >=0.80 support; no new mask"
+      },
+      {
+        "scope": "South_America",
+        "source_listed": true,
+        "admitted": true,
+        "status": "PASS",
+        "reason": "",
+        "cells": 1081,
+        "active_taxa": 244,
+        "source_path": "result.json:conditional_plant_share.regions_all.South_America",
+        "support_note": "Original known richness >=5 and known coverage >=0.80 support; no new mask"
+      }
+    ]
+  },
+  "source_path_convention": "JSON object path after result.json:, followed by zero-based F array index where present",
+  "source_code_and_protocol": [
+    {
+      "path": "/workspace/scratch/4b5e3f556b4b/prospective/macro_layered_sdm/ext14_ecological_trophic_claim/sources/stage_b58e_diet_habitat.py",
+      "sha256": "a9ba0d58855e41f5cbd95b40c20e68b3fe280ca1e45fb2c6cb286610d8e026e7"
+    },
+    {
+      "path": "/workspace/scratch/4b5e3f556b4b/prospective/macro_layered_sdm/ext14_ecological_trophic_claim/sources/STAGE_B58E_RESOURCE_HABITAT_PROTOCOL.md",
+      "sha256": "19430095716481a33597d7aa3bcdfc40ef7bca53494915484940f3c606ea71d3"
+    }
+  ]
+}

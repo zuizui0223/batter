@@ -1,0 +1,162 @@
+{
+  "stage": "B59-EXT14",
+  "status": "SOURCE_MEMBER_HASH_CONCORDANCE_CONFIRMED",
+  "question": "Is the B57 strategy mapping read in the Europe source sanity the same mapping member as the B55 archive pinned by the executed B58E source?",
+  "conclusion": "Yes, by matching the freshly verified B57 member SHA256 to the B55 member SHA256 recorded for the exact B58E B55 archive pin in the separately verified B58V source receipt.",
+  "common_member": "strategy_source_mapping.json",
+  "common_member_sha256": "7c6094f4c0332f7b6dd7422bd668bc0e8d6006d970d771193b28368f4318c1e1",
+  "B58E_executed_code": {
+    "immutable_commit": "25fbcc95b37a06d46eba61531d05824dc25ed301",
+    "git_blob": "cd455e83afba854f29e128b330420610ba6965e6",
+    "sha256": "4defec36cd4775ac64618f565e7272f128455d3008b4673d1800cd69dfa20a43",
+    "canonical_local_path": "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/sources/stage_b58e_diet_habitat.original.py",
+    "immutable_url": "https://github.com/zuizui0223/batter/blob/25fbcc95b37a06d46eba61531d05824dc25ed301/prospective/macro_layered_sdm/stage_b58e_diet_habitat.py",
+    "relevant_lines": [
+      {
+        "line": 13,
+        "text": "def recover(file,pin,ns):"
+      },
+      {
+        "line": 14,
+        "text": "    raw=(ROOT/file).read_bytes();require(sha(raw)==pin,file+\" archive hash\")"
+      },
+      {
+        "line": 16,
+        "text": "        require(z.testzip() is None,file+\" CRC\")"
+      },
+      {
+        "line": 39,
+        "text": "T=recover(\"b55.zip\",\"320e286181ba35a8845d508b4c301b8b034472941760ee25a6cce05347ee554a\",[\"strategy_source_mapping.json\"])"
+      },
+      {
+        "line": 52,
+        "text": "for v in json.loads(T[\"strategy_source_mapping.json\"]):"
+      },
+      {
+        "line": 53,
+        "text": "    j=loc[v[\"species\"]];require(st[j]==\"unknown\" and v[\"family\"]==fam[j] and v[\"genus\"]==gen[j],\"exact taxonomy\")"
+      },
+      {
+        "line": 54,
+        "text": "    diet[j]=v[\"diet\"];st[j]=v[\"stratum\"]"
+      }
+    ],
+    "role": "Verify the B55 whole-archive pin and CRC, request this member, and assign its literal diet vectors to the source taxa."
+  },
+  "B55_mapping_receipt": {
+    "B55_artifact_id": 15911455028,
+    "B55_archive_sha256": "320e286181ba35a8845d508b4c301b8b034472941760ee25a6cce05347ee554a",
+    "receipt_container_artifact_id": 15977111477,
+    "receipt_container_archive_path": "ext12_work/inputs/15977111477.zip",
+    "receipt_container_archive_sha256": "61a9218aabe66fcf34ca5eaaae10a778d9167c0a3282016637db9ff26cb2c8d1",
+    "receipt_member": "result.json",
+    "receipt_member_sha256": "2bbca223bae655da275078ab4d1c9dfdca0831d2afdd585b14e887144c0eb802",
+    "json_pointer": "/source_receipts/b55.zip/members/strategy_source_mapping.json",
+    "archive_pin_json_pointer": "/source_receipts/b55.zip/archive_sha256",
+    "receipt_lines": [
+      {
+        "line": 175,
+        "text": "    \"b55.zip\": {"
+      },
+      {
+        "line": 176,
+        "text": "      \"archive_sha256\": \"320e286181ba35a8845d508b4c301b8b034472941760ee25a6cce05347ee554a\","
+      },
+      {
+        "line": 177,
+        "text": "      \"members\": {"
+      },
+      {
+        "line": 178,
+        "text": "        \"strategy_source_mapping.json\": \"7c6094f4c0332f7b6dd7422bd668bc0e8d6006d970d771193b28368f4318c1e1\","
+      },
+      {
+        "line": 179,
+        "text": "        \"primary_strategy_atlas.csv.gz\": \"46c81f5059f404d0ce0bdacb6f31d5f432fcde28ac28e60abb5a7cea44529966\","
+      },
+      {
+        "line": 180,
+        "text": "        \"result.json\": \"5e419eb61bc05b16de314d77e0adddb2b9c400693e34b998188a35acff3be50b\""
+      },
+      {
+        "line": 181,
+        "text": "      }"
+      },
+      {
+        "line": 182,
+        "text": "    },"
+      },
+      {
+        "line": 183,
+        "text": "    \"b57.zip\": {"
+      }
+    ],
+    "recorded_B55_receipt": {
+      "archive_sha256": "320e286181ba35a8845d508b4c301b8b034472941760ee25a6cce05347ee554a",
+      "members": {
+        "strategy_source_mapping.json": "7c6094f4c0332f7b6dd7422bd668bc0e8d6006d970d771193b28368f4318c1e1",
+        "primary_strategy_atlas.csv.gz": "46c81f5059f404d0ce0bdacb6f31d5f432fcde28ac28e60abb5a7cea44529966",
+        "result.json": "5e419eb61bc05b16de314d77e0adddb2b9c400693e34b998188a35acff3be50b"
+      }
+    },
+    "artifact_id_source": {
+      "member": "PROTOCOL.md",
+      "sha256": "c8098b1f5305b93df4d6eb04d840789a6e6a48b467b5585e12e0f25ef5f6e710",
+      "lines": [
+        {
+          "line": 5,
+          "text": "Recover B54 range cache artifact15909063358 outer SHA2561d94232bbe084036bfb8f86174454e360c5349a41253521c9621372f508e4d8f, member dbd48912d0b181f71b1b1dfbc93c74e535af26e77143002af74aef259a05add8, EPSG6933 142x360. B55 mapping/result15911455028 SHA256320e286181ba35a8845d508b4c301b8b034472941760ee25a6cce05347ee554a, original strategy atlas; B57 traits/result15911971675 SHA2568fe6ac6bf59b19ddb8deab97917ab113f99afd53068d8decfd2f7954274dd213. B58B scored forest parents15968746556 SHA25661ce44401aa62d79d5ebce4a90392c76f01ada0a07b5fb9396f730f15dd5ae65; B58A source audit15965495377 SHA256334c44dfb3d0f0199d8429826347eb33890a30f41dd064f806758ccf755ebe6c. GEDI15686265288 outer c3d722fb48fd011d48be777026461a787ef386919b979a98ca36a771cde637b3, member1088918e48b7326fcab7c69bc514feb05d3556feeb2864d47ed968f58aa81c77. B48 archived paired-map scenario15839743483 SHA25656fab55b98e4bf90b4012c570d5a6df838528462fea531d13f1b72ef65c27330; B58F geography15970516029 SHA256467114e1d6abe6761d1854ff30f9e14261f86163ed23e452c25fb013ef7f6c3e; B58H area forecasts15972125669 SHA256ce6cabe2e7815b7575196962d7950d57d8e4c3a196609c022902b8aa31b6f937; B58S joint bounds15975865902 SHA256e59fbd04b3eaaf736ad9eb9a2d27159753439412c74477dc8633801b132409ad. Verify archive and member hashes and CRC; exact source taxa and range incidence counts (1141 species,15206 positive cells,335117 incidences), no raw range masks redistributed. Read original sources without scoring; no need to download prior field data."
+        }
+      ]
+    },
+    "immutable_artifact_metadata_urls": [
+      "https://api.github.com/repos/zuizui0223/batter/actions/artifacts/15911455028",
+      "https://api.github.com/repos/zuizui0223/batter/actions/artifacts/15977111477"
+    ]
+  },
+  "Europe_audit_actual_member": {
+    "source_artifact_id": 15911971675,
+    "archive_path": "ext12_work/inputs/15911971675.zip",
+    "archive_sha256": "8fe6ac6bf59b19ddb8deab97917ab113f99afd53068d8decfd2f7954274dd213",
+    "member": "strategy_source_mapping.json",
+    "member_sha256": "7c6094f4c0332f7b6dd7422bd668bc0e8d6006d970d771193b28368f4318c1e1",
+    "member_bytes": 447294,
+    "immutable_artifact_metadata_url": "https://api.github.com/repos/zuizui0223/batter/actions/artifacts/15911971675",
+    "matches_recorded_B55_member_sha256": true,
+    "matches_existing_Europe_source_receipt": true,
+    "Europe_receipt_path": "ext14_work/europe_source_sanity.json",
+    "Europe_receipt_sha256": "e5ecfc60301dab0c6b32416c21d7b25b605138a34781da8af83094bb708fc1e7"
+  },
+  "verification_scope": {
+    "fresh_B57_archive_and_mapping_hashes_verified": true,
+    "fresh_B58V_receipt_container_and_receipt_member_hashes_verified": true,
+    "original_B58E_source_archive_pin_verified_against_receipt": true,
+    "B55_archive_reopened_in_this_check": false,
+    "direct_current_B55_vs_B57_byte_comparison_performed": false,
+    "basis_for_identity": "Same content digest linked through the pinned B58V member receipt; not inferred from species overlap, taxon names, or matching summary values."
+  },
+  "new_fits": 0,
+  "new_resampling": 0,
+  "original_model_reruns": 0,
+  "old_receipts_modified": false,
+  "protected_file_sha256_before": {
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/results/source_receipts.json": "095fcbb4230e1922540b31c5d9d774f96e5d4eeedb30abf4639cbf79339a4f15",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/results/result.json": "92807e90dd6bd850909bc0389a63178bab49ef386c57c80a6381f8ca64722421",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/results/output_manifest.json": "9e0082e12c12eda9d08f81b34e0fca32370ee29c177752e351946ec4ec045953",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/source_text_provenance.json": "2dcb41fbd99d4c31859ba3f0ae2e416dedca3cf95f9e3c8a16fab83e1d415f78",
+    "ext14_work/europe_source_sanity.json": "e5ecfc60301dab0c6b32416c21d7b25b605138a34781da8af83094bb708fc1e7",
+    "ext14_work/europe_source_sanity.md": "ada2927df9dd3518c3ccc49a334ffee4c562a302f6e4fdc260a3ab44785892a0",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/europe_source_sanity.json": "e5ecfc60301dab0c6b32416c21d7b25b605138a34781da8af83094bb708fc1e7",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/europe_source_sanity.md": "ada2927df9dd3518c3ccc49a334ffee4c562a302f6e4fdc260a3ab44785892a0"
+  },
+  "protected_file_sha256_after": {
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/results/source_receipts.json": "095fcbb4230e1922540b31c5d9d774f96e5d4eeedb30abf4639cbf79339a4f15",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/results/result.json": "92807e90dd6bd850909bc0389a63178bab49ef386c57c80a6381f8ca64722421",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/results/output_manifest.json": "9e0082e12c12eda9d08f81b34e0fca32370ee29c177752e351946ec4ec045953",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/source_text_provenance.json": "2dcb41fbd99d4c31859ba3f0ae2e416dedca3cf95f9e3c8a16fab83e1d415f78",
+    "ext14_work/europe_source_sanity.json": "e5ecfc60301dab0c6b32416c21d7b25b605138a34781da8af83094bb708fc1e7",
+    "ext14_work/europe_source_sanity.md": "ada2927df9dd3518c3ccc49a334ffee4c562a302f6e4fdc260a3ab44785892a0",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/europe_source_sanity.json": "e5ecfc60301dab0c6b32416c21d7b25b605138a34781da8af83094bb708fc1e7",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/europe_source_sanity.md": "ada2927df9dd3518c3ccc49a334ffee4c562a302f6e4fdc260a3ab44785892a0"
+  }
+}

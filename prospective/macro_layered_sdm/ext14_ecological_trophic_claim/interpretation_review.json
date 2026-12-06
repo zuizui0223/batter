@@ -1,0 +1,112 @@
+{
+  "stage": "B59-EXT14 final interpretation review",
+  "status": "PASS",
+  "review_date": "2026-12-06",
+  "date_timezone": "Asia/Tokyo",
+  "decision_sha256": "df4fa34e005eb070043d7423be2879ca327f927433b4e8ccd34409418f983835",
+  "replacement_sha256": "f1a35087b77cb3bb341578efc5cbb147acc2d6de28efb695eabcee7f9f5a6087",
+  "main_question_sha256": "81f9b48400e598a11f0cf12e297ac98f9594b2265a7e246488a9874ae122396b",
+  "reviewed_files": {
+    "decision": {
+      "path": "prospective/macro_layered_sdm/STAGE_B59_EXT14_ECOLOGICAL_TROPHIC_CLAIM_DECISION.md",
+      "sha256": "df4fa34e005eb070043d7423be2879ca327f927433b4e8ccd34409418f983835"
+    },
+    "replacement": {
+      "path": "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/ECOLOGICAL_RESULTS_REPLACEMENT.md",
+      "sha256": "f1a35087b77cb3bb341578efc5cbb147acc2d6de28efb695eabcee7f9f5a6087"
+    },
+    "main_question": {
+      "path": "prospective/macro_layered_sdm/ECOLOGICAL_MAIN_QUESTION_AND_EVIDENCE_20261206.md",
+      "sha256": "81f9b48400e598a11f0cf12e297ac98f9594b2265a7e246488a9874ae122396b"
+    },
+    "claim_ledger": {
+      "path": "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/claim_evidence_ledger.json",
+      "sha256": "13975afdb12539d2a54bc79f1d812af7a666724fe01a1c2b859dfd2a09ea41d7"
+    }
+  },
+  "checks": 11,
+  "review_categories": [
+    {
+      "id": "source_values",
+      "status": "PASS",
+      "finding": "The displayed full/conditional means and original marginal interval endpoints agree with independently verified source extractions at stated presentation precision. Full point sum/difference and vertebrate-plus-unknown remainder retain all components."
+    },
+    {
+      "id": "regional_signs",
+      "status": "PASS",
+      "finding": "Plant-positive/invertebrate-negative point estimates occur in Europe, South America and Africa; North America both positive; East Asia both negative; Australasia reverse opposition. Conditional total has three positive windows and negative East Asia. Counts are not described as established signs."
+    },
+    {
+      "id": "uncertainty_scope",
+      "status": "PASS",
+      "finding": "Original intervals are expressly marginal bootstrap intervals, not simultaneous intervals. Missing component joint draws are not replaced by null CSVs or plant_joint summaries. No derived contrast interval, joint probability, equivalence-to-zero claim, or causal compensation inference is introduced."
+    },
+    {
+      "id": "post_outcome_and_original_tests",
+      "status": "PASS",
+      "finding": "EXT14 is explicitly post-outcome, without a new fit, resampling, test, preregistration or independent replication. The original prespecified richness/breadth decision is separated from exploratory B58E composition findings; significance differences across outcomes are not treated as effect differences."
+    },
+    {
+      "id": "taxonomy_nulls",
+      "status": "PASS",
+      "finding": "Within-family permutation tests deviations from family references (p=.0025); within-genus permutation tests deviations from genus references (p=.8205). The document does not treat family nulls as between-family permutation, taxonomy as evolutionary age, or unsupported within-genus association as equivalence to zero."
+    },
+    {
+      "id": "unknown_and_measurement",
+      "status": "PASS",
+      "finding": "Unknown is retained as a recording/classification status rather than an ecological guild. Full components allocate log1p(S) with shared total-response SD and source diet fractions; conditional plant score uses a distinct known-species denominator and response SD. Neither is described as observed consumption or integer guild richness."
+    },
+    {
+      "id": "europe_support",
+      "status": "PASS",
+      "finding": "The 253-cell/35-taxon/7-cell description agrees with the separate source-only audit. The 7 mapped-range cells all fail required 80% coverage; the remaining 34 source profiles have zero plant fraction. The text explicitly does not claim recovery of the complete original H2 roster or substitute the 222 reconstructed candidates for it. Europe STOP and unreported Australasia remain distinct."
+    },
+    {
+      "id": "ecological_boundaries",
+      "status": "PASS",
+      "finding": "The statements concern potential range-based assemblages and compiled trait scores. Resource supply, usable flight space, realized height use, local coexistence, competition and causal relative pathway contributions are not asserted. EXT12/13 remain supporting prediction results, with no adoption upgrade."
+    },
+    {
+      "id": "wording_corrections_confirmed",
+      "status": "PASS",
+      "finding": "Requested correction from observed-sounding activity/occurrence wording to mapped-range overlap is present in both Japanese decision and English replacement. The corrected within-family/within-genus wording is present in the main-question document."
+    },
+    {
+      "id": "degenerate_null_support",
+      "status": "PASS",
+      "finding": "Added East Asia/Africa within-genus plant-axis degeneracy is explicitly marked true in original source JSON; effectively absent permutation variation is correctly distinguished from evidence of a zero within-genus association."
+    },
+    {
+      "id": "machine_readable_claim_consistency",
+      "status": "PASS",
+      "finding": "Claim ledger agrees exactly with the original source full/conditional marginal summaries, complete null dictionaries and saved global point contrasts; source/result pins match; missing joint intervals, exploratory status, unchanged primary non-support and mechanism limits agree with all narrative documents."
+    }
+  ],
+  "blocking_corrections": [],
+  "resolved_corrections": [
+    "Use mapped-range overlap, not observed activity/occurrence, for Europe source support.",
+    "Use within-family and within-genus permutation wording."
+  ],
+  "method": "Read-only interpretation review of all three final documents against original saved JSON, independently verified output tables and the separate Europe source-only audit. No new ecological analysis or uncertainty estimation.",
+  "evidence_sha256": {
+    "ext14_work/independent_review.json": "35fd30b27d653ce9de6f03b5792c07213e7fbd46844cf6749578030f0d081f69",
+    "ext14_work/europe_source_sanity.md": "ada2927df9dd3518c3ccc49a334ffee4c562a302f6e4fdc260a3ab44785892a0",
+    "ext14_work/europe_source_sanity.json": "e5ecfc60301dab0c6b32416c21d7b25b605138a34781da8af83094bb708fc1e7",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/results/full_roster_associations.csv": "0fb9008db9837b12cdd649007c182c36dea0d26a09c59e4776617c238bfca62a",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/results/trophic_point_contrasts.csv": "cbc03eee9b9ee63af14ccec2d8807bf712727f8c04d5890fce590ed96131b91c",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/results/conditional_plant_associations.csv": "524e9d63366dfa24088369b644a8075b205096a34feea05d39dfcbfe972037ed",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/results/conditional_support.csv": "be2fe09188cd0380daceee4911ce7a848c716ad7cfb2da4bfa5c2696265caf0d",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/results/result.json": "92807e90dd6bd850909bc0389a63178bab49ef386c57c80a6381f8ca64722421",
+    "prospective/macro_layered_sdm/ext14_ecological_trophic_claim/claim_evidence_ledger.json": "13975afdb12539d2a54bc79f1d812af7a666724fe01a1c2b859dfd2a09ea41d7"
+  },
+  "new_fits": 0,
+  "new_tests": 0,
+  "documents_directly_edited_by_reviewer": false,
+  "scope_limit": "The separate Europe source audit was reviewed as evidence; this interpretation review did not repeat its source-mask reconstruction or recover the original H2 roster.",
+  "claim_ledger_sha256": "13975afdb12539d2a54bc79f1d812af7a666724fe01a1c2b859dfd2a09ea41d7",
+  "final_document_notes": [
+    "Mapped-range wording and within-family/within-genus distinctions confirmed.",
+    "Main-question B58H statement now explicitly distinguishes point prediction-error improvement from lack of strict food-identity null support.",
+    "Final main-question completion status includes EXT14; no future statistical analysis is authorized by this review."
+  ]
+}

@@ -1,0 +1,483 @@
+{
+  "stage": "B59-EXT14",
+  "date_jst": "2026-12-06",
+  "status": "COMPLETE",
+  "analysis_type": "post-outcome source-and-claim review",
+  "source_outcomes_seen_before_specification": true,
+  "independent_replication": false,
+  "new_hypothesis_tests": 0,
+  "original_H1_H2_supported": false,
+  "source_archive_sha256": "21239b35813c27bc69813f263398b0e9f650f85fe17e262db934feb6471e4465",
+  "result_sha256": "92807e90dd6bd850909bc0389a63178bab49ef386c57c80a6381f8ca64722421",
+  "claims": [
+    {
+      "id": "primary_richness_and_strategy_breadth",
+      "status": "ORIGINAL_PRIMARY_CRITERIA_NOT_MET",
+      "claim": "A consistent increase in total mapped richness and conditional strategy breadth with foliage diversity under the original primary criteria.",
+      "source": "B58B original primary result; unchanged",
+      "source_url": "https://github.com/zuizui0223/batter/blob/27b663fd5e778f69f5cac87511215fcebe20dc92/prospective/macro_layered_sdm/STAGE_B58B_RESULT_DECISION.md",
+      "allowed_statement": "The original criteria were not met on their fixed supports and measurements.",
+      "not_established": [
+        "Equivalence to zero",
+        "Absence of any ecological effect of forest structure"
+      ]
+    },
+    {
+      "id": "opposing_trophic_compensation",
+      "status": "NOT_ESTABLISHED",
+      "claim": "Established opposing plant- and invertebrate-feeding responses compensate to explain the total richness result.",
+      "full_support": {
+        "cells": 3774,
+        "regions": 6,
+        "response": "log(1 + mapped richness), additive common-response-SD allocation",
+        "equal_region_weighting": true
+      },
+      "original_marginal_summaries": {
+        "total": {
+          "F": 0.15253092132362575,
+          "ci95": [
+            -0.34634657326130674,
+            0.4948501500077573
+          ],
+          "positive_regions": 3
+        },
+        "plant": {
+          "F": 0.19493535892173766,
+          "ci95": [
+            -0.010181572464906495,
+            0.32767067431706054
+          ],
+          "positive_regions": 4
+        },
+        "vertebrate": {
+          "F": -0.018117410787289668,
+          "ci95": [
+            -0.05454209459088398,
+            0.018184800802358878
+          ],
+          "positive_regions": 3
+        },
+        "invertebrate": {
+          "F": -0.18499056921575918,
+          "ci95": [
+            -0.7282632620587145,
+            0.2527430023324771
+          ],
+          "positive_regions": 2
+        },
+        "unknown": {
+          "F": 0.1607035424049388,
+          "ci95": [
+            -0.01387901373507336,
+            0.3616461769163084
+          ],
+          "positive_regions": 5
+        }
+      },
+      "global_point_contrasts": {
+        "scope": "global",
+        "cells": 3774,
+        "regions": 6,
+        "total_F": 0.15253092132362575,
+        "plant_F": 0.19493535892173766,
+        "invertebrate_F": -0.18499056921575918,
+        "plant_plus_invertebrate_F": 0.00994478970597848,
+        "plant_minus_invertebrate_F": 0.3799259281374968,
+        "vertebrate_plus_unknown_F": 0.14258613161764913,
+        "all_components_sum_F": 0.1525309213236276,
+        "total_minus_component_sum_F": -1.8596235662471372e-15,
+        "sign_label": "PLANT_POSITIVE_INVERTEBRATE_NEGATIVE",
+        "plant_plus_invertebrate_ci95_lower": null,
+        "plant_plus_invertebrate_ci95_upper": null,
+        "plant_minus_invertebrate_ci95_lower": null,
+        "plant_minus_invertebrate_ci95_upper": null,
+        "vertebrate_plus_unknown_ci95_lower": null,
+        "vertebrate_plus_unknown_ci95_upper": null,
+        "all_components_sum_ci95_lower": null,
+        "all_components_sum_ci95_upper": null,
+        "total_minus_component_sum_ci95_lower": null,
+        "total_minus_component_sum_ci95_upper": null,
+        "joint_direction_uncertainty": null,
+        "uncertainty_status": "JOINT_DRAWS_NOT_ARCHIVED",
+        "sign_label_scope": "literal point estimates only; not a joint-direction test"
+      },
+      "plant_positive_invertebrate_negative_point_regions": [
+        "Africa",
+        "Europe",
+        "South_America"
+      ],
+      "joint_interval": null,
+      "uncertainty_status": "JOINT_DRAWS_NOT_ARCHIVED",
+      "allowed_statement": "The pooled point estimates have opposing signs; both original marginal intervals include zero, and vertebrate plus unknown contributions must be retained.",
+      "not_established": [
+        "Simultaneously positive plant and negative invertebrate responses",
+        "A difference or sum confidence interval",
+        "Causal compensation or competitive replacement",
+        "A biological interpretation of unknown classification"
+      ],
+      "sources": [
+        "results/full_roster_associations.csv",
+        "results/trophic_point_contrasts.csv",
+        "b58e_saved_draw_audit.json"
+      ]
+    },
+    {
+      "id": "conditional_plant_composition",
+      "status": "RETAINED_ORIGINAL_EXPLORATORY_ASSOCIATION",
+      "claim": "Foliage structure is associated with compiled mean plant-diet score on the original information-qualified support.",
+      "support": {
+        "cells": 3119,
+        "regions": [
+          "Africa",
+          "East_Asia",
+          "North_America",
+          "South_America"
+        ],
+        "known_count_minimum": 5,
+        "known_coverage_minimum": 0.8
+      },
+      "original_marginal_summaries": {
+        "total": {
+          "F": 0.35945240514155874,
+          "ci95": [
+            0.019716801954313898,
+            0.6299447203615759
+          ],
+          "positive_regions": 3
+        },
+        "family": {
+          "F": 0.10662720419544136,
+          "ci95": [
+            -0.21037458570713832,
+            0.40290853294420126
+          ],
+          "positive_regions": 2
+        },
+        "genus_within_family": {
+          "F": 0.2413770646984873,
+          "ci95": [
+            0.09415050702586168,
+            0.3248710710993125
+          ],
+          "positive_regions": 3
+        },
+        "species_within_genus": {
+          "F": 0.011448136247631338,
+          "ci95": [
+            -0.003203921731864838,
+            0.02884186173564608
+          ],
+          "positive_regions": 1
+        }
+      },
+      "original_permutation_summaries": {
+        "family": {
+          "observed": [
+            0.25282520094611866
+          ],
+          "null_mean": [
+            0.0006969706494673897
+          ],
+          "null_ci95": [
+            [
+              -0.16970602334144433,
+              0.16806113941392117
+            ]
+          ],
+          "p_maxT": [
+            0.0025
+          ],
+          "null_sd": [
+            0.08537103876994018
+          ],
+          "regional": {
+            "North_America": {
+              "movable_taxa": 131,
+              "groups": 4,
+              "distinct_index_permutations": 1999,
+              "observed": [
+                0.1710730283510702,
+                0.0,
+                0.0
+              ],
+              "mean": [
+                -0.4635455046380244,
+                0.0,
+                0.0
+              ],
+              "sd": [
+                0.30954914504353037,
+                0.0,
+                0.0
+              ],
+              "degenerate_axes": [
+                false,
+                true,
+                true
+              ]
+            },
+            "East_Asia": {
+              "movable_taxa": 118,
+              "groups": 3,
+              "distinct_index_permutations": 1999,
+              "observed": [
+                -0.4945620667870284,
+                0.0,
+                0.0
+              ],
+              "mean": [
+                -0.49468326958276065,
+                0.0,
+                0.0
+              ],
+              "sd": [
+                0.00568202186631057,
+                0.0,
+                0.0
+              ],
+              "degenerate_axes": [
+                false,
+                true,
+                true
+              ]
+            },
+            "South_America": {
+              "movable_taxa": 179,
+              "groups": 4,
+              "distinct_index_permutations": 1999,
+              "observed": [
+                0.5957143278709658,
+                0.0,
+                0.0
+              ],
+              "mean": [
+                0.22060832354293913,
+                0.0,
+                0.0
+              ],
+              "sd": [
+                0.13712002884579694,
+                0.0,
+                0.0
+              ],
+              "degenerate_axes": [
+                false,
+                true,
+                true
+              ]
+            },
+            "Africa": {
+              "movable_taxa": 50,
+              "groups": 3,
+              "distinct_index_permutations": 1999,
+              "observed": [
+                1.16558433113123,
+                0.0,
+                0.0
+              ],
+              "mean": [
+                1.1669171500574727,
+                0.0,
+                0.0
+              ],
+              "sd": [
+                0.018512383163905684,
+                0.0,
+                0.0
+              ],
+              "degenerate_axes": [
+                false,
+                true,
+                true
+              ]
+            }
+          }
+        },
+        "genus": {
+          "observed": [
+            0.011448136247631349
+          ],
+          "null_mean": [
+            -0.0004571970458921621
+          ],
+          "null_ci95": [
+            [
+              -0.038280087637594606,
+              0.03613195983808188
+            ]
+          ],
+          "p_maxT": [
+            0.8205
+          ],
+          "null_sd": [
+            0.023621463605526274
+          ],
+          "regional": {
+            "North_America": {
+              "movable_taxa": 28,
+              "groups": 9,
+              "distinct_index_permutations": 1999,
+              "observed": [
+                0.1710730283510702,
+                0.0,
+                0.0
+              ],
+              "mean": [
+                0.17980609757878965,
+                0.0,
+                0.0
+              ],
+              "sd": [
+                0.09182696751554056,
+                0.0,
+                0.0
+              ],
+              "degenerate_axes": [
+                false,
+                true,
+                true
+              ]
+            },
+            "East_Asia": {
+              "movable_taxa": 29,
+              "groups": 1,
+              "distinct_index_permutations": 1999,
+              "observed": [
+                -0.4945620667870284,
+                0.0,
+                0.0
+              ],
+              "mean": [
+                -0.49456206678701725,
+                0.0,
+                0.0
+              ],
+              "sd": [
+                1.1157741397482823e-14,
+                0.0,
+                0.0
+              ],
+              "degenerate_axes": [
+                true,
+                true,
+                true
+              ]
+            },
+            "South_America": {
+              "movable_taxa": 74,
+              "groups": 15,
+              "distinct_index_permutations": 1999,
+              "observed": [
+                0.5957143278709658,
+                0.0,
+                0.0
+              ],
+              "mean": [
+                0.5393599254691512,
+                0.0,
+                0.0
+              ],
+              "sd": [
+                0.0212002029864808,
+                0.0,
+                0.0
+              ],
+              "degenerate_axes": [
+                false,
+                true,
+                true
+              ]
+            },
+            "Africa": {
+              "movable_taxa": 13,
+              "groups": 1,
+              "distinct_index_permutations": 1999,
+              "observed": [
+                1.16558433113123,
+                0.0,
+                0.0
+              ],
+              "mean": [
+                1.1655843311312248,
+                0.0,
+                0.0
+              ],
+              "sd": [
+                5.10702591327572e-15,
+                0.0,
+                0.0
+              ],
+              "degenerate_axes": [
+                true,
+                true,
+                true
+              ]
+            }
+          }
+        }
+      },
+      "negative_total_point_region": "East_Asia",
+      "genus_permutation_plant_axis_degenerate_regions": [
+        "East_Asia",
+        "Africa"
+      ],
+      "allowed_statement": "The original exploratory equal-region mean interval is positive, with positive points in three of four windows; regional and taxonomic qualifications remain.",
+      "not_established": [
+        "Universal positive regional response",
+        "Actual food-consumption fraction",
+        "Different effect magnitude from the separate full-roster outcome",
+        "Independent replication of B58E",
+        "Equivalence of the within-genus association to zero"
+      ],
+      "sources": [
+        "results/conditional_plant_associations.csv",
+        "results/conditional_support.csv",
+        "results/result.json"
+      ]
+    },
+    {
+      "id": "resource_vs_flight_space",
+      "status": "MECHANISM_NOT_IDENTIFIED",
+      "claim": "The composition pattern identifies the relative causal contributions of food-resource supply and physical flight-space constraints.",
+      "source_stages": [
+        "B58D",
+        "B58E",
+        "B58H",
+        "B60B"
+      ],
+      "source_urls": [
+        "https://github.com/zuizui0223/batter/blob/27b663fd5e778f69f5cac87511215fcebe20dc92/prospective/macro_layered_sdm/STAGE_B58D_RESULT_DECISION.md",
+        "https://github.com/zuizui0223/batter/blob/27b663fd5e778f69f5cac87511215fcebe20dc92/prospective/macro_layered_sdm/STAGE_B58E_RESULT_DECISION.md",
+        "https://github.com/zuizui0223/batter/blob/27b663fd5e778f69f5cac87511215fcebe20dc92/prospective/macro_layered_sdm/STAGE_B58H_STRICT_RESOURCE_STRUCTURE_RESULT_DECISION.md",
+        "https://github.com/zuizui0223/batter/blob/27b663fd5e778f69f5cac87511215fcebe20dc92/prospective/macro_layered_sdm/STAGE_B60B_MATCHED_DISPARITY_FOREST_RESULT_DECISION.md"
+      ],
+      "allowed_statement": "Range overlap, compiled traits, vegetation profiles and recorded food-plant geography constrain associations and prediction, but do not jointly measure the two mechanisms.",
+      "missing_identification": [
+        "Direct local food availability or vertical resource gradient",
+        "Direct usable flight-space measurements",
+        "Realized height use or comparable independent mechanism-discriminating contrast"
+      ],
+      "not_established": [
+        "Resource-mediated causal effect",
+        "Flight-space-mediated causal effect",
+        "Local coexistence or measured vertical niche separation"
+      ]
+    },
+    {
+      "id": "prediction_results_role",
+      "status": "SUPPORTING_RESULTS_CLOSED",
+      "claim": "Trait-completion prediction and error attribution provide evidence about prediction performance and data completion.",
+      "source_stages": [
+        "EXT12",
+        "EXT13"
+      ],
+      "source_commit": "62a2e197a9dd289e46f9c9af88ebf89541c96ced",
+      "allowed_statement": "Retain the reported performance and original failed adoption criteria as supporting evidence.",
+      "not_established": [
+        "A causal ecological mechanism inferred from prediction improvement",
+        "Observed vertical coexistence from a target without observed height use"
+      ],
+      "new_prediction_run_authorized_by_this_readout": false
+    }
+  ]
+}

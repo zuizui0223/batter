@@ -1,0 +1,40 @@
+{
+  "stage": "B59-EXT14 independent production code review",
+  "status": "PASS",
+  "script_sha256": "cbe74988cd45491a2e83d6f773cf38eaf39d54e0d484fb2a03e00273b6144f0c",
+  "protocol_sha256": "58f5ebc598d912c9382ef0a7447db1c6c98291a99cd70432f06f9b869b6c25a5",
+  "blocking_corrections": [],
+  "review_method": "Read-only full source review, cross-checked against original JSON structure and B58E source code; no execution of production or original analysis.",
+  "checks": [
+    {
+      "id": "source_only",
+      "status": "PASS",
+      "finding": "Standard-library ZIP/JSON/CSV extraction with pinned source archive and four members; no fitting, resampling, optimization, new p-value or bootstrap interval calculation."
+    },
+    {
+      "id": "source_and_units",
+      "status": "PASS",
+      "finding": "All 35 full and 20 conditional F/CI values copied from their correct source response; original regional means and positive-region counts checked; common total-response SD explicitly separated from conditional-response SD."
+    },
+    {
+      "id": "point_arithmetic_only",
+      "status": "PASS",
+      "finding": "Seven scope rows retain literal point signs, plant sum/difference, vertebrate+unknown, full component sum and residual. All derived uncertainty fields remain null with JOINT_DRAWS_NOT_ARCHIVED."
+    },
+    {
+      "id": "support_unknowns",
+      "status": "PASS",
+      "finding": "Four conditional PASS regions, Europe STOP with unarchived counts left null, Australasia NOT_REPORTED with counts null. Unknown diet classification retained separately from biological strategies."
+    },
+    {
+      "id": "source_nulls",
+      "status": "PASS",
+      "finding": "Original family/genus null dictionaries copied intact. Their files are identified as 1999 conditional plant_residual nulls, not the missing component bootstrap. No null is recomputed."
+    },
+    {
+      "id": "provenance_and_scope",
+      "status": "PASS",
+      "finding": "Source paths, manifest, protocol/code receipt and source/scoring limits are retained; result explicitly post-outcome with no new fits, tests or independent replication."
+    }
+  ]
+}
