@@ -1,0 +1,88 @@
+name: B58V saved atlas verification and release
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58v-readout.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 rasterio==1.4.3
+      - name: Recover completed atlas and species exporter inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered release
+          gh api repos/zuizui0223/batter/actions/artifacts/15977165966/zip > recovered/atlas.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/range.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911971675/zip > recovered/b57.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15968746556/zip > recovered/b58b.zip
+      - name: Verify saved output independently, without recalculating atlas
+        run: |
+          python - <<'PY'
+          import json,hashlib,zipfile
+          from pathlib import Path
+          import numpy as np,pandas as pd,rasterio
+          p=Path("recovered/atlas.zip");o=Path("release")
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          assert sha(p.read_bytes())=="9f45da134588d09944eeae68086165c61951ce7ba671fb031ff0df566666dde8"
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              for n in z.namelist():
+                  if n.endswith("/"):continue
+                  dest=o/Path(n).name
+                  assert not dest.exists()
+                  dest.write_bytes(z.read(n))
+          r=json.loads((o/"result.json").read_text());m=json.loads((o/"raster_manifest.json").read_text())
+          assert r["height_calibrated"] is False and r["new_hypothesis_scores"] is False
+          for f,v in m.items():
+              assert sha((o/f).read_bytes())==v["sha256"]
+              with rasterio.open(o/f) as s:
+                  assert s.crs.to_epsg()==6933 and s.shape==(142,360) and s.nodata==-9999 and list(s.descriptions)==v["bands"]
+                  assert (s.read()!=s.nodata).sum((1,2)).tolist()==v["finite_pixels_per_band"]
+          d=pd.read_csv(o/"global_native_parent_atlas.csv.gz")
+          f=pd.read_csv(o/"forest_foliage_profiles.csv.gz")
+          v=pd.read_csv(o/"forest_two_band_scenarios.csv.gz")
+          assert d.parent_id.is_unique and f.parent_id.is_unique and len(f)==3774
+          assert len(v)==3774*15 and not v.duplicated(["parent_id","scenario","K"]).any()
+          assert len(d)==r["native_grid"]["atlas_rows"]
+          assert (d.mapped_richness>0).sum()==15206 and d.mapped_richness.sum()==335117
+          assert (d.classified_richness+d.unclassified_richness==d.mapped_richness).all()
+          assert np.max(abs(f.filter(regex="^foliage_mass_").sum(1)-1))<1e-10
+          assert (v.physical_known+v.physical_unknown==v.mapped_richness).all()
+          t=v[v.mapped_richness>0]
+          assert (t.full_pool_upper_fraction_lower<=t.full_pool_upper_fraction_upper+1e-10).all()
+          assert np.allclose(t.full_pool_upper_fraction_lower+t.full_pool_lower_fraction_upper,1)
+          assert np.allclose(t.full_pool_upper_fraction_upper+t.full_pool_lower_fraction_lower,1)
+          assert v.loc[v.mapped_richness==0,"full_pool_upper_fraction_lower"].isna().all()
+          report={"status":"PASS","source_artifact":15977165966,"source_sha256":sha(p.read_bytes()),
+                  "raster_count":len(m),"raster_band_count":sum(len(x["bands"]) for x in m.values()),"data_files":len(list(o.iterdir())),
+                  "global_rows":len(d),"quality_parents":len(f),"scenario_rows":len(v)}
+          (o/"release_verification.json").write_text(json.dumps(report,indent=2))
+          print("B58V_RELEASE_CHECK",json.dumps(report))
+          print("B58V_RESULT",json.dumps({k:v for k,v in r.items() if k not in ["source_receipts","audit"]}))
+          print("B58V_AUDIT",json.dumps(r["audit"]))
+          PY
+      - name: Verify local species exporter separately
+        run: |
+          python prospective/macro_layered_sdm/stage_b58v_query_species.py recovered "${RUNNER_TEMP}/query" --selftest | tee release/species_query_audit.txt
+          cp prospective/macro_layered_sdm/STAGE_B58V_INTEGRATED_ATLAS_PROTOCOL.md release/PROTOCOL.md
+          cp prospective/macro_layered_sdm/B58V_INTEGRATED_ATLAS_README.md release/README.md
+          cp prospective/macro_layered_sdm/stage_b58v_query_species.py release/query_species.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: B58V-verified-integrated-atlas-v0.1
+          path: release/
+          retention-days: 30
+          if-no-files-found: error
