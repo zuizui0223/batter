@@ -1,0 +1,32 @@
+name: Historical manuscript source readback
+on:
+  push:
+    branches: [analysis/canopy-reference-height-20261205]
+    paths:
+      - '.github/workflows/batter_historical_source_readback.yml'
+      - 'prospective/canopy_reference_height/integrated_synthesis_20261206/broad_synthesis/historical_readback/read_historical.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            prospective/canopy_reference_height/integrated_synthesis_20261206/broad_synthesis/
+      - name: Fetch exact historical source objects
+        run: |
+          for ref in 37db295e0940108dbf5f8c678024cfb11e7efa95 1378e8041549d9c3eb8927fb3d85e10d9e9fd3bc 385b12eb18c811b281d7ecacd5d9bc940eea1a6c 55fc88a54e6b5670f47b4f0c02eb9290dc220ea5 11983be0b30adcb7c8244f104bbd0652e08b1644 ef9ef2ccfab74211c9b2f3b6ba42e8707bf553e0; do
+            git fetch --no-tags --depth=1 --filter=blob:none origin "$ref"
+          done
+      - name: Verify and extract original source evidence
+        run: python prospective/canopy_reference_height/integrated_synthesis_20261206/broad_synthesis/historical_readback/read_historical.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: historical-source-readback
+          path: /tmp/batter-historical-readback
+          retention-days: 90
