@@ -1,0 +1,43 @@
+name: B60F consolidated resource prediction evidence
+on:
+  push:
+    branches: ['prospective/macro-foliage-richness-20261206']
+    paths:
+      - 'prospective/macro_layered_sdm/stage_b60f_resource_prediction_synthesis.py'
+      - 'prospective/macro_layered_sdm/stage_b60f_independent_replay.py'
+      - '.github/workflows/macro-layered-b60f-resource-synthesis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+      B60F_PROTOCOL_COMMIT: 'd0018ba8970d4927581bf4e6c224df2ecb59d7a1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 matplotlib==3.10.8
+      - name: Recover completed and independently verified source stages
+        run: |
+          mkdir -p recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15986602221/zip > recovered/b60c.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15986724165/zip > recovered/b60d.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15987612986/zip > recovered/b60e.zip
+      - name: Consolidate the known results without new scoring
+        run: python prospective/macro_layered_sdm/stage_b60f_resource_prediction_synthesis.py recovered/b60c.zip recovered/b60d.zip recovered/b60e.zip b60f
+      - name: Independently verify numerical tables and figure values
+        run: python prospective/macro_layered_sdm/stage_b60f_independent_replay.py recovered/b60c.zip recovered/b60d.zip recovered/b60e.zip b60f b60f/b60f_independent_review.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b60f-resource-prediction-synthesis
+          path: b60f/
+          retention-days: 30
