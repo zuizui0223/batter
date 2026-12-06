@@ -1,0 +1,75 @@
+name: B58M fruit morphology and bat mass source census
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58m-source.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 openpyxl==3.1.5 requests==2.32.5
+      - name: Recover exact reference material
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered source
+          gh api repos/zuizui0223/batter/actions/artifacts/15968568878/zip > recovered/combine.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970516029/zip > recovered/b58f.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15972305574/zip > recovered/gift.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911971675/zip > recovered/b57.zip
+          curl -fLsS --max-time 60 https://zenodo.org/api/records/15476707 > source/zenodo_record.json
+          curl -fLsS --max-time 120 https://zenodo.org/records/15476707/files/NeotFruitMorpho.xlsx?download=1 > source/NeotFruitMorpho.xlsx
+      - name: Audit exact bytes and actual workbook schema before scoring
+        run: |
+          python - <<'PY'
+          import json,hashlib,zipfile,io,collections
+          from pathlib import Path
+          import pandas as pd,openpyxl
+          root=Path("recovered");out=Path("source")
+          b=(out/"NeotFruitMorpho.xlsx").read_bytes()
+          assert hashlib.md5(b).hexdigest()=="9ab5385a3437ca0b19010f98013a64c8"
+          a=json.loads((out/"zenodo_record.json").read_bytes())
+          f=[f for f in a["files"] if f["key"]=="NeotFruitMorpho.xlsx"];assert len(f)==1 and f[0]["size"]==len(b)
+          print("B58M_FRUIT_SOURCE",json.dumps({"record":a["id"],"doi":a["doi"],"license":a["metadata"].get("license"),"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}))
+          w=openpyxl.load_workbook(io.BytesIO(b),read_only=True,data_only=True)
+          schemas={}
+          for s in w:
+              rows=[]
+              for r in s.iter_rows(min_row=1,max_row=min(12,s.max_row or 12),values_only=True):rows.append(list(r))
+              schemas[s.title]={"dimensions":[s.max_row,s.max_column],"first_rows":rows}
+          print("B58M_WORKBOOK",json.dumps(schemas,default=str,ensure_ascii=False))
+          pin={"combine.zip":"95a23348f439c8dff9545427509653e19a1bc6092b0e4ff8b4830f51e7b86b91","b58f.zip":"467114e1d6abe6761d1854ff30f9e14261f86163ed23e452c25fb013ef7f6c3e","gift.zip":"9869365a75a854b42265958207c8b5389a7090ec029f4fe9ae6af5af7335bb1b","b57.zip":"8fe6ac6bf59b19ddb8deab97917ab113f99afd53068d8decfd2f7954274dd213"}
+          members={}
+          for k,v in pin.items():
+              assert hashlib.sha256((root/k).read_bytes()).hexdigest()==v,k
+              with zipfile.ZipFile(root/k) as z:
+                  assert z.testzip() is None
+                  members[k]=z.namelist()
+                  if k=="combine.zip":
+                      for name in ["combine_reported.csv","combine_sources.csv"]:
+                          q=[p for p in z.namelist() if p.endswith(name)];assert len(q)==1
+                          raw=z.read(q[0]);h=hashlib.sha256(raw).hexdigest()
+                          d=pd.read_csv(io.BytesIO(raw),dtype=str,keep_default_na=False)
+                          cols=[c for c in d if "mass" in c.lower() or "weight" in c.lower()]
+                          print("B58M_COMBINE",name,h,len(d),list(d.columns),json.dumps(d[d.order.str.lower()=="chiroptera"][["iucn2020_binomial","phylacine_binomial"]+cols].head(5).to_dict("records")))
+                  if k=="b57.zip":
+                      q=[p for p in z.namelist() if p.endswith("fine_trait_mapping.csv")];assert len(q)==1
+                      d=pd.read_csv(io.BytesIO(z.read(q[0])))
+                      print("B58M_BAT_WING",list(d.columns),len(d))
+          (out/"source_receipt.json").write_text(json.dumps({"status":"PASS","effect_scoring":False,"fruit_sha256":hashlib.sha256(b).hexdigest(),"schemas":schemas,"other_source_pins":pin,"members":members},indent=2,default=str,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b58m-fruit-source
+          path: source/
+          retention-days: 30
+          if-no-files-found: error
