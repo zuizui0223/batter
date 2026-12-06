@@ -1,0 +1,93 @@
+name: B59H prey trait source and stage audit
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59h-prey-traits.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 requests==2.32.5 openpyxl==3.1.5
+      - name: Verify source schemas and life-stage provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b59h
+          gh api repos/zuizui0223/batter/actions/artifacts/15979437378/zip > recovered/b59f.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978629043/zip > recovered/b59e.zip
+          python - <<'PY'
+          import hashlib,io,json,zipfile,xml.etree.ElementTree as ET
+          from pathlib import Path
+          import requests,pandas as pd,openpyxl
+          out=Path("b59h");rec={}
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def get(url,cap=12000000):
+              with requests.get(url,stream=True,timeout=(10,35)) as r:
+                  r.raise_for_status();b=bytearray()
+                  for c in r.iter_content(65536):
+                      b.extend(c)
+                      if len(b)>cap:raise ValueError("byte limit")
+                  return bytes(b)
+          def store(k,fn):
+              try:rec[k]=fn()
+              except Exception as e:rec[k]={"status":"SOURCE_STOP","reason":type(e).__name__+": "+str(e)[:220]}
+              (out/"receipt.json").write_text(json.dumps(rec,indent=2,default=str))
+              print("B59H_SOURCE",k,json.dumps(rec[k],default=str)[:24000],flush=True)
+          def dwca():
+              url="https://ipt.biodiversity.be/archive.do?r=arthropod-trait-dataset&v=1.1"
+              b=get(url)
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert z.testzip() is None
+                  d={}
+                  for n in z.namelist():
+                      if n.endswith(".txt") or n.endswith(".csv"):
+                          t=z.read(n).decode("utf-8-sig",errors="strict").splitlines()
+                          d[n]={"lines":len(t),"first_lines":t[:3]}
+                      elif n.endswith("meta.xml"):d[n]=z.read(n).decode()
+                  (out/"NW_Europe_arthropod_dwca.zip").write_bytes(b)
+                  # Metadata and schema only; no trait-response effects.
+                  return {"status":"PASS","url":url,"sha256":sha(b),"bytes":len(b),"schema":d}
+          def disperse():
+              a=json.loads(get("https://api.figshare.com/v2/articles/13148333",2000000))
+              (out/"disperse_metadata.json").write_text(json.dumps(a,indent=2))
+              files=[]
+              for f in a["files"]:
+                  if not f["name"].lower().endswith((".csv",".xlsx")) or f["size"]>5000000:continue
+                  b=get(f.get("downloadUrl") or f.get("download_url") or ("https://figshare.com/ndownloader/files/"+str(f["id"])))
+                  assert len(b)==f["size"] and hashlib.md5(b).hexdigest()==(f.get("computed_md5") or f.get("supplied_md5"))
+                  p=out/("DISPERSE_"+str(f["id"])+"_"+Path(f["name"]).name);p.write_bytes(b)
+                  if p.suffix.lower()==".xlsx":
+                      w=openpyxl.load_workbook(io.BytesIO(b),read_only=True,data_only=True)
+                      sch={s.title:{"rows":s.max_row,"cols":s.max_column,"first_rows":[list(x) for x in s.iter_rows(min_row=1,max_row=6,values_only=True)]} for s in w}
+                  else:
+                      d=pd.read_csv(io.BytesIO(b),dtype=str,keep_default_na=False)
+                      sch={"rows":len(d),"columns":list(d),"first_rows":d.head(3).to_dict("records")}
+                  files.append({"name":p.name,"sha256":sha(b),"schema":sch})
+              return {"status":"PASS" if files else "CATALOGUE_ONLY","doi":a.get("doi"),"files":files}
+          def prey_stages():
+              raw=Path("recovered/b59f.zip").read_bytes();assert sha(raw)=="9d6e43cd65708d6b2af5711c6b9c905880283328f86e485f1f7ec56173decffe"
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  n=[x for x in z.namelist() if x.endswith("batbase_source_eligibility.csv.gz")];assert len(n)==1
+                  d=pd.read_csv(io.BytesIO(z.read(n[0])),compression="gzip",dtype=str,keep_default_na=False)
+              p=d[d.primary_order_record=="True"]
+              print("B59H_BATBASE_FIELDS",json.dumps(list(d.columns)))
+              # Original un-enriched snapshot contains specimen life stages; recover it in next analysis if needed.
+              return {"status":"PASS","rows":len(p),"target_labels":p.target_taxon_name.nunique(),"target_orders":p.order.value_counts().to_dict(),
+                      "stage_fields":[k for k in d if "life_stage" in k]}
+          store("NW_Europe",dwca);store("DISPERSE",disperse);store("prey_source",prey_stages)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59h-prey-trait-sources
+          path: b59h/
+          retention-days: 30
+          if-no-files-found: error
