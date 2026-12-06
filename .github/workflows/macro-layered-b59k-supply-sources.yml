@@ -1,0 +1,83 @@
+name: B59K paired insect supply and bat activity source intake
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59k-supply-sources.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pandas==2.2.3 openpyxl==3.1.5
+      - name: Recover original paired resource/activity source data
+        run: |
+          mkdir b59k
+          python - <<'PY'
+          import requests,json,hashlib,zipfile,io,re
+          from pathlib import Path
+          import pandas as pd
+          out=Path("b59k");receipt={}
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def get(url,cap=20000000,params=None):
+              with requests.get(url,params=params,stream=True,timeout=(10,35),headers={"User-Agent":"ecological-source-audit/1.0"}) as r:
+                  r.raise_for_status();b=bytearray()
+                  for c in r.iter_content(65536):
+                      b.extend(c)
+                      if len(b)>cap:raise ValueError("byte cap")
+                  return bytes(b)
+          def table(n,b):
+              if n.lower().endswith(".csv"):
+                  a=pd.read_csv(io.BytesIO(b),dtype=str,keep_default_na=False,encoding="utf-8-sig")
+                  return {"rows":len(a),"columns":list(a),"first_rows":a.head(2).to_dict("records")}
+              return {}
+          def save(n,b):
+              (out/n).write_bytes(b);return {"file":n,"bytes":len(b),"sha256":sha(b),**table(n,b)}
+          def usgs():
+              url="https://www.sciencebase.gov/catalog/item/62eafa71d34eacf53971d30b?format=json"
+              a=json.loads(get(url,2000000))
+              assert a["id"]=="62eafa71d34eacf53971d30b"
+              (out/"usgs_item.json").write_text(json.dumps(a,indent=2))
+              print("B59K_USGS_FILES",json.dumps(a.get("files",[])),flush=True)
+              files=[]
+              for f in a.get("files",[]):
+                  n=f["name"];size=f.get("size",0)
+                  if not n.lower().endswith((".csv",".xml",".txt",".xlsx")) or size>15000000:continue
+                  try:
+                      b=get(f["url"])
+                      if size:assert len(b)==size
+                      files.append(save("usgs_"+Path(n).name,b))
+                  except Exception as e:files.append({"name":n,"stop":type(e).__name__+": "+str(e)[:160]})
+              return {"doi":"10.5066/P9R3HLVZ","source":"ScienceBase","title":a.get("title"),"files":files}
+          def lakes():
+              b=get("https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5901160/supplementaryFiles")
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert z.testzip() is None
+                  a=[{"name":f.filename,"bytes":f.file_size} for f in z.infolist()]
+                  for f in z.infolist():
+                      if f.filename.lower().endswith((".csv",".xlsx",".tsv",".txt")) and f.file_size<10000000:
+                          save("lakes_"+Path(f.filename).name,z.read(f.filename))
+              return {"doi":"10.1002/ece3.3943","archive_sha256":sha(b),"members":a}
+          def frick():
+              # DOI resolves to the published UC Berkeley data repository. Metadata route only.
+              b=get("https://api.datacite.org/dois/10.7291/D1HM40",2000000);a=json.loads(b)["data"]["attributes"]
+              (out/"frick_datacite.json").write_bytes(b)
+              return {"doi":"10.7291/D1HM40","url":a.get("url"),"relatedIdentifiers":a.get("relatedIdentifiers"),"titles":a.get("titles"),"descriptions":a.get("descriptions")}
+          for k,fn in [("Grand_Canyon",usgs),("German_lakes",lakes),("UV_experiment",frick)]:
+              try:receipt[k]=fn()
+              except Exception as e:receipt[k]={"status":"SOURCE_STOP","reason":type(e).__name__+": "+str(e)[:250]}
+              (out/"receipt.json").write_text(json.dumps(receipt,indent=2,default=str))
+              print("B59K_SOURCE",k,json.dumps(receipt[k],default=str)[:28000],flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59k-resource-supply-sources
+          path: b59k/
+          retention-days: 30
+          if-no-files-found: error
