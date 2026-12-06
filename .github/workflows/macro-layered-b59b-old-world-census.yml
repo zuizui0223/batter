@@ -1,0 +1,38 @@
+name: B59B Old World resource source census
+on:
+  push:
+    branches: [analysis/old-world-resource-geography-20261206]
+    paths: ['.github/workflows/macro-layered-b59b-old-world-census.yml','prospective/macro_layered_sdm/stage_b59b_old_world_census.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 pyreadr shapely==2.1.1 openpyxl==3.1.5
+      - name: Recover exact original and pinned botanical and macro sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b59b
+          curl -fLsS --max-time 90 https://ndownloader.figshare.com/files/27459533 > recovered/aziz.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15968746556/zip > recovered/scores.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/b54.zip
+          for f in wcvp_names.rda wcvp_distributions.rda; do
+            curl -fLsS --max-time 180 "https://raw.githubusercontent.com/matildabrown/rWCVPdata/c0c0be70f7b27afcf59a253d0a374e102bee293d/data/$f" > "recovered/$f"
+          done
+          curl -fLsS --max-time 60 https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/geojson/level3.geojson > recovered/level3.geojson
+      - run: python prospective/macro_layered_sdm/stage_b59b_old_world_census.py recovered b59b
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59b-old-world-resource-census
+          path: b59b/
+          retention-days: 30
+          if-no-files-found: warn
