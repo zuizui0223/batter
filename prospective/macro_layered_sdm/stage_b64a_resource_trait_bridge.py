@@ -186,7 +186,7 @@ def main(root, out):
                             "axis": axis, "field": DIMENSIONS[axis][0], "unit": "mm",
                             "historical_log_value": choice.log_value, "historical_value": value,
                             "qualified_value": qualified,
-                            "nonphotographic_value": qualified if source_class != "Photograph" else "",
+                            "value_excluding_documented_photographs": qualified if source_class != "Photograph" else "",
                             "source": source, "source_class": source_class, "qualification": status,
                             "row_genus_average_flag": row_flag, "source_reference": reference,
                             "source_url": url, "source_notes": notes, "source_rows": source_rows,
@@ -200,7 +200,7 @@ def main(root, out):
         source_audit.append({"accepted_id": plant, "accepted_name": catalogue.loc[plant, "accepted_name"],
                             "axis": "HEIGHT", "field": "plant_max_vegetative_height_m", "unit": "m",
                             "historical_log_value": row.HEIGHT, "historical_value": value,
-                            "qualified_value": value, "nonphotographic_value": "",
+                            "qualified_value": value, "value_excluding_documented_photographs": "",
                             "source": "GIFT 3.2 trait 1.6.2", "source_class": "aggregated_species_maximum_vegetative_height",
                             "qualification": "plant_stature_only_actual_resource_height_unknown",
                             "row_genus_average_flag": "not_an_axis_in_this_source",
@@ -227,14 +227,14 @@ def main(root, out):
                 row[field + "_source_class"] = selected.source_class
                 row[field + "_qualification"] = selected.qualification
                 if field != "plant_max_vegetative_height_m":
-                    row[field + "_nonphotographic"] = selected.nonphotographic_value
+                    row[field + "_excluding_documented_photographs"] = selected.value_excluding_documented_photographs
             else:
                 row[field] = ""
                 row[field + "_source"] = ""
                 row[field + "_source_class"] = ""
                 row[field + "_qualification"] = "unavailable_in_frozen_sources"
                 if field != "plant_max_vegetative_height_m":
-                    row[field + "_nonphotographic"] = ""
+                    row[field + "_excluding_documented_photographs"] = ""
         row.update(actual_resource_height_m="", actual_feeding_height_m="",
                    actual_height_status="not_measured_in_linked_food_record",
                    record_interpretation="documented_positive_food_link_not_availability_or_absence")
@@ -256,7 +256,7 @@ def main(root, out):
         "plant_max_vegetative_height": ["plant_max_vegetative_height_m"],
         "fruit_and_seed_width": ["fruit_width_mm", "seed_width_mm"],
         "fruit_seed_and_plant_max_height": ["fruit_width_mm", "seed_width_mm", "plant_max_vegetative_height_m"],
-        "fruit_width_nonphotographic": ["fruit_width_mm_nonphotographic"],
+        "fruit_width_excluding_documented_photographs": ["fruit_width_mm_excluding_documented_photographs"],
         "actual_resource_height": ["actual_resource_height_m"],
         "actual_feeding_height": ["actual_feeding_height_m"],
     }
@@ -287,7 +287,7 @@ def main(root, out):
                                     "B58R broad-group support stop", "B63B unstable taxonomic identity transfer"],
         "original_macro_minimum_broad_groups": 8, "original_disjoint_minimum_focal_bats": 10,
         "historical_seed_substitution_values_quarantined": 2,
-        "notes": "Photograph dimensions are flagged and have separate nonphotographic fields; GIFT height is plant stature only."
+        "notes": "Separate fields exclude only documented Guerra photographs. Unflagged Pizo/Manu values are not certified nonphotographic or original specimen measurements. GIFT height is plant stature only."
     }
     write_json(out / "resource_use_gate.json", gate)
     result = {

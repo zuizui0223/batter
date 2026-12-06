@@ -44,8 +44,10 @@ Any other affirmative or ambiguous substitution flag must stop for source review
 not be silently accepted. No genus, family, or nearest-species imputation.
 
 Keep photograph-derived dimensions visibly flagged as such. Export the compiled
-value and a separate non-photographic value so that these are never represented as
-unqualified specimen measurements. Do not overwrite the historical B58P artifact
+value and a separate value excluding documented photographs so that these are
+never represented as unqualified specimen measurements. This exclusion covers
+only the explicit Guerra Photograph source label; the retained Pizo/Manu methods
+are not certified as non-photographic. Do not overwrite the historical B58P artifact
 or silently recompute its original results. Pizo and Manu remain source-reported
 compilations; absence of an imputation flag is not proof of original field sampling.
 
