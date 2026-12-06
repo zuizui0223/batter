@@ -1,0 +1,47 @@
+{
+  "status": "EXECUTED_CONDITIONAL_BINARY_MK_MAPS",
+  "seed": 20261206,
+  "maps_per_tree_prior": 999,
+  "code_sha256": "20f7279dfb0c43be4b513538709956fe504ab473e020e85b1ad14a3282d9fc90",
+  "protocol_sha256": "0e9f29cfeec37a4cebe1d977aba8d0971be25ae10c097e6218afebe3eec0201c",
+  "inputs": {
+    "prospective/trait_divergence_depth/inputs/species_roster.csv": "391454ca6856ee62f46a1e4942e505ff476e2b03e5caf126a75e58f0b3e96dcf",
+    "prospective/trait_divergence_depth/inputs/source_lock.json": "951d0390843737672866a664037e2f2e46558928e5bf3f4ad6979e38c2a866de",
+    "prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/node_ages.npz": "0081a5948191e33b3f9914f4dbe2934d1affa76861962bf3a4d459abc88830e1"
+  },
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0"
+  },
+  "rate_bounds_per_myr": [
+    1e-06,
+    10.0
+  ],
+  "age_bins_ma": [
+    0,
+    10,
+    25,
+    "infinity"
+  ],
+  "state_definition": "det_fruit > 50, missing values excluded",
+  "model": "binary symmetric Mk; homogeneous q; root prior uniform or observed tip frequency",
+  "conditional_mapping": "pruning node states; parity-conditioned Poisson branch jumps; uniform event times given jump count",
+  "limitations": [
+    "Conditional on fitted q and each dated tree; no rate posterior integrated",
+    "Two root priors are sensitivity assumptions, not independent analyses",
+    "Observed-tip-frequency root prior is data-dependent",
+    "No dietary measurement or classification error propagated",
+    "Events in Ma are inferred histories under Mk, not empirically dated transitions",
+    "Do not rank event ages against continuous-trait contrast-energy D",
+    "Sampled 20 trees are not independent ecological replicates"
+  ],
+  "outputs": {
+    "diet_events.csv.gz": "9f2a71439312e350cc5b5156ed1fb906ceae1abada5eb6bb6a3a022cf3179b7d",
+    "diet_maps.csv.gz": "638ee2ed28a0948b16d21fac399d2e8b093e195d07f9660673282e160f4d3186",
+    "diet_species.csv": "c43407361c9101da1e3baf254dfecf0ff148979593a89abca9071488508f5dd4",
+    "diet_summary.csv": "f5ef8a73a5d932e711c0843f5013a1f2911df66d459c6a1eba28d741b22443f5",
+    "diet_verification.json": "6340d0d1a1540baac5b675ec536df5e20bf56706c9d351ddb270310b1946ebbe"
+  }
+}

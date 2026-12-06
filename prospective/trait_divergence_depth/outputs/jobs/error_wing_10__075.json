@@ -1,0 +1,129 @@
+{
+  "status": "COMPLETE",
+  "scenario": "error_wing_10",
+  "tree": 75,
+  "n_species": 49,
+  "n_contrasts": 48,
+  "root_age_ma": 56.28000000000003,
+  "error_cv_wing": 0.1,
+  "error_cv_voice": 0.0,
+  "mass_adjusted": false,
+  "B": 4999,
+  "fit": {
+    "nll_standardized": 167.98998889269757,
+    "success": true,
+    "max_projected_gradient": 5.956450040414952e-07,
+    "eigen_min_standardized": 0.02573017104519065,
+    "near_singular_rate": false,
+    "scaled_rates": [
+      0.15912979593083837,
+      0.3400566566345433,
+      1.0000000145102412
+    ],
+    "rates": [
+      0.036381539184303174,
+      0.000277382752177145,
+      0.0033724319287235806
+    ],
+    "starts": [
+      {
+        "nll": 167.98998889269774,
+        "success": true,
+        "iterations": 31
+      },
+      {
+        "nll": 167.98998889269757,
+        "success": true,
+        "iterations": 17
+      }
+    ],
+    "rate_correlation": [
+      [
+        1.0,
+        0.798991030393986,
+        -0.3087916773788116
+      ],
+      [
+        0.798991030393986,
+        1.0,
+        -0.6686195986831562
+      ],
+      [
+        -0.3087916773788116,
+        -0.6686195986831562,
+        1.0
+      ]
+    ]
+  },
+  "traits": [
+    {
+      "trait": "height",
+      "D": 0.10521857913611478,
+      "weighted_node_age_ma": 5.921701633780543,
+      "null_D_mean": 0.21756897672811368,
+      "null_D_q025": 0.08899721103975239,
+      "null_D_median": 0.22274806033072583,
+      "null_D_q975": 0.3317198019481153,
+      "largest_node_share": 0.6622076452384121,
+      "largest_node_age_ma": 0.5006099999999947,
+      "largest_node_descendants": [
+        "anoura_caudifer",
+        "anoura_geoffroyi"
+      ]
+    },
+    {
+      "trait": "wing",
+      "D": 0.2518182388198587,
+      "weighted_node_age_ma": 14.172330480781655,
+      "null_D_mean": 0.16554742530081848,
+      "null_D_q025": 0.0722412507431153,
+      "null_D_median": 0.16455818384904244,
+      "null_D_q975": 0.26561809337077613,
+      "largest_node_share": 0.19313151941132634,
+      "largest_node_age_ma": 0.5006099999999947,
+      "largest_node_descendants": [
+        "anoura_caudifer",
+        "anoura_geoffroyi"
+      ]
+    },
+    {
+      "trait": "voice",
+      "D": 0.27114545597588013,
+      "weighted_node_age_ma": 15.260066262322542,
+      "null_D_mean": 0.3332965365174088,
+      "null_D_q025": 0.24738687473624796,
+      "null_D_median": 0.33030290313213595,
+      "null_D_q975": 0.4379306435259239,
+      "largest_node_share": 0.15878621203246876,
+      "largest_node_age_ma": 4.007990000000007,
+      "largest_node_descendants": [
+        "sturnira_lilium",
+        "sturnira_tildae"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "comparison": "height_minus_voice",
+      "difference_D": -0.16592687683976537,
+      "difference_weighted_age_ma": -9.338364628542,
+      "p": 0.7414,
+      "holm_p": 0.7414,
+      "monte_carlo_se": 0.006192350765258699,
+      "null_difference_q025": -0.2763029482234749,
+      "null_difference_median": -0.11305523446264121,
+      "null_difference_q975": 0.02750505821217884
+    },
+    {
+      "comparison": "wing_minus_voice",
+      "difference_D": -0.019327217156021426,
+      "difference_weighted_age_ma": -1.0877357815408863,
+      "p": 0.0104,
+      "holm_p": 0.0208,
+      "monte_carlo_se": 0.0014347013626535663,
+      "null_difference_q025": -0.3015926115304987,
+      "null_difference_median": -0.1665938853087773,
+      "null_difference_q975": -0.0449383020694279
+    }
+  ]
+}

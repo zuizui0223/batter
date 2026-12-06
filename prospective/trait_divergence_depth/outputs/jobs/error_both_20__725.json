@@ -1,0 +1,129 @@
+{
+  "status": "COMPLETE",
+  "scenario": "error_both_20",
+  "tree": 725,
+  "n_species": 49,
+  "n_contrasts": 48,
+  "root_age_ma": 56.28000000000003,
+  "error_cv_wing": 0.2,
+  "error_cv_voice": 0.2,
+  "mass_adjusted": false,
+  "B": 4999,
+  "fit": {
+    "nll_standardized": 178.70897186927948,
+    "success": true,
+    "max_projected_gradient": 5.715552387260847e-05,
+    "eigen_min_standardized": 8.208483971878955e-12,
+    "near_singular_rate": true,
+    "scaled_rates": [
+      0.156602496094724,
+      0.15108059443295233,
+      0.18359140585977549
+    ],
+    "rates": [
+      0.03858113908826081,
+      0.00024292682321188735,
+      0.0014259904064481228
+    ],
+    "starts": [
+      {
+        "nll": 178.70897186936293,
+        "success": true,
+        "iterations": 58
+      },
+      {
+        "nll": 178.70897186927948,
+        "success": true,
+        "iterations": 49
+      }
+    ],
+    "rate_correlation": [
+      [
+        1.0,
+        0.907141284413513,
+        -0.7460886676531905
+      ],
+      [
+        0.907141284413513,
+        1.0,
+        -0.9570135279312467
+      ],
+      [
+        -0.7460886676531905,
+        -0.9570135279312467,
+        1.0
+      ]
+    ]
+  },
+  "traits": [
+    {
+      "trait": "height",
+      "D": 0.09691925398837889,
+      "weighted_node_age_ma": 5.4546156144659665,
+      "null_D_mean": 0.1565495458268126,
+      "null_D_q025": 0.08648274929125967,
+      "null_D_median": 0.15259927631921033,
+      "null_D_q975": 0.24750720775162308,
+      "largest_node_share": 0.4659115753849846,
+      "largest_node_age_ma": 0.9121000000000095,
+      "largest_node_descendants": [
+        "phyllostomus_elongatus",
+        "phyllostomus_hastatus"
+      ]
+    },
+    {
+      "trait": "wing",
+      "D": 0.1334765242932812,
+      "weighted_node_age_ma": 7.512058787225869,
+      "null_D_mean": 0.05525817987228596,
+      "null_D_q025": 0.024126600640620995,
+      "null_D_median": 0.05196428576948411,
+      "null_D_q975": 0.10767059960380045,
+      "largest_node_share": 0.2986759351901891,
+      "largest_node_age_ma": 0.49985000000003765,
+      "largest_node_descendants": [
+        "saccopteryx_bilineata",
+        "saccopteryx_leptura"
+      ]
+    },
+    {
+      "trait": "voice",
+      "D": 0.11888520999328772,
+      "weighted_node_age_ma": 6.690859618422237,
+      "null_D_mean": 0.07731499962681818,
+      "null_D_q025": 0.03273709171165691,
+      "null_D_median": 0.07228183906170939,
+      "null_D_q975": 0.1471159713218797,
+      "largest_node_share": 0.2558814646618181,
+      "largest_node_age_ma": 1.079890000000006,
+      "largest_node_descendants": [
+        "sturnira_lilium",
+        "sturnira_tildae"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "comparison": "height_minus_voice",
+      "difference_D": -0.021965956004908832,
+      "difference_weighted_age_ma": -1.2362440039562697,
+      "p": 0.9792,
+      "holm_p": 0.9792,
+      "monte_carlo_se": 0.002018284419996351,
+      "null_difference_q025": -0.017874890155770953,
+      "null_difference_median": 0.07791569369916473,
+      "null_difference_q975": 0.178809661656946
+    },
+    {
+      "comparison": "wing_minus_voice",
+      "difference_D": 0.014591314299993469,
+      "difference_weighted_age_ma": 0.8211991688036329,
+      "p": 0.142,
+      "holm_p": 0.284,
+      "monte_carlo_se": 0.004936314414621499,
+      "null_difference_q025": -0.09809730865833073,
+      "null_difference_median": -0.020230388467037,
+      "null_difference_q975": 0.04594472575375929
+    }
+  ]
+}

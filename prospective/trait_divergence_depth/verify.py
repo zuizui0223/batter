@@ -3,6 +3,8 @@
 The default run uses synthetic trees and synthetic captures only.  ``--inputs``
 also checks source hashes and the empirical *height fit*, but never computes an
 empirical depth statistic.  Thus it is safe to run before the first depth result.
+``--results`` is a separate, post-analysis check: it reads stored height estimates
+and null draws, reconstructs PIC independently, and never refits any model.
 The calculations below deliberately use independent linear algebra and explicit
 small-tree formulae rather than the fitting/reconstruction implementation.
 """
@@ -367,30 +369,292 @@ def check_bm_closed_form(fit_bm):
     return reports
 
 
+def independent_pic(ages, values):
+    """Direct recursive PIC from MRCA partitions, with no linkage/C/model use."""
+    ages = np.asarray(ages, float)
+    values = np.asarray(values, float)
+    records = []
+
+    def recurse(indices):
+        if len(indices) == 1:
+            return values[indices[0]].copy(), 0., 0., tuple(indices)
+        root = float(np.max(ages[np.ix_(indices, indices)]))
+        remaining = set(indices)
+        groups = []
+        tolerance = 1e-10 * max(1., root)
+        while remaining:
+            anchor = min(remaining)
+            child = sorted(i for i in remaining if ages[anchor, i] < root - tolerance)
+            assert child, "No positive terminal branch in independent tree"
+            groups.append(child)
+            remaining.difference_update(child)
+        assert len(groups) >= 2, "Independent MRCA partition failed"
+        children = [recurse(group) for group in groups]
+        # A true multifurcation can be resolved arbitrarily at its unchanged age.
+        # Summed energy at that age and therefore D are invariant to this choice.
+        state = children[0]
+        for other in children[1:]:
+            mean_a, carry_a, age_a, tips_a = state
+            mean_b, carry_b, age_b, tips_b = other
+            va = root - age_a + carry_a
+            vb = root - age_b + carry_b
+            contrast = (mean_a - mean_b) / np.sqrt(va + vb)
+            ancestor = (mean_a * vb + mean_b * va) / (va + vb)
+            tips = tuple(sorted(tips_a + tips_b))
+            records.append({"tips": tips, "age": root, "contrast": contrast})
+            state = ancestor, va * vb / (va + vb), root, tips
+        return state
+
+    recurse(tuple(range(len(ages))))
+    assert len(records) == len(ages) - 1
+    return records
+
+
+def independent_holm_two(first, second):
+    """Explicit two-hypothesis step-down formula, without the model helper."""
+    if first <= second:
+        small = min(1., 2. * first)
+        return np.array([small, min(1., max(small, second))])
+    small = min(1., 2. * second)
+    return np.array([min(1., max(small, first)), small])
+
+
+def check_saved_results():
+    """Verify completed outputs only; no numerical model fitting/simulation."""
+    out = HERE / "outputs"
+    locked_sources = check_input_hashes()
+    execution = json.loads((out / "execution_all.json").read_text())
+    for name, expected in execution["code_hashes"].items():
+        assert hashlib.sha256((HERE / name).read_bytes()).hexdigest() == expected, \
+            f"Analysis code changed after execution: {name}"
+    for name, expected in execution["input_hashes"].items():
+        assert hashlib.sha256((HERE / "inputs" / name).read_bytes()).hexdigest() == expected, \
+            f"Input changed after execution: {name}"
+    lock = json.loads((HERE / "inputs/source_lock.json").read_text())
+    roster = pd.read_csv(HERE / "inputs/species_roster.csv").set_index("species")
+    estimates = pd.read_csv(out / "height_estimates.csv")
+    tests = pd.read_csv(out / "tree_tests.csv")
+    depths = pd.read_csv(out / "trait_depths.csv")
+    summary = pd.read_csv(out / "summary_tests.csv")
+    saved_nodes = pd.read_csv(out / "primary_node_contrasts.csv")
+    fits = pd.read_csv(out / "fit_diagnostics.csv")
+    assert json.loads((out / "incomplete_jobs.json").read_text()) == []
+    assert not tests.duplicated(["scenario", "tree", "comparison"]).any()
+    assert not depths.duplicated(["scenario", "tree", "trait"]).any()
+    assert not summary.duplicated(["scenario", "comparison"]).any()
+    assert fits.fit_success.all() and fits.max_gradient.le(2e-4).all()
+    traits = ["height", "wing", "voice"]
+    comparisons = ["height_minus_voice", "wing_minus_voice"]
+    cohorts = {}
+    for cohort in ("all", "phyllostomidae", "repeated", "mass"):
+        with np.load(out / f"height_{cohort}.npz", allow_pickle=False) as data:
+            names = data["names"].tolist()
+            r = roster.loc[names].reset_index()
+            mu = data["mu"].copy()
+            v = data["covariance"].copy()
+        table = estimates[estimates.cohort.eq(cohort)].set_index("species").loc[names]
+        assert_close(mu, table.height.to_numpy(), f"Saved height means: {cohort}")
+        assert_close(np.sqrt(np.diag(v)), table.height_se_conditional,
+                     f"Saved height standard errors: {cohort}")
+        y = np.column_stack([mu, np.log(r.AR.to_numpy()), np.log(r.PF.to_numpy())])
+        assert_close(y[:, 1], table.log_AR, f"Saved log AR: {cohort}")
+        assert_close(y[:, 2], table.log_PF, f"Saved log PF: {cohort}")
+        cohorts[cohort] = (r, y)
+    with np.load(ROOT / lock["sources"]["ages"]["path"], allow_pickle=False) as data:
+        tree_ids = data["draw_indices"].astype(int).tolist()
+        all_ages = data["ages_ma"].copy()
+        source_names = data["names"].tolist()
+    assert sorted(tree_ids) == sorted(lock["tree_draws"])
+    scenarios = sorted(tests.scenario.unique())
+    assert len(scenarios) == 16 and len(fits) == 320
+    max_d_error = 0.
+    max_contrast_error = 0.
+    checked_node_vectors = 0
+    unresolved_node_vectors = 0
+    saved_draw_tests = 0
+    checked_depths = 0
+    for scenario in scenarios:
+        cohort = {"phyllostomidae": "phyllostomidae", "repeated_forests": "repeated",
+                  "mass_complete": "mass", "mass_adjusted": "mass"}.get(scenario, "all")
+        r, base_y = cohorts[cohort]
+        y = base_y.copy()
+        if scenario == "mass_adjusted":
+            design = np.column_stack([np.ones(len(r)), np.log(r.analysis_mass_g.to_numpy())])
+            # Direct least squares residualization; no height/rate model refit.
+            coefficients = np.linalg.lstsq(design, y, rcond=None)[0]
+            y = y - design @ coefficients
+        indices = [source_names.index(name) for name in r.species]
+        assert np.array_equal(indices, r.tip.to_numpy(int))
+        for tree_index, tree_id in enumerate(tree_ids):
+            ages = all_ages[tree_index][np.ix_(indices, indices)]
+            root = float(np.max(ages))
+            rec = independent_pic(ages, y)
+            if scenario == "drop_root":
+                rec = [node for node in rec if len(node["tips"]) != len(r)]
+            if scenario == "within_family":
+                rec = [node for node in rec
+                       if len(set(r.family.iloc[list(node["tips"])])) == 1]
+            contrast = np.vstack([node["contrast"] for node in rec])
+            node_ages = np.array([node["age"] for node in rec])
+            energies = contrast ** 2
+            calculated = np.sum(energies * (node_ages / root)[:, None], axis=0) / energies.sum(axis=0)
+            stored = depths[depths.scenario.eq(scenario) & depths.tree.eq(tree_id)].set_index("trait").loc[traits]
+            assert np.all(stored.n_species == len(r)) and np.all(stored.n_contrasts == len(rec))
+            assert_close(calculated, stored.D, f"Independent observed D: {scenario}/{tree_id}",
+                         atol=5e-11, rtol=5e-10)
+            assert_close(calculated * root, stored.weighted_node_age_ma,
+                         f"Weighted node age: {scenario}/{tree_id}")
+            max_d_error = max(max_d_error, float(np.max(np.abs(calculated - stored.D.to_numpy()))))
+            checked_depths += len(traits)
+            difference = calculated[:2] - calculated[2]
+            tests_for_tree = tests[tests.scenario.eq(scenario) & tests.tree.eq(tree_id)].set_index("comparison").loc[comparisons]
+            assert_close(difference, tests_for_tree.difference_D,
+                         f"Paired observed differences: {scenario}/{tree_id}", atol=5e-11, rtol=5e-10)
+            adjusted = independent_holm_two(*tests_for_tree.p.to_numpy())
+            assert_close(adjusted, tests_for_tree.holm_p,
+                         f"Within-tree Holm: {scenario}/{tree_id}", atol=1e-12, rtol=0.)
+            if scenario != "primary":
+                continue
+            node_rows = saved_nodes[saved_nodes.tree.eq(tree_id)]
+            for j, node in enumerate(rec):
+                key = "|".join(sorted(r.species.iloc[list(node["tips"])]))
+                entry = node_rows[node_rows.descendants.eq(key)]
+                if len(entry) != 3:
+                    unresolved_node_vectors += 1
+                    continue
+                entry = entry.set_index("trait").loc[traits]
+                saved = entry.contrast.to_numpy()
+                calculated_vector = node["contrast"]
+                error = min(np.max(np.abs(saved - calculated_vector)),
+                            np.max(np.abs(saved + calculated_vector)))
+                assert error < 2e-8, f"Independent PIC contrast mismatch: {tree_id}/{key}"
+                max_contrast_error = max(max_contrast_error, float(error))
+                assert_close(entry.age_ma, np.full(3, node["age"]), "Saved node age")
+                assert_close(entry.energy, calculated_vector ** 2, "Saved node energy")
+                assert_close(entry.share, calculated_vector ** 2 / energies.sum(axis=0), "Saved node share")
+                checked_node_vectors += 1
+            # At unresolved polytomies, individual PIC bases can differ, while
+            # energy summed at each shared node age remains invariant.
+            for k, trait in enumerate(traits):
+                old = node_rows[node_rows.trait.eq(trait)]
+                assert_close(old.energy.sum(), energies[:, k].sum(), "Total saved PIC energy")
+                assert_close(old.share.sum(), 1., "Saved shares sum to one")
+            with np.load(out / f"primary_null_{tree_id:03d}.npz", allow_pickle=False) as data:
+                draws = data["D"]
+            assert draws.shape == (execution["B"], 3) and np.isfinite(draws).all()
+            null_difference = np.column_stack([draws[:, 0] - draws[:, 2],
+                                               draws[:, 1] - draws[:, 2]])
+            p = np.array([(1 + np.count_nonzero(null_difference[:, k] >= difference[k])) /
+                          (len(draws) + 1) for k in range(2)])
+            assert_close(p, tests_for_tree.p, f"p from saved null: {tree_id}", atol=1e-12, rtol=0.)
+            assert_close(np.sqrt(p * (1. - p) / (len(draws) + 1)), tests_for_tree.monte_carlo_se,
+                         f"Monte Carlo standard errors: {tree_id}")
+            q = np.quantile(null_difference, [.025, .5, .975], axis=0)
+            for index, name in enumerate(["null_difference_q025", "null_difference_median", "null_difference_q975"]):
+                assert_close(q[index], tests_for_tree[name], f"Saved null difference quantile: {tree_id}/{name}")
+            assert_close(draws.mean(axis=0), stored.null_D_mean, "Saved null means")
+            q = np.quantile(draws, [.025, .5, .975], axis=0)
+            for index, name in enumerate(["null_D_q025", "null_D_median", "null_D_q975"]):
+                assert_close(q[index], stored[name], f"Saved null depth quantile: {tree_id}/{name}")
+            saved_draw_tests += 2
+
+    for scenario in scenarios:
+        group = tests[tests.scenario.eq(scenario)]
+        worst = [float(group[group.comparison.eq(comp)].p.max()) for comp in comparisons]
+        robust = independent_holm_two(*worst)
+        for k, comparison in enumerate(comparisons):
+            values = group[group.comparison.eq(comparison)]
+            assert len(values) == len(tree_ids)
+            row = summary[summary.scenario.eq(scenario) & summary.comparison.eq(comparison)].iloc[0]
+            reference = values[values.tree.eq(lock["reference_tree"])].iloc[0]
+            expected = {
+                "trees": len(values), "species": values.n_species.iloc[0],
+                "median_difference_D": values.difference_D.median(),
+                "min_difference_D": values.difference_D.min(),
+                "max_difference_D": values.difference_D.max(),
+                "median_difference_weighted_age_ma": values.difference_weighted_age_ma.median(),
+                "min_p": values.p.min(), "max_p": values.p.max(),
+                "cross_tree_holm_p": robust[k],
+                "positive_trees": int((values.difference_D > 0.).sum()),
+                "conditional_holm_significant_trees": int((values.holm_p <= .05).sum()),
+                "reference_difference_D": reference.difference_D,
+                "reference_p": reference.p, "reference_holm_p": reference.holm_p,
+            }
+            for key, value in expected.items():
+                assert_close(row[key], value, f"Summary: {scenario}/{comparison}/{key}")
+    primary_summary = summary[summary.scenario.eq("primary")].drop(columns="interpretation").to_dict("records")
+    return {
+        "locked_sources_checked": locked_sources,
+        "analysis_code_and_input_hashes_match_execution": True,
+        "scenario_tree_jobs_checked": int(len(fits)),
+        "independently_reconstructed_trait_depths": checked_depths,
+        "maximum_independent_D_difference": max_d_error,
+        "independent_primary_PIC_vectors_checked": checked_node_vectors,
+        "unmatched_multifurcation_PIC_vectors": unresolved_node_vectors,
+        "maximum_primary_PIC_vector_difference": max_contrast_error,
+        "primary_p_values_recomputed_from_saved_null_draws": saved_draw_tests,
+        "all_within_tree_and_cross_tree_Holm_checks": "PASS",
+        "primary_summary": primary_summary,
+        "primary_near_singular_rate_fits": int(fits[fits.scenario.eq("primary")].near_singular_rate.sum()),
+        "all_near_singular_rate_fits": int(fits.near_singular_rate.sum()),
+        "model_refitted": False,
+        "new_null_simulations_generated": False,
+    }
+
+
+def check_saved_height_fit():
+    """Reuse saved coefficients/tau; independently verify, without model refit."""
+    out = HERE / "outputs"
+    diagnostics = json.loads((out / "height_diagnostics.json").read_text())["all"]
+    with np.load(out / "height_all.npz", allow_pickle=False) as saved:
+        names = saved["names"].tolist()
+        mean = saved["mu"].copy()
+        covariance = saved["covariance"].copy()
+        details = {key: saved[key].copy() for key in
+                   ("X", "y", "variance", "coefficients", "coefficient_covariance")}
+    details["tau2"] = diagnostics["tau2"]
+    roster = pd.read_csv(HERE / "inputs/species_roster.csv")
+    assert names == roster.species.tolist()
+    panel = pd.read_csv(HERE / "inputs/capture_panel.csv")
+
+    def saved_fitter(unused_panel, unused_roster):
+        return mean, covariance, diagnostics, details
+
+    report = check_height_fit(saved_fitter, panel, roster)
+    report["verification_source"] = "Saved coefficients, covariance, and tau2; no model refit"
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs", "--height-inputs", action="store_true",
                         help="Also check source hashes and empirical height fitting; never computes empirical D.")
+    parser.add_argument("--results", action="store_true",
+                        help="Post-analysis verification of saved results only; no model refit or simulation.")
     parser.add_argument("--output", type=Path,
                         help="Optional JSON verification report path; otherwise print only.")
     args = parser.parse_args()
-    from model import tree_layout, fit_height, bm_objective, fit_bm, depth
-
-    panel, roster = synthetic_captures()
-    report = {
-        "status": "PASS",
-        "seed": SEED,
-        "synthetic_trees": synthetic_tree_checks(tree_layout, depth),
-        "synthetic_height": check_height_fit(fit_height, panel, roster),
-        "joint_BM_gradient": check_bm_gradient(bm_objective),
-        "joint_BM_closed_form": check_bm_closed_form(fit_bm),
-        "empirical_depth_statistic_computed": False,
-    }
+    report = {"status": "PASS", "empirical_depth_statistic_computed": bool(args.results)}
+    if not args.results or args.inputs:
+        from model import tree_layout, fit_height, bm_objective, fit_bm, depth
+        panel, roster = synthetic_captures()
+        report.update({
+            "seed": SEED,
+            "synthetic_trees": synthetic_tree_checks(tree_layout, depth),
+            "synthetic_height": check_height_fit(fit_height, panel, roster),
+            "joint_BM_gradient": check_bm_gradient(bm_objective),
+            "joint_BM_closed_form": check_bm_closed_form(fit_bm),
+        })
+    if args.results:
+        report["saved_result_checks"] = check_saved_results()
     if args.inputs:
         report["locked_sources_checked"] = check_input_hashes()
-        report["empirical_height"] = check_height_fit(
-            fit_height, pd.read_csv(HERE / "inputs/capture_panel.csv"),
-            pd.read_csv(HERE / "inputs/species_roster.csv"))
+        if args.results:
+            report["empirical_height"] = check_saved_height_fit()
+        else:
+            report["empirical_height"] = check_height_fit(
+                fit_height, pd.read_csv(HERE / "inputs/capture_panel.csv"),
+                pd.read_csv(HERE / "inputs/species_roster.csv"))
     output = json.dumps(report, indent=2, allow_nan=False) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

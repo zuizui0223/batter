@@ -1,0 +1,134 @@
+{
+  "status": "COMPLETE",
+  "scenario": "error_voice_10",
+  "tree": 325,
+  "n_species": 49,
+  "n_contrasts": 48,
+  "root_age_ma": 56.28000000000003,
+  "error_cv_wing": 0.0,
+  "error_cv_voice": 0.1,
+  "mass_adjusted": false,
+  "B": 4999,
+  "fit": {
+    "nll_standardized": 185.8421944752467,
+    "success": true,
+    "max_projected_gradient": 6.551943269079045e-07,
+    "eigen_min_standardized": 0.1930863628785956,
+    "near_singular_rate": false,
+    "scaled_rates": [
+      0.3462737947694087,
+      1.0000000024679105,
+      0.5758727906212546
+    ],
+    "rates": [
+      0.03710082621242705,
+      0.0006091200045516562,
+      0.0020985289880315
+    ],
+    "starts": [
+      {
+        "nll": 185.8421944752467,
+        "success": true,
+        "iterations": 9
+      },
+      {
+        "nll": 185.84219447524708,
+        "success": true,
+        "iterations": 11
+      }
+    ],
+    "rate_correlation": [
+      [
+        1.0,
+        0.580718672165761,
+        -0.4500150137209366
+      ],
+      [
+        0.580718672165761,
+        1.0,
+        -0.4946508909181652
+      ],
+      [
+        -0.4500150137209366,
+        -0.4946508909181652,
+        1.0
+      ]
+    ]
+  },
+  "traits": [
+    {
+      "trait": "height",
+      "D": 0.22102269568878075,
+      "weighted_node_age_ma": 12.439157313364587,
+      "null_D_mean": 0.26853475918715863,
+      "null_D_q025": 0.17652199205658917,
+      "null_D_median": 0.26718118033460214,
+      "null_D_q975": 0.36873509852054537,
+      "largest_node_share": 0.26197325288261447,
+      "largest_node_age_ma": 2.7002400000000364,
+      "largest_node_descendants": [
+        "anoura_caudifer",
+        "anoura_geoffroyi"
+      ]
+    },
+    {
+      "trait": "wing",
+      "D": 0.3333392190507816,
+      "weighted_node_age_ma": 18.760331248177998,
+      "null_D_mean": 0.35398687197282147,
+      "null_D_q025": 0.26430027558485186,
+      "null_D_median": 0.35218171486969807,
+      "null_D_q975": 0.4569622580574045,
+      "largest_node_share": 0.1807617898611517,
+      "largest_node_age_ma": 14.264279999999985,
+      "largest_node_descendants": [
+        "molossus_molossus",
+        "molossus_rufus",
+        "molossus_sinaloae",
+        "nyctinomops_laticaudatus"
+      ]
+    },
+    {
+      "trait": "voice",
+      "D": 0.2522614079262108,
+      "weighted_node_age_ma": 14.197272038087153,
+      "null_D_mean": 0.2683605137417653,
+      "null_D_q025": 0.16402854819189364,
+      "null_D_median": 0.26654240207562324,
+      "null_D_q975": 0.3807494326305858,
+      "largest_node_share": 0.23515749172113687,
+      "largest_node_age_ma": 3.834159999999997,
+      "largest_node_descendants": [
+        "artibeus_concolor",
+        "artibeus_jamaicensis",
+        "artibeus_lituratus",
+        "artibeus_obscurus",
+        "artibeus_planirostris"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "comparison": "height_minus_voice",
+      "difference_D": -0.031238712237430077,
+      "difference_weighted_age_ma": -1.7581147247225657,
+      "p": 0.6704,
+      "holm_p": 1.0,
+      "monte_carlo_se": 0.0066477641354067305,
+      "null_difference_q025": -0.13900020570362265,
+      "null_difference_median": 0.0007203605090362608,
+      "null_difference_q975": 0.14222071177390141
+    },
+    {
+      "comparison": "wing_minus_voice",
+      "difference_D": 0.0810778111245708,
+      "difference_weighted_age_ma": 4.563059210090847,
+      "p": 0.5304,
+      "holm_p": 1.0,
+      "monte_carlo_se": 0.007057986115033097,
+      "null_difference_q025": -0.05055411393462431,
+      "null_difference_median": 0.08612262599727591,
+      "null_difference_q975": 0.22057387954007474
+    }
+  ]
+}
