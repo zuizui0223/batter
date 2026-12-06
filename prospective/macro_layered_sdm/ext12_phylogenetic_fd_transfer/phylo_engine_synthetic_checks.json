@@ -1,0 +1,162 @@
+{
+  "scope": "synthetic_only_no_research_data_read_or_fit",
+  "checks": {
+    "IID_intercept": {
+      "pass": true,
+      "max_absolute_error": 0.0
+    },
+    "IID_axis_covariance": {
+      "pass": true,
+      "max_absolute_error": 1.3877787807814457e-17
+    },
+    "IID_REML_objective": {
+      "pass": true,
+      "max_absolute_error": 0.0
+    },
+    "IID_expected_Q_includes_dispersion": {
+      "pass": true,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    "IID_plugin_Q_zero": {
+      "pass": true,
+      "max_absolute_error": 0.0
+    },
+    "IID_prediction_C": {
+      "pass": true,
+      "max_absolute_error": 0.0
+    },
+    "GLS_intercept_dense_reference": {
+      "pass": true,
+      "max_absolute_error": 0.0
+    },
+    "axis_covariance_dense_reference": {
+      "pass": true,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    "kriging_mean_dense_reference": {
+      "pass": true,
+      "max_absolute_error": 4.440892098500626e-16
+    },
+    "universal_C_dense_reference": {
+      "pass": true,
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    "prediction_PSD": {
+      "pass": true,
+      "minimum_eigenvalue": 0.36607674712706706
+    },
+    "Q_pair_sum_moment_identity": {
+      "pass": true,
+      "max_absolute_error": 8.881784197001252e-16
+    },
+    "Q_decomposition": {
+      "pass": true,
+      "max_absolute_error": 0.0
+    },
+    "distance_self_zero": {
+      "pass": true,
+      "max_absolute_error": 0.0
+    },
+    "single_species_Q_zero": {
+      "pass": true,
+      "max_absolute_error": 0.0
+    },
+    "species_order_invariance": {
+      "pass": true,
+      "max_absolute_error": 8.881784197001252e-16
+    },
+    "Q_translation_invariance": {
+      "pass": true,
+      "max_absolute_error": 1.2032597140887447e-12
+    },
+    "postfit_mean_standardization": {
+      "pass": true,
+      "max_absolute_error": 0.0
+    },
+    "postfit_S_standardization": {
+      "pass": true,
+      "max_absolute_error": 0.0
+    },
+    "postfit_C_unchanged": {
+      "pass": true,
+      "max_absolute_error": 0.0
+    },
+    "standardized_Q_pair_identity": {
+      "pass": true,
+      "max_absolute_error": 3.552713678800501e-15
+    },
+    "Gaussian_Q_Monte_Carlo": {
+      "pass": true,
+      "draws": 40000,
+      "absolute_error": 0.0037673054004110362,
+      "standard_error": 0.004318780472889761,
+      "error_in_standard_errors": 0.872307685945027
+    },
+    "TAX_weights_sum": {
+      "pass": true,
+      "max_absolute_error": 0.0
+    },
+    "optimization_feasibility_and_IID_nesting": {
+      "pass": true,
+      "IID_objective": -35.16084960917236,
+      "TAX_objective": -36.01091921993859,
+      "PHY_objective": -35.16084960917236,
+      "TAX_parameters": {
+        "w0": 0.8699769845784464,
+        "wF": 0.0,
+        "wG": 0.13002301542155362
+      },
+      "PHY_parameters": {
+        "lambda": 0.0
+      }
+    },
+    "all_held_predictions_finite": {
+      "pass": true
+    },
+    "held_trait_perturbation_no_leakage_mean": {
+      "pass": true,
+      "max_absolute_error": 0.0
+    },
+    "held_trait_perturbation_no_leakage_covariance": {
+      "pass": true,
+      "max_absolute_error": 0.0
+    },
+    "fitted_parameters_do_not_alias_mutable_input": {
+      "pass": true,
+      "max_absolute_error": 0.0
+    },
+    "collinear_axes_stop": {
+      "pass": true,
+      "reason": "Non-positive-definite covariance or residual axis covariance: Residual axis covariance is numerically rank deficient; no ridge added"
+    },
+    "missing_taxonomy_stop": {
+      "pass": true,
+      "reason": "family_train contains missing/invalid labels; missing labels must never form a shared group"
+    },
+    "inconsistent_genus_family_stop": {
+      "pass": true,
+      "reason": "Genus 'Gsame' assigned to multiple families"
+    },
+    "invalid_cross_even_if_universal_C_masks_it": {
+      "pass": true,
+      "reason": "Conditional Schur covariance is not PSD: -23.0; inconsistent kernel blocks"
+    },
+    "zero_weight_cell_stop": {
+      "pass": true,
+      "reason": "Weights must be finite nonnegative cell-by-species rows with positive totals"
+    },
+    "singular_PHY_endpoint_no_jitter": {
+      "pass": true,
+      "selected_lambda": 0.0
+    },
+    "better_unconverged_candidate_stops": {
+      "pass": true,
+      "reason": "A feasible unconverged candidate improves materially on the converged candidates: {\"method\": \"failed\", \"objective\": -1.0, \"optimizer_success\": false, \"parameters\": {\"lambda\": 0.4}, \"valid\": true}"
+    },
+    "optimization_metadata_JSON_finite": {
+      "pass": true
+    }
+  },
+  "status": "PASS",
+  "check_count": 36
+}
