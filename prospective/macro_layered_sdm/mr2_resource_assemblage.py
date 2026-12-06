@@ -168,7 +168,7 @@ def run(tag,D,make,plants,seed):
         return w/d.groupby("group").area.transform("nunique")/d.group.nunique()
     both=p[p.both_nonempty].copy()
     if len(both):
-        w=geo_weights(both);req(abs(w.sum()-1)<1e-10,"opportunity weights")
+        w_all=geo_weights(p);req(abs(w_all.sum()-1)<1e-10,"opportunity weights");w=w_all.loc[both.index];w=w/w.sum()
         co=dict(rows=len(p),both_rows=len(both),species=len(set(p.a)|set(p.b)),pairs=p[["a","b"]].drop_duplicates().shape[0],areas=p.area.nunique(),groups=p.group.nunique(),full_jaccard=float(w@both.full_jaccard),regional_jaccard=float(w@both.regional_jaccard),zero_shared=float(w@(both.shared_present==0)),new_zero=float(w@((both.shared_present==0)&(both.full_jaccard>0))))
     else:co=dict(rows=len(p),both_rows=0)
     summaries={}
