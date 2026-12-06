@@ -1,0 +1,30 @@
+name: B59D saved resource prediction decomposition
+on:
+  push:
+    branches: [analysis/old-world-resource-geography-20261206]
+    paths: ['.github/workflows/macro-layered-b59d-resource-readout.yml','prospective/macro_layered_sdm/stage_b59d_resource_readout.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15972125669/zip > recovered/b58h.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15977881848/zip > recovered/b59c.zip
+          python prospective/macro_layered_sdm/stage_b59d_resource_readout.py recovered b59d
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b59d-resource-gain-partition
+          path: b59d/
+          retention-days: 30
