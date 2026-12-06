@@ -1,0 +1,114 @@
+name: B59D observed prey source audit
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59d-prey-sources.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [alberdi, galan, batbase, cryptic]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pandas==2.2.3 openpyxl==3.1.5
+      - name: Retrieve bounded published original data, no effect scoring
+        env:
+          SOURCE: ${{ matrix.source }}
+        run: |
+          mkdir b59d
+          python - <<'PY'
+          import io,os,json,hashlib,zipfile,re
+          from pathlib import Path
+          import requests,pandas as pd,openpyxl
+          from urllib.parse import quote
+          o=Path("b59d");source=os.environ["SOURCE"]
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def get(url,limit=30000000,params=None):
+              with requests.get(url,params=params,stream=True,timeout=(15,60),headers={"User-Agent":"bat macroecology data audit/1.0"}) as r:
+                  r.raise_for_status();b=bytearray()
+                  for c in r.iter_content(65536):
+                      b.extend(c)
+                      if len(b)>limit:raise ValueError("byte cap")
+                  return bytes(b)
+          def schema(name,b):
+              if name.lower().endswith(".xlsx"):
+                  w=openpyxl.load_workbook(io.BytesIO(b),read_only=True,data_only=True)
+                  return {s.title:{"rows":s.max_row,"columns":s.max_column,"first_rows":[list(r)[:25] for r in s.iter_rows(min_row=1,max_row=min(s.max_row or 5,5),values_only=True)]} for s in w}
+              if name.lower().endswith((".csv",".tsv",".txt")):
+                  return {"first_lines":b[:18000].decode("utf-8-sig",errors="replace").splitlines()[:5]}
+              if name.lower().endswith(".zip"):
+                  with zipfile.ZipFile(io.BytesIO(b)) as z:
+                      assert z.testzip() is None
+                      return {"members":[{"name":v.filename,"size":v.file_size} for v in z.infolist()],
+                              "table_headers":{v.filename:schema(v.filename,z.read(v)) for v in z.infolist() if v.filename.lower().endswith((".csv",".xlsx",".tsv",".txt")) and v.file_size<15000000 and not v.filename.startswith("__MACOSX")}}
+              return {}
+          def capture(name,b,**meta):
+              p=o/Path(name).name;p.write_bytes(b)
+              return {"name":p.name,"bytes":len(b),"sha256":sha(b),**meta,"schema":schema(name,b)}
+          def zen(id):
+              d=json.loads(get("https://zenodo.org/api/records/"+str(id),2000000))
+              (o/"metadata.json").write_text(json.dumps(d,indent=2))
+              files=[{"key":v["key"],"size":v["size"],"checksum":v["checksum"],"links":v["links"]} for v in d["files"]]
+              print("B59D_ZENODO_FILES",source,json.dumps(files),flush=True)
+              got=[]
+              for f in d["files"]:
+                  n=f["key"]
+                  # Filter before download: no FASTQ, large sequence archives or raster output.
+                  if not n.lower().endswith((".csv",".tsv",".xlsx",".txt",".rds",".rdata",".zip")) or f["size"]>20000000:continue
+                  if re.search(r"fastq|raw_reads|sdm|raster|mapping|sequences|\.fa[st]",n,re.I):continue
+                  try:
+                      raw=get(f["links"]["self"],20000000);assert len(raw)==f["size"]
+                      algo,pin=f["checksum"].split(":",1);assert hashlib.new(algo,raw).hexdigest()==pin
+                      a=capture(n,raw,checksum=f["checksum"]);got.append(a)
+                      print("B59D_FILE",source,json.dumps(a,default=str)[:20000],flush=True)
+                  except Exception as e:got.append({"name":n,"stop":str(e)[:160]})
+              return {"record":id,"doi":d["doi"],"files":got,"catalogue":files}
+          def dryad(doi):
+              d=json.loads(get("https://datadryad.org/api/v2/datasets/"+quote("doi:"+doi,safe=""),2000000))
+              v=d["_links"]["stash:version"]["href"]
+              f=json.loads(get("https://datadryad.org"+v+"/files",2000000))["_embedded"]["stash:files"]
+              print("B59D_DRYAD_FILES",json.dumps([{"path":x["path"],"size":x["size"],"links":x["_links"]} for x in f]),flush=True)
+              got=[]
+              for x in f:
+                  n=x["path"]
+                  if not re.search("Information_concerning|Table_of_abundance_after_filtering",n):continue
+                  try:
+                      u=x["_links"]["stash:download"]["href"]
+                      b=get("https://datadryad.org"+u,5000000);assert len(b)==x["size"]
+                      got.append(capture(n,b))
+                  except Exception as e:got.append({"name":n,"stop":str(e)[:180]})
+              return {"doi":doi,"version":v,"files":got}
+          def globi():
+              # Published GloBI API; preserve full verbatim returned snapshot and query.
+              # Not a versioned complete Batbase export; audit scope and truncation.
+              q={"includeObservations":"true","sourceTaxon":"Chiroptera","targetTaxon":"Arthropoda","accordingTo":"globi:globalbioticinteractions/batbase","limit":50000}
+              b=get("https://api.globalbioticinteractions.org/interaction.csv",30000000,q)
+              d=pd.read_csv(io.BytesIO(b),dtype=str,keep_default_na=False)
+              a=capture("batbase_query.csv",b,query=q,rows=len(d),columns=list(d))
+              a["counts"]={k:d[k].value_counts().head(12).to_dict() for k in d if k.lower() in ["interactiontype","datasetcitation","sourcecitation","studytitle","sourceTaxonName".lower()]}
+              print("B59D_BATBASE",json.dumps(a,default=str)[:18000],flush=True)
+              return {"status":"QUERY_SNAPSHOT","file":a,"limits":"API query snapshot, not full corpus, possible source filter or limit issues; inspect actual provenance before any analysis"}
+          try:
+              if source=="alberdi":res=zen(3610756)
+              elif source=="cryptic":res=zen(5076026)
+              elif source=="galan":res=dryad("10.5061/dryad.kv02g")
+              else:res=globi()
+          except Exception as e:res={"status":"SOURCE_STOP","reason":type(e).__name__+": "+str(e)[:300]}
+          (o/"source_receipt.json").write_text(json.dumps(res,indent=2,default=str))
+          print("B59D_SOURCE",source,json.dumps({k:v for k,v in res.items() if k not in ["files","catalogue","file"]},default=str),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59d-${{ matrix.source }}-source
+          path: b59d/
+          retention-days: 30
+          if-no-files-found: error
