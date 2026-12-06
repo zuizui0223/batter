@@ -1,0 +1,82 @@
+{
+  "scope": "Source data diagnostics only; no taxonomic alias is newly admitted.",
+  "mixed_census_field_caution": "bat_unique in mixed all_cells/positive_cells is the count of normalized animal labels, including non-bats. Exact bat counts are only the explicitly named whole_original_exact_bat_positive subset.",
+  "sources": {
+    "net_long0": {
+      "original_positive_rows": 3040,
+      "original_positive_unique_id_pairs": 3017,
+      "duplicate_id_pair_extra_rows": 23,
+      "duplicate_id_pair_groups": 23,
+      "missing_accepted_plant_rows": 949,
+      "fixed_100_original_keys_with_both_zero_and_positive": 33,
+      "s1_links_with_original_positive_plant_status_introduced": 69,
+      "s1_links_with_both_native_and_introduced_original_positive_plant_status": 0
+    },
+    "net_long": {
+      "original_positive_rows": 2091,
+      "original_positive_unique_id_pairs": 2070,
+      "duplicate_id_pair_extra_rows": 21,
+      "duplicate_id_pair_groups": 21,
+      "missing_accepted_plant_rows": 0,
+      "fixed_100_original_keys_with_both_zero_and_positive": 17,
+      "s1_links_with_original_positive_plant_status_introduced": 69,
+      "s1_links_with_both_native_and_introduced_original_positive_plant_status": 0
+    }
+  },
+  "fixed_s1_rows_vs_unique_keys": {
+    "raw_rows": 1917,
+    "unique_interaction_keys": 1895,
+    "duplicate_extra_rows": 22,
+    "raw_row_status": {
+      "ORIGINAL_POSITIVE_UNAMBIGUOUS_CROSSWALK": 1860,
+      "ORIGINAL_POSITIVE_TAXONOMIC_CROSSWALK_AMBIGUOUS": 50,
+      "ORIGINAL_SOURCE_PAIR_UNMATCHED": 6,
+      "ZERO_ONLY_UNDER_PUBLISHED_CROSSWALK_UNRESOLVED": 1
+    },
+    "unique_key_status": {
+      "ORIGINAL_POSITIVE_UNAMBIGUOUS_CROSSWALK": 1839,
+      "ORIGINAL_POSITIVE_TAXONOMIC_CROSSWALK_AMBIGUOUS": 49,
+      "ORIGINAL_SOURCE_PAIR_UNMATCHED": 6,
+      "ZERO_ONLY_UNDER_PUBLISHED_CROSSWALK_UNRESOLVED": 1
+    }
+  },
+  "exact_bat_net_long_vs_net_long0": {
+    "retained_rows": 2091,
+    "missing_accepted_plant_rows_removed": 949,
+    "all_40_original_field_multiset_equal": true
+  },
+  "unresolved_original_label_candidates": {
+    "S1_rows": 7,
+    "candidate_source_rows": 7,
+    "all_candidate_values_positive": true,
+    "new_aliases_admitted": 0,
+    "zero_contamination_proven": false
+  },
+  "script_sha256": "4980872f357ba10a7ff21c99f426a6ffec1a108782487354aa74214ea29be65e",
+  "outputs": {
+    "net_long0_original_exact_bat_duplicate_pair_rows.csv": {
+      "bytes": 18372,
+      "sha256": "b9f471344c3cfc349a3d45ac88b16618bf036912f17d713b0a7b2c9c91519a68"
+    },
+    "net_long0_fixed_100_original_key_zero_positive_conflicts.csv": {
+      "bytes": 2465,
+      "sha256": "4e365643d42bf8eedb912614ded18a258b05810a888468cad40ea9b270ff8496"
+    },
+    "net_long_original_exact_bat_duplicate_pair_rows.csv": {
+      "bytes": 16940,
+      "sha256": "6a2caab79dbcec070aed37c59a33e38ef7f90328717f28e38e1bf3b8d6b60c9d"
+    },
+    "net_long_fixed_100_original_key_zero_positive_conflicts.csv": {
+      "bytes": 1158,
+      "sha256": "0b01ed709de13ac38b53807fe905e1bac69b0b563f5737e24bc5dfe1f7a54529"
+    },
+    "unresolved_link_original_positive_candidates.csv": {
+      "bytes": 4326,
+      "sha256": "6b38936d9d4d65a427fa6e83728b858ff25e428de4cadd18c4224a35628c2eb9"
+    },
+    "fixed_s1_duplicate_key_rows.csv": {
+      "bytes": 13254,
+      "sha256": "b7cba5bc63abad27fb2056105b4f2eb333ed3b9d4f05a683e2e38857124997b8"
+    }
+  }
+}
