@@ -1,0 +1,96 @@
+name: EXT8 audited wide GEDI and held-block bat FD
+on:
+  push:
+    branches: [prospective/dual-role-foliage-external-20261206]
+    paths: ['.github/workflows/b59-ext8-shot-score.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  aggregate-score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip -q install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 pyproj==3.7.1
+      - name: Recover completed acquisition receipts, not new GEDI queries
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p recovered/shards out
+          run=47632937235
+          for attempt in $(seq 1 48); do
+            gh api "repos/zuizui0223/batter/actions/runs/$run" > recovered/run.json
+            if jq -e '.status=="completed"' recovered/run.json >/dev/null; then break; fi
+            sleep 10
+          done
+          jq -e '.status=="completed"' recovered/run.json
+          gh api "repos/zuizui0223/batter/actions/runs/$run/artifacts?per_page=100" > recovered/inventory.json
+          python - <<'PY'
+          import json,subprocess,hashlib,zipfile,io
+          from pathlib import Path
+          root=Path("recovered")
+          d=json.loads((root/"inventory.json").read_text())
+          a={}
+          for v in d["artifacts"]:
+              if v["name"].startswith("ext8-") and not v["expired"]:
+                  if v["name"] not in a or v["id"]>a[v["name"]]["id"]:a[v["name"]]=v
+          assert "ext8-plan" in a
+          (root/"inventory_full.json").write_text(json.dumps(d,indent=2))
+          (root/"inventory.json").write_text(json.dumps({"artifacts":list(a.values())},indent=2))
+          for nm,v in sorted(a.items()):
+              raw=subprocess.check_output(["gh","api",f"repos/zuizui0223/batter/actions/artifacts/{v['id']}/zip"])
+              digest=hashlib.sha256(raw).hexdigest()
+              if v.get("digest"):assert digest==v["digest"].split(":")[-1],nm
+              if nm=="ext8-plan":
+                  with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                      assert z.testzip() is None
+                      p=[x for x in z.namelist() if x.endswith("plan.json")]
+                      assert len(p)==1
+                      (root/"plan.json").write_bytes(z.read(p[0]))
+              else:
+                  (root/"shards"/(nm+".zip")).write_bytes(raw)
+          print("EXT8_RECOVERED",len(a),[(k,v["id"]) for k,v in sorted(a.items())])
+          PY
+      - name: Verify environmental measurements before biological effects
+        run: python prospective/macro_layered_sdm/stage_b59_ext8_aggregate_score.py recovered out audit
+      - name: Recover exact frozen range and trait inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pair in '15968746556 scores.zip' '15909063358 b54.zip' '15911971675 b57.zip' '15911455028 b55.zip' '15907937969 afro-source.zip'; do
+            read -r aid file <<< "$pair"
+            gh api "repos/zuizui0223/batter/actions/artifacts/$aid/zip" > "recovered/$file"
+          done
+          python - <<'PY'
+          import zipfile,hashlib
+          from pathlib import Path
+          p=Path("recovered/afro-source.zip")
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="1341e3f9c6a47673439d03f8e56251e41dac711e6de93a14464e4ed3b5c23240"
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              n=[x for x in z.namelist() if x.endswith("41975886_AfroBaT pre-imputation dataset.zip")]
+              assert len(n)==1
+              Path("recovered/afro.zip").write_bytes(z.read(n[0]))
+          PY
+      - name: Run fixed held-block tests
+        run: python prospective/macro_layered_sdm/stage_b59_ext8_aggregate_score.py recovered out score
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ext8-audited-structure-and-fd
+          path: |
+            out/
+            recovered/inventory.json
+            recovered/inventory_full.json
+            recovered/plan.json
+          retention-days: 30
