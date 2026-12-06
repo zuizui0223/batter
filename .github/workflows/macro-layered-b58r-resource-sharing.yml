@@ -1,0 +1,95 @@
+name: B58R geographic resource sharing
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths:
+      - '.github/workflows/macro-layered-b58r-resource-sharing.yml'
+      - 'prospective/macro_layered_sdm/stage_b58r_resource_sharing_geography.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - name: Recover exact prior source archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered prepared b58r
+          gh api repos/zuizui0223/batter/actions/artifacts/15970516029/zip > recovered/b58f.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15968746556/zip > recovered/scores.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/b54.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970310725/zip > recovered/neobat.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15972125669/zip > recovered/b58h.zip
+          curl -fLsS --max-time 60 https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/geojson/level3.geojson > recovered/level3.geojson
+      - run: python prospective/macro_layered_sdm/stage_b58r_resource_sharing_geography.py recovered prepared prepare
+      - run: sha256sum prepared/support_plan.json | cut -d ' ' -f 1 > prepared/support_plan.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b58r-frozen-support
+          path: prepared/
+          retention-days: 30
+          if-no-files-found: error
+      - run: cp prepared/support_plan.json prepared/support_plan.sha256 recovered/
+      - run: python prospective/macro_layered_sdm/stage_b58r_resource_sharing_geography.py recovered b58r score
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b58r-resource-sharing
+          path: b58r/
+          retention-days: 30
+          if-no-files-found: warn
+  direct_source_census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          mkdir b58r_sources
+          python - <<'PY'
+          import json,urllib.request,urllib.error,hashlib
+          from pathlib import Path
+          out=Path("b58r_sources")
+          receipt={}
+          for key,identifier,version in [("fruit_gps","bbrpng6gzy",1),("ground_feeding_videos","dv75d9hhfh",2)]:
+              url=f"https://data.mendeley.com/public-api/datasets/{identifier}/files?version={version}"
+              try:
+                  req=urllib.request.Request(url,headers={"Accept":"application/json","User-Agent":"research-data-source-audit/1.0"})
+                  with urllib.request.urlopen(req,timeout=35) as r:
+                      b=r.read(2000001)
+                      assert len(b)<=2000000
+                      data=json.loads(b)
+                  (out/(key+"_catalogue.json")).write_bytes(b)
+                  files=data if isinstance(data,list) else data.get("files",data.get("data",[]))
+                  receipt[key]={"status":"CATALOGUE_RECOVERED","doi":f"10.17632/{identifier}.{version}","sha256":hashlib.sha256(b).hexdigest(),
+                      "files":[{k:f.get(k) for k in ["id","filename","name","size","content_type","description"] if k in f} for f in files if isinstance(f,dict)]}
+              except Exception as e:
+                  receipt[key]={"status":"SOURCE_STOP","doi":f"10.17632/{identifier}.{version}","error":type(e).__name__,"http_status":getattr(e,"code",None)}
+          # Do not infer event heights, plant identities or sampling denominators from metadata.
+          receipt["other_sources"]={
+            "Rex2011":{"doi":"10.1017/S0266467411000022","status":"ALIGNED_NUMERICAL_DATA_NOT_RECOVERED"},
+            "Lee2017":{"doi":"10.1186/s12898-017-0146-8","status":"AUTHOR_REQUEST_REQUIRED"},
+            "Diniz2019":{"doi":"10.1093/aob/mcz116","status":"PUBLISHED_AGGREGATES_ONLY","direct_visit_plant_species":1}}
+          receipt["calibration"]="NO_JOINT_SPECIES_RESOURCE_POSITION_HEIGHT_DENOMINATOR"
+          (out/"source_receipt.json").write_text(json.dumps(receipt,indent=2))
+          print("B58R_DIRECT_SOURCE",json.dumps(receipt),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b58r-direct-source-census
+          path: b58r_sources/
+          retention-days: 30
+          if-no-files-found: error
