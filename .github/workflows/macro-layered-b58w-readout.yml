@@ -1,0 +1,67 @@
+name: B58W audited FD geography release
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58w-readout.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 numpy==2.2.6
+      - name: Recover completed analysis, no model rerun
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir release
+          gh api repos/zuizui0223/batter/actions/artifacts/15976659869/zip > b58w.zip
+          python - <<'PY'
+          import hashlib,json,zipfile
+          from pathlib import Path
+          import pandas as pd,numpy as np
+          raw=Path("b58w.zip").read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=="e70ec8bd387f7a9aa08e76d7138b9e093d41a10af2065fafdc649f55b0c859af"
+          o=Path("release")
+          with zipfile.ZipFile("b58w.zip") as z:
+              assert z.testzip() is None
+              for n in z.namelist():
+                  if n.endswith("/"):continue
+                  f=o/Path(n).name
+                  assert not f.exists()
+                  f.write_bytes(z.read(n))
+          r=json.loads((o/"result.json").read_text())
+          fixed=0
+          for a in r["arms"].values():
+              if a["status"]!="COMPUTED":continue
+              for s in [a["summary"],*a["regions"].values()]:
+                  z=s["scenarios"]["null"]
+                  assert abs(z["between_B"])<1e-12 and abs(z["fraction"])<1e-12
+                  for k in ["rho_Q_B","rho_Q_fraction"]:z[k]=None
+                  for k in z["rho_foliage_fraction"]:z["rho_foliage_fraction"][k]=None
+                  fixed+=1
+          d=pd.read_csv(o/"primary_FD_geography.csv.gz")
+          assert len(d)==3209 and d.parent_id.is_unique
+          assert d["null_fraction"].abs().max()<1e-12 and d["null_absolute_B"].abs().max()<1e-12
+          s=r["arms"]["primary"]["summary"]
+          assert abs(s["horizontal_Q"]-(d.horizontal_Q*d.weight).sum())<1e-10
+          assert abs(s["scenarios"]["WL"]["fraction"]-(d.WL_fraction*d.weight).sum())<1e-10
+          r["release_correction"]={"source_artifact":15976659869,"scope":"Null nominal sorting is algebraically zero; its apparent rank correlations are pure floating-point error and set to undefined. No effect, nonnull result, roster or GIS recalculation.","summary_objects_corrected":fixed}
+          (o/"result.json").write_text(json.dumps(r,indent=2,allow_nan=False))
+          print("B58W_RELEASE",json.dumps(r["release_correction"]))
+          for g,a in r["arms"]["primary"]["regions"].items():
+              print("B58W_REGION",g,json.dumps({"cells":a["cells"],"taxa":a["taxa"],"Q":a["horizontal_Q"],"horizontal_lineage":a["horizontal_lineage_allocation"],"WL_fraction":a["scenarios"]["WL"]["fraction"],"AR_fraction":a["scenarios"]["AR"]["fraction"],"WL_Q_fraction_rho":a["scenarios"]["WL"]["rho_Q_fraction"],"AR_Q_fraction_rho":a["scenarios"]["AR"]["rho_Q_fraction"],"WL_lineage":a["scenarios"]["WL"]["lineage_allocation"],"AR_lineage":a["scenarios"]["AR"]["lineage_allocation"],"K2_envelope":a["multi_scenario_envelopes"]["nonnull"]["2"]}))
+          PY
+          cp prospective/macro_layered_sdm/STAGE_B58W_HORIZONTAL_VERTICAL_FD_PROTOCOL.md release/PROTOCOL.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: B58W-verified-FD-geography
+          path: release/
+          retention-days: 30
+          if-no-files-found: error
