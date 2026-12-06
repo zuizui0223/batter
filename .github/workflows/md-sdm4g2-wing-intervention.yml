@@ -36,7 +36,7 @@ jobs:
                   for f in m["files"]:
                       try:
                           assert 0<f["size"]<=30000000
-                          b=get(f["downloadUrl"],30000000)
+                          b=get(f["download_url"],30000000)
                           assert len(b)==f["size"]
                           for k in ["computed_md5","supplied_md5"]:
                               if f.get(k):assert hashlib.md5(b).hexdigest()==f[k]
