@@ -71,10 +71,10 @@ def bounds(n,m,c,la,ha,lb,hb):
     req(lx<=hx+1e-12 and ly<=hy+1e-12,"feasible shared margins")
     fx=vertices(c,a,lx,hx);fy=vertices(c,b,ly,hy)
     low=min(overlap(x,y[::-1],a,b) for x in fx for y in fy)
-    high=H-dist_interval(lx-hy,hx-ly,0.,c*(b-a))
+    high=H-dist_interval(lx-hy,hx-ly,-c*(b-a),0.)
     d0=a*la-b*hb;d1=a*ha-b*lb
-    seph=H-c*dist_interval(d0,d1,0.,b-a)
-    sepl=H-c*max(dist_interval(d0,d0,0.,b-a),dist_interval(d1,d1,0.,b-a))
+    seph=H-c*dist_interval(d0,d1,-(b-a),0.)
+    sepl=H-c*max(dist_interval(d0,d0,-(b-a),0.),dist_interval(d1,d1,-(b-a),0.))
     ans=np.array([low,high,sepl,seph]);req(np.isfinite(ans).all() and ans.min()>=-1e-10 and ans.max()<=H+1e-10,"bounds in support")
     req(low<=sepl+1e-10 and high>=seph-1e-10 and sepl<=seph+1e-10 and low<=high+1e-10,"nested flexible/separable")
     return tuple(np.clip(ans,0,H))
