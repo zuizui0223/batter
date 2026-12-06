@@ -1,0 +1,39 @@
+name: B58 foliage richness input audit
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58-source-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 pyproj==3.7.1
+      - name: Recover pinned source archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p recovered b58_audit
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/b54.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15686265288/zip > recovered/gedi.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15572586141/zip > recovered/environment.zip
+          curl -fLsS --max-time 60 https://raw.githubusercontent.com/MegaPast2Future/PHYLACINE_1.2/db6f0a5584ef5b0d899770d231476c6589cb16b8/Data/Ranges/Spatial_metadata.csv > recovered/taxonomy.csv
+      - run: python prospective/macro_layered_sdm/stage_b58_source_audit.py recovered b58_audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b58-source-audit
+          path: b58_audit/
+          retention-days: 30
+          if-no-files-found: warn
