@@ -1,0 +1,74 @@
+name: U8B public measured trait source intake
+on:
+  push:
+    branches: [analysis/integrated-3d-sdm-observation-ledger-20261205]
+    paths: ['.github/workflows/u8b-trait-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Recover official Dryad version metadata and bytes
+        run: |
+          python - <<'PY'
+          import urllib.request,urllib.parse,urllib.error,json,pathlib,hashlib,zipfile,io,re
+          out=pathlib.Path("u8b_source");out.mkdir(exist_ok=True)
+          base="https://datadryad.org"
+          doi="10.5061/dryad.sn02v6x6w"
+          records={}
+          def get(k,u,cap=10*1024*1024):
+              rec={"url":u}
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Academic public data verification","Accept":"*/*"}),timeout=15) as r:
+                      rec.update(http=r.status,final_url=r.geturl().split("?")[0],content_type=r.headers.get("Content-Type"))
+                      b=r.read(cap+1)
+                      if len(b)>cap:raise ValueError("size cap")
+                      rec.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),zip=zipfile.is_zipfile(io.BytesIO(b)))
+                      if rec["zip"]:
+                          with zipfile.ZipFile(io.BytesIO(b)) as z:rec.update(members=z.namelist(),crc=z.testzip())
+                      (out/(k+".bin")).write_bytes(b)
+                      records[k]=rec
+                      return b
+              except Exception as e:
+                  rec["error"]=str(e)[:200]
+                  if isinstance(e,urllib.error.HTTPError):rec["http"]=e.code
+                  records[k]=rec
+                  return b""
+          def obj(b):
+              try:return json.loads(b)
+              except:return {}
+          def href(d,k):
+              return urllib.parse.urljoin(base,d.get("_links",{}).get(k,{}).get("href",""))
+          meta=obj(get("meta",base+"/api/v2/datasets/doi%3A"+urllib.parse.quote(doi,safe="")))
+          vu=href(meta,"stash:versions")
+          vs=obj(get("versions",vu)).get("_embedded",{}).get("stash:versions",[]) if vu.startswith(base+"/api/") else []
+          if not vs:
+              vu=href(meta,"stash:version")
+              if vu.startswith(base+"/api/"):vs=[obj(get("version",vu))]
+          vs=[v for v in vs if v.get("versionNumber") is not None or v.get("id") is not None]
+          records["version_inventory"]=[{k:v.get(k) for k in ("id","versionNumber","publicationDate","lastModificationDate","storageSize")} for v in vs]
+          if vs:
+              v=max(vs,key=lambda v:(int(v.get("versionNumber") or 0),str(v.get("publicationDate") or ""))); vid=v.get("id")
+              if not vid:
+                  z=re.search(r"/versions/(\d+)",href(v,"self"));vid=int(z.group(1)) if z else None
+              if vid:
+                  records["chosen_version"]=vid
+                  fl=href(v,"stash:files")
+                  if not fl.startswith(base+"/api/"):fl=base+"/api/v2/versions/"+str(vid)+"/files"
+                  get("files",fl)
+                  dl=href(v,"stash:download")
+                  if not dl.startswith(base+"/api/"):dl=base+"/api/v2/versions/"+str(vid)+"/download"
+                  get("archive",dl)
+          (out/"receipt.json").write_text(json.dumps(records,indent=2))
+          print((out/"receipt.json").read_text())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: u8b-trait-source
+          path: u8b_source/
+          retention-days: 30
+          if-no-files-found: error
