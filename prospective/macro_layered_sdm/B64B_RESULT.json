@@ -1,0 +1,85 @@
+{
+  "stage": "B64B",
+  "status": "SOURCE_AUDIT_COMPLETE",
+  "effect_scoring": false,
+  "gate_changes": false,
+  "timeout_connect_read_seconds": [
+    15,
+    60
+  ],
+  "source_cap_bytes": 134217728,
+  "sources": [
+    {
+      "source": {
+        "id": "egert_berg_bats_table",
+        "dataset_doi": "10.17632/brrpng6gzy.1",
+        "requested_doi_correction": "bbrpng6gzy.1 was a transcription error; the publisher and official catalogue identify brrpng6gzy.1.",
+        "publisher_url": "https://link.springer.com/article/10.1186/s12915-021-01060-x",
+        "catalogue_url": "https://data.mendeley.com/public-api/datasets/brrpng6gzy/files?folder_id=root&version=1&$start=0&$limit=1000",
+        "download_url": "https://data.mendeley.com/public-files/datasets/brrpng6gzy/files/df25e792-74cb-42d6-90d6-d92008a41aad/file_downloaded",
+        "filename": "Bats_table.mat",
+        "kind": "mat",
+        "expected_size": 21884,
+        "expected_sha256": "76554b14703ec5fa7949dd854831c66b2eff6eb3d220a747f3cd880ded4ccf58",
+        "admission_scope": "Original MAT variable and field schema only. Unknown MATLAB table columns remain unknown."
+      },
+      "status": "SOURCE_STOP",
+      "download_attempts": 1,
+      "original_bytes_admitted": false,
+      "effect_scoring": false,
+      "http": 502,
+      "final_url_without_query": "https://data.mendeley.com/public-files/datasets/brrpng6gzy/files/df25e792-74cb-42d6-90d6-d92008a41aad/file_downloaded",
+      "content_type": "text/html; charset=UTF-8",
+      "redirects": [],
+      "stop_reason": "HTTP_502"
+    },
+    {
+      "source": {
+        "id": "egert_berg_kml_example",
+        "dataset_doi": "10.17632/brrpng6gzy.1",
+        "catalogue_url": "https://data.mendeley.com/public-api/datasets/brrpng6gzy/files?folder_id=root&version=1&$start=0&$limit=1000",
+        "download_url": "https://data.mendeley.com/public-files/datasets/brrpng6gzy/files/1b09b273-a882-4576-a42c-b5bef91534d7/file_downloaded",
+        "filename": "Shumi.kmz",
+        "kind": "kmz",
+        "expected_size": 82106,
+        "expected_sha256": "f4c79d300704df3614164a92c411e1f077804717a697df2c919c8700aead1128",
+        "admission_scope": "One named KML example only: schema and explicit altitudeMode. GPS altitude is not fruit or feeding height."
+      },
+      "status": "SOURCE_STOP",
+      "download_attempts": 1,
+      "original_bytes_admitted": false,
+      "effect_scoring": false,
+      "http": 502,
+      "final_url_without_query": "https://data.mendeley.com/public-files/datasets/brrpng6gzy/files/1b09b273-a882-4576-a42c-b5bef91534d7/file_downloaded",
+      "content_type": "text/html; charset=UTF-8",
+      "redirects": [],
+      "stop_reason": "HTTP_502"
+    },
+    {
+      "source": {
+        "id": "fricke_metanetwork",
+        "dataset_doi": "10.5061/dryad.44j0zpcbx",
+        "catalogue_url": "https://datadryad.org/api/v2/versions/76649/files",
+        "download_url": "https://datadryad.org/downloads/file_stream/387011",
+        "filename": "metanetwork_data_and_code.zip",
+        "kind": "zip",
+        "expected_size": 13162238,
+        "expected_sha256": "9104befc86f96058e88b74f0a204d8a6055197c95b97079a87dc29beea400033",
+        "admission_scope": "Archive manifest and tabular headers; small citation-metadata CSV candidates may be extracted unchanged. No presumed study/network join."
+      },
+      "status": "SOURCE_STOP",
+      "download_attempts": 1,
+      "original_bytes_admitted": false,
+      "effect_scoring": false,
+      "http": 403,
+      "final_url_without_query": "https://datadryad.org/downloads/file_stream/387011",
+      "content_type": "text/html",
+      "redirects": [],
+      "stop_reason": "HTTP_403"
+    }
+  ],
+  "input_sha256": "89cab20a137a1948cf199be799d5037f711a12b4694a110bc16a55843b7f3f15",
+  "original_files_admitted": 0,
+  "source_stops": 3,
+  "limits": "Download/schema audit only. HTTP failures are acquisition stops, not ecological nulls. No height, species linkage, citation completeness or independent-study identity inferred from file names. No ecological score or modification of the 8-L2/10-bat support gates."
+}

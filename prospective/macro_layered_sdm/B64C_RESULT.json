@@ -1,0 +1,189 @@
+{
+  "stage": "B64C",
+  "status": "SOURCE_CENSUS_COMPLETE_INDEPENDENCE_UNRESOLVED",
+  "effect_scoring": false,
+  "source_archive_pins": {
+    "b54.zip": "1d94232bbe084036bfb8f86174454e360c5349a41253521c9621372f508e4d8f",
+    "b58f.zip": "467114e1d6abe6761d1854ff30f9e14261f86163ed23e452c25fb013ef7f6c3e",
+    "b59b.zip": "dd9fc2cdfc14991409e7feced1b74a3aa267da30cbc3c267c1532cc04a86be90",
+    "neobat.zip": "9f79221e5b1b06bafe8c61be28f669d680f05d931fdb8258a6fdd7f84f991bf1"
+  },
+  "workbook_pins": {
+    "ELE-28-0-s001.xlsx": {
+      "sha256": "b3af55811f77e43e3c40fd79daa534733cced4c269c86de840fca34d03dbf6b1",
+      "sheet": "Network_Plant_Frugivore_Complet",
+      "source": "Guerra2025 Dataset S1"
+    },
+    "ELE-28-0-s005.xlsx": {
+      "sha256": "2505d9df81bd803518c2edb248c6c530a178b9e90dfd506f389c1ac0aa3e5b9e",
+      "sheet": "Fruit_and_seed_traits",
+      "source": "Guerra2025 Dataset S2"
+    },
+    "ELE-28-0-s003.xlsx": {
+      "sha256": "20865ca4cd93f9535d9861571562fd66be96d12860b84cb020c978f4edf6becc",
+      "sheet": "Frugivore_traits",
+      "source": "Guerra2025 Dataset S3"
+    }
+  },
+  "schema": {
+    "ELE-28-0-s001.xlsx": {
+      "sheet": "Network_Plant_Frugivore_Complet",
+      "rows": 16090,
+      "columns": [
+        "animal.accepted.species",
+        "WCVP_plant_species_name",
+        "net.id",
+        "study.id",
+        "latitude",
+        "longitude",
+        "locality",
+        "country ",
+        "year",
+        "Dispersal_unit_smaller_Axis",
+        "BodyMass_g",
+        "Beak_volume",
+        "Gape_Size",
+        "Frugivory_level",
+        "Diet_Certainty"
+      ]
+    },
+    "ELE-28-0-s005.xlsx": {
+      "sheet": "Fruit_and_seed_traits",
+      "rows": 2406,
+      "columns": [
+        "Network_plant_species_name",
+        "WCVP_match_status",
+        "WCVP_plant_species_name",
+        "Researcher",
+        "Mean_Fruit_length",
+        "Min_Fruit_length",
+        "Max_Fruit_length",
+        "Mean_Fruit_width",
+        "Min_Fruit_width",
+        "Max_Fruit_width",
+        "Mean_Seed_length",
+        "Min_Seed_length",
+        "Max_Seed_length",
+        "Mean_Seed_width",
+        "Min_Seed_width",
+        "Max_Seed_width",
+        "Fruit_Type",
+        "Fruit_Dehiscence",
+        "Seed_Fleshy_Appendage",
+        "Retrieved_from",
+        "URL",
+        "Source_Continuous",
+        "Source_Quality",
+        "Source_Categorical",
+        "Notes",
+        "Based_on_GenusAverage"
+      ]
+    },
+    "ELE-28-0-s003.xlsx": {
+      "sheet": "Frugivore_traits",
+      "rows": 1226,
+      "columns": [
+        "All_Network_Names",
+        "animal.class",
+        "animal.accepted.species",
+        "BodyMass_g",
+        "Beak_volume",
+        "Gape_Size",
+        "Frugivory_level",
+        "Granivory_level",
+        "Diet_Certainty",
+        "Body_Mass_Sources",
+        "Beak_Volume_Sources",
+        "Gape_Size_Sources",
+        "Diet_Sources",
+        "Notes"
+      ]
+    }
+  },
+  "source_all": {
+    "links": 16090,
+    "animal_species": 1226,
+    "plant_species": 2406,
+    "original_networks": 251,
+    "study_ids": 162,
+    "coordinates": 181
+  },
+  "exact_bat_rows": 1917,
+  "exact_bat_species": 92,
+  "genera": 43,
+  "family_link_counts": {
+    "Phyllostomidae": 1706,
+    "Pteropodidae": 211
+  },
+  "networks": 100,
+  "studyids": 62,
+  "coordinates": 74,
+  "countries": [
+    "Bolivia",
+    "Brazil",
+    "Colombia",
+    "Costa Rica",
+    "Cuba",
+    "Ecuador",
+    "El Salvador",
+    "French Guiana",
+    "Guatemala",
+    "India",
+    "Indonesia",
+    "Kenya",
+    "Malaysia",
+    "Mexico",
+    "Panama",
+    "Peru",
+    "Philippines",
+    "Seychelles",
+    "Sri Lanka",
+    "Venezuela"
+  ],
+  "unmapped_bat_genus_candidates": [
+    "Anoura peruana",
+    "Artibeus anderseni",
+    "Artibeus bogotensis",
+    "Artibeus cinereus",
+    "Artibeus glaucus",
+    "Artibeus gnomus",
+    "Artibeus phaeotis",
+    "Artibeus toltecus",
+    "Artibeus watsoni",
+    "Platyrrhinus angustirostris",
+    "Sturnira adrianae",
+    "Sturnira hondurensis",
+    "Sturnira parvidens",
+    "Uroderma bakeri"
+  ],
+  "unmatched_candidate_link_rows": 271,
+  "possible_overlap_neobat_studies": 10,
+  "possible_overlap_aziz_studies": 4,
+  "possible_overlap_any_studies": 14,
+  "unresolved_without_candidate_studies": 48,
+  "source_independence_admitted_studies": 0,
+  "height_status": "S1 has no actual organ height, feeding height, crop amount or observation effort field.",
+  "trait_axis_warning": "S1 Dispersal_unit_smaller_Axis is not fruit width and is not used. S2 row-level genus-inference flags require axis-specific Notes; no trait values are scored here.",
+  "provenance_warning": "Author-year candidates are not resolved original studies. Unmatched studies are UNKNOWN, not novel. Coordinates and repeated networks are not independent replicates.",
+  "interpretation": "Positive compiled links only; no unrecorded link is an ecological zero. No food preference, abundance, actual substitution, loss risk, or vertical access is inferred.",
+  "gates": "Original B58P 10-bat/10-reference/20-paired-row/5-genus and plant-coverage gates, plus 8-L2 macro gate, unchanged. This census is not eligible effect support.",
+  "original_fricke_catalog_pin": {
+    "doi": "10.5061/dryad.44j0zpcbx",
+    "metadata_url": "https://datadryad.org/api/v2/versions/76649/files",
+    "filename": "metanetwork_data_and_code.zip",
+    "size": 13162238,
+    "digest_type": "sha-256",
+    "digest": "9104befc86f96058e88b74f0a204d8a6055197c95b97079a87dc29beea400033",
+    "advertised_api_download": "https://datadryad.org/api/v2/files/387011/download",
+    "landing_download": "https://datadryad.org/downloads/file_stream/387011"
+  },
+  "output_sha256": {
+    "all_study_provenance_status.csv": "b7f2ce3de4505ba548abdb2e11a0c4e84b21ed996845199b205acd28d7e743c0",
+    "bat_genus_candidates_not_exactly_mapped.csv": "a7ce7b020f3f16a7e14159a991bfa8aee50179ee89ead6925ec25dc800bb9e1b",
+    "reference_overlap_candidates.csv": "586abbb1691d2a42a9a5aabe9d139adfd2c28f8b24144b491a67aad318b4fd88",
+    "reference_overlap_candidates_aziz.csv": "7e0fc0f41263107e416c0bd9f83984d0d9b8c70270d54b310ba5b5bc9fc2d9da",
+    "s1_exact_bat_network_census.csv": "4e3b9d87494b48a63f9289bd371ece02ea770767835b741ee667b11ecf3aef12",
+    "s1_exact_phylacine_bat_links.csv": "866e7905456e1b4cd0a745408938bb9a384738ccd54163c6cb600df1aa854048",
+    "s1_unmatched_bat_candidate_links.csv": "6314e402279e7f729078cf8e3da8ae20155a456a6aed265e16f0dac078a1eeee"
+  }
+}
