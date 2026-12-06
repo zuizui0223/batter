@@ -105,7 +105,7 @@ def run(tag,cutoff,vouchers):
             for model,cols in features.items():
                 vals=traits[cols].to_numpy(float)
                 donor=traits.loc[donors,cols]
-                mu=donor.mean().to_numpy();sd=donor.std(ddof=0).to_numpy();sd[sd<1e-12]=1.
+                mu=donor.mean().to_numpy();sd=donor.std(ddof=0).to_numpy(copy=True);sd[sd<1e-12]=1.
                 X=np.c_[L,(vals-mu)/sd]
                 Xc=[];yc=[];weights=[]
                 for ff,fr in tr.groupby("forest"):
