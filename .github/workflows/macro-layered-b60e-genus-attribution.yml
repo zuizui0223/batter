@@ -1,0 +1,40 @@
+name: B60E genus attribution of saved composition gain
+on:
+  push:
+    branches: ['prospective/macro-foliage-richness-20261206']
+    paths:
+      - 'prospective/macro_layered_sdm/stage_b60e_genus_composition_attribution.py'
+      - '.github/workflows/macro-layered-b60e-genus-attribution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - name: Recover fixed forecasts and completed B60D outputs
+        run: |
+          mkdir -p recovered b60e
+          gh api repos/zuizui0223/batter/actions/artifacts/15977111477/zip > recovered/atlas.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15986724165/zip > recovered/b60d.zip
+          cp prospective/macro_layered_sdm/STAGE_B60E_GENUS_COMPOSITION_ATTRIBUTION_PROTOCOL.md b60e/PROTOCOL.md
+          cp prospective/macro_layered_sdm/stage_b60e_genus_composition_attribution.py b60e/
+      - name: Attribute the known composition gain at fixed taxonomic resolution
+        run: python prospective/macro_layered_sdm/stage_b60e_genus_composition_attribution.py recovered/atlas.zip recovered/b60d.zip b60e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b60e-genus-composition-attribution
+          path: b60e/
+          retention-days: 30
