@@ -1,0 +1,25 @@
+name: Resource access workbook recovery
+on:
+  push:
+    branches: [analysis/canopy-reference-height-20261205]
+    paths:
+      - 'prospective/canopy_reference_height/resource_access_20261206/source_recovery.py'
+      - '.github/workflows/batter_resource_access_recovery.yml'
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            prospective/canopy_reference_height/resource_access_20261206/
+      - run: python -m pip install --quiet requests openpyxl
+      - run: python prospective/canopy_reference_height/resource_access_20261206/source_recovery.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resource-access-workbook-recovery
+          path: /tmp/resource_access_recovery
+          retention-days: 90
