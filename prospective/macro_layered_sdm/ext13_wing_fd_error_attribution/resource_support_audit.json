@@ -1,0 +1,1165 @@
+{
+  "audit": "EXT13 resource-candidate source-novelty appendix",
+  "session_date_jst": "2026-12-06",
+  "repository_head_reviewed": "b8ad1343c88a0c5296c724b5df4c698e0a5efc04",
+  "status": "SUPPORT_ONLY_CONFIRMED_DO_NOT_REOPEN_RESOURCE_BETA",
+  "scope": {
+    "source_support_only": true,
+    "effect_test": false,
+    "model_fit": false,
+    "new_prediction": false,
+    "new_random_draws": false,
+    "EXT13_primary_changed": false
+  },
+  "inputs": {
+    "B54_range": {
+      "artifact_id": 15909063358,
+      "local_path": "/workspace/scratch/4b5e3f556b4b/ext12_work/inputs/15909063358.zip",
+      "sha256": "1d94232bbe084036bfb8f86174454e360c5349a41253521c9621372f508e4d8f",
+      "bytes": 384286,
+      "used_members": {
+        "all_bat_range_cache.npz": {
+          "archive_member_path": "all_bat_range_cache.npz",
+          "sha256": "dbd48912d0b181f71b1b1dfbc93c74e535af26e77143002af74aef259a05add8",
+          "bytes": 102223
+        }
+      }
+    },
+    "B58V_atlas": {
+      "artifact_id": 15977111477,
+      "local_path": "/workspace/scratch/4b5e3f556b4b/ext12_work/inputs/15977111477.zip",
+      "sha256": "61a9218aabe66fcf34ca5eaaae10a778d9167c0a3282016637db9ff26cb2c8d1",
+      "bytes": 41876971,
+      "used_members": {
+        "parent_botanical_area_crosswalk.csv": {
+          "archive_member_path": "parent_botanical_area_crosswalk.csv",
+          "sha256": "ff0be4bab9fcaf52771cea5638477c4fdcbe2292d8f62bc0eb1b8b791bcf4d1e",
+          "bytes": 120577
+        },
+        "fruit_held_area_forecasts.csv.gz": {
+          "archive_member_path": "fruit_held_area_forecasts.csv.gz",
+          "sha256": "502c1124dfd071e0cf40eb5c8607b45d3f91990fb67b910d42860a5b6a8cc437",
+          "bytes": 80356
+        }
+      }
+    },
+    "TDWG_level3": {
+      "source_url": "https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/geojson/level3.geojson",
+      "local_path": "/workspace/scratch/4b5e3f556b4b/ext13_work/resource_support_sources/level3.geojson",
+      "git_commit": "52da7828aba9d461dd133c27b3bd7a4407161f54",
+      "git_blob": "91104e5159e31f88154833a51d3b0d1c9271083f",
+      "sha256": "c172bcf6aba20e19477adc60aebf0023068f0175dca8480f0760b090dcf64840",
+      "bytes": 1846370,
+      "use": "properties only: LEVEL3_COD, LEVEL2_COD, LEVEL3_NAM; no new spatial assignment"
+    }
+  },
+  "name_and_membership_rules": {
+    "name_normalization": "strip, casefold, underscore to space, collapse whitespace; exact equality only",
+    "family_selection": "exact stored B54 family == Phyllostomidae; no food-list or effect-based selection",
+    "all_range_taxa": 1141,
+    "whole_family_taxa": 179,
+    "range_cells": 51120,
+    "packed_membership_bitorder": "big",
+    "whole_family_normalized_names": [
+      "ametrida centurio",
+      "anoura caudifer",
+      "anoura cultrata",
+      "anoura fistulata",
+      "anoura geoffroyi",
+      "anoura latidens",
+      "anoura luismanueli",
+      "ardops nichollsi",
+      "ariteus flavescens",
+      "artibeus amplus",
+      "artibeus concolor",
+      "artibeus fimbriatus",
+      "artibeus fraterculus",
+      "artibeus hirsutus",
+      "artibeus inopinatus",
+      "artibeus jamaicensis",
+      "artibeus lituratus",
+      "artibeus obscurus",
+      "artibeus planirostris",
+      "artibeus schwartzi",
+      "brachyphylla cavernarum",
+      "brachyphylla nana",
+      "carollia brevicauda",
+      "carollia castanea",
+      "carollia manu",
+      "carollia perspicillata",
+      "carollia sowelli",
+      "carollia subrufa",
+      "centurio senex",
+      "chiroderma doriae",
+      "chiroderma improvisum",
+      "chiroderma salvini",
+      "chiroderma trinitatum",
+      "chiroderma villosum",
+      "choeroniscus godmani",
+      "choeroniscus minor",
+      "choeroniscus periosus",
+      "choeronycteris mexicana",
+      "chrotopterus auritus",
+      "dermanura anderseni",
+      "dermanura azteca",
+      "dermanura cinerea",
+      "dermanura glauca",
+      "dermanura gnoma",
+      "dermanura phaeotis",
+      "dermanura rosenbergi",
+      "dermanura tolteca",
+      "dermanura watsoni",
+      "desmodus rotundus",
+      "diaemus youngi",
+      "diphylla ecaudata",
+      "ectophylla alba",
+      "enchisthenes hartii",
+      "erophylla bombifrons",
+      "erophylla sezekorni",
+      "glossophaga commissarisi",
+      "glossophaga leachii",
+      "glossophaga longirostris",
+      "glossophaga morenoi",
+      "glossophaga soricina",
+      "glyphonycteris behnii",
+      "glyphonycteris daviesi",
+      "glyphonycteris sylvestris",
+      "hylonycteris underwoodi",
+      "lampronycteris brachyotis",
+      "leptonycteris curasoae",
+      "leptonycteris nivalis",
+      "leptonycteris yerbabuenae",
+      "lichonycteris obscura",
+      "lionycteris spurrelli",
+      "lonchophylla bokermanni",
+      "lonchophylla chocoana",
+      "lonchophylla concava",
+      "lonchophylla dekeyseri",
+      "lonchophylla handleyi",
+      "lonchophylla hesperia",
+      "lonchophylla mordax",
+      "lonchophylla orcesi",
+      "lonchophylla robusta",
+      "lonchophylla thomasi",
+      "lonchorhina aurita",
+      "lonchorhina fernandezi",
+      "lonchorhina inusitata",
+      "lonchorhina marinkellei",
+      "lonchorhina orinocensis",
+      "lophostoma brasiliense",
+      "lophostoma carrikeri",
+      "lophostoma evotis",
+      "lophostoma kalkoae",
+      "lophostoma occidentalis",
+      "lophostoma schulzi",
+      "lophostoma silvicolum",
+      "macrophyllum macrophyllum",
+      "macrotus californicus",
+      "macrotus waterhousii",
+      "mesophylla macconnelli",
+      "micronycteris brosseti",
+      "micronycteris buriri",
+      "micronycteris giovanniae",
+      "micronycteris hirsuta",
+      "micronycteris matses",
+      "micronycteris megalotis",
+      "micronycteris microtis",
+      "micronycteris minuta",
+      "micronycteris sanborni",
+      "micronycteris schmidtorum",
+      "mimon bennettii",
+      "mimon cozumelae",
+      "mimon crenulatum",
+      "mimon koepckeae",
+      "monophyllus plethodon",
+      "monophyllus redmani",
+      "musonycteris harrisoni",
+      "neonycteris pusilla",
+      "phylloderma stenops",
+      "phyllonycteris aphylla",
+      "phyllonycteris poeyi",
+      "phyllops falcatus",
+      "phyllostomus discolor",
+      "phyllostomus elongatus",
+      "phyllostomus hastatus",
+      "phyllostomus latifolius",
+      "platalina genovensium",
+      "platyrrhinus albericoi",
+      "platyrrhinus aquilus",
+      "platyrrhinus aurarius",
+      "platyrrhinus brachycephalus",
+      "platyrrhinus chocoensis",
+      "platyrrhinus dorsalis",
+      "platyrrhinus helleri",
+      "platyrrhinus infuscus",
+      "platyrrhinus ismaeli",
+      "platyrrhinus lineatus",
+      "platyrrhinus masu",
+      "platyrrhinus matapalensis",
+      "platyrrhinus nigellus",
+      "platyrrhinus nitelinea",
+      "platyrrhinus recifinus",
+      "platyrrhinus umbratus",
+      "platyrrhinus vittatus",
+      "pygoderma bilabiatum",
+      "rhinophylla alethina",
+      "rhinophylla fischerae",
+      "rhinophylla pumilio",
+      "scleronycteris ega",
+      "sphaeronycteris toxophyllum",
+      "stenoderma rufum",
+      "sturnira aratathomasi",
+      "sturnira bidens",
+      "sturnira bogotensis",
+      "sturnira erythromos",
+      "sturnira koopmanhilli",
+      "sturnira lilium",
+      "sturnira ludovici",
+      "sturnira luisi",
+      "sturnira magna",
+      "sturnira mistratensis",
+      "sturnira mordax",
+      "sturnira nana",
+      "sturnira oporaphilum",
+      "sturnira perla",
+      "sturnira sorianoi",
+      "sturnira tildae",
+      "tonatia bidens",
+      "tonatia saurophila",
+      "trachops cirrhosus",
+      "trinycteris nicefori",
+      "uroderma bilobatum",
+      "uroderma magnirostrum",
+      "vampyressa melissa",
+      "vampyressa pusilla",
+      "vampyressa thyone",
+      "vampyriscus bidens",
+      "vampyriscus brocki",
+      "vampyriscus nymphaea",
+      "vampyrodes caraccioli",
+      "vampyrodes major",
+      "vampyrum spectrum",
+      "xeronycteris vieirai"
+    ],
+    "archived_forecast_names_all_exactly_matched": true,
+    "archived_forecast_names_all_in_family": true,
+    "archived_forecast_cohort14": [
+      "artibeus jamaicensis",
+      "artibeus lituratus",
+      "artibeus obscurus",
+      "artibeus planirostris",
+      "carollia brevicauda",
+      "carollia castanea",
+      "carollia perspicillata",
+      "chiroderma villosum",
+      "glossophaga longirostris",
+      "glossophaga soricina",
+      "leptonycteris curasoae",
+      "sturnira lilium",
+      "sturnira ludovici",
+      "vampyriscus nymphaea"
+    ],
+    "complete_forecast_cohort12": [
+      "artibeus jamaicensis",
+      "artibeus lituratus",
+      "artibeus obscurus",
+      "artibeus planirostris",
+      "carollia brevicauda",
+      "carollia perspicillata",
+      "chiroderma villosum",
+      "glossophaga longirostris",
+      "glossophaga soricina",
+      "leptonycteris curasoae",
+      "sturnira lilium",
+      "sturnira ludovici"
+    ],
+    "resource_49_candidate_roster": "family restriction verified in pinned B58R code; individual 49-name list not recovered/retested here",
+    "new_alias_matching": false,
+    "unmapped_or_ambiguous_parents_filled": false
+  },
+  "original_support": {
+    "crosswalk_rows": 1759,
+    "unique_assigned_parents": 1645,
+    "unique_areas": 84,
+    "primary_minimum_parents_per_area": 5,
+    "primary_areas": 63,
+    "primary_parents": 1602,
+    "primary_level2_groups": 15,
+    "minimum_test_areas_per_original_cv_group": 3,
+    "held_areas": 58,
+    "held_level2_groups": 11,
+    "forecast_rows_read": 802,
+    "complete12_nonempty_areas": 27,
+    "complete12_nonempty_groups": [
+      79,
+      80,
+      82,
+      83,
+      84,
+      85
+    ]
+  },
+  "whole_family_upper_bound_on_original_held_support": {
+    "nonempty_areas": 28,
+    "nonempty_level2_groups": [
+      79,
+      80,
+      82,
+      83,
+      84,
+      85
+    ],
+    "nonempty_group_count": 6,
+    "zero_level2_groups": [
+      72,
+      73,
+      74,
+      75,
+      78
+    ],
+    "required_geographic_groups_unchanged": 8,
+    "meets_eight_group_gate": false,
+    "group_rows": [
+      {
+        "level2": 72,
+        "areas": 4,
+        "whole_family_nonempty_areas": 0,
+        "maximum_species_in_an_area": 0,
+        "area_codes": [
+          "NBR",
+          "NSC",
+          "ONT",
+          "QUE"
+        ]
+      },
+      {
+        "level2": 73,
+        "areas": 5,
+        "whole_family_nonempty_areas": 0,
+        "maximum_species_in_an_area": 0,
+        "area_codes": [
+          "COL",
+          "IDA",
+          "MNT",
+          "ORE",
+          "WAS"
+        ]
+      },
+      {
+        "level2": 74,
+        "areas": 3,
+        "whole_family_nonempty_areas": 0,
+        "maximum_species_in_an_area": 0,
+        "area_codes": [
+          "MIN",
+          "MSO",
+          "WIS"
+        ]
+      },
+      {
+        "level2": 75,
+        "areas": 6,
+        "whole_family_nonempty_areas": 0,
+        "maximum_species_in_an_area": 0,
+        "area_codes": [
+          "MAI",
+          "MIC",
+          "NWY",
+          "OHI",
+          "PEN",
+          "WVA"
+        ]
+      },
+      {
+        "level2": 78,
+        "areas": 11,
+        "whole_family_nonempty_areas": 0,
+        "maximum_species_in_an_area": 0,
+        "area_codes": [
+          "ALA",
+          "ARK",
+          "FLA",
+          "GEO",
+          "KTY",
+          "LOU",
+          "MSI",
+          "NCA",
+          "SCA",
+          "TEN",
+          "VRG"
+        ]
+      },
+      {
+        "level2": 79,
+        "areas": 6,
+        "whole_family_nonempty_areas": 6,
+        "maximum_species_in_an_area": 50,
+        "area_codes": [
+          "MXC",
+          "MXE",
+          "MXG",
+          "MXN",
+          "MXS",
+          "MXT"
+        ]
+      },
+      {
+        "level2": 80,
+        "areas": 5,
+        "whole_family_nonempty_areas": 5,
+        "maximum_species_in_an_area": 65,
+        "area_codes": [
+          "COS",
+          "GUA",
+          "HON",
+          "NIC",
+          "PAN"
+        ]
+      },
+      {
+        "level2": 82,
+        "areas": 4,
+        "whole_family_nonempty_areas": 4,
+        "maximum_species_in_an_area": 92,
+        "area_codes": [
+          "FRG",
+          "GUY",
+          "SUR",
+          "VEN"
+        ]
+      },
+      {
+        "level2": 83,
+        "areas": 4,
+        "whole_family_nonempty_areas": 4,
+        "maximum_species_in_an_area": 118,
+        "area_codes": [
+          "BOL",
+          "CLM",
+          "ECU",
+          "PER"
+        ]
+      },
+      {
+        "level2": 84,
+        "areas": 5,
+        "whole_family_nonempty_areas": 5,
+        "maximum_species_in_an_area": 84,
+        "area_codes": [
+          "BZC",
+          "BZE",
+          "BZL",
+          "BZN",
+          "BZS"
+        ]
+      },
+      {
+        "level2": 85,
+        "areas": 5,
+        "whole_family_nonempty_areas": 4,
+        "maximum_species_in_an_area": 21,
+        "area_codes": [
+          "AGE",
+          "AGW",
+          "CLC",
+          "CLS",
+          "PAR"
+        ]
+      }
+    ],
+    "extra_nonempty_areas_beyond_complete12": [
+      "CLC"
+    ]
+  },
+  "unused_five_primary_areas": [
+    {
+      "area": "BRC",
+      "area_name": "British Columbia",
+      "level2": 71,
+      "parent_count": 20,
+      "original_held_area": false,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false,
+      "areas_in_this_level2_among_primary63": 1,
+      "excluded_from_original_cv_reason": "fewer than 3 primary botanical areas in held level2 group"
+    },
+    {
+      "area": "CAL",
+      "area_name": "California",
+      "level2": 76,
+      "parent_count": 20,
+      "original_held_area": false,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false,
+      "areas_in_this_level2_among_primary63": 1,
+      "excluded_from_original_cv_reason": "fewer than 3 primary botanical areas in held level2 group"
+    },
+    {
+      "area": "DOM",
+      "area_name": "Dominican Republic",
+      "level2": 81,
+      "parent_count": 5,
+      "original_held_area": false,
+      "whole_family_species_present": 7,
+      "whole_family_nonempty": true,
+      "areas_in_this_level2_among_primary63": 1,
+      "excluded_from_original_cv_reason": "fewer than 3 primary botanical areas in held level2 group"
+    },
+    {
+      "area": "NWM",
+      "area_name": "New Mexico",
+      "level2": 77,
+      "parent_count": 5,
+      "original_held_area": false,
+      "whole_family_species_present": 1,
+      "whole_family_nonempty": true,
+      "areas_in_this_level2_among_primary63": 2,
+      "excluded_from_original_cv_reason": "fewer than 3 primary botanical areas in held level2 group"
+    },
+    {
+      "area": "TEX",
+      "area_name": "Texas",
+      "level2": 77,
+      "parent_count": 7,
+      "original_held_area": false,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false,
+      "areas_in_this_level2_among_primary63": 2,
+      "excluded_from_original_cv_reason": "fewer than 3 primary botanical areas in held level2 group"
+    }
+  ],
+  "all_63_primary_area_support_rows": [
+    {
+      "area": "AGE",
+      "area_name": "Argentina Northeast",
+      "level2": 85,
+      "parent_count": 11,
+      "original_held_area": true,
+      "whole_family_species_present": 15,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "AGW",
+      "area_name": "Argentina Northwest",
+      "level2": 85,
+      "parent_count": 13,
+      "original_held_area": true,
+      "whole_family_species_present": 12,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "ALA",
+      "area_name": "Alabama",
+      "level2": 78,
+      "parent_count": 13,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "ARK",
+      "area_name": "Arkansas",
+      "level2": 78,
+      "parent_count": 13,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "BOL",
+      "area_name": "Bolivia",
+      "level2": 83,
+      "parent_count": 80,
+      "original_held_area": true,
+      "whole_family_species_present": 71,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "BRC",
+      "area_name": "British Columbia",
+      "level2": 71,
+      "parent_count": 20,
+      "original_held_area": false,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "BZC",
+      "area_name": "Brazil West-Central",
+      "level2": 84,
+      "parent_count": 59,
+      "original_held_area": true,
+      "whole_family_species_present": 59,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "BZE",
+      "area_name": "Brazil Northeast",
+      "level2": 84,
+      "parent_count": 28,
+      "original_held_area": true,
+      "whole_family_species_present": 58,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "BZL",
+      "area_name": "Brazil Southeast",
+      "level2": 84,
+      "parent_count": 29,
+      "original_held_area": true,
+      "whole_family_species_present": 44,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "BZN",
+      "area_name": "Brazil North",
+      "level2": 84,
+      "parent_count": 375,
+      "original_held_area": true,
+      "whole_family_species_present": 84,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "BZS",
+      "area_name": "Brazil South",
+      "level2": 84,
+      "parent_count": 36,
+      "original_held_area": true,
+      "whole_family_species_present": 30,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "CAL",
+      "area_name": "California",
+      "level2": 76,
+      "parent_count": 20,
+      "original_held_area": false,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "CLC",
+      "area_name": "Chile Central",
+      "level2": 85,
+      "parent_count": 12,
+      "original_held_area": true,
+      "whole_family_species_present": 1,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "CLM",
+      "area_name": "Colombia",
+      "level2": 83,
+      "parent_count": 103,
+      "original_held_area": true,
+      "whole_family_species_present": 118,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "CLS",
+      "area_name": "Chile South",
+      "level2": 85,
+      "parent_count": 16,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "COL",
+      "area_name": "Colorado",
+      "level2": 73,
+      "parent_count": 6,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "COS",
+      "area_name": "Costa Rica",
+      "level2": 80,
+      "parent_count": 7,
+      "original_held_area": true,
+      "whole_family_species_present": 61,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "DOM",
+      "area_name": "Dominican Republic",
+      "level2": 81,
+      "parent_count": 5,
+      "original_held_area": false,
+      "whole_family_species_present": 7,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "ECU",
+      "area_name": "Ecuador",
+      "level2": 83,
+      "parent_count": 24,
+      "original_held_area": true,
+      "whole_family_species_present": 94,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "FLA",
+      "area_name": "Florida",
+      "level2": 78,
+      "parent_count": 11,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "FRG",
+      "area_name": "French Guiana",
+      "level2": 82,
+      "parent_count": 8,
+      "original_held_area": true,
+      "whole_family_species_present": 61,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "GEO",
+      "area_name": "Georgia",
+      "level2": 78,
+      "parent_count": 13,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "GUA",
+      "area_name": "Guatemala",
+      "level2": 80,
+      "parent_count": 11,
+      "original_held_area": true,
+      "whole_family_species_present": 52,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "GUY",
+      "area_name": "Guyana",
+      "level2": 82,
+      "parent_count": 23,
+      "original_held_area": true,
+      "whole_family_species_present": 73,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "HON",
+      "area_name": "Honduras",
+      "level2": 80,
+      "parent_count": 13,
+      "original_held_area": true,
+      "whole_family_species_present": 54,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "IDA",
+      "area_name": "Idaho",
+      "level2": 73,
+      "parent_count": 13,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "KTY",
+      "area_name": "Kentucky",
+      "level2": 78,
+      "parent_count": 12,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "LOU",
+      "area_name": "Louisiana",
+      "level2": 78,
+      "parent_count": 10,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "MAI",
+      "area_name": "Maine",
+      "level2": 75,
+      "parent_count": 10,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "MIC",
+      "area_name": "Michigan",
+      "level2": 75,
+      "parent_count": 21,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "MIN",
+      "area_name": "Minnesota",
+      "level2": 74,
+      "parent_count": 13,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "MNT",
+      "area_name": "Montana",
+      "level2": 73,
+      "parent_count": 10,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "MSI",
+      "area_name": "Mississippi",
+      "level2": 78,
+      "parent_count": 13,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "MSO",
+      "area_name": "Missouri",
+      "level2": 74,
+      "parent_count": 12,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "MXC",
+      "area_name": "Mexico Central",
+      "level2": 79,
+      "parent_count": 7,
+      "original_held_area": true,
+      "whole_family_species_present": 30,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "MXE",
+      "area_name": "Mexico Northeast",
+      "level2": 79,
+      "parent_count": 23,
+      "original_held_area": true,
+      "whole_family_species_present": 25,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "MXG",
+      "area_name": "Mexico Gulf",
+      "level2": 79,
+      "parent_count": 6,
+      "original_held_area": true,
+      "whole_family_species_present": 43,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "MXN",
+      "area_name": "Mexico Northwest",
+      "level2": 79,
+      "parent_count": 6,
+      "original_held_area": true,
+      "whole_family_species_present": 19,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "MXS",
+      "area_name": "Mexico Southwest",
+      "level2": 79,
+      "parent_count": 29,
+      "original_held_area": true,
+      "whole_family_species_present": 44,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "MXT",
+      "area_name": "Mexico Southeast",
+      "level2": 79,
+      "parent_count": 22,
+      "original_held_area": true,
+      "whole_family_species_present": 50,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "NBR",
+      "area_name": "New Brunswick",
+      "level2": 72,
+      "parent_count": 7,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "NCA",
+      "area_name": "North Carolina",
+      "level2": 78,
+      "parent_count": 12,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "NIC",
+      "area_name": "Nicaragua",
+      "level2": 80,
+      "parent_count": 10,
+      "original_held_area": true,
+      "whole_family_species_present": 57,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "NSC",
+      "area_name": "Nova Scotia",
+      "level2": 72,
+      "parent_count": 5,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "NWM",
+      "area_name": "New Mexico",
+      "level2": 77,
+      "parent_count": 5,
+      "original_held_area": false,
+      "whole_family_species_present": 1,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "NWY",
+      "area_name": "New York",
+      "level2": 75,
+      "parent_count": 13,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "OHI",
+      "area_name": "Ohio",
+      "level2": 75,
+      "parent_count": 5,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "ONT",
+      "area_name": "Ontario",
+      "level2": 72,
+      "parent_count": 49,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "ORE",
+      "area_name": "Oregon",
+      "level2": 73,
+      "parent_count": 12,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "PAN",
+      "area_name": "Panama",
+      "level2": 80,
+      "parent_count": 7,
+      "original_held_area": true,
+      "whole_family_species_present": 65,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "PAR",
+      "area_name": "Paraguay",
+      "level2": 85,
+      "parent_count": 7,
+      "original_held_area": true,
+      "whole_family_species_present": 21,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "PEN",
+      "area_name": "Pennsylvania",
+      "level2": 75,
+      "parent_count": 17,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "PER",
+      "area_name": "Peru",
+      "level2": 83,
+      "parent_count": 95,
+      "original_held_area": true,
+      "whole_family_species_present": 94,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "QUE",
+      "area_name": "Québec",
+      "level2": 72,
+      "parent_count": 41,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "SCA",
+      "area_name": "South Carolina",
+      "level2": 78,
+      "parent_count": 10,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "SUR",
+      "area_name": "Surinam",
+      "level2": 82,
+      "parent_count": 18,
+      "original_held_area": true,
+      "whole_family_species_present": 66,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "TEN",
+      "area_name": "Tennessee",
+      "level2": 78,
+      "parent_count": 13,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "TEX",
+      "area_name": "Texas",
+      "level2": 77,
+      "parent_count": 7,
+      "original_held_area": false,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "VEN",
+      "area_name": "Venezuela",
+      "level2": 82,
+      "parent_count": 70,
+      "original_held_area": true,
+      "whole_family_species_present": 92,
+      "whole_family_nonempty": true
+    },
+    {
+      "area": "VRG",
+      "area_name": "Virginia",
+      "level2": 78,
+      "parent_count": 13,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "WAS",
+      "area_name": "Washington",
+      "level2": 73,
+      "parent_count": 13,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "WIS",
+      "area_name": "Wisconsin",
+      "level2": 74,
+      "parent_count": 12,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    },
+    {
+      "area": "WVA",
+      "area_name": "West Virginia",
+      "level2": 75,
+      "parent_count": 5,
+      "original_held_area": true,
+      "whole_family_species_present": 0,
+      "whole_family_nonempty": false
+    }
+  ],
+  "previously_completed_expansion": {
+    "source": "https://github.com/zuizui0223/batter/blob/b8ad1343c88a0c5296c724b5df4c698e0a5efc04/prospective/macro_layered_sdm/STAGE_B58R_RESOURCE_SHARING_GEOGRAPHY_RESULT_DECISION.md",
+    "candidate_bats": 49,
+    "qualifying_co_mapped_bats": 25,
+    "pairs": 249,
+    "pair_area_rows": 1460,
+    "areas": 27,
+    "level2_groups": 6,
+    "all_seven_arms_support_stop": true,
+    "expanded_list_rules": "exclude unsafe and whole-held-level2 references; >=3 native IDs; >=80% name coverage; >=2 external references",
+    "source_support_artifact": 15973899031,
+    "source_support_zip_sha256": "e3065273a8952c3497be65e8199e0420205d46c7a8ad0ece94b8a3da51bba5bc",
+    "result_artifact": 15973943908,
+    "result_zip_sha256": "e1bfbf37db508e7db1f975a7d28bd8bcea2ccea36373674edc6818487ff887b7",
+    "provenance": "historical counts transcribed from pinned decision/code, not newly scored",
+    "F_preholdout25_equals_R_strict25_name_roster": "not asserted; exact roster equality was not checked"
+  },
+  "parallel_macro_update": {
+    "head": "4e530024d5cf8acbee2bdcdaf296ae06e517f4cf",
+    "stage": "B60E",
+    "decision_url": "https://github.com/zuizui0223/batter/blob/4e530024d5cf8acbee2bdcdaf296ae06e517f4cf/prospective/macro_layered_sdm/STAGE_B60E_GENUS_COMPOSITION_ATTRIBUTION_RESULT_DECISION.md",
+    "decision_git_blob": "9f4d91ac4a499280951e160c5533c273881e86ce",
+    "status": "completed exact descriptive attribution; broad transfer SUPPORT_STOP",
+    "summary": "Partitions the known B60D squared-Hellinger composition gain, mainly into conditional species allocation within genera; six informative groups remain.",
+    "inputs_and_target": "Saved B58H/B60D food-conditioned forecasts, fixed12 fruit-using species, 27 nonempty botanical areas; species-composition Hellinger loss.",
+    "EXT13_distinction": "Uses the different frozen EXT12 held-species expected-wing-Rao-Q predictions and decomposes their MSE gains over species pairs and mean/covariance terms; it does not reuse the B60D composition contrast as a new endpoint.",
+    "independent_new_biological_data_claim": false,
+    "effect_on_this_source_support_audit": "none; original source pins, counts and upper bound unchanged"
+  },
+  "limits": [
+    "The upper bound applies to original 58 held areas and original folds, not to every possible geographic redesign.",
+    "All 179 family species are a conservative superset, including non-fruit species; 28 areas is not an achieved fruit-resource roster.",
+    "Pair counts and alternative beta metrics do not create additional geographic groups.",
+    "Adding the five unused primary areas would alter the original held-group minimum-area rule.",
+    "Mapped range membership is potential mapped support, not occupancy, abundance, local coexistence or measured height.",
+    "WCVP documented native checklist presence is not local fruit availability or true absence.",
+    "Historical 49/25 expansion and B60D composition findings are retained; no new resource mechanism is tested."
+  ],
+  "checks": {
+    "archive_and_used_member_hashes": "PASS",
+    "zip_crc": "PASS",
+    "area_group_dictionary": "PASS",
+    "name_and_family_matching": "PASS",
+    "stored_mapped_fraction_replay_max_abs_error": 1.1102230246251565e-16,
+    "support_counts": "PASS"
+  },
+  "references": {
+    "B58F_source": "https://github.com/zuizui0223/batter/blob/b8ad1343c88a0c5296c724b5df4c698e0a5efc04/prospective/macro_layered_sdm/STAGE_B58F_SOURCE_DECISION.md",
+    "B58G_protocol": "https://github.com/zuizui0223/batter/blob/b8ad1343c88a0c5296c724b5df4c698e0a5efc04/prospective/macro_layered_sdm/STAGE_B58G_RESOURCE_GEOGRAPHY_PROTOCOL.md",
+    "B58G_loader": "https://github.com/zuizui0223/batter/blob/b8ad1343c88a0c5296c724b5df4c698e0a5efc04/prospective/macro_layered_sdm/stage_b58g_resource_geography.py",
+    "B58H_protocol": "https://github.com/zuizui0223/batter/blob/b8ad1343c88a0c5296c724b5df4c698e0a5efc04/prospective/macro_layered_sdm/STAGE_B58H_STRICT_RESOURCE_STRUCTURE_PROTOCOL.md",
+    "B58R_expanded_roster": "https://github.com/zuizui0223/batter/blob/b8ad1343c88a0c5296c724b5df4c698e0a5efc04/prospective/macro_layered_sdm/STAGE_B58R_RESOURCE_SHARING_GEOGRAPHY_RESULT_DECISION.md",
+    "B58R_whole_group_exclusion_code": "https://github.com/zuizui0223/batter/blob/b8ad1343c88a0c5296c724b5df4c698e0a5efc04/prospective/macro_layered_sdm/stage_b58r_resource_sharing_geography.py",
+    "B60D_completed_composition": "https://github.com/zuizui0223/batter/blob/b8ad1343c88a0c5296c724b5df4c698e0a5efc04/prospective/macro_layered_sdm/STAGE_B60D_SHARED_FOOD_CONDITIONAL_TRANSFER_RESULT_DECISION.md",
+    "B60E_parallel_genus_attribution": "https://github.com/zuizui0223/batter/blob/4e530024d5cf8acbee2bdcdaf296ae06e517f4cf/prospective/macro_layered_sdm/STAGE_B60E_GENUS_COMPOSITION_ATTRIBUTION_RESULT_DECISION.md"
+  },
+  "reproduction": {
+    "script": "reproduce_resource_support_audit.py",
+    "script_sha256": "83cfb4096af60f34446f1108425b89fe4250429348b4f357a2a96a1d86d411a2",
+    "command": "python3 ext13_work/reproduce_resource_support_audit.py",
+    "libraries": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3"
+    }
+  }
+}

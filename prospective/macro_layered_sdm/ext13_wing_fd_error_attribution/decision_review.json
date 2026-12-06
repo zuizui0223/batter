@@ -1,0 +1,56 @@
+{
+  "stage": "B59-EXT13 final scientific decision review",
+  "status": "PASS",
+  "review_date": "2026-12-06",
+  "date_timezone": "Asia/Tokyo",
+  "document_path": "prospective/macro_layered_sdm/STAGE_B59_EXT13_WING_FD_ERROR_ATTRIBUTION_DECISION.md",
+  "document_sha256": "7c2436aa95c074d9beac50d56cb3992e4085e4a3aa5fcf9cac9106beb67b6ca8",
+  "reviewed_categories": 5,
+  "blocking_corrections": [],
+  "document_changed": false,
+  "new_effect_calculation": false,
+  "new_fit": false,
+  "method": "Read-only scientific review of the complete decision, checked against frozen protocol and previously verified saved numeric outputs; no production rerun.",
+  "reviews": [
+    {
+      "id": "allocation_conventions",
+      "status": "PASS",
+      "finding": "Sections 2, 3 and 6 use the symmetric gain allocation delta_Q_component*(e_T+e_P). Section 6 separately defines b_mg*e_m for model-specific signed class loss and explicitly states that classwise TAX-minus-PHY loss differences need not equal symmetric gain allocations. Total closures do not imply classwise equivalence."
+    },
+    {
+      "id": "mean_distance_versus_point_MSE",
+      "status": "PASS",
+      "finding": "Sections 3 and 4 explicitly distinguish a change in pair distances between predicted means from individual-trait mean-prediction MSE. The covariance contribution is correctly described as signed accounting of the saved joint covariance, not a model ablation."
+    },
+    {
+      "id": "centered_error_identity",
+      "status": "PASS",
+      "finding": "For Q(v)=sum_ij p_i*p_j*||v_i-v_j||^2 with sum_i p_i=1 and delta=mu-z, Q(mu)-Q(z)=4*sum_i p_i*(z_i-zbar) dot (delta_i-deltabar)+2*sum_i p_i*||delta_i-deltabar||^2. The stated identity is correct for the two-axis SUM Q. Point diagnostics average across two axes; the text does not equate centered point MSE directly with Q error. The cross term and additional conditional-covariance term are retained."
+    },
+    {
+      "id": "numbers_and_regional_exceptions",
+      "status": "PASS",
+      "finding": "Global and regional gain/class/component readouts, point diagnostics, centroid/centered terms, fixed global top-five identities and values, source support counts and check receipts agree with saved outputs. Africa and Australasia are correctly retained as TAX comparison failures. Only South America changes point ranking under matched geographic weights; East Asia already favors PHY. The broad screen still requires improvement over both IID and TAX in every window."
+    },
+    {
+      "id": "claim_scope",
+      "status": "PASS",
+      "finding": "The document confines conclusions to descriptive accounting of saved predictions, retains negative class and regional contributions, distinguishes source taxonomic ranks from evolutionary ages, rejects causal/species-deletion/variance-explained interpretations, identifies conditional plug-in uncertainty limits, and preserves the previous broad-transfer non-adoption. Potential range assemblages are not labeled observed communities or vertical-use measurements."
+    }
+  ],
+  "evidence_sha256": {
+    "ext13_work/results/region_global_decomposition.csv": "772d08f975ae45ad2e75afc9c817e08007e3b4ad719a94dd9f85d64436728ae5",
+    "ext13_work/results/class_decomposition.csv": "3ddaba4246b84b9aac4950717e7e2d0d3b1031706ff848dc4acdd0f0432ff7f8",
+    "ext13_work/results/species_prediction_diagnostics.csv": "46e39dac02c067dd3e6b798f5129611e5073397144d7b7ba24d13d537245f98b",
+    "ext13_work/results/top5_pairs.csv": "a49eda476be336f514f986fa6bab13a9f9fcf558d09105d42045a2c5751f5731",
+    "ext13_work/results/top5_species.csv": "beb06a1b60e7f68f8324ada92b1adf9dde33bc23c4c8954cdef978682524888e",
+    "ext13_work/results/result.json": "231be40a3fe654ce383721386fd54bdddb043e696ec5bbd277278420ffa64437",
+    "ext13_work/independent_review.json": "3976097a84d8c338266430eb4cc190755ac3361130162060358b8f67de75ed23",
+    "ext13_work/export_review.json": "28c6d004394ec5e0c34ea44ed6e6ca1ddcbba5c81a23b52ed570a6ecbfe6fa77",
+    "prospective/macro_layered_sdm/STAGE_B59_EXT12_PHYLOGENETIC_FD_TRANSFER_PROTOCOL.md": "a3590cb87a0a12ca1f9a2303bde964f0d49e339a03c3e9407fcbab6795bcb880",
+    "prospective/macro_layered_sdm/STAGE_B59_EXT12_PHYLOGENETIC_FD_TRANSFER_DECISION.md": "37cced6a2c6ea8f9b66acb1af4c7fb40f2c9f915ac3131a338d44f324dfe3e4b",
+    "prospective/macro_layered_sdm/ext13_wing_fd_error_attribution/resource_support_audit.md": "cee3e8688d9e7a1947795cd9376dac6eb4317c51e9d6456d92975cd9eee87204"
+  },
+  "final_bundle_scope": "No release ZIP is planned. Existing individual-file export and archive-integrity checks suffice; no missing-bundle blocker.",
+  "decision_sha256": "7c2436aa95c074d9beac50d56cb3992e4085e4a3aa5fcf9cac9106beb67b6ca8"
+}
