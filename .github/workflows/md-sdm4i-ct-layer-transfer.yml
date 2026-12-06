@@ -1,0 +1,34 @@
+name: MD-SDM4I CT layer transfer
+on:
+  push:
+    branches: [analysis/md-sdm4-observation-operator-20261205]
+    paths: [.github/workflows/md-sdm4i-ct-layer-transfer.yml, prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v4/analyze_ct_layer_transfer.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy
+      - run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15964171843/zip > ct.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15964137856/zip > previous.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15917376579/zip > md1.zip
+          python -u prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v4/analyze_ct_layer_transfer.py ct.zip previous.zip md1.zip md4i
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4i-ct-layer-transfer-results
+          path: md4i/
+          retention-days: 90
+          if-no-files-found: warn
