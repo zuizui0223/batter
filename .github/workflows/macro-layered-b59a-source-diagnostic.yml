@@ -1,0 +1,24 @@
+name: B59A Old World supplement metadata diagnostic
+on:
+  push:
+    branches: [analysis/old-world-resource-geography-20261206]
+    paths: ['.github/workflows/macro-layered-b59a-source-diagnostic.yml','prospective/macro_layered_sdm/stage_b59a_source_diagnostic.py']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 beautifulsoup4==4.13.4 openpyxl==3.1.5
+      - run: python prospective/macro_layered_sdm/stage_b59a_source_diagnostic.py b59a_diagnostic
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59a-source-diagnostic
+          path: b59a_diagnostic/
+          retention-days: 30

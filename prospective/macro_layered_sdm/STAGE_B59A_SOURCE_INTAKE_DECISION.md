@@ -1,0 +1,3 @@
+# B59A first intake decision
+
+2026-12-06. Run [47625267214](https://github.com/zuizui0223/batter/actions/runs/47625267214) succeeded as an execution, but returned SOURCE_STOP (zero workbooks). Artifact 15977028722 SHA256 c2090f89042f15f7f070a911de0b860bed3719734eeb500f45e1a4c501865afb. Both original article URLs returned HTTP 200. Figshare search returned related record 14375159; detail returned 200 but initial strict name filter did not identify a unique workbook. Four explicitly unverified publisher endpoint probes returned 404. No ecological scoring. Next diagnostic enumerates all original record filenames and publisher metadata without guessing a sheet identity, preserving raw data and source receipts. No changes to frozen analysis conditions.
