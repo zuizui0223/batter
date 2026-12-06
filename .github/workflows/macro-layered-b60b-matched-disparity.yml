@@ -1,0 +1,45 @@
+name: B60B matched disparity and measured forest structure
+on:
+  push:
+    branches: ['prospective/macro-foliage-richness-20261206']
+    paths:
+      - 'prospective/macro_layered_sdm/stage_b60b_matched_disparity_forest.py'
+      - 'prospective/macro_layered_sdm/stage_b60b_spatial.py'
+      - '.github/workflows/macro-layered-b60b-matched-disparity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 rasterio==1.4.3
+      - name: Recover fixed measured traits, ranges and forest environment
+        run: |
+          mkdir -p recovered b60b
+          gh api repos/zuizui0223/batter/actions/artifacts/15984291731/zip > recovered/b60a.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15977111477/zip > recovered/atlas.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/range.zip
+          cp prospective/macro_layered_sdm/STAGE_B60B_MATCHED_DISPARITY_FOREST_PROTOCOL.md b60b/PROTOCOL.md
+          cp prospective/macro_layered_sdm/stage_b60b_matched_disparity_forest.py b60b/
+          cp prospective/macro_layered_sdm/stage_b60b_spatial.py b60b/
+      - name: Freeze exact support before effect calculations
+        run: python prospective/macro_layered_sdm/stage_b60b_matched_disparity_forest.py recovered b60b prepare
+      - name: Run frozen forest disparity comparison
+        run: python prospective/macro_layered_sdm/stage_b60b_matched_disparity_forest.py recovered b60b score
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b60b-matched-disparity-forest
+          path: b60b/
+          retention-days: 30
