@@ -1,0 +1,29 @@
+name: FG8 independent saved result audit
+on:
+  push:
+    branches: [analysis/fruit-guild-macro-20261206]
+    paths:
+      - '.github/workflows/fg8-independent-audit.yml'
+      - 'prospective/macro_layered_sdm/fg8_independent_audit.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15991205792/zip > fg8.zip
+          python prospective/macro_layered_sdm/fg8_independent_audit.py fg8.zip fg8_audit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fg8-independent-audit
+          path: fg8_audit/
+          retention-days: 30
