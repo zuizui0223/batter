@@ -1,0 +1,61 @@
+name: B59U observed context distributions and atlas support
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths:
+      - '.github/workflows/macro-layered-b59u-context-atlas.yml'
+      - 'prospective/macro_layered_sdm/stage_b59u_context_distribution_atlas.py'
+      - 'prospective/macro_layered_sdm/stage_b59u_count_forecasts.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 rasterio==1.4.3
+      - name: Recover exact saved context and native atlas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b59u
+          gh api repos/zuizui0223/batter/actions/artifacts/15982307880/zip > recovered/b59t.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15981554033/zip > recovered/italy.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15977111477/zip > recovered/atlas.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/range.zip
+      - run: python prospective/macro_layered_sdm/stage_b59u_context_distribution_atlas.py recovered b59u
+      - name: Verify released conditional query
+        run: |
+          cp prospective/macro_layered_sdm/stage_b59u_count_forecasts.py b59u/context_query.py
+          cp prospective/macro_layered_sdm/STAGE_B59U_CONTEXT_DISTRIBUTIONAL_ATLAS_PROTOCOL.md b59u/PROTOCOL.md
+          python b59u/context_query.py b59u/empirical_capture_donors.csv --species carollia_perspicillata --n 100 --effort 1 --mode nominal --output b59u/example_query
+          python - <<'PY'
+          import pandas as pd,numpy as np
+          p=pd.read_csv("b59u/example_query/conditional_upper_count_distribution.csv")
+          assert len(p)==101 and np.allclose(p[["F","M","U","V"]].sum(0),1)
+          print("B59U_QUERY_READBACK PASS")
+          PY
+          cat > b59u/README.md <<'EOF'
+          # B59U atlas v0.2 observation-context sidecar
+          This does not change B58V vegetation, range, resource or hypothetical height-allocation layers.
+          The four-band GeoTIFF and CSV show where mapped taxa have exact nominal names in the archived recurrent-capture cohort. This is taxon-source availability, not geographic validation, calibrated use, or occurrence probability. Historical labels are flagged separately.
+          The donor table contains 23 nominal species across 14 previously sampled landscapes; labels may hide taxonomic splits. Do not extrapolate to unmeasured taxa or unknown sampling designs.
+          Run `python context_query.py empirical_capture_donors.csv --species carollia_perspicillata --n 100 --effort 1 --mode nominal --output query` with Python, numpy, pandas and scipy. Supply a target number of recorded captures and a hypothetical nominal upper/lower effort ratio. Raw mode ignores effort; nominal mode changes donor odds by the ratio of target to donor effort. Neither mode adjusts actual detection.
+          F: fixed binomial mean. M: equal-landscape/panel donor mixture of binomials. U: shared-mean donor-concentration beta-binomial mixture. V: context-specific beta-binomial mixture. All four have the same predicted mean; only their dispersion and distributional shapes differ. Beta-binomial concentration in nominal mode is illustrative, not a transformed posterior.
+          The held-count prediction score files evaluate the same archived targets as B59T. These are count distributions conditional on observed total, not estimates of actual bat height or feeding use. Do not use the interval widths as empirical detection K in B58V. Italy is a separate within-forest acoustic diagnostic.
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59u-context-atlas-v0.2-sidecar
+          path: b59u/
+          retention-days: 30
+          if-no-files-found: warn
