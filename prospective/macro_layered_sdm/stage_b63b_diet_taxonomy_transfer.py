@@ -20,6 +20,10 @@ PINS = {
     "neobat": "9f79221e5b1b06bafe8c61be28f669d680f05d931fdb8258a6fdd7f84f991bf1",
     "b59b": "dd9fc2cdfc14991409e7feced1b74a3aa267da30cbc3c267c1532cc04a86be90",
 }
+VARIANTS = (
+    "primary", "novel_species_both_lists", "native_only_observed",
+    "equal_observed_genus", "at_least_two_observed_species", "b63a_primary_support",
+)
 
 def require(ok, message):
     if not bool(ok):
@@ -106,7 +110,11 @@ def self_test():
     require(np.isclose(cover({"f1","f2","p1"},la,tax,"genus"),2/3)
             and cover({"f1","f2","p1"},la,tax,"genus",True)==.5, "observed genus weighting")
     require(not ((a|b) & (la|lb)), "novel-species domain independent of observed alignment")
-    return 7
+    empty = empty_variant_summaries()
+    require(set(empty)==set(VARIANTS) and all(
+        x["status"]=="NO_OBSERVED_SUPPORT" and x["pair_site_rows"]==0 for x in empty.values()
+    ), "all prespecified zero-support sensitivities retained")
+    return 8
 
 def prepare(root, out):
     z = {name: load(root,name) for name in PINS}
@@ -281,6 +289,9 @@ def summarize(q):
         "test_observed_species_per_side_mean":float(w@((q.a_observed_species+q.b_observed_species)/2)),
     }
 
+def empty_variant_summaries():
+    return {variant:summarize(pd.DataFrame()) for variant in VARIANTS}
+
 def main(root,out):
     out.mkdir(parents=True,exist_ok=True)
     test,raw,lists,tax,native_pairs,area_names,refs,sites,checks=prepare(root,out)
@@ -372,7 +383,7 @@ def main(root,out):
     require(paired.original_variant_weight.notna().all(), "all output weights")
     paired.to_csv(out/"paired_transfer.csv",index=False)
 
-    summaries={}
+    summaries=empty_variant_summaries()
     group_rows=[]
     source_rows=[]
     leave_rows=[]
