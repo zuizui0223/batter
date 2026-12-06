@@ -1,0 +1,43 @@
+name: FG3 fruit guild source support and taxonomy audit
+on:
+  push:
+    branches: [analysis/fruit-guild-macro-20261206]
+    paths:
+      - '.github/workflows/fg3-resource-guild-support.yml'
+      - 'prospective/macro_layered_sdm/fg3_resource_guild_support.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 pyreadr
+      - name: Recover immutable source inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered fg3
+          gh api repos/zuizui0223/batter/actions/artifacts/15970516029/zip > recovered/b58f.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970310725/zip > recovered/neobat.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15984406156/zip > recovered/fg1.zip
+          for f in wcvp_names.rda wcvp_distributions.rda; do
+            curl -fLsS --max-time 180 "https://raw.githubusercontent.com/matildabrown/rWCVPdata/c0c0be70f7b27afcf59a253d0a374e102bee293d/data/$f" > "recovered/$f"
+          done
+          curl -fLsS --max-time 60 https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/geojson/level3.geojson > recovered/level3.geojson
+      - run: python prospective/macro_layered_sdm/fg3_resource_guild_support.py recovered fg3 --wcvp
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fg3-resource-guild-support
+          path: fg3/
+          retention-days: 30
+          if-no-files-found: warn
