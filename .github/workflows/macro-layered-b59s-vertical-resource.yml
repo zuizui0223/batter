@@ -1,0 +1,36 @@
+name: B59S paired vertical prey and acoustic allocation
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59s-vertical-resource.yml','prospective/macro_layered_sdm/stage_b59s_paired_vertical_resource.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 openpyxl==3.1.5
+      - name: Recover exact published workbook and schema
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b59s
+          gh api repos/zuizui0223/batter/actions/artifacts/15981309434/zip > recovered/source.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15980913913/zip > recovered/schema.zip
+      - run: python prospective/macro_layered_sdm/stage_b59s_paired_vertical_resource.py recovered b59s
+      - run: cp prospective/macro_layered_sdm/STAGE_B59S_PAIRED_VERTICAL_RESOURCE_PROTOCOL.md b59s/PROTOCOL.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59s-paired-vertical-resource-transfer
+          path: b59s/
+          if-no-files-found: warn
+          retention-days: 30
