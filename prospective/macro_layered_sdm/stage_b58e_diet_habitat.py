@@ -162,13 +162,15 @@ def afro():
         obs=np.sum(sp*(open0-ref),axis=0);close(obs,o[:,3],"Afro null replay")
         # Shuffle whole ordinal habitat vectors within family × exact trophic profile; derive openness.
         # Openness is a linear contrast; shuffling full-vector preserves that contrast exactly.
-        coef=np.column_stack([-sp,np.zeros_like(sp),sp]);vv,ii=permutation(H,group,coef,[b.SEED,4,55],np.sum(sp*open0,axis=0))
-        nn=null_summary(vv.sum(1)[:,None]-np.sum(sp*ref,axis=0),obs)
+        coef=np.column_stack([-sp,np.zeros_like(sp),sp]);permdraw,ii=permutation(H,group,coef,[b.SEED,4,55],np.sum(sp*open0,axis=0))
+        nn=null_summary(permdraw.sum(1)[:,None]-np.sum(sp*ref,axis=0),obs)
         result[arm]={**support,"status":"PASS","active_taxa":int(active.sum()),"weighted_coverage":float(w@cover),"diet_scores":diets,
             "openness_parts":["total","family","trophic_within_family","species_within_family_trophic"],
             "openness":q0out,"null":{**nn,"exchangeability":ii}}
     return result
-result={"stage":"B58E E1/E2 exploratory","original_H1_H2_supported":False,"diet_all":diet_all(),"conditional_plant_share":cwm(),"african_independent_traits":afro()}
+result={"stage":"B58E E1/E2 exploratory","original_H1_H2_supported":False,"diet_all":diet_all(),"conditional_plant_share":cwm()}
+(OUT/"diet_only.json").write_text(save_json(result))
+result["african_independent_traits"]=afro()
 for k,v in result["diet_all"].items():print("B58E_DIET",k,save_json(v["mean"]),flush=True)
 print("B58E_CWM",save_json(result["conditional_plant_share"]),flush=True)
 print("B58E_AFRO",save_json(result["african_independent_traits"]),flush=True)
