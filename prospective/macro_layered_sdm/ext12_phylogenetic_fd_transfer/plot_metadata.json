@@ -1,0 +1,113 @@
+{
+  "stage": "B59-EXT12",
+  "scope": "Frozen primary result visualization only; no effect refitting or roster selection",
+  "data_files": {
+    "result.json": {
+      "sha256": "5c5b8f6b60c625fd4669d9f5e4022991538463f39ddd15162faba4d9250bcef3",
+      "bytes": 7578
+    },
+    "region_scores.csv": {
+      "sha256": "4859ceacfee190d6e0ff8dd7b2dd99b454ca1fcf3ba3fa21fb9957a3e2fc992d",
+      "bytes": 7389
+    },
+    "primary_cell_predictions.csv.gz": {
+      "sha256": "5e8800fdde1c435e16c83d8af71f4c46959c709390748cbf0d81f652a12ff32a",
+      "bytes": 387892
+    },
+    "native_grid_predictions.npz": {
+      "sha256": "5103582cac3f5876954ed85446c8b9e62c89307781b15befea4b3b4712f99538",
+      "bytes": 211173
+    }
+  },
+  "panel_A": {
+    "arm": "primary",
+    "models": [
+      "IID",
+      "TAX",
+      "PHY"
+    ],
+    "regions": [
+      "Africa",
+      "Australasia",
+      "East_Asia",
+      "Europe",
+      "North_America",
+      "South_America"
+    ],
+    "axis": "linear, starts at zero, no axis break",
+    "labels": "MSE rounded to 3 decimals; full precision in region_scores.csv",
+    "regional_MSE": {
+      "Africa": {
+        "IID": 1.906349456421588,
+        "TAX": 2.716315813744849,
+        "PHY": 2.969960876339078
+      },
+      "Australasia": {
+        "IID": 1.552645663795282,
+        "TAX": 0.95369165016959,
+        "PHY": 1.1206117234318451
+      },
+      "East_Asia": {
+        "IID": 2.487089617292449,
+        "TAX": 2.0658375936466467,
+        "PHY": 1.6961576903643314
+      },
+      "Europe": {
+        "IID": 7.7696780479017535,
+        "TAX": 0.8079989968749236,
+        "PHY": 0.7307211258345206
+      },
+      "North_America": {
+        "IID": 2.968311009118703,
+        "TAX": 1.6189258299970208,
+        "PHY": 0.8594000241477953
+      },
+      "South_America": {
+        "IID": 0.3582358404277114,
+        "TAX": 0.9003203954555754,
+        "PHY": 0.4147457233388916
+      }
+    }
+  },
+  "panel_B": {
+    "metric": "observed_Q minus PHY_Q",
+    "positive": "underprediction",
+    "negative": "overprediction",
+    "epsg": 6933,
+    "cells": 7976,
+    "error_min": -4.321844000737613,
+    "error_max": 3.789107979690642,
+    "color_limits": [
+      -4.5,
+      4.5
+    ],
+    "clipped_cells": 0,
+    "interpolation": "none",
+    "unsupported_cells": "not shown"
+  },
+  "basemap": {
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson",
+    "local_file": "ne_110m_land.geojson",
+    "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+    "bytes": 138160,
+    "license": "Natural Earth public domain",
+    "role": "context only; no analytical input"
+  },
+  "outputs": {
+    "wing_fd_transfer.png": {
+      "sha256": "1ec8a5e139d5342128fede9ba880010646f7e45ac1c0978b26a21c7aa26fa95a",
+      "bytes": 642221
+    },
+    "wing_fd_transfer.svg": {
+      "sha256": "9154047acb57f9f9993061058d62f7d98e5dd85b73da69f982624fe55999eea1",
+      "bytes": 200587
+    }
+  },
+  "checks": {
+    "primary_row_and_region_counts": true,
+    "region_aggregate_MSE_replay": true,
+    "native_raster_CSV_value_agreement": true,
+    "only_primary_support_pixels": true,
+    "unclipped_error_scale": true
+  }
+}
