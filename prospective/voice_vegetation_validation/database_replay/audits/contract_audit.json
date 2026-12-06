@@ -1,0 +1,105 @@
+{
+  "status": "AUDIT_COMPLETE_NO_MODEL_FITTED",
+  "database_alone_exact_frozen_model_reproducible": false,
+  "reason": "Pairwise age quantiles discard the mean across the 20 normalized trees. Use the pinned original NPZ. Source-specific mass/diet and family must follow the frozen selection contract.",
+  "verified_repository_source_pins": {
+    "field_inventory": {
+      "sha256": "43bd15050d647082e334a8d8095cb8605c661039dd55d121ecc283abc5ea8971",
+      "expected": "43bd15050d647082e334a8d8095cb8605c661039dd55d121ecc283abc5ea8971",
+      "match": true
+    },
+    "vegetation_sites": {
+      "sha256": "0820f2af99f0a5845234e5a929413745f85759dd85b4842b019888b9886f6399",
+      "expected": "0820f2af99f0a5845234e5a929413745f85759dd85b4842b019888b9886f6399",
+      "match": true
+    },
+    "conenna_traits": {
+      "sha256": "1575547db41279b367dd686db287265c24968627a15dddd4cf7ea1ca87b95159",
+      "expected": "1575547db41279b367dd686db287265c24968627a15dddd4cf7ea1ca87b95159",
+      "match": true
+    },
+    "node_ages": {
+      "sha256": "0081a5948191e33b3f9914f4dbe2934d1affa76861962bf3a4d459abc88830e1",
+      "expected": "0081a5948191e33b3f9914f4dbe2934d1affa76861962bf3a4d459abc88830e1",
+      "match": true
+    }
+  },
+  "response_contract": {
+    "frozen_rows_recovered": 136,
+    "count_cap": 30,
+    "rows_total_above_30": 43,
+    "rows_db_y_differs_from_primary": 43,
+    "rows_db_variance_differs_from_primary": 43,
+    "max_abs_db_y_minus_primary": 1.09861228866811,
+    "max_abs_db_variance_minus_primary": 0.9722782542790772,
+    "max_abs_recomputed_capped_y_minus_frozen": 8.881784197001252e-16,
+    "max_abs_recomputed_capped_v_minus_frozen": 4.440892098500626e-16,
+    "max_abs_db_y_minus_recomputed_uncapped": 4.440892098500626e-16,
+    "max_abs_db_v_minus_recomputed_uncapped": 4.440892098500626e-16,
+    "max_abs_db_y_minus_stored_uncapped": 6.661338147750939e-16,
+    "max_abs_db_v_minus_stored_uncapped": 4.440892098500626e-16
+  },
+  "phylogeny_contract": {
+    "npz_shape": [
+      20,
+      126,
+      126
+    ],
+    "draw_indices": [
+      25,
+      75,
+      125,
+      175,
+      225,
+      275,
+      325,
+      375,
+      425,
+      475,
+      525,
+      575,
+      625,
+      675,
+      725,
+      775,
+      825,
+      875,
+      925,
+      975
+    ],
+    "db_tree126_pair_rows": 7875,
+    "db_summary_max_abs_differences_from_pinned_npz": {
+      "age_median_ma": 7.105427357601002e-15,
+      "age_q025_ma": 3.552713678800501e-15,
+      "age_q975_ma": 7.105427357601002e-15
+    },
+    "required_formula": "K = mean_draw(1 - ages_ma / max_all_126_tip_ages_per_draw)",
+    "median_substitution_max_abs_K_error_full126": 0.06130509621166558,
+    "median_substitution_max_abs_K_error_frozen39": 0.06130509621166558,
+    "required_npz_sha256": "0081a5948191e33b3f9914f4dbe2934d1affa76861962bf3a4d459abc88830e1",
+    "quantile_to_original_mean_invertible": false
+  },
+  "trait_primary_columnwise_first": {
+    "reference_source_mismatch_rows": 3,
+    "mismatch_species": [
+      "perimyotis_subflavus"
+    ],
+    "frozen_cohort_affected": false,
+    "recommended_fix": "Sort by species, trait, priority and then drop_duplicates(['species', 'trait'], keep='first') to preserve a complete source row rather than groupby.first()."
+  },
+  "model_adapter_requirements": [
+    "Use raw counts and source-specific trait rows; avoid traits_primary union or species-wide coalescing to define the cohort.",
+    "Preserve frozen inclusion: capture, tree_match, records>=5, the 11 original vegetation sites, positive Conenna AR/PF and positive frozen analysis_mass_g.",
+    "Retain Pinkaiti conditions as two fixed-intercept panels, but standardize vegetation across 11 unique forests.",
+    "Standardize natural-log mass/AR/PF across 39 unique species with ddof=0; keep those scales in subsets.",
+    "Read original COMBINE det_fruit from pinned mass_diet source; diet_plant or genus guild is not the frozen fruit_majority rule.",
+    "Recompute primary response/variance with cap=30 before the 0.5 pseudocount; the DB derived columns correspond to uncapped sensitivity only.",
+    "Read hash-checked original node_ages.npz and average per-tree normalized covariances before selecting the observation matrix. Do not use pair medians or the expanded tree123 set.",
+    "Pass the reconstructed panel and covariance to frozen model.build/model.fit without changing fixed effects, kernels, optimizer, or permutation scheme.",
+    "Assert keys, row counts, traits, vegetation, transformed y/v, standardized design, and K match before any refit; retain the frozen baseline."
+  ],
+  "build_portability": {
+    "original_build_reads_hardcoded_external_phylacine_file": "/home/claude/macro/Trait_data.csv",
+    "note": "The upload records the external file hash but the build script does not verify it against a fixed expected SHA before use. This is a full-DB rebuild dependency, not a prerequisite for a source-preserving capture adapter."
+  }
+}

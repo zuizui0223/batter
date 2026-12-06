@@ -1,0 +1,167 @@
+{
+  "status": "PASS_INDEPENDENT_REPLAY_REVIEW",
+  "reviewed_script_sha256": {
+    "replay.py": "517eab53f1ab24c5599f7c6bfa1dc8b623d177552b29df79d4b48bc42b034df7",
+    "audit_capture_db.py": "3033b38f9f98d21199ad04f928764466f8c172bb6252ef018590300136bf207a",
+    "source_lock.json": "38a5c86ae4eedf4d3cad423ef1d0eb3ebcd49c901facd3eff20b0a12912f7077"
+  },
+  "reviewed_output_sha256": {
+    "replay_verification.json": "a1e422a39f41e6fde7255560793836be8ae63c8346aef1fa1eb2bd3816bafea3",
+    "replayed_fits.json": "cee7a9ba581d4a28371fe5eb89ddd943b0768b6212af431c6ab3adf53a374d8e",
+    "permutation_recount.csv": "258f2b676b70eabeff79528dbf7f97a975b044bf50561f5131acd1ee9f43ab94"
+  },
+  "method": "Independently reconstructed design from ZIP raw tables; explicit 12-panel GLS plus direct REML score at saved variance parameters; no model/adapter import and no new optimization.",
+  "manual_source_isolation_review": "PASS: DB reconstruction does not copy archived responses, standardized traits, fixed-effect coefficients or fitted variance components; archived records are comparison targets. replay.py invokes model.fit for primary and uncapped.",
+  "cohort": {
+    "rows": 136,
+    "species": 39,
+    "forests": 11,
+    "panels": 12,
+    "captures": 6319
+  },
+  "dense_gls_checks": [
+    {
+      "analysis": "primary",
+      "pass": true,
+      "beta_max_abs_difference": 1.942890293094024e-15,
+      "se_max_abs_difference": 8.326672684688674e-17,
+      "wald_p_max_abs_difference": 4.107825191113079e-15,
+      "beta_covariance_max_abs_difference": 5.551115123125783e-17,
+      "reml_gradient_max_abs_difference": 1.2493478473984965e-13,
+      "independent_reml_score_max_abs": 6.035478605781464e-07,
+      "reported_max_projected_gradient": 6.035477918553411e-07,
+      "original_vs_replay_all_6_beta_max_abs": 0.0,
+      "three_start_logs_present": true,
+      "selected_fit_converged": true
+    },
+    {
+      "analysis": "uncapped",
+      "pass": true,
+      "beta_max_abs_difference": 2.220446049250313e-15,
+      "se_max_abs_difference": 2.220446049250313e-16,
+      "wald_p_max_abs_difference": 2.9976021664879227e-15,
+      "beta_covariance_max_abs_difference": 2.0122792321330962e-16,
+      "reml_gradient_max_abs_difference": 1.3878134752509652e-13,
+      "independent_reml_score_max_abs": 9.804651455169733e-07,
+      "reported_max_projected_gradient": 9.804651811551324e-07,
+      "original_vs_replay_all_6_beta_max_abs": 0.0,
+      "three_start_logs_present": true,
+      "selected_fit_converged": true
+    }
+  ],
+  "permutation_recount_checks": [
+    {
+      "term": "log_mass",
+      "statistic": "abs_wald_z",
+      "exceedances": 4911,
+      "p": 0.9824,
+      "minimum_threshold_distance": 0.0005038401552784344,
+      "pass": true
+    },
+    {
+      "term": "log_mass",
+      "statistic": "abs_beta_secondary",
+      "exceedances": 4825,
+      "p": 0.9652,
+      "minimum_threshold_distance": 1.7145059366958926e-05,
+      "pass": true
+    },
+    {
+      "term": "log_AR",
+      "statistic": "abs_wald_z",
+      "exceedances": 807,
+      "p": 0.1616,
+      "minimum_threshold_distance": 0.00033158282233203273,
+      "pass": true
+    },
+    {
+      "term": "log_AR",
+      "statistic": "abs_beta_secondary",
+      "exceedances": 277,
+      "p": 0.0556,
+      "minimum_threshold_distance": 0.00031900905623483133,
+      "pass": true
+    },
+    {
+      "term": "log_PF",
+      "statistic": "abs_wald_z",
+      "exceedances": 3205,
+      "p": 0.6412,
+      "minimum_threshold_distance": 0.00036480972446095716,
+      "pass": true
+    },
+    {
+      "term": "log_PF",
+      "statistic": "abs_beta_secondary",
+      "exceedances": 3120,
+      "p": 0.6242,
+      "minimum_threshold_distance": 5.8622473627589766e-05,
+      "pass": true
+    },
+    {
+      "term": "log_mass_x_U",
+      "statistic": "abs_wald_z",
+      "exceedances": 3215,
+      "p": 0.6432,
+      "minimum_threshold_distance": 7.998503525341594e-05,
+      "pass": true
+    },
+    {
+      "term": "log_mass_x_U",
+      "statistic": "abs_beta_secondary",
+      "exceedances": 2848,
+      "p": 0.5698,
+      "minimum_threshold_distance": 7.982880375866086e-06,
+      "pass": true
+    },
+    {
+      "term": "log_AR_x_U",
+      "statistic": "abs_wald_z",
+      "exceedances": 1660,
+      "p": 0.3322,
+      "minimum_threshold_distance": 0.00020752922953537478,
+      "pass": true
+    },
+    {
+      "term": "log_AR_x_U",
+      "statistic": "abs_beta_secondary",
+      "exceedances": 1261,
+      "p": 0.2524,
+      "minimum_threshold_distance": 7.748206320989937e-07,
+      "pass": true
+    },
+    {
+      "term": "log_PF_x_U",
+      "statistic": "abs_wald_z",
+      "exceedances": 97,
+      "p": 0.0196,
+      "minimum_threshold_distance": 0.0026290903378782815,
+      "pass": true
+    },
+    {
+      "term": "log_PF_x_U",
+      "statistic": "abs_beta_secondary",
+      "exceedances": 72,
+      "p": 0.0146,
+      "minimum_threshold_distance": 0.0010986615510676923,
+      "pass": true
+    }
+  ],
+  "failure_guards_review": {
+    "archive_and_frozen_dependency_hashes": "PASS",
+    "sqlite_csv_equivalence": "PASS (reviewed implementation and stored results)",
+    "source_specific_cohort_and_design_equivalence": "PASS",
+    "convergence_and_kkt_required": "PASS",
+    "permutation_threshold_stability_and_archived_recount_match": "PASS",
+    "assertions_mode": "Checks use Python assert and therefore the documented command must not be run with -O; no issue for the documented default invocation."
+  },
+  "blocking_findings": [],
+  "scope": {
+    "frozen_primary_and_uncapped_reproduced": true,
+    "historical_minus_052_reproduced": false,
+    "new_permutation_fits": false,
+    "new_acoustic_outcome_fits": false,
+    "database_alone_sufficient": false,
+    "external_dependency": "Locked 20-tree node_ages.npz"
+  }
+}

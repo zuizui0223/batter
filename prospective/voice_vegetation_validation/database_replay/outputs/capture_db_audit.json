@@ -1,0 +1,683 @@
+{
+  "status": "PASS_WITH_DB_COMPLETENESS_LIMITS",
+  "model_fitted": false,
+  "numeric_comparison_atol": 1e-12,
+  "numeric_comparison_rtol": 1e-12,
+  "input_hashes": {
+    "db/layer_counts.csv": "50848dae8148cfa07cc936199bfaaaa2557fb349c565d3993f72179007d90c69",
+    "db/sites.csv": "f9c6ad0ccc67c7aed9c99616ed2aac9dec3eeb999c71ef124b2e3418da27f23e",
+    "db/species.csv": "0243404adaa60e41285bc68bf6fe773aec9918c6e1c68db21b3916a0a0fd7fea",
+    "db/traits_long.csv": "ae15dd464166620a389230f07ebdd3df268bf8dde3d7d3be8a6e452e3fdc0ced",
+    "db/traits_primary.csv": "fb3d21c1e0e524880a560929c5361fe1ee89118cfac47a8732a1dd63f542f4e7",
+    "db/trait_conflicts.csv": "a30c4d1351ef967a29ab6d5ad3f581e9914466f49353674a79f4e5db2389a4c4",
+    "db/phylo_pairs.csv": "ab8ad85910997914550c4627907b74367509fbaabf555436123bc567e80bd9aa",
+    "db/sources.csv": "163877b3919f6b34773a84647b8c4d45a1697b1693ae72544352acb9891c1808",
+    "frozen/capture_panel.csv": "b0d74dfe69f0ca8815bc1f9279aae89f41e6509124c240e08ae0bd285b3949de",
+    "frozen/species_roster.csv": "41c96dfa5440793e6f1d2624bf03ec8034e7938227edbd2ff4f23ea42833a4af",
+    "frozen/vegetation_sites.csv": "0820f2af99f0a5845234e5a929413745f85759dd85b4842b019888b9886f6399",
+    "frozen/source_lock.json": "36ae0da91c661edba628ce2deb50396ce1b81242eaf520e34b1b871640298f5d"
+  },
+  "checks": [
+    {
+      "name": "unique layer keys",
+      "passed": true,
+      "n": 594
+    },
+    {
+      "name": "all frozen raw rows present",
+      "passed": true,
+      "matched": 136
+    },
+    {
+      "name": "raw low",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 0.0
+    },
+    {
+      "name": "raw high",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 0.0
+    },
+    {
+      "name": "raw effort_ratio",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "name": "raw records",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 0.0
+    },
+    {
+      "name": "raw source",
+      "passed": true
+    },
+    {
+      "name": "raw source_species",
+      "passed": true
+    },
+    {
+      "name": "raw tree_match",
+      "passed": true
+    },
+    {
+      "name": "source row is DB row_id minus one",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 0.0
+    },
+    {
+      "name": "source-specific cohort keys",
+      "passed": true
+    },
+    {
+      "name": "tree membership for cohort",
+      "passed": true
+    },
+    {
+      "name": "cohort size",
+      "passed": true
+    },
+    {
+      "name": "cohort AR",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 1.7763568394002505e-15
+    },
+    {
+      "name": "cohort PF",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 1.4210854715202004e-14
+    },
+    {
+      "name": "cohort analysis_mass_g",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 1.4210854715202004e-14
+    },
+    {
+      "name": "cohort profile",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 9.71445146547012e-17
+    },
+    {
+      "name": "cohort alternative",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 1.0061396160665481e-16
+    },
+    {
+      "name": "cohort neighborhood",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "name": "cohort genus",
+      "passed": true
+    },
+    {
+      "name": "cohort family",
+      "passed": true
+    },
+    {
+      "name": "cohort phyllostomidae",
+      "passed": true
+    },
+    {
+      "name": "all archived site profile",
+      "passed": true,
+      "n": 13,
+      "max_abs_difference": 0.0
+    },
+    {
+      "name": "all archived site alternative",
+      "passed": true,
+      "n": 13,
+      "max_abs_difference": 0.0
+    },
+    {
+      "name": "all archived site neighborhood",
+      "passed": true,
+      "n": 13,
+      "max_abs_difference": 0.0
+    },
+    {
+      "name": "primary model response_y",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 8.881784197001252e-16
+    },
+    {
+      "name": "primary model sampling_variance",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 4.440892098500626e-16
+    },
+    {
+      "name": "primary model fixed_log_mass",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 6.661338147750939e-16
+    },
+    {
+      "name": "primary model fixed_log_AR",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 8.881784197001252e-16
+    },
+    {
+      "name": "primary model fixed_log_PF",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 2.220446049250313e-16
+    },
+    {
+      "name": "primary model fixed_log_mass_x_U",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 6.661338147750939e-16
+    },
+    {
+      "name": "primary model fixed_log_AR_x_U",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 8.881784197001252e-16
+    },
+    {
+      "name": "primary model fixed_log_PF_x_U",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 4.440892098500626e-16
+    },
+    {
+      "name": "uncapped model response_y",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 4.440892098500626e-16
+    },
+    {
+      "name": "uncapped model sampling_variance",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 4.440892098500626e-16
+    },
+    {
+      "name": "uncapped model fixed_log_mass",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 6.661338147750939e-16
+    },
+    {
+      "name": "uncapped model fixed_log_AR",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 8.881784197001252e-16
+    },
+    {
+      "name": "uncapped model fixed_log_PF",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 2.220446049250313e-16
+    },
+    {
+      "name": "uncapped model fixed_log_mass_x_U",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 6.661338147750939e-16
+    },
+    {
+      "name": "uncapped model fixed_log_AR_x_U",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 8.881784197001252e-16
+    },
+    {
+      "name": "uncapped model fixed_log_PF_x_U",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 4.440892098500626e-16
+    },
+    {
+      "name": "DB stored log odds are uncapped",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 4.440892098500626e-16
+    },
+    {
+      "name": "DB stored variance is uncapped",
+      "passed": true,
+      "n": 136,
+      "max_abs_difference": 4.440892098500626e-16
+    },
+    {
+      "name": "DB primary values for existing cohort AR",
+      "passed": true,
+      "n": 39,
+      "max_abs_difference": 1.7763568394002505e-15
+    },
+    {
+      "name": "DB primary values for existing cohort PF",
+      "passed": true,
+      "n": 39,
+      "max_abs_difference": 1.4210854715202004e-14
+    },
+    {
+      "name": "DB primary values for existing cohort analysis_mass_g",
+      "passed": true,
+      "n": 39,
+      "max_abs_difference": 1.4210854715202004e-14
+    },
+    {
+      "name": "node ages source hash",
+      "passed": true
+    },
+    {
+      "name": "all cohort phylogenetic pairs",
+      "passed": true,
+      "n": 741
+    },
+    {
+      "name": "DB pair summary age_median_ma",
+      "passed": true,
+      "n": 741,
+      "max_abs_difference": 1.7763568394002505e-15
+    },
+    {
+      "name": "DB pair summary age_q025_ma",
+      "passed": true,
+      "n": 741,
+      "max_abs_difference": 3.552713678800501e-15
+    },
+    {
+      "name": "DB pair summary age_q975_ma",
+      "passed": true,
+      "n": 741,
+      "max_abs_difference": 7.105427357601002e-15
+    },
+    {
+      "name": "shared source hash field_inventory",
+      "passed": true
+    },
+    {
+      "name": "shared source hash conenna_traits",
+      "passed": true
+    },
+    {
+      "name": "shared source hash vegetation_sites",
+      "passed": true
+    },
+    {
+      "name": "trait audit excludes no existing frozen species",
+      "passed": true
+    }
+  ],
+  "cohort": {
+    "base_rows_before_trait_filter": 194,
+    "rows": 136,
+    "species": 39,
+    "forests": 11,
+    "forest_condition_panels": 12,
+    "captures": 6319,
+    "phyllostomidae_species": 28,
+    "phyllostomidae_rows": 116
+  },
+  "count_cap": {
+    "primary": 30,
+    "db_stored": null,
+    "n_rows_above_cap": 43,
+    "max_response_change": 1.09861228866811,
+    "max_variance_change": 0.9722782542790772
+  },
+  "default_primary_substitution": {
+    "rows": 156,
+    "species": 48,
+    "forests": 11,
+    "captures": 6806,
+    "added_species": [
+      {
+        "species": "anoura_caudifer",
+        "rows": 1,
+        "captures": 31.0,
+        "value": 10.1,
+        "source_id": "phylacine_traits"
+      },
+      {
+        "species": "anoura_geoffroyi",
+        "rows": 1,
+        "captures": 11.0,
+        "value": 14.6,
+        "source_id": "phylacine_traits"
+      },
+      {
+        "species": "artibeus_jamaicensis",
+        "rows": 1,
+        "captures": 73.0,
+        "value": 42.2,
+        "source_id": "phylacine_traits"
+      },
+      {
+        "species": "dermanura_cinerea",
+        "rows": 5,
+        "captures": 158.0,
+        "value": 12.6,
+        "source_id": "phylacine_traits"
+      },
+      {
+        "species": "dermanura_gnoma",
+        "rows": 4,
+        "captures": 93.0,
+        "value": 10.5,
+        "source_id": "phylacine_traits"
+      },
+      {
+        "species": "lonchophylla_thomasi",
+        "rows": 2,
+        "captures": 47.0,
+        "value": 6.9,
+        "source_id": "phylacine_traits"
+      },
+      {
+        "species": "lophostoma_silvicolum",
+        "rows": 4,
+        "captures": 57.0,
+        "value": 29.7,
+        "source_id": "phylacine_traits"
+      },
+      {
+        "species": "molossus_sinaloae",
+        "rows": 1,
+        "captures": 12.0,
+        "value": 22.6,
+        "source_id": "phylacine_traits"
+      },
+      {
+        "species": "vampyrodes_caraccioli",
+        "rows": 1,
+        "captures": 5.0,
+        "value": 34.7,
+        "source_id": "phylacine_traits"
+      }
+    ],
+    "performed": false
+  },
+  "diet": {
+    "db_has_det_fruit": false,
+    "db_traits": [
+      "diet_invertebrate",
+      "diet_plant",
+      "diet_vertebrate"
+    ],
+    "frozen_fruit_species": 14,
+    "frozen_fruit_rows": 84,
+    "primary_plant_majority_species": 20,
+    "incorrectly_added_if_plant_equals_fruit": [
+      {
+        "species": "choeroniscus_minor",
+        "det_fruit": 40.0,
+        "diet_plant": 70.0
+      },
+      {
+        "species": "glossophaga_soricina",
+        "det_fruit": 30.0,
+        "diet_plant": 60.0
+      },
+      {
+        "species": "micronycteris_megalotis",
+        "det_fruit": null,
+        "diet_plant": 80.0
+      },
+      {
+        "species": "phylloderma_stenops",
+        "det_fruit": 20.0,
+        "diet_plant": 90.0
+      },
+      {
+        "species": "phyllostomus_discolor",
+        "det_fruit": 40.0,
+        "diet_plant": 70.0
+      },
+      {
+        "species": "vampyressa_thyone",
+        "det_fruit": null,
+        "diet_plant": 100.0
+      }
+    ],
+    "conclusion": "Retain archived COMBINE det_fruit for fruit-majority sensitivity; diet_plant is not interchangeable."
+  },
+  "cohort_trait_conflicts": {
+    "n_species_trait_combinations": 7,
+    "selected": [
+      {
+        "species": "artibeus_lituratus",
+        "trait": "body_mass",
+        "value": 46.1,
+        "unit": "g",
+        "source_id": "mass_audit",
+        "ref": null,
+        "priority": 0,
+        "n_sources": 2,
+        "rel_range": 0.23801652892562
+      },
+      {
+        "species": "artibeus_obscurus",
+        "trait": "body_mass",
+        "value": 45.65,
+        "unit": "g",
+        "source_id": "mass_audit",
+        "ref": null,
+        "priority": 0,
+        "n_sources": 2,
+        "rel_range": 0.228915662650602
+      },
+      {
+        "species": "molossus_rufus",
+        "trait": "aspect_ratio",
+        "value": 9.71,
+        "unit": "ratio",
+        "source_id": "conenna_traits",
+        "ref": "5.0",
+        "priority": 0,
+        "n_sources": 2,
+        "rel_range": 0.125389378870332
+      },
+      {
+        "species": "molossus_rufus",
+        "trait": "body_mass",
+        "value": 25.0,
+        "unit": "g",
+        "source_id": "mass_audit",
+        "ref": null,
+        "priority": 0,
+        "n_sources": 3,
+        "rel_range": 0.211356466876972
+      },
+      {
+        "species": "nyctinomops_laticaudatus",
+        "trait": "body_mass",
+        "value": 13.56,
+        "unit": "g",
+        "source_id": "mass_audit",
+        "ref": null,
+        "priority": 0,
+        "n_sources": 2,
+        "rel_range": 0.100294985250738
+      },
+      {
+        "species": "phyllostomus_discolor",
+        "trait": "body_mass",
+        "value": 40.05,
+        "unit": "g",
+        "source_id": "mass_audit",
+        "ref": null,
+        "priority": 0,
+        "n_sources": 2,
+        "rel_range": 0.14856429463171
+      },
+      {
+        "species": "phyllostomus_elongatus",
+        "trait": "body_mass",
+        "value": 35.6,
+        "unit": "g",
+        "source_id": "mass_audit",
+        "ref": null,
+        "priority": 0,
+        "n_sources": 2,
+        "rel_range": 0.118811881188119
+      }
+    ],
+    "all_source_values": [
+      {
+        "species": "artibeus_lituratus",
+        "trait": "body_mass",
+        "value": 46.1,
+        "unit": "g",
+        "source_id": "mass_audit",
+        "ref": null,
+        "priority": 0
+      },
+      {
+        "species": "artibeus_lituratus",
+        "trait": "body_mass",
+        "value": 60.5,
+        "unit": "g",
+        "source_id": "phylacine_traits",
+        "ref": null,
+        "priority": 2
+      },
+      {
+        "species": "artibeus_obscurus",
+        "trait": "body_mass",
+        "value": 45.65,
+        "unit": "g",
+        "source_id": "mass_audit",
+        "ref": null,
+        "priority": 0
+      },
+      {
+        "species": "artibeus_obscurus",
+        "trait": "body_mass",
+        "value": 35.2,
+        "unit": "g",
+        "source_id": "phylacine_traits",
+        "ref": null,
+        "priority": 2
+      },
+      {
+        "species": "molossus_rufus",
+        "trait": "aspect_ratio",
+        "value": 9.71,
+        "unit": "ratio",
+        "source_id": "conenna_traits",
+        "ref": "5.0",
+        "priority": 0
+      },
+      {
+        "species": "molossus_rufus",
+        "trait": "aspect_ratio",
+        "value": 11.102083333333333,
+        "unit": "ratio",
+        "source_id": "foraging_traits",
+        "ref": null,
+        "priority": 2
+      },
+      {
+        "species": "molossus_rufus",
+        "trait": "body_mass",
+        "value": 25.0,
+        "unit": "g",
+        "source_id": "mass_audit",
+        "ref": null,
+        "priority": 0
+      },
+      {
+        "species": "molossus_rufus",
+        "trait": "body_mass",
+        "value": 25.0,
+        "unit": "g",
+        "source_id": "foraging_traits",
+        "ref": null,
+        "priority": 1
+      },
+      {
+        "species": "molossus_rufus",
+        "trait": "body_mass",
+        "value": 31.7,
+        "unit": "g",
+        "source_id": "phylacine_traits",
+        "ref": null,
+        "priority": 2
+      },
+      {
+        "species": "nyctinomops_laticaudatus",
+        "trait": "body_mass",
+        "value": 13.56,
+        "unit": "g",
+        "source_id": "mass_audit",
+        "ref": null,
+        "priority": 0
+      },
+      {
+        "species": "nyctinomops_laticaudatus",
+        "trait": "body_mass",
+        "value": 12.2,
+        "unit": "g",
+        "source_id": "phylacine_traits",
+        "ref": null,
+        "priority": 2
+      },
+      {
+        "species": "phyllostomus_discolor",
+        "trait": "body_mass",
+        "value": 40.05,
+        "unit": "g",
+        "source_id": "mass_audit",
+        "ref": null,
+        "priority": 0
+      },
+      {
+        "species": "phyllostomus_discolor",
+        "trait": "body_mass",
+        "value": 34.1,
+        "unit": "g",
+        "source_id": "phylacine_traits",
+        "ref": null,
+        "priority": 2
+      },
+      {
+        "species": "phyllostomus_elongatus",
+        "trait": "body_mass",
+        "value": 35.6,
+        "unit": "g",
+        "source_id": "mass_audit",
+        "ref": null,
+        "priority": 0
+      },
+      {
+        "species": "phyllostomus_elongatus",
+        "trait": "body_mass",
+        "value": 40.4,
+        "unit": "g",
+        "source_id": "phylacine_traits",
+        "ref": null,
+        "priority": 2
+      }
+    ]
+  },
+  "phylogeny": {
+    "source_node_ages_sha256": "0081a5948191e33b3f9914f4dbe2934d1affa76861962bf3a4d459abc88830e1",
+    "cohort_pairs": 741,
+    "full_kernel_recoverable_from_db_alone": false,
+    "reason": "DB retains pairwise median and interval, not 20 per-tree age matrices and tree maxima required for mean_tree(1 - ages/tree_max).",
+    "exact_source_available_in_repository": true
+  },
+  "n_checks": 55,
+  "all_checks_passed": true,
+  "decision": "No material change to frozen 39-species primary model inputs. Replay uses source-specific roster and raw-count cap; exact K comes from the pinned repository NPZ. COMBINE fruit source is required for the fruit-only sensitivity and is not present in this DB."
+}

@@ -1,0 +1,546 @@
+{
+  "status": "SAME_ACOUSTIC_OBSERVATIONS_INCOMPLETE_DB_VIEW_OF_EXISTING_PREPARATION",
+  "scope": "Read-only source reconciliation; no capture or acoustic model fit, no p values generated.",
+  "acoustic_observations": {
+    "rows": 108,
+    "forests": 9,
+    "species": 55,
+    "total_reported_units": 182191,
+    "positive_rows": 99,
+    "new_rows": 0,
+    "missing_rows": 0,
+    "changed_fields": {
+      "low": 0,
+      "high": 0,
+      "records": 0,
+      "effort_ratio": 0,
+      "tree_match": 0,
+      "source": 0,
+      "source_species": 0
+    }
+  },
+  "metadata_comparisons": {
+    "lat": {
+      "exact_differences": 1,
+      "max_absolute_difference": 2.2200000016070476e-07,
+      "differences_over_1e_minus_12": 1,
+      "different_rows": [
+        {
+          "forest": "BDFFP",
+          "lat": -2.407222,
+          "latitude": -2.407222222
+        }
+      ]
+    },
+    "lon": {
+      "exact_differences": 1,
+      "max_absolute_difference": 2.200000039920269e-07,
+      "differences_over_1e_minus_12": 1,
+      "different_rows": [
+        {
+          "forest": "BDFFP",
+          "lon": -59.727778,
+          "longitude": -59.72777778
+        }
+      ]
+    },
+    "coord_grain": {
+      "exact_differences": 0
+    },
+    "acoustic_lower_height_m": {
+      "exact_differences": 0,
+      "max_absolute_difference": 0.0,
+      "differences_over_1e_minus_12": 0,
+      "different_rows": []
+    },
+    "acoustic_upper_height_m": {
+      "exact_differences": 0,
+      "max_absolute_difference": 0.0,
+      "differences_over_1e_minus_12": 0,
+      "different_rows": []
+    },
+    "acoustic_upper_height_type": {
+      "exact_differences": 0
+    },
+    "acoustic_upper_canopy_position": {
+      "exact_differences": 0
+    },
+    "acoustic_effort_basis": {
+      "exact_differences": 0
+    },
+    "acoustic_hardware": {
+      "exact_differences": 0
+    },
+    "acoustic_study_doi": {
+      "exact_differences": 0
+    },
+    "acoustic_notes": {
+      "exact_differences": 0
+    }
+  },
+  "native_grid_coordinate_checks": [
+    {
+      "forest": "Aargau",
+      "row": 33,
+      "col": 1505,
+      "same_as_frozen_profile_coordinate": true
+    },
+    {
+      "forest": "Amana",
+      "row": 510,
+      "col": 920,
+      "same_as_frozen_profile_coordinate": true
+    },
+    {
+      "forest": "BDFFP",
+      "row": 508,
+      "col": 960,
+      "same_as_frozen_profile_coordinate": true
+    },
+    {
+      "forest": "Bavarian",
+      "row": 22,
+      "col": 1548,
+      "same_as_frozen_profile_coordinate": true
+    },
+    {
+      "forest": "Belarus_E1",
+      "row": -4,
+      "col": 1633,
+      "same_as_frozen_profile_coordinate": true
+    },
+    {
+      "forest": "Nouragues",
+      "row": 439,
+      "col": 1016,
+      "same_as_frozen_profile_coordinate": true
+    },
+    {
+      "forest": "Thayatal",
+      "row": 22,
+      "col": 1567,
+      "same_as_frozen_profile_coordinate": true
+    }
+  ],
+  "existing_profiles": {
+    "forests": 5,
+    "rows": 63,
+    "already_in_db": [
+      "Amana",
+      "BDFFP"
+    ],
+    "available_to_attach_without_new_retrieval": [
+      "Aargau",
+      "Bavarian",
+      "Nouragues"
+    ],
+    "unchanged_missing": [
+      {
+        "forest": "Apennines",
+        "profile_status": "MISSING_COORDINATE"
+      },
+      {
+        "forest": "Belarus_E1",
+        "profile_status": "OUTSIDE_GEDI_LATITUDE_DOMAIN"
+      },
+      {
+        "forest": "Greensboro",
+        "profile_status": "MISSING_COORDINATE"
+      },
+      {
+        "forest": "Thayatal",
+        "profile_status": "NOT_IN_ARCHIVED_FOREST_DOMAIN"
+      }
+    ],
+    "candidate_table": "profile_join_candidates.csv",
+    "safe_fields": "All16PAVDbins and per-band counts, profile_status,grid_row,grid_col,gedi_min_count,profile_integral_0_80,foliage_centroid_m from locked acoustic_site_profiles; derive fixed main/alternative contrasts explicitly.",
+    "not_recoverable_from_single_cell_output": "3x3 neighborhood index and complete_in_3x3 for the3new-to-DBforests need separate neighboring-cell operation; retain null unless computed from locked archive.",
+    "interpretation": "12km landscape proxy at documented coordinate; not net/recorder-scale vegetation or synchronized observation-year structure."
+  },
+  "trait_source_comparison": {
+    "peak_frequency": {
+      "database_species_with_trait": 35,
+      "frozen_broad_species_with_trait": 33,
+      "database_only": [
+        {
+          "species": "molossus_rufus",
+          "peak_frequency": 26.5,
+          "archived_acoustic_peak_frequency_khz": null,
+          "phylacine_name": "molossus_rufus",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "myotis_nigricans",
+          "peak_frequency": 56.2,
+          "archived_acoustic_peak_frequency_khz": null,
+          "phylacine_name": "myotis_nigricans",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "peropteryx_kappleri",
+          "peak_frequency": 32.0,
+          "archived_acoustic_peak_frequency_khz": null,
+          "phylacine_name": "peropteryx_kappleri",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "promops_centralis",
+          "peak_frequency": 26.03,
+          "archived_acoustic_peak_frequency_khz": null,
+          "phylacine_name": "promops_centralis",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "saccopteryx_canescens",
+          "peak_frequency": 52.5,
+          "archived_acoustic_peak_frequency_khz": null,
+          "phylacine_name": "saccopteryx_canescens",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "saccopteryx_leptura",
+          "peak_frequency": 49.54,
+          "archived_acoustic_peak_frequency_khz": null,
+          "phylacine_name": "saccopteryx_leptura",
+          "taxon_match_type": "exact"
+        }
+      ],
+      "frozen_broad_only": [
+        {
+          "species": "hypsugo_savii",
+          "peak_frequency": null,
+          "archived_acoustic_peak_frequency_khz": 36.15,
+          "phylacine_name": "hypsugo_savii",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "myotis_brandtii",
+          "peak_frequency": null,
+          "archived_acoustic_peak_frequency_khz": 49.27,
+          "phylacine_name": "myotis_brandtii",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "pipistrellus_kuhlii",
+          "peak_frequency": null,
+          "archived_acoustic_peak_frequency_khz": 41.16,
+          "phylacine_name": "pipistrellus_kuhlii",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "myotis_dasycneme",
+          "peak_frequency": null,
+          "archived_acoustic_peak_frequency_khz": 39.43,
+          "phylacine_name": "myotis_dasycneme",
+          "taxon_match_type": "exact"
+        }
+      ],
+      "shared_value_differences_exceeding_1e_minus_8": []
+    },
+    "aspect_ratio": {
+      "database_species_with_trait": 35,
+      "frozen_broad_species_with_trait": 31,
+      "database_only": [
+        {
+          "species": "cormura_brevirostris",
+          "aspect_ratio": 7.2,
+          "archived_acoustic_physical_aspect_ratio": null,
+          "phylacine_name": "cormura_brevirostris",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "eptesicus_brasiliensis",
+          "aspect_ratio": 6.33,
+          "archived_acoustic_physical_aspect_ratio": null,
+          "phylacine_name": "eptesicus_brasiliensis",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "eptesicus_furinalis",
+          "aspect_ratio": 6.2,
+          "archived_acoustic_physical_aspect_ratio": null,
+          "phylacine_name": "eptesicus_furinalis",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "peropteryx_kappleri",
+          "aspect_ratio": 9.0,
+          "archived_acoustic_physical_aspect_ratio": null,
+          "phylacine_name": "peropteryx_kappleri",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "peropteryx_macrotis",
+          "aspect_ratio": 5.8,
+          "archived_acoustic_physical_aspect_ratio": null,
+          "phylacine_name": "peropteryx_macrotis",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "promops_centralis",
+          "aspect_ratio": 9.42,
+          "archived_acoustic_physical_aspect_ratio": null,
+          "phylacine_name": "promops_centralis",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "saccopteryx_leptura",
+          "aspect_ratio": 7.1,
+          "archived_acoustic_physical_aspect_ratio": null,
+          "phylacine_name": "saccopteryx_leptura",
+          "taxon_match_type": "exact"
+        }
+      ],
+      "frozen_broad_only": [
+        {
+          "species": "myotis_mystacinus",
+          "aspect_ratio": null,
+          "archived_acoustic_physical_aspect_ratio": 6.0492,
+          "phylacine_name": "myotis_mystacinus",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "pipistrellus_kuhlii",
+          "aspect_ratio": null,
+          "archived_acoustic_physical_aspect_ratio": 6.337962963,
+          "phylacine_name": "pipistrellus_kuhlii",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "myotis_dasycneme",
+          "aspect_ratio": null,
+          "archived_acoustic_physical_aspect_ratio": 6.800092593,
+          "phylacine_name": "myotis_dasycneme",
+          "taxon_match_type": "exact"
+        }
+      ],
+      "shared_value_differences_exceeding_1e_minus_8": [
+        {
+          "species": "molossus_molossus",
+          "aspect_ratio": 8.7,
+          "archived_acoustic_physical_aspect_ratio": 8.730909091,
+          "phylacine_name": "molossus_molossus",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "molossus_rufus",
+          "aspect_ratio": 9.71,
+          "archived_acoustic_physical_aspect_ratio": 11.10208333,
+          "phylacine_name": "molossus_rufus",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "myotis_albescens",
+          "aspect_ratio": 6.9,
+          "archived_acoustic_physical_aspect_ratio": 6.87012987,
+          "phylacine_name": "myotis_albescens",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "myotis_nigricans",
+          "aspect_ratio": 6.5,
+          "archived_acoustic_physical_aspect_ratio": 6.485294118,
+          "phylacine_name": "myotis_nigricans",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "saccopteryx_bilineata",
+          "aspect_ratio": 6.1,
+          "archived_acoustic_physical_aspect_ratio": 6.05,
+          "phylacine_name": "saccopteryx_bilineata",
+          "taxon_match_type": "exact"
+        }
+      ]
+    },
+    "body_mass": {
+      "database_species_with_trait": 55,
+      "frozen_broad_species_with_trait": 51,
+      "database_only": [
+        {
+          "species": "diclidurus_ingens",
+          "body_mass": 12.3,
+          "archived_acoustic_analysis_mass_g": null,
+          "phylacine_name": "diclidurus_ingens",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "myotis_crypticus",
+          "body_mass": 7.1,
+          "archived_acoustic_analysis_mass_g": null,
+          "phylacine_name": "myotis_nattereri",
+          "taxon_match_type": "split_parent_taxon"
+        },
+        {
+          "species": "tadarida_teniotis",
+          "body_mass": 27.0,
+          "archived_acoustic_analysis_mass_g": null,
+          "phylacine_name": "tadarida_teniotis",
+          "taxon_match_type": "exact"
+        },
+        {
+          "species": "pteronotus_alitonus",
+          "body_mass": 19.7,
+          "archived_acoustic_analysis_mass_g": null,
+          "phylacine_name": "pteronotus_parnellii",
+          "taxon_match_type": "split_parent_taxon"
+        }
+      ],
+      "frozen_broad_only": [],
+      "shared_value_differences_exceeding_1e_minus_8": []
+    }
+  },
+  "frequency_support": {
+    "conenna_only": {
+      "all": {
+        "rows": 27,
+        "species": 14,
+        "forests": 3
+      },
+      "profile": {
+        "rows": 27,
+        "species": 14,
+        "forests": 3
+      },
+      "profile_records_at_least_five": {
+        "rows": 26,
+        "species": 13,
+        "forests": 3
+      }
+    },
+    "frozen_broad_only": {
+      "all": {
+        "rows": 78,
+        "species": 33,
+        "forests": 9
+      },
+      "profile": {
+        "rows": 42,
+        "species": 26,
+        "forests": 5
+      },
+      "profile_records_at_least_five": {
+        "rows": 32,
+        "species": 19,
+        "forests": 5
+      }
+    },
+    "database_primary": {
+      "all": {
+        "rows": 83,
+        "species": 35,
+        "forests": 9
+      },
+      "profile": {
+        "rows": 49,
+        "species": 29,
+        "forests": 5
+      },
+      "profile_records_at_least_five": {
+        "rows": 40,
+        "species": 23,
+        "forests": 5
+      }
+    },
+    "either_frozen_source_coverage_only": {
+      "all": {
+        "rows": 88,
+        "species": 39,
+        "forests": 9
+      },
+      "profile": {
+        "rows": 52,
+        "species": 32,
+        "forests": 5
+      },
+      "profile_records_at_least_five": {
+        "rows": 42,
+        "species": 25,
+        "forests": 5
+      }
+    }
+  },
+  "new_to_db_mass_provenance": [
+    {
+      "species": "diclidurus_ingens",
+      "trait": "body_mass",
+      "value": 12.3,
+      "unit": "g",
+      "source_id": "foraging_traits",
+      "ref": null,
+      "priority": 1,
+      "n_sources": 2,
+      "rel_range": 0.9
+    },
+    {
+      "species": "myotis_crypticus",
+      "trait": "body_mass",
+      "value": 7.1,
+      "unit": "g",
+      "source_id": "phylacine_traits",
+      "ref": "via split_parent_taxon",
+      "priority": 2,
+      "n_sources": 1,
+      "rel_range": 0.0
+    },
+    {
+      "species": "pteronotus_alitonus",
+      "trait": "body_mass",
+      "value": 19.7,
+      "unit": "g",
+      "source_id": "phylacine_traits",
+      "ref": "via split_parent_taxon",
+      "priority": 2,
+      "n_sources": 1,
+      "rel_range": 0.0
+    },
+    {
+      "species": "tadarida_teniotis",
+      "trait": "body_mass",
+      "value": 27.0,
+      "unit": "g",
+      "source_id": "phylacine_traits",
+      "ref": null,
+      "priority": 2,
+      "n_sources": 1,
+      "rel_range": 0.0
+    }
+  ],
+  "important_missing_metadata_in_sites_view": [
+    "coordinate_source_path_or_url",
+    "coordinate_source_ref",
+    "observation_source_path",
+    "observation_source_ref",
+    "inventory_species_rows",
+    "inventory_positive_panels",
+    "upper_height_range_m",
+    "horizontal_pairing",
+    "effort_ratio_high_low",
+    "detection_calibration",
+    "source_detail_path"
+  ],
+  "frozen_output_hash_checks": {
+    "acoustic_site_profiles.csv": {
+      "sha256": "d5cf4762a60478807878fb11e5e37bd27f897a6c8a5fc7e0f12a5b5198cf5892",
+      "matches_frozen_manifest": true
+    },
+    "acoustic_records_with_profiles.csv": {
+      "sha256": "89468c71edd8876713fe3f9b4e8cd41aa4ffcba76189022a0219b17883cf56eb",
+      "matches_frozen_manifest": true
+    },
+    "acoustic_support.csv": {
+      "sha256": "d97b6ef3fc2f3396f559ff396dc4c20348582514de5b434c207d242171af0933",
+      "matches_frozen_manifest": true
+    }
+  },
+  "inputs_sha256": {
+    "vertical_db_upload/layer_counts.csv": "50848dae8148cfa07cc936199bfaaaa2557fb349c565d3993f72179007d90c69",
+    "vertical_db_upload/sites.csv": "f9c6ad0ccc67c7aed9c99616ed2aac9dec3eeb999c71ef124b2e3418da27f23e",
+    "vertical_db_upload/species.csv": "0243404adaa60e41285bc68bf6fe773aec9918c6e1c68db21b3916a0a0fd7fea",
+    "vertical_db_upload/traits_primary.csv": "fb3d21c1e0e524880a560929c5361fe1ee89118cfac47a8732a1dd63f542f4e7",
+    "vertical_db_upload/traits_long.csv": "ae15dd464166620a389230f07ebdd3df268bf8dde3d7d3be8a6e452e3fdc0ced",
+    "vertical_db_upload/sources.csv": "163877b3919f6b34773a84647b8c4d45a1697b1693ae72544352acb9891c1808",
+    "batter/prospective/voice_vegetation_validation/acoustic_site_metadata.csv": "21623d1c5752f9861d34e5db84131fd101f953ae320a623d94ce2f74e46afdd9",
+    "batter/prospective/voice_vegetation_validation/outputs/manifest.json": "43276d262705cbcaf838c30fb019b5963d9b2d03d2ddef817e8154afd5ff20ba"
+  },
+  "recommendation": "Preserve source-specific Conenna and broad acoustic traits separately. Retain prior metadata and joined profiles. Do not substitute DB primary values as if identical to frozen analytical inputs. DB introduces neither new acoustic observations nor an independent validation dataset."
+}
