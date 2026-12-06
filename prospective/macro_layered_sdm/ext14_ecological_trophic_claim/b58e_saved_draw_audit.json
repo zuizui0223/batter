@@ -1,0 +1,228 @@
+{
+  "stage": "EXT14 source/overlap receipt; saved B58E joint-draw availability",
+  "status": "ORIGINAL_COMPONENT_JOINT_BOOTSTRAP_NOT_SAVED",
+  "scope": {
+    "source_and_saved_summary_read_only": true,
+    "new_effect_calculation": false,
+    "model_refit": false,
+    "bootstrap_regenerated": false,
+    "new_null": false,
+    "new_p_value": false,
+    "new_confidence_interval": false,
+    "Git_mutation": false
+  },
+  "macro_head_reviewed": "27b663fd5e778f69f5cac87511215fcebe20dc92",
+  "successful_run": {
+    "run_id": 47607681357,
+    "job_id": 145949935850,
+    "executed_commit": "25fbcc95b37a06d46eba61531d05824dc25ed301",
+    "artifact_id": 15970036152,
+    "local_archive": "/workspace/scratch/4b5e3f556b4b/ext14_work/inputs/b58e_original.zip",
+    "bytes": 50037,
+    "sha256": "21239b35813c27bc69813f263398b0e9f650f85fe17e262db934feb6471e4465",
+    "zip_crc": "PASS",
+    "upload_log_file_count": 4,
+    "members": {
+      "diet_only.json": {
+        "bytes": 15876,
+        "sha256": "b07a49e44630c9f0e624127ff5d2b32a033f83c8a5cdc87dcd20c035ed962399"
+      },
+      "plant_genus_null.csv": {
+        "bytes": 42293,
+        "sha256": "234bc6c023e837bd5d8e461c2fecd0bb07fb166e79be42c895a70b1aca5ee0fe"
+      },
+      "plant_family_null.csv": {
+        "bytes": 41422,
+        "sha256": "9f51c4c0e1a793edd01f0d0b5109e35c3ab13b7bbd5a2b5e2ed80d0480ce3d27"
+      },
+      "result.json": {
+        "bytes": 40750,
+        "sha256": "c9e35dee30ffe147a6a540b6bab91e0521212e8016667d5c0d28af2965bf7cfb"
+      }
+    },
+    "run_url": "https://github.com/zuizui0223/batter/actions/runs/47607681357",
+    "verification": "Original local ZIP bytes, decoded source logs and executed source code checked"
+  },
+  "actual_saved_schema": {
+    "diet_all_diet_keys": [
+      "regions",
+      "mean",
+      "omit_region"
+    ],
+    "other_diet_all_section_keys": {
+      "diet": [
+        "regions",
+        "mean",
+        "omit_region"
+      ],
+      "plant_hierarchy": [
+        "regions",
+        "mean",
+        "omit_region"
+      ],
+      "plant_joint": [
+        "regions",
+        "mean",
+        "omit_region"
+      ]
+    },
+    "diet_only_matches_full_result": true,
+    "saved_null_files": {
+      "plant_family_null.csv": {
+        "rows": 1999,
+        "columns": [
+          "plant_residual"
+        ],
+        "meaning": "Conditional plant-share whole-diet-vector label permutation residual; not a spatial bootstrap component matrix"
+      },
+      "plant_genus_null.csv": {
+        "rows": 1999,
+        "columns": [
+          "plant_residual"
+        ],
+        "meaning": "Conditional plant-share whole-diet-vector label permutation residual; not a spatial bootstrap component matrix"
+      }
+    },
+    "plant_joint_meaning": "Summary of plant allocation over Ar/non-Ar by Phyllostomidae/Pteropodidae/other family; not joint bootstrap draws"
+  },
+  "code_provenance": {
+    "B58E": {
+      "url": "https://github.com/zuizui0223/batter/blob/25fbcc95b37a06d46eba61531d05824dc25ed301/prospective/macro_layered_sdm/stage_b58e_diet_habitat.py",
+      "git_blob": "cd455e83afba854f29e128b330420610ba6965e6",
+      "executed_blob_matches_reviewed_head": true
+    },
+    "B58D_helpers": {
+      "url": "https://github.com/zuizui0223/batter/blob/25fbcc95b37a06d46eba61531d05824dc25ed301/prospective/macro_layered_sdm/stage_b58d_lineage_diet_traits.py",
+      "git_blob": "44abc8c0dbb4956d762ba63d2ff9b9318eb298b8",
+      "pin_enforced_by_B58E": true
+    },
+    "slopes_boot": "Returns original point estimates and joint component bootstrap arrays to memory. Uses common outcome scale, shared region/block resamples and checks additive closure.",
+    "pack_regions": "Averages the same-index regional arrays, then returns only point coefficients, marginal percentile CIs, positive-region counts, regional summaries and omit-region point estimates. Does not return or write the draw matrix.",
+    "B58E_writes": [
+      "diet_only.json",
+      "result.json",
+      "plant_family_null.csv",
+      "plant_genus_null.csv"
+    ]
+  },
+  "sidecar_search": {
+    "successful_original_artifact": "All four members directly inspected; no component joint-bootstrap file.",
+    "earlier_failed_run": {
+      "run_id": 47607604906,
+      "job_id": 145949690475,
+      "head_sha": "fa5eb3e4122926b336f61ea80f2c1f2fb874955f",
+      "script_git_blob": "8e4672a2fc4cc5561050e0f61cfaf0a7f33827d0",
+      "artifact_id": 15968789911,
+      "archive_bytes": 37765,
+      "archive_sha256_from_GitHub_metadata_and_log": "886a23d1af23cc7f2c2b103041ce2aa73a29195d5efb65a48f7edfdd94ed3b5a",
+      "upload_file_count": 2,
+      "evidence": "Executed code and decoded job log show only the two null CSV write paths completed before the AfroBaT failure; failed-run ZIP bytes were not downloaded.",
+      "run_url": "https://github.com/zuizui0223/batter/actions/runs/47607604906"
+    },
+    "reviewed_macro_tree": "No B58E draw/bootstrap sidecar path. B58E-associated paths are two protocols/decisions, two scripts and two workflows.",
+    "workspace_filename_search": "rg --files matched only ext14_work/inputs/b58e_original.zip before this receipt was created.",
+    "limits": "Search covers the original runs, executed code, reviewed macro tree and current workspace; it is not a claim about unregistered external storage."
+  },
+  "allocation_definition": {
+    "all_range_species": 1141,
+    "known_complete_diet_species": 1035,
+    "cells": 3774,
+    "regions": 6,
+    "diet_axes": [
+      "plant",
+      "vertebrate",
+      "invertebrate"
+    ],
+    "known_diet_rows_sum_to_one": true,
+    "total_response": "Y_c = log(1+S_c), S_c = sum_s range_membership_cs over all mapped taxa",
+    "alpha": "alpha_c = log(1+S_c)/S_c if S_c>0, else 0",
+    "diet_component": "Y_cg = alpha_c * sum_{s with complete diet} range_membership_cs * diet_fraction_sg",
+    "unknown_component": "Y_cU = alpha_c * sum_{s without complete diet} range_membership_cs",
+    "closure": "plant + vertebrate + invertebrate + unknown = total log richness, per cell and corresponding fitted common-scale coefficient",
+    "scale": "Every diet allocation coefficient uses the same full-total-response SD within each region/draw, not its own component SD. Equal-region aggregate retains the original WLS design and geographic weights."
+  },
+  "saved_mean_estimates_and_marginal_intervals": {
+    "total": {
+      "F": 0.15253092132362575,
+      "ci95": [
+        -0.34634657326130674,
+        0.4948501500077573
+      ],
+      "positive_regions": 3
+    },
+    "plant": {
+      "F": 0.19493535892173766,
+      "ci95": [
+        -0.010181572464906495,
+        0.32767067431706054
+      ],
+      "positive_regions": 4
+    },
+    "vertebrate": {
+      "F": -0.018117410787289668,
+      "ci95": [
+        -0.05454209459088398,
+        0.018184800802358878
+      ],
+      "positive_regions": 3
+    },
+    "invertebrate": {
+      "F": -0.18499056921575918,
+      "ci95": [
+        -0.7282632620587145,
+        0.2527430023324771
+      ],
+      "positive_regions": 2
+    },
+    "unknown": {
+      "F": 0.1607035424049388,
+      "ci95": [
+        -0.01387901373507336,
+        0.3616461769163084
+      ],
+      "positive_regions": 5
+    }
+  },
+  "saved_conditional_plant_share": {
+    "population": "Known-diet common H2 support, at least five known species and >=80% known coverage; richness/coverage and original covariates adjusted; Europe constant response excluded",
+    "cells": 3119,
+    "regions": [
+      "North_America",
+      "East_Asia",
+      "South_America",
+      "Africa"
+    ],
+    "saved_total": {
+      "F": 0.35945240514155874,
+      "ci95": [
+        0.019716801954313898,
+        0.6299447203615759
+      ],
+      "positive_regions": 3
+    },
+    "distinct_from_full_3774_allocation": true
+  },
+  "overlap_and_continuation": {
+    "already_done": "Full-roster four-term allocation, marginal percentile intervals, regional and omit-region points, conditional known-species plant CWM, and its family/genus permutation nulls.",
+    "not_found_in_saved_implementation_or_outputs": [
+      "plant minus invertebrate contrast uncertainty",
+      "paired-bootstrap simultaneous positive-plant/negative-invertebrate count",
+      "joint or simultaneous confidence region for those component signs"
+    ],
+    "cannot_reconstruct_from_saved_summaries": "Marginal percentile endpoints and total-only H1 bootstrap draws do not determine the component covariance or paired contrast distribution.",
+    "EXT14_distinction": "Source-grounded correction of an earlier ecological interpretation using preserved points, marginal CIs, support and four-term accounting. Not a repeat effect test or a new bootstrap readout.",
+    "permitted_claim": "The two component point estimates have opposing signs, but both saved marginal 95% intervals include zero. Their simultaneous directions and causal replacement are not established; a non-significant total association is not evidence of zero effect.",
+    "disallowed_new_outputs_without_joint_draws": [
+      "95% paired contrast interval",
+      "simultaneous 95% sign statement",
+      "fabricated component covariance",
+      "new p value"
+    ]
+  },
+  "references": {
+    "B58E_protocol": "https://github.com/zuizui0223/batter/blob/27b663fd5e778f69f5cac87511215fcebe20dc92/prospective/macro_layered_sdm/STAGE_B58E_RESOURCE_HABITAT_PROTOCOL.md",
+    "B58E_result_decision": "https://github.com/zuizui0223/batter/blob/27b663fd5e778f69f5cac87511215fcebe20dc92/prospective/macro_layered_sdm/STAGE_B58E_RESULT_DECISION.md",
+    "B58B_result_decision": "https://github.com/zuizui0223/batter/blob/27b663fd5e778f69f5cac87511215fcebe20dc92/prospective/macro_layered_sdm/STAGE_B58B_RESULT_DECISION.md",
+    "B60F_synthesis_scope": "https://github.com/zuizui0223/batter/blob/27b663fd5e778f69f5cac87511215fcebe20dc92/prospective/macro_layered_sdm/STAGE_B60F_RESOURCE_PREDICTION_SYNTHESIS_PROTOCOL.md"
+  }
+}

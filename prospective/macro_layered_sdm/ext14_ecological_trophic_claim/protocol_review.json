@@ -1,0 +1,59 @@
+{
+  "stage": "B59-EXT14 protocol review",
+  "status": "PASS",
+  "protocol_sha256": "58f5ebc598d912c9382ef0a7447db1c6c98291a99cd70432f06f9b869b6c25a5",
+  "blocking_corrections": [],
+  "method": "Read-only review of complete EXT14 specification against archived B58E result/diet-only JSON structure and original B58E code; no fitting or effect recalculation.",
+  "checks": [
+    {
+      "id": "post_outcome_status",
+      "status": "PASS",
+      "finding": "States that source outcomes preceded the readout specification; no prospective or independent result claim."
+    },
+    {
+      "id": "exact_estimands_and_units",
+      "status": "PASS",
+      "finding": "Full response Y=log(1+S), allocated by source diet-score/count shares; common total-response SD; additive components are not independently standardized guild responses."
+    },
+    {
+      "id": "missing_joint_uncertainty",
+      "status": "PASS",
+      "finding": "Marginal intervals retained; component joint bootstrap draws absent; null CSVs and plant_joint summary cannot replace them; derived/joint uncertainty explicitly undefined."
+    },
+    {
+      "id": "fixed_readout_scope",
+      "status": "PASS",
+      "finding": "35 full saved rows, 7 derived point rows, 20 conditional rows; separate cohorts/response SD; no fit/bootstrap/permutation rerun."
+    },
+    {
+      "id": "ecological_boundary",
+      "status": "PASS",
+      "finding": "No equality-to-zero inference from crossing intervals, no joint-sign inference from positive difference, no resource-versus-flight-space causal or actual height/coexistence claim."
+    }
+  ],
+  "source_archive": {
+    "path": "ext14_work/inputs/b58e_original.zip",
+    "bytes": 50037,
+    "sha256": "21239b35813c27bc69813f263398b0e9f650f85fe17e262db934feb6471e4465",
+    "crc": "PASS",
+    "members": {
+      "diet_only.json": {
+        "bytes": 15876,
+        "sha256": "b07a49e44630c9f0e624127ff5d2b32a033f83c8a5cdc87dcd20c035ed962399"
+      },
+      "plant_family_null.csv": {
+        "bytes": 41422,
+        "sha256": "9f51c4c0e1a793edd01f0d0b5109e35c3ab13b7bbd5a2b5e2ed80d0480ce3d27"
+      },
+      "plant_genus_null.csv": {
+        "bytes": 42293,
+        "sha256": "234bc6c023e837bd5d8e461c2fecd0bb07fb166e79be42c895a70b1aca5ee0fe"
+      },
+      "result.json": {
+        "bytes": 40750,
+        "sha256": "c9e35dee30ffe147a6a540b6bab91e0521212e8016667d5c0d28af2965bf7cfb"
+      }
+    }
+  },
+  "original_code_sha256": "a9ba0d58855e41f5cbd95b40c20e68b3fe280ca1e45fb2c6cb286610d8e026e7"
+}
