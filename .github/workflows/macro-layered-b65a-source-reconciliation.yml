@@ -1,0 +1,58 @@
+name: B65A original source reconciliation
+on:
+  push:
+    branches: [analysis/old-world-resource-geography-20261206]
+    paths:
+      - '.github/workflows/macro-layered-b65a-source-reconciliation.yml'
+      - 'prospective/macro_layered_sdm/stage_b65a_read_original_source.py'
+      - 'prospective/macro_layered_sdm/stage_b65a_reconcile_sources.py'
+      - 'prospective/macro_layered_sdm/B65A_SOURCE_REVIEW_DECISIONS.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original_source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5 rdata==1.1.0 xarray==2025.6.1
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/b54.zip
+      - run: python prospective/macro_layered_sdm/stage_b65a_read_original_source.py --root . --out b65a_source
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b65a-original-source-data
+          path: b65a_source/
+          retention-days: 30
+          if-no-files-found: warn
+  bibliography:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15970310725/zip > recovered/neobat.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978095178/zip > recovered/b59b.zip
+      - run: python prospective/macro_layered_sdm/stage_b65a_reconcile_sources.py --root . --out b65a_provenance --decisions prospective/macro_layered_sdm/B65A_SOURCE_REVIEW_DECISIONS.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b65a-source-bibliography
+          path: b65a_provenance/
+          retention-days: 30
+          if-no-files-found: warn
