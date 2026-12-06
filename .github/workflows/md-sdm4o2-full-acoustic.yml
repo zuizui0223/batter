@@ -1,0 +1,43 @@
+name: MD-SDM4O2 original acoustic archive
+on:
+  push:
+    branches: [analysis/md-sdm4-observation-operator-20261205]
+    paths: [.github/workflows/md-sdm4o2-full-acoustic.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          mkdir -p md4o2
+          python - <<'PY'
+          import hashlib,json,zipfile,io,urllib.request
+          from pathlib import Path
+          r={"doi":"10.5061/dryad.tmpg4f4xm","version_id":101745,"status":"SOURCE_STOP"}
+          p=Path("md4o2")
+          try:
+              u="https://datadryad.org/api/v2/versions/101745/download"
+              with urllib.request.urlopen(u,timeout=45) as f:
+                  b=f.read(15_000_001)
+              assert len(b)<=15000000
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert z.testzip() is None
+                  data=z.read("conenna_et_al_2021_trait_data_csv.csv")
+              assert hashlib.sha256(data).hexdigest()=="5c21f59c45b970047edf040a9702cbdf72c8cf5a5aa8c4f3da62d41e19826023"
+              (p/"conenna_full.csv").write_bytes(data)
+              r.update(status="EXACT_SOURCE_OBTAINED",bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),original_archive_sha256=hashlib.sha256(b).hexdigest())
+          except Exception as e:r["error"]=str(e)[:400]
+          (p/"receipt.json").write_text(json.dumps(r,indent=2)+"\n");print(json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4o2-full-acoustic
+          path: md4o2/
+          retention-days: 90
