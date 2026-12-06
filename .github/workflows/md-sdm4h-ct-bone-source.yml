@@ -1,0 +1,60 @@
+name: MD-SDM4H CT bone data recovery
+on:
+  push:
+    branches: [analysis/md-sdm4-observation-operator-20261205]
+    paths: [.github/workflows/md-sdm4h-ct-bone-source.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests rdata numpy pandas
+      - run: |
+          mkdir -p md4h/source
+          python - <<'PY'
+          from pathlib import Path
+          import requests,hashlib,json
+          import rdata,numpy as np
+          out=Path("md4h");src=out/"source"
+          ref="86f925db52fa670806422bedc10b4b8d3255d455"
+          files={
+              "handwing_array_nov_08_2023.RData":"e7f32b5dc275fa5e28e1afafd345e2cf043ddadb",
+              "radius_array_nov_08_2023.RData":"3ec88c9015677fc37ded3e9ea23d9f226eaa7ae0",
+              "Bat_eco_metadata.csv":"06968e4d11a5b2c971c9c5f4d8d086bfea26d9c5",
+              "Bat_CT_process_list_Andrew_only_upload_copy.csv":"d5b3f67f9e1780ffcf469384b90486aca547721e",
+              "Figure_2_final.R":"0435234695620747a2cfaaa3f61892b739254b09",
+              "Radius_landmark_descriptions_21_07_2024.txt":"9a647dbf51aba9f8da0cb61ac86682b999220855",
+              "LICENSE":"0e259d42c996742e9e3cba14c677129b2c1b6311"
+          }
+          receipt={"source_ref":ref,"files":[],"arrays":{}}
+          for name,expected in files.items():
+              q=requests.get("https://raw.githubusercontent.com/aorkney/Bats_n_Birds/"+ref+"/"+name,timeout=(10,30));q.raise_for_status();b=q.content
+              blob=hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest();assert blob==expected,(name,blob,expected)
+              (src/name).write_bytes(b);receipt["files"].append({"name":name,"bytes":len(b),"git_blob":blob,"sha256":hashlib.sha256(b).hexdigest()})
+          for name,key in [("handwing","handwing.array"),("radius","radius.array")]:
+              raw=rdata.read_rda(src/(name+"_array_nov_08_2023.RData"))
+              x=raw[key]
+              receipt["arrays"][name]={"object_type":str(type(x)),"shape":list(x.shape),"dims":list(x.dims) if hasattr(x,"dims") else None}
+              # Xarray preserves explicit R dimension names. Never infer row order from metadata.
+              assert hasattr(x,"dims") and hasattr(x,"coords"),type(x)
+              dim=x.dims[-1];names=np.asarray(x.coords[dim].values,dtype=str)
+              assert len(names)==x.shape[-1] and len(set(names))==len(names)
+              np.savez_compressed(out/(name+".npz"),values=np.asarray(x,dtype=float),names=names)
+              receipt["arrays"][name]["specimens"]=names.tolist()
+          receipt["status"]="RAW_ARRAYS_RECOVERED"
+          (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          print(json.dumps({k:v for k,v in receipt.items() if k!="arrays"}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4h-ct-bone-source
+          path: md4h/
+          retention-days: 90
+          if-no-files-found: warn
