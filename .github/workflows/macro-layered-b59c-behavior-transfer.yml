@@ -1,0 +1,41 @@
+name: B59C behavior and habitat transfer
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59c-behavior-transfer.yml','prospective/macro_layered_sdm/stage_b59c_behavior_transfer.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - name: Recover pinned source inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b59c
+          gh api repos/zuizui0223/batter/actions/artifacts/15979085251/zip > recovered/euro.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978477590/zip > recovered/b59b.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978410550/zip > recovered/b58y.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911971675/zip > recovered/b57.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15907937969/zip > recovered/afro_artifact.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/range.zip
+      - run: python prospective/macro_layered_sdm/stage_b59c_behavior_transfer.py recovered b59c
+      - run: cp prospective/macro_layered_sdm/STAGE_B59C_BEHAVIOR_TRANSFER_PROTOCOL.md b59c/PROTOCOL.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59c-behavior-transfer
+          path: b59c/
+          retention-days: 30
+          if-no-files-found: warn
