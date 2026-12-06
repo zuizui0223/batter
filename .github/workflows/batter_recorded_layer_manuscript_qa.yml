@@ -1,0 +1,46 @@
+name: Manuscript recorded-layer readback
+on:
+  push:
+    branches: [analysis/canopy-reference-height-20261205]
+    paths:
+      - '.github/workflows/batter_recorded_layer_manuscript_qa.yml'
+      - 'prospective/canopy_reference_height/integrated_synthesis_20261206/qa/verify_render.py'
+      - 'prospective/canopy_reference_height/integrated_synthesis_20261206/figures/build_figures.cjs'
+      - 'prospective/canopy_reference_height/integrated_synthesis_20261206/figures/build_support_figures.cjs'
+      - 'prospective/canopy_reference_height/integrated_synthesis_20261206/supplement/build_supplement.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            prospective/canopy_reference_height/integrated_synthesis_20261206
+      - name: Fetch exact archived source objects
+        run: |
+          for rev in 0dee88b8b64ae7474e3ed35ea5555f3d87f6438c d2c5cd72950225e32e5fd27b936d37399b3d9524 a2dcd5136ceb5c2e7f3ece9ce9f2cc08a5389476 1a792fddd58958e482b97284c036f0a31b3ca44c; do
+            git fetch --no-tags --depth=1 --filter=blob:none origin "$rev"
+          done
+          node --version
+      - name: Reproduce figures and tables without refitting
+        run: |
+          D=prospective/canopy_reference_height/integrated_synthesis_20261206
+          node "$D/figures/build_figures.cjs"
+          node "$D/figures/build_support_figures.cjs"
+          node "$D/supplement/build_supplement.cjs"
+          git diff --exit-code -- "$D/figures" "$D/supplement"
+          echo EXACT_READBACK_PASS
+      - name: Render figures and check file structure
+        run: |
+          python -m pip install --quiet cairosvg Pillow
+          python prospective/canopy_reference_height/integrated_synthesis_20261206/qa/verify_render.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recorded-layer-figure-qa
+          path: /tmp/batter-manuscript-qa
+          retention-days: 14
