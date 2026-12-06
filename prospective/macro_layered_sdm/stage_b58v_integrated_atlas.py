@@ -114,7 +114,16 @@ for domain,cols,nn in [("physical",["AR","WL_N_m2"],264),("skeletal",["LD3_FL","
 # Verify all H1 counts; no re-scoring.
 o=D.set_index("parent_id").loc[fp]
 for a0,b0 in [("classified_richness","known_richness"),("unclassified_richness","unknown_richness"),("strategy_coverage","known_coverage")]+[("count_"+s,"count_"+s) for s in STR]:
-    close("H1_"+a0,o[a0].to_numpy(),forest[b0].to_numpy())
+    if a0=="strategy_coverage":
+        # B58B used 0 by convention when mapped richness=0. This atlas
+        # deliberately keeps undefined proportions NA, without changing counts.
+        pos=forest.richness.to_numpy()>0
+        oldcov=forest[b0].to_numpy(float);newcov=o[a0].to_numpy(float)
+        req((oldcov[~pos]==0).all() and np.isnan(newcov[~pos]).all(),"zero denominator convention")
+        close("H1_strategy_coverage_positive_denominator",newcov[pos],oldcov[pos])
+        print("B58V_ZERO_RICHNESS",int((~pos).sum()),flush=True)
+    else:
+        close("H1_"+a0,o[a0].to_numpy(),forest[b0].to_numpy())
 # GEDI: identical B58A winner by source-region native-center counts.
 e=npz(E["gedi_absolute_profiles.npz"]);pavd=e["mean_PAVD"].astype(float);te=e["transform"]
 req(pavd.shape==(167361,16) and e["complete"].all() and e["valid"].all() and int(e["epsg"])==6933 and np.array_equal(e["height_edges_m"],np.arange(0,81,5)),"GEDI source grid")
