@@ -56,6 +56,12 @@ def weights(tile,rect,order=8,n=2400):
     if not len(rows):return None
     hi=np.minimum(yt[rows],T);lo=np.maximum(yt[rows+1],B)
     g,w=leggauss(order)
+    # Clipping at pixel edges creates kinks. Composite quadrature preserves the
+    # same area estimand; eight equal subintervals per source row passed the
+    # original 20 synthetic cases locally with unchanged tolerances.
+    sub=8
+    g=((np.arange(sub)[:,None]+(g[None,:]+1)/2)/sub).ravel()*2-1
+    w=np.tile(w/sub,sub)
     cy=(hi+lo)[:,None]/2+(hi-lo)[:,None]/2*g[None,:]
     # Transform both target meridians back to the source x grid at each quadrature y.
     xleft=BACK.transform(np.full(cy.shape,L),cy)[0]
@@ -66,7 +72,7 @@ def weights(tile,rect,order=8,n=2400):
     if c0>=c1:return None
     cols=np.arange(c0,c1); px0=x0+cols*dx;px1=px0+dx
     a=np.zeros((len(rows),len(cols)),dtype=float)
-    for k in range(order):
+    for k in range(len(g)):
         sl=xleft[:,k,None];sr=xright[:,k,None]
         ol=np.maximum(0,np.minimum(sr,px1[None,:])-np.maximum(sl,px0[None,:]))
         scale=(R-L)/(sr-sl)
@@ -98,7 +104,7 @@ def check_geometry(tile,rect):
     A[np.ix_(np.searchsorted(ra,i),np.searchsorted(ca,j))]=a
     B[np.ix_(np.searchsorted(ra,k),np.searchsorted(ca,l))]=b
     err=abs(a.sum()-ref)/area;conv=np.abs(A-B).sum()/area
-    require(err<=1e-6 and conv<=1e-5,"area/convergence tolerance")
+    require(err<=1e-6 and conv<=1e-5,f"area/convergence tolerance: area={err:.9g}, pixel={conv:.9g}, tile={tile}, rect={rect}")
     return i,j,a,err,conv
 def summarize(lc,npp,ix,jx,w):
     crop=lambda a:a[np.ix_(ix,jx)]
@@ -172,7 +178,7 @@ def main():
     out=pd.DataFrame(rows)
     out.to_csv(OUT/"pilot_tile_area_sums.csv",index=False)
     report={"stage":"B58A_MODIS_GEOMETRY_PILOT","effect_scoring":False,"status":"PASS",
-        "sample_tile":"h12v09","intersecting_parents":len(out),
+        "sample_tile":"h12v09","quadrature_subintervals_per_row":8,"intersecting_parents":len(out),
         "complete_parent_geometry":int((out.overlap_m2/parent_area>=.999999).sum()),
         "max_reference_area_error":emax,"max_pixel_weight_8_16_error":cmax,
         "stress_tests":len(stress),"max_stress_area_error":max(s["area_error"] for s in stress),
