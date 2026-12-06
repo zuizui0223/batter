@@ -62,7 +62,8 @@ jobs:
               for x in a["files"]:
                   item={k:x.get(k) for k in ["id","name","size","computed_md5","supplied_md5","downloadUrl"]}
                   if x["size"]<=50000000 and x["name"].lower().endswith((".zip",".xlsx",".csv")):
-                      b=get(x["downloadUrl"],50000000);assert len(b)==x["size"]
+                      url=x.get("downloadUrl") or x.get("download_url") or ("https://figshare.com/ndownloader/files/"+str(x["id"]))
+                      b=get(url,50000000);assert len(b)==x["size"]
                       md=x.get("computed_md5") or x.get("supplied_md5")
                       if md:assert hashlib.md5(b).hexdigest()==md
                       (o/("euro_"+str(x["id"])+"_"+Path(x["name"]).name)).write_bytes(b)
@@ -70,7 +71,8 @@ jobs:
                   f.append(item)
               return {"status":"CATALOGUE","doi":a["doi"],"title":a["title"],"license":a.get("license"),"files":f}
           def dryad(doi):
-              a=json.loads(get("https://datadryad.org/api/v2/datasets/doi:"+doi,2000000))
+              from urllib.parse import quote
+              a=json.loads(get("https://datadryad.org/api/v2/datasets/"+quote("doi:"+doi,safe=""),2000000))
               (o/("dryad_"+doi.split(".")[-1]+".json")).write_text(json.dumps(a,indent=2))
               return {"status":"CATALOGUE","doi":doi,"title":a.get("title"),"links":a.get("_links"),"version":a.get("versionNumber")}
           def jung():
