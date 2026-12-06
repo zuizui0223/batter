@@ -298,5 +298,5 @@ w=ww[ok]/ww[ok].sum()
 result["forest"]["WL_K2_equal_region_block_mean_upper_interval"]=[float(w@s.loc[ok,"full_pool_upper_fraction_lower"]),float(w@s.loc[ok,"full_pool_upper_fraction_upper"])]
 result["forest"]["WL_K2_equal_region_block_mean_interval_width"]=float(w@(s.loc[ok,"full_pool_upper_fraction_upper"]-s.loc[ok,"full_pool_upper_fraction_lower"]))
 savej(OUT/"result.json",result)
-print("B58V_RESULT",json.dumps({k:v for k,v in result.items() if k not in ["source_receipts","audit"]},allow_nan=False),flush=True)
+print("B58V_RESULT",json.dumps({k:v for k,v in result.items() if k not in ["source_receipts","audit"]},allow_nan=False,default=lambda x:x.item() if isinstance(x,np.generic) else str(x)),flush=True)
 print("B58V_AUDIT",json.dumps(AUDIT),flush=True)
