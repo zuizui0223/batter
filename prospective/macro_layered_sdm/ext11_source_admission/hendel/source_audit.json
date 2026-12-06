@@ -1,0 +1,46 @@
+{
+  "stage": "B59-EXT11",
+  "source_id": "HENDEL_BLACK_FOREST_2020",
+  "doi": "10.5061/dryad.xksn02vr1",
+  "article_url": "https://doi.org/10.1111/1365-2664.14822",
+  "source_sha256": "b550d9b2ed1448191dfee85caaa5f27321c6a78c65c8925816a340695513b5a3",
+  "raw_rows": 65,
+  "raw_columns": 23,
+  "unique_sites": 65,
+  "published_analysis_sites": 64,
+  "published_roster_resolved": false,
+  "null_numeric_cells": 0,
+  "response_long_rows": 260,
+  "independent_observation_unit": "one archived plot aggregate; four response rows are not independent sites",
+  "bat_activity_units": "mean number of active 1-minute intervals per night; not captures or individual counts",
+  "campaign_start_gap_days": {
+    "min": 11,
+    "median": 74.0,
+    "max": 115
+  },
+  "ground_beetle_equal_start_dates": 0,
+  "simultaneous_bat_moth_nights": false,
+  "understory_regression_imputation_disclosed_in_paper": 12,
+  "understory_imputed_row_identifiers_available": false,
+  "paired_vertical_bat_events": 0,
+  "admission": "SOURCE_VERIFIED_PLOT_RESOURCE_ARCHIVE_ONLY",
+  "strict_vertical_validation": "STOP_NO_PAIRED_BAT_HEIGHTS",
+  "model_fitting": "NONE",
+  "checks": {
+    "official_source_digest_expected": true,
+    "source_shape_and_key_unique": true,
+    "raw_csv_numeric_readback": true,
+    "long_response_pivot_exact": true,
+    "no_unknown_roster_row_dropped": true,
+    "no_unknown_imputation_status_filled": true,
+    "no_missing_effort_or_coordinates_imputed": true
+  },
+  "open_issues": [
+    "65 archived unique plot rows versus 64 published analysis plots; exclusion membership unresolved",
+    "12 plot understory values are regression estimates per paper; individual row flags absent",
+    "Bat activity averages nights 1 and 3, moth collection occurs night 2; adjacent-night resource association only",
+    "Ground beetle trap counts/richness are averaged across available traps; nominal three traps and ~36 days are not row-level observed effort",
+    "No within-plot paired bat height, complete original per-night table, coordinates, or actual uptime",
+    "Do not sum guild and species active-minute averages as independent community activity minutes"
+  ]
+}

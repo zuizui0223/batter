@@ -1,0 +1,272 @@
+{
+  "stage": "B59-EXT11",
+  "status": "SOURCE_ACCESS_STOPS_RESOLVED_PARTIAL_OBSERVATIONS_ADMITTED_NO_NEW_SPECIES_HEIGHT_CALIBRATION",
+  "source_verification": {
+    "checked_date_jst": "2026-12-06",
+    "verified_files": [
+      {
+        "dataset": "hendel",
+        "filename": "Hendel_etal_2024_Data_DRYAD.xlsx",
+        "bytes": 15919,
+        "sha256": "b550d9b2ed1448191dfee85caaa5f27321c6a78c65c8925816a340695513b5a3",
+        "official_file_url": "https://datadryad.org/api/v2/files/3563140",
+        "official_version_url": "https://datadryad.org/api/v2/versions/323544",
+        "license": "CC0-1.0",
+        "match": true
+      },
+      {
+        "dataset": "norway",
+        "filename": "cleaed_manual.output_27.11.2023.csv",
+        "bytes": 7721195,
+        "sha256": "5b38a948d10488702c99bae21dd65fb511100b3b2025822c2a838e18f9313a71",
+        "official_file_url": "https://datadryad.org/api/v2/files/2740496",
+        "official_version_url": "https://datadryad.org/api/v2/versions/266552",
+        "license": "CC0-1.0",
+        "match": true
+      },
+      {
+        "dataset": "norway",
+        "filename": "Marker_night_inventory_0704.2022_edit_(2).csv",
+        "bytes": 20136,
+        "sha256": "dedcd14bffc2c29696b58b085ffd8de49fb7526eb24478eae13a5a73ed3a9561",
+        "official_file_url": "https://datadryad.org/api/v2/files/2740491",
+        "official_version_url": "https://datadryad.org/api/v2/versions/266552",
+        "license": "CC0-1.0",
+        "match": true
+      },
+      {
+        "dataset": "norway",
+        "filename": "raw_insect_data_tidied_27112023.csv",
+        "bytes": 496694,
+        "sha256": "f0dc944fccc73779dd5441510fa0a3d871baecaa87adc2aa14788ee13df3fcfb",
+        "official_file_url": "https://datadryad.org/api/v2/files/2740495",
+        "official_version_url": "https://datadryad.org/api/v2/versions/266552",
+        "license": "CC0-1.0",
+        "match": true
+      },
+      {
+        "dataset": "norway",
+        "filename": "README.md",
+        "bytes": 11248,
+        "sha256": "ff378f60cdeaf8e2246bd3b219f8095459237b5045cc32988e5dfe3911b08109",
+        "official_file_url": "https://datadryad.org/api/v2/files/2740519",
+        "official_version_url": "https://datadryad.org/api/v2/versions/266552",
+        "license": "CC0-1.0",
+        "match": true
+      },
+      {
+        "dataset": "norway",
+        "filename": "Turbines_(3).kml",
+        "bytes": 8953,
+        "sha256": "7704b87af5d0d4945a01e23573cce0655ff1edd14948237561531ffeeca4824d",
+        "official_file_url": "https://datadryad.org/api/v2/files/2740492",
+        "official_version_url": "https://datadryad.org/api/v2/versions/266552",
+        "license": "CC0-1.0",
+        "match": true
+      }
+    ]
+  },
+  "hendel": {
+    "stage": "B59-EXT11",
+    "source_id": "HENDEL_BLACK_FOREST_2020",
+    "doi": "10.5061/dryad.xksn02vr1",
+    "article_url": "https://doi.org/10.1111/1365-2664.14822",
+    "source_sha256": "b550d9b2ed1448191dfee85caaa5f27321c6a78c65c8925816a340695513b5a3",
+    "raw_rows": 65,
+    "raw_columns": 23,
+    "unique_sites": 65,
+    "published_analysis_sites": 64,
+    "published_roster_resolved": false,
+    "null_numeric_cells": 0,
+    "response_long_rows": 260,
+    "independent_observation_unit": "one archived plot aggregate; four response rows are not independent sites",
+    "bat_activity_units": "mean number of active 1-minute intervals per night; not captures or individual counts",
+    "campaign_start_gap_days": {
+      "min": 11,
+      "median": 74.0,
+      "max": 115
+    },
+    "ground_beetle_equal_start_dates": 0,
+    "simultaneous_bat_moth_nights": false,
+    "understory_regression_imputation_disclosed_in_paper": 12,
+    "understory_imputed_row_identifiers_available": false,
+    "paired_vertical_bat_events": 0,
+    "admission": "SOURCE_VERIFIED_PLOT_RESOURCE_ARCHIVE_ONLY",
+    "strict_vertical_validation": "STOP_NO_PAIRED_BAT_HEIGHTS",
+    "model_fitting": "NONE",
+    "checks": {
+      "official_source_digest_expected": true,
+      "source_shape_and_key_unique": true,
+      "raw_csv_numeric_readback": true,
+      "long_response_pivot_exact": true,
+      "no_unknown_roster_row_dropped": true,
+      "no_unknown_imputation_status_filled": true,
+      "no_missing_effort_or_coordinates_imputed": true
+    },
+    "open_issues": [
+      "65 archived unique plot rows versus 64 published analysis plots; exclusion membership unresolved",
+      "12 plot understory values are regression estimates per paper; individual row flags absent",
+      "Bat activity averages nights 1 and 3, moth collection occurs night 2; adjacent-night resource association only",
+      "Ground beetle trap counts/richness are averaged across available traps; nominal three traps and ~36 days are not row-level observed effort",
+      "No within-plot paired bat height, complete original per-night table, coordinates, or actual uptime",
+      "Do not sum guild and species active-minute averages as independent community activity minutes"
+    ]
+  },
+  "norway": {
+    "source": "10.5061/dryad.x0k6djhrp",
+    "author_code_commit": "3239b70c7034d42f2a161cee2a73e0e65904b1e4",
+    "status": "RAW_SOURCE_RECOVERED_PARTIAL_COUNTS_NORMALIZED_NO_MODEL_FIT",
+    "rows": {
+      "raw_bat": 27516,
+      "unique_canonical_clip_keys": 26742,
+      "active_site_nights": 951,
+      "camera_images": 11420,
+      "camera_hours": 2045
+    },
+    "label_column_audit": {
+      "manual": {
+        "both_filled": 438,
+        "conflicts": 0,
+        "second_only": 0,
+        "both_missing": 8162
+      },
+      "automatic": {
+        "both_filled": 1087,
+        "conflicts": 0,
+        "second_only": 0,
+        "both_missing": 0
+      }
+    },
+    "duplicates": {
+      "canonical_duplicate_keys": 774,
+      "extra_export_rows": 774,
+      "identical_fields_collapsed": 703,
+      "ambiguous_duplicate_keys_excluded_from_full_counts": 71,
+      "manual_conflict_keys": 71,
+      "metadata_conflict_keys": 1,
+      "affected_sites": {
+        "C08": 261,
+        "C09": 513
+      }
+    },
+    "classification_pending": {
+      "manual_bat_label_auto_noise_raw_rows": 45,
+      "manual_bat_label_auto_noise_clip_keys": 45,
+      "manual_noise_auto_nonnoise_raw_rows": 45,
+      "all_ambiguous_clip_keys": 109,
+      "mixed_noise_token_keys": 0,
+      "nonnoise_auto_missing_manual_rows": 1,
+      "policy": "AutoNoise/manualbat contradictions pending, not auto-priority or manual-priority. Ambiguous clip counts stayNA; aggregate safe-subset counts explicitly partial. ManualNoise/automaticbat is retained as an explicit manual rejection."
+    },
+    "count_semantics": "Count of normalized manually annotated acoustic label tokens, not individuals, abundance, occupancy or exact published pass totals; ambiguous clips excluded and affected sessions flagged partial.",
+    "accepted_unique_clips": 18639,
+    "accepted_label_tokens": 18822,
+    "active_nights": {
+      "ground": 811,
+      "tower": 140,
+      "nightly_counts_without_ambiguity": 929,
+      "nights_without_archived_clips": 78,
+      "clip_nights_absent_from_active_inventory": [
+        {
+          "site": "C02",
+          "night": "2020-08-30"
+        },
+        {
+          "site": "C04",
+          "night": "2020-09-24"
+        },
+        {
+          "site": "C09",
+          "night": "2020-09-20"
+        }
+      ]
+    },
+    "tower": {
+      "paired_nights": 70,
+      "tower_sites": 2,
+      "physical_towers": 1,
+      "independent_campaigns": 1,
+      "fully_resolved_count_pairs": 69,
+      "partial_count_pair_nights": [
+        "2020-08-03"
+      ],
+      "start": "2020-07-16",
+      "end": "2020-09-23",
+      "accepted_label_tokens_by_height_safe_subset": {
+        "MetA": 197,
+        "MetB": 35
+      },
+      "actual_uptime_known": false,
+      "within_forest_understory_canopy_pair": false,
+      "height_metadata": "MetA=45 m, MetB=95 m in author methods/code; figure caption says90 m for upper microphone. Orientations north/east. Both above canopy/rotor-zone monitoring; cannot calibrate within-canopy use.",
+      "paired_height_effort_scope": "Both sites explicitly active on all70pairednights; exact recording minutes and detection kernels absent; no insects at tower."
+    },
+    "camera": {
+      "sites": [
+        "C08",
+        "C11",
+        "P08",
+        "P11"
+      ],
+      "valid_images": 10644,
+      "invalid_images_preserved_as_missing": 776,
+      "observed_insect_count": 4563,
+      "hours_without_any_valid_image": 67,
+      "hours_without_active_bat_night": 0,
+      "hours_with_archived_clip": 876,
+      "hours_with_ambiguous_clips": 0,
+      "event_join_ready_hours": 845,
+      "rate_ready_hours": 0,
+      "date_format": "MM.DD.YYYY established from unambiguous raw dates; README DD.MM.YYYY mismatch retained",
+      "missingness_policy": "Invalid images remain missing; no absent bat-hour count imputed; active-night inventory does not establish every-hour monitoring effort."
+    },
+    "corrections": "Literal parsing avoids regex .B treating BABA as a feeding suffix. Two documented author manual-review corrections applied; identity remains author code, not asserted taxonomic species.",
+    "checks": {
+      "all_source_sha256": true,
+      "column_conflicts_zero": true,
+      "night_date12_replayed": true,
+      "hour_fields_replayed": true,
+      "camera_presabs_replayed": true,
+      "unique_image_keys": true,
+      "unlisted_clip_nights_preserved_and_flagged": true,
+      "tower_pair_keys_complete": true,
+      "tokens_sum_to_guild_counts": true
+    },
+    "limits": [
+      "Source author filtering/model pipeline not reproduced; no confirmatory scoring.",
+      "Classification and export conflicts remain unresolved and are excluded from complete-session readiness, not counted as zero.",
+      "Weather restricted in source; not reconstructed.",
+      "DURATION is clip length, never monitoring effort.",
+      "No bat-height or ecological detection calibration; only one wind-park campaign."
+    ]
+  },
+  "release_verification": {
+    "stage": "B59-EXT11",
+    "status": "PASS",
+    "manifest_files_verified": 22,
+    "original_source_files_rehashed": 6,
+    "hendel_unique_plots": 65,
+    "hendel_response_rows_not_independent_sites": 260,
+    "norway_unique_clip_keys": 26742,
+    "norway_ambiguous_clip_keys": 109,
+    "norway_active_site_nights": 951,
+    "norway_count_ready_site_nights": 929,
+    "tower_paired_active_nights": 70,
+    "tower_pairs_without_count_conflict": 69,
+    "camera_hours": 2045,
+    "camera_hours_with_verified_event_join": 845,
+    "actual_uptime_rate_ready_hours": 0,
+    "ecological_model_fit": false,
+    "independent_forest_species_height_calibration_admitted": false,
+    "checks": [
+      "release checksums",
+      "independent CSV and gzip readback",
+      "source values to long table",
+      "unique clip and event keys",
+      "uncertain labels preserved as missing",
+      "tower long-wide closure",
+      "image counts and valid effort closure",
+      "absent bat-hours never converted to zero"
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "stage": "B59-EXT11",
+  "date_jst": "2026-12-06",
+  "scope": "Bounded source admission and duplicate prevention; not an exhaustive literature census and not a preregistered ecological outcome test.",
+  "parent_external_commit": "924d08eff8d6949a37cdd71ff37ba77005d54546",
+  "macro_branch_read_commit": "21f0f15edb2006560996f4bc83e01f3ac9603180",
+  "policy": {
+    "source_samples_and_published_results_already_seen": true,
+    "ecological_models_fit": false,
+    "prior_negative_decisions_replaced": false,
+    "failed_downloads_retried_unchanged": false,
+    "new_biological_validation_requires": [
+      "campaign overlap checked against prior sources",
+      "taxon or literal label recorded without invented taxonomic resolution",
+      "matching place and sampling period for the compared strata",
+      "height and effort provenance distinct from actual bat use or detectability",
+      "observed zeros distinguished from absent or invalid records",
+      "independent forest or study replication distinguished from repeated nights and nearby recorders"
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "HENDEL_BLACK_FOREST_2020",
+      "data_doi": "10.5061/dryad.xksn02vr1",
+      "article_doi": "10.1111/1365-2664.14822",
+      "source_url": "https://datadryad.org/dataset/doi:10.5061/dryad.xksn02vr1",
+      "status": "NEW_RAW_ADMISSION_TO_B59_PLOT_RESOURCE_ARCHIVE",
+      "prior_stop": "B59L and B59QRS catalogues recovered but original downloads returned401",
+      "admitted_unit": "65 archived plot aggregates; mean nightly activity for three guilds and P. pipistrellus",
+      "strict_paired_species_height_validation": false,
+      "reasons": ["one bat recording height per plot", "64 published versus65 archived plot roster unresolved", "12 imputed understory plot values cannot be identified by row", "bat and moth observations use different nights within a campaign", "no row-specific uptime or coordinates"],
+      "source_integrity": "Official Dryad file3563140 sha256 matches recovered XLSX",
+      "role": "resource and structural-context archive; no current fitted model"
+    },
+    {
+      "source_id": "MCKAY_MARKER_WINDPARK_2020",
+      "data_doi": "10.5061/dryad.x0k6djhrp",
+      "article_doi": "10.1002/wlb3.01168",
+      "source_url": "https://datadryad.org/dataset/doi:10.5061/dryad.x0k6djhrp",
+      "status": "NEW_RAW_ADMISSION_TO_B59_GROUND_RESOURCE_AND_TOWER_ACTIVITY_ARCHIVE",
+      "prior_stop": "B59QRS catalogues and author Rmd code recovered; original downloads returned401",
+      "admitted_unit": "explicit active site-nights, normalized recorded label tokens, matched camera-hours, paired tower nights",
+      "strict_paired_species_height_validation": false,
+      "reasons": ["one windpark campaign and one tower", "tower layers45m and95m above canopy, not forest understory/canopy", "tower microphone directions north/east differ", "upper height caption90m differs from methods95m", "actual recording durations and detection kernels unavailable", "ground duplicate/classification conflicts retained", "no tower insect samples"],
+      "source_integrity": "All five files match official Dryad version266552 sha256 values",
+      "role": "conditional observed guild/activity support; no calibrated height allocation"
+    },
+    {
+      "source_id": "YOH_BDFFP_2013_2014",
+      "data_doi": "10.5061/dryad.0vt4b8h2d",
+      "status": "EXACT_ARCHIVE_DUPLICATE_PREVIOUSLY_ANALYSED",
+      "sha256": "77caabe49c8cd761b1bece56eae4c23ea292b287f38a19d9c015990e43685ad6",
+      "prior_receipt": "prospective/gedi_trait_macro_sdm/YOH_STRATUM_EDGE_AND_GOMES_TRANSFER_RECEIPT_V1.json",
+      "prior_receipt_blob": "e6b1ea8f290e63e87502a44f7e1a479f529fdf09",
+      "role": "existing paired acoustic observation; no added independent observations"
+    },
+    {
+      "source_id": "ERASMY_BIALOWIEZA_2015",
+      "data_doi": "10.5061/dryad.cjsxksn6m",
+      "status": "EXACT_ARCHIVE_DUPLICATE_PREVIOUSLY_ANALYSED",
+      "sha256": "25fc6d17a14af570a4c2ac908a945e98d0206e900fb5520aa2f7b02998c8b05e",
+      "prior_receipt": "prospective/macro_layered_sdm/STAGE_B28_FULL_ERASMY_DECISION.md",
+      "prior_receipt_blob": "9bd04245bb65825d0888dc73c6d0d55a3fb91d1a",
+      "role": "existing18-column acoustic-label source; not merely three published focal labels; no repeated model fitting"
+    },
+    {
+      "source_id": "GOMES_NOURAGUES_2018",
+      "data_doi": "10.5281/zenodo.4265167",
+      "article_doi": "10.7717/peerj.10591",
+      "status": "PREVIOUSLY_ANALYSED_SOURCE_NOT_REACQUIRED",
+      "prior_receipt": "prospective/gedi_trait_macro_sdm/GOMES_YOH_SENSORY_FD_EXTERNAL_RECEIPT_V1.json",
+      "prior_receipt_blob": "f7d2dcd78c667e29aed4a276dd7070343ecfbbfe",
+      "role": "existing two-tower one-forest external observations; no new forest counted"
+    },
+    {
+      "source_id": "SUPI_SALTO_MORATO_2013_2014",
+      "data_doi": "10.5061/dryad.m905qfvg5",
+      "article_doi": "10.1002/oik.11609",
+      "status": "PREVIOUSLY_ANALYSED_FRUIT_NETWORK_SHARED_CAPTURE_CAMPAIGN",
+      "prior_receipt": "https://github.com/zuizui0223/batter/blob/45929440062055f3f41727290a21bd9ba683a11a/prospective/hidden_vertical_fd/SUPI_V10A_TROPHIC_ALLOCATION_DECISION_20261127.md",
+      "role": "new source version would matter only if it adds sample/date/site keys; matrices not rerun"
+    },
+    {
+      "source_id": "POUNSIN_MALAYSIA_2018",
+      "article_doi": "10.21315/tlsr2018.29.1.4",
+      "status": "PREVIOUSLY_ANALYSED_B19_PARTIAL_HEIGHT_BOUNDS",
+      "role": "existing mixed-method strata occurrence and total counts; not new exact layer counts"
+    },
+    {
+      "source_id": "INGLE_MAKILING_1993",
+      "source_url": "https://www.philippinemammalproject.com/uploads/1/3/6/3/136372704/ingle__1993_.vertical_stratification_of_bats_in_a_philippine_rainforest.pdf",
+      "status": "EXISTING_MAKILING_SOURCE_DESIGN_CONFOUNDED",
+      "role": "ground/subcanopy sampling differs in gap placement and period; no new standardized matched-stratum validation"
+    },
+    {
+      "source_id": "TANSHI_NIGERIA_2011",
+      "article_doi": "10.11609/jott.5294.11.14.14788-14801",
+      "source_url": "https://threatenedtaxa.org/index.php/JoTT/article/download/5294/6548?inline=1",
+      "status": "NEW_CANDIDATE_STOP_POOLED_HEIGHT_RESPONSE",
+      "overlap_audit": "No matching Nigeria/Tanshi/Okomu source in exact B24 field_inventory blob e5a8e8e7ca22604c4d9805e2ab46a0655d397d3d or inspected B18/B19/B46 receipts; not an exhaustive all-branch history claim",
+      "reasons": ["species-by-site table pools ground and canopy counts", "A1/A2 etc. are different sites, not stratum identifiers", "canopy net heights not given numerically"],
+      "role": "public checklist and effort information only; cannot reconstruct species-specific layer response"
+    },
+    {
+      "source_id": "RAINHO_KENYA_2023",
+      "article_doi": "10.3390/biology12081116",
+      "source_url": "https://www.mdpi.com/2079-7737/12/8/1116",
+      "status": "NEW_CANDIDATE_STOP_PUBLIC_REPEATED_RAW_TABLE_NOT_FOUND",
+      "reasons": ["data availability requires request to corresponding authors", "published supplements describe captured bats and fitted models rather than repeated night-height acoustic records", "ground survey not co-located matched sampling with20/35m mast detectors"],
+      "role": "documented later source opportunity; no author contact sent"
+    },
+    {
+      "source_id": "ADAMS_AUSTRALIA_2009",
+      "article_doi": "10.1016/j.foreco.2009.08.002",
+      "status": "PREVIOUS_GUILD_LEVEL_SCREEN_NO_NEW_SPECIES_HEIGHT_FILE",
+      "role": "B19 reported Adams as guild-level only; no new original species-level paired table recovered in bounded search"
+    }
+  ]
+}
