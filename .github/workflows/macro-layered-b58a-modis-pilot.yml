@@ -1,0 +1,60 @@
+name: B58A MODIS area integration pilot
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58a-modis-pilot.yml', 'prospective/macro_layered_sdm/stage_b58a_modis_area_pilot.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 pyproj==3.7.1 scipy==1.15.3 requests==2.32.5 earthaccess==1.0.0 pyhdf
+      - name: Recover pinned receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15965495377/zip > recovered/audit.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15964809694/zip > recovered/modis.zip
+      - name: Obtain exact sample files again
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+        run: |
+          python - <<'PY'
+          import hashlib,io,json,os,zipfile
+          from pathlib import Path
+          import earthaccess
+          p=Path("recovered"); b=(p/"modis.zip").read_bytes()
+          assert hashlib.sha256(b).hexdigest()=="428f9c4df4cf26f10d4630463c46d4bab3b7cb5c231bb362eb1bf23bc2478298"
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+              assert z.testzip() is None
+              read=lambda name:json.loads(z.read(next(n for n in z.namelist() if n.endswith(name))))
+              receipt=read("modis_source_receipt.json"); catalog=read("modis_catalog.json")
+          auth=earthaccess.login(strategy="environment",persist=False);assert auth.authenticated
+          session=earthaccess.get_requests_https_session()
+          for s in receipt["samples"]:
+              items=[x for x in catalog if x["granule"]==s["granule"] and x["title"]==s["filename"]]
+              assert len(items)==1
+              h=hashlib.sha256();size=0
+              with session.get(items[0]["url"],stream=True,timeout=(20,120)) as r:
+                  r.raise_for_status()
+                  with (p/s["filename"]).open("wb") as f:
+                      for c in r.iter_content(1024*1024):
+                          if c:
+                              size+=len(c);assert size<=s["bytes"];h.update(c);f.write(c)
+              assert size==s["bytes"] and h.hexdigest()==s["sha256"]
+          PY
+      - run: python prospective/macro_layered_sdm/stage_b58a_modis_area_pilot.py recovered b58a
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b58a-modis-area-pilot
+          path: b58a/
+          retention-days: 30
