@@ -1,0 +1,124 @@
+name: B59L resource-supply schema and second-study intake
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59l-supply-schema.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 requests==2.32.5
+      - name: Verify official source definitions and observation keys without effect scoring
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir b59l
+          gh api repos/zuizui0223/batter/actions/artifacts/15980816692/zip > b59k.zip
+          python - <<'PY'
+          import hashlib,json,zipfile,io,xml.etree.ElementTree as ET
+          from pathlib import Path
+          import pandas as pd,numpy as np
+          b=Path("b59k.zip").read_bytes()
+          assert hashlib.sha256(b).hexdigest()=="4d04eb71187a179ed959522d170fe59ec683027493ba3758553abbe4a382a3df"
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+              assert z.testzip() is None
+              def member(n):
+                  a=[x for x in z.namelist() if x.endswith(n)];assert len(a)==1;return z.read(a[0])
+              raw=member("usgs_Bat_Activity_Insect_Abundance_Data.csv")
+              xml=member("usgs_Bat_Activity_Insect_Abundance_Metadata.xml")
+              assert hashlib.md5(raw).hexdigest()=="5772384f5da4f8244acd5b28f0d43881"
+              assert hashlib.md5(xml).hexdigest()=="aa59d61fb1bb43eeb6976b97d1bb83ec"
+          root=ET.fromstring(xml);defs={}
+          for a in root.findall(".//attr"):
+              key=a.findtext("attrlabl")
+              if key:
+                  defs[key]={"definition":a.findtext("attrdef"),"source":a.findtext("attrdefs"),"domains":[ET.tostring(v,encoding="unicode") for v in a.findall("attrdomv")]}
+          print("B59L_DEFINITIONS",json.dumps(defs,ensure_ascii=False),flush=True)
+          d=pd.read_csv(io.BytesIO(raw),dtype=str,keep_default_na=False)
+          date=pd.to_datetime(d.Date,format="%m/%d/%Y",errors="raise")
+          assert len(d)==1428 and d.BarcodeID.is_unique
+          x=d.assign(year=date.dt.year,day=date.dt.strftime("%Y-%m-%d"))
+          sp=list(d.columns[d.columns.get_loc("ANPA"):d.columns.get_loc("TotalCalls")])
+          numeric=[k for k in d if k not in ["BarcodeID","Date","YearMonth","LunarPhase","Bank","GeoReach","ClosestRapid","BatCollector","BugCollector"]]
+          ranges={}
+          for k in numeric:
+              v=pd.to_numeric(d[k],errors="coerce");ranges[k]={"finite":int(np.isfinite(v).sum()),"minimum":float(v.min()) if v.notna().any() else None,"maximum":float(v.max()) if v.notna().any() else None,"positive":int((v>0).sum()),"sum":float(v.sum()) if k in sp else None}
+          q={"n":len(d),"dates":date.nunique(),"sites":d.Site.nunique(),"coordinate_pairs":len(d[["Latitude","Longitude"]].drop_duplicates()),"site_coordinate_max":int(d.groupby("Site").apply(lambda x:len(x[["Latitude","Longitude"]].drop_duplicates()),include_groups=False).max()),"site_date_rows":len(d[["Site","Date"]].drop_duplicates()),"by_year":x.groupby("year").size().to_dict(),"reach":d.GeoReach.value_counts().to_dict(),"year_reach":x.groupby(["year","GeoReach"]).size().unstack(fill_value=0).to_dict(),"lunar":d.LunarPhase.value_counts().to_dict(),"bank":d.Bank.value_counts().to_dict(),"collectors":{k:d[k].nunique() for k in ["BatCollector","BugCollector"]},"numeric":ranges,"species_codes":sp}
+          Path("b59l/schema.json").write_text(json.dumps({"definitions":defs,"support":q},indent=2,ensure_ascii=False,default=str))
+          print("B59L_SUPPORT",json.dumps(q),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b59l-resource-supply-schema
+          path: b59l/
+          retention-days: 30
+          if-no-files-found: error
+  independent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pandas==2.2.3 openpyxl==3.1.5
+      - name: Retrieve independently measured forest insect prey and bat activity
+        run: |
+          mkdir b59l_external
+          python - <<'PY'
+          import requests,hashlib,json,io,zipfile
+          from pathlib import Path
+          from urllib.parse import quote
+          import openpyxl,pandas as pd
+          o=Path("b59l_external");res={}
+          def get(u,cap=6000000):
+              with requests.get(u,timeout=(10,25),stream=True) as r:
+                  r.raise_for_status();b=bytearray()
+                  for c in r.iter_content(65536):
+                      b.extend(c)
+                      if len(b)>cap:raise ValueError("byte cap")
+                  return bytes(b)
+          def dryad(doi,tag):
+              a=json.loads(get("https://datadryad.org/api/v2/datasets/"+quote("doi:"+doi,safe=""),2000000))
+              v=a["_links"]["stash:version"]["href"];u="https://datadryad.org"+v+"/files"
+              f=json.loads(get(u,2000000))["_embedded"]["stash:files"]
+              out={"doi":doi,"files":[{"name":x["path"],"size":x["size"],"links":x["_links"]} for x in f],"retrieved":[]}
+              for x in f:
+                  n=Path(x["path"]).name
+                  if x["size"]>4000000 or not n.lower().endswith((".csv",".xlsx",".txt",".md",".r",".zip")):continue
+                  try:
+                      p=x["_links"]["stash:download"]["href"];b=get(p if p.startswith("http") else "https://datadryad.org"+p)
+                      assert len(b)==x["size"]
+                      (o/(tag+"_"+n)).write_bytes(b)
+                      out["retrieved"].append({"name":n,"sha256":hashlib.sha256(b).hexdigest(),"bytes":len(b)})
+                  except Exception as e:out["retrieved"].append({"name":n,"stop":type(e).__name__+": "+str(e)[:160]})
+              return out
+          def zen():
+              a=json.loads(get("https://zenodo.org/api/records/14821225",2000000))
+              out={"title":a.get("metadata",{}).get("title"),"files":[{"key":v["key"],"size":v["size"],"links":v["links"]} for v in a.get("files",[])],"retrieved":[]}
+              for f in a.get("files",[]):
+                  n=f["key"]
+                  if f["size"]>4000000 or not n.lower().endswith((".csv",".xlsx",".txt",".zip")):continue
+                  b=get(f["links"]["self"]);assert len(b)==f["size"]
+                  alg,pin=f["checksum"].split(":",1);assert hashlib.new(alg,b).hexdigest()==pin
+                  (o/("Amazon_"+Path(n).name)).write_bytes(b);out["retrieved"].append({"name":n,"sha256":hashlib.sha256(b).hexdigest()})
+              return out
+          for tag,fn in [("German_forest",lambda:dryad("10.5061/dryad.xksn02vr1","forest")),("UV_experiment",lambda:dryad("10.7291/D1HM40","UV")),("Amazon_catalogue",zen)]:
+              try:res[tag]=fn()
+              except Exception as e:res[tag]={"status":"SOURCE_STOP","reason":type(e).__name__+": "+str(e)[:220]}
+              (o/"receipt.json").write_text(json.dumps(res,indent=2))
+              print("B59L_EXTERNAL",tag,json.dumps(res[tag])[:12000],flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b59l-external-source-audit
+          path: b59l_external/
+          retention-days: 30
+          if-no-files-found: error
