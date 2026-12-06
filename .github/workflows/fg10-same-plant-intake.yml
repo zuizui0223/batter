@@ -1,0 +1,34 @@
+name: FG10 same plant fruit strata source intake
+on:
+  push:
+    branches: [analysis/fruit-guild-macro-20261206]
+    paths:
+      - '.github/workflows/fg10-same-plant-intake.yml'
+      - 'prospective/macro_layered_sdm/fg10_same_plant_intake.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p recovered fg10
+          gh api repos/zuizui0223/batter/actions/artifacts/15991525477/zip > recovered/fg9_audit.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15991205792/zip > recovered/fg8.zip
+          python prospective/macro_layered_sdm/fg10_same_plant_intake.py recovered fg10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fg10-same-plant-intake
+          path: fg10/
+          retention-days: 30
+          if-no-files-found: warn
