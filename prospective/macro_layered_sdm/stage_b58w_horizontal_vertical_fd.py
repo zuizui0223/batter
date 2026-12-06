@@ -42,7 +42,8 @@ with np.load(io.BytesIO(R["all_bat_range_cache.npz"]),allow_pickle=False) as r:
 req(len(names)==1141 and M0.sum()==335117 and M0.any(0).sum()==15206,"range counts")
 G=csv(V["global_native_parent_atlas.csv.gz"],compression="gzip").set_index("parent_id")
 D=csv(V["forest_foliage_profiles.csv.gz"],compression="gzip").sort_values("parent_id").reset_index(drop=True)
-S=csv(V["forest_two_band_scenarios.csv.gz"],compression="gzip")
+S=csv(V["forest_two_band_scenarios.csv.gz"],compression="gzip",keep_default_na=False,na_values=[""])
+req(set(S.scenario)=={"WL","weak_WL","reverse_WL","AR","null"},"literal scenario labels")
 req(len(D)==3774 and D.parent_id.is_unique and len(S)==56610 and not S.duplicated(["parent_id","scenario","K"]).any(),"atlas identity")
 fp=D.parent_id.to_numpy(int);req(np.array_equal(fp,D.row*360+D.col),"native parent keys")
 req(set(fp)<=set(G.index),"all forest cells")
@@ -89,7 +90,7 @@ for sn,(ax,beta) in scenarios.items():
     ans={"nominal_B":B,"nominal_fraction":frac,"m":np.where(n>0,m,np.nan),"C":C,"qU":qU,"qL":qL,"vertical_parts":vc,"K":{}}
     prev=None
     for K in [1.,2.,4.]:
-        p=S[(S.scenario==sn)&(S.K==K)].sort_values("parent_id");req(np.array_equal(fp,p.parent_id),"saved scenario rows")
+        p=S[(S.scenario==sn)&(S.K==K)].sort_values("parent_id");req(np.array_equal(fp,p.parent_id),"saved scenario rows "+sn+" K="+str(K)+" n="+str(len(p)))
         close(sn+str(K)+" known upper",up,p.known_nominal_upper_mass);close(sn+str(K)+" known lower",down,p.known_nominal_lower_mass)
         close(sn+str(K)+" total",Q,p.known_wing_FD_total)
         close(sn+str(K)+" upper FD",qU,p.known_wing_FD_upper);close(sn+str(K)+" lower FD",qL,p.known_wing_FD_lower)
