@@ -1,0 +1,163 @@
+name: EXT7 immutable aggregation audit and readout
+on:
+  push:
+    branches: [prospective/dual-role-foliage-external-20261206]
+    paths: ['.github/workflows/b59-ext7-aggregate-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip -q install numpy==2.2.6 pandas==2.2.3 pyproj==3.7.1
+      - name: Recover exact six regional artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p recovered audit
+          gh api repos/zuizui0223/batter/actions/artifacts/15979868489/zip > recovered/Europe.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15980351889/zip > recovered/North_America.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15980436423/zip > recovered/East_Asia.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15979603401/zip > recovered/South_America.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15979933186/zip > recovered/Africa.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15979424282/zip > recovered/Australasia.zip
+      - name: Check selection identity and replay measurements
+        run: |
+          python - <<'PY'
+          import sys,json,hashlib,zipfile,io,statistics,math
+          from pathlib import Path
+          import numpy as np
+          sys.path.insert(0,"prospective/macro_layered_sdm")
+          import stage_b59_ext7_shot_aggregation as original
+          regions=original.REGIONS
+          pins=dict(zip(regions,[
+            "a5dbed817764ad2e20a59f70cfef6d8b7eac673f3cdfeb2a22e15b0f4c55afa4",
+            "c6b2a7bdcca25578f11d7b70ce545948e93c351f28ffeb89545009d8f41c84cc",
+            "9ae2f034e3fffd4e53d348f2e0ad620108b9795904578120a6adfb10f725561b",
+            "94e58981377fc8e8cd041025948b22c4dcb75994dd5fa16824d95324946fe7cd",
+            "420701257ec1045105d261cc9820ecaf307e69899ec95be030b6085a68cf4fb8",
+            "8038fbec38d57e85f7438ac53a00becb20809537870b29b58ec4d40d06d7c73a"]))
+          H=lambda b:hashlib.sha256(b).hexdigest()
+          def check(ok,msg):
+              if not ok:raise ValueError(msg)
+          diff=[]
+          def compare(a,b,path=""):
+              if isinstance(a,dict):
+                  check(isinstance(b,dict) and a.keys()==b.keys(),path+" dict")
+                  for k in a:compare(a[k],b[k],path+"/"+k)
+              elif isinstance(a,list):
+                  check(isinstance(b,list) and len(a)==len(b),path+" list")
+                  for i,(x,y) in enumerate(zip(a,b)):compare(x,y,path+"/"+str(i))
+              elif isinstance(a,float):
+                  check(isinstance(b,(int,float)) and abs(a-b)<=1e-10,path+f" numeric discrepancy {a} {b}")
+                  if a!=b:diff.append({"path":path,"abs_error":abs(a-b)})
+              else:check(type(a)==type(b) and a==b,path+" identity")
+          summary={"regions":{},"cells":[],"audit":{"original_zip_sha256":pins,"plan_sha256":{},"float_tolerance":1e-10}}
+          reference=None
+          all_ids=set()
+          maxerr=0.
+          def independent(P,h,nb=5,threshold=.5):
+              def rel(p,z):
+                  edges=np.arange(17)*5.
+                  cumulative=np.r_[0.,np.cumsum(5*p)]
+                  m=np.diff(np.interp(np.linspace(0,z,nb+1),edges,cumulative))
+                  return m/m.sum()
+              def ent(p):
+                  p=p[p>0]
+                  return float(-np.sum(p*np.log(p))/np.log(nb))
+              def low(p):
+                  n=best=0
+                  for val in p:
+                      n=n+1 if val<threshold/nb else 0
+                      best=max(best,n)
+                  return best/nb
+              q=np.stack([rel(p,z) for p,z in zip(P,h)])
+              C=rel(P.mean(0),h.mean())
+              A=float(np.mean([ent(v) for v in q]))
+              B=ent(q.mean(0))
+              LA=float(np.mean([low(v) for v in q]))
+              LC=low(C)
+              return {"relative_A":A,"relative_B":B,"relative_C":ent(C),"relative_C_minus_A":ent(C)-A,"low_A":LA,"low_C":LC,"low_A_minus_C":LA-LC}
+          for region in regions:
+              raw=(Path("recovered")/(region+".zip")).read_bytes()
+              check(H(raw)==pins[region],region+" zip pin")
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  check(z.testzip() is None,"zip CRC")
+                  def member(name):
+                      names=[n for n in z.namelist() if n==name or n.endswith("/"+name)]
+                      check(len(names)==1,name)
+                      return z.read(names[0])
+                  planraw=member("selection.json")
+                  plan=json.loads(planraw);d=json.loads(member("result.json"))
+                  check(H(planraw)==d["selection_sha256"],region+" own selection hash")
+                  summary["audit"]["plan_sha256"][region]=H(planraw)
+                  if reference is None:reference=plan
+                  else:compare(reference,plan,region)
+                  check(d["region"]==region and d["status"]=="COMPLETE",region+" completion")
+                  chosen=[x for x in plan["selection"] if x["region"]==region]
+                  check(len(chosen)==len(d["cells"]),region+" roster size")
+                  rr=[]
+                  for v,ch in zip(d["cells"],chosen):
+                      check(v["selection"]==ch,region+" original cell selection")
+                      check(v["status"]=="MEASURED",region+" cell status")
+                      b=member(f"shots_t{ch['tercile']}.npz")
+                      check(H(b)==v["raw_sha256"],"shot hash")
+                      with np.load(io.BytesIO(b),allow_pickle=False) as a:
+                          P=a["profile"];h=a["height"];ids=a["shot_id"].tolist()
+                          check(P.shape==(v["accepted_shots"],16) and h.shape==(len(P),),"shape")
+                          check(len(ids)==len(set(ids)) and not all_ids.intersection(ids),"unique shot identity")
+                          all_ids.update(ids)
+                          check(len(np.unique(a["day"]))==v["dates"],"date support")
+                          replay=original.measurement(P,h)
+                          for k,n in replay.items():
+                              e=abs(n-v["primary"][k]);maxerr=max(maxerr,e)
+                              check(e<=1e-10,"primary replay "+k)
+                          direct=independent(P,h)
+                          for k,n in direct.items():
+                              e=abs(n-v["primary"][k]);maxerr=max(maxerr,e)
+                              check(e<=1e-10,"independent replay "+k)
+                      rec={"region":region,"tercile":ch["tercile"],"row":ch["row"],"col":ch["col"],"parent_id":ch["parent_id"],"dates":v["dates"],"primary":v["primary"],"equal_subcell_weight":v["equal_subcell_weight"],"sensitivity":v["sensitivity"],"cached_V2_descriptor":v["cached_V2_descriptor"],"subcell":{s:{k:t for k,t in w.items() if k!="rows"} for s,w in v["subcell"].items()}}
+                      rr.append(rec);summary["cells"].append(rec)
+                  summary["regions"][region]={"cells":len(rr),"returned":sum(v.get("returned_shots",0) for v in d["cells"]),"shots":sum(v["primary"]["n"] for v in rr),"relative_C_minus_A":statistics.mean(v["primary"]["relative_C_minus_A"] for v in rr),"low_A_minus_C":statistics.mean(v["primary"]["low_A_minus_C"] for v in rr)}
+          check(len(summary["cells"])==18 and len(all_ids)==144995,"original reported sample")
+          summary["audit"].update({"identity":"All categorical and integer plan fields exact; floating fields compared with absolute tolerance","float_difference_count":len(diff),"float_max_abs_difference":max((x["abs_error"] for x in diff),default=0.),"float_difference_paths":diff,"raw_replay_max_error":maxerr,"unique_shots":len(all_ids),"source_requeried":False})
+          def readout(rows):
+              if not rows:return {"n":0}
+              keys=["relative_A","relative_B","relative_C","relative_C_minus_A","relative_B_minus_A","relative_C_minus_B","low_A","low_B","low_C","low_A_minus_C","shot_relative_ge98_fraction","shot_zero_low_fraction","absolute_B_minus_A","absolute_C_minus_A_mass","above_RH98_A","above_RH98_C"]
+              ans={"n":len(rows),"shots":sum(v["n"] for v in rows)}
+              ans.update({k:statistics.mean(v[k] for v in rows) for k in keys})
+              ans["positive_entropy_cells"]=sum(v["relative_C_minus_A"]>1e-10 for v in rows)
+              ans["positive_low_cells"]=sum(v["low_A_minus_C"]>1e-10 for v in rows)
+              ans["aggregate_relative_ge98_cells"]=sum(v["relative_C"]>=.98 for v in rows)
+              ans["aggregate_zero_low_cells"]=sum(v["low_C"]==0 for v in rows)
+              return ans
+          cells=summary["cells"]
+          summary["overall"]=readout([v["primary"] for v in cells])
+          summary["overall"]["positive_entropy_regions"]=sum(v["relative_C_minus_A"]>1e-10 for v in summary["regions"].values())
+          summary["overall"]["positive_low_regions"]=sum(v["low_A_minus_C"]>1e-10 for v in summary["regions"].values())
+          summary["sensitivity"]={k:readout([v["sensitivity"][k] for v in cells if v["sensitivity"][k] is not None]) for k in ("min50","four_bins","density25","density75","height20")}
+          summary["sensitivity"]["equal_subcell_weight"]=readout([v["equal_subcell_weight"] for v in cells if v["equal_subcell_weight"] is not None])
+          summary["subcells"]={}
+          for side in ("1000","3000"):
+              a=[v["subcell"][side] for v in cells if v["subcell"][side]["eligible_subcells"]>0]
+              summary["subcells"][side]={"cells":len(a),"eligible_subcells":sum(v["eligible_subcells"] for v in a),"eligible_shots":sum(v["eligible_shots"] for v in a),"relative_C_minus_A":statistics.mean(v["mean_relative_C_minus_A"] for v in a),"low_A_minus_C":statistics.mean(v["mean_low_A_minus_C"] for v in a),"note":"Descriptive, support differs from full windows"}
+          summary["overall"]["cached_V2_relative_C"]=statistics.mean(v["cached_V2_descriptor"]["relative_C"] for v in cells)
+          summary["overall"]["cached_V2_low_C"]=statistics.mean(v["cached_V2_descriptor"]["low_C"] for v in cells)
+          Path("audit/summary.json").write_text(json.dumps(summary,indent=2,allow_nan=False)+"\n")
+          print("EXT7_AUDIT",json.dumps({k:v for k,v in summary["audit"].items() if k!="float_difference_paths"},allow_nan=False))
+          print("EXT7_SUMMARY",json.dumps({k:v for k,v in summary.items() if k not in ("audit","cells")},allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ext7-audited-summary
+          path: audit/summary.json
+          retention-days: 30
