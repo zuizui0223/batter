@@ -1,0 +1,69 @@
+name: B58B saved result readout
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58b-readout.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover completed score and frozen support, without refitting
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15968746556/zip > recovered/scores.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15969315051/zip > recovered/support.zip
+          python - <<'PY'
+          import hashlib,json,zipfile,math,csv,collections
+          from pathlib import Path
+          def unpack(f,pin):
+              b=Path(f).read_bytes();assert hashlib.sha256(b).hexdigest()==pin
+              z=zipfile.ZipFile(f);assert z.testzip() is None;return z
+          z=unpack("recovered/scores.zip","61ce44401aa62d79d5ebce4a90392c76f01ada0a07b5fb9396f730f15dd5ae65")
+          s=unpack("recovered/support.zip","6981b04e908f48593262c2e379a01ba07afde86df25c3368a9a523ee04b708ea")
+          def member(z,n):
+              q=[x for x in z.namelist() if x.endswith(n)];assert len(q)==1;return z.read(q[0])
+          raw=member(s,"support_plan.json")
+          a=json.loads(member(z,"result.json"));p=json.loads(raw)
+          assert hashlib.sha256(raw).hexdigest()==a["support_plan_sha256"]
+          r=a["arms"]["primary"]
+          def brief(x):
+              return {k:x.get(k) for k in ["status","mean_F","mean_raw_F","positive_regions","omit_region","bootstrap"]}
+          report={"source":"B58B stored result only; no refit","gates":a["gates"],"arms":{}}
+          for arm,x in a["arms"].items():
+              report["arms"][arm]={k:brief(x[k]) for k in ["h1","h2","h1_matched_h2"]}
+          for k in ["h1","h2"]:
+              reg={}
+              for g,v in r[k]["regions"].items():
+                  reg[g]={j:v.get(j) for j in ["status","F","F_raw","r2","n","bootstrap"]}
+                  reg[g]["other_structure_slopes"]={j:v.get("std",{}).get(j) for j in ["horizontal_entropy","between_js"]}
+              report[k+"_regional"]=reg
+              report[k+"_support"]={g:{j:v.get(j) for j in ["status","reason","parents","blocks5","blocks10","rank","design_columns","condition_number","removed"]} for g,v in p["arms"]["primary"][k].items()}
+          report["cv"]={k:v for k,v in r["h1_cv"].items() if k!="folds"}
+          report["leave_region_out"]=r["h1_leave_region_out"]
+          report["neighborhood"]={g:None if not v else {"F":v.get("std",{}).get("within_entropy"),"F_raw":v.get("raw",{}).get("within_entropy"),"status":v.get("status","PASS")} for g,v in r["h1_neighborhood"].items()}
+          report["families"]={g:{k:None if not v else v.get("std",{}).get("within_entropy") for k,v in v.items()} for g,v in r["family_counts"].items()}
+          report["categories"]={k:brief(v) for k,v in r["categories"].items()}
+          report["category_holm"]=r["category_holm"]
+          report["nulls"]={k:r["h2_"+k+"_null"] for k in ["family","genus"]}
+          report["pending"]=a["pending"]
+          # preserve every endpoint, support stop and diagnostic rather than selecting positive effects
+          Path("readout").mkdir()
+          Path("readout/summary.json").write_text(json.dumps(report,indent=2,allow_nan=False))
+          for k,v in report.items():
+              if k=="arms":
+                  for n,x in v.items():print("B58_READOUT_ARM",n,json.dumps(x,separators=(",",":")))
+              else:print("B58_READOUT",k,json.dumps(v,separators=(",",":")))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b58b-saved-result-readout
+          path: readout/
+          if-no-files-found: error
+          retention-days: 30
