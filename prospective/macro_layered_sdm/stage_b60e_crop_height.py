@@ -55,8 +55,23 @@ def dedup(d,tag):
     d["primary"]=d.valid_bounds&d.valid_size&d.attached&d.taxon.ne("")
     d.to_csv(OUT/(tag+"_plant_audit.csv"),index=False)
     return d,{"input_rows":n,"unique_plants":len(d),"conflicting_ids":len(bad),"taxa":d.taxon.nunique(),"strict_taxa":d.loc[d.strict_binomial,"taxon"].nunique(),"sites":d.site.nunique(),"presentation":d.present.value_counts().to_dict(),"ripeness":d.ripeness.value_counts().to_dict(),"valid_bounds":int(d.valid_bounds.sum()),"valid_size":int(d.valid_size.sum()),"above_plant":int(d.above_plant.sum()),"primary":int(d.primary.sum())}
-R,ra=dedup(R,"ripe");A,aa=dedup(A,"all_fruiting")
-req(set(R.Plant_ID)<=set(A.Plant_ID),"ripe subset")
+# Pre-score source reconciliation: the all-stage table can contain multiple ripeness
+# records for one plant. Do not demand subset equality after conflict removal.
+# Check physical identity across raw tables first; same ID with conflicting taxon/site
+# is excluded from both arms. Ripe source agreement is separately verified above.
+raw_ripe_ids=set(R.Plant_ID);raw_all_ids=set(A.Plant_ID)
+identity=["Elevation_m","Transect","Species_Full"]
+both=pd.concat([R[["Plant_ID",*identity]],A[["Plant_ID",*identity]]],ignore_index=True)
+for k in identity:both[k]=both[k].map(norm)
+bad_identity=set(both.groupby("Plant_ID")[identity].nunique().max(axis=1).loc[lambda x:x>1].index)
+both[both.Plant_ID.isin(bad_identity)].to_csv(OUT/"cross_table_identity_conflicts.csv",index=False)
+raw_missing=raw_ripe_ids-raw_all_ids
+R[R.Plant_ID.isin(raw_missing)].to_csv(OUT/"ripe_ids_absent_from_raw_all.csv",index=False)
+R,ra=dedup(R[~R.Plant_ID.isin(bad_identity)],"ripe")
+A,aa=dedup(A[~A.Plant_ID.isin(bad_identity)],"all_fruiting")
+after_missing=set(R.Plant_ID)-set(A.Plant_ID)
+recon={"raw_ripe_ids":len(raw_ripe_ids),"raw_all_ids":len(raw_all_ids),"raw_ripe_missing_from_all":sorted(raw_missing),"cross_table_conflicting_physical_ids":sorted(bad_identity),"ripe_ids_not_in_dedup_all":sorted(after_missing),"dedup_all_removed_ripe_ids":sorted(after_missing-raw_missing),"ripe_source_copy_agreement":True,"sensitivity_note":"All-stage sensitivity is independently deduplicated; not asserted to be a superset of the ripe cohort. No plant ID is counted twice within an arm."}
+(OUT/"reconciliation.json").write_text(dump(recon));print("B60E_RECONCILIATION",dump(recon),flush=True)
 # Source support diagnostics frozen prior to model outcomes.
 def summarize_support(d):
     return {"plants":len(d),"taxa":d.taxon.nunique(),"strict_taxa":d.loc[d.strict_binomial,"taxon"].nunique(),"sites":d.site.nunique(),"elevations":sorted(d.Elevation_m.unique().tolist()),"multi_individual_taxa":int((d.groupby("taxon").size()>=2).sum()),"multi_elevation_taxa":int((d.groupby("taxon").Elevation_m.nunique()>=2).sum()),"multi_site_taxa":int((d.groupby("taxon").site.nunique()>=2).sum())}
@@ -79,7 +94,7 @@ def variance(d,tag):
     rep=q[q.n>=2]
     return {"within_ss":within,"between_ss":between,"total_ss":total,"within_fraction":within/total,"repeated_taxa":len(rep),"median_taxon_midpoint_span_m":float(rep.mid_span.median()),"median_taxon_within_log_variance":float(z.median()),"median_crop_interval_width_m":float(d.width.median()),"median_midpoint_m":float(d.mid.median()),"min_recorded_m":float(d.F_Min_Height_m.min()),"max_recorded_m":float(d.F_Max_Height_m.max()),"above_plant_rows":int(d.above_plant.sum())}
 # Freeze the support and source identities on disk before fit; endpoints already specified.
-support={"ripe":ra,"all_fruiting":aa,"height_primary":summarize_support(D),"height_plausible":summarize_support(DP),"height_exact_binomial":summarize_support(DS),"height_all":summarize_support(DA),"presentation_primary":summarize_support(P),"presentation_all":summarize_support(PA)}
+support={"reconciliation":recon,"ripe":ra,"all_fruiting":aa,"height_primary":summarize_support(D),"height_plausible":summarize_support(DP),"height_exact_binomial":summarize_support(DS),"height_all":summarize_support(DA),"presentation_primary":summarize_support(P),"presentation_all":summarize_support(PA)}
 (OUT/"support.json").write_text(dump(support));print("B60E_SUPPORT",dump(support),flush=True)
 def features(d):
     return np.column_stack([np.log1p(d.P_Height_m),np.log1p(d.P_DBH_cm),d.Elevation_m/1000,d.present.eq("C").astype(float),d.present.eq("C/R").astype(float)])
