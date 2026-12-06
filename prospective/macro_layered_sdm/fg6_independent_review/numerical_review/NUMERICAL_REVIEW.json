@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "scope": "Separate saved-coefficient and cache reconstruction; no fitting-code import and no optimizer calls",
+  "executed_code_sha256": "6a21c786060df6fb81d8377510001c6e2f06cdc101c939c0fab41216782e835c",
+  "protocol_commit": "e1ffed29c0fbe21ce1c5d96bb1d7e156a9894dd9",
+  "protocol_sha256": "c43686a7d866943b585faac758b323df6a29b476480de3e25db24025e95c33c8",
+  "frozen_input_sha256": "f79949511e4d24f0b95b649411a96c316aa38dfa95ec8d204f39bde3b9e3f35e",
+  "input_sha256": {
+    "fg4.zip": "e7a02e36ed0403221c2caf20cdbcc74b17a59801fe953f2f7212382e5078352a",
+    "fg5.zip": "8d69a8ebfe59466e11614ef2fc712f072db4e52cf75d093e44db01f929b5b739",
+    "b54.zip": "1d94232bbe084036bfb8f86174454e360c5349a41253521c9621372f508e4d8f",
+    "b58f.zip": "467114e1d6abe6761d1854ff30f9e14261f86163ed23e452c25fb013ef7f6c3e"
+  },
+  "logical_evaluations": 1463,
+  "independently_reconstructed_origins": {
+    "reused_fg5": 342,
+    "new_fit": 1067,
+    "reused_fg6": 54
+  },
+  "unique_FG5_source_fits_reused": 138,
+  "new_reference_coefficient_sets": 1067,
+  "logical_reference_coefficient_replays": 1121,
+  "historical_reference_coefficients_unavailable": 342,
+  "exact_cache_inputs_parameters_and_reported_predictions": true,
+  "all_old_response_values_identical": true,
+  "new_species_response_reconstructed_from_original_range_and_parent_tables": true,
+  "reference_termination_census": [
+    {
+      "success": "False",
+      "status": "2",
+      "message": "Desired error not necessarily achieved due to precision loss.",
+      "logical_evaluations": 1463
+    }
+  ],
+  "metrics": {
+    "primary_max_gradient_inf_recomputed": 9.724203021757729e-11,
+    "primary_max_objective_replay_error": 5.551115123125783e-17,
+    "primary_max_gradient_replay_error": 1.3877787807814457e-17,
+    "held_max_probability_replay_error": 2.220446049250313e-16,
+    "held_max_eta_replay_error": 0.0,
+    "reference_max_gradient_inf_recomputed_available": 4.364166460911435e-09,
+    "reference_max_gradient_replay_error": 1.734723475976807e-17,
+    "solver_max_objective_difference_recomputed_available": 6.106226635438361e-16,
+    "solver_max_probability_difference_recomputed_available": 1.2848257013864384e-07,
+    "solver_max_beta_difference_recomputed_available": 8.096814511221462e-08,
+    "minimum_primary_hessian_eigenvalue": 0.01276207448817813,
+    "minimum_reference_hessian_eigenvalue_available": 0.01276207442016942
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "review_script_sha256": "461eca0e07c1f0297b4e3ccc3a6cd579a31c3112269d7f33967df9c986557cc5",
+  "limitation": "Historical FG5 BFGS coefficients were never saved; their unchanged archived diagnostics are checked, not independently differentiated from unavailable coefficients"
+}

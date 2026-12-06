@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "read_responses_or_model_outputs": false,
+  "models_fitted": 0,
+  "frozen_preparer_sha256": "9413f57a8ea4c4c3ccc21c3667751f7771b7a7fcc805ef1c0968a42735f3c0cf",
+  "frozen_manifest_sha256": "18c4ecf4fec7b59f78c72b329062f1574624fdefd3f014eb9f337252e825ac12",
+  "auditor_sha256": "5e38792d0ab87dd63a771162e752a0ff40c7f613a1176bf86fa6f715439205dd",
+  "all_frozen_file_hashes_match": true,
+  "explicit_preparer_archive_reads": [
+    "area_predictors.csv",
+    "external_food_sets.csv",
+    "frozen_design_replay.csv",
+    "munster2011/table2_all_positive_named_pairs.tsv",
+    "munster2011_wcvp/wcvp_author_verified_native_areas.tsv",
+    "munster2011_wcvp/wcvp_author_verified_resolution.tsv",
+    "source_support.json"
+  ],
+  "source_loader_sha256": "2c79fdbd1d7bafc0e71f9a48b4882edd8ea411c4750d11fb8f2b6aff176a87f0",
+  "source_ledger_rows": 1299,
+  "root_updated_source_ledger_independently_reconstructed": true,
+  "raw_source_repairs": [
+    "BPI2408",
+    "BPI2409"
+  ],
+  "unrelated_source_rows_unchanged": true,
+  "old_Carollia_holds_preserved": 13,
+  "old_Piper_repairs_preserved": 5,
+  "unsafe_references_excluded": 12,
+  "guild_label_references_excluded": [
+    "BPR013",
+    "BPR027"
+  ],
+  "all_reference_geographies_independently_reconstructed": true,
+  "all_food_refs_external_to_held_group": true,
+  "unresolved_Munster_name_denominator_checks": 90,
+  "all_food_and_design_keys_match": true,
+  "support_thresholds_unchanged_and_all_pass": true,
+  "resource_max_abs_difference": 2.220446049250313e-16,
+  "environment_max_abs_difference": 0.0,
+  "coverage_max_abs_difference": 0.0,
+  "arms": [
+    {
+      "arm": "munster6",
+      "cohorts": {
+        "canopy": [
+          "artibeus obscurus",
+          "artibeus lituratus",
+          "chiroderma villosum"
+        ],
+        "understory": [
+          "rhinophylla pumilio",
+          "carollia perspicillata",
+          "carollia brevicauda"
+        ]
+      },
+      "design_rows": 1830,
+      "held_rows": 318,
+      "food_rows": 2419,
+      "species_fold_support_rows": 66
+    },
+    {
+      "arm": "updated6",
+      "cohorts": {
+        "canopy": [
+          "artibeus obscurus",
+          "artibeus lituratus",
+          "chiroderma villosum"
+        ],
+        "understory": [
+          "rhinophylla pumilio",
+          "carollia perspicillata",
+          "carollia brevicauda"
+        ]
+      },
+      "design_rows": 1830,
+      "held_rows": 318,
+      "food_rows": 2428,
+      "species_fold_support_rows": 66
+    },
+    {
+      "arm": "expanded7",
+      "cohorts": {
+        "canopy": [
+          "artibeus obscurus",
+          "artibeus lituratus",
+          "chiroderma villosum"
+        ],
+        "understory": [
+          "rhinophylla pumilio",
+          "carollia perspicillata",
+          "carollia brevicauda",
+          "sturnira tildae"
+        ]
+      },
+      "design_rows": 2135,
+      "held_rows": 371,
+      "food_rows": 2581,
+      "species_fold_support_rows": 77
+    }
+  ],
+  "negative_controls": [
+    {
+      "arm": "munster6",
+      "all_CF_exact_to_FG5": true,
+      "held84_resources_exact_to_FG5": true
+    },
+    {
+      "arm": "updated6",
+      "all_CF_exact_to_FG5": true,
+      "held84_resources_exact_to_FG5": true
+    }
+  ],
+  "cohort_specific_background_union_and_comparator_means_verified": true,
+  "caveats": [
+    "Expanded7 changes comparator/background pools as well as adding a species; its held84 predictors are not required to equal fixed6.",
+    "Source ledger retains some historical cached flags such as has_native_area from the original intake; admission and predictors correctly use the validated current native-ID table, not those cached flags.",
+    "This is an input audit, not an audit of any subsequent fit, response extraction, ecological inference or new source-voucher identification."
+  ]
+}

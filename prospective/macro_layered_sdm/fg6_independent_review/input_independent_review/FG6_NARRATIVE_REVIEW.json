@@ -1,0 +1,122 @@
+{
+  "review": "FG6 final scientific narrative/source-scope review",
+  "reviewer": "/root/fg6_food_support",
+  "review_date_jst": "2026-12-06",
+  "status": "PASS",
+  "blocking_findings": [],
+  "required_unresolved_fixes": [],
+  "scope": "Compare current Japanese result narrative with frozen source constraints, protocol and saved result.json; no new data, fit, predictor, inclusion or primary-file changes. Full score reconstruction and numerical replay belong to the separate score/numerical reviews.",
+  "reviewed_sha256": {
+    "deliverables/FG6_RESULT_JA.md": "1bb253b0c18b09078b7982e28330a448992223b5b16c3aa848d5c425edd1851f",
+    "fg6_results/result.json": "b1f942f44a80a0762279a11521a77d1910bb7db74a232a0cacbc9dc9fa16d113",
+    "FG6_RESOURCE_EXTENSION_PROTOCOL.md": "c43686a7d866943b585faac758b323df6a29b476480de3e25db24025e95c33c8",
+    "FG6_INPUT_RULE_REASSESSMENT.md": "555fd526ccf30aec25be5fc89d7a927fbabd8094a789e6aac226ddd7913a5f6c",
+    "frozen_inputs/munster_primary_ledger.csv": "c63d0946fc679ea74c4e39a6c8319eefb848cd68900ab2c7f65fc7c7b4ffcd83",
+    "frozen_inputs/species_fold_support.csv": "a87ad9ce96bdedb0cb55ce4f955e9f53807f59bad61989c7a3b688d3dc9a02c9",
+    "frozen_inputs/scoped_asperum_source_rows.csv": "3e41480fc22e7de0aae12037df1167cd271ad9ca841000148be4760acd91e72f",
+    "food_audit/munster2011_candidate_census_by_bat.csv": "358776d9c1245c3da89c29c6573efa35b55422915e86fc652d567c3aeb4e74e7"
+  },
+  "headline_defensible": true,
+  "headline_checks": {
+    "core": {
+      "canopy": {
+        "mean_gain": -0.006648917837197893,
+        "relative_gain": -0.1353869105799271,
+        "positive_folds": 1,
+        "leave_one_fold_min": -0.009001477197204186,
+        "leave_one_fold_max": -0.0029070945906399803,
+        "fold_count": 5
+      },
+      "understory": {
+        "mean_gain": 0.010716557064478311,
+        "relative_gain": 0.1374809570204918,
+        "positive_folds": 5,
+        "leave_one_fold_min": 0.005105803087385294,
+        "leave_one_fold_max": 0.013235786622547107,
+        "fold_count": 5
+      },
+      "canopy_minus_understory": {
+        "canopy_minus_understory_gain": -0.017365474901676205,
+        "leave_one_fold_min": -0.021205107765838806,
+        "leave_one_fold_max": -0.008012897678025276,
+        "mean_after_omitting_84": -0.008012897678025275
+      }
+    },
+    "broad": {
+      "canopy": {
+        "mean_gain": 0.00620754758607665,
+        "relative_gain": 0.06960678735314468,
+        "positive_folds": 3,
+        "leave_one_fold_min": -0.0010343489918500607,
+        "leave_one_fold_max": 0.010671919611608457,
+        "fold_count": 6
+      },
+      "understory": {
+        "mean_gain": 0.0075218260512601815,
+        "relative_gain": 0.1205300017577668,
+        "positive_folds": 4,
+        "leave_one_fold_min": 0.005113963243679204,
+        "leave_one_fold_max": 0.009168814221560587,
+        "fold_count": 6
+      },
+      "canopy_minus_understory": {
+        "canopy_minus_understory_gain": -0.0013142784651835316,
+        "leave_one_fold_min": -0.010203163213410648,
+        "leave_one_fold_max": 0.005557956367929252,
+        "mean_after_omitting_84": 0.005557956367929252
+      }
+    }
+  },
+  "source_counts": {
+    "primary_table": {
+      "positive_links": 51,
+      "resolved_links": 44,
+      "unresolved_links": 7,
+      "original_bat_units": 7,
+      "original_plant_names": 11,
+      "resolved_plant_names": 10
+    },
+    "baseline6": {
+      "positive_links_before_geographic_exclusion": 24,
+      "resolved_source_links": 21,
+      "unresolved_source_links": 3,
+      "globally_novel_accepted_food_pairs_relative_to_old_eligible_sources": 13
+    },
+    "expanded7": {
+      "positive_links_before_geographic_exclusion": 34,
+      "resolved_source_links": 30,
+      "unresolved_source_links": 4,
+      "globally_novel_accepted_food_pairs_relative_to_old_eligible_sources": 21
+    }
+  },
+  "original_record_reclassifications": {
+    "count": 2,
+    "reference": "BPR158",
+    "raw_ids": [
+      "BPI2408",
+      "BPI2409"
+    ],
+    "new_field_observations": 0,
+    "identity": "Historical source-authored operational Solanum asperum Rich. unit; no modern voucher redetermination established."
+  },
+  "unresolved_name_rule": "Unique original plant names after whole-reference geographic exclusions form the denominator; unresolved names remain. Three accepted taxa with nonempty strict native distributions and 80 percent name resolution are required in every fold.",
+  "resolved_review_findings": [
+    {
+      "finding": "Full-table 51/44 was not distinguished from analyzed-cohort source counts.",
+      "resolution": "Current report explicitly states original-six 24/21/3 and expanded-seven 34/30/4, all before geographic exclusions."
+    },
+    {
+      "finding": "Two scoped BPR158 assignments could be mistaken for new observations.",
+      "resolution": "Current report explicitly labels reclassification of two existing rows, not new observation addition."
+    }
+  ],
+  "continuation_limits": [
+    "FG4/FG5 outcomes and food-coverage bottleneck were already known; exploratory FG6 extension is not independent confirmation or a blind confirmatory preregistration.",
+    "Expanded seven-species scope depends on the stated source-authored operational identity policy; the strict Munster-only S. tildae 11/14 failure remains preserved.",
+    "Munster is one existing primary study from one group84 site; source record addition does not add independent geographical sampling. Both Munster and BPR158 are excluded for held84.",
+    "Seven species in five genera retain complete genus-guild confounding; the two geographic frames overlap.",
+    "Native checklist resource fractions and mapped-range fractions do not measure local fruit abundance, feeding height, detection-adjusted occurrence or causal guild effects.",
+    "The same-guild comparison and foliage addition are not consistently positive; no universal alternative-model superiority or vertical mechanism is established.",
+    "All other held NeoFrugivory candidates, historical bat-name problems and unresolved plant identities remain held; no extra eligibility or source admission follows from the positive result."
+  ]
+}
