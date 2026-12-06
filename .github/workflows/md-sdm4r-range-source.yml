@@ -1,0 +1,41 @@
+name: MD-SDM4R full range source
+on:
+  push:
+    branches: [analysis/md-sdm4-observation-operator-20261205]
+    paths: [.github/workflows/md-sdm4r-range-source.yml, prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v4/recover_full_range_roster.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MegaPast2Future/PHYLACINE_1.2
+          ref: db6f0a5584ef5b0d899770d231476c6589cb16b8
+          path: phylacine
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Data/Ranges/Current/
+            /Data/Ranges/Spatial_metadata.csv
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas rasterio
+      - run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15743585403/zip > old.zip
+          python -u prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v4/recover_full_range_roster.py phylacine old.zip md4r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4r-full-range-source
+          path: md4r/
+          retention-days: 90
