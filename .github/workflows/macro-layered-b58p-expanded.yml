@@ -1,0 +1,54 @@
+name: B58P expanded fruit functional matching
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58p-expanded.yml', 'prospective/macro_layered_sdm/stage_b58p_expanded_fruit_matching.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  matching:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [expanded, guerra_only]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5 pyreadr
+      - name: Recover exact source archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered prepared b58p
+          gh api repos/zuizui0223/batter/actions/artifacts/15972213296/zip > recovered/b58m.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970516029/zip > recovered/b58f.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15972305574/zip > recovered/gift.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15968568878/zip > recovered/combine.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911971675/zip > recovered/b57.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970310725/zip > recovered/neobat.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15973510988/zip > recovered/b58o.zip
+      - run: python prospective/macro_layered_sdm/stage_b58p_expanded_fruit_matching.py recovered prepared prepare ${{ matrix.arm }}
+      - run: sha256sum prepared/support_plan.json | cut -d ' ' -f 1 > prepared/support_plan.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b58p-frozen-support-${{ matrix.arm }}
+          path: prepared/
+          if-no-files-found: error
+          retention-days: 30
+      - run: cp prepared/support_plan.json prepared/support_plan.sha256 recovered/
+      - run: python prospective/macro_layered_sdm/stage_b58p_expanded_fruit_matching.py recovered b58p score ${{ matrix.arm }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b58p-functional-matching-${{ matrix.arm }}
+          path: b58p/
+          retention-days: 30
+          if-no-files-found: warn
