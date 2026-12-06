@@ -1,0 +1,59 @@
+name: MD-SDM4S empirical resource source
+on:
+  push:
+    branches: [analysis/md-sdm4-observation-operator-20261205]
+    paths: [.github/workflows/md-sdm4s-resource-source.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: |
+          mkdir -p md4s
+          python - <<'PY'
+          import requests,hashlib,json,zipfile,io
+          from pathlib import Path
+          root=Path('md4s')
+          r={'status':'SOURCE_STOP','requested_record':4894176,'files':[]}
+          def get(u,limit):
+              with requests.get(u,stream=True,timeout=(10,25)) as q:
+                  q.raise_for_status();b=bytearray()
+                  for c in q.iter_content(65536):
+                      b.extend(c)
+                      if len(b)>limit:raise ValueError('byte cap')
+                  return bytes(b)
+          try:
+              m=json.loads(get('https://zenodo.org/api/records/4894176',5000000))
+              r.update(record=m['id'],doi=m.get('doi'),conceptdoi=m.get('conceptdoi'),title=m['metadata']['title'],license=m['metadata'].get('license'),description=m['metadata'].get('description'),inventory=[{'name':f['key'],'size':f['size'],'checksum':f['checksum']} for f in m['files']])
+              assert 'neobat' in r['title'].lower(),r['title']
+              for f in m['files']:
+                  assert 0<f['size']<=30000000
+                  b=get(f['links']['self'],30000000)
+                  assert len(b)==f['size']
+                  alg,h=f['checksum'].split(':',1)
+                  assert hashlib.new(alg,b).hexdigest()==h
+                  name=Path(f['key']).name
+                  (root/name).write_bytes(b)
+                  a={'name':name,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+                  if zipfile.is_zipfile(io.BytesIO(b)):
+                      with zipfile.ZipFile(io.BytesIO(b)) as z:
+                          assert z.testzip() is None
+                          a['members']=[{'name':x.filename,'size':x.file_size} for x in z.infolist()]
+                  r['files'].append(a)
+              r['status']='SOURCE_OBTAINED'
+          except Exception as e:r['error']=str(e)[:500]
+          (root/'receipt.json').write_text(json.dumps(r,indent=2,ensure_ascii=False)+'\n');print(json.dumps(r,ensure_ascii=False)[:24000])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4s-neobat-original
+          path: md4s/
+          retention-days: 90
