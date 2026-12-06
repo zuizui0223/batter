@@ -27,12 +27,21 @@ def neobat():
         f=f"NeoBat_Interactions_{n}.csv";b=get(base+f,2*1024**2);assert gitblob(b)==pin
         (OUT/f).write_bytes(b);encoding="utf-8"
         try:b.decode(encoding)
-        except UnicodeDecodeError:encoding="cp1252";b.decode(encoding)
+        except UnicodeDecodeError:
+            encoding="latin-1"
+            # Reversible byte mapping, not a claim about the original encoding.
+            # Only ASCII binomial fields/labels/keys enter quantitative use.
+            assert b.decode(encoding).encode(encoding)==b
         a=pd.read_csv(io.BytesIO(b),encoding=encoding,dtype=str,keep_default_na=False)
         tab[n]=a;receipt[n]={"rows":len(a),"columns":list(a),"sha256":sha(b),"gitblob":pin,"encoding":encoding}
     a,s,t=(tab[k] for k in ["Records","Sites","References"])
     assert len(a)==2571 and a.IDCode.is_unique and s.SiteCode.is_unique and t.RefCode.is_unique
     assert a.SiteCode.isin(s.SiteCode).all() and a.RefCode.isin(t.RefCode).all()
+    for name,df in [("Records",a),("Sites",s),("References",t)]:
+        for k in ["IDCode","SiteCode","RefCode","Interaction"]:
+            if k in df:
+                assert df[k].map(str.isascii).all(),(name,k)
+    assert set(a.Interaction)=={"Frugivory","Nectarivory"}
     a["bat"]=a.CurrentBatSpecies.map(norm);a["plant"]=a.CurrentPlantSpecies.map(norm)
     good=a.bat.map(binomial)&a.plant.map(binomial)
     link=a[good][["bat","plant","Interaction","RefCode","SiteCode","PlantFamily"]].copy()
