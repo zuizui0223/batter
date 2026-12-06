@@ -114,3 +114,7 @@ B63A_RESULT.json retains the complete machine-readable results and all nine outp
 
 Main branch unchanged.
 
+## B63B follow-up — 2026-12-06 JST
+
+[B63B](STAGE_B63B_RESULT_DECISION.md) tested whether plant-genus lists identify the correct bat better than swapping lists within a held-out source/site. On90 pair-site rows/14 bats/26 sources/four L2 groups, genus coverage was75.5641% correct versus74.3520% swapped (difference+1.2121 percentage points). Two groups were positive,one zero,one negative; omitting group80 reverses the sign. Broad genus coverage alone is not admitted as a stable species-specific resource niche. The296 observed bat×region×food links are retained with original source provenance in B63B_SUPPORTED_REGIONAL_FOOD_LINKS.csv. B63A's dependency and height/access restrictions remain; B63B_RESOURCE_USE_GATE.json records the newer operational decision.
+
