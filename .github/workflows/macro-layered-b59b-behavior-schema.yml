@@ -1,0 +1,115 @@
+name: B59B behavioral schema and matched roster audit
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59b-behavior-schema.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 requests==2.32.5 openpyxl==3.1.5
+      - name: Read verified sources and audit fine behavior support
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b59b
+          gh api repos/zuizui0223/batter/actions/artifacts/15979085251/zip > recovered/euro.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978410550/zip > recovered/b58y.zip
+          python - <<'PY'
+          import hashlib,io,json,zipfile,re
+          from pathlib import Path
+          import pandas as pd,requests
+          O=Path("b59b")
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def openz(n,pin):
+              b=Path("recovered",n).read_bytes();assert sha(b)==pin
+              z=zipfile.ZipFile(io.BytesIO(b));assert z.testzip() is None;return z
+          def read(z,n):
+              h=[v for v in z.namelist() if v.endswith(n)];assert len(h)==1,(n,h);return z.read(h[0])
+          def csv(b):
+              try:return pd.read_csv(io.BytesIO(b),dtype=str,keep_default_na=False,encoding="utf-8-sig")
+              except UnicodeDecodeError:return pd.read_csv(io.BytesIO(b),dtype=str,keep_default_na=False,encoding="cp1252")
+          def norm(x):return "_".join(str(x).strip().casefold().replace("_"," ").split())
+          E=openz("euro.zip","7c3c6a96ed9f918123cf29b534acbf670997b5dc539d9c738f124271fba72196")
+          Y=openz("b58y.zip","8ad581051d914d8bee4a9705fd42013c59fae1b74fc3f64c63b7b561608cd196")
+          c=csv(read(Y,"matched_source_catalogue.csv"));c.species=c.species.map(norm);assert len(c)==264 and c.species.is_unique
+          meta=json.loads(read(E,"euro_metadata.json"));assert meta["id"]==21777161 and meta["version"]==2
+          print("B59B_FILES",json.dumps([{"id":f["id"],"name":f["name"],"size":f["size"]} for f in meta["files"]]),flush=True)
+          rec={"euro_files":{}}
+          for n in E.namelist():
+              if not n.lower().endswith((".csv",".xlsx")):continue
+              if not re.search("taxon|trait.*desc|foraging|diet|acoustic|metadata",n,re.I):continue
+              b=E.read(n);mm=[f for f in meta["files"] if n.endswith(str(f["id"])+"_"+f["name"])]
+              assert len(mm)==1 and hashlib.md5(b).hexdigest()==mm[0]["computed_md5"]
+              d=csv(b) if n.lower().endswith(".csv") else pd.read_excel(io.BytesIO(b),dtype=str).fillna("")
+              item={"sha256":sha(b),"name":mm[0]["name"],"rows":len(d),"columns":list(d)}
+              if {"verbatimScientificName","verbatimTraitName","verbatimTraitValue"}<=set(d):
+                  d["name"]=d.verbatimScientificName.map(norm)
+                  q=[]
+                  for t,a in d.groupby("verbatimTraitName"):
+                      a=a[a.verbatimTraitValue.str.strip().ne("")]
+                      x=a[a.name.isin(set(c.species))]
+                      yes=x.merge(c[["species","genus","stratum","afro_habitat_known","afro_method_known"]],left_on="name",right_on="species",how="left")
+                      q.append({"trait":t,"species":a.name.nunique(),"wing_species":x.name.nunique(),"wing_genera":yes.genus.nunique(),
+                          "coarse_wing_species":yes.loc[yes.stratum.ne(""),"name"].nunique(),
+                          "Afro_method_overlap":yes.loc[yes.afro_method_known=="True","name"].nunique(),
+                          "types":a.verbatimTraitValueType.value_counts().to_dict(),"methods":a.verbatimTraitMethod.value_counts().to_dict(),
+                          "areas":a.Area.value_counts().head(8).to_dict(),"references":a.ShortReference.value_counts().head(8).to_dict(),
+                          "values":a.verbatimTraitValue.value_counts().head(8).to_dict()})
+                  item["traits"]=q
+                  if "foraging" in n.lower():
+                      print("B59B_HABITAT",json.dumps(q,default=str),flush=True)
+                      # Keep provenance fields intact. No fitting or trait-value averaging.
+                      d.to_csv(O/"euro_habitat_source_rows.csv",index=False)
+                  elif "acoustic" in n.lower():
+                      print("B59B_ACOUSTIC",json.dumps(q,default=str),flush=True)
+              else:
+                  item["sample"]=d.head(3).to_dict("records")
+                  if re.search("trait.*desc|metadata",n,re.I):
+                      x=d[d.astype(str).apply(lambda col:col.str.contains("forag|glean|hawk|trawl|prey.capture",case=False,regex=True)).any(axis=1)]
+                      print("B59B_METADATA",json.dumps(x.to_dict("records"),default=str)[:35000],flush=True)
+              rec["euro_files"][mm[0]["name"]]=item
+          def get(url,cap):
+              with requests.get(url,stream=True,timeout=(10,35)) as r:
+                  r.raise_for_status();b=bytearray()
+                  for k in r.iter_content(65536):
+                      b.extend(k)
+                      if len(b)>cap:raise ValueError("byte cap")
+                  return bytes(b)
+          # Small Dryad files only; no full archive or DNA reads.
+          try:
+              a=json.loads(get("https://datadryad.org/api/v2/versions/40851/files",2000000))
+              fs=a["_embedded"]["stash:files"]
+              print("B59B_DRYAD_FILES",json.dumps([{"path":v.get("path"),"size":v.get("size"),"links":v.get("_links")} for v in fs]),flush=True)
+              rec["Myotis_files"]=[]
+              for f in fs:
+                  name=Path(f["path"]).name
+                  if name not in ["morphData.zip","scripts.v.2.2.zip"]:continue
+                  url=f["_links"]["stash:download"]["href"]
+                  if url.startswith("/"):url="https://datadryad.org"+url
+                  raw=get(url,5000000);assert len(raw)==f["size"]
+                  with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                      assert z.testzip() is None
+                      files=[{"name":v.filename,"size":v.file_size} for v in z.infolist()]
+                  (O/("Myotis_"+name)).write_bytes(raw)
+                  rec["Myotis_files"].append({"name":name,"sha256":sha(raw),"members":files})
+              print("B59B_MYOTIS",json.dumps(rec["Myotis_files"])[:22000],flush=True)
+          except Exception as e:
+              rec["Myotis_stop"]=type(e).__name__+": "+str(e)[:300];print("B59B_MYOTIS_STOP",rec["Myotis_stop"],flush=True)
+          (O/"schema_receipt.json").write_text(json.dumps(rec,indent=2,default=str))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59b-behavior-schema-audit
+          path: b59b/
+          retention-days: 30
+          if-no-files-found: error
