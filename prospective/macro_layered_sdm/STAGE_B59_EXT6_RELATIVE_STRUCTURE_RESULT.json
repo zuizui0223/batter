@@ -1,0 +1,488 @@
+{
+  "run": 47630512775,
+  "job": 146021742966,
+  "artifact": [
+    {
+      "id": 15979840775,
+      "digest": "sha256:715fb0e528646a9a658c637f9a6d912a22c6bb0966a2f071035cae57663d8c64",
+      "size_in_bytes": 114305
+    }
+  ],
+  "profile_support": {
+    "cells": 3642,
+    "by_region": {
+      "Africa": 796,
+      "Australasia": 132,
+      "East_Asia": 785,
+      "Europe": 247,
+      "North_America": 626,
+      "South_America": 1056
+    },
+    "mean_above_H": 0.2157092818173706,
+    "relative_entropy": {
+      "count": 3642,
+      "mean": 0.9911857501502935,
+      "std": 0.007492258310197904,
+      "min": 0.9295433378796061,
+      "25%": 0.9878517930036876,
+      "50%": 0.9932809989721612,
+      "75%": 0.9968890699287359,
+      "max": 0.9996481901865357
+    },
+    "low_band": {
+      "count": 3642,
+      "mean": 0.00774745137536479,
+      "std": 0.021312672445294095,
+      "min": 0,
+      "25%": 0,
+      "50%": 0,
+      "75%": 0.0031746031746031746,
+      "max": 0.2214285714285715
+    }
+  },
+  "plant_secondary": {
+    "Europe": {
+      "status": "CONSTANT",
+      "cells": 216
+    },
+    "North_America": {
+      "status": "SCORED",
+      "cells": 605,
+      "low_band": -0.005371582975818438,
+      "relative_entropy": 0.006396813306905186
+    },
+    "East_Asia": {
+      "status": "SCORED",
+      "cells": 584,
+      "low_band": 0.11961222259685092,
+      "relative_entropy": -0.1299287575766554
+    },
+    "South_America": {
+      "status": "SCORED",
+      "cells": 1033,
+      "low_band": -0.0043365949516053215,
+      "relative_entropy": -0.04884942937656086
+    },
+    "Africa": {
+      "status": "SCORED",
+      "cells": 781,
+      "low_band": 0.1524440256418817,
+      "relative_entropy": 0.04406697631298806
+    },
+    "Australasia": {
+      "status": "SUPPORT_STOP",
+      "cells": 84
+    }
+  },
+  "decision": {
+    "primary": false,
+    "limits": "same mapped support, no direct flight space or independent validation"
+  },
+  "arms": {
+    "primary": {
+      "status": "SCORED",
+      "cells": 753,
+      "native_profiles": 31845,
+      "active_taxa": 59,
+      "eligible_taxa": 78,
+      "families": 6,
+      "genera": 19,
+      "coverage_mean": 0.5282010558592057,
+      "active_gleaning": 15,
+      "active_open_hawking": 41,
+      "blocks5": 65,
+      "blocks10": 22,
+      "condition_number": 127.89623257616272,
+      "low_band": 0.041099233191235034,
+      "relative_entropy": 0.008238128447107002,
+      "absolute_entropy": -0.18471978602295927,
+      "open_hawking_component": 0.027782275535833144,
+      "gleaning_component": -0.013316957655401864,
+      "bootstrap": {
+        "valid": 1999,
+        "draws": 1999,
+        "ci95": [
+          -0.06696383184001513,
+          0.12911148137347683
+        ],
+        "tail_two_sided": 0.53
+      },
+      "family": {
+        "reference": 0.044096363033514704,
+        "residual": -0.00299712984227961,
+        "p": 0.9165,
+        "movable": 55,
+        "informative_groups": 4
+      },
+      "genus": {
+        "reference": 0.0755063262907193,
+        "residual": -0.03440709309948407,
+        "p": 0.047,
+        "movable": 24,
+        "informative_groups": 7
+      },
+      "cv": {
+        "mean_gain": -0.007342244542707238,
+        "retention": 1,
+        "positive_blocks": 8,
+        "folds": 22,
+        "mean_baseline": 0.6595446232162218,
+        "mean_full": 0.666886867758929
+      }
+    },
+    "strict12": {
+      "status": "SCORED",
+      "cells": 753,
+      "native_profiles": 31845,
+      "active_taxa": 58,
+      "eligible_taxa": 77,
+      "families": 6,
+      "genera": 19,
+      "coverage_mean": 0.5156541615925548,
+      "active_gleaning": 15,
+      "active_open_hawking": 41,
+      "blocks5": 65,
+      "blocks10": 22,
+      "condition_number": 128.53365766885025,
+      "low_band": 0.0410868102059474,
+      "relative_entropy": 0.032531461577420526,
+      "absolute_entropy": -0.3094111118222168,
+      "open_hawking_component": 0.029073381065345898,
+      "gleaning_component": -0.01201342914060133,
+      "bootstrap": {
+        "valid": 1999,
+        "draws": 1999,
+        "ci95": [
+          -0.059586728313022475,
+          0.13237116407372423
+        ],
+        "tail_two_sided": 0.503
+      },
+      "family": {
+        "reference": 0.04303041832862098,
+        "residual": -0.001943608122673841,
+        "p": 0.947,
+        "movable": 54,
+        "informative_groups": 4
+      },
+      "genus": {
+        "reference": 0.07324961933820102,
+        "residual": -0.03216280913225373,
+        "p": 0.045,
+        "movable": 23,
+        "informative_groups": 7
+      },
+      "cv": {
+        "mean_gain": -0.0023702962568533026,
+        "retention": 1,
+        "positive_blocks": 10,
+        "folds": 22,
+        "mean_baseline": 0.6289810477735963,
+        "mean_full": 0.6313513440304495
+      }
+    },
+    "coverage50": {
+      "status": "SCORED",
+      "cells": 438,
+      "native_profiles": 15575,
+      "active_taxa": 58,
+      "eligible_taxa": 78,
+      "families": 6,
+      "genera": 19,
+      "coverage_mean": 0.6205688311254631,
+      "active_gleaning": 15,
+      "active_open_hawking": 40,
+      "blocks5": 55,
+      "blocks10": 20,
+      "condition_number": 148.42457051349425,
+      "low_band": 0.0498390412181658,
+      "relative_entropy": 0.11337737484606088,
+      "absolute_entropy": -0.38709066023647215,
+      "open_hawking_component": 0.02038629138206609,
+      "gleaning_component": -0.029452749836099634,
+      "bootstrap": {
+        "valid": 1999,
+        "draws": 1999,
+        "ci95": [
+          -0.14976038612531523,
+          0.16639362102484032
+        ],
+        "tail_two_sided": 0.82
+      },
+      "family": {
+        "reference": 0.07884344579415745,
+        "residual": -0.029004404575991957,
+        "p": 0.5435,
+        "movable": 54,
+        "informative_groups": 4
+      },
+      "genus": {
+        "reference": 0.10492005315747659,
+        "residual": -0.05508101193931082,
+        "p": 0.021,
+        "movable": 24,
+        "informative_groups": 7
+      },
+      "cv": {
+        "mean_gain": -0.017655499790166295,
+        "retention": 1,
+        "positive_blocks": 6,
+        "folds": 20,
+        "mean_baseline": 0.57740065579396,
+        "mean_full": 0.5950561555841263
+      }
+    },
+    "block10": {
+      "status": "SCORED",
+      "cells": 753,
+      "native_profiles": 31845,
+      "active_taxa": 59,
+      "eligible_taxa": 78,
+      "families": 6,
+      "genera": 19,
+      "coverage_mean": 0.5282010558592057,
+      "active_gleaning": 15,
+      "active_open_hawking": 41,
+      "blocks5": 65,
+      "blocks10": 22,
+      "condition_number": 124.00499550838126,
+      "low_band": 0.015561601857834916,
+      "relative_entropy": -0.03980491615463896,
+      "absolute_entropy": 0.1050753222236271,
+      "open_hawking_component": 0.012228962365912173,
+      "gleaning_component": -0.003332639491922845,
+      "bootstrap": {
+        "valid": 1999,
+        "draws": 1999,
+        "ci95": [
+          -0.061959948313127546,
+          0.109602890571801
+        ],
+        "tail_two_sided": 0.71
+      },
+      "family": {
+        "reference": 0.010851190500533977,
+        "residual": 0.0047104113573009105,
+        "p": 0.868,
+        "movable": 55,
+        "informative_groups": 4
+      },
+      "genus": {
+        "reference": 0.04023795006804008,
+        "residual": -0.024676348210205368,
+        "p": 0.082,
+        "movable": 24,
+        "informative_groups": 7
+      },
+      "cv": {
+        "mean_gain": -0.007342244542707238,
+        "retention": 1,
+        "positive_blocks": 8,
+        "folds": 22,
+        "mean_baseline": 0.6595446232162218,
+        "mean_full": 0.666886867758929
+      }
+    },
+    "density25": {
+      "status": "SCORED",
+      "cells": 753,
+      "native_profiles": 31845,
+      "active_taxa": 59,
+      "eligible_taxa": 78,
+      "families": 6,
+      "genera": 19,
+      "coverage_mean": 0.5282010558592057,
+      "active_gleaning": 15,
+      "active_open_hawking": 41,
+      "blocks5": 65,
+      "blocks10": 22,
+      "condition_number": 126.81303080513729,
+      "low_band": 0.003073593239602254,
+      "relative_entropy": -0.0353780618539847,
+      "absolute_entropy": -0.16196571327745535,
+      "open_hawking_component": 0.0029902972922999085,
+      "gleaning_component": -0.0000832959473024377,
+      "bootstrap": {
+        "valid": 1999,
+        "draws": 1999,
+        "ci95": [
+          -0.036433603386793974,
+          0.01941234371164296
+        ],
+        "tail_two_sided": 0.678
+      },
+      "family": {
+        "reference": 0.005866031750660665,
+        "residual": -0.0027924385110584616,
+        "p": 0.7935,
+        "movable": 55,
+        "informative_groups": 4
+      },
+      "genus": {
+        "reference": -0.004125836788771392,
+        "residual": 0.0071994300283737,
+        "p": 0.159,
+        "movable": 24,
+        "informative_groups": 7
+      },
+      "cv": {
+        "mean_gain": -0.005531371879503089,
+        "retention": 1,
+        "positive_blocks": 7,
+        "folds": 22,
+        "mean_baseline": 0.6595446232162218,
+        "mean_full": 0.6650759950957249
+      }
+    },
+    "density75": {
+      "status": "SCORED",
+      "cells": 753,
+      "native_profiles": 31845,
+      "active_taxa": 59,
+      "eligible_taxa": 78,
+      "families": 6,
+      "genera": 19,
+      "coverage_mean": 0.5282010558592057,
+      "active_gleaning": 15,
+      "active_open_hawking": 41,
+      "blocks5": 65,
+      "blocks10": 22,
+      "condition_number": 130.70394916800683,
+      "low_band": -0.11264277334906153,
+      "relative_entropy": -0.12368376248500408,
+      "absolute_entropy": -0.11886718603676817,
+      "open_hawking_component": -0.070021627205265,
+      "gleaning_component": 0.042621146143796716,
+      "bootstrap": {
+        "valid": 1999,
+        "draws": 1999,
+        "ci95": [
+          -0.2426144484152491,
+          0.09757274250009118
+        ],
+        "tail_two_sided": 0.403
+      },
+      "family": {
+        "reference": -0.1205874220152925,
+        "residual": 0.007944648666230958,
+        "p": 0.8945,
+        "movable": 55,
+        "informative_groups": 4
+      },
+      "genus": {
+        "reference": -0.12879678320475024,
+        "residual": 0.01615400985568864,
+        "p": 0.5175,
+        "movable": 24,
+        "informative_groups": 7
+      },
+      "cv": {
+        "mean_gain": 0.002385281004986889,
+        "retention": 1,
+        "positive_blocks": 10,
+        "folds": 22,
+        "mean_baseline": 0.6595446232162218,
+        "mean_full": 0.6571593422112351
+      }
+    },
+    "four_bins": {
+      "status": "SCORED",
+      "cells": 753,
+      "native_profiles": 31845,
+      "active_taxa": 59,
+      "eligible_taxa": 78,
+      "families": 6,
+      "genera": 19,
+      "coverage_mean": 0.5282010558592057,
+      "active_gleaning": 15,
+      "active_open_hawking": 41,
+      "blocks5": 65,
+      "blocks10": 22,
+      "condition_number": 126.82166644994177,
+      "low_band": 0.0770022963894417,
+      "relative_entropy": 0.04804335292011978,
+      "absolute_entropy": -0.173711838388255,
+      "open_hawking_component": 0.057620583272635056,
+      "gleaning_component": -0.01938171311680664,
+      "bootstrap": {
+        "valid": 1999,
+        "draws": 1999,
+        "ci95": [
+          -0.047587343490834995,
+          0.17029169046742537
+        ],
+        "tail_two_sided": 0.218
+      },
+      "family": {
+        "reference": 0.05173184013937885,
+        "residual": 0.02527045625006276,
+        "p": 0.308,
+        "movable": 55,
+        "informative_groups": 4
+      },
+      "genus": {
+        "reference": 0.09458443949991051,
+        "residual": -0.01758214311046875,
+        "p": 0.0505,
+        "movable": 24,
+        "informative_groups": 7
+      },
+      "cv": {
+        "mean_gain": 0.0006961285454914544,
+        "retention": 1,
+        "positive_blocks": 11,
+        "folds": 22,
+        "mean_baseline": 0.6595446232162218,
+        "mean_full": 0.6588484946707304
+      }
+    },
+    "height20": {
+      "status": "SCORED",
+      "cells": 161,
+      "native_profiles": 9586,
+      "active_taxa": 40,
+      "eligible_taxa": 78,
+      "families": 5,
+      "genera": 15,
+      "coverage_mean": 0.3970760476639148,
+      "active_gleaning": 10,
+      "active_open_hawking": 27,
+      "blocks5": 18,
+      "blocks10": 10,
+      "condition_number": 120.40342977964376,
+      "low_band": -0.12339736667743967,
+      "relative_entropy": -0.06684846841014892,
+      "absolute_entropy": 0.9992188870692377,
+      "open_hawking_component": -0.06885676321156575,
+      "gleaning_component": 0.05454060346587318,
+      "bootstrap": {
+        "valid": 1816,
+        "draws": 1999,
+        "ci95": null,
+        "tail_two_sided": null
+      },
+      "family": {
+        "reference": -0.11758705923318763,
+        "residual": -0.005810307444251775,
+        "p": null,
+        "movable": 12,
+        "informative_groups": 1
+      },
+      "genus": {
+        "reference": -0.03614952407523331,
+        "residual": -0.08724784260220655,
+        "p": null,
+        "movable": 6,
+        "informative_groups": 2
+      },
+      "cv": {
+        "mean_gain": -0.2509842269650071,
+        "retention": 0.16770186335403728,
+        "positive_blocks": 2,
+        "folds": 8,
+        "mean_baseline": 1.902162054238794,
+        "mean_full": 2.153146281203801
+      }
+    }
+  }
+}
