@@ -1,0 +1,31 @@
+name: B60E within-taxon measured resource height
+on:
+  push:
+    branches: [analysis/old-world-resource-geography-20261206]
+    paths: ['.github/workflows/macro-layered-b60e-crop-height.yml','prospective/macro_layered_sdm/stage_b60e_crop_height.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15978184699/zip > recovered/b60d.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978095178/zip > recovered/b59b.zip
+          python prospective/macro_layered_sdm/stage_b60e_crop_height.py recovered b60e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b60e-within-taxon-crop-height
+          path: b60e/
+          retention-days: 30
