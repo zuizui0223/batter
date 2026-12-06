@@ -1,0 +1,39 @@
+name: B58W horizontal and vertical FD geography
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths:
+      - '.github/workflows/macro-layered-b58w-fd-geography.yml'
+      - 'prospective/macro_layered_sdm/stage_b58w_horizontal_vertical_fd.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  geography:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 rasterio==1.4.3 matplotlib==3.10.3
+      - name: Recover exact verified atlas and original trait/range inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b58w
+          gh api repos/zuizui0223/batter/actions/artifacts/15977111477/zip > recovered/atlas.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/range.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911971675/zip > recovered/b57.zip
+      - run: python prospective/macro_layered_sdm/stage_b58w_horizontal_vertical_fd.py recovered b58w
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b58w-horizontal-vertical-FD-geography
+          path: b58w/
+          retention-days: 30
+          if-no-files-found: warn
