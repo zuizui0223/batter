@@ -1,0 +1,96 @@
+name: B65A source records and support verification
+on:
+  push:
+    branches: [analysis/old-world-resource-geography-20261206]
+    paths:
+      - '.github/workflows/macro-layered-b65a-verify-exports.yml'
+      - 'prospective/macro_layered_sdm/stage_b65a_reconcile_original_links.py'
+      - 'prospective/macro_layered_sdm/stage_b65a_source_quality.py'
+      - 'prospective/macro_layered_sdm/stage_b65a_support_census.py'
+      - 'prospective/macro_layered_sdm/stage_b65a_review_source_exports.py'
+      - 'prospective/macro_layered_sdm/stage_b65a_review_additional_sources.py'
+      - 'prospective/macro_layered_sdm/stage_b65a_original_geography.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source_and_support:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5 shapely==2.1.2
+      - name: Fetch frozen source exports and prior trait inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p recovered/b64_network_sources b65a_verified/reviews
+          gh api repos/zuizui0223/batter/actions/artifacts/15987474904/zip > recovered/b65a_original_source_remote.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15987748898/zip > recovered/b65a_bibliography_remote.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970516029/zip > recovered/b58f.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15985682256/zip > recovered/b63b_verified_remote.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15986298340/zip > recovered/b64a_final_remote.zip
+          curl --fail --location --silent --show-error https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/geojson/level3.geojson --output recovered/b64_network_sources/level3.geojson
+      - name: Verify source artifact bytes and unpack
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, zipfile
+          for name, digest, destination in [
+              ('b65a_original_source_remote.zip', 'f097fb9865c9948cc262f3c2ff151cd1d963c95e0eb755a83bb81fd856ab7930', 'source'),
+              ('b65a_bibliography_remote.zip', '8b10577cf319102116dafe5041221f45215bf38861dbb2c702f69785a5eeb01a', 'provenance')]:
+              path = Path('recovered') / name
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, name
+              with zipfile.ZipFile(path) as archive:
+                  assert archive.testzip() is None
+                  for entry in archive.infolist():
+                      relative = Path(entry.filename)
+                      assert not relative.is_absolute() and '..' not in relative.parts
+                  archive.extractall(Path('b65a_verified') / destination)
+          PY
+      - name: Reconcile every fixed S1 source row
+        run: |
+          python prospective/macro_layered_sdm/stage_b65a_reconcile_original_links.py --root . --out b65a_verified/source
+          python prospective/macro_layered_sdm/stage_b65a_source_quality.py --out b65a_verified/source
+      - name: Independently reconstruct source joins and review additional citations
+        run: |
+          python prospective/macro_layered_sdm/stage_b65a_review_source_exports.py --root . --source b65a_verified/source --out b65a_verified/reviews/independent_source_review.json
+          python prospective/macro_layered_sdm/stage_b65a_review_additional_sources.py --root . --source b65a_verified/source --provenance b65a_verified/provenance --out b65a_verified/supplemental8
+      - name: Count fixed portfolios and original geography without scoring effects
+        run: |
+          python prospective/macro_layered_sdm/stage_b65a_support_census.py . b65a_verified/support --provenance-ledger b65a_verified/provenance/study_admission_status.csv
+          python prospective/macro_layered_sdm/stage_b65a_original_geography.py --root . --source b65a_verified/source --geometry recovered/b64_network_sources/level3.geojson --out b65a_verified/geography
+      - name: Write output and code manifest
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os
+          out = Path('b65a_verified')
+          digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+          scripts = sorted(Path('prospective/macro_layered_sdm').glob('stage_b65a_*.py'))
+          manifest = {
+              'status': 'SOURCE_RECONCILIATION_AND_CONDITIONAL_SUPPORT_COUNTS_ONLY',
+              'head_sha': os.environ['GITHUB_SHA'],
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'original_source_run_id': 47651408432,
+              'original_source_code_commit': 'fd45d5a007d72800af12985c134350d98d24eda2',
+              'ecological_effects_scored': False,
+              'independent_studies_admitted': 0,
+              'input_archives': {p.name: digest(p) for p in sorted(Path('recovered').glob('*.zip'))},
+              'geometry_sha256': digest(Path('recovered/b64_network_sources/level3.geojson')),
+              'code_sha256': {str(p): digest(p) for p in scripts},
+              'outputs': {str(p.relative_to(out)): {'bytes': p.stat().st_size, 'sha256': digest(p)}
+                          for p in sorted(out.rglob('*')) if p.is_file()},
+          }
+          (out / 'verification_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b65a-source-support-reconciled
+          path: b65a_verified/
+          retention-days: 30
+          if-no-files-found: warn
