@@ -1,0 +1,36 @@
+name: FG2 fruit guild geography sensitivity
+on:
+  push:
+    branches: [analysis/fruit-guild-macro-20261206]
+    paths:
+      - '.github/workflows/fg2-fruit-guild-geography.yml'
+      - 'prospective/macro_layered_sdm/fg2_fruit_guild_geography.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered fg2
+          gh api repos/zuizui0223/batter/actions/artifacts/15984406156/zip > recovered/fg1.zip
+          python prospective/macro_layered_sdm/fg2_fruit_guild_geography.py recovered fg2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fg2-fruit-guild-geography
+          path: fg2/
+          retention-days: 30
+          if-no-files-found: warn
