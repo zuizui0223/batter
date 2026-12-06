@@ -182,7 +182,7 @@ def evaluate(train,test,R,trait=False,null=False):
         draws=np.array(v);m["null"]={"movable_species":sum(map(len,pools)),"groups":len(pools),"distinct":len(seen),"mean":float(draws.mean()),"p_upper":float((1+(draws>=m["M0_minus_M1"]-1e-12).sum())/(DRAWS+1)) if draws.std()>1e-12 else None}
     return m,detail,draws
 # Source-only Salto matrices. Keep exact observed literal labels and counts.
-pins={"Matriz_sub-bosque.txt":"a2c51fce68cac27f920f5cace74395521db1f6af","Matriz_sub-dossel.txt":"9a3fe231f611914a88bb09eb6ecb6d97d294aac2b","Matriz_dossel.txt":"47676a5696d5d00b869b95aa8a4c0055297410d7","Matriz_tres_estratos.txt":"bba476c853eca0602b6321055ec3ce53e2aed60b"}
+pins={"Matriz_sub-bosque.txt":"a2c51fce68cac27f920f5cace74395521db1f6af","Matriz_sub-dossel.txt":"9a3fe231f611914a88bb09eb6ecb6d97d294aac2","Matriz_dossel.txt":"47676a5696d5d00b869b95aa8a4c0055297410d7","Matriz_tres_estratos.txt":"bba476c853eca0602b6321055ec3ce53e2aed60b"}
 def tab(f):
     b=(ROOT/f).read_bytes();req(blob(b)==pins[f],f+" pin")
     a=pd.read_csv(io.BytesIO(b),sep="\t",index_col=0)
