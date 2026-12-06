@@ -1,0 +1,49 @@
+name: B58E continuous diet and habitat diagnostic
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58e-diet.yml', 'prospective/macro_layered_sdm/stage_b58e_diet_habitat.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3
+      - name: Recover immutable archives and original AfroBaT
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b58e
+          gh api repos/zuizui0223/batter/actions/artifacts/15968746556/zip > recovered/scores.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15969315051/zip > recovered/support.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/b54.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911455028/zip > recovered/b55.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15907937969/zip > recovered/afro-artifact.zip
+          python - <<'PY'
+          import pathlib,zipfile,hashlib
+          p=pathlib.Path("recovered/afro-artifact.zip")
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="1341e3f9c6a47673439d03f8e56251e41dac711e6de93a14464e4ed3b5c23240"
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              n=[x for x in z.namelist() if x.endswith("41975886_AfroBaT pre-imputation dataset.zip")]
+              assert len(n)==1
+              pathlib.Path("recovered/afro.zip").write_bytes(z.read(n[0]))
+          PY
+      - run: python prospective/macro_layered_sdm/stage_b58e_diet_habitat.py recovered b58e diagnostic
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b58e-diet-habitat
+          path: b58e/
+          retention-days: 30
+          if-no-files-found: warn
