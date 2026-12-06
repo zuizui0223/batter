@@ -1,0 +1,54 @@
+name: MD-SDM4O multidomain trait source
+on:
+  push:
+    branches: [analysis/md-sdm4-observation-operator-20261205]
+    paths: [.github/workflows/md-sdm4o-trait-source.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pandas
+      - run: |
+          mkdir -p md4o
+          python - <<'PY'
+          import requests,hashlib,json,io
+          from pathlib import Path
+          import pandas as pd
+          out=Path("md4o")
+          sources={"trait_data_reported.csv":(27703263,1612538,"14ace2dff03b71c20dc923a9eb293aaadc29934e21c6f11fa30d1b70e5abab92"),"trait_data_sources.csv":(27703260,3552819,"f0d8ba1e42fabed49ffd0d4e61a577c3bfee0a787b9886c5891f8707112a1200")}
+          def get(url,cap):
+              with requests.get(url,timeout=(10,35),stream=True) as q:
+                  q.raise_for_status();b=bytearray()
+                  for c in q.iter_content(65536):
+                      b.extend(c)
+                      if len(b)>cap:raise ValueError("size cap")
+                  return bytes(b)
+          m=json.loads(get("https://api.figshare.com/v2/articles/13028255/versions/4",2_000_000));assert m["doi"]=="10.6084/m9.figshare.13028255.v4"
+          r={"doi":m["doi"],"files":[]}
+          for n,(fid,size,sha) in sources.items():
+              f=next(x for x in m["files"] if x["name"]==n);assert f["id"]==fid and f["size"]==size
+              b=get(f.get("download_url") or f["downloadUrl"],size)
+              assert len(b)==size and hashlib.sha256(b).hexdigest()==sha and hashlib.md5(b).hexdigest()==f["computed_md5"]
+              d=pd.read_csv(io.BytesIO(b),dtype=str,keep_default_na=False);assert len(d)==6263
+              (out/n).write_bytes(b)
+              r["files"].append({"name":n,"bytes":size,"sha256":sha,"md5":f["computed_md5"]})
+          p=Path("prospective/macro_community_fd/wing_call_transfer/sister_vertical_contact/macro_traits/conenna_species.csv")
+          b=p.read_bytes();h=hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest();assert h=="2659578881535ac129022f0fd595eb1724831319"
+          (out/p.name).write_bytes(b);r["acoustic"]={"git_blob":h,"sha256":hashlib.sha256(b).hexdigest(),"rows":len(pd.read_csv(io.BytesIO(b)))}
+          (out/"receipt.json").write_text(json.dumps(r,indent=2)+"\n")
+          print(json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4o-multidomain-trait-source
+          path: md4o/
+          retention-days: 90
