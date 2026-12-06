@@ -1,0 +1,54 @@
+name: B59-EXT4 NABat public data semantics
+on:
+  push:
+    branches: [prospective/dual-role-foliage-external-20261206]
+    paths: ['.github/workflows/b59-ext4-nabat-semantics.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read official file documentation only
+        run: |
+          python - <<'PY'
+          import urllib.request,json,hashlib,xml.etree.ElementTree as ET
+          from urllib.parse import urlparse
+          base="https://www.sciencebase.gov/catalog/item/6ace802b1ba49b69a5819e47?format=json"
+          def get(u,limit):
+              with urllib.request.urlopen(u,timeout=25) as r:
+                  b=r.read(limit+1)
+                  assert len(b)<=limit
+                  return b
+          x=json.loads(get(base,2_000_000))
+          out={"catalogue_id":x["id"],"files":[]}
+          for f in x.get("files",[]):
+              n=f.get("name")
+              out["files"].append({"name":n,"size":f.get("size"),"keys":sorted(f.keys())})
+              if n not in ("README.md","nabat-acoustic-data-release.xml"):continue
+              u=f.get("url") or f.get("downloadUri") or f.get("downloadUrl")
+              if not u:continue
+              try:
+                  b=get(u,2_000_000)
+                  d={"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
+                  if n=="README.md":d["readme"]=b.decode("utf-8")
+                  else:
+                      root=ET.fromstring(b)
+                      entities=[]
+                      for e in root.iter():
+                          if e.tag.split("}")[-1] in ("detailed","overview"):
+                              s=" ".join(" ".join(e.itertext()).split())
+                              if s:entities.append(s[:35000])
+                      d["entities"]=entities
+                  out[n]=d
+              except Exception as e:out[n]={"error":str(e)}
+          open("nabat_semantics.json","w").write(json.dumps(out,indent=2,ensure_ascii=False))
+          print(json.dumps(out,indent=2,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nabat-public-documentation
+          path: nabat_semantics.json
+          retention-days: 14
