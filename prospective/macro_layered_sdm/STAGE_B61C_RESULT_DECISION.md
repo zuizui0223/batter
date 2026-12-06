@@ -1,0 +1,15 @@
+# B61C executed decision — geographic resource overlap recurrence, trait-source stop
+Protocol/code commit 9c0a246b25dcf1851839d10bb2384878934816de. Run47640806894 job146054520551 successful, artifact15983658896 SHA2569f796cf9a6c3ef47356854a731f2d4675e9d5b20f21203b0d5235963a59fe301. Frozen B61A/B61B pair hashes, original Crane raw and metadata hashes verified; no ecological model refits.
+
+Exact-name raw Crane audit of 4 Old World missing taxa: Pteropus giganteus and Epomophorus wahlbergi each one explicitly LSA-labelled row but incomplete mass/span/area primitives; P. lylei and P. conspicillatus zero raw rows. P. medius zero raw rows, no name substitution. 9 of 15 New World missing taxa have raw rows, none of all19 missing targets satisfies original strict LSA and agreement criteria. Zero new wings admitted. Additional original literature candidates recorded in STAGE_B61C_SOURCE_CANDIDATES.md, not merged. Praba2023 P. giganteus n2 original measurements candidate only, area convention and screenshot review not established. P. lylei proxy wing index and E. wahlbergi exposed skin surface not treated as lifting surface. B61B all-traits ceiling Old World18 pairs <20 combined gate; no trait-effect score, p-value, threshold relaxation or claimed general law.
+
+| Geography | Lineage | Both-side rows | Full Jaccard | Regional Jaccard | Delta | Zero documented shared | Lost given original overlap | Positive groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Previous windows | New |1402|.077943682455|.124952639118|+.047008956663|.306141365821|.125966141691|5/6|
+| Full mapped grid | New |1437|.077624373222|.126295643780|+.048671270558|.307588118708|.127900279112|5/6|
+| Previous windows | Old |68|.143627112112|.130728294922|-.012898817190|.041444957496|.041444957496|4/7|
+| Full mapped grid | Old |109|.145538810705|.138855060412|-.006683750292|.027130241221|.026535966493|6/9|
+
+Weights follow original B58R (equal L2, equal L3, common-cell counts; restrict both-resource sides then renormalize). Exact previous results replayed. New World geographical concentration of documented shared resources robust to full-grid expansion, but same source, not independent replication. Old World mean decreases slightly but 6/9 individual group deltas positive; no universal direction or demonstrated lineage contrast. Different records, source geography resolution and species coverage. No p-value from insufficient independent broad groups. Zero documented shared plant is not true absence of resource overlap.
+
+Decision: B61A/B wing generalization stays SUPPORT_STOP. Do not spend another iteration on wing imputation or relax pair threshold; larger independent diet evidence and exact measured trait coverage required. Retain B59C/D horizontal predictive recurrence. Next distinct macro biological question can use full range/diet census to assess documented resource portfolio redundancy under plant losses or geographical filtering, with explicit source coverage and no claim of replacement, without wing/vertical proxy dependence. Main unchanged.
