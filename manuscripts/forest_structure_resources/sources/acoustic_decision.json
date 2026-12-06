@@ -1,0 +1,51 @@
+{
+  "technical_status": "PASS_ALL_FITS_CONVERGED",
+  "ecological_confirmation": "NOT_AUTOMATICALLY_ASSIGNED",
+  "target": "log_PF_x_U",
+  "directional_prediction": "negative",
+  "observed_models": [
+    "primary",
+    "region_adjusted",
+    "uncapped_region_adjusted",
+    "omit_forest_Aargau_region_adjusted",
+    "omit_forest_Amana_region_adjusted",
+    "omit_forest_BDFFP_region_adjusted",
+    "omit_forest_Bavarian_region_adjusted",
+    "omit_forest_Nouragues_region_adjusted",
+    "new_forests_only_region_adjusted"
+  ],
+  "observed_fit_count": 9,
+  "permutation_fit_count": 24,
+  "failures": {
+    "observed": [],
+    "permuted": []
+  },
+  "identity_checks": [
+    {
+      "analysis": "primary",
+      "both_converged": true,
+      "max_beta_difference": 0.0,
+      "passed": true
+    },
+    {
+      "analysis": "region_adjusted",
+      "both_converged": true,
+      "max_beta_difference": 0.0,
+      "passed": true
+    }
+  ],
+  "permutation_unit": "forest vegetation label within Europe or Neotropics",
+  "permutation_null": "Within-region vegetation-label exchangeability; not a conditional frequency-only null",
+  "permutation_minimum_p": 0.08333333333333333,
+  "permutation_resolution_allows_p_below_005": false,
+  "scope": "Cross-method and species-pool transfer of observed upper/lower recording ratios",
+  "matched_capture_model_fitted": false,
+  "limits": [
+    "Only five forest-level vegetation values; species rows are not additional forests",
+    "Amana and BDFFP also occur in the capture panel",
+    "Trait sources and disjoint species pools align with region",
+    "Recording detections/minutes are not independent animal counts",
+    "Nouragues upper detector is above the canopy",
+    "Acoustic detection and biological habitat use are not separated"
+  ]
+}

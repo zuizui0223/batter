@@ -1,35 +1,21 @@
 # Forest structure and food geography in bats
 
-**Integrated manuscript v0.2 — 6 December 2026 (JST).** The working draft brings together saved results on mapped richness, diet composition, food geography, capture allocation and trait depth. The primary richness hypothesis and the proposed evolutionary order were not supported by their fixed criteria. Positive predictive resource increments and the adjusted capture association are retained with their separate denominators and limits.
+**Current working manuscript v0.3 — 6 December 2026 (JST).** The fixed macroecological analyses remain unchanged. Completed acoustic transfer and the Italian local-cover follow-up do not establish stable generalization of the capture interaction. The proposed evolutionary ordering also remains unsupported.
 
-## Read the draft
-
-1. [English manuscript v0.2](MANUSCRIPT_EN_v0.2.md) — abstract, introduction, methods, results, discussion and framework references.
-2. [日本語の改訂内容](REVISION_JA.md) — central claim, retained findings and removed overstatements.
-3. [Figure captions and placement](FIGURE_PLAN_AND_CAPTIONS_EN.md) — three main figures and two supplementary figures.
-4. [Evidence ledger](EVIDENCE_LEDGER.csv) and [source interpretation](EVIDENCE_README.md) — 35 claims and exact-source links.
-5. [State](STATE.json), [source manifest](sources/manifest.json) and [figure build audit](FIGURE_BUILD_AUDIT.json) — fixed inputs and reproducibility records.
-
-## Figures
+- [English manuscript v0.3](MANUSCRIPT_EN_v0.3.md)
+- [日本語改訂記録 v0.3](REVISION_v0.3_JA.md)
+- [Figure captions v0.3](FIGURE_PLAN_AND_CAPTIONS_EN_v0.3.md) — two main and four supplementary figures
+- [Evidence ledger v0.3](EVIDENCE_LEDGER_v0.3.csv) — 42 source-linked rows
+- [Additional immutable sources](SOURCE_UPDATE_v0.3.json) — 14 Git-blob copies; [original manifest](sources/manifest.json) and [v0.2 audit](FIGURE_BUILD_AUDIT.json) unchanged
+- [State](STATE.json)
 
 | Figure | Content | Files |
 |---|---|---|
-| 1 | Foliage diversity, mapped richness and mean plant-diet fraction | [PDF](figures/fig1_structure_composition.pdf) · [SVG](figures/fig1_structure_composition.svg) · [PNG](figures/fig1_structure_composition.png) |
-| 2 | Food increments, composition forecasts and signed genus attribution | [PDF](figures/fig2_food_geography.pdf) · [SVG](figures/fig2_food_geography.svg) · [PNG](figures/fig2_food_geography.png) |
-| 3 | Call frequency by relative foliage allocation in capture odds | [PDF](figures/fig3_call_foliage.pdf) · [SVG](figures/fig3_call_foliage.svg) · [PNG](figures/fig3_call_foliage.png) |
-| S1 | Matched-species phylogenetic-depth comparison | [PDF](figures/figS1_trait_depth.pdf) · [SVG](figures/figS1_trait_depth.svg) · [PNG](figures/figS1_trait_depth.png) |
-| S2 | Aggregation order and height normalization of structural metrics | [PDF](figures/figS2_aggregation_order.pdf) · [SVG](figures/figS2_aggregation_order.svg) · [PNG](figures/figS2_aggregation_order.png) |
+| 1 | Foliage and mapped richness / diet composition | [PDF](figures/fig1_structure_composition.pdf) · [SVG](figures/fig1_structure_composition.svg) |
+| 2 | Food geography and composition attribution | [PDF](figures/fig2_food_geography.pdf) · [SVG](figures/fig2_food_geography.svg) |
+| S1 | Matched-species trait depth | [PDF](figures/figS1_trait_depth.pdf) · [SVG](figures/figS1_trait_depth.svg) |
+| S2 | Aggregation order | [PDF](figures/figS2_aggregation_order.pdf) · [SVG](figures/figS2_aggregation_order.svg) |
+| S3 | Capture interaction (unchanged former Fig. 3) | [PDF](figures/fig3_call_foliage.pdf) · [SVG](figures/fig3_call_foliage.svg) |
+| S4 | Acoustic transfer and forest-deletion estimates | [PDF](figures/figS4_acoustic_transfer.pdf) · [SVG](figures/figS4_acoustic_transfer.svg) |
 
-## Scope and rebuilding
-
-This is a retrospective manuscript integration, not a new combined preregistration or a new outcome analysis. The source manifest pins 29 exact files from six source commits. Copies of original reports retain their original context; their internal relative links may refer to their original source directory, which is linked by the manifest. The numerical ledger and captions identify the relevant source for this manuscript. Restricted raw range maps are not included.
-
-From the repository root:
-
-```bash
-python -B manuscripts/forest_structure_resources/build_figures.py
-```
-
-The command redraws Figures 1, 2 and S2 from committed numeric results and reported summaries; it fits no model and creates no inferential test. Figures 3 and S1 remain byte-identical copies of existing outputs. The build audit checks numerical partitions, source hashes and file formats. Its automatic rerun marks visual review as pending so that a previous inspection is not silently reused for new images.
-
-All evidence is bounded by the fixed source cutoff. In particular, the adopted voice revision contains the same-data database replay but no completed acoustic-outcome validation. The 72.04% composition attribution is a share of a known 6.80% error reduction, not an additional accuracy gain. The complete evolutionary order remains unsupported despite a conditional positive wing-only error sensitivity.
+The original v0.2 source manifest and build script remain intact. `python -B manuscripts/forest_structure_resources/build_figures.py` recreates the original saved-summary figures only, not S4. The added figure is copied unchanged from the audited acoustic source. No outcome models were refitted for v0.3. [Historical v0.2 manuscript](MANUSCRIPT_EN_v0.2.md) and [original v0.2 captions](FIGURE_PLAN_AND_CAPTIONS_EN.md) remain accessible.
