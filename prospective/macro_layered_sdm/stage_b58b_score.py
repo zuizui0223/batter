@@ -197,7 +197,7 @@ def boot_region(d,y,cols,g,draws=NBOOT):
     a=np.c_[np.ones(len(d)),(x-xm)/xs,(y-ym)/ys]
     ids,inv=np.unique(blocks(d,10),return_inverse=True)
     mats=np.stack([a[inv==j].T@(w[inv==j,None]*a[inv==j]) for j in range(len(ids))])
-    rng=np.random.default_rng(SEED)
+    rng=np.random.default_rng(np.random.SeedSequence([SEED,REGIONS.index(d.region.iloc[0])]))
     counts=rng.multinomial(len(ids),np.full(len(ids),1/len(ids)),size=draws)
     zz=np.einsum("bi,ijk->bjk",counts,mats)
     zz=zz/zz[:,0,0,None,None]
@@ -208,7 +208,16 @@ def boot_region(d,y,cols,g,draws=NBOOT):
         if np.any(sd[b]<=1e-12):continue
         # Same numerical rank criterion as weighted design, via Gram eigenvalues.
         eig=np.linalg.eigvalsh(X[b]);tol=(max(len(d),len(cols)+1)*np.finfo(float).eps)**2*max(1.,eig[-1])
-        if eig[0]<=max(tol,eig[-1]*1e-13):continue
+        if eig[0]<=max(tol,eig[-1]*1e-13):
+            # Direct row-level SVD handles cancellation in the sufficient-statistic matrix.
+            wb=w*counts[b,inv]; keep=wb>0
+            xb=x[keep];yb=y[keep];wb=wb[keep]/wb[keep].sum()
+            bm,bs=moments(xb,wb);by,sy=moments(yb,wb)
+            if sy<=1e-12 or np.any(bs<=1e-12):continue
+            Ab=np.c_[np.ones(len(xb)),(xb-bm)/bs]*np.sqrt(wb)[:,None]
+            if np.linalg.matrix_rank(Ab)!=Ab.shape[1]:continue
+            out[b]=np.linalg.lstsq(Ab,(yb-by)/sy*np.sqrt(wb),rcond=None)[0][j+1]
+            continue
         try:out[b]=np.linalg.solve(X[b],Y[b])[j]*sd[b,j]/sd[b,-1]
         except np.linalg.LinAlgError:continue
     return out
@@ -279,6 +288,38 @@ def blocked_cv(d,info,ycol):
     valid=[v["gain"] for v in reg.values() if v["gain"] is not None and v["retention"]>=.8]
     return {"regions":reg,"mean_gain":float(np.mean(valid)) if valid else None,
             "positive_regions":sum(v>0 for v in valid),"valid_regions":len(valid),"folds":folds}
+def leave_region_out(d,info,ycol):
+    # Descriptive pooled continuous-predictor transfer; no region indicators.
+    rr=support_regions(info)
+    if len(rr)<4:return {"status":"SUPPORT_STOP"}
+    dd=d[d.region.isin(rr)].copy(); rows=[]
+    for held in rr:
+        train=dd[dd.region!=held];test=dd[dd.region==held]
+        w=np.zeros(len(train))
+        for r in rr:
+            if r==held:continue
+            z=train.region.to_numpy()==r;w[z]=weight(train[z],5)/(len(rr)-1)
+        # Only exact duplicates/constants in train are removed; no outcome-based selection.
+        design=clean(train,DES,w)
+        if design["status"]!="PASS":
+            rows.append({"region":held,"status":"STOP","design":design});continue
+        models=designs(design["columns"]); y=train[ycol].to_numpy(float); q=test[ycol].to_numpy(float);we=weight(test,5);loss={}
+        for key,cols in models.items():
+            v=ridge_predict(train[cols].to_numpy(float),y,test[cols].to_numpy(float),w)
+            if v is None:break
+            p,m,s=v;loss[key]=float(we@(((q-m)/s-p)**2))
+        if len(loss)!=4:rows.append({"region":held,"status":"STOP"});continue
+        rows.append({"region":held,"status":"PASS","gain":loss["M1"]-loss["M2"],**loss})
+    valid=[v["gain"] for v in rows if v["status"]=="PASS"]
+    return {"status":"PASS" if len(valid)==len(rr) else "SUPPORT_STOP","regions":rows,"mean_gain":float(np.mean(valid)) if valid else None}
+
+def model_fits(d,info,ycol):
+    out={}
+    for r in support_regions(info):
+        a=d[d.region==r]
+        out[r]={k:fit(a,a[ycol],cols) for k,cols in designs(info[r]["columns"]).items()}
+    return out
+
 def neighborhood(d,info,ycol):
     result={}
     for r in support_regions(info):
@@ -305,8 +346,9 @@ def family_counts(d,info,M,fam,parent_index):
         ans[r]=rr
     return ans
 def restricted_null(d,info,M,labels,known,groups,parent_index,grain=5):
-    rng=np.random.default_rng(SEED);vals=[];details={}
+    vals=[];details={}
     for r in support_regions(info):
+        rng=np.random.default_rng(np.random.SeedSequence([SEED,REGIONS.index(r)]))
         a=d[d.region==r].copy();cols=info[r]["columns"];w=weight(a,grain)
         mat=M[[parent_index[int(v)] for v in a.parent_id]][:,known].tocsr()
         active=np.asarray(mat.sum(0)).ravel()>0
@@ -324,7 +366,9 @@ def restricted_null(d,info,M,labels,known,groups,parent_index,grain=5):
             return float(L@y/ys) if ys>1e-12 else np.nan
         obs=value(y)
         direct=fit(a,y,cols,grain)
-        require(direct is not None and np.isclose(obs,direct["std"][F],rtol=1e-7,atol=1e-9),"null observed replay")
+        if direct is None:
+            return {"status":"STOP","reason":"constant observed breadth or rank","region":r,"regions":details},None
+        require(np.isclose(obs,direct["std"][F],rtol=1e-7,atol=1e-9),"null observed replay")
         scores=[];seen=set()
         for start in range(0,NNULL,32):
             k=min(32,NNULL-start);z=np.tile(lab[:,None],(1,k))
@@ -383,6 +427,16 @@ def selftest():
     e=pd.DataFrame({"richness":[3,0,3]});e=composition(e,mat,z,labels,known)
     require(np.isclose(e.breadth.iloc[0],2/3) and np.isnan(e.breadth.iloc[1]) and np.isclose(e.breadth.iloc[2],2/3),"synthetic breadth")
     require(holm({"a":.01,"b":.04,"c":.02,"d":None})=={"a":.04,"b":.08,"c":.06,"d":None},"Holm")
+    # Direct bootstrap replay for one draw, using the identical block multiplicities.
+    w=weight(d,5);ids,inv=np.unique(blocks(d,10),return_inverse=True)
+    rr=np.random.default_rng(np.random.SeedSequence([SEED,0]))
+    cnt=rr.multinomial(len(ids),np.full(len(ids),1/len(ids)),size=199)[0]
+    wb=w*cnt[inv];mask=wb>0;wb=wb[mask]/wb[mask].sum()
+    cc=info["Europe"]["columns"];xx=d.loc[mask,cc].to_numpy(float);yy=d.loc[mask,"outcome"].to_numpy()
+    xm,xs=moments(xx,wb);ym,ys=moments(yy,wb)
+    A=np.c_[np.ones(len(yy)),(xx-xm)/xs]*np.sqrt(wb)[:,None]
+    direct=np.linalg.lstsq(A,(yy-ym)/ys*np.sqrt(wb),rcond=None)[0][cc.index(F)+1]
+    require(np.isclose(q[0],direct,rtol=1e-9,atol=1e-10),"bootstrap sufficient statistics replay")
     dump(OUT/"selftest.json",{"status":"PASS","empirical":False,"slope":f["std"][F],
          "bootstrap":interval(q),"cv_gain":cv["mean_gain"],"tests":["design","WLS","bootstrap","blocked CV","breadth","Holm"]})
     print("B58B_SELFTEST_PASS",flush=True)
@@ -401,6 +455,8 @@ def score(data,plan,frames):
             if v is not None:pd.DataFrame({"draw":np.arange(len(v)),"slope":v}).to_csv(OUT/f"{arm}_{name}_bootstrap.csv",index=False)
         if arm=="primary":
             ans["h1_cv"]=blocked_cv(a,z["h1"],"log_all_richness")
+            ans["h1_leave_region_out"]=leave_region_out(a,z["h1"],"log_all_richness")
+            ans["h1_model_fits"]=model_fits(a,z["h1"],"log_all_richness")
             ans["h1_neighborhood"]=neighborhood(a,z["h1"],"log_all_richness")
             ans["family_counts"]=family_counts(a,z["h1"],M,fam,ix)
             category={};ps={}
