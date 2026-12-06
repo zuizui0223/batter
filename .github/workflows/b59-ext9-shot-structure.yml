@@ -1,0 +1,67 @@
+name: B59-EXT9 wide shot-derived structure database
+on:
+  push:
+    branches: [prospective/dual-role-foliage-external-20261206]
+    paths: ['.github/workflows/b59-ext9-shot-structure.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip -q install numpy==2.2.6 pandas==2.2.3 pyproj==3.7.1
+      - name: Recover original support and freeze one shared plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p recovered plan
+          gh api repos/zuizui0223/batter/actions/artifacts/15968746556/zip > recovered/scores.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/b54.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15686265288/zip > recovered/gedi.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15572586141/zip > recovered/environment.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911971675/zip > recovered/b57.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15980634077/zip > recovered/ext8.zip
+          python prospective/macro_layered_sdm/stage_b59_ext9_availability_structure.py plan recovered plan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ext9-plan
+          path: plan/
+          retention-days: 30
+  acquire:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        region: [Europe, North_America, East_Asia, South_America, Africa]
+        shard: [0, 1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      AWS_EC2_METADATA_DISABLED: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ext9-plan
+          path: plan
+      - run: python -m pip -q install 'gedidb @ git+https://github.com/simonbesnard1/gedidb.git@cb42331f86fd64e4e9d4b9e5ecac7abadb6c2cd9' pyproj
+      - run: python prospective/macro_layered_sdm/stage_b59_ext9_availability_structure.py acquire plan/plan.json ext9 "${{ matrix.region }}" "${{ matrix.shard }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ext9-${{ matrix.region }}-${{ matrix.shard }}
+          path: ext9/
+          retention-days: 30
+          if-no-files-found: warn
