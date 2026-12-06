@@ -1,0 +1,742 @@
+{
+  "all_new_scores_descriptive": true,
+  "b60c_replay": {
+    "absolute_tolerance": 1e-11,
+    "checked_numeric_values": 18106,
+    "checked_values": 22006,
+    "endpoint_summaries": {
+      "hellinger_composition_fixed12": {
+        "CFR_error": 0.10702460552293162,
+        "CF_error": 0.1188778733150581,
+        "areas": 27,
+        "confidence_interval": null,
+        "degenerate_areas": 0,
+        "gain": 0.011853267792126488,
+        "groups": 6,
+        "leave_one_group_gain_range": [
+          0.0029769738257067165,
+          0.02081913040666245
+        ],
+        "p_value": null,
+        "positive_groups": 4,
+        "relative_error_reduction": 0.09970962182938917,
+        "status": "DESCRIPTIVE"
+      },
+      "mapped_mass_fixed12": {
+        "CFR_error": 2.132416671549831,
+        "CF_error": 3.672058058499688,
+        "areas": 58,
+        "confidence_interval": null,
+        "degenerate_areas": 0,
+        "gain": 1.5396413869498569,
+        "groups": 11,
+        "leave_one_group_gain_range": [
+          0.40520172725198533,
+          1.9013297322850824
+        ],
+        "p_value": null,
+        "positive_groups": 7,
+        "relative_error_reduction": 0.419285687323505,
+        "status": "DESCRIPTIVE"
+      },
+      "regional_wing_Q_fixed8": {
+        "CFR_error": 0.003583199932833904,
+        "CF_error": 0.003927436441298626,
+        "areas": 27,
+        "confidence_interval": null,
+        "degenerate_areas": 0,
+        "gain": 0.00034423650846472235,
+        "groups": 6,
+        "leave_one_group_gain_range": [
+          7.129549016937493e-05,
+          0.00046432485131715133
+        ],
+        "p_value": null,
+        "positive_groups": 4,
+        "relative_error_reduction": 0.08764916087372734,
+        "status": "DESCRIPTIVE"
+      }
+    },
+    "exact_original_input_keys_and_values": true,
+    "max_abs_error": 1.3877787807814457e-17,
+    "max_abs_error_context": "zero_nonzero_mse_decomposition.csv.gain_contribution[31]",
+    "reference_result_sha256": "cddd7513004cdee9b64c8a7905b61cb522346065645e75cdd84e80956fb7fd6f",
+    "status": "PASS",
+    "verified_files": [
+      "area_endpoints.csv",
+      "processed_forecasts.csv.gz",
+      "wing_trait_rows.csv",
+      "wing_standardization.csv",
+      "wing_distance_matrix.csv",
+      "fruit_roster.csv",
+      "projection_audit.csv",
+      "mass_coverage.csv",
+      "group_errors.csv",
+      "zero_nonzero_mse_decomposition.csv"
+    ]
+  },
+  "background_is_all_regional_flora": false,
+  "checks": {
+    "b60c_replay": "PASS",
+    "fixed_12_species_by_58_area_rows": 696,
+    "fixed_8_wing_species_by_58_area_rows": 464,
+    "max_b60c_replay_abs_error": 1.3877787807814457e-17,
+    "max_decomposition_abs_error": 6.938893903907228e-18,
+    "max_pair_variance_Q_abs_error": 8.326672684688674e-17,
+    "no_models_fit": true,
+    "no_random_draws": true,
+    "original_raw_mse": "PASS",
+    "shared_union_not_rebuilt": true,
+    "source_hashes": "PASS",
+    "status": "PASS"
+  },
+  "claim_limits": {
+    "B60A_or_B60B_rescue": false,
+    "abundance_weighted_FD": false,
+    "equal_realized_model_complexity_claim": false,
+    "fruit_nectar_comparison": false,
+    "independent_FHD_effect": false,
+    "independent_new_validation_data": false,
+    "independent_resource_identity_or_causality": false,
+    "local_coexistence_or_mean_cell_FD": false,
+    "measured_vertical_use": false,
+    "nectar_effect_scored": false
+  },
+  "comparisons": {
+    "own_food_given_shared": {
+      "baseline": "CF_background",
+      "candidate": "CF_both_R_background",
+      "endpoint_summaries": {
+        "hellinger_composition_fixed12": {
+          "areas": 27,
+          "baseline_error": 0.11627715777682403,
+          "candidate_error": 0.10837525689888423,
+          "confidence_interval": null,
+          "degenerate_areas": 0,
+          "gain": 0.007901900877939792,
+          "groups": 6,
+          "leave_one_group_gain_range": [
+            0.003842217835885106,
+            0.014238303109205161
+          ],
+          "p_value": null,
+          "positive_groups": 5,
+          "relative_error_reduction": 0.06795746498298717,
+          "status": "DESCRIPTIVE"
+        },
+        "mapped_mass_fixed12": {
+          "areas": 58,
+          "baseline_error": 2.292531667018416,
+          "candidate_error": 2.085158496947945,
+          "confidence_interval": null,
+          "degenerate_areas": 0,
+          "gain": 0.20737317007047124,
+          "groups": 11,
+          "leave_one_group_gain_range": [
+            -0.14165069309911676,
+            0.3835040594245271
+          ],
+          "p_value": null,
+          "positive_groups": 8,
+          "relative_error_reduction": 0.09045596754620762,
+          "status": "DESCRIPTIVE"
+        },
+        "regional_wing_Q_fixed8": {
+          "areas": 27,
+          "baseline_error": 0.004413293914470963,
+          "candidate_error": 0.004174939742996476,
+          "confidence_interval": null,
+          "degenerate_areas": 0,
+          "gain": 0.00023835417147448723,
+          "groups": 6,
+          "leave_one_group_gain_range": [
+            5.9581851699904096e-05,
+            0.00031467819337665587
+          ],
+          "p_value": null,
+          "positive_groups": 3,
+          "relative_error_reduction": 0.05400822517007898,
+          "status": "DESCRIPTIVE"
+        }
+      },
+      "role": "focal",
+      "species_mse_decomposition": {
+        "projected": {
+          "additivity_abs_error": 6.938893903907228e-18,
+          "hierarchy": "equal 11 groups; each stratum retains all-area denominator within group",
+          "strata": {
+            "all": {
+              "baseline_contribution": 0.06263800404716947,
+              "candidate_contribution": 0.05365074908898307,
+              "gain_contribution": 0.008987254958186398,
+              "gain_share_of_total": 1.0
+            },
+            "observed_roster_empty": {
+              "baseline_contribution": 0.01418178449874768,
+              "candidate_contribution": 0.009546335738282107,
+              "gain_contribution": 0.004635448760465571,
+              "gain_share_of_total": 0.5157802668370044
+            },
+            "observed_roster_nonempty": {
+              "baseline_contribution": 0.04845621954842179,
+              "candidate_contribution": 0.04410441335070096,
+              "gain_contribution": 0.004351806197720826,
+              "gain_share_of_total": 0.48421973316299555
+            }
+          }
+        },
+        "raw": {
+          "additivity_abs_error": 1.734723475976807e-18,
+          "hierarchy": "equal 11 groups; each stratum retains all-area denominator within group",
+          "strata": {
+            "all": {
+              "baseline_contribution": 0.06805117896471086,
+              "candidate_contribution": 0.05806576431393773,
+              "gain_contribution": 0.009985414650773135,
+              "gain_share_of_total": 1.0
+            },
+            "observed_roster_empty": {
+              "baseline_contribution": 0.018130776068100183,
+              "candidate_contribution": 0.01232503360482942,
+              "gain_contribution": 0.005805742463270764,
+              "gain_share_of_total": 0.5814222710141783
+            },
+            "observed_roster_nonempty": {
+              "baseline_contribution": 0.04992040289661068,
+              "candidate_contribution": 0.04574073070910831,
+              "gain_contribution": 0.004179672187502369,
+              "gain_share_of_total": 0.4185777289858216
+            }
+          }
+        }
+      }
+    },
+    "own_food_replaces_shared": {
+      "baseline": "CF_background",
+      "candidate": "CFR",
+      "endpoint_summaries": {
+        "hellinger_composition_fixed12": {
+          "areas": 27,
+          "baseline_error": 0.11627715777682403,
+          "candidate_error": 0.10702460552293162,
+          "confidence_interval": null,
+          "degenerate_areas": 0,
+          "gain": 0.009252552253892425,
+          "groups": 6,
+          "leave_one_group_gain_range": [
+            0.0025265811257992347,
+            0.015955324264477874
+          ],
+          "p_value": null,
+          "positive_groups": 4,
+          "relative_error_reduction": 0.0795732578160471,
+          "status": "DESCRIPTIVE"
+        },
+        "mapped_mass_fixed12": {
+          "areas": 58,
+          "baseline_error": 2.292531667018416,
+          "candidate_error": 2.132416671549831,
+          "confidence_interval": null,
+          "degenerate_areas": 0,
+          "gain": 0.16011499546858543,
+          "groups": 11,
+          "leave_one_group_gain_range": [
+            0.04117141683375682,
+            0.20256435194080152
+          ],
+          "p_value": null,
+          "positive_groups": 7,
+          "relative_error_reduction": 0.06984199946813593,
+          "status": "DESCRIPTIVE"
+        },
+        "regional_wing_Q_fixed8": {
+          "areas": 27,
+          "baseline_error": 0.004413293914470963,
+          "candidate_error": 0.003583199932833904,
+          "confidence_interval": null,
+          "degenerate_areas": 0,
+          "gain": 0.0008300939816370594,
+          "groups": 6,
+          "leave_one_group_gain_range": [
+            6.820778963951367e-05,
+            0.001030554833545218
+          ],
+          "p_value": null,
+          "positive_groups": 4,
+          "relative_error_reduction": 0.1880894401606074,
+          "status": "DESCRIPTIVE"
+        }
+      },
+      "role": "diagnostic",
+      "species_mse_decomposition": {
+        "projected": {
+          "additivity_abs_error": 6.938893903907228e-18,
+          "hierarchy": "equal 11 groups; each stratum retains all-area denominator within group",
+          "strata": {
+            "all": {
+              "baseline_contribution": 0.06263800404716947,
+              "candidate_contribution": 0.054573278188572466,
+              "gain_contribution": 0.008064725858597004,
+              "gain_share_of_total": 1.0
+            },
+            "observed_roster_empty": {
+              "baseline_contribution": 0.01418178449874768,
+              "candidate_contribution": 0.011961181575094775,
+              "gain_contribution": 0.0022206029236529036,
+              "gain_share_of_total": 0.27534760171491
+            },
+            "observed_roster_nonempty": {
+              "baseline_contribution": 0.04845621954842179,
+              "candidate_contribution": 0.04261209661347769,
+              "gain_contribution": 0.0058441229349441015,
+              "gain_share_of_total": 0.7246523982850901
+            }
+          }
+        },
+        "raw": {
+          "additivity_abs_error": 6.938893903907228e-18,
+          "hierarchy": "equal 11 groups; each stratum retains all-area denominator within group",
+          "strata": {
+            "all": {
+              "baseline_contribution": 0.06805117896471086,
+              "candidate_contribution": 0.05937720770027706,
+              "gain_contribution": 0.0086739712644338,
+              "gain_share_of_total": 1.0
+            },
+            "observed_roster_empty": {
+              "baseline_contribution": 0.018130776068100183,
+              "candidate_contribution": 0.015197081943607138,
+              "gain_contribution": 0.002933694124493048,
+              "gain_share_of_total": 0.3382181050705322
+            },
+            "observed_roster_nonempty": {
+              "baseline_contribution": 0.04992040289661068,
+              "candidate_contribution": 0.044180125756669915,
+              "gain_contribution": 0.005740277139940753,
+              "gain_share_of_total": 0.6617818949294678
+            }
+          }
+        }
+      }
+    }
+  },
+  "endpoint_model_summaries": {
+    "hellinger_composition_fixed12": {
+      "CF": {
+        "areas": 27,
+        "degenerate_areas": 0,
+        "error": 0.1188778733150581,
+        "groups": 6,
+        "status": "DESCRIPTIVE"
+      },
+      "CFR": {
+        "areas": 27,
+        "degenerate_areas": 0,
+        "error": 0.10702460552293162,
+        "groups": 6,
+        "status": "DESCRIPTIVE"
+      },
+      "CF_background": {
+        "areas": 27,
+        "degenerate_areas": 0,
+        "error": 0.11627715777682403,
+        "groups": 6,
+        "status": "DESCRIPTIVE"
+      },
+      "CF_both_R_background": {
+        "areas": 27,
+        "degenerate_areas": 0,
+        "error": 0.10837525689888423,
+        "groups": 6,
+        "status": "DESCRIPTIVE"
+      }
+    },
+    "mapped_mass_fixed12": {
+      "CF": {
+        "areas": 58,
+        "degenerate_areas": 0,
+        "error": 3.672058058499688,
+        "groups": 11,
+        "status": "DESCRIPTIVE"
+      },
+      "CFR": {
+        "areas": 58,
+        "degenerate_areas": 0,
+        "error": 2.132416671549831,
+        "groups": 11,
+        "status": "DESCRIPTIVE"
+      },
+      "CF_background": {
+        "areas": 58,
+        "degenerate_areas": 0,
+        "error": 2.292531667018416,
+        "groups": 11,
+        "status": "DESCRIPTIVE"
+      },
+      "CF_both_R_background": {
+        "areas": 58,
+        "degenerate_areas": 0,
+        "error": 2.085158496947945,
+        "groups": 11,
+        "status": "DESCRIPTIVE"
+      }
+    },
+    "regional_wing_Q_fixed8": {
+      "CF": {
+        "areas": 27,
+        "degenerate_areas": 0,
+        "error": 0.003927436441298626,
+        "groups": 6,
+        "status": "DESCRIPTIVE"
+      },
+      "CFR": {
+        "areas": 27,
+        "degenerate_areas": 0,
+        "error": 0.003583199932833904,
+        "groups": 6,
+        "status": "DESCRIPTIVE"
+      },
+      "CF_background": {
+        "areas": 27,
+        "degenerate_areas": 0,
+        "error": 0.004413293914470963,
+        "groups": 6,
+        "status": "DESCRIPTIVE"
+      },
+      "CF_both_R_background": {
+        "areas": 27,
+        "degenerate_areas": 0,
+        "error": 0.004174939742996476,
+        "groups": 6,
+        "status": "DESCRIPTIVE"
+      }
+    }
+  },
+  "focal_comparison": "own_food_given_shared",
+  "focal_endpoint": "regional_wing_Q_fixed8",
+  "model_definitions": {
+    "CF": "original retained environment and forest predictors including foliage entropy",
+    "CFR": "CF plus species-specific strict documented-food fraction",
+    "CF_background": "CF plus shared documented-food union fraction, original fold-specific qualifying cohort",
+    "CF_both_R_background": "CF plus shared union and species-specific strict documented-food fractions"
+  },
+  "original_raw_mse_replay": {
+    "groups": 11,
+    "hierarchy": "equal level2; equal eligible species within level2; equal areas within species-level2",
+    "models": {
+      "CF": {
+        "MSE": 0.07663399414871137,
+        "abs_error": 0.0,
+        "expected": 0.07663399414871137,
+        "reference_precision": "full stored precision",
+        "tolerance": 1e-12
+      },
+      "CFR": {
+        "MSE": 0.05584535537254107,
+        "abs_error": 0.0,
+        "expected": 0.05584535537254107,
+        "reference_precision": "full stored precision",
+        "tolerance": 1e-12
+      },
+      "CF_background": {
+        "MSE": 0.06349165668121602,
+        "abs_error": 3.18783985320259e-10,
+        "expected": 0.063491657,
+        "reference_precision": "published nine-decimal rounding",
+        "tolerance": 5.00001e-10
+      },
+      "CF_both_R_background": {
+        "MSE": 0.0550186265449699,
+        "abs_error": 4.5503010387415443e-10,
+        "expected": 0.055018627,
+        "reference_precision": "published nine-decimal rounding",
+        "tolerance": 5.00001e-10
+      }
+    },
+    "species_fold_pairs": 152,
+    "status": "PASS"
+  },
+  "primary_support_reason": "6 informative held geographic groups < unchanged minimum 8",
+  "primary_transfer_adopted": false,
+  "primary_transfer_status": "SUPPORT_STOP",
+  "projection": "clip raw forecasts to [0,1]; no fitted calibration",
+  "projection_audit": [
+    {
+      "above_one_count": 34,
+      "above_one_fraction": 0.04239401496259352,
+      "added_at_lower_bound": 19.984154179912895,
+      "below_zero_count": 207,
+      "below_zero_fraction": 0.2581047381546135,
+      "model": "CF",
+      "n_values": 802,
+      "raw_max": 1.3384620758982848,
+      "raw_min": -0.4950895940346766,
+      "removed_at_upper_bound": 3.8151312919316345,
+      "roster": "available_full_cohort_variable_roster"
+    },
+    {
+      "above_one_count": 18,
+      "above_one_fraction": 0.022443890274314215,
+      "added_at_lower_bound": 19.805284131170417,
+      "below_zero_count": 245,
+      "below_zero_fraction": 0.3054862842892768,
+      "model": "CFR",
+      "n_values": 802,
+      "raw_max": 1.2908892020282023,
+      "raw_min": -0.535725460463405,
+      "removed_at_upper_bound": 1.9152669294586702,
+      "roster": "available_full_cohort_variable_roster"
+    },
+    {
+      "above_one_count": 23,
+      "above_one_fraction": 0.028678304239401497,
+      "added_at_lower_bound": 22.43232433145009,
+      "below_zero_count": 256,
+      "below_zero_fraction": 0.3192019950124688,
+      "model": "CF_background",
+      "n_values": 802,
+      "raw_max": 1.2930041861036532,
+      "raw_min": -0.5539750080315684,
+      "removed_at_upper_bound": 2.48574325455105,
+      "roster": "available_full_cohort_variable_roster"
+    },
+    {
+      "above_one_count": 20,
+      "above_one_fraction": 0.02493765586034913,
+      "added_at_lower_bound": 20.064853512213613,
+      "below_zero_count": 250,
+      "below_zero_fraction": 0.3117206982543641,
+      "model": "CF_both_R_background",
+      "n_values": 802,
+      "raw_max": 1.3305774829635415,
+      "raw_min": -0.4528198453530305,
+      "removed_at_upper_bound": 2.493448477918035,
+      "roster": "available_full_cohort_variable_roster"
+    },
+    {
+      "above_one_count": 34,
+      "above_one_fraction": 0.04885057471264368,
+      "added_at_lower_bound": 17.173235169356484,
+      "below_zero_count": 178,
+      "below_zero_fraction": 0.2557471264367816,
+      "model": "CF",
+      "n_values": 696,
+      "raw_max": 1.3384620758982848,
+      "raw_min": -0.4950895940346766,
+      "removed_at_upper_bound": 3.8151312919316345,
+      "roster": "composition_fixed12"
+    },
+    {
+      "above_one_count": 18,
+      "above_one_fraction": 0.02586206896551724,
+      "added_at_lower_bound": 16.346396792862393,
+      "below_zero_count": 201,
+      "below_zero_fraction": 0.28879310344827586,
+      "model": "CFR",
+      "n_values": 696,
+      "raw_max": 1.2908892020282023,
+      "raw_min": -0.535725460463405,
+      "removed_at_upper_bound": 1.9152669294586702,
+      "roster": "composition_fixed12"
+    },
+    {
+      "above_one_count": 23,
+      "above_one_fraction": 0.033045977011494254,
+      "added_at_lower_bound": 18.419364136703464,
+      "below_zero_count": 209,
+      "below_zero_fraction": 0.30028735632183906,
+      "model": "CF_background",
+      "n_values": 696,
+      "raw_max": 1.2930041861036532,
+      "raw_min": -0.5539750080315684,
+      "removed_at_upper_bound": 2.48574325455105,
+      "roster": "composition_fixed12"
+    },
+    {
+      "above_one_count": 20,
+      "above_one_fraction": 0.028735632183908046,
+      "added_at_lower_bound": 16.06673634853166,
+      "below_zero_count": 205,
+      "below_zero_fraction": 0.29454022988505746,
+      "model": "CF_both_R_background",
+      "n_values": 696,
+      "raw_max": 1.3305774829635415,
+      "raw_min": -0.4299987711991711,
+      "removed_at_upper_bound": 2.493448477918035,
+      "roster": "composition_fixed12"
+    },
+    {
+      "above_one_count": 32,
+      "above_one_fraction": 0.06896551724137931,
+      "added_at_lower_bound": 12.659440458173009,
+      "below_zero_count": 111,
+      "below_zero_fraction": 0.23922413793103448,
+      "model": "CF",
+      "n_values": 464,
+      "raw_max": 1.3384620758982848,
+      "raw_min": -0.4950895940346766,
+      "removed_at_upper_bound": 3.3647604892051435,
+      "roster": "wing_fixed8"
+    },
+    {
+      "above_one_count": 17,
+      "above_one_fraction": 0.036637931034482756,
+      "added_at_lower_bound": 11.30898130250312,
+      "below_zero_count": 120,
+      "below_zero_fraction": 0.25862068965517243,
+      "model": "CFR",
+      "n_values": 464,
+      "raw_max": 1.2908892020282023,
+      "raw_min": -0.535725460463405,
+      "removed_at_upper_bound": 1.77161305201772,
+      "roster": "wing_fixed8"
+    },
+    {
+      "above_one_count": 20,
+      "above_one_fraction": 0.04310344827586207,
+      "added_at_lower_bound": 12.37457549637575,
+      "below_zero_count": 127,
+      "below_zero_fraction": 0.27370689655172414,
+      "model": "CF_background",
+      "n_values": 464,
+      "raw_max": 1.2930041861036532,
+      "raw_min": -0.5539750080315684,
+      "removed_at_upper_bound": 2.364666789429584,
+      "roster": "wing_fixed8"
+    },
+    {
+      "above_one_count": 19,
+      "above_one_fraction": 0.040948275862068964,
+      "added_at_lower_bound": 10.975612927340139,
+      "below_zero_count": 125,
+      "below_zero_fraction": 0.26939655172413796,
+      "model": "CF_both_R_background",
+      "n_values": 464,
+      "raw_max": 1.3305774829635415,
+      "raw_min": -0.4299987711991711,
+      "removed_at_upper_bound": 2.3292257355000476,
+      "roster": "wing_fixed8"
+    }
+  ],
+  "shared_union_includes_focal_species": true,
+  "shared_union_not_rebuilt_for_fixed_rosters": true,
+  "source_receipts": {
+    "analysis_sha256": "51433d406485d93d17262e0b69c8f879df3a1bbc44fc9a975bd42b865c57b141",
+    "atlas_archive_bytes": 41876971,
+    "atlas_archive_sha256": "61a9218aabe66fcf34ca5eaaae10a778d9167c0a3282016637db9ff26cb2c8d1",
+    "atlas_artifact_id": 15977111477,
+    "atlas_members": {
+      "fruit_held_area_forecasts.csv.gz": "502c1124dfd071e0cf40eb5c8607b45d3f91990fb67b910d42860a5b6a8cc437",
+      "result.json": "2bbca223bae655da275078ab4d1c9dfdca0831d2afdd585b14e887144c0eb802",
+      "source_taxon_catalogue.csv": "4910d33494074ad57734932f1e2d901a7bd82721d9ea3e751515a0074989ba3c"
+    },
+    "b58h_archive_sha256": "ce6cabe2e7815b7575196962d7950d57d8e4c3a196609c022902b8aa31b6f937",
+    "b58h_artifact_id": 15972125669,
+    "b60c_archive_bytes": 124417,
+    "b60c_archive_sha256": "6cb8b7112178e73ad31714d8f04c7ca64d0a1a87483fa074f8d92c2d71cf6223",
+    "b60c_artifact_id": 15986602221,
+    "b60c_manifest_entries_verified": 17,
+    "b60c_result_sha256": "cddd7513004cdee9b64c8a7905b61cb522346065645e75cdd84e80956fb7fd6f",
+    "protocol_commit": "e21685e95c50f134d6677264ab67fc2b9a72b03a",
+    "protocol_sha256": "aa8d71694b536c8863ff7de18b278e7ae129b109d201fddbce8ed924a0de080a",
+    "shared_union_definition_preserved": true,
+    "workflow_commit": "792840763d90b9f02747aba41792599b14f0a160",
+    "zip_crc": "PASS"
+  },
+  "species_coverage": {
+    "wing_of_composition_roster": 0.6666666666666666,
+    "wing_of_original_fruit_cohort": 0.5714285714285714
+  },
+  "stage": "B60D",
+  "support": {
+    "b60c_support_unchanged": true,
+    "fruit": {
+      "areas": 58,
+      "available_rows": 802,
+      "available_species": 14,
+      "complete_EO_CD_species_in_full_cohort": 0,
+      "complete_all_area_roster": [
+        "artibeus jamaicensis",
+        "artibeus lituratus",
+        "artibeus obscurus",
+        "artibeus planirostris",
+        "carollia brevicauda",
+        "carollia perspicillata",
+        "chiroderma villosum",
+        "glossophaga longirostris",
+        "glossophaga soricina",
+        "leptonycteris curasoae",
+        "sturnira lilium",
+        "sturnira ludovici"
+      ],
+      "composition_observed_multispecies_areas": 27,
+      "composition_observed_nonempty_areas": 27,
+      "composition_observed_nonempty_groups": [
+        79,
+        80,
+        82,
+        83,
+        84,
+        85
+      ],
+      "composition_species": 12,
+      "excluded_incomplete_species": [
+        "carollia castanea",
+        "vampyriscus nymphaea"
+      ],
+      "groups": 11,
+      "wing_genera": 5,
+      "wing_informative_areas": 27,
+      "wing_informative_groups": [
+        79,
+        80,
+        82,
+        83,
+        84,
+        85
+      ],
+      "wing_observed_multispecies_areas": 27,
+      "wing_observed_nonempty_areas": 27,
+      "wing_observed_nonempty_groups": [
+        79,
+        80,
+        82,
+        83,
+        84,
+        85
+      ],
+      "wing_roster": [
+        "artibeus jamaicensis",
+        "artibeus lituratus",
+        "carollia brevicauda",
+        "carollia perspicillata",
+        "chiroderma villosum",
+        "glossophaga soricina",
+        "sturnira lilium",
+        "sturnira ludovici"
+      ],
+      "wing_species": 8
+    },
+    "minimum_informative_geographic_groups": 8,
+    "primary_status_before_scores": "SUPPORT_STOP"
+  },
+  "trait_distance": "mean squared standardized natural-log axis distance",
+  "trait_scale": [
+    {
+      "ddof": 0,
+      "mean": 1.8626124993202806,
+      "n": 264,
+      "population_sd": 0.16210985101714137,
+      "trait": "AR",
+      "transform": "natural_log"
+    },
+    {
+      "ddof": 0,
+      "mean": 2.278417998267712,
+      "n": 264,
+      "population_sd": 0.5023034031866294,
+      "trait": "WL_N_m2",
+      "transform": "natural_log"
+    }
+  ]
+}
