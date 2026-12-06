@@ -1,0 +1,92 @@
+name: B59E prey provenance and dietary source recovery
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59e-prey-provenance.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 requests==2.32.5 openpyxl==3.1.5
+      - name: Recover public GloBI citation fields and original article source data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b59e
+          gh api repos/zuizui0223/batter/actions/artifacts/15979206578/zip > recovered/batbase.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978967463/zip > recovered/galan.zip
+          python - <<'PY'
+          import json,io,hashlib,zipfile,collections
+          from pathlib import Path
+          import requests,pandas as pd,openpyxl
+          o=Path("b59e")
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def readz(f,pin,member):
+              b=Path("recovered",f).read_bytes();assert sha(b)==pin
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert z.testzip() is None
+                  a=[n for n in z.namelist() if n.endswith(member)];assert len(a)==1
+                  return z.read(a[0])
+          b=readz("batbase.zip","f46b8fcfd3ee70adb1dd44a8eaf72ccb3b67f5100cb00e9085b3574d553d25cf","batbase_query.csv")
+          assert sha(b)=="e91757a108a8c362ed9d21b96b032d936dd37ba94f356ac81485c82d060eec7f"
+          old=pd.read_csv(io.BytesIO(b),dtype=str,keep_default_na=False);assert len(old)==5579
+          print("B59E_BASE",json.dumps({"types":old.interaction_type.value_counts().to_dict(),"study_ids":old.study_title.nunique(),"unique_bats":old.source_taxon_name.nunique(),"unique_targets":old.target_taxon_name.nunique(),"unique_exact_rows":len(old.drop_duplicates()),"all_batbase_ids":bool(old.study_title.str.startswith("batbase:interaction:").all())}))
+          print("B59E_GALAN_STOPS",readz("galan.zip","1e1ca7ed4cfa6d78e388094e23a116eae98e9a6c5f16f44a4e46ee0e4d02d8e1","source_receipt.json").decode())
+          def get(url,cap,params=None):
+              with requests.get(url,params=params,timeout=(12,35),stream=True) as r:
+                  r.raise_for_status();b=bytearray()
+                  for v in r.iter_content(65536):
+                      b.extend(v)
+                      if len(b)>cap:raise ValueError("byte cap")
+                  return bytes(b)
+          result={}
+          def run(k,fn):
+              try:result[k]=fn()
+              except Exception as e:result[k]={"status":"SOURCE_STOP","reason":type(e).__name__+": "+str(e)[:240]}
+              (o/"receipt.json").write_text(json.dumps(result,indent=2,default=str))
+              print("B59E_SOURCE",k,json.dumps(result[k],default=str)[:20000],flush=True)
+          def enrich():
+              fields=get("https://api.globalbioticinteractions.org/interactionFields?type=csv",200000)
+              (o/"globi_fields.csv").write_bytes(fields)
+              df=pd.read_csv(io.BytesIO(fields),dtype=str,keep_default_na=False)
+              print("B59E_FIELDS",json.dumps({"columns":list(df),"candidates":df[df.astype(str).apply(lambda s:s.str.contains("citation|reference|TaxonPath|StudyTitle|StudyUrl|original",case=False,regex=True)).any(1)].head(35).to_dict("records")}) if False else fields.decode()[:16000],flush=True)
+              # Explicit fields in the documented modern API. Validate actual returned column names.
+              cols=["sourceTaxonName","sourceTaxonPath","targetTaxonName","targetTaxonPath","interactionTypeName","latitude","longitude","studyTitle","referenceCitation","referenceDoi","referenceUrl","sourceCitation","datasetCitation"]
+              query=[("includeObservations","true"),("sourceTaxon","Chiroptera"),("targetTaxon","Arthropoda"),("accordingTo","globi:globalbioticinteractions/batbase"),("limit","50000")]+[("field",f) for f in cols]
+              raw=get("https://api.globalbioticinteractions.org/interaction.csv",30000000,query)
+              d=pd.read_csv(io.BytesIO(raw),dtype=str,keep_default_na=False)
+              (o/"batbase_enriched.csv").write_bytes(raw)
+              return {"status":"QUERY_SNAPSHOT","rows":len(d),"columns":list(d),"sha256":sha(raw),"query":query,"first_rows":d.head(3).to_dict("records")}
+          def article():
+              url="https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-020-14961-2/MediaObjects/41467_2020_14961_MOESM4_ESM.zip"
+              b=get(url,20000000)
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert z.testzip() is None
+                  files=[]
+                  for x in z.infolist():
+                      if x.is_dir():continue
+                      rec={"file":x.filename,"bytes":x.file_size}
+                      if x.filename.lower().endswith(".xlsx"):
+                          w=openpyxl.load_workbook(io.BytesIO(z.read(x)),read_only=True,data_only=True)
+                          rec["sheets"]=[{"name":s.title,"rows":s.max_row,"columns":s.max_column,"first_rows":[list(r)[:15] for r in s.iter_rows(min_row=1,max_row=4,values_only=True)]} for s in w]
+                      if x.filename.lower().endswith((".csv",".txt",".tsv")):rec["header"]=z.read(x)[:6000].decode("utf-8",errors="replace").splitlines()[:4]
+                      files.append(rec)
+              (o/"Alberdi2020_source_data.zip").write_bytes(b)
+              return {"status":"PASS","url":url,"sha256":sha(b),"files":files}
+          run("globi_enriched",enrich);run("Alberdi_publisher",article)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59e-prey-provenance
+          path: b59e/
+          if-no-files-found: error
+          retention-days: 30
