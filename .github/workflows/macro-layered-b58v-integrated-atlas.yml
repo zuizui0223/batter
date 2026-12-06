@@ -1,0 +1,53 @@
+name: B58V integrated macro vertical scenario atlas
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths:
+      - '.github/workflows/macro-layered-b58v-integrated-atlas.yml'
+      - 'prospective/macro_layered_sdm/stage_b58v_integrated_atlas.py'
+      - 'prospective/macro_layered_sdm/stage_b58v_query_species.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 pyproj==3.7.1 rasterio==1.4.3 matplotlib==3.10.3
+      - name: Recover immutable result archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b58v
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/range.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911455028/zip > recovered/b55.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911971675/zip > recovered/b57.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15968746556/zip > recovered/b58b.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15965495377/zip > recovered/b58a.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15686265288/zip > recovered/gedi.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15839743483/zip > recovered/b48.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970516029/zip > recovered/b58f.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15972125669/zip > recovered/b58h.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15975865902/zip > recovered/b58s.zip
+      - name: Integrate source layers without refitting
+        run: python prospective/macro_layered_sdm/stage_b58v_integrated_atlas.py recovered b58v
+      - name: Verify local species query on known and missing trait cases
+        run: |
+          python prospective/macro_layered_sdm/stage_b58v_query_species.py recovered "${RUNNER_TEMP}/b58v_query" --selftest | tee b58v/species_query_audit.txt
+          cp prospective/macro_layered_sdm/STAGE_B58V_INTEGRATED_ATLAS_PROTOCOL.md b58v/PROTOCOL.md
+          cp prospective/macro_layered_sdm/stage_b58v_query_species.py b58v/query_species.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b58v-integrated-macro-atlas
+          path: b58v/
+          retention-days: 30
+          if-no-files-found: warn
