@@ -1,0 +1,91 @@
+name: External detection support B59-EXT3
+on:
+  push:
+    branches: [prospective/dual-role-foliage-external-20261206]
+    paths: ['.github/workflows/b59-ext3-detection-support.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python -m pip -q install requests pyproj
+          python - <<'PY'
+          import requests,io,zipfile,hashlib,csv,json,re,collections,math
+          import xml.etree.ElementTree as ET
+          from pyproj import Transformer
+          from urllib.parse import urljoin
+          R={}
+          def get(u):
+              r=requests.get(u,timeout=(10,30))
+              r.raise_for_status()
+              if len(r.content)>32_000_000:raise ValueError("byte limit")
+              return r.content
+          def portugal():
+              u="https://ipt.gbif.pt/ipt/archive.do?r=movhera_haft_chiroptera_acoustic_2021-23"
+              b=get(u)
+              assert hashlib.sha256(b).hexdigest()=="aed9ae1b1669f87bd5da11bb728d628a095857e6cad29f6fd8b5c92ce636e23f"
+              z=zipfile.ZipFile(io.BytesIO(b));assert z.testzip() is None
+              root=ET.fromstring(z.read("meta.xml"))
+              def read(kind):
+                  item=next(x for x in root if x.tag.split("}")[-1]==kind)
+                  loc=next(a.text for a in item.iter() if a.tag.endswith("}location"))
+                  fields={int(a.attrib["index"]):a.attrib.get("term","").split("/")[-1] for a in item if a.tag.endswith("}field") and "index" in a.attrib}
+                  key=next(int(a.attrib["index"]) for a in item if a.tag.split("}")[-1] in ("id","coreid"))
+                  sep=item.attrib.get("fieldsTerminatedBy","\t").replace("\\t","\t")
+                  reader=csv.reader(io.TextIOWrapper(z.open(loc),encoding=item.attrib.get("encoding","UTF-8")),delimiter=sep)
+                  for _ in range(int(item.attrib.get("ignoreHeaderLines",0))):next(reader)
+                  return [{"_id":r[key],**{v:r[i].strip() if i<len(r) else "" for i,v in fields.items()}} for r in reader if r]
+              E=read("core");O=read("extension")
+              assert len(E)==1373 and len(O)==39350
+              locs=collections.defaultdict(list)
+              for e in E:locs[e["locationID"]].append(e)
+              def freq(xs):return dict(collections.Counter(xs))
+              out={"locations":len(locs),"events_per_location_distribution":freq(len(v) for v in locs.values()),
+              "habitat_events":freq(e["habitat"] for e in E),"habitat_location_counts":{h:len({e["locationID"] for e in E if e["habitat"]==h}) for h in set(e["habitat"] for e in E)},
+              "multi_habitat_locations":sum(len(set(e["habitat"] for e in v))>1 for v in locs.values()),
+              "protocol":freq(e["samplingProtocol"] for e in E),"effort":freq(e["samplingEffort"] for e in E),"sample_size":freq((e["sampleSizeValue"]+" "+e["sampleSizeUnit"]) for e in E),
+              "uncertainty_m":freq(e["coordinateUncertaintyInMeters"] for e in E)}
+              T=Transformer.from_crs(4326,6933,always_xy=True)
+              xy=[T.transform(float(e["decimalLongitude"]),float(e["decimalLatitude"])) for e in E]
+              for d in [12000,96500]:
+                  out[f"grid_{d}_m_support_approx"]=len({(math.floor((x+17367530.45)/d),math.floor((y+7314540.83)/d)) for x,y in xy})
+              eml=ET.fromstring(z.read("eml.xml"))
+              methods=[ " ".join(x.itertext()).strip() for x in eml.iter() if x.tag.split("}")[-1] in ("samplingDescription","qualityControl")]
+              out["method_metadata"]=[re.sub(r'\s+',' ',x)[:3500] for x in methods if x]
+              taxa=collections.defaultdict(list)
+              for o in O:taxa[(o.get("scientificName",""),o.get("identificationRemarks",""),o.get("taxonRank",""))].append(o)
+              rows=[]
+              for (n,r,t),v in taxa.items():
+                  ev=collections.defaultdict(set)
+                  for x in v:ev[x["_id"]].add(x["occurrenceStatus"])
+                  # Aggregate only, do not reveal coordinates or location identifiers.
+                  rows.append({"name":n,"remarks":r[:250],"rank":t,"n":len(v),"events":len(ev),"status":freq(x["occurrenceStatus"] for x in v),"conflicting_event_status":sum(len(a)>1 for a in ev.values()),"extra_rows":len(v)-len(ev)})
+              out["taxon_label_profiles"]=sorted(rows,key=lambda x:(x["name"],x["remarks"],x["rank"]))
+              return out
+          def nabat():
+              base="https://www.sciencebase.gov/catalog/item/6ace802b1ba49b69a5819e47"
+              x=json.loads(get(base+"?format=json"))
+              def summary(d):
+                  return {"title":d.get("title"),"id":d.get("id"),"files":[{"name":f.get("name"),"size":f.get("size"),"contentType":f.get("contentType")} for f in d.get("files",[])],"webLinks":[{"title":a.get("title"),"uri":a.get("uri"),"type":a.get("type")} for a in d.get("webLinks",[])],"hasChildren":d.get("hasChildren")}
+              out={"item":summary(x)}
+              if x.get("hasChildren"):
+                  try:
+                      child=json.loads(get("https://www.sciencebase.gov/catalog/items?parentId=6ace802b1ba49b69a5819e47&format=json&max=100"))
+                      out["children"]=[summary(a) for a in child.get("items",[])]
+                  except Exception as e:out["child_error"]=str(e)
+              return out
+          for name,fn in [("portugal",portugal),("nabat",nabat)]:
+              try:R[name]=fn()
+              except Exception as e:R[name]={"error":str(e)}
+          open("support.json","w").write(json.dumps(R,indent=2,ensure_ascii=False))
+          print(json.dumps(R,indent=2,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b59-ext3-detection-support
+          path: support.json
+          retention-days: 14
