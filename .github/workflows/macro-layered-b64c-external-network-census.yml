@@ -1,0 +1,40 @@
+name: B64C external network source census
+on:
+  push:
+    branches: [analysis/old-world-resource-geography-20261206]
+    paths: ['.github/workflows/macro-layered-b64c-external-network-census.yml','prospective/macro_layered_sdm/stage_b64c_external_network_census.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source_census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/b54.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970516029/zip > recovered/b58f.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978095178/zip > recovered/b59b.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970310725/zip > recovered/neobat.zip
+      - run: python prospective/macro_layered_sdm/stage_b64c_external_network_census.py --acquire recovered
+      - run: python prospective/macro_layered_sdm/stage_b64c_external_network_census.py recovered b64c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b64c-external-network-source-census
+          path: |
+            b64c/
+            recovered/ELE-28-0-s001.xlsx
+            recovered/ELE-28-0-s005.xlsx
+            recovered/ELE-28-0-s003.xlsx
+            recovered/guerra2025_acquisition_receipt.json
+          retention-days: 30
+          if-no-files-found: warn
