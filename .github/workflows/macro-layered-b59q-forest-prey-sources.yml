@@ -1,0 +1,103 @@
+name: B59Q paired forest prey and height source intake
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59q-forest-prey-sources.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [italy, germany, thinning, norway]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pandas==2.2.3 openpyxl==3.1.5
+      - name: Verify publicly available source files without effect scoring
+        env:
+          SOURCE: ${{ matrix.source }}
+        run: |
+          mkdir b59q
+          python - <<'PY'
+          import hashlib,io,json,zipfile,os,re
+          from pathlib import Path
+          from urllib.parse import quote,urljoin
+          import requests,pandas as pd,openpyxl
+          o=Path("b59q");tag=os.environ["SOURCE"];receipt={"source":tag,"files":[]}
+          def get(u,cap=12000000):
+              with requests.get(u,timeout=(8,20),stream=True,headers={"User-Agent":"ecological source audit/1.0"}) as r:
+                  r.raise_for_status();b=bytearray()
+                  for x in r.iter_content(65536):
+                      b.extend(x)
+                      if len(b)>cap:raise ValueError("byte cap")
+                  return bytes(b),r.headers.get("Content-Type","")
+          def record(n,b,u,ctype):
+              p=o/Path(n).name
+              if b.startswith(b"PK"):
+                  with zipfile.ZipFile(io.BytesIO(b)) as z:
+                      assert z.testzip() is None
+                      if "[Content_Types].xml" in z.namelist() and "xl/workbook.xml" in z.namelist():
+                          w=openpyxl.load_workbook(io.BytesIO(b),read_only=True,data_only=True)
+                          schema={s.title:{"rows":s.max_row,"cols":s.max_column,"first_rows":[list(r)[:30] for r in s.iter_rows(min_row=1,max_row=min(3,s.max_row or 3),values_only=True)]} for s in w}
+                      else:schema={"members":z.namelist()[:50]}
+              elif n.lower().endswith((".csv",".txt",".tsv",".md")):
+                  assert not re.search(b"<(?:!doctype html|html)",b[:2000],re.I)
+                  schema={"first_lines":b[:4000].decode("utf-8",errors="replace").splitlines()[:4]}
+              else:raise ValueError("unexpected non-tabular format")
+              p.write_bytes(b);a={"status":"PASS","name":p.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"url":u,"type":ctype,"schema":schema}
+              receipt["files"].append(a);print("B59Q_FILE",json.dumps(a,default=str)[:12000],flush=True)
+          def stop(u,e):receipt["files"].append({"url":u,"status":"SOURCE_STOP","error":type(e).__name__+": "+str(e)[:220]})
+          if tag=="italy":
+              # Open-access article has a data-availability statement naming S1/S2.
+              # First inspect official HTML links. If inaccessible, try the publisher's standard
+              # public supplemental file URL pattern, verifying actual content, not assuming extension.
+              url="https://www.sciencedirect.com/science/article/pii/S0378112726008807"
+              try:
+                  b,_=get(url,3000000)
+                  links=sorted(set(re.findall(r'https?://[^"<> ]+?mmc[12][^"<> ]*',b.decode("utf-8",errors="replace"))))
+                  receipt["article_supplement_links"]=links[:20]
+              except Exception as e:stop(url,e);links=[]
+              if not links:
+                  links=["https://ars.els-cdn.com/content/image/1-s2.0-S0378112726008807-mmc"+str(i)+ext for i in [1,2] for ext in [".xlsx",".csv",".zip",".docx"]]
+              found=set()
+              for u in links:
+                  m=re.search(r"mmc([12])",u)
+                  if not m or m.group(1) in found:continue
+                  try:
+                      b,c=get(u);record(u.split("/")[-1],b,u,c);found.add(m.group(1))
+                  except Exception as e:stop(u,e)
+          else:
+              doi={"germany":"10.5061/dryad.xksn02vr1","thinning":"10.5061/dryad.061tr","norway":"10.5061/dryad.x0k6djhrp"}[tag]
+              receipt["doi"]=doi
+              try:
+                  u="https://datadryad.org/api/v2/datasets/"+quote("doi:"+doi,safe="")
+                  b,_=get(u,2000000);a=json.loads(b)
+                  v=a["_links"]["stash:version"]["href"]
+                  b,_=get(urljoin("https://datadryad.org",v+"/files"),2000000)
+                  fs=json.loads(b)["_embedded"]["stash:files"]
+                  receipt["catalogue"]=[{"path":x["path"],"size":x["size"],"links":x["_links"]} for x in fs]
+                  (o/"metadata.json").write_text(json.dumps(receipt["catalogue"],indent=2))
+                  for f in fs:
+                      n=Path(f["path"]).name
+                      if f["size"]>9000000 or not n.lower().endswith((".xlsx",".csv",".md",".txt")):continue
+                      u=urljoin("https://datadryad.org",f["_links"]["stash:download"]["href"])
+                      try:
+                          b,c=get(u);assert len(b)==f["size"]
+                          record(n,b,u,c)
+                      except Exception as e:stop(u,e)
+              except Exception as e:stop("Dryad official API",e)
+          (o/"receipt.json").write_text(json.dumps(receipt,indent=2,default=str))
+          print("B59Q_RECEIPT",json.dumps(receipt,default=str)[:24000],flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59q-${{ matrix.source }}-source
+          path: b59q/
+          retention-days: 30
+          if-no-files-found: error
