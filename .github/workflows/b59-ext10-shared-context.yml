@@ -1,0 +1,42 @@
+name: EXT10 matched shared observation contexts and macro pair support
+on:
+  push:
+    branches: [prospective/dual-role-foliage-external-20261206]
+    paths: ['.github/workflows/b59-ext10-shared-context.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip -q install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 rasterio==1.4.3
+      - name: Recover only exact archived sources
+        run: |
+          set -euo pipefail
+          mkdir recovered ext10
+          for pair in '15982307880 b59t.zip' '15982628301 b59u.zip' '15981554033 italy.zip' '15977111477 atlas.zip' '15909063358 range.zip' '15911971675 b57.zip' '15980634077 ext8.zip' '15981576985 ext9.zip'; do
+            read -r aid file <<< "$pair"
+            gh api "repos/zuizui0223/batter/actions/artifacts/$aid/zip" > "recovered/$file"
+          done
+      - run: python prospective/macro_layered_sdm/stage_b59_ext10_shared_context.py recovered ext10
+      - name: Archive protocol
+        if: always()
+        run: cp prospective/macro_layered_sdm/STAGE_B59_EXT10_SHARED_CONTEXT_PROTOCOL.md ext10/PROTOCOL.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ext10-shared-context-pair-support
+          path: ext10/
+          retention-days: 30
+          if-no-files-found: error
