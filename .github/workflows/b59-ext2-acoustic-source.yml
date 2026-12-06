@@ -1,0 +1,139 @@
+name: External foliage source gate B59-EXT2
+on:
+  push:
+    branches: [prospective/dual-role-foliage-external-20261206]
+    paths: ['.github/workflows/b59-ext2-acoustic-source.yml']
+permissions:
+  contents: read
+jobs:
+  source-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect public archives
+        run: |
+          python -m pip -q install requests openpyxl
+          python - <<'PY'
+          import csv, hashlib, io, json, re, zipfile, collections
+          from urllib.parse import quote, urljoin, urlparse
+          import requests
+          from openpyxl import load_workbook
+          S=requests.Session()
+          S.headers["User-Agent"]="Batter research source audit (public datasets only)"
+          receipts={}
+          def get(url,limit=32_000_000):
+              with S.get(url,timeout=(10,35),stream=True) as r:
+                  meta={"url":url,"final":r.url,"status":r.status_code,"type":r.headers.get("Content-Type","")}
+                  r.raise_for_status()
+                  b=bytearray()
+                  for chunk in r.iter_content(65536):
+                      b.extend(chunk)
+                      if len(b)>limit: raise ValueError("size cap")
+                  meta.update(size=len(b),sha256=hashlib.sha256(b).hexdigest())
+                  return bytes(b),meta
+          def dryad():
+              out={}
+              doi="doi:10.5061/dryad.m0cfxpp9f"
+              root="https://datadryad.org/api/v2/datasets/"+quote(doi,safe="")
+              raw,meta=get(root,2_000_000)
+              d=json.loads(raw)
+              out["metadata"]=meta
+              out["title"]=d.get("title")
+              out["links"]=d.get("_links")
+              version=(d.get("_links",{}).get("stash:version",{}) or {}).get("href")
+              if not version: return out
+              v,vm=get(urljoin(root,version),2_000_000)
+              v=json.loads(v)
+              out["version"]=vm
+              out["version_number"]=v.get("versionNumber")
+              files=(v.get("_links",{}).get("stash:files",{}) or {}).get("href")
+              if not files: return out
+              raw,fm=get(urljoin(root,files),2_000_000)
+              f=json.loads(raw)
+              out["files_metadata"]=fm
+              rows=f.get("_embedded",{}).get("stash:files",[])
+              out["files"]=[{"path":x.get("path"),"size":x.get("size"),"links":x.get("_links")} for x in rows]
+              for x in rows:
+                  path=x.get("path","")
+                  if not path.lower().endswith(".xlsx"): continue
+                  link=(x.get("_links",{}).get("stash:download",{}) or {}).get("href")
+                  if not link: continue
+                  try:
+                      b,bm=get(urljoin(root,link))
+                      w=load_workbook(io.BytesIO(b),read_only=True,data_only=True)
+                      tables=[]
+                      for sheet in w:
+                          it=sheet.iter_rows(values_only=True)
+                          header=next(it,())
+                          h=[str(i) if i is not None else "" for i in header]
+                          count=0;nonempty=[0]*len(h);numeric=[0]*len(h);binary=[0]*len(h)
+                          for row in it:
+                              if not any(z is not None for z in row):continue
+                              count+=1
+                              for j,z in enumerate(row[:len(h)]):
+                                  if z is not None:nonempty[j]+=1
+                                  if isinstance(z,(int,float)):numeric[j]+=1
+                                  if z in (0,1) and z is not None:binary[j]+=1
+                          tables.append({"sheet":sheet.title,"header":h,"rows":count,"nonempty":nonempty,"numeric":numeric,"binary":binary})
+                      out["workbook"]={"path":path,"receipt":bm,"sheets":tables}
+                  except Exception as e:out["workbook_error"]=str(e)
+              return out
+          def portugal():
+              url="https://ipt.gbif.pt/ipt/archive.do?r=movhera_haft_chiroptera_acoustic_2021-23"
+              b,meta=get(url)
+              z=zipfile.ZipFile(io.BytesIO(b))
+              import xml.etree.ElementTree as ET
+              m=ET.fromstring(z.read("meta.xml"))
+              tables={}
+              for item in m:
+                  kind=item.tag.split("}")[-1]
+                  if kind not in ("core","extension"):continue
+                  loc=next((a.text for a in item.iter() if a.tag.endswith("}location")),None)
+                  if not loc:continue
+                  fields={int(a.attrib["index"]):a.attrib.get("term","").split("/")[-1] for a in item if a.tag.endswith("}field") and "index" in a.attrib}
+                  idcol=next((int(a.attrib["index"]) for a in item if a.tag.split("}")[-1] in ("id","coreid")),None)
+                  sep=item.attrib.get("fieldsTerminatedBy","\t").replace("\\t","\t")
+                  if len(sep)!=1:sep="\t"
+                  enc=item.attrib.get("encoding","UTF-8")
+                  stream=io.TextIOWrapper(z.open(loc),encoding=enc,errors="strict")
+                  reader=csv.reader(stream,delimiter=sep)
+                  for _ in range(int(item.attrib.get("ignoreHeaderLines",0))):next(reader,None)
+                  n=0; ids=set();filled=collections.Counter();year=collections.Counter();status=collections.Counter(); labels=collections.Counter()
+                  for row in reader:
+                      if not row:continue
+                      n+=1
+                      if idcol is not None and idcol<len(row):ids.add(row[idcol])
+                      for i,key in fields.items():
+                          val=row[i].strip() if i<len(row) else ""
+                          if val:filled[key]+=1
+                          if key=="eventDate" and val:year[val[:4]]+=1
+                          if key=="occurrenceStatus" and val:status[val]+=1
+                          if key=="scientificName" and val:labels[val]+=1
+                  tables[loc]={"kind":kind,"rowType":item.attrib.get("rowType"),"fields":fields,"n":n,"unique_ids":len(ids),"nonempty":dict(filled),"years":dict(year),"occurrence_status":dict(status),"n_scientific_labels":len(labels),"_ids":ids}
+              core=next((t for t in tables.values() if t["kind"]=="core"),None)
+              for t in tables.values():
+                  if t["kind"]=="extension" and core:t["unmatched_core_ids"]=len(t["_ids"]-core["_ids"])
+              for t in tables.values():del t["_ids"]
+              return {"receipt":meta,"members":z.namelist(),"tables":tables}
+          def page(url):
+              b,m=get(url,3_000_000)
+              text=b.decode("utf-8",errors="replace")
+              links=re.findall(r'href=["\x27]([^"\x27]+)',text)
+              m["candidate_public_links"]=[urljoin(m["final"],x) for x in links if re.search(r'\.csv(?:\?|$)|\.zip(?:\?|$)|\.xlsx(?:\?|$)|manifest|download',x,re.I)][:30]
+              return m
+          for name,fn in [
+              ("dryad_forest",dryad),
+              ("portugal_events",portugal),
+              ("nabat_release",lambda:page("https://doi.org/10.5066/P1HDZNY9"))
+          ]:
+              try:receipts[name]=fn()
+              except Exception as e:receipts[name]={"error":str(e)}
+          with open("source_receipts.json","w") as f:json.dump(receipts,f,indent=2,ensure_ascii=False)
+          print(json.dumps(receipts,indent=2,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b59-ext2-source-receipts
+          path: source_receipts.json
+          retention-days: 14
