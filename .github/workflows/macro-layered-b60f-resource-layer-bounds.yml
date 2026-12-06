@@ -1,0 +1,31 @@
+name: B60F crop interval bounds and GEDI support
+on:
+  push:
+    branches: [analysis/old-world-resource-geography-20261206]
+    paths: ['.github/workflows/macro-layered-b60f-resource-layer-bounds.yml','prospective/macro_layered_sdm/stage_b60f_resource_layer_bounds.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 pyproj==3.7.1
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15978483290/zip > recovered/b60e.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15686265288/zip > recovered/gedi.zip
+          python prospective/macro_layered_sdm/stage_b60f_resource_layer_bounds.py recovered b60f
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b60f-resource-layer-bounds
+          path: b60f/
+          retention-days: 30
