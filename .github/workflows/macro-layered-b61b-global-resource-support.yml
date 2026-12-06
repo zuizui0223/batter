@@ -1,0 +1,41 @@
+name: B61B full mapped range resource support audit
+on:
+  push:
+    branches: [analysis/old-world-resource-geography-20261206]
+    paths: ['.github/workflows/macro-layered-b61b-global-resource-support.yml','prospective/macro_layered_sdm/stage_b61b_global_resource_support.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 shapely==2.1.1 pyproj==3.7.1
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/b54.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970516029/zip > recovered/b58f.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970310725/zip > recovered/neobat.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978095178/zip > recovered/b59b.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978030722/zip > recovered/b59c.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911971675/zip > recovered/b57.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15981091100/zip > recovered/b61a.zip
+          curl -fLsS --max-time 60 https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/geojson/level3.geojson > recovered/level3.geojson
+          python prospective/macro_layered_sdm/stage_b61b_global_resource_support.py recovered b61b
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b61b-frozen-global-resource-support
+          path: b61b/
+          retention-days: 30
+          if-no-files-found: warn
