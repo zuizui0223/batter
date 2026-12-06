@@ -1,0 +1,221 @@
+{
+  "status": "INPUTS_AND_DESIGNS_PREPARED_BEFORE_ACOUSTIC_OUTCOME_FIT",
+  "sources": {
+    "joined_acoustic": {
+      "path": "prospective/voice_vegetation_validation/outputs/acoustic_records_with_profiles.csv",
+      "sha256": "89468c71edd8876713fe3f9b4e8cd41aa4ffcba76189022a0219b17883cf56eb"
+    },
+    "site_profiles": {
+      "path": "prospective/voice_vegetation_validation/outputs/acoustic_site_profiles.csv",
+      "sha256": "d5cf4762a60478807878fb11e5e37bd27f897a6c8a5fc7e0f12a5b5198cf5892"
+    },
+    "site_metadata": {
+      "path": "prospective/voice_vegetation_validation/acoustic_site_metadata.csv",
+      "sha256": "21623d1c5752f9861d34e5db84131fd101f953ae320a623d94ce2f74e46afdd9"
+    },
+    "broad_traits": {
+      "path": "prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/traits.csv",
+      "sha256": "6876185cd6d3b06613bef0fbfa6eebc2b8e1c03d79559800ca6d50388a8a01a7"
+    },
+    "conenna_traits": {
+      "path": "prospective/voice_vegetation_validation/inputs/conenna_reported_traits.csv",
+      "sha256": "1575547db41279b367dd686db287265c24968627a15dddd4cf7ea1ca87b95159"
+    },
+    "node_ages": {
+      "path": "prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/node_ages.npz",
+      "sha256": "0081a5948191e33b3f9914f4dbe2934d1affa76861962bf3a4d459abc88830e1"
+    },
+    "capture_panel": {
+      "path": "prospective/voice_vegetation_validation/capture_reproduction/inputs/capture_panel.csv",
+      "sha256": "b0d74dfe69f0ca8815bc1f9279aae89f41e6509124c240e08ae0bd285b3949de"
+    },
+    "capture_scaling": {
+      "path": "prospective/voice_vegetation_validation/capture_reproduction/inputs/source_lock.json",
+      "sha256": "36ae0da91c661edba628ce2deb50396ce1b81242eaf520e34b1b871640298f5d"
+    },
+    "capture_fits": {
+      "path": "prospective/voice_vegetation_validation/capture_reproduction/outputs/observed_fits.json",
+      "sha256": "1ff1762126eb5efc82507344e920fdb80687fdb24c4fb884746ea90450b26c27"
+    },
+    "database_archive": {
+      "path": "prospective/voice_vegetation_validation/database_replay/inputs/batter_vertical_db_v1.zip",
+      "sha256": "3b3fa6acf702a7445ba1e6297ae200a192f3200b9a45b1fc711716d5380a81d8"
+    }
+  },
+  "selection": "records>=5, positive source-paired AR/PF and original mass, exact tree126, fixed archived profile",
+  "source_rule": "Europe: archived broad AR/PF pair; Neotropics: Conenna AR/PF pair; original analysis_mass_g everywhere",
+  "standardization": {
+    "mass": {
+      "mean_log": 2.25945039268956,
+      "sd_log": 0.5446203313443352,
+      "n_species": 21,
+      "ddof": 0
+    },
+    "AR": {
+      "mean_log": 1.9343341851415476,
+      "sd_log": 0.1537923067764832,
+      "n_species": 21,
+      "ddof": 0
+    },
+    "PF": {
+      "mean_log": 3.6546666924282087,
+      "sd_log": 0.25254250024571995,
+      "n_species": 21,
+      "ddof": 0
+    },
+    "U": {
+      "mean": -0.05341543075021712,
+      "sd": 0.10500022181631424,
+      "n_forests": 5,
+      "ddof": 0
+    }
+  },
+  "designs": {
+    "full": {
+      "primary": {
+        "columns": 6,
+        "rank": 6,
+        "contrast_rows": 31,
+        "residual_dimension": 25,
+        "condition_number": 4.152094610138327
+      },
+      "region_adjusted": {
+        "columns": 9,
+        "rank": 9,
+        "contrast_rows": 31,
+        "residual_dimension": 22,
+        "condition_number": 9.658353206014725
+      }
+    },
+    "omit_Aargau": {
+      "primary": {
+        "columns": 6,
+        "rank": 6,
+        "contrast_rows": 24,
+        "residual_dimension": 18,
+        "condition_number": 4.944877453064852
+      },
+      "region_adjusted": {
+        "columns": 9,
+        "rank": 9,
+        "contrast_rows": 24,
+        "residual_dimension": 15,
+        "condition_number": 13.845664503849498
+      }
+    },
+    "omit_Amana": {
+      "primary": {
+        "columns": 6,
+        "rank": 6,
+        "contrast_rows": 21,
+        "residual_dimension": 15,
+        "condition_number": 3.9136939550840455
+      },
+      "region_adjusted": {
+        "columns": 9,
+        "rank": 9,
+        "contrast_rows": 21,
+        "residual_dimension": 12,
+        "condition_number": 19.228011480347423
+      }
+    },
+    "omit_BDFFP": {
+      "primary": {
+        "columns": 6,
+        "rank": 6,
+        "contrast_rows": 26,
+        "residual_dimension": 20,
+        "condition_number": 5.5320673193684495
+      },
+      "region_adjusted": {
+        "columns": 9,
+        "rank": 9,
+        "contrast_rows": 26,
+        "residual_dimension": 17,
+        "condition_number": 9.734289185836705
+      }
+    },
+    "omit_Bavarian": {
+      "primary": {
+        "columns": 6,
+        "rank": 6,
+        "contrast_rows": 26,
+        "residual_dimension": 20,
+        "condition_number": 4.927428877326142
+      },
+      "region_adjusted": {
+        "columns": 9,
+        "rank": 9,
+        "contrast_rows": 26,
+        "residual_dimension": 17,
+        "condition_number": 12.834838756717364
+      }
+    },
+    "omit_Nouragues": {
+      "primary": {
+        "columns": 6,
+        "rank": 6,
+        "contrast_rows": 27,
+        "residual_dimension": 21,
+        "condition_number": 4.753087303638755
+      },
+      "region_adjusted": {
+        "columns": 9,
+        "rank": 9,
+        "contrast_rows": 27,
+        "residual_dimension": 18,
+        "condition_number": 9.789777579006468
+      }
+    },
+    "new_forests_only": {
+      "primary": {
+        "columns": 6,
+        "rank": 6,
+        "contrast_rows": 16,
+        "residual_dimension": 10,
+        "condition_number": 3.60464462395651
+      },
+      "region_adjusted": {
+        "columns": 9,
+        "rank": 9,
+        "contrast_rows": 16,
+        "residual_dimension": 7,
+        "condition_number": 23.802367547348386
+      }
+    }
+  },
+  "cohort": {
+    "rows": 36,
+    "species": 21,
+    "forests": 5,
+    "regions": 2,
+    "species_by_region": {
+      "Neotropics": 11,
+      "Europe": 10
+    },
+    "families": {
+      "Vespertilionidae": 13,
+      "Emballonuridae": 5,
+      "Molossidae": 3
+    }
+  },
+  "capture_comparison": {
+    "same_species": 8,
+    "rows": 15,
+    "forests": 6,
+    "matched_fixed_rank": 5,
+    "target_nullvector_component": 0.6040446934914481,
+    "matched_capture_fit_planned": false,
+    "reason": "The six-term matched-taxon target is not identifiable before fitting.",
+    "capture_beta_to_acoustic_unit_factor": 0.48781009886267074
+  },
+  "permutation": {
+    "unit": "forest U within region",
+    "assignments": 12,
+    "includes_identity": true,
+    "minimum_enumerated_p": 0.08333333333333333,
+    "one_sided_direction": "negative",
+    "plus_one_adjustment": false
+  },
+  "outcome_models_fitted": false
+}

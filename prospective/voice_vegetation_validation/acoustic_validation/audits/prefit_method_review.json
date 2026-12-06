@@ -1,0 +1,60 @@
+{
+  "review_type": "BEFORE_FIT_METHOD_DESIGN_NO_OUTCOME_FIT",
+  "data": {
+    "rows": 36,
+    "species": 21,
+    "forest_rows": {
+      "Aargau": 8,
+      "Amana": 11,
+      "BDFFP": 6,
+      "Bavarian": 6,
+      "Nouragues": 5
+    },
+    "species_families": {
+      "Emballonuridae": 5,
+      "Molossidae": 3,
+      "Vespertilionidae": 13
+    }
+  },
+  "recommended_source_rule": "Conenna AR/PF pair for Neotropical species; existing broad acoustic AR/PF pair for European species; original analysis_mass_g, no new mass fills",
+  "primary_model": "Frozen6trait_main_and_interactionterms+3covariancecomponents,count_cap30,full126tip20treeK",
+  "mandatory_confounding_diagnostic": "Addall3trait_by_Europe_terms; keeporiginal6termsandcovariancekernels",
+  "primary_permutation_diagnostic": {
+    "unit": "forest vegetation label",
+    "blocks": {
+      "Europe": [
+        "Aargau",
+        "Bavarian"
+      ],
+      "Neotropics": [
+        "Amana",
+        "BDFFP",
+        "Nouragues"
+      ]
+    },
+    "n_complete_assignments": 12,
+    "include_identity": true,
+    "direction": "negative",
+    "statistic": "beta_logPF_x_U/se",
+    "p_formula": "count(zperm <= zobs)/12",
+    "minimum_p": 0.08333333333333333,
+    "conditional_frequency_only_null": false,
+    "exchangeability_assumption_required": true
+  },
+  "minimum_sensitivities": [
+    "uncapped",
+    "region_by_trait",
+    "5leaveoneforestoutincludingNouragues"
+  ],
+  "do_not_claim": [
+    "5newindependentgeographicreplicates",
+    "detectionadjustedecologicalresponse",
+    "standalone5percentconfirmationfrom12blockedassignments"
+  ],
+  "source_sha256": {
+    "prospective/voice_vegetation_validation/acoustic_site_metadata.csv": "21623d1c5752f9861d34e5db84131fd101f953ae320a623d94ce2f74e46afdd9",
+    "prospective/voice_vegetation_validation/outputs/acoustic_records_with_profiles.csv": "89468c71edd8876713fe3f9b4e8cd41aa4ffcba76189022a0219b17883cf56eb",
+    "prospective/voice_vegetation_validation/capture_reproduction/PROTOCOL_JA.md": "589afc1855a22efca25e780768f62799a695279c7dfce1579ed4866a81334c81",
+    "prospective/voice_vegetation_validation/capture_reproduction/model.py": "8cef35e7f1b3ddf91fa8accf8511aec5e24726de2dc09bbd1ae4791e4f8a4995"
+  }
+}

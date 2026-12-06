@@ -1,0 +1,298 @@
+{
+  "status": "PRE_ACOUSTIC_FIT_SUPPORT_CONFIRMED",
+  "outcome_models_fitted": false,
+  "response_computed": false,
+  "selection": "acoustic & records>=5 & existing containing-cell GEDI profile & positive original analysis mass & positive whole-pair AR/PF from fixed region-specific source & raw species name in original126-tip tree",
+  "trait_sources": {
+    "Europe_AR_PF": "Both from archived broad traits.csv columnsAR/PF",
+    "Neotropics_AR_PF": "Both from archived Conenna reported traits",
+    "mass": "Original analysis_mass_g for every species; no DB primary missing-mass fill"
+  },
+  "cohort": {
+    "rows": 36,
+    "species": 21,
+    "forests": 5,
+    "reported_acoustic_units": 151047,
+    "by_forest": {
+      "Aargau": 8,
+      "Amana": 11,
+      "BDFFP": 6,
+      "Bavarian": 6,
+      "Nouragues": 5
+    }
+  },
+  "forests": [
+    {
+      "forest": "Aargau",
+      "rows": 8,
+      "species": 8,
+      "region": "Europe",
+      "source_AR": "archived_broad_traits",
+      "source_PF": "archived_broad_traits",
+      "source_mass": "archived_analysis_mass_g",
+      "U": -0.1996001394538024,
+      "capture_forest": false
+    },
+    {
+      "forest": "Amana",
+      "rows": 11,
+      "species": 11,
+      "region": "Neotropics",
+      "source_AR": "conenna_traits",
+      "source_PF": "conenna_traits",
+      "source_mass": "archived_analysis_mass_g",
+      "U": -0.1318721893024038,
+      "capture_forest": true
+    },
+    {
+      "forest": "BDFFP",
+      "rows": 6,
+      "species": 6,
+      "region": "Neotropics",
+      "source_AR": "conenna_traits",
+      "source_PF": "conenna_traits",
+      "source_mass": "archived_analysis_mass_g",
+      "U": 0.0877672934438171,
+      "capture_forest": true
+    },
+    {
+      "forest": "Bavarian",
+      "rows": 6,
+      "species": 6,
+      "region": "Europe",
+      "source_AR": "archived_broad_traits",
+      "source_PF": "archived_broad_traits",
+      "source_mass": "archived_analysis_mass_g",
+      "U": -0.0574274976452243,
+      "capture_forest": false
+    },
+    {
+      "forest": "Nouragues",
+      "rows": 5,
+      "species": 5,
+      "region": "Neotropics",
+      "source_AR": "conenna_traits",
+      "source_PF": "conenna_traits",
+      "source_mass": "archived_analysis_mass_g",
+      "U": 0.0340553792065279,
+      "capture_forest": false
+    }
+  ],
+  "family_species": {
+    "Emballonuridae": 5,
+    "Molossidae": 3,
+    "Vespertilionidae": 13
+  },
+  "family_species_by_region": [
+    {
+      "region": "Europe",
+      "family": "Vespertilionidae",
+      "species": 10
+    },
+    {
+      "region": "Neotropics",
+      "family": "Emballonuridae",
+      "species": 5
+    },
+    {
+      "region": "Neotropics",
+      "family": "Molossidae",
+      "species": 3
+    },
+    {
+      "region": "Neotropics",
+      "family": "Vespertilionidae",
+      "species": 3
+    }
+  ],
+  "zero_acoustic_Phyllostomidae": true,
+  "overlapping_capture_traits": {
+    "species": 8,
+    "mass_exactly_equal": true,
+    "AR_exactly_equal": true,
+    "PF_exactly_equal": true
+  },
+  "reference_full_cohort_scaling": {
+    "mass": {
+      "mean_log": 2.25945039268956,
+      "sd_log": 0.5446203313443352,
+      "ddof": 0,
+      "n_unique_species": 21,
+      "unit": "g"
+    },
+    "AR": {
+      "mean_log": 1.9343341851415476,
+      "sd_log": 0.1537923067764832,
+      "ddof": 0,
+      "n_unique_species": 21,
+      "unit": "ratio"
+    },
+    "PF": {
+      "mean_log": 3.6546666924282087,
+      "sd_log": 0.25254250024571995,
+      "ddof": 0,
+      "n_unique_species": 21,
+      "unit": "kHz"
+    },
+    "U": {
+      "mean": -0.0534154307502171,
+      "sd": 0.10500022181631423,
+      "ddof": 0,
+      "n_unique_forests": 5
+    }
+  },
+  "source_and_region_confounding": "10 European species use broad source;11 Neotropical species use Conenna. No shared species across regions. Treat source/region trait shifts as inseparable without additional calibration.",
+  "base_and_region_augmented_ranks": [
+    {
+      "scope": "all",
+      "rows": 36,
+      "species": 21,
+      "forests": 5,
+      "base_columns": 6,
+      "base_rank": 6,
+      "base_residual_dimension": 25,
+      "region_augmented_columns": 9,
+      "region_augmented_rank": 9,
+      "region_augmented_residual_dimension": 22
+    },
+    {
+      "scope": "omit_Aargau",
+      "rows": 28,
+      "species": 17,
+      "forests": 4,
+      "base_columns": 6,
+      "base_rank": 6,
+      "base_residual_dimension": 18,
+      "region_augmented_columns": 9,
+      "region_augmented_rank": 9,
+      "region_augmented_residual_dimension": 15
+    },
+    {
+      "scope": "omit_Amana",
+      "rows": 25,
+      "species": 16,
+      "forests": 4,
+      "base_columns": 6,
+      "base_rank": 6,
+      "base_residual_dimension": 15,
+      "region_augmented_columns": 9,
+      "region_augmented_rank": 9,
+      "region_augmented_residual_dimension": 12
+    },
+    {
+      "scope": "omit_BDFFP",
+      "rows": 30,
+      "species": 21,
+      "forests": 4,
+      "base_columns": 6,
+      "base_rank": 6,
+      "base_residual_dimension": 20,
+      "region_augmented_columns": 9,
+      "region_augmented_rank": 9,
+      "region_augmented_residual_dimension": 17
+    },
+    {
+      "scope": "omit_Bavarian",
+      "rows": 30,
+      "species": 19,
+      "forests": 4,
+      "base_columns": 6,
+      "base_rank": 6,
+      "base_residual_dimension": 20,
+      "region_augmented_columns": 9,
+      "region_augmented_rank": 9,
+      "region_augmented_residual_dimension": 17
+    },
+    {
+      "scope": "omit_Nouragues",
+      "rows": 31,
+      "species": 21,
+      "forests": 4,
+      "base_columns": 6,
+      "base_rank": 6,
+      "base_residual_dimension": 21,
+      "region_augmented_columns": 9,
+      "region_augmented_rank": 9,
+      "region_augmented_residual_dimension": 18
+    },
+    {
+      "scope": "exclude_Nouragues",
+      "rows": 31,
+      "species": 21,
+      "forests": 4,
+      "base_columns": 6,
+      "base_rank": 6,
+      "base_residual_dimension": 21,
+      "region_augmented_columns": 9,
+      "region_augmented_rank": 9,
+      "region_augmented_residual_dimension": 18
+    },
+    {
+      "scope": "exclude_capture_forests",
+      "rows": 19,
+      "species": 15,
+      "forests": 3,
+      "base_columns": 6,
+      "base_rank": 6,
+      "base_residual_dimension": 10,
+      "region_augmented_columns": 9,
+      "region_augmented_rank": 9,
+      "region_augmented_residual_dimension": 7
+    }
+  ],
+  "rank_note": "Subset ranks are invariant to nonsingular changes in trait/U scaling; conditions from subset standardization are intentionally omitted. Frozen sensitivity models should retain full-cohort scaling.",
+  "matched_capture": {
+    "matched_capture_species": 8,
+    "rows": 15,
+    "forests": 6,
+    "panels": 6,
+    "captures": 446,
+    "by_forest": {
+      "Amana": 2,
+      "BDFFP": 1,
+      "Mocoa": 1,
+      "Paracou": 8,
+      "Pinkaiti": 1,
+      "RioDoce": 2
+    }
+  },
+  "matched_capture_design": {
+    "rank": 5,
+    "columns": 6,
+    "condition_number": null,
+    "singular_values": [
+      5.435933523598841,
+      3.3640374764533356,
+      1.952344213718603,
+      1.0542655799700842,
+      0.5698572740186612,
+      1.9937842976218423e-16
+    ],
+    "effective_forests": [
+      "Amana",
+      "Paracou",
+      "RioDoce"
+    ],
+    "residual_dimension": 4,
+    "null_vector_one": {
+      "log_mass": -0.35309136676213404,
+      "log_AR": -0.08951304553262464,
+      "log_PF": -0.6102971436081629,
+      "log_mass_x_U": 0.3494739712353077,
+      "log_AR_x_U": 0.08859599085221266,
+      "log_PF_x_U": 0.6040446934914482
+    },
+    "call_by_vegetation_coefficient_identifiable": false
+  },
+  "matched_capture_decision": "Same6term full adjusted model is not identifiable on8sharedspecies; do not fit it as confirmatory matched-taxon validation.",
+  "limits": [
+    "Five forests are the independent vegetation units; species rows and acoustic counts do not multiply forest replication.",
+    "Only3forests remain after excluding capture forests, and Nouragues has its upper detector above canopy.",
+    "Both regional source families can be retained with rowwise provenance; no silent coalescing or phenotype imputation."
+  ],
+  "source_hashes": {
+    "acoustic_records": "89468c71edd8876713fe3f9b4e8cd41aa4ffcba76189022a0219b17883cf56eb",
+    "database_zip": "3b3fa6acf702a7445ba1e6297ae200a192f3200b9a45b1fc711716d5380a81d8",
+    "capture_panel": "b0d74dfe69f0ca8815bc1f9279aae89f41e6509124c240e08ae0bd285b3949de"
+  }
+}
