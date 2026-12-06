@@ -1,0 +1,66 @@
+name: B59O LED experiment key and measurement audit
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59o-led-schema.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 openpyxl==3.1.5
+      - name: Recover verified Figshare workbook and inspect exact experimental keys
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir b59o
+          gh api repos/zuizui0223/batter/actions/artifacts/15981471471/zip > b59n.zip
+          python - <<'PY'
+          import io,json,hashlib,zipfile
+          from pathlib import Path
+          import pandas as pd,numpy as np,openpyxl
+          raw=Path("b59n.zip").read_bytes();assert hashlib.sha256(raw).hexdigest()=="a9595bf173fb8f14ccf05e8de77e9bad9dfd4997e083536efa0ced0bdf129589"
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert z.testzip() is None
+              def read(n):
+                  h=[x for x in z.namelist() if x.endswith(n)];assert len(h)==1;return z.read(h[0])
+              b=read("LED_42689083_Bats and insects under ALAN.xlsx");meta=json.loads(read("LED_metadata.json"))
+          assert hashlib.sha256(b).hexdigest()=="b5b37b3ebbf6d446c4eb3644413c4d917db360cc28a1df85472178da36a9ebfd"
+          f=[x for x in meta["files"] if x["id"]==42689083];assert len(f)==1 and hashlib.md5(b).hexdigest()==(f[0].get("computed_md5") or f[0].get("supplied_md5"))
+          w=openpyxl.load_workbook(io.BytesIO(b),read_only=True,data_only=True)
+          info=[list(x) for x in w["Information"].iter_rows(values_only=True)]
+          print("B59O_INFORMATION",json.dumps(info,default=str,ensure_ascii=False),flush=True)
+          out={"information":info,"tables":{}}
+          for name in ["Insects_Order","Insects_Family","Bat activity_Species","Feeding buzzes by species"]:
+              d=pd.read_excel(io.BytesIO(b),sheet_name=name,dtype=str).fillna("")
+              d.columns=d.columns.str.strip()
+              keys=[x for x in d.columns if x in ["Survey_Date","Date collected","Date","Site","Treatment","Treat","Time","Time period","Species"]]
+              if "Species" in keys:keys.remove("Species")
+              p=d.loc[d.Site.str.strip().ne("")].copy()
+              r={"rows":len(d),"nonblank_site_rows":len(p),"columns":list(d),"key_fields":keys,
+                 "key_counts":{x:p[x].value_counts(dropna=False).to_dict() for x in keys},
+                 "key_duplicates":int(p.duplicated(keys,keep=False).sum()),
+                 "duplicates":p.loc[p.duplicated(keys,keep=False),keys].head(10).to_dict("records"),
+                 "numeric":{}}
+              for k in d.columns:
+                  if k in keys or k.startswith("Unnamed"):continue
+                  v=pd.to_numeric(p[k],errors="coerce")
+                  if v.notna().any():
+                      r["numeric"][k]={"finite":int(v.notna().sum()),"nonzero":int((v>0).sum()),"min":float(v.min()),"max":float(v.max()),"sum":float(v.sum())}
+              out["tables"][name]=r
+              print("B59O_TABLE",name,json.dumps(r,default=str),flush=True)
+          # Only source schema audit; no relationship, treatment effect or predictor score.
+          Path("b59o/schema.json").write_text(json.dumps(out,indent=2,default=str))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b59o-led-schema
+          path: b59o/
+          if-no-files-found: error
+          retention-days: 30
