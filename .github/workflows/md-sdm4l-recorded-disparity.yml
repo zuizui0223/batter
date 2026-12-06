@@ -1,0 +1,37 @@
+name: MD-SDM4L recorded skeletal disparity
+on:
+  push:
+    branches: [analysis/md-sdm4-observation-operator-20261205]
+    paths: [.github/workflows/md-sdm4l-recorded-disparity.yml, prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v4/recorded_skeletal_disparity.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install duckdb numpy pandas requests affine rasterio pyproj
+      - run: |
+          mkdir -p md4l_input
+          gh api repos/zuizui0223/batter/actions/artifacts/15686265288/zip > md4l_input/v95b.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15572586141/zip > md4l_input/v83.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15969260071/zip > md4l_input/traits.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15011316511/zip > md4l_input/gbif.zip
+          curl --fail --location --max-time 180 --max-filesize 130000000 --output md4l_input/phylacine.zip https://github.com/MegaPast2Future/PHYLACINE_1.2/releases/download/v1.2.1/PHYLACINE_1.2.1.zip
+          python -u prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/multidimensional_sdm_v4/recorded_skeletal_disparity.py md4l_input md4l_census
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4l-recorded-disparity-panels
+          path: md4l_census/
+          retention-days: 90
+          if-no-files-found: warn
