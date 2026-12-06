@@ -1,0 +1,118 @@
+{
+  "status": "COHORT_RECONSTRUCTED_REPORTED_NUMERIC_RESULTS_NOT_REPRODUCED",
+  "original_model_code_recovered": false,
+  "exact_numerical_reproduction": false,
+  "acoustic_outcome_model_started": false,
+  "n_rows": 136,
+  "n_species": 39,
+  "n_forests": 11,
+  "n_panels": 12,
+  "captures": 6319,
+  "n_fitted_model_specifications": 26,
+  "all_observed_models_converged": true,
+  "input_protocol_freeze_commit": "187e9b0874047588357bcd07d382759adb95a4b5",
+  "primary_coefficients": {
+    "log_mass": {
+      "estimate": 0.00789623456260304,
+      "se": 0.25457469631238044,
+      "wald_z": 0.031017358272378434,
+      "wald_p": 0.9752556964334022,
+      "ci95_lower": -0.49106100158488436,
+      "ci95_upper": 0.5068534707100905
+    },
+    "log_AR": {
+      "estimate": 0.49744097854176517,
+      "se": 0.2996867041718667,
+      "wald_z": 1.659870029657668,
+      "wald_p": 0.09694060184361437,
+      "ci95_lower": -0.08993416828060319,
+      "ci95_upper": 1.0848161253641335
+    },
+    "log_PF": {
+      "estimate": -0.1286737455573724,
+      "se": 0.22351139381002624,
+      "wald_z": -0.5756921084154609,
+      "wald_p": 0.5648233103742707,
+      "ci95_lower": -0.5667480275593726,
+      "ci95_upper": 0.30940053644462784
+    },
+    "log_mass_x_U": {
+      "estimate": 0.054243537537275864,
+      "se": 0.12002191359479292,
+      "wald_z": 0.4519469479582534,
+      "wald_p": 0.6513072017927942,
+      "ci95_lower": -0.18099509046409654,
+      "ci95_upper": 0.28948216553864825
+    },
+    "log_AR_x_U": {
+      "estimate": -0.1844334004706321,
+      "se": 0.18933498758648376,
+      "wald_z": -0.9741115618495354,
+      "wald_p": 0.33000114942423375,
+      "ci95_lower": -0.5555231571534784,
+      "ci95_upper": 0.1866563562122143
+    },
+    "log_PF_x_U": {
+      "estimate": -0.3828855822039323,
+      "se": 0.16692753776482833,
+      "wald_z": -2.293723296532122,
+      "wald_p": 0.021806397712692764,
+      "ci95_lower": -0.7100575442509456,
+      "ci95_upper": -0.05571362015691905
+    }
+  },
+  "permutation_primary": [
+    {
+      "term": "log_AR",
+      "statistic": "abs_wald_z",
+      "observed": 1.659870029657668,
+      "exceedances_converged": 807,
+      "permutations": 4999,
+      "failed": 0,
+      "permutation_p": 0.1615999999999999,
+      "failure_bound_lower": 0.1615999999999999,
+      "failure_bound_upper": 0.1615999999999999,
+      "monte_carlo_se": 0.0052060069632781
+    },
+    {
+      "term": "log_PF_x_U",
+      "statistic": "abs_wald_z",
+      "observed": -2.2937232965321215,
+      "exceedances_converged": 97,
+      "permutations": 4999,
+      "failed": 0,
+      "permutation_p": 0.0195999999999999,
+      "failure_bound_lower": 0.0195999999999999,
+      "failure_bound_upper": 0.0195999999999999,
+      "monte_carlo_se": 0.0019605960285988
+    }
+  ],
+  "directional_sensitivity": {
+    "forest_deletion": {
+      "n": 11,
+      "all_negative": true,
+      "estimate_min": -0.4303553513373288,
+      "estimate_max": -0.2805419621471871
+    },
+    "genus_deletion_eight": {
+      "n": 8,
+      "all_negative": true,
+      "estimate_min": -0.5925407893648057,
+      "estimate_max": -0.3354819927001146
+    },
+    "vegetation_sensitivity": {
+      "n": 2,
+      "all_negative": true,
+      "estimate_min": -0.3739512625866353,
+      "estimate_max": -0.3412063143150965
+    }
+  },
+  "claim_retained": "Negative call-frequency by relative-foliage association in reconstructed capture odds, conditional on the stated model",
+  "claims_not_confirmed": [
+    "Exact prior coefficient/p values",
+    "Confirmed wing-versus-voice functional division",
+    "Upper-layer-only effect",
+    "Ecological layer-use change rather than net-detection bias"
+  ],
+  "unresolved": "Original response scaling, covariance specification, inference and permutation settings"
+}

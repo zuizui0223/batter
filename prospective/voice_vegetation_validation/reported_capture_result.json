@@ -1,19 +1,38 @@
 {
-  "status": "USER_REPORTED_NOT_YET_VERIFIED_FROM_ORIGINAL_OUTPUT",
+  "status": "USER_REPORTED_NUMERIC_RESULTS_NOT_REPRODUCED_BY_20261206_RECONSTRUCTION",
   "source": "User-provided prior-analysis summary in this conversation on 2026-12-06 JST",
   "forests_reported": 11,
   "species_reported": 39,
   "coefficients": [
-    {"term": "wing_aspect_ratio_main", "estimate": 0.84, "p_reported": 0.008},
-    {"term": "wing_aspect_ratio_x_upper_vegetation", "estimate": -0.21, "p_reported": 0.43},
-    {"term": "call_frequency_main", "estimate": -0.10, "p_reported": 0.54},
-    {"term": "call_frequency_x_upper_vegetation", "estimate": -0.52, "p_reported": 0.002}
+    {
+      "term": "wing_aspect_ratio_main",
+      "estimate": 0.84,
+      "p_reported": 0.008
+    },
+    {
+      "term": "wing_aspect_ratio_x_upper_vegetation",
+      "estimate": -0.21,
+      "p_reported": 0.43
+    },
+    {
+      "term": "call_frequency_main",
+      "estimate": -0.1,
+      "p_reported": 0.54
+    },
+    {
+      "term": "call_frequency_x_upper_vegetation",
+      "estimate": -0.52,
+      "p_reported": 0.002
+    }
   ],
   "permutation_p_reported": {
     "call_frequency_x_upper_vegetation": 0.01,
     "wing_aspect_ratio_main": 0.04
   },
-  "layer_specific_reported": {"upper": -0.54, "lower": -0.01},
+  "layer_specific_reported": {
+    "upper": -0.54,
+    "lower": -0.01
+  },
   "subset_estimates_reported": {
     "phyllostomidae_call_x_vegetation": -0.36,
     "frugivores_call_x_vegetation": -0.43,
@@ -29,7 +48,12 @@
     "vegetation_definitions": 2,
     "sum": 21
   },
-  "positive_summary_counts_reported": {"total": 84, "strong": 7, "moderate": 51, "tentative": 26},
+  "positive_summary_counts_reported": {
+    "total": 84,
+    "strong": 7,
+    "moderate": 51,
+    "tentative": 26
+  },
   "unknown_original_details": [
     "Exact executable code and original model outputs",
     "Exact input rows and trait provenance",
@@ -39,5 +63,19 @@
     "Identity of three sensitivity cases not enumerated in the summary",
     "Upper-minus-lower contrast covariance and uncertainty"
   ],
-  "new_capture_model_fit_performed": false
+  "new_capture_model_fit_performed": true,
+  "reconstruction_assessment": {
+    "results_document": "capture_reproduction/RESULTS_JA.md",
+    "reported_values_above_preserved": true,
+    "original_executable_recovered": false,
+    "cohort_candidate_matches_reported_counts_and_log_trait_correlation": true,
+    "primary_reconstruction_wing_main": 0.49744097854176517,
+    "primary_reconstruction_call_x_vegetation": -0.3828855822039323,
+    "reported_coefficient_and_p_values_numerically_reproduced": false,
+    "reconstruction_permutation_p": {
+      "call_frequency_x_upper_vegetation": 0.0196,
+      "wing_aspect_ratio_main": 0.1616,
+      "statistic": "two-sided absolute Wald z, 4999 whole-trait-vector permutations"
+    }
+  }
 }

@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "model_sha256": "8cef35e7f1b3ddf91fa8accf8511aec5e24726de2dc09bbd1ae4791e4f8a4995",
+  "verification_script_sha256": "332050422aa2ce7022fb667177ce1ca881832e38364f20b4a7de6714d6141e17",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scipy": "1.17.0",
+  "inputs": {
+    "status": "PASS",
+    "observed": {
+      "rows": 136,
+      "species": 39,
+      "forests": 11,
+      "forest_condition_panels": 12,
+      "captures": 6319,
+      "phyllostomidae_species": 28,
+      "phyllostomidae_rows": 116,
+      "fruit_majority_species": 14,
+      "fruit_majority_rows": 84
+    },
+    "log_AR_log_PF_correlation": -0.7524378578097847,
+    "scaling": {
+      "zlog_mass_species": {
+        "mean_error": 5.83578769354249e-17,
+        "population_sd_error": 0.0
+      },
+      "zlog_AR_species": {
+        "mean_error": 1.4347497549002023e-15,
+        "population_sd_error": 0.0
+      },
+      "zlog_PF_species": {
+        "mean_error": 2.6189876478337027e-16,
+        "population_sd_error": 2.220446049250313e-16
+      },
+      "zU_forests": {
+        "mean_error": 5.551115123125783e-17,
+        "population_sd_error": 0.0
+      }
+    },
+    "capture_panel_sha256": "b0d74dfe69f0ca8815bc1f9279aae89f41e6509124c240e08ae0bd285b3949de",
+    "pinned_sources_checked": 6,
+    "before_fit_snapshot_files_checked": 9
+  },
+  "numerics": {
+    "status": "PASS",
+    "synthetic_seed": 392611,
+    "row_shuffle_seed": 52,
+    "finite_difference_step": 1e-05,
+    "theta": [
+      0.4,
+      0.2,
+      0.3
+    ],
+    "synthetic_design": {
+      "rows": 42,
+      "species": 7,
+      "forests": 5,
+      "panels": 6,
+      "singleton_panels": 0,
+      "contrasts": 36,
+      "fixed_columns": 6,
+      "fixed_rank": 6,
+      "count_cap": 30,
+      "trait_columns": [
+        "zlog_mass_species",
+        "zlog_AR_species",
+        "zlog_PF_species"
+      ],
+      "vegetation_column": "zU_forests",
+      "standardization": "Provided upstream; no rescaling in build",
+      "intercept_slope_covariance": 0.0
+    },
+    "gradient_analytic": [
+      0.35038136021031563,
+      2.325278271149684,
+      -7.450155428750143
+    ],
+    "gradient_central_difference": [
+      0.35038135948184385,
+      2.3252782710869724,
+      -7.450155435861915
+    ],
+    "gradient_max_abs_error": 7.1117725042313396e-09,
+    "full_GLS_vs_Helmert_beta_max_abs_error": 4.978656376053436e-16,
+    "full_GLS_vs_Helmert_beta_covariance_max_abs_error": 7.632783294297951e-17,
+    "helmert_orthonormal_max_error": 2.220446049250313e-16,
+    "helmert_intercept_annihilation_max_error": 1.1102230246251565e-16,
+    "trait_reindex_max_abs_error": 0.0,
+    "trait_override_design_max_abs_error": 0.0,
+    "trait_override_unchanged_arrays": {
+      "y": true,
+      "base": true,
+      "kernels": true,
+      "full_y": true,
+      "full_v": true,
+      "full_vegetation": true
+    },
+    "outcome_model_fits_performed": 0,
+    "numerical_data_source": "deterministic synthetic data only"
+  }
+}
