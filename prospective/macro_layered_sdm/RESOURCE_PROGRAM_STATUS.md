@@ -28,22 +28,22 @@ separately frozen tracking manuscript in the repository root.
 ## One active objective
 
 Establish which newly recovered interaction studies are independent of the
-existing NeoBat/Aziz observations before any external validation. **Blocked on
-the original study/campaign metadata**, not on computation or an unmade choice of
-statistic. All available admitted data have been processed.
+existing NeoBat/Aziz observations before any external validation.
 
-Required input: `metanetwork_data_and_code.zip`, Fricke & Svenning2020,
-https://doi.org/10.5061/dryad.44j0zpcbx ,13162238 bytes, SHA256
-`9104befc86f96058e88b74f0a204d8a6055197c95b97079a87dc29beea400033`.
-The normal public file link returns403; the catalogue-advertised API returns401
-requiring a bearer token. Public catalogue metadata were read, but no token was
-acquired. The publisher's sole Reporting Summary contains no joinable source list.
+**Original archive received and verified (B65A in progress).** The user supplied
+`doi_10_5061_dryad_44j0zpcbx__v20200903.zip`; its internal
+`metanetwork_data_and_code.zip` matches the catalogue-pinned 13162238 bytes and
+SHA256 `9104befc86f96058e88b74f0a204d8a6055197c95b97079a87dc29beea400033`.
+Both CRC checks pass. Do not request this already-supplied archive again or retry
+the previously failed download routes.
 
-On receipt, verify the fixed hash and inspect the archive; resolve original study,
-site and campaign identity against both existing compilations; then count support
-under the existing plant/reference/bat/genus and eight-region gates before scoring.
-If support remains insufficient, record a support stop. Do not lower gates or
-change the endpoint to obtain a positive result.
+The original bibliography has247 unique study IDs, including all62 B64C study
+IDs. Full citation resolution does not by itself prove campaign independence.
+Original RData extraction, source/campaign reconciliation and fixed support
+counts are underway under `STAGE_B65A_ORIGINAL_SOURCE_RECONCILIATION_PROTOCOL.md`.
+Unchanged original members and exact source receipts are in `sources/b65a/`.
+No new ecological effects have been computed. Previous source stops remain part
+of the acquisition history, not a claim that the now-received input is missing.
 
 ## Scientific boundaries that remain active
 
