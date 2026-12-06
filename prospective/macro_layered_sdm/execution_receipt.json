@@ -1,0 +1,122 @@
+{
+  "stage": "FG4 execution receipt",
+  "protocol_commit": "697a41a0d121c49564acd9cb9ff2a9e49bd9d5b1",
+  "protocol_sha256": "a8ef25d33db969320fa88eadc59631297e1ea76237d0272725c80b59d2dca425",
+  "analysis_code_commit": "d8454e0028f375f2f26dc0103d2e5b98a04ebea4",
+  "successful_ci_commit": "6a1c85574c561a190f30b4a1d86a79e9eee9df40",
+  "code_sha256": "0cee121e5fe2a531452ccc96f379178ab508625540bc084aa0c858f60164920d",
+  "input_sha256": {
+    "b58f.zip": "467114e1d6abe6761d1854ff30f9e14261f86163ed23e452c25fb013ef7f6c3e",
+    "neobat.zip": "9f79221e5b1b06bafe8c61be28f669d680f05d931fdb8258a6fdd7f84f991bf1",
+    "fg1.zip": "c3e8975deea6b4cf3ad35c560dc445a5df016605a358e823137e677b81c4f884",
+    "b54.zip": "1d94232bbe084036bfb8f86174454e360c5349a41253521c9621372f508e4d8f"
+  },
+  "evidence_sha256": {
+    "fg3_source_audit/candidate_exact_names.csv": "95513a36437bdc657aae5be601fb971d05f680ab35af931c7e03308448cc6efe",
+    "fg3_source_audit/candidate_native_areas.csv": "34c5d540ca85a3ab10ae34ec35f7cc5c2d311ba40e1739d8a1188f5cde76adfa",
+    "fg4_source_audit/delaval2005_complete_cf_uf_roster.csv": "8befe21301c282021fd90d154b7a1698f0913619d7c402bd59fdf2c254e67c41",
+    "fg4_source_audit/carollia_brevicauda_source_review.csv": "fe78ddebbd5a27a91d552c73030924eee1a7556f30a40bcbaf98c8c882252094"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "CI": {
+    "status": "PASS",
+    "ci_run_id": 47646163161,
+    "ci_job_id": 146071484030,
+    "ci_head": "6a1c85574c561a190f30b4a1d86a79e9eee9df40",
+    "artifact_id": 15986380815,
+    "artifact_bytes": 76479,
+    "artifact_sha256": "e7a02e36ed0403221c2caf20cdbcc74b17a59801fe953f2f7212382e5078352a",
+    "max_result_numeric_difference": [
+      0.0,
+      ""
+    ],
+    "prediction_max_abs_difference": 0.0,
+    "compared_prediction_rows": 318,
+    "local_numpy": "2.3.5",
+    "ci_numpy": "2.2.6",
+    "first_run_failure": {
+      "run_id": 47645952958,
+      "cause": "Local read_text normalized CRLF before Git tree construction; pinned roster hash rejected before outcomes",
+      "repair": "Restore original CSV bytes without changing source values, model code or scoring protocol"
+    },
+    "model_code_sha256": "0cee121e5fe2a531452ccc96f379178ab508625540bc084aa0c858f60164920d"
+  },
+  "independent_review": {
+    "protocol_commit": "697a41a0d121c49564acd9cb9ff2a9e49bd9d5b1",
+    "verdict": "PASS",
+    "reviewed_model_code_sha256": "0cee121e5fe2a531452ccc96f379178ab508625540bc084aa0c858f60164920d",
+    "model_code_modified_by_reviewer": false,
+    "independent_reconstruction_before_reading_result_json": true,
+    "files": [
+      {
+        "path": "fg4_independent_review/REVIEW.md",
+        "bytes": 5482,
+        "sha256": "f306633ba5293676c199c19e0435cc1a0d81c09a2e6922f4e97b96da0d728ac6"
+      },
+      {
+        "path": "fg4_independent_review/independent_food_support.csv",
+        "bytes": 3114,
+        "sha256": "b6cd5ab3d1c52ad818146ef6dbb5f0696c1f7f89d6d7d8e641f9088acf794fee"
+      },
+      {
+        "path": "fg4_independent_review/out_of_bounds_predictions_by_model.csv",
+        "bytes": 2193,
+        "sha256": "f8ff30643e21c0a4cfd8d2682cb2c3027abbc307cc4fca3696f7aaa45d4ee27d"
+      },
+      {
+        "path": "fg4_independent_review/prediction_reconstruction.json",
+        "bytes": 24792,
+        "sha256": "5b513eb15ca44fee8470c0427a955d8198c74e1d531b56b39f46ed08a1d9d3e8"
+      },
+      {
+        "path": "fg4_independent_review/recomputed_guild_fold_losses.csv",
+        "bytes": 3558,
+        "sha256": "68c414f5e2c14b2fa41754bfa3dcd9853dcfe13a30b599042f77c2ff5b9492e7"
+      },
+      {
+        "path": "fg4_independent_review/recomputed_species_fold_losses.csv",
+        "bytes": 12024,
+        "sha256": "bc5ef328cdf9c88831efdd255fab8e431593f38881017fb58cef989c1f123018"
+      },
+      {
+        "path": "fg4_independent_review/reported_result_comparison.json",
+        "bytes": 818,
+        "sha256": "7e55c56724c62f99ab6c40875bbf100703565cd3c8fde85eb4a9b30f5e2b43ec"
+      },
+      {
+        "path": "fg4_independent_review/source_exclusion_reconstruction.json",
+        "bytes": 1067,
+        "sha256": "5fc2f421dc84916f4792e720ab9dc507998f724ba9876557fc40f6b9a5caa3f7"
+      },
+      {
+        "path": "fg4_independent_review_predictions.py",
+        "bytes": 5785,
+        "sha256": "768fcb45e78c46e4bbc8408a2eacbfff001fc2bfa1f4aa6965ac31cf49d188a4"
+      },
+      {
+        "path": "fg4_independent_review_sources.py",
+        "bytes": 7186,
+        "sha256": "c9be8c5daab3c0d3a51967476a39e5e00fa6a4aa8e5580aedc35afb0b0b45d62"
+      }
+    ]
+  },
+  "output_sha256": {
+    "fg4_results/area_predictors.csv": "c4ce739ce8fc8eb14f75d0978b203148d78a74babe382850dad10fc76d13b35f",
+    "fg4_results/external_food_sets.csv": "a7ef94f2fbe0c3a259a0e6ea8e2a70781df561a5ba7616e9168fef9c352150f1",
+    "fg4_results/held_predictions.csv": "73cf99c824b2f3051f58a7fcd5b52792ea824037e13e8f18e8be5e7856859026",
+    "fg4_results/held_taxon_food_rows.csv": "2d9d43486202025fce9ad9565e181b4b2a87e8263b89e527eae6be0a091c3e23",
+    "fg4_results/manifest.json": "bd512a2f1215012ee0d19aebbdd92845db14b0aa9ff2ff75fdfdd9cbd2fc94d5",
+    "fg4_results/model_diagnostics.csv": "6c3606752ce2cbbf3aa8bac42b1cfec3f9fab3e49ef224070a163f467c115dac",
+    "fg4_results/primary_transfer.png": "de2e2829e1b8e5586d5b447069c0b250bb79fe8a66128c112773485c38166baa",
+    "fg4_results/primary_transfer.svg": "5286e649beeddb603337b76e23b01aa72e1a99fdbab6141fea360c75b1753804",
+    "fg4_results/result.json": "b776df6e01deb002d2d1a0d7b2ad6dffee5f558f1291467d46f189465f5fd342",
+    "fg4_results/scoped_author_repairs.csv": "7601a7e14d0d1c34ab09e2b05ae9b3c2166fa171acd6182e173ba70c1cd39d64",
+    "fg4_results/source_support.json": "38feea1aa1abd683b0b1a8974665b3ec03942d0a572506c89291a490f40f1e4f",
+    "fg4_results/species_area_mapped_fraction.csv": "fd45ec6573ebcfb7a12a589a6ac205d56e610424d7364bd245ec79f53f546637",
+    "fg4_results/species_fold_losses.csv": "79d4c273d2781a5bd7c4cb78d88782117c20d32374f3381a6fa29db42952b491"
+  }
+}
