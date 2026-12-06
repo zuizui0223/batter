@@ -45,7 +45,7 @@ T=load("b55.zip","320e286181ba35a8845d508b4c301b8b034472941760ee25a6cce05347ee55
 V=load("b57.zip","8fe6ac6bf59b19ddb8deab97917ab113f99afd53068d8decfd2f7954274dd213",["fine_trait_mapping.csv","result.json"])
 S=load("b58b.zip","61ce44401aa62d79d5ebce4a90392c76f01ada0a07b5fb9396f730f15dd5ae65",["h1_parent_results.csv","result.json"])
 A=load("b58a.zip","334c44dfb3d0f0199d8429826347eb33890a30f41dd064f806758ccf755ebe6c",["environment_parent_pre_modis.csv","source_audit.json","mapped_richness_separate.csv"])
-E=load("gedi.zip","c3d722fb48fd011d48be777026461a787ef386919b98ca36a771cde637b3",["gedi_absolute_profiles.npz"])
+E=load("gedi.zip","c3d722fb48fd011d48be777026461a787ef386919b979a98ca36a771cde637b3",["gedi_absolute_profiles.npz"])
 req(sha(E["gedi_absolute_profiles.npz"])=="1088918e48b7326fcab7c69bc514feb05d3556feeb2864d47ed968f58aa81c77","GEDI member")
 forest=csv(S["h1_parent_results.csv"]).sort_values("parent_id").reset_index(drop=True)
 req(len(forest)==3774 and forest.parent_id.is_unique,"exact H1 parents")
