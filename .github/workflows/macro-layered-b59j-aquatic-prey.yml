@@ -1,0 +1,35 @@
+name: B59J aquatic prey catalogue
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59j-aquatic-prey.yml','prospective/macro_layered_sdm/stage_b59j_aquatic_prey_catalogue.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - name: Recover immutable original data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b59j
+          gh api repos/zuizui0223/batter/actions/artifacts/15979693105/zip > recovered/b59i.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978629043/zip > recovered/b59e.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15979437378/zip > recovered/b59f.zip
+      - run: python prospective/macro_layered_sdm/stage_b59j_aquatic_prey_catalogue.py recovered b59j
+      - run: cp prospective/macro_layered_sdm/STAGE_B59J_AQUATIC_PREY_CATALOGUE_PROTOCOL.md b59j/PROTOCOL.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59j-aquatic-prey-catalogue
+          path: b59j/
+          retention-days: 30
+          if-no-files-found: warn
