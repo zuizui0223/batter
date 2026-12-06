@@ -1,0 +1,40 @@
+name: B59F documented prey portfolios
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59f-prey-portfolios.yml','prospective/macro_layered_sdm/stage_b59f_documented_prey_portfolios.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 requests==2.32.5
+      - name: Recover exact source inputs and fixed pair roster
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b59f
+          gh api repos/zuizui0223/batter/actions/artifacts/15979206578/zip > recovered/batbase.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978629043/zip > recovered/b59e.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978410550/zip > recovered/b58y.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/range.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911455028/zip > recovered/b55.zip
+      - run: python prospective/macro_layered_sdm/stage_b59f_documented_prey_portfolios.py recovered b59f
+      - run: cp prospective/macro_layered_sdm/STAGE_B59F_DOCUMENTED_PREY_PORTFOLIOS_PROTOCOL.md b59f/PROTOCOL.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59f-document-prey-portfolios
+          path: b59f/
+          retention-days: 30
+          if-no-files-found: warn
