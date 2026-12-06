@@ -1,0 +1,90 @@
+name: B58R saved geographic overlap decomposition
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58r-readout.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - name: Recover exact saved descriptive results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered readout
+          gh api repos/zuizui0223/batter/actions/artifacts/15973943908/zip > recovered/b58r.zip
+          curl -fLsS --max-time 60 https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/geojson/level3.geojson > recovered/level3.geojson
+      - name: Exact weighted arithmetic readout; no primary score or null
+        run: |
+          python - <<'PY'
+          import json,zipfile,io,hashlib
+          from pathlib import Path
+          import pandas as pd,numpy as np
+          root=Path("recovered");out=Path("readout")
+          raw=(root/"b58r.zip").read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=="e1bfbf37db508e7db1f975a7d28bd8bcea2ccea36373674edc6818487ff887b7"
+          g=(root/"level3.geojson").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(g)).encode()+b"\0"+g).hexdigest()=="91104e5159e31f88154833a51d3b0d1c9271083f"
+          geom=json.loads(g)
+          labels={str(f["properties"]["LEVEL2_COD"]):f["properties"].get("LEVEL2_NAM",f["properties"].get("LEVEL2_NAME","")) for f in geom["features"]}
+          print("B58R_LEVEL2_LABELS",json.dumps(labels))
+          def weights(d,equal=False):
+              w=np.zeros(len(d));d=d.reset_index(drop=True)
+              for grp,q in d.groupby("group"):
+                  for area,r in q.groupby("area"):
+                      v=np.ones(len(r)) if equal else r.co_parent_count.to_numpy(float)
+                      w[r.index]=v/v.sum()/q.area.nunique()/d.group.nunique()
+              assert abs(w.sum()-1)<1e-12
+              return w
+          def stats(d,w):
+              both=d.both_nonempty.to_numpy(bool);w0=w[both]/w[both].sum()
+              a=d[both]
+              original_zero=a.shared_list.to_numpy()==0
+              regional_zero=a.shared_present.to_numpy()==0
+              assert not np.any(original_zero&~regional_zero)
+              added=(~original_zero)&regional_zero
+              delta=(a.regional_jaccard-a.full_jaccard).to_numpy(float)
+              out={"both_rows":len(a),"original_zero_rows":int(original_zero.sum()),"new_zero_rows":int(added.sum()),
+                   "original_zero_weight":float(w0@original_zero),"new_zero_weight":float(w0@added),
+                   "regional_zero_weight":float(w0@regional_zero),
+                   "new_zero_among_original_shared":float(w0@added/(w0@~original_zero)) if (w0@~original_zero)>0 else None,
+                   "full_jaccard":float(w0@a.full_jaccard),"regional_jaccard":float(w0@a.regional_jaccard),
+                   "jaccard_change":float(w0@delta),"increased_weight":float(w0@(delta>1e-12)),
+                   "decreased_weight":float(w0@(delta<-1e-12)),"unchanged_weight":float(w0@(abs(delta)<=1e-12))}
+              assert abs(out["regional_zero_weight"]-out["original_zero_weight"]-out["new_zero_weight"])<1e-12
+              return out
+          res={"stage":"B58R saved descriptive readout only","primary_support_stop":True,"arms":{}}
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert z.testzip() is None
+              def read(n):
+                  h=[x for x in z.namelist() if x.endswith(n)];assert len(h)==1,(n,h)
+                  return z.read(h[0])
+              old=json.loads(read("result.json"))
+              for arm in ["primary","min3","min10","equal_pair","current","fixed14","nectar_secondary"]:
+                  d=pd.read_csv(io.BytesIO(read(arm+"_pair_area_resources.csv")),dtype={"group":str,"area":str})
+                  assert old["arms"][arm]["status"]=="SUPPORT_STOP"
+                  assert len(d)==old["arms"][arm]["support"]["pair_area_rows"]
+                  q=stats(d,weights(d,arm=="equal_pair"))
+                  prev=old["arms"][arm]["descriptive"]
+                  for k,j in [("regional_zero_weight","zero_documented_shared_conditional_both"),("full_jaccard","full_jaccard_both"),("regional_jaccard","regional_jaccard_both")]:
+                      assert abs(q[k]-prev[j])<1e-12
+                  q["groups"]={grp:{"name":labels.get(grp,""),**stats(v,weights(v,arm=="equal_pair"))} for grp,v in d.groupby("group")}
+                  res["arms"][arm]=q
+                  print("B58R_DECOMP",arm,json.dumps(q))
+          (out/"result.json").write_text(json.dumps(res,indent=2,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b58r-descriptive-decomposition
+          path: readout/
+          retention-days: 30
+          if-no-files-found: error
