@@ -1,0 +1,83 @@
+name: B59-EXT5 North American recording source census
+on:
+  push:
+    branches: [prospective/dual-role-foliage-external-20261206]
+    paths: ['.github/workflows/b59-ext5-nabat-manifest.yml']
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact published Parquet snapshot and audit support
+        run: |
+          python -m pip -q install requests duckdb==1.4.3
+          python - <<'PY'
+          import requests,hashlib,json,os,duckdb
+          from pathlib import Path
+          out={}
+          base="https://www.sciencebase.gov/catalog/item/6ace802b1ba49b69a5819e47?format=json"
+          files={"manifest":339365848,"species-information":330795308,"species-list":24922}
+          root=Path("source");root.mkdir()
+          s=requests.Session()
+          def save():
+              Path("nabat_census.json").write_text(json.dumps(out,indent=2,default=str))
+          try:
+              r=s.get(base,timeout=30);r.raise_for_status();a=r.json()
+              out["catalogue"]=a["id"];out["files"]={}
+              for name,size in files.items():
+                  filename=f"nabat-acoustic-data-{name}-20260925.parquet"
+                  f=next(x for x in a["files"] if x["name"]==filename)
+                  assert f["size"]==size,(filename,f["size"])
+                  u=f.get("url") or f.get("downloadUri")
+                  p=root/(name+".parquet");h=hashlib.sha256();n=0
+                  try:
+                      with s.get(u,stream=True,timeout=(15,80)) as res:
+                          res.raise_for_status()
+                          with p.open("wb") as w:
+                              for b in res.iter_content(1048576):
+                                  n+=len(b)
+                                  if n>size:raise ValueError("unexpected byte count")
+                                  h.update(b);w.write(b)
+                      assert n==size
+                      out["files"][name]={"bytes":n,"sha256":h.hexdigest(),"status":"ACQUIRED"}
+                  except Exception as e:
+                      out["files"][name]={"status":"STOP","error":str(e),"received_bytes":n}
+                      save();raise
+                  save()
+              c=duckdb.connect("census.duckdb")
+              c.execute("SET memory_limit='3GB'; SET threads=2; SET temp_directory='source/tmp'")
+              def q(sql):
+                  d=c.execute(sql);cols=[x[0] for x in d.description]
+                  return [dict(zip(cols,r)) for r in d.fetchall()]
+              for alias,name in [("m","manifest"),("i","species-information"),("l","species-list")]:
+                  p=(root/(name+".parquet")).as_posix()
+                  c.execute(f"CREATE VIEW {alias} AS SELECT * FROM read_parquet('{p}')")
+              out["schema"]={t:q(f"DESCRIBE {t}") for t in ("m","i","l")}
+              out["keys"]={t:q(f"SELECT COUNT(*) AS n, COUNT({k}) AS nonnull, COUNT(DISTINCT {k}) AS unique_keys FROM {t}")[0] for t,k in [("m","file_id"),("i","file_id"),("l","id")]}
+              save()
+              if any(x["n"]!=x["unique_keys"] for x in out["keys"].values()):raise ValueError("nonunique or null join key; no join")
+              out["survey_types"]=q("SELECT survey_type, COUNT(*) AS n FROM m GROUP BY 1 ORDER BY 2 DESC")
+              out["sample_frames"]=q("SELECT sample_frame, COUNT(*) AS n FROM m GROUP BY 1 ORDER BY 2 DESC")
+              out["join"]=q("SELECT COUNT(*) AS n, COUNT(i.file_id) AS linked FROM m LEFT JOIN i USING(file_id)")[0]
+              out["manual_labels"]=q("SELECT manual_species, COUNT(*) AS n FROM i GROUP BY 1 ORDER BY 2 DESC")
+              save()
+              c.execute("""CREATE VIEW candidate AS SELECT m.file_id, grid_cell_id, organization, TRY_CAST(SUBSTR(CAST(timestamp AS VARCHAR),1,4) AS INTEGER) AS year, manual_species, manual_species_list_id, auto_species, auto_species_list_id FROM m JOIN i USING(file_id) WHERE LOWER(CAST(survey_type AS VARCHAR)) LIKE '%stationary%' AND UPPER(CAST(sample_frame AS VARCHAR))='CONUS' AND TRY_CAST(SUBSTR(CAST(timestamp AS VARCHAR),1,4) AS INTEGER) BETWEEN 2019 AND 2023 AND grid_cell_id IS NOT NULL""")
+              out["candidate"]=q("SELECT COUNT(*) AS n, COUNT(DISTINCT grid_cell_id) AS grids, COUNT(DISTINCT organization) AS organizations, COUNT(DISTINCT (grid_cell_id,year,organization)) AS grid_year_org, COUNT(NULLIF(TRIM(CAST(manual_species AS VARCHAR)),'')) AS manual_labels, COUNT(manual_species_list_id) AS manual_scope, COUNT(auto_species_list_id) AS auto_scope FROM candidate")[0]
+              out["candidate_by_year"]=q("SELECT year,COUNT(*) AS n,COUNT(DISTINCT grid_cell_id) AS grids,COUNT(DISTINCT organization) AS organizations FROM candidate GROUP BY 1 ORDER BY 1")
+              out["candidate_label_support"]=q("SELECT manual_species,COUNT(*) AS n,COUNT(DISTINCT grid_cell_id) AS grids,COUNT(DISTINCT organization) AS organizations FROM candidate GROUP BY 1 ORDER BY 2 DESC")
+              out["candidate_list_join"]=q("SELECT COUNT(*) AS n,COUNT(l.id) AS linked FROM candidate LEFT JOIN l ON candidate.manual_species_list_id=l.id")[0]
+              out["status"]="SOURCE_CENSUS_COMPLETE_NOT_ECOLOGICAL_TEST"
+          except Exception as e:
+              out["status"]="SOURCE_STOP";out["error"]=str(e)
+          save()
+          print(json.dumps(out,indent=2,default=str))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59-ext5-nabat-census
+          path: nabat_census.json
+          retention-days: 14
