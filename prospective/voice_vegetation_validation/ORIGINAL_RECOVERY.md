@@ -1,12 +1,24 @@
 # Original capture-model recovery
 
-Date: 2026-12-06 JST.
+Date: 2026-12-06 JST. Updated after reconstruction and the additional source search.
+
+## Current workstream
+
+The user subsequently requested a standalone result. The original-source search
+has been closed for now; no original conversation link is required for the
+current result. The adjusted call-frequency × relative-foliage result from the
+archived reconstruction is presented in
+[`standalone_call_vegetation/RESULT_JA.md`](standalone_call_vegetation/RESULT_JA.md).
+This does not retroactively verify the historical +0.84/−0.52 estimates.
 
 ## Result
 
 The exact analysis described in the conversation—11 forests, 39 species,
 aspect-ratio main effect +0.84, call-frequency × vegetation −0.52 and permutation
-p-values 0.01/0.04—was **not recovered**. No capture analysis was rerun. The
+p-values 0.01/0.04—was **not recovered**. No capture analysis was rerun during
+the initial source-recovery stage. A reconstruction was subsequently fitted
+and committed as `f97d8e070eb8cf01b38bd92fba2f77bc80f0d124`, without reproducing
+the historical numerical results. The
 values are preserved in `reported_capture_result.json` as a conversation report.
 This is not evidence that the reported analysis did not occur; it is a limit on
 the artifacts available in this session.
@@ -57,9 +69,25 @@ permutations and phylogenetically whitened conditional frequency-residual
 rotations. That is also a different test from the reported complete-trait-vector
 permutation. It must not supply the missing p-values by substitution.
 
-## One missing input
+## Additional search, closed after the standalone-result instruction
 
-The original 39-species analysis folder or ZIP, containing its code, input
-roster, coefficient output and permutation results. Once supplied, preserve
-the original bytes and compare its exact variable definition with the completed
-acoustic profile join before fitting an acoustic validation model.
+The new search inspected 18 previously unexamined saved ZIPs plus one CSV,
+inventoried 163 members, and screened 150 text members. It also inventoried
+309 remote branches and 600 Actions-artifact metadata entries, then read
+specific candidate documents on four additional branch heads. Two targeted
+past-conversation searches did not recover an original formula or execution
+artifact. These counts describe bounded coverage, not an exhaustive search of
+all file contents or proof of nonexistence.
+
+The closest MD4M–R archives concerned historical capture assignment, California
+recordings, or mapped trait combinations. The B58Q/B60A/B49/B63B repository
+candidates were also different analyses. In B63B, "90" meant 90 species-pair/site
+rows, not 90 positive findings; it did not identify the missing 84-entry summary.
+The candidate names, hashes and exclusions are preserved in
+[`recovery_followup_20261206.json`](recovery_followup_20261206.json).
+
+The original response, standardization, covariance and permutation specification
+remain unknown. They are not needed to restate the separate, fully archived
+reconstruction result, but they would be needed to claim exact reproduction of
+the historical estimates. No additional outcome model was fitted during this
+follow-up search or the preparation of the standalone figure.
