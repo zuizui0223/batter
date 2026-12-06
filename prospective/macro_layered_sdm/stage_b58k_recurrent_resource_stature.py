@@ -266,6 +266,12 @@ def arm(typ,tag,src,cov,minn,rangeonly=False,kind="adjusted"):
             "unique_bats":len({b for n in nets for b in n["bats"]}),"plants":len({p for n in nets for p in n["plants"]}),
             "known_area_groups":len({r["group"] for r in rows}-{""}),"coverage_rule":cov,"minimum_ids":minn,"source":src,"rangeonly":rangeonly,"contrast":kind,"support":info}
     # Census includes all eligible/ineligible bats and exact identities, before any scoring.
+    # Pin exact support identities (not merely census totals), without trait effects.
+    identity=[{"ref":n["ref"],"site":n["site"],"group":n["group"],"bats":n["bats"],"plants":n["plants"],
+               "edges":n["K"].tolist(),"shared_pair_flags":n["has_shared"].tolist()} for n in nets]
+    roster["network_identity_sha256"]=sha(json.dumps(identity,sort_keys=True,separators=(",",":")).encode())
+    roster["eligibility_sha256"]=sha(json.dumps(audit,sort_keys=True,separators=(",",":"),default=lambda x:x.item() if isinstance(x,np.generic) else str(x)).encode())
+    pd.DataFrame(audit).to_csv(OUT/f"{typ}_{tag}_eligibility.csv",index=False)
     if not rows:return roster,None
     return roster,(nets,audit,rows,cs,design_scores(rows))
 ARMS=[("primary","gift",.5,3,False,"adjusted"),("relaxed","gift",.25,2,False,"adjusted"),
