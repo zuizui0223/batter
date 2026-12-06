@@ -1,0 +1,58 @@
+name: B59R paired vertical forest prey source schema
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59r-vertical-schema.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 openpyxl==3.1.5
+      - name: Read original legend, keys and effort only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir b59r
+          gh api repos/zuizui0223/batter/actions/artifacts/15981309434/zip > source.zip
+          python - <<'PY'
+          import io,hashlib,json,zipfile
+          from pathlib import Path
+          import pandas as pd,openpyxl
+          raw=Path("source.zip").read_bytes();assert hashlib.sha256(raw).hexdigest()=="30dd2367c09a44df8f5cc4b70d583b479f3e6bcc6384e8937598f036a7d0f197"
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert z.testzip() is None
+              def read(n):
+                  a=[x for x in z.namelist() if x.endswith(n)];assert len(a)==1;return z.read(a[0])
+              I=read("mmc1.xlsx");B=read("mmc2.xlsx")
+          assert hashlib.sha256(I).hexdigest()=="7220410f012954b82ae12d33a06d0a6ff70abb66aaa7e17a5aaaf874242f9259"
+          assert hashlib.sha256(B).hexdigest()=="adcfc18635b5f7d804dad496f3f5108f642a86ba4aaec6d90a932c724148531d"
+          out={}
+          for tag,raw in [("insects",I),("bats",B)]:
+              w=openpyxl.load_workbook(io.BytesIO(raw),read_only=True,data_only=True)
+              legend=[list(x) for x in w["Legend"].iter_rows(values_only=True)]
+              d=pd.read_excel(io.BytesIO(raw),sheet_name="Data")
+              q=d[d.Plot.astype(str).str.fullmatch(r"Plot \d+")].copy()
+              c=list(q.columns)
+              keys=["Plot","Stratum"]+([] if tag=="insects" else ["Night"])
+              r={"legend":legend,"columns":c,"rows":len(q),"plots":q.Plot.nunique(),"layers":q.Stratum.value_counts().to_dict(),"duplicates":int(q.duplicated(keys).sum()),
+                 "key_grid":q.groupby("Plot").size().value_counts().to_dict(),"missing":q.isna().sum().to_dict(),
+                 "literal_taxon_columns":c[6:-2] if tag=="insects" else c[3:c.index("Total_bat_passes")]}
+              for k in (["n_traps","Height_m","Clear_canopy_%","Canopy_cover_%"] if tag=="insects" else ["Night","Temp_min","Mean_basal_area_m2_ha","Mean_DBH_cm","Mean_tree_height_m","Recorder_height_m"]):
+                  if k in q:r[k]=q[k].value_counts(dropna=False).to_dict()
+              out[tag]=r
+              print("B59R_SCHEMA",tag,json.dumps(r,default=str),flush=True)
+          Path("b59r/schema.json").write_text(json.dumps(out,indent=2,default=str))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b59r-vertical-source-schema
+          path: b59r/
+          retention-days: 30
+          if-no-files-found: error
