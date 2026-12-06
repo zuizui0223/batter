@@ -1,0 +1,99 @@
+name: B59G common primer saved data readout
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b59g-primer-readout.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - name: Common-sample primer comparison and stored predictive loss decomposition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir b59g
+          gh api repos/zuizui0223/batter/actions/artifacts/15979437378/zip > b59f.zip
+          python - <<'PY'
+          import io,json,hashlib,zipfile,ast
+          from pathlib import Path
+          import numpy as np,pandas as pd
+          o=Path("b59g");b=Path("b59f.zip").read_bytes();assert hashlib.sha256(b).hexdigest()=="9d6e43cd65708d6b2af5711c6b9c905880283328f86e485f1f7ec56173decffe"
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+              assert z.testzip() is None
+              def read(n):
+                  q=[x for x in z.namelist() if x.endswith(n)];assert len(q)==1,n;return z.read(q[0])
+              result=json.loads(read("result.json"))
+              E=pd.read_csv(io.BytesIO(read("epp_individual_equal_order_profiles.csv"))).set_index("sample")
+              Z=pd.read_csv(io.BytesIO(read("zeale_individual_equal_order_profiles.csv"))).set_index("sample")
+              old=pd.read_csv(io.BytesIO(read("held_predictions.csv.gz")),compression="gzip")
+          meta=["bat","site","region"];cols=[k for k in E if k not in meta]
+          assert list(E.columns)==list(Z.columns) and E.index.is_unique and Z.index.is_unique
+          common=sorted(set(E.index)&set(Z.index));assert len(common)==246
+          e=E.loc[common].copy();z=Z.loc[common].copy()
+          assert e[meta].equals(z[meta]) and np.allclose(e[cols].sum(1),1) and np.allclose(z[cols].sum(1),1)
+          c=e.copy();c[cols]=(e[cols]+z[cols])/2
+          def rows(d):
+              a=d.groupby(meta)[cols].mean();n=d.groupby(meta).size();a=a[n>=3].reset_index()
+              a["genus"]=a.bat.str.split("_").str[0];return a
+          tables={"epp_common":rows(e),"zeale_common":rows(z),"consensus":rows(c)}
+          for d in tables.values():assert d[meta].equals(tables["consensus"][meta])
+          def loss(a,b):return .5*(np.sqrt(a)-np.sqrt(b))**2
+          def fit(d,held):
+              res=[]
+              for h,t in d.groupby(held):
+                  tr=d[d[held]!=h];n=tr.groupby("bat").site.nunique();p=tr.groupby("bat")[cols].mean();p=p.loc[n[n>=2].index]
+                  for _,r in t.iterrows():
+                      bat=r.bat
+                      if bat not in p.index:continue
+                      others=[v for v in p.index if v!=bat and v.split("_")[0]==r.genus]
+                      if not others:continue
+                      a=r[cols].to_numpy(float);pred=p.loc[bat].to_numpy(float);base=p.loc[[bat]+others].mean().to_numpy(float)
+                      res.append({"bat":bat,"genus":r.genus,"site":r.site,"region":r.region,
+                        "baseline":float(loss(a,base).sum()),"species":float(loss(a,pred).sum()),**{"gain_"+k:float(v) for k,v in zip(cols,loss(a,base)-loss(a,pred))}})
+              return pd.DataFrame(res)
+          def score(d):
+              a=d.groupby(["genus","bat"])[["baseline","species"]+["gain_"+x for x in cols]].mean().groupby(level=0).mean()
+              b=a.mean();gain=b.baseline-b.species;assert abs(gain-b[["gain_"+x for x in cols]].sum())<1e-10
+              return {"rows":len(d),"species":d.bat.nunique(),"genera":d.genus.nunique(),"sites":d.site.nunique(),"regions":d.region.nunique(),
+                "baseline":float(b.baseline),"species_loss":float(b.species),"gain":float(gain),"percent_gain":float(100*gain/b.baseline),
+                "genus_gains":(a.baseline-a.species).to_dict(),"order_gain":{k:float(b["gain_"+k]) for k in cols}}
+          out={"stage":"B59G common primer readout","samples":len(common),"eligible_site_species":len(tables["consensus"]),"scores":{},"species_profiles":[]}
+          preds={}
+          for k,d in tables.items():
+              for h in ["site","region"]:
+                  tag=k+"_"+h;v=fit(d,h);preds[tag]=v
+                  s=score(v);out["scores"][tag]=s
+                  if k=="consensus":
+                      oldscore=result["DNA"]["consensus_3_"+h]
+                      assert len(v)==oldscore["rows"] and abs(s["baseline"]-oldscore["baseline"])<1e-10 and abs(s["species_loss"]-oldscore["species_loss"])<1e-10
+                  print("B59G_SCORE",tag,json.dumps(s),flush=True)
+              a=preds[k+"_site"];b=preds[k+"_region"];keys=a[["bat","site"]].merge(b[["bat","site"]],validate="one_to_one")
+              sa=score(a.merge(keys,validate="one_to_one"));sb=score(b.merge(keys,validate="one_to_one"))
+              out["scores"][k+"_same_target"]={"site":sa,"region":sb};print("B59G_MATCHED",k,json.dumps({"site":sa,"region":sb}),flush=True)
+          for k,d in tables.items():
+              p=d.groupby("bat")[cols].mean()
+              for bat,r in p.iterrows():
+                  a={"primer":k,"bat":bat,"sites":int((d.bat==bat).sum()),"top_orders":[[o0,float(v)] for o0,v in r.nlargest(3).items()]}
+                  out["species_profiles"].append(a);print("B59G_SPECIES",json.dumps(a),flush=True)
+          # Exact additive decomposition of published-profile scores, not a new ecological significance test.
+          for tag,d in preds.items():d.to_csv(o/(tag+"_held.csv"),index=False)
+          pd.DataFrame(out["species_profiles"]).to_csv(o/"species_top_orders.csv",index=False)
+          (o/"result.json").write_text(json.dumps(out,indent=2,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b59g-common-primer-readout
+          path: b59g/
+          retention-days: 30
+          if-no-files-found: error
