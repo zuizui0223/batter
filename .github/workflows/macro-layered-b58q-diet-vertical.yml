@@ -1,0 +1,55 @@
+name: B58Q cross-country diet and observed vertical allocation
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths:
+      - '.github/workflows/macro-layered-b58q-diet-vertical.yml'
+      - 'prospective/macro_layered_sdm/stage_b58q_diet_vertical_capture.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3
+      - name: Recover immutable original sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p recovered prepared b58q
+          gh api repos/zuizui0223/batter/git/blobs/e5a8e8e7ca22604c4d9805e2ab46a0655d397d3d --jq .content | base64 -d > recovered/inventory.csv
+          gh api repos/zuizui0223/batter/git/blobs/a95e516c7bb4d636f90badce91aab150e71ffb05 --jq .content | base64 -d > recovered/salto.csv
+          gh api repos/zuizui0223/batter/git/blobs/2bea0e78993fc2fefaf269cb7d14d02663ec6e2f --jq .content | base64 -d > recovered/southern.csv
+          gh api repos/zuizui0223/batter/actions/artifacts/15970516029/zip > recovered/b58f.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970310725/zip > recovered/neobat.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15968568878/zip > recovered/combine.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15973162209/zip > recovered/b58p.zip
+          for f in Matriz_sub-bosque.txt Matriz_sub-dossel.txt Matriz_dossel.txt Matriz_tres_estratos.txt; do
+            curl -fLsS --max-time 60 "https://raw.githubusercontent.com/karolportosupi/Bat-fruit-interaction/3d4ede895b9c5c2b9419f94458e3badb7440d932/$f" > "recovered/$f"
+          done
+      - run: python prospective/macro_layered_sdm/stage_b58q_diet_vertical_capture.py recovered prepared prepare
+      - run: sha256sum prepared/support_plan.json | cut -d ' ' -f 1 > prepared/support_plan.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b58q-frozen-support
+          path: prepared/
+          retention-days: 30
+          if-no-files-found: error
+      - run: cp prepared/support_plan.json prepared/support_plan.sha256 recovered/
+      - run: python prospective/macro_layered_sdm/stage_b58q_diet_vertical_capture.py recovered b58q score
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b58q-diet-vertical-capture
+          path: b58q/
+          retention-days: 30
+          if-no-files-found: warn
