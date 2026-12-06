@@ -17,7 +17,7 @@ def jac(a,b):return len(a&b)/len(a|b) if a|b else None
 def close(x,y,m):req(abs(x-y)<1e-10,m)
 def prepare(tag):
     if tag=="new_world":
-        q=ns["nwL"].copy();ref="RefCode";match="status";plant=ns["nwplant"];rg=ns["nwrg"];l2={str(k):str(v) for k,v in ns["l2"].items()}
+        q=ns["nwL"].copy();ref="RefCode";match="status";plant=ns["nwplant"];rg=ns["nwrg"];l2={str(k):str(v) for k,v in ns["ns"]["l2"].items()}
         q["group"]=q.area.map(l2);q["area_exact"]=q.area;q["unit_site"]=q.SiteCode
         q=q[q.area_status.eq("UNIQUE")&q.group.notna()].copy()
     else:
