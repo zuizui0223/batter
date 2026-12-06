@@ -32,7 +32,7 @@ Null support requires at least four movable blocks, 20 movable taxa, 30 nonzero 
 
 Spatial uncertainty: 1,999 independent within-region resamples of aligned 10 x 10 blocks, seed [20261206,60,4], using one sequential RNG across regions. Multiply the original five-grid cell weights by block multiplicity and renormalize within each region; refit coefficients using the fixed original predictor standardization and fixed taxonomic expectations. A primary bootstrap draw is valid only if both regional fits at that draw index are valid; never average whichever regions survive. Disclose all failures and require >=1,900 jointly valid draws for the equal-region percentile interval. The interval describes block-resampling uncertainty conditional on this roster; it is not independent ecological replication or a taxon-level confidence guarantee.
 
-Limited-region association screen: primary null support, two-sided p<=.05, valid block interval excluding zero, and the same nonzero direction in all admitted primary regions. The broader >=4-region gate remains separate. All secondary arms and marginal slopes are descriptive, without new primary p values.
+Limited-region association screen: primary null support, two-sided p<=.05, valid block interval excluding zero on the same side as the observed mean slope, and the same nonzero direction in all admitted primary regions. The interval-side condition was clarified during implementation review before any B60B effect calculation. The broader >=4-region gate remains separate. All secondary arms and marginal slopes are descriptive, without new primary p values.
 
 ## 4. Held spatial-block check and outputs
 
