@@ -1,0 +1,40 @@
+name: B60D shared food conditional regional trait transfer
+on:
+  push:
+    branches: ['prospective/macro-foliage-richness-20261206']
+    paths:
+      - 'prospective/macro_layered_sdm/stage_b60d_shared_food_conditional_transfer.py'
+      - '.github/workflows/macro-layered-b60d-shared-food.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - name: Recover fixed forecasts and the completed B60C benchmark
+        run: |
+          mkdir -p recovered b60d
+          gh api repos/zuizui0223/batter/actions/artifacts/15977111477/zip > recovered/atlas.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15986602221/zip > recovered/b60c.zip
+          cp prospective/macro_layered_sdm/STAGE_B60D_SHARED_FOOD_CONDITIONAL_TRANSFER_PROTOCOL.md b60d/PROTOCOL.md
+          cp prospective/macro_layered_sdm/stage_b60d_shared_food_conditional_transfer.py b60d/
+      - name: Score frozen conditional and replacement contrasts
+        run: python prospective/macro_layered_sdm/stage_b60d_shared_food_conditional_transfer.py recovered/atlas.zip recovered/b60c.zip b60d
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b60d-shared-food-conditional-transfer
+          path: b60d/
+          retention-days: 30
