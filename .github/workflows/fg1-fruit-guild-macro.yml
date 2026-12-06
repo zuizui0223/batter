@@ -1,0 +1,42 @@
+name: FG1 independent fruit guild macro contrast
+on:
+  push:
+    branches: [analysis/fruit-guild-macro-20261206]
+    paths:
+      - '.github/workflows/fg1-fruit-guild-macro.yml'
+      - 'prospective/macro_layered_sdm/fg1_fruit_guild_macro.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - name: Recover immutable inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered fg1
+          gh api repos/zuizui0223/batter/actions/artifacts/15970516029/zip > recovered/b58f.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15968746556/zip > recovered/scores.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/b54.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970310725/zip > recovered/neobat.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15977111477/zip > recovered/atlas.zip
+          curl -fLsS --max-time 60 https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/geojson/level3.geojson > recovered/level3.geojson
+      - run: python prospective/macro_layered_sdm/fg1_fruit_guild_macro.py recovered fg1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fg1-fruit-guild-macro
+          path: fg1/
+          retention-days: 30
+          if-no-files-found: warn
