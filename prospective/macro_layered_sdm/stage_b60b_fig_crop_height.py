@@ -11,28 +11,19 @@ def member(f,pin,n):
     with zipfile.ZipFile(io.BytesIO(b)) as z:
         req(z.testzip() is None,"CRC")
         a=[x for x in z.namelist() if x.endswith(n)];req(len(a)==1,n);return z.read(a[0])
-urls=["https://underthebanyan.blog/wp-content/uploads/2010/08/shanahanthesis.pdf","https://borneoficus.info/wp-content/uploads/2018/06/Shanahan-PHD-2000-Ficus-Seed-Dispersal-Guilds.pdf"]
-events=[];pdfs=[]
-for u in urls:
-    try:
-        r=requests.get(u,timeout=40);b=r.content;events.append({"url":u,"http":r.status_code,"bytes":len(b),"sha256":sha(b),"content_type":r.headers.get("Content-Type","")})
-        if r.ok and b.startswith(b"%PDF"):
-            d=fitz.open(stream=b,filetype="pdf")
-            if len(d)==130 and "SHANAHAN" in d[0].get_text().upper():
-                pdfs.append((u,b))
-            d.close()
-    except requests.RequestException as e:events.append({"url":u,"error":str(e)})
-out={"stage":"B60B","effect_scoring":False,"requests":events,"status":"SOURCE_STOP"}
+import pdfplumber
+b=member("b60b_original.zip","73803a8da8571bc892e1d0952e7cc51b9ba3371b2a950826e70a21541492a7e2","shanahan_thesis.pdf")
+p=OUT/"shanahan_thesis.pdf";p.write_bytes(b)
+d=fitz.open(p)
+req(b.startswith(b"%PDF") and len(d)==130 and "SHANAHAN" in d[0].get_text().upper(),"source identity")
+out={"stage":"B60B","effect_scoring":False,"status":"SOURCE_STOP","source":{"previous_run":47627245637,"artifact":15977633034,"sha256":sha(b),"pages":len(d)}}
 def emit():
     (OUT/"result.json").write_text(json.dumps(out,indent=2,ensure_ascii=False));print("B60B_RESULT",json.dumps(out,ensure_ascii=False),flush=True)
-if not pdfs:emit();sys.exit(0)
-u,b=pdfs[0];p=OUT/"shanahan_thesis.pdf";p.write_bytes(b)
-d=fitz.open(p)
-out["source"]={"url":u,"sha256":sha(b),"pages":len(d),"alternate_same_bytes":len(pdfs)>1 and sha(pdfs[1][1])==sha(b)}
-# Text parser 1: layout-preserving Poppler; parser 2: independent PyMuPDF words grouped by page y.
+# Text parser 1: pdfminer via pdfplumber; parser 2: independent PyMuPDF words grouped by page y.
 for idx in [17,19,20,72]:
-    layout=subprocess.check_output(["pdftotext","-f",str(idx+1),"-l",str(idx+1),"-layout",str(p),"-"],text=True)
-    (OUT/f"page_{idx+1}_poppler.txt").write_text(layout)
+    with pdfplumber.open(p) as pp:
+        layout=pp.pages[idx].extract_text(x_tolerance=2,y_tolerance=2,layout=False) or ""
+    (OUT/f"page_{idx+1}_pdfplumber.txt").write_text(layout)
     pg=d[idx];words=pg.get_text("words")
     groups=[]
     for w in sorted(words,key=lambda x:(x[1],x[0])):
@@ -58,10 +49,10 @@ def parse(lines):
         req(0<=lo<=hi and 0<=syn<=100,"height or synchrony")
         rows.append({"literal_name":raw,"plant":name,"strict_name":ok,"placement":m.group(2).casefold(),"min_crop_m":lo,"max_crop_m":hi,"midpoint_crop_m":(lo+hi)/2,"synchrony_pct":syn,"crop_height_index":idx})
     return pd.DataFrame(rows)
-a=parse((OUT/"page_20_poppler.txt").read_text());c=parse((OUT/"page_20_pymupdf.txt").read_text())
-a.to_csv(OUT/"poppler_crop_rows.csv",index=False);c.to_csv(OUT/"pymupdf_crop_rows.csv",index=False)
-out.update(poppler_rows=len(a),pymupdf_rows=len(c),visual_review_pending=True)
-print("B60B_LAYOUT", (OUT/"page_20_poppler.txt").read_text(),flush=True)
+a=parse((OUT/"page_20_pdfplumber.txt").read_text());c=parse((OUT/"page_20_pymupdf.txt").read_text())
+a.to_csv(OUT/"pdfplumber_crop_rows.csv",index=False);c.to_csv(OUT/"pymupdf_crop_rows.csv",index=False)
+out.update(pdfplumber_rows=len(a),pymupdf_rows=len(c),visual_review_pending=True)
+print("B60B_LAYOUT", (OUT/"page_20_pdfplumber.txt").read_text(),flush=True)
 if len(a)!=43 or len(c)!=43:
     out["status"]="TABLE_EXTRACTION_STOP";emit();sys.exit(0)
 if not a.sort_values("literal_name").reset_index(drop=True).equals(c.sort_values("literal_name").reset_index(drop=True)):
