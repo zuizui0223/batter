@@ -1,0 +1,172 @@
+{
+  "status": "PASS",
+  "artifact_sha256": "9f218fcfea3ec655902ecce4853976be94466489a7c332735d94fce583ca8864",
+  "member_sha256": {
+    "PROTOCOL.md": "1e61d112eb0cd6dbf882eadc30d778a80b254b78270830de05727bbd5ea6371d",
+    "coverage50_cells.csv.gz": "1898bbf33a6b54854b19e0f9bf470583f2ce828302df692f04f293805b58bef3",
+    "joint_trait_source_catalogue.csv": "e6dae7250f3a3091b553d98d1419f5035fcb239c78912b6577bc07a244a003c3",
+    "low_coverage_cells.csv.gz": "cf0599321a579e4dde6c7cbcd407feceed7b4647c241a3ea8a39db397531113d",
+    "matched_forest_disparity.tif": "e2767ebdf6c910818a45f169bc9806f63abefdb1843d6b00ad562966623668ea",
+    "primary_bootstrap.csv": "492b0066865bc995ef62ed64a5af5da4554d5aece56fa7a0a8aa5aacca35ba62",
+    "primary_cells.csv.gz": "62d4dd7f7d05e6b9df491119e282764a447e6d6df3b2449ebc379cdb5a777465",
+    "primary_held_predictions.csv.gz": "a83e3b09a08d3ae3ae32250b1f09ba8e0bac55d746ffe3e27197b5ecafef5ddb",
+    "primary_null.csv": "5b4c5eea67df1bed799eef6b7d0164468f705f4b141a1a7c638a930b7bd5e7fb",
+    "primary_pair_influences.csv": "d7f5b029cc1d85c5ed8affab050db3f071787efa4fc2d67e8b530fba057fccf2",
+    "primary_spatial_folds.csv": "76bf59cfc2755c40da3c77b8234f124df02b74073819bdcad7970edfe9d3da54",
+    "result.json": "704dad8a00e0306d37923896bc5f44be12a8ece3ef3388cb1197bd8edd4c6d12",
+    "stage_b60b_matched_disparity_forest.py": "f66c1ba6131206bd2f2d95be3324e347e6fe98248f226b7eb9a423ea8b191ab5",
+    "stage_b60b_spatial.py": "6edaaa512b14ea78ca7651fa8e1c0cc402cb30f8624c73802e482ddb4d362df0",
+    "support_plan.json": "7d58aa141cae138115f4671a1072e8d080188109ea9dba0a73117ccbf2504a88",
+    "weight8_cells.csv.gz": "53140682b87517bdc8f7ad85d123b17ef15b55b80b430895a5bac5509bc7b2cb"
+  },
+  "range_archive_sha256": "1d94232bbe084036bfb8f86174454e360c5349a41253521c9621372f508e4d8f",
+  "range_member_sha256": "dbd48912d0b181f71b1b1dfbc93c74e535af26e77143002af74aef259a05add8",
+  "scope": "Independent primary replay from the raw pinned range incidence cache, exported standardized traits and exported environmental cells; no production imports.",
+  "recomputed": [
+    "Primary mapped species counts and total richness from raw incidence masks",
+    "All 638 primary observed and expected per-axis distinct-pair disparities by explicit scalar pair sums",
+    "Exact active family-profile and reference-restricted donor-distance expectations",
+    "Regional partial slopes by weighted Frisch-Waugh-Lovell residualization",
+    "Species-pair geographic weights and regression influence coefficients",
+    "All 28 paired held-fold predictions using independently fitted weighted least squares",
+    "Held losses, fold/region aggregation and all decision gates"
+  ],
+  "stored_draw_checks": [
+    "Re-rank the existing 1999 global label-randomization statistics",
+    "Check archived bootstrap regional/domain closure, joint validity and percentile intervals"
+  ],
+  "not_recomputed": [
+    "Raw wing/acoustic source extraction or standardization",
+    "GEDI, climate or MODIS environment derivation",
+    "Monte Carlo permutation assignments and bootstrap resampling assignments",
+    "Secondary-arm effects or raster pixel readback"
+  ],
+  "cells": 638,
+  "active_taxa": 25,
+  "mapped_pairs": 146,
+  "regional_slopes": {
+    "Europe": {
+      "observed_wing": -0.19804140667388137,
+      "observed_acoustic": 0.34908597233073224,
+      "expected_wing": -0.011464651111901952,
+      "expected_acoustic": 0.6546111610057606,
+      "excess_wing": -0.18657675556197945,
+      "excess_acoustic": -0.3055251886750285,
+      "contrast": -0.11894843311304917
+    },
+    "North_America": {
+      "observed_wing": -0.3529560366445441,
+      "observed_acoustic": -0.18723862714728298,
+      "expected_wing": -0.1470096477744775,
+      "expected_acoustic": -0.06107920379207342,
+      "excess_wing": -0.2059463888700668,
+      "excess_acoustic": -0.1261594233552097,
+      "contrast": 0.07978696551485727
+    }
+  },
+  "mean_slopes": {
+    "observed_wing": -0.27549872165921274,
+    "observed_acoustic": 0.08092367259172463,
+    "expected_wing": -0.07923714944318973,
+    "expected_acoustic": 0.29676597860684356,
+    "excess_wing": -0.19626157221602314,
+    "excess_acoustic": -0.21584230601511908,
+    "contrast": -0.019580733799095952
+  },
+  "pair_statistic": -0.01958073379909562,
+  "reference_expected_statistic": -0.010067988264639591,
+  "null_support": {
+    "null": {
+      "movable_blocks": 4,
+      "movable_taxa": 25,
+      "nonzero_pair_coefficients": 146
+    },
+    "reference_null": {
+      "movable_blocks": 3,
+      "movable_taxa": 7,
+      "nonzero_pair_coefficients": 146
+    }
+  },
+  "null_extremes": 1657,
+  "null_draws": 1999,
+  "p_two_sided": 0.829,
+  "bootstrap_joint_valid": 1999,
+  "bootstrap_interval": [
+    -0.13441284534880088,
+    0.14376506571763104
+  ],
+  "cv_regions": {
+    "Europe": {
+      "M0_MSE": 0.016824367863127073,
+      "M1_MSE": 0.01663325128634008,
+      "gain": 0.00019111657678699476,
+      "positive_folds": 6,
+      "valid_folds": 12,
+      "held_cell_coverage": 1.0
+    },
+    "North_America": {
+      "M0_MSE": 0.02227353875850027,
+      "M1_MSE": 0.02278486764080546,
+      "gain": -0.0005113288823051926,
+      "positive_folds": 6,
+      "valid_folds": 16,
+      "held_cell_coverage": 1.0
+    }
+  },
+  "cv_equal_region": {
+    "M0_MSE": 0.01954895331081367,
+    "M1_MSE": 0.01970905946357277,
+    "gain": -0.0001601061527590989
+  },
+  "paired_valid_folds": 28,
+  "positive_folds": 12,
+  "association_screen": false,
+  "spatial_increment_screen": false,
+  "broad_geographic_support": false,
+  "max_abs_error": 5.78093128922319e-13,
+  "checks": {
+    "raw_range_matched_taxa": 0.0,
+    "raw_range_total_richness": 0.0,
+    "raw_range_matched_fraction": 5.551115123125783e-17,
+    "scalar_pair_observed_endpoints": 1.3322676295501878e-15,
+    "scalar_pair_expected_endpoints": 1.7763568394002505e-15,
+    "raw_pair_residual_endpoints": 1.7763568394002505e-15,
+    "raw_pair_contrast": 1.942890293094024e-15,
+    "Europe_exported_weights": 9.389190813724468e-17,
+    "Europe_affine_duplicate": 1.2212453270876722e-15,
+    "Europe_FWL_slopes": 5.78093128922319e-13,
+    "Europe_weighted_means": 4.440892098500626e-16,
+    "North_America_exported_weights": 8.771195575407731e-17,
+    "North_America_affine_duplicate": 2.4980018054066022e-15,
+    "North_America_FWL_slopes": 1.6892043319671757e-13,
+    "North_America_weighted_means": 2.7755575615628914e-16,
+    "combined_geographic_weights": 1.1102230246251565e-16,
+    "equal_region_slopes": 3.4350300381902343e-13,
+    "pair_distances": 1.7763568394002505e-15,
+    "pair_expected_distances": 3.552713678800501e-15,
+    "pair_geographic_mass": 1.0755285551056204e-16,
+    "mean_pair_influence": 5.765353472408918e-15,
+    "Europe_pair_influence": 6.4618449480136064e-15,
+    "North_America_pair_influence": 1.1530706944817837e-14,
+    "pair_statistic_vs_FWL": 3.3306690738754696e-16,
+    "reference_exact_expectation": 5.018555016000903e-14,
+    "stored_null_domain_closure": 1.942890293094024e-16,
+    "stored_null_region_closure": 1.1102230246251565e-16,
+    "archived_primary_p": 0.0,
+    "archived_null_summary": 8.326672684688674e-17,
+    "Europe_stored_bootstrap_closure": 1.6653345369377348e-16,
+    "North_America_stored_bootstrap_closure": 2.220446049250313e-16,
+    "stored_bootstrap_mean_closure": 1.5265566588595902e-16,
+    "archived_bootstrap_interval": 5.551115123125783e-17,
+    "archived_bootstrap_wing_interval": 2.7755575615628914e-17,
+    "archived_bootstrap_acoustic_interval": 5.551115123125783e-17,
+    "held_observed_target": 1.942890293094024e-15,
+    "held_test_weights": 8.847089727481716e-17,
+    "independent_M0_held_prediction": 1.6264767310758543e-14,
+    "independent_M1_held_prediction": 1.5015766408055242e-14,
+    "paired_fold_losses": 3.427813588530171e-15,
+    "Europe_CV_summary": 9.020562075079397e-17,
+    "North_America_CV_summary": 2.636779683484747e-16,
+    "equal_region_CV": 1.7694179454963432e-16
+  }
+}
