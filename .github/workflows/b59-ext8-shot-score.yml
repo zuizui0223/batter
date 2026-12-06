@@ -43,8 +43,9 @@ jobs:
           a={}
           for v in d["artifacts"]:
               if v["name"].startswith("ext8-") and not v["expired"]:
-                  if v["name"] not in a or v["id"]>a[v["name"]]["id"]:a[v["name"]]=v
+                  if v["name"] not in a or (v["created_at"],v["id"])>(a[v["name"]]["created_at"],a[v["name"]]["id"]):a[v["name"]]=v
           assert "ext8-plan" in a
+          assert a["ext8-Europe-0"]["id"]==15980213939, "retry artifact not selected"
           (root/"inventory_full.json").write_text(json.dumps(d,indent=2))
           (root/"inventory.json").write_text(json.dumps({"artifacts":list(a.values())},indent=2))
           for nm,v in sorted(a.items()):
