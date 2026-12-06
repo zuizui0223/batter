@@ -1,0 +1,112 @@
+name: B58Z saved coarse ecology coding readout
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58z-coding-readout.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - name: Recover exact B58Y output without refitting
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir b58z
+          gh api repos/zuizui0223/batter/actions/artifacts/15978410550/zip > b58y.zip
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,io,json,zipfile
+          import pandas as pd,numpy as np
+          raw=Path("b58y.zip").read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=="8ad581051d914d8bee4a9705fd42013c59fae1b74fc3f64c63b7b561608cd196"
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert z.testzip() is None
+              def member(n):
+                  a=[x for x in z.namelist() if x.endswith(n)];assert len(a)==1;return z.read(a[0])
+              R=json.loads(member("result.json"))
+              D=pd.read_csv(io.BytesIO(member("matched_congeneric_pairs.csv.gz")),compression="gzip",keep_default_na=False)
+              G=pd.read_csv(io.BytesIO(member("genus_functional_matching.csv")),keep_default_na=False)
+          key=["scope","genus","species_a","species_b"]
+          d0=len(D);D=D.drop_duplicates()
+          assert not D.duplicated(key+["domain"]).any(),"nonidentical duplicate row"
+          G=G.drop_duplicates(subset=["scope","genus","domain","original_Q","matched_Q","original_pairs","matched_pairs"])
+          assert not G.duplicated(["scope","genus","domain"]).any()
+          assert D.pair_mass.gt(0).all() and D.original_WG_Q_contribution.ge(0).all()
+          assert np.allclose(D.pair_mass*D.wing_distance,D.original_WG_Q_contribution,rtol=1e-10,atol=1e-12)
+          def pairtab(dom,scope):
+              q=D[(D.domain==dom)&(D.scope==scope)].set_index(key)
+              return q[["pair_mass","original_WG_Q_contribution","outcome_distance","wing_distance","same_acoustic_reference_string"]]
+          def totals(t):
+              return {"pairs":len(t),"genera":t.index.get_level_values("genus").nunique(),
+                  "mass":float(t.pair_mass.sum()),"wing_Q":float(t.original_WG_Q_contribution.sum())}
+          def joined(x,y,col):
+              z=x.join(y[["pair_mass","original_WG_Q_contribution","outcome_distance"]],how="inner",rsuffix="_new")
+              assert np.allclose(z.pair_mass,z.pair_mass_new,atol=1e-12)
+              assert np.allclose(z.original_WG_Q_contribution,z.original_WG_Q_contribution_new,atol=1e-12)
+              return z.rename(columns={"outcome_distance_new":col}).drop(columns=["pair_mass_new","original_WG_Q_contribution_new"])
+          def safe(a,b):return a/b if b>1e-14 else None
+          out={"stage":"B58Z saved descriptive readout","duplicates_removed":d0-len(D),"coarse":{},"finer_Africa":{},"acoustic":{}}
+          rows=[]
+          for scope in sorted(set(D.scope)):
+              a=pairtab("stratum",scope);b=pairtab("diet",scope)
+              if not len(a):continue
+              assert set(a.index)==set(b.index),"coarse same roster"
+              t=joined(a,b,"diet_distance")
+              assert len(t)==len(a) and t.outcome_distance.isin([0.,1.]).all()
+              t["coarse_same"]=(t.outcome_distance==0)&(t.diet_distance<=1e-12)
+              assert t.diet_distance.ge(-1e-12).all()
+              u=G[(G.scope==scope)&(G.domain=="stratum")]
+              orig=float(u.original_Q.sum());origpairs=int(u.original_pairs.sum())
+              assert abs(u.matched_Q.sum()-t.original_WG_Q_contribution.sum())<1e-10
+              same=totals(t[t.coarse_same]);diff=totals(t[~t.coarse_same]);match=totals(t)
+              orig_source=R["primary"]["stratum"] if scope=="global_all" else R["regional"][scope]["stratum"]
+              assert abs(orig-orig_source["original_WG_Q"])<1e-10
+              assert abs(match["wing_Q"]-orig_source["matched_WG_Q"])<1e-10
+              q={"original_Q":orig,"original_pairs":origpairs,"matched":match,"same":same,"different":diff,
+                 "unresolved_Q":orig-match["wing_Q"],"same_share_original":safe(same["wing_Q"],orig),
+                 "same_share_matched":safe(same["wing_Q"],match["wing_Q"]),"same_pair_share_matched":safe(same["pairs"],match["pairs"])}
+              out["coarse"][scope]=q
+              print("B58Z_COARSE",scope,json.dumps(q,allow_nan=False))
+              for g,x in t.groupby(level="genus"):
+                  s=totals(x[x.coarse_same]);m=totals(x);rows.append({"scope":scope,"genus":g,"matched_Q":m["wing_Q"],"same_Q":s["wing_Q"],"matched_pairs":m["pairs"],"same_pairs":s["pairs"]})
+              if scope=="global_Africa":
+                  for k in ["afro_habitat","afro_space","afro_method","afro_trophic"]:
+                      j=joined(t,pairtab(k,scope),"fine_distance");z=j[j.coarse_same];a0=totals(z[z.fine_distance<=1e-12]);b0=totals(z[z.fine_distance>1e-12]);m=totals(z)
+                      v={"coarse_same_total":same,"common_coarse_same":m,"fine_same":a0,"fine_different":b0,
+                         "fine_known_share_of_coarse_same_Q":safe(m["wing_Q"],same["wing_Q"]),"fine_different_share_of_common_Q":safe(b0["wing_Q"],m["wing_Q"]),
+                         "fine_unknown_Q":same["wing_Q"]-m["wing_Q"]}
+                      out["finer_Africa"][k]=v;print("B58Z_AFRICA",k,json.dumps(v,allow_nan=False))
+              for k in ["acoustic","EO","CD"]:
+                  j=joined(t,pairtab(k,scope),"sound_distance")
+                  if not len(j):continue
+                  vals={}
+                  for name,z in [("coarse_same",j[j.coarse_same]),("coarse_different",j[~j.coarse_same])]:
+                      s=totals(z);s["mean_sound_distance"]=safe(float(z.pair_mass@z.sound_distance),s["mass"])
+                      s["same_acoustic_reference_pairs"]=int(z.same_acoustic_reference_string.sum()) if k=="acoustic" else None
+                      vals[name]=s
+                  out["acoustic"].setdefault(scope,{})[k]=vals
+          out["focal"]={}
+          for scope,g in [("global_East_Asia","Rhinolophus"),("global_Europe","Myotis"),("primary_East_Asia","Rhinolophus"),("primary_Europe","Myotis")]:
+              a=[x for x in rows if x["scope"]==scope and x["genus"]==g];assert len(a)==1
+              q=a[0];u=G[(G.scope==scope)&(G.genus==g)&(G.domain=="stratum")].iloc[0]
+              q={**q,"original_Q":float(u.original_Q),"original_pairs":int(u.original_pairs),"same_share_original":safe(q["same_Q"],float(u.original_Q))}
+              out["focal"][scope+"_"+g]=q;print("B58Z_FOCAL",json.dumps(q,allow_nan=False))
+          pd.DataFrame(rows).to_csv("b58z/genus_coarse_resolution.csv",index=False)
+          Path("b58z/result.json").write_text(json.dumps(out,indent=2,allow_nan=False,default=lambda x:x.item() if isinstance(x,np.generic) else str(x)))
+          print("B58Z_AUDIT",json.dumps({"raw_rows":d0,"unique_rows":len(D),"scopes":len(out["coarse"]),"genus_scope_rows":len(rows)}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b58z-coarse-coding-readout
+          path: b58z/
+          if-no-files-found: error
+          retention-days: 30
