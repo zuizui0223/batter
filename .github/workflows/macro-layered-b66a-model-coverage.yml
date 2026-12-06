@@ -1,0 +1,39 @@
+name: B66A harmonized actual seven-band support atlas
+on:
+  push:
+    branches: [analysis/old-world-resource-geography-20261206]
+    paths: ['.github/workflows/macro-layered-b66a-model-coverage.yml','prospective/macro_layered_sdm/stage_b66a_model_coverage.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 netCDF4==1.7.2 rasterio==1.4.3 affine==2.4.0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15924749724/zip > recovered/md3d.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/range.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15977111477/zip > recovered/atlas.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911455028/zip > recovered/b55.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911971675/zip > recovered/b57.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15686265288/zip > recovered/gedi.zip
+          python prospective/macro_layered_sdm/stage_b66a_model_coverage.py recovered b66a
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b66a-seven-band-macro-support-atlas
+          path: b66a/
+          retention-days: 90
+          if-no-files-found: warn
