@@ -1,0 +1,101 @@
+name: B59-EXT7 individual GEDI aggregation diagnosis
+on:
+  push:
+    branches: [prospective/dual-role-foliage-external-20261206]
+    paths: ['.github/workflows/b59-ext7-shot-aggregation.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  regional:
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        region: [Europe, North_America, East_Asia, South_America, Africa, Australasia]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      AWS_EC2_METADATA_DISABLED: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'gedidb @ git+https://github.com/simonbesnard1/gedidb.git@cb42331f86fd64e4e9d4b9e5ecac7abadb6c2cd9' pyproj
+      - name: Recover original profile support
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p recovered ext7
+          gh api repos/zuizui0223/batter/actions/artifacts/15968746556/zip > recovered/scores.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/b54.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15686265288/zip > recovered/gedi.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15572586141/zip > recovered/environment.zip
+      - run: python prospective/macro_layered_sdm/stage_b59_ext7_shot_aggregation.py recovered ext7 "${{ matrix.region }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b59-ext7-${{ matrix.region }}
+          path: ext7/
+          retention-days: 30
+          if-no-files-found: warn
+  aggregate:
+    needs: regional
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: b59-ext7-*
+          path: regional
+      - name: Read paired outcomes
+        run: |
+          python - <<'PY'
+          import pathlib,json,statistics,hashlib
+          regions=["Europe","North_America","East_Asia","South_America","Africa","Australasia"]
+          result={"stage":"EXT7","regions":{},"cells":[]}
+          pins=set()
+          for r in regions:
+              p=pathlib.Path("regional")/("b59-ext7-"+r)/"result.json"
+              if not p.exists():
+                  result["regions"][r]={"status":"ARTIFACT_MISSING"}
+                  continue
+              d=json.loads(p.read_text())
+              pins.add(d["selection_sha256"])
+              x=[v for v in d["cells"] if v["status"]=="MEASURED"]
+              def avg(k):return statistics.mean(v["primary"][k] for v in x) if x else None
+              result["regions"][r]={"status":d["status"],"cells":len(x),"queried":len(d["cells"]),"returned":sum(v.get("returned_shots",0) for v in d["cells"]),"accepted":sum(v.get("accepted_shots",0) for v in d["cells"]),"mean_relative_C_minus_A":avg("relative_C_minus_A"),"mean_low_A_minus_C":avg("low_A_minus_C"),"stops":[{"tercile":v["selection"]["tercile"],"status":v["status"],"error":v.get("error")} for v in d["cells"] if v["status"]!="MEASURED"]}
+              for v in x:
+                  f=p.parent/f"shots_t{v['selection']['tercile']}.npz"
+                  assert hashlib.sha256(f.read_bytes()).hexdigest()==v["raw_sha256"]
+                  result["cells"].append({"region":r,"tercile":v["selection"]["tercile"],"primary":v["primary"],"equal_subcell_weight":v["equal_subcell_weight"],"sensitivity":v["sensitivity"],"cached_V2_descriptor":v["cached_V2_descriptor"],"subcell":{s:{k:t for k,t in w.items() if k!="rows"} for s,w in v["subcell"].items()}})
+          assert len(pins)<=1,"selection plan disagreement"
+          result["selection_sha256"]=next(iter(pins),None)
+          c=result["cells"]
+          n=len(c)
+          eligible=[r for r,v in result["regions"].items() if v.get("cells",0)>=2]
+          result["overall"]={"n":n,"eligible_regions":eligible,"shots":sum(v["primary"]["n"] for v in c)}
+          for key in ["relative_A","relative_B","relative_C","relative_C_minus_A","relative_B_minus_A","relative_C_minus_B","low_A","low_B","low_C","low_A_minus_C","shot_relative_ge98_fraction","shot_zero_low_fraction","absolute_B_minus_A","absolute_C_minus_A_mass","above_RH98_A","above_RH98_C"]:
+              result["overall"][key]=statistics.mean(v["primary"][key] for v in c) if n else None
+          for key in ["relative_C_minus_A","low_A_minus_C"]:
+              pos=sum(v["primary"][key]>1e-10 for v in c)
+              reg_key="mean_"+key
+              posreg=sum(result["regions"][r][reg_key]>1e-10 for r in eligible)
+              result["overall"][key+"_positive_cells"]=pos
+              result["overall"][key+"_positive_regions"]=posreg
+              result["overall"][key+"_screen"]=bool(n and 3*pos>=2*n and posreg>=4)
+          result["overall"]["aggregate_relative_ge98_cells"]=sum(v["primary"]["relative_C"]>=.98 for v in c)
+          result["overall"]["aggregate_zero_low_cells"]=sum(v["primary"]["low_C"]==0 for v in c)
+          print("EXT7_AGGREGATE",json.dumps({k:v for k,v in result.items() if k!="cells"},allow_nan=False))
+          pathlib.Path("ext7_summary.json").write_text(json.dumps(result,indent=2,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ext7-summary
+          path: ext7_summary.json
+          retention-days: 30
