@@ -1,0 +1,2800 @@
+{
+  "stage": "B60K",
+  "status": "DESCRIPTIVE_CANDIDATE_CONTEXT_ORDER_MISMATCH",
+  "sources": {
+    "fruit": {
+      "commit": "2162c139d6e3f3aa889c4ebd17544d6e32823950",
+      "run": 47630092584,
+      "job": 146020403558,
+      "artifact": 15978638810,
+      "archive_sha256": "e0bf4219a2a335f8b1ff962867e5aea5b8821adb26e42136cdaf6e04cb99f065"
+    },
+    "gedi": {
+      "commit": "1d2dc2153106d6db42850190abd47a60eb0b0677",
+      "run": 47632070146,
+      "job": 146027152398,
+      "artifact": 15979644980,
+      "archive_sha256": "3d333fd75c91b2d2cbf867d5b26c4df81b457b9795fc7119c53c12204182f0c7"
+    },
+    "decision_commit": "36e1c9f2b213a2d206368dcfbdca3c53f122695b"
+  },
+  "method": "Post-score arithmetic on logged summaries; nominal elevation labels exact, no 2100-to-2200 substitution; threshold 5/10/15/20 m, fixed 2 km projected candidate-anchor buffers, all pairs; signs of interval endpoints and medians, no refit or p-values. Secondary require at least 3 valid pixels per candidate anchor. Positive/negative sign tolerance 1e-12.",
+  "input": {
+    "fruit": [
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "200",
+        "plants": 53,
+        "threshold_m": 5,
+        "resource_lower": 0.1509433962264151,
+        "resource_upper": 0.2641509433962264,
+        "top_share": 0.3584905660377358,
+        "top_minus_resource_lower": 0.09433962264150941,
+        "top_minus_resource_upper": 0.20754716981132074
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "200",
+        "plants": 53,
+        "threshold_m": 10,
+        "resource_lower": 0.11320754716981131,
+        "resource_upper": 0.1509433962264151,
+        "top_share": 0.16981132075471697,
+        "top_minus_resource_lower": 0.018867924528301883,
+        "top_minus_resource_upper": 0.05660377358490566
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "200",
+        "plants": 53,
+        "threshold_m": 15,
+        "resource_lower": 0.03773584905660377,
+        "resource_upper": 0.09433962264150943,
+        "top_share": 0.09433962264150943,
+        "top_minus_resource_lower": 0,
+        "top_minus_resource_upper": 0.056603773584905655
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "200",
+        "plants": 53,
+        "threshold_m": 20,
+        "resource_lower": 0.03773584905660377,
+        "resource_upper": 0.03773584905660377,
+        "top_share": 0.03773584905660377,
+        "top_minus_resource_lower": 0,
+        "top_minus_resource_upper": 0
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "700",
+        "plants": 109,
+        "threshold_m": 5,
+        "resource_lower": 0.1926605504587156,
+        "resource_upper": 0.3761467889908257,
+        "top_share": 0.47706422018348627,
+        "top_minus_resource_lower": 0.10091743119266056,
+        "top_minus_resource_upper": 0.28440366972477066
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "700",
+        "plants": 109,
+        "threshold_m": 10,
+        "resource_lower": 0.045871559633027525,
+        "resource_upper": 0.09174311926605505,
+        "top_share": 0.12844036697247707,
+        "top_minus_resource_lower": 0.03669724770642202,
+        "top_minus_resource_upper": 0.08256880733944955
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "700",
+        "plants": 109,
+        "threshold_m": 15,
+        "resource_lower": 0.027522935779816515,
+        "resource_upper": 0.03669724770642202,
+        "top_share": 0.05504587155963303,
+        "top_minus_resource_lower": 0.01834862385321101,
+        "top_minus_resource_upper": 0.027522935779816515
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "700",
+        "plants": 109,
+        "threshold_m": 20,
+        "resource_lower": 0.009174311926605505,
+        "resource_upper": 0.027522935779816515,
+        "top_share": 0.027522935779816515,
+        "top_minus_resource_lower": 0,
+        "top_minus_resource_upper": 0.01834862385321101
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "1200",
+        "plants": 63,
+        "threshold_m": 5,
+        "resource_lower": 0.23809523809523808,
+        "resource_upper": 0.2698412698412698,
+        "top_share": 0.2857142857142857,
+        "top_minus_resource_lower": 0.015873015873015872,
+        "top_minus_resource_upper": 0.047619047619047616
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "1200",
+        "plants": 63,
+        "threshold_m": 10,
+        "resource_lower": 0.20634920634920634,
+        "resource_upper": 0.23809523809523808,
+        "top_share": 0.23809523809523808,
+        "top_minus_resource_lower": 0,
+        "top_minus_resource_upper": 0.031746031746031744
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "1200",
+        "plants": 63,
+        "threshold_m": 15,
+        "resource_lower": 0.19047619047619047,
+        "resource_upper": 0.2222222222222222,
+        "top_share": 0.2222222222222222,
+        "top_minus_resource_lower": 0,
+        "top_minus_resource_upper": 0.031746031746031744
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "1200",
+        "plants": 63,
+        "threshold_m": 20,
+        "resource_lower": 0.14285714285714285,
+        "resource_upper": 0.1746031746031746,
+        "top_share": 0.1746031746031746,
+        "top_minus_resource_lower": 0,
+        "top_minus_resource_upper": 0.031746031746031744
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "1700",
+        "plants": 332,
+        "threshold_m": 5,
+        "resource_lower": 0.2891566265060241,
+        "resource_upper": 0.4638554216867472,
+        "top_share": 0.5210843373493976,
+        "top_minus_resource_lower": 0.057228915662650426,
+        "top_minus_resource_upper": 0.23192771084337355
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "1700",
+        "plants": 332,
+        "threshold_m": 10,
+        "resource_lower": 0.09036144578313252,
+        "resource_upper": 0.15963855421686754,
+        "top_share": 0.18975903614457834,
+        "top_minus_resource_lower": 0.0301204819277108,
+        "top_minus_resource_upper": 0.09939759036144583
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "1700",
+        "plants": 332,
+        "threshold_m": 15,
+        "resource_lower": 0.05722891566265061,
+        "resource_upper": 0.06626506024096386,
+        "top_share": 0.07228915662650602,
+        "top_minus_resource_lower": 0.00602409638554216,
+        "top_minus_resource_upper": 0.015060240963855408
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "1700",
+        "plants": 332,
+        "threshold_m": 20,
+        "resource_lower": 0.0030120481927710845,
+        "resource_upper": 0.0030120481927710845,
+        "top_share": 0.0030120481927710845,
+        "top_minus_resource_lower": 0,
+        "top_minus_resource_upper": 0
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "2200",
+        "plants": 186,
+        "threshold_m": 5,
+        "resource_lower": 0.4731182795698924,
+        "resource_upper": 0.5483870967741934,
+        "top_share": 0.5860215053763441,
+        "top_minus_resource_lower": 0.037634408602150726,
+        "top_minus_resource_upper": 0.11290322580645173
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "2200",
+        "plants": 186,
+        "threshold_m": 10,
+        "resource_lower": 0.2419354838709677,
+        "resource_upper": 0.2688172043010752,
+        "top_share": 0.3118279569892473,
+        "top_minus_resource_lower": 0.043010752688172116,
+        "top_minus_resource_upper": 0.06989247311827962
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "2200",
+        "plants": 186,
+        "threshold_m": 15,
+        "resource_lower": 0.016129032258064516,
+        "resource_upper": 0.04301075268817205,
+        "top_share": 0.048387096774193554,
+        "top_minus_resource_lower": 0.005376344086021501,
+        "top_minus_resource_upper": 0.03225806451612904
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "2200",
+        "plants": 186,
+        "threshold_m": 20,
+        "resource_lower": 0,
+        "resource_upper": 0.021505376344086023,
+        "top_share": 0.021505376344086023,
+        "top_minus_resource_lower": 0,
+        "top_minus_resource_upper": 0.021505376344086023
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "2700",
+        "plants": 87,
+        "threshold_m": 5,
+        "resource_lower": 0.2643678160919539,
+        "resource_upper": 0.33333333333333326,
+        "top_share": 0.36781609195402293,
+        "top_minus_resource_lower": 0.03448275862068967,
+        "top_minus_resource_upper": 0.103448275862069
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "2700",
+        "plants": 87,
+        "threshold_m": 10,
+        "resource_lower": 0,
+        "resource_upper": 0.04597701149425287,
+        "top_share": 0.05747126436781609,
+        "top_minus_resource_lower": 0.011494252873563218,
+        "top_minus_resource_upper": 0.05747126436781609
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "2700",
+        "plants": 87,
+        "threshold_m": 15,
+        "resource_lower": 0,
+        "resource_upper": 0,
+        "top_share": 0,
+        "top_minus_resource_lower": 0,
+        "top_minus_resource_upper": 0
+      },
+      {
+        "arm": "ripe_primary",
+        "weight": "plant",
+        "scope": "elevation",
+        "group": "2700",
+        "plants": 87,
+        "threshold_m": 20,
+        "resource_lower": 0,
+        "resource_upper": 0,
+        "top_share": 0,
+        "top_minus_resource_lower": 0,
+        "top_minus_resource_upper": 0
+      }
+    ],
+    "gedi": [
+      {
+        "coordinate_source": "botanical_A_2020",
+        "reported_elevation_m": 200,
+        "locality": "Kausi",
+        "buffer_km_projected": 2,
+        "window_cells": 14,
+        "complete_pavd_RH98": 3,
+        "nearest_center_m": 372.3045142675101,
+        "nearest_profile_valid": false,
+        "exact_fruit_plot_verified": false,
+        "RH98_median": 26.560998916625977,
+        "integrated_PAVD_median": 3.455907922689217,
+        "foliage_centroid_m_median": 14.806492754474483,
+        "foliage_ge5m_median": 0.7788862650499584,
+        "foliage_ge10m_median": 0.5678731512729124,
+        "foliage_ge15m_median": 0.40732173655350634,
+        "foliage_ge20m_median": 0.30413341801020966
+      },
+      {
+        "coordinate_source": "botanical_A_2020",
+        "reported_elevation_m": 700,
+        "locality": "Oromongu",
+        "buffer_km_projected": 2,
+        "window_cells": 11,
+        "complete_pavd_RH98": 2,
+        "nearest_center_m": 162.3628061559249,
+        "nearest_profile_valid": false,
+        "exact_fruit_plot_verified": false,
+        "RH98_median": 25.79273796081543,
+        "integrated_PAVD_median": 3.4142985584548997,
+        "foliage_centroid_m_median": 12.460990563930466,
+        "foliage_ge5m_median": 0.7746507372103364,
+        "foliage_ge10m_median": 0.5309094110592805,
+        "foliage_ge15m_median": 0.3212695814083506,
+        "foliage_ge20m_median": 0.19034377060993868
+      },
+      {
+        "coordinate_source": "botanical_A_2020",
+        "reported_elevation_m": 1200,
+        "locality": "Memeku",
+        "buffer_km_projected": 2,
+        "window_cells": 13,
+        "complete_pavd_RH98": 6,
+        "nearest_center_m": 553.0925726943531,
+        "nearest_profile_valid": true,
+        "exact_fruit_plot_verified": false,
+        "RH98_median": 33.7096061706543,
+        "integrated_PAVD_median": 4.311102081592251,
+        "foliage_centroid_m_median": 16.198515085348504,
+        "foliage_ge5m_median": 0.8522485982020593,
+        "foliage_ge10m_median": 0.6795573691320342,
+        "foliage_ge15m_median": 0.49897805226629216,
+        "foliage_ge20m_median": 0.33254133667849656
+      },
+      {
+        "coordinate_source": "botanical_A_2020",
+        "reported_elevation_m": 1700,
+        "locality": "Bananumbo",
+        "buffer_km_projected": 2,
+        "window_cells": 13,
+        "complete_pavd_RH98": 12,
+        "nearest_center_m": 513.2366962580907,
+        "nearest_profile_valid": true,
+        "exact_fruit_plot_verified": false,
+        "RH98_median": 27.933648109436035,
+        "integrated_PAVD_median": 3.9087323205558255,
+        "foliage_centroid_m_median": 13.393231498502395,
+        "foliage_ge5m_median": 0.8058999134725408,
+        "foliage_ge10m_median": 0.5887817607224552,
+        "foliage_ge15m_median": 0.37404205485146136,
+        "foliage_ge20m_median": 0.2140960853030226
+      },
+      {
+        "coordinate_source": "botanical_A_2020",
+        "reported_elevation_m": 2200,
+        "locality": "Sinopas",
+        "buffer_km_projected": 2,
+        "window_cells": 12,
+        "complete_pavd_RH98": 11,
+        "nearest_center_m": 682.4821010026192,
+        "nearest_profile_valid": true,
+        "exact_fruit_plot_verified": false,
+        "RH98_median": 27.78400039672852,
+        "integrated_PAVD_median": 4.003253653499994,
+        "foliage_centroid_m_median": 14.001241345130772,
+        "foliage_ge5m_median": 0.8127821124907341,
+        "foliage_ge10m_median": 0.5979699557443794,
+        "foliage_ge15m_median": 0.37172871015462683,
+        "foliage_ge20m_median": 0.21686966769609445
+      },
+      {
+        "coordinate_source": "botanical_A_2020",
+        "reported_elevation_m": 2700,
+        "locality": "Kiangimangi",
+        "buffer_km_projected": 2,
+        "window_cells": 13,
+        "complete_pavd_RH98": 13,
+        "nearest_center_m": 486.43512972993494,
+        "nearest_profile_valid": true,
+        "exact_fruit_plot_verified": false,
+        "RH98_median": 34.453792572021484,
+        "integrated_PAVD_median": 4.054575087629926,
+        "foliage_centroid_m_median": 15.469778614666861,
+        "foliage_ge5m_median": 0.8316586940120247,
+        "foliage_ge10m_median": 0.6315917426706303,
+        "foliage_ge15m_median": 0.42540701445003787,
+        "foliage_ge20m_median": 0.29672379659835274
+      },
+      {
+        "coordinate_source": "bird_2014",
+        "reported_elevation_m": 200,
+        "locality": "Kausi",
+        "buffer_km_projected": 2,
+        "window_cells": 13,
+        "complete_pavd_RH98": 3,
+        "nearest_center_m": 513.8989548036695,
+        "nearest_profile_valid": false,
+        "exact_fruit_plot_verified": false,
+        "RH98_median": 26.560998916625977,
+        "integrated_PAVD_median": 3.455907922689217,
+        "foliage_centroid_m_median": 14.806492754474483,
+        "foliage_ge5m_median": 0.7788862650499584,
+        "foliage_ge10m_median": 0.5678731512729124,
+        "foliage_ge15m_median": 0.40732173655350634,
+        "foliage_ge20m_median": 0.30413341801020966
+      },
+      {
+        "coordinate_source": "bird_2014",
+        "reported_elevation_m": 700,
+        "locality": "Numba",
+        "buffer_km_projected": 2,
+        "window_cells": 13,
+        "complete_pavd_RH98": 9,
+        "nearest_center_m": 469.4052273856876,
+        "nearest_profile_valid": true,
+        "exact_fruit_plot_verified": false,
+        "RH98_median": 35.02766799926758,
+        "integrated_PAVD_median": 4.194773763156261,
+        "foliage_centroid_m_median": 17.86018771341992,
+        "foliage_ge5m_median": 0.8665368070205997,
+        "foliage_ge10m_median": 0.7062939540752209,
+        "foliage_ge15m_median": 0.5275122198513923,
+        "foliage_ge20m_median": 0.385353828716984
+      },
+      {
+        "coordinate_source": "bird_2014",
+        "reported_elevation_m": 1200,
+        "locality": "Memeku",
+        "buffer_km_projected": 2,
+        "window_cells": 13,
+        "complete_pavd_RH98": 6,
+        "nearest_center_m": 343.4564537404161,
+        "nearest_profile_valid": true,
+        "exact_fruit_plot_verified": false,
+        "RH98_median": 33.7096061706543,
+        "integrated_PAVD_median": 4.311102081592251,
+        "foliage_centroid_m_median": 16.198515085348504,
+        "foliage_ge5m_median": 0.8522485982020593,
+        "foliage_ge10m_median": 0.6795573691320342,
+        "foliage_ge15m_median": 0.49897805226629216,
+        "foliage_ge20m_median": 0.33254133667849656
+      },
+      {
+        "coordinate_source": "bird_2014",
+        "reported_elevation_m": 1700,
+        "locality": "Bananumbu",
+        "buffer_km_projected": 2,
+        "window_cells": 13,
+        "complete_pavd_RH98": 11,
+        "nearest_center_m": 372.7304152786909,
+        "nearest_profile_valid": true,
+        "exact_fruit_plot_verified": false,
+        "RH98_median": 28.24099922180176,
+        "integrated_PAVD_median": 3.8303413802350383,
+        "foliage_centroid_m_median": 13.476991180436823,
+        "foliage_ge5m_median": 0.8063563669562465,
+        "foliage_ge10m_median": 0.5916432657389722,
+        "foliage_ge15m_median": 0.37480011475791297,
+        "foliage_ge20m_median": 0.21647634343366384
+      },
+      {
+        "coordinate_source": "bird_2014",
+        "reported_elevation_m": 2100,
+        "locality": "Sinopass",
+        "buffer_km_projected": 2,
+        "window_cells": 13,
+        "complete_pavd_RH98": 13,
+        "nearest_center_m": 416.7268687190642,
+        "nearest_profile_valid": true,
+        "exact_fruit_plot_verified": false,
+        "RH98_median": 27.78400039672852,
+        "integrated_PAVD_median": 3.7159372043242875,
+        "foliage_centroid_m_median": 14.001241345130772,
+        "foliage_ge5m_median": 0.8127821124907341,
+        "foliage_ge10m_median": 0.5979699557443794,
+        "foliage_ge15m_median": 0.37172871015462683,
+        "foliage_ge20m_median": 0.21686966769609445
+      },
+      {
+        "coordinate_source": "bird_2014",
+        "reported_elevation_m": 2700,
+        "locality": "Bruno Sawmill",
+        "buffer_km_projected": 2,
+        "window_cells": 12,
+        "complete_pavd_RH98": 12,
+        "nearest_center_m": 262.5310453034963,
+        "nearest_profile_valid": true,
+        "exact_fruit_plot_verified": false,
+        "RH98_median": 34.08086013793945,
+        "integrated_PAVD_median": 4.034627946375619,
+        "foliage_centroid_m_median": 15.74807223633705,
+        "foliage_ge5m_median": 0.8386991819744241,
+        "foliage_ge10m_median": 0.6439286984589094,
+        "foliage_ge15m_median": 0.44227820344441177,
+        "foliage_ge20m_median": 0.2979421628860037
+      }
+    ]
+  },
+  "results": [
+    {
+      "source": "botanical_A_2020",
+      "height": 5,
+      "rows": [
+        {
+          "pair": [
+            200,
+            700
+          ],
+          "crop_diff": [
+            -0.0714903929375108,
+            0.22520339276441062
+          ],
+          "foliage_diff": -0.004235527839622,
+          "classification": "unresolved",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            200,
+            1200
+          ],
+          "crop_diff": [
+            -0.02605570530098833,
+            0.11889787361485474
+          ],
+          "foliage_diff": 0.07336233315210094,
+          "classification": "unresolved",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            1700
+          ],
+          "crop_diff": [
+            0.02500568310979767,
+            0.31291202546033214
+          ],
+          "foliage_diff": 0.02701364842258236,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            2200
+          ],
+          "crop_diff": [
+            0.20896733617366597,
+            0.39744370054777833
+          ],
+          "foliage_diff": 0.03389584744077567,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            2700
+          ],
+          "crop_diff": [
+            0.00021687269572751022,
+            0.18238993710691817
+          ],
+          "foliage_diff": 0.05277242896206635,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            700,
+            1200
+          ],
+          "crop_diff": [
+            -0.13805155089558763,
+            0.07718071938255422
+          ],
+          "foliage_diff": 0.07759786099172294,
+          "classification": "unresolved",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            700,
+            1700
+          ],
+          "crop_diff": [
+            -0.08699016248480163,
+            0.2711948712280316
+          ],
+          "foliage_diff": 0.03124917626220436,
+          "classification": "unresolved",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            700,
+            2200
+          ],
+          "crop_diff": [
+            0.09697149057906668,
+            0.3557265463154778
+          ],
+          "foliage_diff": 0.03813137528039767,
+          "classification": "same",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            700,
+            2700
+          ],
+          "crop_diff": [
+            -0.11177897289887179,
+            0.14067278287461765
+          ],
+          "foliage_diff": 0.05700795680168835,
+          "classification": "unresolved",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            1200,
+            1700
+          ],
+          "crop_diff": [
+            0.019315356664754257,
+            0.22576018359150912
+          ],
+          "foliage_diff": -0.046348684729518586,
+          "classification": "opposite",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1200,
+            2200
+          ],
+          "crop_diff": [
+            0.20327700972862256,
+            0.3102918586789553
+          ],
+          "foliage_diff": -0.03946648571132527,
+          "classification": "opposite",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1200,
+            2700
+          ],
+          "crop_diff": [
+            -0.005473453749315904,
+            0.09523809523809518
+          ],
+          "foliage_diff": -0.02058990419003459,
+          "classification": "unresolved",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1700,
+            2200
+          ],
+          "crop_diff": [
+            0.009262857883145181,
+            0.2592304702681693
+          ],
+          "foliage_diff": 0.0068821990181933135,
+          "classification": "same",
+          "min_pixels": 11
+        },
+        {
+          "pair": [
+            1700,
+            2700
+          ],
+          "crop_diff": [
+            -0.19948760559479328,
+            0.044176706827309176
+          ],
+          "foliage_diff": 0.025758780539483994,
+          "classification": "unresolved",
+          "min_pixels": 12
+        },
+        {
+          "pair": [
+            2200,
+            2700
+          ],
+          "crop_diff": [
+            -0.28401928068223947,
+            -0.13978494623655913
+          ],
+          "foliage_diff": 0.01887658152129068,
+          "classification": "opposite",
+          "min_pixels": 11
+        }
+      ],
+      "counts": {
+        "same": 5,
+        "opposite": 3,
+        "unresolved": 7
+      },
+      "min3": {
+        "same": 4,
+        "opposite": 3,
+        "unresolved": 3
+      }
+    },
+    {
+      "source": "botanical_A_2020",
+      "height": 10,
+      "rows": [
+        {
+          "pair": [
+            200,
+            700
+          ],
+          "crop_diff": [
+            -0.10507183659338756,
+            -0.02146442790375626
+          ],
+          "foliage_diff": -0.03696374021363191,
+          "classification": "same",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            200,
+            1200
+          ],
+          "crop_diff": [
+            0.05540581012279125,
+            0.12488769092542677
+          ],
+          "foliage_diff": 0.11168421785912186,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            1700
+          ],
+          "crop_diff": [
+            -0.06058195044328257,
+            0.04643100704705623
+          ],
+          "foliage_diff": 0.02090860944954287,
+          "classification": "unresolved",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            2200
+          ],
+          "crop_diff": [
+            0.0909920876445526,
+            0.1556096571312639
+          ],
+          "foliage_diff": 0.03009680447146701,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            2700
+          ],
+          "crop_diff": [
+            -0.1509433962264151,
+            -0.06723053567555844
+          ],
+          "foliage_diff": 0.06371859139771796,
+          "classification": "opposite",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            700,
+            1200
+          ],
+          "crop_diff": [
+            0.11460608708315129,
+            0.19222367846221056
+          ],
+          "foliage_diff": 0.14864795807275377,
+          "classification": "same",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            700,
+            1700
+          ],
+          "crop_diff": [
+            -0.0013816734829225352,
+            0.11376699458384001
+          ],
+          "foliage_diff": 0.05787234966317478,
+          "classification": "unresolved",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            700,
+            2200
+          ],
+          "crop_diff": [
+            0.15019236460491264,
+            0.22294564466804767
+          ],
+          "foliage_diff": 0.06706054468509892,
+          "classification": "same",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            700,
+            2700
+          ],
+          "crop_diff": [
+            -0.09174311926605505,
+            0.00010545186122534744
+          ],
+          "foliage_diff": 0.10068233161134987,
+          "classification": "unresolved",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            1200,
+            1700
+          ],
+          "crop_diff": [
+            -0.14773379231210557,
+            -0.0467106521323388
+          ],
+          "foliage_diff": -0.09077560840957899,
+          "classification": "same",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1200,
+            2200
+          ],
+          "crop_diff": [
+            0.0038402457757296116,
+            0.06246799795186886
+          ],
+          "foliage_diff": -0.08158741338765485,
+          "classification": "opposite",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1200,
+            2700
+          ],
+          "crop_diff": [
+            -0.23809523809523808,
+            -0.16037219485495346
+          ],
+          "foliage_diff": -0.0479656264614039,
+          "classification": "same",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1700,
+            2200
+          ],
+          "crop_diff": [
+            0.08229692965410015,
+            0.17845575851794268
+          ],
+          "foliage_diff": 0.00918819502192414,
+          "classification": "same",
+          "min_pixels": 11
+        },
+        {
+          "pair": [
+            1700,
+            2700
+          ],
+          "crop_diff": [
+            -0.15963855421686754,
+            -0.04438443428887964
+          ],
+          "foliage_diff": 0.04280998194817509,
+          "classification": "opposite",
+          "min_pixels": 12
+        },
+        {
+          "pair": [
+            2200,
+            2700
+          ],
+          "crop_diff": [
+            -0.2688172043010752,
+            -0.19595847237671482
+          ],
+          "foliage_diff": 0.03362178692625095,
+          "classification": "opposite",
+          "min_pixels": 11
+        }
+      ],
+      "counts": {
+        "same": 8,
+        "opposite": 4,
+        "unresolved": 3
+      },
+      "min3": {
+        "same": 5,
+        "opposite": 4,
+        "unresolved": 1
+      }
+    },
+    {
+      "source": "botanical_A_2020",
+      "height": 15,
+      "rows": [
+        {
+          "pair": [
+            200,
+            700
+          ],
+          "crop_diff": [
+            -0.06681668686169291,
+            -0.0010386013501817518
+          ],
+          "foliage_diff": -0.08605215514515574,
+          "classification": "same",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            200,
+            1200
+          ],
+          "crop_diff": [
+            0.09613656783468104,
+            0.18448637316561844
+          ],
+          "foliage_diff": 0.09165631571278582,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            1700
+          ],
+          "crop_diff": [
+            -0.037110706978858814,
+            0.02852921118436009
+          ],
+          "foliage_diff": -0.03327968170204498,
+          "classification": "unresolved",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            2200
+          ],
+          "crop_diff": [
+            -0.07821059038344491,
+            0.005274903631568281
+          ],
+          "foliage_diff": -0.03559302639887951,
+          "classification": "unresolved",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            2700
+          ],
+          "crop_diff": [
+            -0.09433962264150943,
+            -0.03773584905660377
+          ],
+          "foliage_diff": 0.018085277896531526,
+          "classification": "opposite",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            700,
+            1200
+          ],
+          "crop_diff": [
+            0.15377894276976845,
+            0.1946992864424057
+          ],
+          "foliage_diff": 0.17770847085794156,
+          "classification": "same",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            700,
+            1700
+          ],
+          "crop_diff": [
+            0.020531667956228593,
+            0.038742124461147345
+          ],
+          "foliage_diff": 0.05277247344311076,
+          "classification": "same",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            700,
+            2200
+          ],
+          "crop_diff": [
+            -0.020568215448357505,
+            0.015487816908355538
+          ],
+          "foliage_diff": 0.05045912874627623,
+          "classification": "unresolved",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            700,
+            2700
+          ],
+          "crop_diff": [
+            -0.03669724770642202,
+            -0.027522935779816515
+          ],
+          "foliage_diff": 0.10413743304168727,
+          "classification": "opposite",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            1200,
+            1700
+          ],
+          "crop_diff": [
+            -0.1649933065595716,
+            -0.1242111302352266
+          ],
+          "foliage_diff": -0.1249359974148308,
+          "classification": "same",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1200,
+            2200
+          ],
+          "crop_diff": [
+            -0.2060931899641577,
+            -0.1474654377880184
+          ],
+          "foliage_diff": -0.12724934211166533,
+          "classification": "same",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1200,
+            2700
+          ],
+          "crop_diff": [
+            -0.2222222222222222,
+            -0.19047619047619047
+          ],
+          "foliage_diff": -0.07357103781625429,
+          "classification": "same",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1700,
+            2200
+          ],
+          "crop_diff": [
+            -0.050136027982899345,
+            -0.01421816297447856
+          ],
+          "foliage_diff": -0.0023133446968345295,
+          "classification": "same",
+          "min_pixels": 11
+        },
+        {
+          "pair": [
+            1700,
+            2700
+          ],
+          "crop_diff": [
+            -0.06626506024096386,
+            -0.05722891566265061
+          ],
+          "foliage_diff": 0.05136495959857651,
+          "classification": "opposite",
+          "min_pixels": 12
+        },
+        {
+          "pair": [
+            2200,
+            2700
+          ],
+          "crop_diff": [
+            -0.04301075268817205,
+            -0.016129032258064516
+          ],
+          "foliage_diff": 0.05367830429541104,
+          "classification": "opposite",
+          "min_pixels": 11
+        }
+      ],
+      "counts": {
+        "same": 8,
+        "opposite": 4,
+        "unresolved": 3
+      },
+      "min3": {
+        "same": 5,
+        "opposite": 3,
+        "unresolved": 2
+      }
+    },
+    {
+      "source": "botanical_A_2020",
+      "height": 20,
+      "rows": [
+        {
+          "pair": [
+            200,
+            700
+          ],
+          "crop_diff": [
+            -0.028561537129998267,
+            -0.010212913276787257
+          ],
+          "foliage_diff": -0.11378964740027098,
+          "classification": "same",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            200,
+            1200
+          ],
+          "crop_diff": [
+            0.10512129380053908,
+            0.13686732554657083
+          ],
+          "foliage_diff": 0.028407918668286902,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            1700
+          ],
+          "crop_diff": [
+            -0.034723800863832685,
+            -0.034723800863832685
+          ],
+          "foliage_diff": -0.09003733270718706,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            2200
+          ],
+          "crop_diff": [
+            -0.03773584905660377,
+            -0.01623047271251775
+          ],
+          "foliage_diff": -0.08726375031411521,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            2700
+          ],
+          "crop_diff": [
+            -0.03773584905660377,
+            -0.03773584905660377
+          ],
+          "foliage_diff": -0.007409621411856915,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            700,
+            1200
+          ],
+          "crop_diff": [
+            0.11533420707732633,
+            0.1654288626765691
+          ],
+          "foliage_diff": 0.14219756606855788,
+          "classification": "same",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            700,
+            1700
+          ],
+          "crop_diff": [
+            -0.02451088758704543,
+            -0.006162263733834421
+          ],
+          "foliage_diff": 0.02375231469308392,
+          "classification": "opposite",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            700,
+            2200
+          ],
+          "crop_diff": [
+            -0.027522935779816515,
+            0.012331064417480518
+          ],
+          "foliage_diff": 0.02652589708615577,
+          "classification": "unresolved",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            700,
+            2700
+          ],
+          "crop_diff": [
+            -0.027522935779816515,
+            -0.009174311926605505
+          ],
+          "foliage_diff": 0.10638002598841406,
+          "classification": "opposite",
+          "min_pixels": 2
+        },
+        {
+          "pair": [
+            1200,
+            1700
+          ],
+          "crop_diff": [
+            -0.1715911264104035,
+            -0.13984509466437176
+          ],
+          "foliage_diff": -0.11844525137547396,
+          "classification": "same",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1200,
+            2200
+          ],
+          "crop_diff": [
+            -0.1746031746031746,
+            -0.12135176651305682
+          ],
+          "foliage_diff": -0.11567166898240211,
+          "classification": "same",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1200,
+            2700
+          ],
+          "crop_diff": [
+            -0.1746031746031746,
+            -0.14285714285714285
+          ],
+          "foliage_diff": -0.03581754008014382,
+          "classification": "same",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1700,
+            2200
+          ],
+          "crop_diff": [
+            -0.0030120481927710845,
+            0.01849332815131494
+          ],
+          "foliage_diff": 0.0027735823930718495,
+          "classification": "unresolved",
+          "min_pixels": 11
+        },
+        {
+          "pair": [
+            1700,
+            2700
+          ],
+          "crop_diff": [
+            -0.0030120481927710845,
+            -0.0030120481927710845
+          ],
+          "foliage_diff": 0.08262771129533014,
+          "classification": "opposite",
+          "min_pixels": 12
+        },
+        {
+          "pair": [
+            2200,
+            2700
+          ],
+          "crop_diff": [
+            -0.021505376344086023,
+            0
+          ],
+          "foliage_diff": 0.07985412890225829,
+          "classification": "unresolved",
+          "min_pixels": 11
+        }
+      ],
+      "counts": {
+        "same": 9,
+        "opposite": 3,
+        "unresolved": 3
+      },
+      "min3": {
+        "same": 7,
+        "opposite": 1,
+        "unresolved": 2
+      }
+    },
+    {
+      "source": "bird_2014",
+      "height": 5,
+      "rows": [
+        {
+          "pair": [
+            200,
+            700
+          ],
+          "crop_diff": [
+            -0.0714903929375108,
+            0.22520339276441062
+          ],
+          "foliage_diff": 0.08765054197064126,
+          "classification": "unresolved",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            1200
+          ],
+          "crop_diff": [
+            -0.02605570530098833,
+            0.11889787361485474
+          ],
+          "foliage_diff": 0.07336233315210094,
+          "classification": "unresolved",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            1700
+          ],
+          "crop_diff": [
+            0.02500568310979767,
+            0.31291202546033214
+          ],
+          "foliage_diff": 0.02747010190628807,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            2700
+          ],
+          "crop_diff": [
+            0.00021687269572751022,
+            0.18238993710691817
+          ],
+          "foliage_diff": 0.059812916924465664,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            700,
+            1200
+          ],
+          "crop_diff": [
+            -0.13805155089558763,
+            0.07718071938255422
+          ],
+          "foliage_diff": -0.014288208818540316,
+          "classification": "unresolved",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            700,
+            1700
+          ],
+          "crop_diff": [
+            -0.08699016248480163,
+            0.2711948712280316
+          ],
+          "foliage_diff": -0.06018044006435319,
+          "classification": "unresolved",
+          "min_pixels": 9
+        },
+        {
+          "pair": [
+            700,
+            2700
+          ],
+          "crop_diff": [
+            -0.11177897289887179,
+            0.14067278287461765
+          ],
+          "foliage_diff": -0.027837625046175596,
+          "classification": "unresolved",
+          "min_pixels": 9
+        },
+        {
+          "pair": [
+            1200,
+            1700
+          ],
+          "crop_diff": [
+            0.019315356664754257,
+            0.22576018359150912
+          ],
+          "foliage_diff": -0.045892231245812876,
+          "classification": "opposite",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1200,
+            2700
+          ],
+          "crop_diff": [
+            -0.005473453749315904,
+            0.09523809523809518
+          ],
+          "foliage_diff": -0.01354941622763528,
+          "classification": "unresolved",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1700,
+            2700
+          ],
+          "crop_diff": [
+            -0.19948760559479328,
+            0.044176706827309176
+          ],
+          "foliage_diff": 0.032342815018177595,
+          "classification": "unresolved",
+          "min_pixels": 11
+        }
+      ],
+      "counts": {
+        "same": 2,
+        "opposite": 1,
+        "unresolved": 7
+      },
+      "min3": {
+        "same": 2,
+        "opposite": 1,
+        "unresolved": 7
+      }
+    },
+    {
+      "source": "bird_2014",
+      "height": 10,
+      "rows": [
+        {
+          "pair": [
+            200,
+            700
+          ],
+          "crop_diff": [
+            -0.10507183659338756,
+            -0.02146442790375626
+          ],
+          "foliage_diff": 0.1384208028023085,
+          "classification": "opposite",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            1200
+          ],
+          "crop_diff": [
+            0.05540581012279125,
+            0.12488769092542677
+          ],
+          "foliage_diff": 0.11168421785912186,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            1700
+          ],
+          "crop_diff": [
+            -0.06058195044328257,
+            0.04643100704705623
+          ],
+          "foliage_diff": 0.02377011446605981,
+          "classification": "unresolved",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            2700
+          ],
+          "crop_diff": [
+            -0.1509433962264151,
+            -0.06723053567555844
+          ],
+          "foliage_diff": 0.07605554718599705,
+          "classification": "opposite",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            700,
+            1200
+          ],
+          "crop_diff": [
+            0.11460608708315129,
+            0.19222367846221056
+          ],
+          "foliage_diff": -0.026736584943186648,
+          "classification": "opposite",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            700,
+            1700
+          ],
+          "crop_diff": [
+            -0.0013816734829225352,
+            0.11376699458384001
+          ],
+          "foliage_diff": -0.1146506883362487,
+          "classification": "unresolved",
+          "min_pixels": 9
+        },
+        {
+          "pair": [
+            700,
+            2700
+          ],
+          "crop_diff": [
+            -0.09174311926605505,
+            0.00010545186122534744
+          ],
+          "foliage_diff": -0.062365255616311455,
+          "classification": "unresolved",
+          "min_pixels": 9
+        },
+        {
+          "pair": [
+            1200,
+            1700
+          ],
+          "crop_diff": [
+            -0.14773379231210557,
+            -0.0467106521323388
+          ],
+          "foliage_diff": -0.08791410339306205,
+          "classification": "same",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1200,
+            2700
+          ],
+          "crop_diff": [
+            -0.23809523809523808,
+            -0.16037219485495346
+          ],
+          "foliage_diff": -0.03562867067312481,
+          "classification": "same",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1700,
+            2700
+          ],
+          "crop_diff": [
+            -0.15963855421686754,
+            -0.04438443428887964
+          ],
+          "foliage_diff": 0.05228543271993724,
+          "classification": "opposite",
+          "min_pixels": 11
+        }
+      ],
+      "counts": {
+        "same": 3,
+        "opposite": 4,
+        "unresolved": 3
+      },
+      "min3": {
+        "same": 3,
+        "opposite": 4,
+        "unresolved": 3
+      }
+    },
+    {
+      "source": "bird_2014",
+      "height": 15,
+      "rows": [
+        {
+          "pair": [
+            200,
+            700
+          ],
+          "crop_diff": [
+            -0.06681668686169291,
+            -0.0010386013501817518
+          ],
+          "foliage_diff": 0.12019048329788595,
+          "classification": "opposite",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            1200
+          ],
+          "crop_diff": [
+            0.09613656783468104,
+            0.18448637316561844
+          ],
+          "foliage_diff": 0.09165631571278582,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            1700
+          ],
+          "crop_diff": [
+            -0.037110706978858814,
+            0.02852921118436009
+          ],
+          "foliage_diff": -0.03252162179559337,
+          "classification": "unresolved",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            2700
+          ],
+          "crop_diff": [
+            -0.09433962264150943,
+            -0.03773584905660377
+          ],
+          "foliage_diff": 0.034956466890905424,
+          "classification": "opposite",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            700,
+            1200
+          ],
+          "crop_diff": [
+            0.15377894276976845,
+            0.1946992864424057
+          ],
+          "foliage_diff": -0.028534167585100134,
+          "classification": "opposite",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            700,
+            1700
+          ],
+          "crop_diff": [
+            0.020531667956228593,
+            0.038742124461147345
+          ],
+          "foliage_diff": -0.15271210509347932,
+          "classification": "opposite",
+          "min_pixels": 9
+        },
+        {
+          "pair": [
+            700,
+            2700
+          ],
+          "crop_diff": [
+            -0.03669724770642202,
+            -0.027522935779816515
+          ],
+          "foliage_diff": -0.08523401640698053,
+          "classification": "same",
+          "min_pixels": 9
+        },
+        {
+          "pair": [
+            1200,
+            1700
+          ],
+          "crop_diff": [
+            -0.1649933065595716,
+            -0.1242111302352266
+          ],
+          "foliage_diff": -0.12417793750837919,
+          "classification": "same",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1200,
+            2700
+          ],
+          "crop_diff": [
+            -0.2222222222222222,
+            -0.19047619047619047
+          ],
+          "foliage_diff": -0.056699848821880394,
+          "classification": "same",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1700,
+            2700
+          ],
+          "crop_diff": [
+            -0.06626506024096386,
+            -0.05722891566265061
+          ],
+          "foliage_diff": 0.0674780886864988,
+          "classification": "opposite",
+          "min_pixels": 11
+        }
+      ],
+      "counts": {
+        "same": 4,
+        "opposite": 5,
+        "unresolved": 1
+      },
+      "min3": {
+        "same": 4,
+        "opposite": 5,
+        "unresolved": 1
+      }
+    },
+    {
+      "source": "bird_2014",
+      "height": 20,
+      "rows": [
+        {
+          "pair": [
+            200,
+            700
+          ],
+          "crop_diff": [
+            -0.028561537129998267,
+            -0.010212913276787257
+          ],
+          "foliage_diff": 0.08122041070677433,
+          "classification": "opposite",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            1200
+          ],
+          "crop_diff": [
+            0.10512129380053908,
+            0.13686732554657083
+          ],
+          "foliage_diff": 0.028407918668286902,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            1700
+          ],
+          "crop_diff": [
+            -0.034723800863832685,
+            -0.034723800863832685
+          ],
+          "foliage_diff": -0.08765707457654581,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            200,
+            2700
+          ],
+          "crop_diff": [
+            -0.03773584905660377,
+            -0.03773584905660377
+          ],
+          "foliage_diff": -0.00619125512420593,
+          "classification": "same",
+          "min_pixels": 3
+        },
+        {
+          "pair": [
+            700,
+            1200
+          ],
+          "crop_diff": [
+            0.11533420707732633,
+            0.1654288626765691
+          ],
+          "foliage_diff": -0.052812492038487424,
+          "classification": "opposite",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            700,
+            1700
+          ],
+          "crop_diff": [
+            -0.02451088758704543,
+            -0.006162263733834421
+          ],
+          "foliage_diff": -0.16887748528332014,
+          "classification": "same",
+          "min_pixels": 9
+        },
+        {
+          "pair": [
+            700,
+            2700
+          ],
+          "crop_diff": [
+            -0.027522935779816515,
+            -0.009174311926605505
+          ],
+          "foliage_diff": -0.08741166583098026,
+          "classification": "same",
+          "min_pixels": 9
+        },
+        {
+          "pair": [
+            1200,
+            1700
+          ],
+          "crop_diff": [
+            -0.1715911264104035,
+            -0.13984509466437176
+          ],
+          "foliage_diff": -0.11606499324483271,
+          "classification": "same",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1200,
+            2700
+          ],
+          "crop_diff": [
+            -0.1746031746031746,
+            -0.14285714285714285
+          ],
+          "foliage_diff": -0.03459917379249283,
+          "classification": "same",
+          "min_pixels": 6
+        },
+        {
+          "pair": [
+            1700,
+            2700
+          ],
+          "crop_diff": [
+            -0.0030120481927710845,
+            -0.0030120481927710845
+          ],
+          "foliage_diff": 0.08146581945233988,
+          "classification": "opposite",
+          "min_pixels": 11
+        }
+      ],
+      "counts": {
+        "same": 7,
+        "opposite": 3,
+        "unresolved": 0
+      },
+      "min3": {
+        "same": 7,
+        "opposite": 3,
+        "unresolved": 0
+      }
+    }
+  ],
+  "common_comparisons": [
+    {
+      "height": 5,
+      "pair": [
+        200,
+        700
+      ],
+      "crop_diff": [
+        -0.0714903929375108,
+        0.22520339276441062
+      ],
+      "foliage_diff_both": [
+        -0.004235527839622,
+        0.08765054197064126
+      ],
+      "classification_both": [
+        "unresolved",
+        "unresolved"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 5,
+      "pair": [
+        200,
+        1200
+      ],
+      "crop_diff": [
+        -0.02605570530098833,
+        0.11889787361485474
+      ],
+      "foliage_diff_both": [
+        0.07336233315210094,
+        0.07336233315210094
+      ],
+      "classification_both": [
+        "unresolved",
+        "unresolved"
+      ],
+      "min_pixels": 3
+    },
+    {
+      "height": 5,
+      "pair": [
+        200,
+        1700
+      ],
+      "crop_diff": [
+        0.02500568310979767,
+        0.31291202546033214
+      ],
+      "foliage_diff_both": [
+        0.02701364842258236,
+        0.02747010190628807
+      ],
+      "classification_both": [
+        "same",
+        "same"
+      ],
+      "min_pixels": 3
+    },
+    {
+      "height": 5,
+      "pair": [
+        200,
+        2700
+      ],
+      "crop_diff": [
+        0.00021687269572751022,
+        0.18238993710691817
+      ],
+      "foliage_diff_both": [
+        0.05277242896206635,
+        0.059812916924465664
+      ],
+      "classification_both": [
+        "same",
+        "same"
+      ],
+      "min_pixels": 3
+    },
+    {
+      "height": 5,
+      "pair": [
+        700,
+        1200
+      ],
+      "crop_diff": [
+        -0.13805155089558763,
+        0.07718071938255422
+      ],
+      "foliage_diff_both": [
+        0.07759786099172294,
+        -0.014288208818540316
+      ],
+      "classification_both": [
+        "unresolved",
+        "unresolved"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 5,
+      "pair": [
+        700,
+        1700
+      ],
+      "crop_diff": [
+        -0.08699016248480163,
+        0.2711948712280316
+      ],
+      "foliage_diff_both": [
+        0.03124917626220436,
+        -0.06018044006435319
+      ],
+      "classification_both": [
+        "unresolved",
+        "unresolved"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 5,
+      "pair": [
+        700,
+        2700
+      ],
+      "crop_diff": [
+        -0.11177897289887179,
+        0.14067278287461765
+      ],
+      "foliage_diff_both": [
+        0.05700795680168835,
+        -0.027837625046175596
+      ],
+      "classification_both": [
+        "unresolved",
+        "unresolved"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 5,
+      "pair": [
+        1200,
+        1700
+      ],
+      "crop_diff": [
+        0.019315356664754257,
+        0.22576018359150912
+      ],
+      "foliage_diff_both": [
+        -0.046348684729518586,
+        -0.045892231245812876
+      ],
+      "classification_both": [
+        "opposite",
+        "opposite"
+      ],
+      "min_pixels": 6
+    },
+    {
+      "height": 5,
+      "pair": [
+        1200,
+        2700
+      ],
+      "crop_diff": [
+        -0.005473453749315904,
+        0.09523809523809518
+      ],
+      "foliage_diff_both": [
+        -0.02058990419003459,
+        -0.01354941622763528
+      ],
+      "classification_both": [
+        "unresolved",
+        "unresolved"
+      ],
+      "min_pixels": 6
+    },
+    {
+      "height": 5,
+      "pair": [
+        1700,
+        2700
+      ],
+      "crop_diff": [
+        -0.19948760559479328,
+        0.044176706827309176
+      ],
+      "foliage_diff_both": [
+        0.025758780539483994,
+        0.032342815018177595
+      ],
+      "classification_both": [
+        "unresolved",
+        "unresolved"
+      ],
+      "min_pixels": 11
+    },
+    {
+      "height": 10,
+      "pair": [
+        200,
+        700
+      ],
+      "crop_diff": [
+        -0.10507183659338756,
+        -0.02146442790375626
+      ],
+      "foliage_diff_both": [
+        -0.03696374021363191,
+        0.1384208028023085
+      ],
+      "classification_both": [
+        "same",
+        "opposite"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 10,
+      "pair": [
+        200,
+        1200
+      ],
+      "crop_diff": [
+        0.05540581012279125,
+        0.12488769092542677
+      ],
+      "foliage_diff_both": [
+        0.11168421785912186,
+        0.11168421785912186
+      ],
+      "classification_both": [
+        "same",
+        "same"
+      ],
+      "min_pixels": 3
+    },
+    {
+      "height": 10,
+      "pair": [
+        200,
+        1700
+      ],
+      "crop_diff": [
+        -0.06058195044328257,
+        0.04643100704705623
+      ],
+      "foliage_diff_both": [
+        0.02090860944954287,
+        0.02377011446605981
+      ],
+      "classification_both": [
+        "unresolved",
+        "unresolved"
+      ],
+      "min_pixels": 3
+    },
+    {
+      "height": 10,
+      "pair": [
+        200,
+        2700
+      ],
+      "crop_diff": [
+        -0.1509433962264151,
+        -0.06723053567555844
+      ],
+      "foliage_diff_both": [
+        0.06371859139771796,
+        0.07605554718599705
+      ],
+      "classification_both": [
+        "opposite",
+        "opposite"
+      ],
+      "min_pixels": 3
+    },
+    {
+      "height": 10,
+      "pair": [
+        700,
+        1200
+      ],
+      "crop_diff": [
+        0.11460608708315129,
+        0.19222367846221056
+      ],
+      "foliage_diff_both": [
+        0.14864795807275377,
+        -0.026736584943186648
+      ],
+      "classification_both": [
+        "same",
+        "opposite"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 10,
+      "pair": [
+        700,
+        1700
+      ],
+      "crop_diff": [
+        -0.0013816734829225352,
+        0.11376699458384001
+      ],
+      "foliage_diff_both": [
+        0.05787234966317478,
+        -0.1146506883362487
+      ],
+      "classification_both": [
+        "unresolved",
+        "unresolved"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 10,
+      "pair": [
+        700,
+        2700
+      ],
+      "crop_diff": [
+        -0.09174311926605505,
+        0.00010545186122534744
+      ],
+      "foliage_diff_both": [
+        0.10068233161134987,
+        -0.062365255616311455
+      ],
+      "classification_both": [
+        "unresolved",
+        "unresolved"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 10,
+      "pair": [
+        1200,
+        1700
+      ],
+      "crop_diff": [
+        -0.14773379231210557,
+        -0.0467106521323388
+      ],
+      "foliage_diff_both": [
+        -0.09077560840957899,
+        -0.08791410339306205
+      ],
+      "classification_both": [
+        "same",
+        "same"
+      ],
+      "min_pixels": 6
+    },
+    {
+      "height": 10,
+      "pair": [
+        1200,
+        2700
+      ],
+      "crop_diff": [
+        -0.23809523809523808,
+        -0.16037219485495346
+      ],
+      "foliage_diff_both": [
+        -0.0479656264614039,
+        -0.03562867067312481
+      ],
+      "classification_both": [
+        "same",
+        "same"
+      ],
+      "min_pixels": 6
+    },
+    {
+      "height": 10,
+      "pair": [
+        1700,
+        2700
+      ],
+      "crop_diff": [
+        -0.15963855421686754,
+        -0.04438443428887964
+      ],
+      "foliage_diff_both": [
+        0.04280998194817509,
+        0.05228543271993724
+      ],
+      "classification_both": [
+        "opposite",
+        "opposite"
+      ],
+      "min_pixels": 11
+    },
+    {
+      "height": 15,
+      "pair": [
+        200,
+        700
+      ],
+      "crop_diff": [
+        -0.06681668686169291,
+        -0.0010386013501817518
+      ],
+      "foliage_diff_both": [
+        -0.08605215514515574,
+        0.12019048329788595
+      ],
+      "classification_both": [
+        "same",
+        "opposite"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 15,
+      "pair": [
+        200,
+        1200
+      ],
+      "crop_diff": [
+        0.09613656783468104,
+        0.18448637316561844
+      ],
+      "foliage_diff_both": [
+        0.09165631571278582,
+        0.09165631571278582
+      ],
+      "classification_both": [
+        "same",
+        "same"
+      ],
+      "min_pixels": 3
+    },
+    {
+      "height": 15,
+      "pair": [
+        200,
+        1700
+      ],
+      "crop_diff": [
+        -0.037110706978858814,
+        0.02852921118436009
+      ],
+      "foliage_diff_both": [
+        -0.03327968170204498,
+        -0.03252162179559337
+      ],
+      "classification_both": [
+        "unresolved",
+        "unresolved"
+      ],
+      "min_pixels": 3
+    },
+    {
+      "height": 15,
+      "pair": [
+        200,
+        2700
+      ],
+      "crop_diff": [
+        -0.09433962264150943,
+        -0.03773584905660377
+      ],
+      "foliage_diff_both": [
+        0.018085277896531526,
+        0.034956466890905424
+      ],
+      "classification_both": [
+        "opposite",
+        "opposite"
+      ],
+      "min_pixels": 3
+    },
+    {
+      "height": 15,
+      "pair": [
+        700,
+        1200
+      ],
+      "crop_diff": [
+        0.15377894276976845,
+        0.1946992864424057
+      ],
+      "foliage_diff_both": [
+        0.17770847085794156,
+        -0.028534167585100134
+      ],
+      "classification_both": [
+        "same",
+        "opposite"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 15,
+      "pair": [
+        700,
+        1700
+      ],
+      "crop_diff": [
+        0.020531667956228593,
+        0.038742124461147345
+      ],
+      "foliage_diff_both": [
+        0.05277247344311076,
+        -0.15271210509347932
+      ],
+      "classification_both": [
+        "same",
+        "opposite"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 15,
+      "pair": [
+        700,
+        2700
+      ],
+      "crop_diff": [
+        -0.03669724770642202,
+        -0.027522935779816515
+      ],
+      "foliage_diff_both": [
+        0.10413743304168727,
+        -0.08523401640698053
+      ],
+      "classification_both": [
+        "opposite",
+        "same"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 15,
+      "pair": [
+        1200,
+        1700
+      ],
+      "crop_diff": [
+        -0.1649933065595716,
+        -0.1242111302352266
+      ],
+      "foliage_diff_both": [
+        -0.1249359974148308,
+        -0.12417793750837919
+      ],
+      "classification_both": [
+        "same",
+        "same"
+      ],
+      "min_pixels": 6
+    },
+    {
+      "height": 15,
+      "pair": [
+        1200,
+        2700
+      ],
+      "crop_diff": [
+        -0.2222222222222222,
+        -0.19047619047619047
+      ],
+      "foliage_diff_both": [
+        -0.07357103781625429,
+        -0.056699848821880394
+      ],
+      "classification_both": [
+        "same",
+        "same"
+      ],
+      "min_pixels": 6
+    },
+    {
+      "height": 15,
+      "pair": [
+        1700,
+        2700
+      ],
+      "crop_diff": [
+        -0.06626506024096386,
+        -0.05722891566265061
+      ],
+      "foliage_diff_both": [
+        0.05136495959857651,
+        0.0674780886864988
+      ],
+      "classification_both": [
+        "opposite",
+        "opposite"
+      ],
+      "min_pixels": 11
+    },
+    {
+      "height": 20,
+      "pair": [
+        200,
+        700
+      ],
+      "crop_diff": [
+        -0.028561537129998267,
+        -0.010212913276787257
+      ],
+      "foliage_diff_both": [
+        -0.11378964740027098,
+        0.08122041070677433
+      ],
+      "classification_both": [
+        "same",
+        "opposite"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 20,
+      "pair": [
+        200,
+        1200
+      ],
+      "crop_diff": [
+        0.10512129380053908,
+        0.13686732554657083
+      ],
+      "foliage_diff_both": [
+        0.028407918668286902,
+        0.028407918668286902
+      ],
+      "classification_both": [
+        "same",
+        "same"
+      ],
+      "min_pixels": 3
+    },
+    {
+      "height": 20,
+      "pair": [
+        200,
+        1700
+      ],
+      "crop_diff": [
+        -0.034723800863832685,
+        -0.034723800863832685
+      ],
+      "foliage_diff_both": [
+        -0.09003733270718706,
+        -0.08765707457654581
+      ],
+      "classification_both": [
+        "same",
+        "same"
+      ],
+      "min_pixels": 3
+    },
+    {
+      "height": 20,
+      "pair": [
+        200,
+        2700
+      ],
+      "crop_diff": [
+        -0.03773584905660377,
+        -0.03773584905660377
+      ],
+      "foliage_diff_both": [
+        -0.007409621411856915,
+        -0.00619125512420593
+      ],
+      "classification_both": [
+        "same",
+        "same"
+      ],
+      "min_pixels": 3
+    },
+    {
+      "height": 20,
+      "pair": [
+        700,
+        1200
+      ],
+      "crop_diff": [
+        0.11533420707732633,
+        0.1654288626765691
+      ],
+      "foliage_diff_both": [
+        0.14219756606855788,
+        -0.052812492038487424
+      ],
+      "classification_both": [
+        "same",
+        "opposite"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 20,
+      "pair": [
+        700,
+        1700
+      ],
+      "crop_diff": [
+        -0.02451088758704543,
+        -0.006162263733834421
+      ],
+      "foliage_diff_both": [
+        0.02375231469308392,
+        -0.16887748528332014
+      ],
+      "classification_both": [
+        "opposite",
+        "same"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 20,
+      "pair": [
+        700,
+        2700
+      ],
+      "crop_diff": [
+        -0.027522935779816515,
+        -0.009174311926605505
+      ],
+      "foliage_diff_both": [
+        0.10638002598841406,
+        -0.08741166583098026
+      ],
+      "classification_both": [
+        "opposite",
+        "same"
+      ],
+      "min_pixels": 2
+    },
+    {
+      "height": 20,
+      "pair": [
+        1200,
+        1700
+      ],
+      "crop_diff": [
+        -0.1715911264104035,
+        -0.13984509466437176
+      ],
+      "foliage_diff_both": [
+        -0.11844525137547396,
+        -0.11606499324483271
+      ],
+      "classification_both": [
+        "same",
+        "same"
+      ],
+      "min_pixels": 6
+    },
+    {
+      "height": 20,
+      "pair": [
+        1200,
+        2700
+      ],
+      "crop_diff": [
+        -0.1746031746031746,
+        -0.14285714285714285
+      ],
+      "foliage_diff_both": [
+        -0.03581754008014382,
+        -0.03459917379249283
+      ],
+      "classification_both": [
+        "same",
+        "same"
+      ],
+      "min_pixels": 6
+    },
+    {
+      "height": 20,
+      "pair": [
+        1700,
+        2700
+      ],
+      "crop_diff": [
+        -0.0030120481927710845,
+        -0.0030120481927710845
+      ],
+      "foliage_diff_both": [
+        0.08262771129533014,
+        0.08146581945233988
+      ],
+      "classification_both": [
+        "opposite",
+        "opposite"
+      ],
+      "min_pixels": 11
+    }
+  ],
+  "common_counts": {
+    "both_same": 13,
+    "both_opposite": 6,
+    "source_sensitive": 10,
+    "both_unresolved": 11
+  },
+  "limits": [
+    "No exact fruit transect collocation, anchor sources provisional and from distinct surveys, different observation periods.",
+    "Fruit shares conditional on sampled fruiting plants and recorded height extrema, foliage shares normalized PAVD; different denominators, compare direction only.",
+    "Candidate anchor median is not an uncertainty interval over all possible locations. Six comparisons retained across two candidate coordinate sources are not six independent replications.",
+    "Single mountain; no bat response, no test of causality, adaptive radiation, resource density, or global representativeness."
+  ]
+}
