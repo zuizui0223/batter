@@ -1,0 +1,83 @@
+name: B58B frozen H1 H2 empirical tests
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58b-score.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 pyproj==3.7.1
+      - name: Verify numerical test and complete MODIS predecessor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/zuizui0223/batter/actions/runs/47604391440 --jq .conclusion)" = success
+          test "$(gh api repos/zuizui0223/batter/actions/runs/47604905075 --jq .conclusion)" = success
+      - name: Recover pinned empirical sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15969270074/zip > recovered/full_modis.zip
+          printf '%s\n' 997b4d59f0530a5bdc83418a0b64be99b88793cd8833fb32d948ccf6016ba977 > recovered/full_modis.sha256
+          gh api repos/zuizui0223/batter/actions/artifacts/15965495377/zip > recovered/audit.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/b54.zip
+          curl -fLsS --max-time 60 https://raw.githubusercontent.com/MegaPast2Future/PHYLACINE_1.2/db6f0a5584ef5b0d899770d231476c6589cb16b8/Data/Ranges/Spatial_metadata.csv > recovered/taxonomy.csv
+          curl -fLsS --max-time 120 https://figshare.com/ndownloader/files/27703263 > recovered/combine_reported.csv
+          curl -fLsS --max-time 120 https://figshare.com/ndownloader/files/27703260 > recovered/combine_sources.csv
+      - run: python prospective/macro_layered_sdm/stage_b58b_score.py recovered prepared prepare
+      - run: sha256sum prepared/support_plan.json | cut -d ' ' -f 1 > prepared/support_plan.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b58b-frozen-support
+          path: prepared/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b58b-pinned-inputs
+          path: recovered/
+          if-no-files-found: error
+          retention-days: 30
+  score:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 pyproj==3.7.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: b58b-pinned-inputs
+          path: recovered
+      - uses: actions/download-artifact@v4
+        with:
+          name: b58b-frozen-support
+          path: prepared
+      - run: cp prepared/support_plan.json prepared/support_plan.sha256 recovered/
+      - run: python prospective/macro_layered_sdm/stage_b58b_score.py recovered scores score
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b58b-primary-results
+          path: scores/
+          if-no-files-found: warn
+          retention-days: 30
