@@ -1,0 +1,76 @@
+name: B58X saved regional contrast and genus readout
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58x-readout.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - name: Recover saved B58X output and decompose regional differences
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir readout
+          gh api repos/zuizui0223/batter/actions/artifacts/15977169590/zip > b58x.zip
+          python - <<'PY'
+          import json,zipfile,hashlib,io,itertools
+          from pathlib import Path
+          import numpy as np,pandas as pd
+          p=Path("b58x.zip");o=Path("readout");raw=p.read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=="0531285f1c007f6a0c00564903fc8e78baed24446da4268348b4941542a78c5d"
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              def get(n):
+                  h=[v for v in z.namelist() if v.endswith(n)];assert len(h)==1
+                  return z.read(h[0])
+              r=json.loads(get("result.json"));g=pd.read_csv(io.BytesIO(get("genus_opportunity_repertoire_arrangement.csv")))
+              assert r["stage"]=="B58X mapped trait FD" and r["height_calibrated"] is False
+          out={"stage":"B58X descriptive saved-output readout","source_artifact":15977169590,"arms":{}}
+          rows=[]
+          for tag in ["primary","global","coverage50","known10","equal_cell"]:
+              reg=r["arms"][tag]["regions"];res={}
+              for name,v in reg.items():
+                  s=g[(g.arm==tag)&(g.region==name)]
+                  c=v["categories"]["WG"]
+                  assert abs(s.Q.sum()-c["Q"])<1e-10 and abs(s.opportunity.sum()-c["opportunity"])<1e-10 and abs(s.arrangement_delta.sum()-c["components"]["geographic_arrangement"])<1e-10
+                  a=s.nlargest(3,"Q")[["genus","family","active_species","opportunity_share_WG","Q_share_WG","observed_distance","regional_pool_distance","arrangement_delta"]]
+                  res[name]={"top_genus_by_Q":a.to_dict("records"),"total_WG_Q":c["Q"],"WG_Q_share":c["Q_share"],"O_WG":c["opportunity"],"D_WG":c["conditional_distance"],"region_pool_D_WG":c["regional_genus_pair_distance"],"Q_over_expected":c["observed_expected_ratio"]}
+                  if tag in ["primary","global"]:
+                      print("B58X_GENUS",tag,name,json.dumps(res[name],allow_nan=False))
+              out["arms"][tag]=res
+              # Exact symmetric product decomposition of absolute WG-Q difference:
+              # Oa*Da-Ob*Db = (Oa-Ob)*(Da+Db)/2 + (Da-Db)*(Oa+Ob)/2.
+              # Descriptive, not causal or independent explained variance.
+              for a,b in itertools.permutations(sorted(reg),2):
+                  x,y=reg[a]["categories"]["WG"],reg[b]["categories"]["WG"]
+                  Oa,Ob=x["opportunity"],y["opportunity"];Da,Db=x["conditional_distance"],y["conditional_distance"]
+                  if Da is None or Db is None:continue
+                  diff=x["Q"]-y["Q"]
+                  op=(Oa-Ob)*(Da+Db)/2;di=(Da-Db)*(Oa+Ob)/2
+                  assert abs(diff-op-di)<1e-10
+                  terms={k:x["components"][k]-y["components"][k] for k in x["components"]}
+                  assert abs(sum(terms.values())-diff)<1e-10
+                  q={"arm":tag,"region_a":a,"region_b":b,"delta_Q_WG":diff,"symmetric_opportunity_term":op,"symmetric_disparity_term":di,**terms}
+                  rows.append(q)
+                  if (a,b) in [("Europe","Africa"),("East_Asia","Europe"),("Europe","South_America")]:
+                      print("B58X_CONTRAST",json.dumps(q,allow_nan=False))
+          pd.DataFrame(rows).to_csv(o/"regional_WG_contrasts.csv",index=False)
+          (o/"result.json").write_text(json.dumps(out,indent=2,allow_nan=False))
+          print("B58X_SAVED_AUDIT",json.dumps({"max_calculation_error":max(r["audit"].values()),"audit_checks":len(r["audit"]),"explicit_cell_pair_checks":r["direct_pair_checks"],"regions_by_arm":{a:len(v) for a,v in out["arms"].items()},"contrasts":len(rows)}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b58x-regional-genus-readout
+          path: readout/
+          retention-days: 30
+          if-no-files-found: error
