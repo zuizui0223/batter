@@ -1,0 +1,53 @@
+name: MD-SDM4M BioTIME survey metadata
+on:
+  push:
+    branches: [analysis/md-sdm4-observation-operator-20261205]
+    paths: [.github/workflows/md-sdm4m-biotime-metadata.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pandas
+      - run: |
+          mkdir -p md4m
+          python - <<'PY'
+          import requests,hashlib,json,io,re
+          import pandas as pd
+          from pathlib import Path
+          r={"status":"SOURCE_STOP","record":15222193,"files":[]}
+          root=Path("md4m")
+          try:
+              q=requests.get("https://zenodo.org/api/records/15222193",timeout=(10,30));q.raise_for_status();m=q.json()
+              r["doi"]=m["doi"];r["license"]=m["metadata"].get("license")
+              r["manifest"]=[{"name":f["key"],"size":f["size"],"checksum":f["checksum"]} for f in m["files"]]
+              targets={"biotime_v2_metadata_15April25.csv":"3daed71ed554888309f9f2443a847bea","references_biotime_v2_15April25.csv":"3c963064177e4369ccb730cee536651e"}
+              for name,md5 in targets.items():
+                  f=next(f for f in m["files"] if f["key"]==name);assert f["checksum"]=="md5:"+md5 and f["size"]<5000000
+                  q=requests.get(f["links"]["self"],timeout=(10,40));q.raise_for_status();b=q.content
+                  assert len(b)==f["size"] and hashlib.md5(b).hexdigest()==md5
+                  d=pd.read_csv(io.BytesIO(b),encoding="utf-8-sig",low_memory=False)
+                  r["files"].append({"name":name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"rows":len(d),"columns":list(d.columns)})
+                  (root/name).write_bytes(b)
+                  if name.startswith("biotime"):
+                      pattern=r"\b(?:bats?|chiroptera|phyllostomids?|pteropodids?|bat[- ]passes|bat detector|bat communities)\b"
+                      mask=d.astype(str).apply(lambda s:s.str.contains(pattern,case=False,regex=True,na=False)).any(axis=1)
+                      cand=d.loc[mask].copy()
+                      r["candidate_rows"]=len(cand)
+                      cand.to_csv(root/"candidate_metadata.csv",index=False)
+              r["status"]="METADATA_OBTAINED"
+          except Exception as e:r["error"]=str(e)[:500]
+          (root/"receipt.json").write_text(json.dumps(r,indent=2)+"\n");print(json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4m-biotime-metadata
+          path: md4m/
+          retention-days: 90
