@@ -1,0 +1,50 @@
+name: MR7 measured fruit trait portability within taxonomy
+on:
+  push:
+    branches: [analysis/macro-resource-profile-20261206]
+    paths:
+      - '.github/workflows/mr7-functional-resource.yml'
+      - 'prospective/macro_layered_sdm/mr7_functional_resource_portability.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 openpyxl==3.1.5
+      - name: Recover immutable interactions and measured fruit sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered mr7
+          gh api repos/zuizui0223/batter/actions/artifacts/15970516029/zip > recovered/b58f.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15968746556/zip > recovered/scores.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/b54.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15970310725/zip > recovered/neobat.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978095178/zip > recovered/b59b.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978030722/zip > recovered/prepared.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15973943908/zip > recovered/b58r.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15983497794/zip > recovered/mr5.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15983807703/zip > recovered/mr6.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15973510988/zip > recovered/b58o.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15973162209/zip > recovered/expanded.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15972793445/zip > recovered/guerra.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15977829198/zip > recovered/fig_crop.zip
+          curl -fLsS --max-time 60 https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/geojson/level3.geojson > recovered/level3.geojson
+      - run: python prospective/macro_layered_sdm/mr7_functional_resource_portability.py recovered mr7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mr7-functional-resource-portability
+          path: mr7/
+          retention-days: 30
+          if-no-files-found: warn
