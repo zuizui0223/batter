@@ -25,8 +25,11 @@ def neobat():
     tab={};receipt={}
     for n,pin in pins.items():
         f=f"NeoBat_Interactions_{n}.csv";b=get(base+f,2*1024**2);assert gitblob(b)==pin
-        (OUT/f).write_bytes(b);a=pd.read_csv(io.BytesIO(b),dtype=str,keep_default_na=False)
-        tab[n]=a;receipt[n]={"rows":len(a),"columns":list(a),"sha256":sha(b),"gitblob":pin}
+        (OUT/f).write_bytes(b);encoding="utf-8"
+        try:b.decode(encoding)
+        except UnicodeDecodeError:encoding="cp1252";b.decode(encoding)
+        a=pd.read_csv(io.BytesIO(b),encoding=encoding,dtype=str,keep_default_na=False)
+        tab[n]=a;receipt[n]={"rows":len(a),"columns":list(a),"sha256":sha(b),"gitblob":pin,"encoding":encoding}
     a,s,t=(tab[k] for k in ["Records","Sites","References"])
     assert len(a)==2571 and a.IDCode.is_unique and s.SiteCode.is_unique and t.RefCode.is_unique
     assert a.SiteCode.isin(s.SiteCode).all() and a.RefCode.isin(t.RefCode).all()
