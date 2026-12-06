@@ -1,0 +1,413 @@
+{
+  "all_new_scores_descriptive": true,
+  "checks": {
+    "fixed_12_species_by_58_area_rows": 696,
+    "fixed_8_wing_species_by_58_area_rows": 464,
+    "max_decomposition_abs_error": 6.938893903907228e-18,
+    "max_pair_variance_Q_abs_error": 8.326672684688674e-17,
+    "no_models_fit": true,
+    "no_random_draws": true,
+    "original_raw_mse": "PASS",
+    "source_hashes": "PASS",
+    "status": "PASS"
+  },
+  "claim_limits": {
+    "B60A_or_B60B_rescue": false,
+    "abundance_weighted_FD": false,
+    "fruit_nectar_comparison": false,
+    "independent_FHD_effect": false,
+    "independent_new_validation_data": false,
+    "local_coexistence_or_mean_cell_FD": false,
+    "measured_vertical_use": false,
+    "nectar_effect_scored": false,
+    "resource_identity_or_causal_mechanism": false
+  },
+  "endpoint_summaries": {
+    "hellinger_composition_fixed12": {
+      "CFR_error": 0.10702460552293162,
+      "CF_error": 0.1188778733150581,
+      "areas": 27,
+      "confidence_interval": null,
+      "degenerate_areas": 0,
+      "gain": 0.011853267792126488,
+      "groups": 6,
+      "leave_one_group_gain_range": [
+        0.0029769738257067165,
+        0.02081913040666245
+      ],
+      "p_value": null,
+      "positive_groups": 4,
+      "relative_error_reduction": 0.09970962182938917,
+      "status": "DESCRIPTIVE"
+    },
+    "mapped_mass_fixed12": {
+      "CFR_error": 2.132416671549831,
+      "CF_error": 3.672058058499688,
+      "areas": 58,
+      "confidence_interval": null,
+      "degenerate_areas": 0,
+      "gain": 1.5396413869498569,
+      "groups": 11,
+      "leave_one_group_gain_range": [
+        0.40520172725198533,
+        1.9013297322850824
+      ],
+      "p_value": null,
+      "positive_groups": 7,
+      "relative_error_reduction": 0.419285687323505,
+      "status": "DESCRIPTIVE"
+    },
+    "regional_wing_Q_fixed8": {
+      "CFR_error": 0.003583199932833904,
+      "CF_error": 0.003927436441298626,
+      "areas": 27,
+      "confidence_interval": null,
+      "degenerate_areas": 0,
+      "gain": 0.00034423650846472235,
+      "groups": 6,
+      "leave_one_group_gain_range": [
+        7.129549016937493e-05,
+        0.00046432485131715133
+      ],
+      "p_value": null,
+      "positive_groups": 4,
+      "relative_error_reduction": 0.08764916087372734,
+      "status": "DESCRIPTIVE"
+    }
+  },
+  "fixed_roster_species_mse_decomposition": {
+    "projected": {
+      "additivity_abs_error": 6.938893903907228e-18,
+      "hierarchy": "equal 11 groups; each stratum retains all-area denominator within group",
+      "strata": {
+        "all": {
+          "CFR_contribution": 0.054573278188572466,
+          "CF_contribution": 0.07487877711639693,
+          "gain_contribution": 0.02030549892782446
+        },
+        "observed_roster_empty": {
+          "CFR_contribution": 0.011961181575094775,
+          "CF_contribution": 0.024318072095220234,
+          "gain_contribution": 0.012356890520125462
+        },
+        "observed_roster_nonempty": {
+          "CFR_contribution": 0.04261209661347769,
+          "CF_contribution": 0.05056070502117669,
+          "gain_contribution": 0.007948608407699002
+        }
+      }
+    },
+    "raw": {
+      "additivity_abs_error": 6.938893903907228e-18,
+      "hierarchy": "equal 11 groups; each stratum retains all-area denominator within group",
+      "strata": {
+        "all": {
+          "CFR_contribution": 0.05937720770027706,
+          "CF_contribution": 0.08238445138068284,
+          "gain_contribution": 0.023007243680405784
+        },
+        "observed_roster_empty": {
+          "CFR_contribution": 0.015197081943607138,
+          "CF_contribution": 0.03023287156954976,
+          "gain_contribution": 0.015035789625942623
+        },
+        "observed_roster_nonempty": {
+          "CFR_contribution": 0.044180125756669915,
+          "CF_contribution": 0.05215157981113308,
+          "gain_contribution": 0.007971454054463162
+        }
+      }
+    }
+  },
+  "focal_comparison": "CF versus CFR from saved B58H held-level2 forecasts",
+  "focal_endpoint": "regional_wing_Q_fixed8",
+  "original_raw_mse_replay": {
+    "fruit": {
+      "CFR_MSE": 0.05584535537254107,
+      "CFR_abs_error": 0.0,
+      "CFR_expected": 0.05584535537254107,
+      "CF_MSE": 0.07663399414871137,
+      "CF_abs_error": 0.0,
+      "CF_expected": 0.07663399414871137,
+      "groups": 11,
+      "hierarchy": "equal level2; equal eligible species within level2; equal areas within species-level2",
+      "species_fold_pairs": 152,
+      "status": "PASS"
+    },
+    "nectar_secondary": {
+      "CFR_MSE": 0.05322923449802326,
+      "CFR_abs_error": 0.0,
+      "CFR_expected": 0.05322923449802326,
+      "CF_MSE": 0.0667021553377426,
+      "CF_abs_error": 0.0,
+      "CF_expected": 0.0667021553377426,
+      "groups": 10,
+      "hierarchy": "equal level2; equal eligible species within level2; equal areas within species-level2",
+      "species_fold_pairs": 151,
+      "status": "PASS"
+    }
+  },
+  "primary_support_reason": "6 informative held geographic groups < frozen minimum 8",
+  "primary_transfer_adopted": false,
+  "primary_transfer_status": "SUPPORT_STOP",
+  "projection": "clip raw forecasts to [0,1], no calibration or fitting",
+  "projection_audit": [
+    {
+      "above_one_count": 34,
+      "above_one_fraction": 0.04239401496259352,
+      "added_at_lower_bound": 19.984154179912895,
+      "below_zero_count": 207,
+      "below_zero_fraction": 0.2581047381546135,
+      "model": "CF",
+      "n_values": 802,
+      "raw_max": 1.3384620758982848,
+      "raw_min": -0.4950895940346766,
+      "removed_at_upper_bound": 3.8151312919316345,
+      "roster": "available_full_cohort_variable_roster"
+    },
+    {
+      "above_one_count": 18,
+      "above_one_fraction": 0.022443890274314215,
+      "added_at_lower_bound": 19.805284131170417,
+      "below_zero_count": 245,
+      "below_zero_fraction": 0.3054862842892768,
+      "model": "CFR",
+      "n_values": 802,
+      "raw_max": 1.2908892020282023,
+      "raw_min": -0.535725460463405,
+      "removed_at_upper_bound": 1.9152669294586702,
+      "roster": "available_full_cohort_variable_roster"
+    },
+    {
+      "above_one_count": 34,
+      "above_one_fraction": 0.04885057471264368,
+      "added_at_lower_bound": 17.173235169356484,
+      "below_zero_count": 178,
+      "below_zero_fraction": 0.2557471264367816,
+      "model": "CF",
+      "n_values": 696,
+      "raw_max": 1.3384620758982848,
+      "raw_min": -0.4950895940346766,
+      "removed_at_upper_bound": 3.8151312919316345,
+      "roster": "composition_fixed12"
+    },
+    {
+      "above_one_count": 18,
+      "above_one_fraction": 0.02586206896551724,
+      "added_at_lower_bound": 16.346396792862393,
+      "below_zero_count": 201,
+      "below_zero_fraction": 0.28879310344827586,
+      "model": "CFR",
+      "n_values": 696,
+      "raw_max": 1.2908892020282023,
+      "raw_min": -0.535725460463405,
+      "removed_at_upper_bound": 1.9152669294586702,
+      "roster": "composition_fixed12"
+    },
+    {
+      "above_one_count": 32,
+      "above_one_fraction": 0.06896551724137931,
+      "added_at_lower_bound": 12.659440458173009,
+      "below_zero_count": 111,
+      "below_zero_fraction": 0.23922413793103448,
+      "model": "CF",
+      "n_values": 464,
+      "raw_max": 1.3384620758982848,
+      "raw_min": -0.4950895940346766,
+      "removed_at_upper_bound": 3.3647604892051435,
+      "roster": "wing_fixed8"
+    },
+    {
+      "above_one_count": 17,
+      "above_one_fraction": 0.036637931034482756,
+      "added_at_lower_bound": 11.30898130250312,
+      "below_zero_count": 120,
+      "below_zero_fraction": 0.25862068965517243,
+      "model": "CFR",
+      "n_values": 464,
+      "raw_max": 1.2908892020282023,
+      "raw_min": -0.535725460463405,
+      "removed_at_upper_bound": 1.77161305201772,
+      "roster": "wing_fixed8"
+    }
+  ],
+  "source_receipts": {
+    "analysis_sha256": "9584b4a722ae896ee6df4e716ccc9efab96f9885433c13a56cb31ee385183262",
+    "archive_artifact_id": 15977111477,
+    "archive_bytes": 41876971,
+    "archive_sha256": "61a9218aabe66fcf34ca5eaaae10a778d9167c0a3282016637db9ff26cb2c8d1",
+    "b58h_archive_sha256": "ce6cabe2e7815b7575196962d7950d57d8e4c3a196609c022902b8aa31b6f937",
+    "b58h_artifact_id": 15972125669,
+    "members": {
+      "fruit_held_area_forecasts.csv.gz": "502c1124dfd071e0cf40eb5c8607b45d3f91990fb67b910d42860a5b6a8cc437",
+      "nectar_secondary_held_area_forecasts.csv.gz": "b7df0d68116970a40f189ac7559094d624ad68e080b2449951551c9a66acf8a1",
+      "result.json": "2bbca223bae655da275078ab4d1c9dfdca0831d2afdd585b14e887144c0eb802",
+      "source_taxon_catalogue.csv": "4910d33494074ad57734932f1e2d901a7bd82721d9ea3e751515a0074989ba3c"
+    },
+    "protocol_commit": null,
+    "protocol_sha256": "eabd997db0cda558dcc24a69bfd2bc4455d30f0812720b78ad3766ebef6486fc",
+    "workflow_commit": "1ae5c2c8f304727a345fa4a585cf29cf70259c23",
+    "zip_crc": "PASS"
+  },
+  "species_coverage": {
+    "wing_of_composition_roster": 0.6666666666666666,
+    "wing_of_full_fruit_cohort": 0.5714285714285714
+  },
+  "stage": "B60C",
+  "support": {
+    "fruit": {
+      "areas": 58,
+      "available_rows": 802,
+      "available_species": 14,
+      "complete_EO_CD_species_in_full_cohort": 0,
+      "complete_all_area_roster": [
+        "artibeus jamaicensis",
+        "artibeus lituratus",
+        "artibeus obscurus",
+        "artibeus planirostris",
+        "carollia brevicauda",
+        "carollia perspicillata",
+        "chiroderma villosum",
+        "glossophaga longirostris",
+        "glossophaga soricina",
+        "leptonycteris curasoae",
+        "sturnira lilium",
+        "sturnira ludovici"
+      ],
+      "composition_observed_multispecies_areas": 27,
+      "composition_observed_nonempty_areas": 27,
+      "composition_observed_nonempty_groups": [
+        79,
+        80,
+        82,
+        83,
+        84,
+        85
+      ],
+      "composition_species": 12,
+      "excluded_incomplete_species": [
+        "carollia castanea",
+        "vampyriscus nymphaea"
+      ],
+      "groups": 11,
+      "wing_genera": 5,
+      "wing_informative_areas": 27,
+      "wing_informative_groups": [
+        79,
+        80,
+        82,
+        83,
+        84,
+        85
+      ],
+      "wing_observed_multispecies_areas": 27,
+      "wing_observed_nonempty_areas": 27,
+      "wing_observed_nonempty_groups": [
+        79,
+        80,
+        82,
+        83,
+        84,
+        85
+      ],
+      "wing_roster": [
+        "artibeus jamaicensis",
+        "artibeus lituratus",
+        "carollia brevicauda",
+        "carollia perspicillata",
+        "chiroderma villosum",
+        "glossophaga soricina",
+        "sturnira lilium",
+        "sturnira ludovici"
+      ],
+      "wing_species": 8
+    },
+    "minimum_informative_geographic_groups": 8,
+    "nectar_secondary_support_only": {
+      "areas": 44,
+      "available_rows": 677,
+      "available_species": 16,
+      "complete_EO_CD_species_in_full_cohort": 0,
+      "complete_all_area_roster": [
+        "anoura caudifer",
+        "anoura geoffroyi",
+        "carollia perspicillata",
+        "glossophaga soricina",
+        "monophyllus redmani",
+        "phyllostomus discolor",
+        "phyllostomus hastatus"
+      ],
+      "composition_observed_multispecies_areas": 20,
+      "composition_observed_nonempty_areas": 20,
+      "composition_observed_nonempty_groups": [
+        79,
+        80,
+        82,
+        83,
+        84,
+        85
+      ],
+      "composition_species": 7,
+      "excluded_incomplete_species": [
+        "artibeus jamaicensis",
+        "artibeus lituratus",
+        "choeronycteris mexicana",
+        "glossophaga commissarisi",
+        "hylonycteris underwoodi",
+        "leptonycteris nivalis",
+        "leptonycteris yerbabuenae",
+        "lichonycteris obscura",
+        "lonchophylla robusta"
+      ],
+      "groups": 10,
+      "wing_genera": 4,
+      "wing_informative_areas": 19,
+      "wing_informative_groups": [
+        79,
+        80,
+        82,
+        83,
+        84,
+        85
+      ],
+      "wing_observed_multispecies_areas": 19,
+      "wing_observed_nonempty_areas": 20,
+      "wing_observed_nonempty_groups": [
+        79,
+        80,
+        82,
+        83,
+        84,
+        85
+      ],
+      "wing_roster": [
+        "anoura geoffroyi",
+        "carollia perspicillata",
+        "glossophaga soricina",
+        "phyllostomus discolor",
+        "phyllostomus hastatus"
+      ],
+      "wing_species": 5
+    },
+    "primary_status_before_scores": "SUPPORT_STOP"
+  },
+  "trait_distance": "mean squared standardized natural-log axis distance",
+  "trait_scale": [
+    {
+      "ddof": 0,
+      "mean": 1.8626124993202806,
+      "n": 264,
+      "population_sd": 0.16210985101714137,
+      "trait": "AR",
+      "transform": "natural_log"
+    },
+    {
+      "ddof": 0,
+      "mean": 2.278417998267712,
+      "n": 264,
+      "population_sd": 0.5023034031866294,
+      "trait": "WL_N_m2",
+      "transform": "natural_log"
+    }
+  ]
+}
