@@ -14,11 +14,12 @@ with zipfile.ZipFile(io.BytesIO(raw)) as z:
     req(z.testzip() is None,"FG1 CRC")
     def member(name):
         k=[p for p in z.namelist() if p==name or p.endswith("/"+name)];req(len(k)==1,name);return z.read(k[0])
-    support=json.loads(member("support.json"));Y=pd.read_csv(io.BytesIO(member("species_area_mapped_fraction.csv")),index_col=0)
+    source_support=json.loads(member("support.json"));Y=pd.read_csv(io.BytesIO(member("species_area_mapped_fraction.csv")),index_col=0)
     Z=pd.read_csv(io.BytesIO(member("area_predictors.csv")),index_col=0,dtype={"level2":str})
 ar=Y.index.astype(str).tolist();Z=Z.loc[ar];groups=Z.level2.to_numpy(str)
-C=support["canopy"];U=support["understory"];allsp=C+U
-def genus(s):return support["genus"][s]
+C=source_support["canopy"];U=source_support["understory"];allsp=C+U
+def genus(s):return source_support["genus"][s]
+def support(s):return len(s)>=3 and len(set(map(genus,s)))>=2
 # Same frozen base fields and five height definitions, all already computed by FG1.
 axes=["rel_half","rel_third","rel_twothirds","abs10","abs20"]
 BASE=[k for k in Z.columns if k not in axes+["level2","parent_n"]]
