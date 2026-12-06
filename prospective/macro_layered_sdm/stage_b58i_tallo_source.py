@@ -66,7 +66,9 @@ for f,(sz,pin) in pins.items():
     src[f]={"bytes":sz,"sha256":sha(b),"git_blob":pin}
 with zipfile.ZipFile(ROOT/"Tallo.csv.zip") as z:
     require(z.testzip() is None,"Tallo CRC")
-    n=[k for k in z.namelist() if k.endswith("Tallo.csv")];require(len(n)==1,"Tallo data member")
+    print("B58I_TALLO_MEMBERS",z.namelist(),flush=True)
+    n=[k for k in z.namelist() if Path(k).name.casefold()=="tallo.csv" and "__MACOSX" not in Path(k).parts]
+    require(len(n)==1,"unique Tallo data member: "+str(z.namelist()))
     b=z.read(n[0]);src["Tallo.csv"]={"bytes":len(b),"sha256":sha(b)}
     T=pd.read_csv(io.BytesIO(b),low_memory=False)
 need=["tree_id","species","family","latitude","longitude","height_m","height_outlier","stem_diameter_cm","crown_radius_m","crown_radius_outlier","reference_id"]
