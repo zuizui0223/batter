@@ -1,0 +1,125 @@
+name: B58O independent fruit trait source expansion census
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58o-sources.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 openpyxl==3.1.5 requests==2.32.5 pyreadr
+      - name: Retrieve exact prior source ledger
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b58o
+          gh api repos/zuizui0223/batter/actions/artifacts/15970516029/zip > recovered/b58f.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15972508186/zip > recovered/b58n.zip
+      - name: Audit external source availability and species overlap without outcomes
+        run: |
+          python - <<'PY'
+          import io,json,hashlib,zipfile,re
+          from pathlib import Path
+          import numpy as np,pandas as pd,requests,openpyxl,pyreadr
+          root=Path("recovered");out=Path("b58o")
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def blob(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+          def norm(x):return " ".join(str(x).strip().casefold().replace("_"," ").split())
+          def member(f,pin,n):
+              b=(root/f).read_bytes();assert sha(b)==pin
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert z.testzip() is None
+                  h=[x for x in z.namelist() if x.endswith(n)];assert len(h)==1
+                  return z.read(h[0])
+          P=pd.read_csv(io.BytesIO(member("b58f.zip","467114e1d6abe6761d1854ff30f9e14261f86163ed23e452c25fb013ef7f6c3e","plant_name_resolution.csv")),dtype=str,keep_default_na=False)
+          L=pd.read_csv(io.BytesIO(member("b58f.zip","467114e1d6abe6761d1854ff30f9e14261f86163ed23e452c25fb013ef7f6c3e","resource_source_ledger.csv")),dtype=str,keep_default_na=False)
+          p0=P[P.status=="matched"];assert p0.accepted_id.nunique()==367
+          alias={}
+          for p in p0.itertuples():
+              for s in [p.accepted_name,p.input_plant]:alias.setdefault(norm(s),set()).add(p.accepted_id)
+          lookup={k:next(iter(v)) for k,v in alias.items() if len(v)==1}
+          fruit=set(L.loc[L.status.eq("matched")&L.Interaction.eq("Frugivory"),"accepted_id"])
+          old=pd.read_csv(io.BytesIO(member("b58n.zip","caa67cf73c77689910b81e3c2d3b15419fde9679050c0ce4664752f170218618","plant_log_traits.csv")),dtype={"accepted_id":str})
+          oldids=set(old.loc[old.FRDIAM.notna(),"accepted_id"])&fruit;assert len(oldids)==66
+          receipt={"stage":"B58O source-only","effect_scoring":False,"sources":{}}
+          def get(url,limit):
+              with requests.get(url,stream=True,timeout=(15,90)) as r:
+                  r.raise_for_status();b=bytearray()
+                  for c in r.iter_content(65536):
+                      if c:b.extend(c)
+                      if len(b)>limit:raise ValueError("source byte cap")
+                  return bytes(b)
+          def support(tag,d,name,col):
+              k=d[name].map(norm).map(lookup);v=pd.to_numeric(d[col],errors="coerce")
+              ids=set(k[np.isfinite(v)&(v>0)&k.notna()])&fruit
+              return {"raw_rows":len(d),"matched_fruit_diameter":len(ids),"additional_vs_Pizo":len(ids-oldids),"union_with_Pizo":len(ids|oldids),"accepted_ids":sorted(ids)}
+          def store(tag,fn):
+              try:receipt["sources"][tag]=fn()
+              except Exception as e:
+                  receipt["sources"][tag]={"status":"SOURCE_STOP","error_type":type(e).__name__}
+                  if isinstance(e,requests.HTTPError) and e.response is not None:receipt["sources"][tag]["http_status"]=e.response.status_code
+                  else:receipt["sources"][tag]["error"]=str(e)[:200]
+              (out/"source_receipt.json").write_text(json.dumps(receipt,indent=2,default=str))
+              print("B58O_SOURCE",tag,json.dumps({k:v for k,v in receipt["sources"][tag].items() if k not in ["accepted_ids","schema"]},default=str),flush=True)
+          def frubase():
+              base="https://raw.githubusercontent.com/pedroj/FRUBASE/99de32361f725fe29097753edb5f7ca9ddd13987/"
+              b=get(base+"inst/extdata/frubase.tsv",2000000);assert len(b)==167905 and blob(b)=="a066fb9d167c4936d164d704afa064adb369db5a"
+              m=get(base+"inst/metadata/attributes.csv",100000);assert blob(m)=="6b3a4363f3643e3e0d97996445b1b8012af12e4b"
+              (out/"frubase.tsv").write_bytes(b);(out/"frubase_metadata.csv").write_bytes(m)
+              d=pd.read_csv(io.BytesIO(b),sep="\t",comment="#",encoding="latin-1",dtype=str,keep_default_na=False)
+              d.columns=d.columns.str.lower().str.strip()
+              assert {"gen","sp","diam","area"}<=set(d),list(d)
+              d["name"]=d.gen.str.strip()+" "+d.sp.str.strip()
+              # Separate Neotropical source measurements from global, never pool them silently.
+              a=d[d.area.str.casefold().eq("ntamerica")]
+              s=support("frubase_neotropical",a,"name","diam")
+              return {"status":"PASS","sha256":sha(b),"metadata_sha256":sha(m),"schema":list(d.columns),"area_values":d.area.value_counts().to_dict(),**s}
+          def fundiv():
+              b=get("https://raw.githubusercontent.com/funecology/fundiversity/76aff96caf9dcf9b861fa0015a7fb6166a09221b/data/traits_plants.rda",1000000)
+              assert len(b)==7772 and blob(b)=="8c800a8a78d6cdf4721c25a13d2d56341c6bf3b4"
+              (out/"traits_plants.rda").write_bytes(b)
+              d=pyreadr.read_r(str(out/"traits_plants.rda"))["traits_plants"];assert len(d)==392
+              d["name"]=d.index.astype(str);assert "Fruit.width..mm." in d
+              return {"status":"PASS","sha256":sha(b),"schema":list(d.columns),**support("Manu",d,"name","Fruit.width..mm.")}
+          def guerra():
+              # Official Europe PMC open supplementary archive; do not use nonpublic access.
+              b=get("https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12696349/supplementaryFiles",30000000)
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert z.testzip() is None
+                  n=[x for x in z.namelist() if x.endswith("ele70274-sup-0003-DatasetS2.xlsx")]
+                  assert len(n)==1, z.namelist()
+                  raw=z.read(n[0])
+              (out/"Guerra2025_DatasetS2.xlsx").write_bytes(raw)
+              w=openpyxl.load_workbook(io.BytesIO(raw),read_only=True,data_only=True)
+              schema={s.title:{"rows":s.max_row,"cols":s.max_column,"first_rows":[list(r) for r in s.iter_rows(min_row=1,max_row=5,values_only=True)]} for s in w}
+              candidates=[]
+              for s in w:
+                  for i,r in enumerate(s.iter_rows(min_row=1,max_row=10,values_only=True)):
+                      if "WCVP_plant_species_name" in r and "Mean_Fruit_width" in r:
+                          candidates.append((s.title,i));break
+              assert len(candidates)==1,candidates
+              sn,h=candidates[0];d=pd.read_excel(io.BytesIO(raw),sheet_name=sn,header=h)
+              return {"status":"PASS","archive_sha256":sha(b),"sha256":sha(raw),"source":"Ecology Letters 10.1111/ele.70274 supplement S2","schema":schema,"sheet":sn,"header":h,
+                  **support("Guerra",d,"WCVP_plant_species_name","Mean_Fruit_width")}
+          store("FRUBASE",frubase);store("Manu",fundiv);store("Guerra",guerra)
+          success=[v for v in receipt["sources"].values() if v["status"]=="PASS"]
+          ids=oldids|set().union(*(set(v["accepted_ids"]) for v in success))
+          receipt["union_fruit_diameter_plants"]=len(ids);receipt["additional_vs_Pizo"]=len(ids-oldids)
+          (out/"source_receipt.json").write_text(json.dumps(receipt,indent=2,default=str))
+          print("B58O_UNION",json.dumps({"original":len(oldids),"union":len(ids),"additional":len(ids-oldids)}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b58o-independent-fruit-source-census
+          path: b58o/
+          retention-days: 30
+          if-no-files-found: error
