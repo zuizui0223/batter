@@ -1,0 +1,38 @@
+name: FG8 vertical food-plant resource traits
+on:
+  push:
+    branches: [analysis/fruit-guild-macro-20261206]
+    paths:
+      - '.github/workflows/fg8-vertical-food-resource.yml'
+      - 'prospective/macro_layered_sdm/fg8_vertical_food_resource.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stature:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 pyreadr
+      - name: Recover verified trait inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p recovered fg8
+          gh api repos/zuizui0223/batter/actions/artifacts/15972305574/zip > recovered/gift.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15972351053/zip > recovered/tallo.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15977829198/zip > recovered/b60b.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15978483290/zip > recovered/b60e.zip
+          curl -fLsS --max-time 180 https://raw.githubusercontent.com/matildabrown/rWCVPdata/c0c0be70f7b27afcf59a253d0a374e102bee293d/data/wcvp_names.rda > recovered/wcvp_names.rda
+      - run: python prospective/macro_layered_sdm/fg8_vertical_food_resource.py recovered fg8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fg8-vertical-food-resource
+          path: fg8/
+          retention-days: 30
+          if-no-files-found: warn
