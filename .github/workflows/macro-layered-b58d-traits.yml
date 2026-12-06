@@ -1,0 +1,70 @@
+name: B58D lineage diet and trait diagnostic
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58d-traits.yml', 'prospective/macro_layered_sdm/stage_b58d_lineage_diet_traits.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3
+      - name: Recover exact original archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b58d
+          gh api repos/zuizui0223/batter/actions/artifacts/15968746556/zip > recovered/scores.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15969315051/zip > recovered/support.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15968583255/zip > recovered/b58c.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15909063358/zip > recovered/b54.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911455028/zip > recovered/b55.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15911971675/zip > recovered/b57.zip
+      - name: Inspect original COMBINE v4 source catalogue and codebook if present
+        run: |
+          python - <<'PY'
+          import json,urllib.request,hashlib
+          from pathlib import Path
+          out=Path("b58d/combine_codebook_receipt.json")
+          r={"version":4,"article":13028255,"status":"UNVERIFIED","files":[]}
+          try:
+              url="https://api.figshare.com/v2/articles/13028255/versions/4"
+              with urllib.request.urlopen(url,timeout=30) as f: b=f.read()
+              a=json.loads(b)
+              r["metadata_sha256"]=hashlib.sha256(b).hexdigest()
+              r["doi"]=a.get("doi")
+              r["files"]=[{k:v.get(k) for k in ["id","name","size","computed_md5"]} for v in a["files"]]
+              assert r["doi"].endswith(".v4")
+              # Preserve original catalogue; do not assume a codebook synonym without reading its contents.
+              r["status"]="CATALOGUE_VERIFIED"
+              for f in a["files"]:
+                  name=f["name"].lower()
+                  if f["size"]<=2000000 and ("readme" in name or "description" in name or "dictionary" in name or "metadata" in name):
+                      if not name.endswith((".txt",".csv",".md",".xlsx",".docx")):continue
+                      with urllib.request.urlopen(f["downloadUrl"],timeout=30) as q: raw=q.read(2000001)
+                      assert len(raw)==f["size"]
+                      assert hashlib.md5(raw).hexdigest()==f["computed_md5"]
+                      Path("b58d",str(f["id"])+"_"+Path(f["name"]).name).write_bytes(raw)
+                      r.setdefault("recovered_codebooks",[]).append({"id":f["id"],"name":f["name"],"sha256":hashlib.sha256(raw).hexdigest()})
+          except Exception as e:r["error"]=type(e).__name__
+          out.write_text(json.dumps(r,indent=2))
+          print("B58D_CODEBOOK",json.dumps(r))
+          PY
+      - run: python prospective/macro_layered_sdm/stage_b58d_lineage_diet_traits.py recovered b58d diagnostic
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b58d-lineage-diet-traits
+          path: b58d/
+          retention-days: 30
+          if-no-files-found: warn
