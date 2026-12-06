@@ -41,15 +41,15 @@ function figures(data){
  legend(a,180,92,[["Skeletal",C.sk],["Peak frequency",C.ac]]);
  const scA=scale(-.06,.42,178,594),obs=data.fig2.obs.slice().sort((a,b)=>b.D-a.D);
  haxis(a,178,594,111,466,[-.05,0,.1,.2,.3,.4],scA,v=>fmt(100*v,0),"Excess between-layer FD (percentage points)");
- for(let [i,r] of obs.entries()){let y=133+i*42;a.push(txt(164,y+5,forest(r.forest),{anchor:"end",size:14}),line(scA(r.excess[0]),y,scA(r.excess[1]),y,C.gray,1.4),dot(scA(r.excess[0]),y,C.sk,5),dot(scA(r.excess[1]),y,C.ac,5))}
+ for(let [i,r] of obs.entries()){let y=133+i*42;a.push(txt(164,y+5,forest(r.forest),{anchor:"end",size:14}),line(scA(r.excess[0]),y-7,scA(r.excess[1]),y+7,C.gray,1.4),dot(scA(r.excess[0]),y-7,C.sk,5),dot(scA(r.excess[1]),y+7,C.ac,5))}
  const pairs=data.fig2.pairs.slice().sort((a,b)=>Number(b.robust)-Number(a.robust)||Math.abs(b.bD-b.aD)-Math.abs(a.bD-a.aD)),scB=scale(-.39,.45,918,1210);
  haxis(a,918,1210,96,603,[-.3,-.2,-.1,0,.1,.2,.3,.4],scB,v=>fmt(100*v,0),"Skeletal − peak-frequency excess (pp)");
- for(let [i,r] of pairs.entries()){let y=117+i*40,col=r.robust?C.dark:r.switch?C.neg:C.gray;a.push(txt(902,y-5,forest(r.a)+" → "+forest(r.b),{anchor:"end",size:12}),txt(902,y+10,`n = ${r.n}`,{anchor:"end",size:12,color:C.muted}),line(scB(r.aD),y,scB(r.bD),y,col,2),dot(scB(r.aD),y,col,4.5,true),dot(scB(r.bD),y,col,4.5))}
+ for(let [i,r] of pairs.entries()){let y=117+i*40,col=r.robust?C.dark:r.switch?C.neg:C.gray;a.push(txt(902,y-5,forest(r.a)+" → "+forest(r.b),{anchor:"end",size:12}),txt(902,y+10,`n = ${r.n}`,{anchor:"end",size:12,color:C.muted}),line(scB(r.aD),y-7,scB(r.bD),y+7,col,2),dot(scB(r.aD),y-7,col,4.5,true),dot(scB(r.bD),y+7,col,4.5))}
  a.push(txt(682,682,"Open: first site; filled: second site. Dark lines: reversal in all 3 transforms.",{size:13,color:C.muted}));
  header(a,24,575,"c","Stricter shared-roster comparisons (≥10 captures/species)");
  const scC=scale(-.30,.12,320,594);
  haxis(a,320,594,620,741,[-.3,-.2,-.1,0,.1],scC,v=>fmt(100*v,0),"Skeletal − peak-frequency excess (pp)");
- for(let [i,r] of data.fig2.strictPairs.entries()){let y=648+i*60;a.push(txt(305,y-4,forest(r.a)+" → "+forest(r.b),{anchor:"end",size:14}),txt(305,y+13,`n = ${r.n}`,{anchor:"end",size:13,color:C.muted}),line(scC(r.aD),y,scC(r.bD),y,C.dark,2),dot(scC(r.aD),y,C.dark,5,true),dot(scC(r.bD),y,C.dark,5))}
+ for(let [i,r] of data.fig2.strictPairs.entries()){let y=648+i*60;a.push(txt(305,y-4,forest(r.a)+" → "+forest(r.b),{anchor:"end",size:14}),txt(305,y+13,`n = ${r.n}`,{anchor:"end",size:13,color:C.muted}),line(scC(r.aD),y-7,scC(r.bD),y+7,C.dark,2),dot(scC(r.aD),y-7,C.dark,5,true),dot(scC(r.bD),y+7,C.dark,5))}
  a.push(txt(682,733,"Signs describe observed capture partition,",{size:14,color:C.muted}),txt(682,754,"not causal dominance or independent pair tests.",{size:14,color:C.muted}),txt(24,855,"Source: VNV6 / VNV6a. Equal species weights; Pinkaití conditions averaged in a, separate in b.",{size:13,color:C.muted}));
  const fig2=end(a);
 
@@ -93,7 +93,7 @@ function figures(data){
  for(let [idx,scX,title] of [[0,scG,"Skeletal"],[1,scH,"Peak frequency"]]){
   a.push(txt((scX(-.12)+scX(.20))/2,528,title,{anchor:"middle",bold:true,size:16}));
   haxis(a,scX(-.12),scX(.20),548,750,[-.10,-.05,0,.05,.10,.15,.20],scX,v=>fmt(v,2),"CRPS gain (baseline − U)");
-  for(let [i,x] of fd[idx].forests.entries()){let y=568+i*38;const xx=scX(x.Z-x.U),yy=scX(x.S-x.U);a.push(txt(scX(-.12)-12,y+5,forest(x.forest),{anchor:"end",size:13}),line(xx,y,yy,y,C.gray,1.4),dot(xx,y,C.dark,5,true),dot(yy,y,C.dark,5))}
+  for(let [i,x] of fd[idx].forests.entries()){let y=568+i*38;const xx=scX(x.Z-x.U),yy=scX(x.S-x.U);a.push(txt(scX(-.12)-12,y+5,forest(x.forest),{anchor:"end",size:13}),line(xx,y-7,yy,y+7,C.gray,1.4),dot(xx,y-7,C.dark,5,true),dot(yy,y+7,C.dark,5))}
  }
  legend(a,324,830,[["U vs fixed Z",C.dark,true],["U vs shared S",C.dark,false]]);
  a.push(txt(24,857,"Source: VNV5 / LIT1. U and S have identical one-species marginal predictions; only their dependence scenario differs.",{size:13,color:C.muted}));
