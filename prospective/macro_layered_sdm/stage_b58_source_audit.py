@@ -118,7 +118,7 @@ for g in order:
        "mapped_taxa":int(M[:,u[mask]].any(1).sum()),"zero_richness_parents":int((s[mask]==0).sum()),
        "pre_modis_region_admitted":bool(len(d)>=100 and len(set(zip(d.row//5,d.col//5)))>=10 and len(set(zip(d.row//10,d.col//10)))>=8)}
 report={"stage":"B58 source and support audit only","effect_scoring":False,"range_taxa_total":len(B),
-    "positive_mapped_taxa":len(names),"native_profiles":len(P),"parent_grid_shape":list(rs),"range_transform":tr.tolist(),
+    "positive_mapped_taxa":len(names),"native_profiles":len(P),"parent_grid_shape":[int(k) for k in rs],"range_transform":tr.tolist(),
     "native_transform":te.tolist(),"region_census_pre_modis":census,
     "duplicate_region_parents":len(dup),"discarded_native_centres_by_region_assignment":int((~keep).sum()),
     "entropy_direct_max_error":direct_error,"pre_modis_parents":int(D.pre_modis_support.sum()),
