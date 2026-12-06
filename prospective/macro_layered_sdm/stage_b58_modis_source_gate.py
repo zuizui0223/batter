@@ -31,8 +31,11 @@ def catalog():
             items={}
             for a in entries:
                 title=a.get("title","").split("/")[-1]
-                # Use producer granule ID if catalog title contains a provider prefix.
-                if not rx.fullmatch(title): title=a.get("producer_granule_id","").split("/")[-1]
+                # CMR titles sometimes omit the .hdf suffix; normalize only this extension.
+                if not title.endswith(".hdf"): title += ".hdf"
+                if not rx.fullmatch(title):
+                    title=a.get("producer_granule_id","").split("/")[-1]
+                    if not title.endswith(".hdf"): title += ".hdf"
                 hits=rx.fullmatch(title)
                 need(hits is not None,"unexpected annual granule identity: "+str(title)[:100])
                 tile=hits.group(1)
