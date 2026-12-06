@@ -1,0 +1,64 @@
+{
+  "status": "STANDALONE_ADJUSTED_ASSOCIATION_PACKAGED_FROM_ARCHIVED_RESULTS",
+  "source_commit": "f97d8e070eb8cf01b38bd92fba2f77bc80f0d124",
+  "new_outcome_model_fits": 0,
+  "univariate_frequency_only_model": false,
+  "adjustments": [
+    "body mass",
+    "wing aspect ratio",
+    "trait × foliage terms",
+    "forest-condition intercepts",
+    "phylogenetic species intercepts",
+    "phylogenetic foliage slopes",
+    "forest-species residual"
+  ],
+  "n_forests": 11,
+  "n_species": 39,
+  "n_rows": 136,
+  "n_captures": 6319,
+  "term": "log_PF_x_U",
+  "estimate": -0.3828855822039323,
+  "se": 0.1669275377648283,
+  "conditional_ci95": [
+    -0.7100575442509455,
+    -0.055713620156919
+  ],
+  "conditional_normal_wald_p": 0.0218063977126927,
+  "permutation": {
+    "term": "log_PF_x_U",
+    "statistic": "abs_wald_z",
+    "observed": -2.2937232965321215,
+    "exceedances_converged": 97,
+    "permutations": 4999,
+    "failed": 0,
+    "permutation_p": 0.0195999999999999,
+    "failure_bound_lower": 0.0195999999999999,
+    "failure_bound_upper": 0.0195999999999999,
+    "monte_carlo_se": 0.0019605960285988
+  },
+  "interaction_ratio_of_odds_ratios": {
+    "estimate": 0.6818909152783812,
+    "conditional_ci95": [
+      0.49161590697787566,
+      0.9458099580169076
+    ],
+    "frequency_ratio_for_1_sd_logPF": 1.4250410649544518,
+    "raw_U_change_for_1_sd": 0.15347038230796867,
+    "interpretation": "For a 1-SD difference in log frequency, the species contrast in upper/lower capture odds changes by this factor per 1-SD increase in relative foliage allocation, conditional on the fitted model."
+  },
+  "sensitivity": {
+    "n": 21,
+    "negative": 21,
+    "conditional_intervals_cross_zero": 4,
+    "independent_external_replications": 0
+  },
+  "claim_limits": [
+    "Capture odds association, not absolute upper-layer abundance or use",
+    "Net detection and habitat use are not separated",
+    "11 independent forest environments",
+    "Conditional Wald approximation",
+    "Whole-trait permutation does not preserve phylogenetic trait signal",
+    "Original historical coefficients remain unverified"
+  ],
+  "acoustic_outcome_validation_completed": false
+}

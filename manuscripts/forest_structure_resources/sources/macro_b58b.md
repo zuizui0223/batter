@@ -1,0 +1,19 @@
+# B58B result decision — primary hypotheses not supported
+
+2026-12-06 JST. Exact empirical run 47605000866 completed successfully; result artifact 15968746556 SHA256 61ce44401aa62d79d5ebce4a90392c76f01ada0a07b5fb9396f730f15dd5ae65. Frozen support artifact 15969315051 SHA256 6981b04e908f48593262c2e379a01ba07afde86df25c3368a9a523ee04b708ea. Independently recovered stored-result readout run 47605148017, artifact 15968637692 SHA256 14e1707ef9effb6f2cde4d49f92fca343838d0b8b63ce97522301e03316f64b0. No refit for this decision.
+
+## Primary outcomes
+- H1: six regions, 3774 native range-grain parent cells, 148 region-specific 10x10 blocks. Equal-region standardized partial slope on within-column foliage entropy +0.1525309213, 1999 valid spatial bootstrap draws, interval [-0.3463465733, +0.4948501500]. 3/6 positive regions; original H1 direction and CI gates false. Mean held spatial-block M1-minus-M2 loss gain -0.0034606051 (only South America positive); mean leave-region-out gain -0.0026431032 (0/6 positive). No support for universal incremental richness association or transfer.
+- H2: five admitted regions, 3341 cells (Australasia 87 known-coverage-qualified cells, below 100 gate). Conditional distinct-species strategy breadth slope +0.1121652186, interval [-0.3213369378,+0.5172103523], 2/5 positive regions. Family restricted upper rank .381. Genus null degenerate in South America (zero exchangeable taxa). Raw-scale equal-region slope -0.0643967425, illustrating that standardization and regional weighting are not raw common-effect estimates. No support for conditional strategy breadth.
+- H1/H2 jointly fail all designated primary criteria except available H1 sensitivity mean signs and H2 block10 positive mean. "PASS" in fit records means model computed, not hypothesis supported.
+
+## Regional standardized slopes (H1, H2)
+Europe (+.892142,-.162406), North America (-.172941,-.219374), East Asia (-.210379,-.320076), South America (+.296202,+.336884), Africa (+.127819,+.925799), Australasia (-.017658, unavailable H2). Every regional interval includes zero.
+H1 within-10-block demeaned slopes Europe -.354371, North America -.153357, East Asia +.344607, South America +.618884, Africa +.533738, Australasia -.438214. Descriptive and scale-specific; not universal.
+H1 design condition numbers 108.8–396.6; H2 263.6–1036.2; rank checks passed but correlated predictors and regional coverage make unstable coefficients plausible. Do not drop controls after outcomes to improve signs.
+H1 re-estimated on H2-admitted common support has +.2475157074 and positive slope in all five regions, WITHOUT bootstrap in this diagnostic. This cannot rescue H1; examine support selection in B58C.
+Category counts A +.310671 (Holm .498); Ar +.432519 (Holm .028), G -.235217 (Holm .703), S -.182541 (Holm .703). Ar and G support-stop because one region has constant category count; cannot claim original gated category support. Category source codes are not measured height.
+H1 sensitivity means block10 +.343493, native20 +.162551, strict QC +.387457. H2 native20 -.198603, exact IUCN -.076458, other available sensitivity means vary. Do not selectively promote.
+Outstanding native5, full-containment, separate wing and guild domains, independent map sensitivity, and H3 height calibration remain pending. Already failed primary gates cannot be rescued by these pending sensitivities. GEDI proxy is entropy of 12-km mean PAVD profiles, not within-stand usable airspace. Mapped range overlap, not realized local coexistence. Results are associations and not evidence of causal competition, niche partitioning, or absence of all effects.
+
+B58C is an explicitly post-outcome exploratory decomposition of the original full-roster response and nested support selection, separate from H1/H2 primary decision. No change to main.
