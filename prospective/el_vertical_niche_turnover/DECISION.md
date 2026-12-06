@@ -1,0 +1,24 @@
+# Double-held-out turnover versus vertical separation — decision (2026-12-06 JST)
+
+**Turnover-only prediction was not supported. Do not promote "Habitat complexity sorts rather than creates vertical niches" to the title.** This is a new exploratory calculation on the user's archived batter_vertical_db_v1.zip, not a refit of previous successful capture/acoustic regressions or independent field replication.
+
+## Primary calculation
+Archive layer_counts.csv SHA256 50848dae8148cfa07cc936199bfaaaa2557fb349c565d3993f72179007d90c69 and species.csv SHA256 0243404adaa60e41285bc68bf6fe773aec9918c6e1c68db21b3916a0a0fd7fea. Retain positive effort and total>=5, exact/spelling/genus_change taxonomy labels without merging. Separate methods and geographic regions. For each target forest pair, withhold both forests including all conditions. Estimate reference m_s = mean of effort-adjusted upper share q across remaining same-region forests, each forest equally weighted. q=(H+.5)/(H+.5+E*(L+.5)); E=upper/lower effort ratio. Require >=3 reference-supported species per target panel, average eligible panel values per forest. Q(x)=mean distinct-pair squared difference=2 sample variance. With d=q-m, Q(q)=Q(m)+Q(d)+4 sample covariance(m,d). Apply to forest differences; context includes deviation and covariance terms. Reference-specific arithmetic, not causal variance attribution.
+
+| Method-region | Forests | Pairs | Reference-supported taxa | MSE gain vs zero change | RMS turnover | RMS residual |
+|---|---:|---:|---:|---:|---:|---:|
+| Capture-Neotropics | 15 | 105 | 43 | -0.034048 | 0.052990 | 0.113605 |
+| Acoustic-Neotropics | 3 | 3 | 7 | +0.136499 | 0.024003 | 0.201325 |
+| Acoustic-Europe | 5 | 8 | 12 | -0.732919 | 0.039833 | 0.152729 |
+
+Acoustic equal-region pooled loss gain -0.057259. SE Asia and North America not estimable under third-forest reference rule. Capture sensitivities -0.204354 to +0.128479. Post-primary log-odds diagnostic removes common log-odds shifts from species contrasts: capture gain -0.118812, all five specifications negative; acoustic Neotropics +0.121230 and Europe +0.073117. Rank concordance on matched species, equal forest-pair average excluding ties: capture Neotropics 0.648782692 (73 forest pairs), acoustic Neotropics 0.717460317 (3), acoustic Europe 0.744761905 (5); descriptive not new phylogenetic null test.
+
+## Vegetation
+12km mean PAVD 16-bin entropy from source commit 2dd5a11e03237d704bb1c1cc8e951b5351794640, gedi_profile_results.json blob 1bda21c6e4a290b540fdab8711d28cc367df2955 and acoustic_site_profiles.csv blob 6dfbdaa0e10a12a34e9db2a56b3d5060ee6ae669. Input summary rounded to 12 decimal places.
+Capture 11 forests/55 forest pairs: observed entropy slope 0.345722, composition -0.051719, residual dispersion +0.268191, covariance +0.129250, context +0.397441, two-sided forest-label permutation p=0.2418 (4999 draws). On identical shared-taxon rosters, 47 pairs slope +0.460240, p=0.0884; all 11 target forest omissions positive. Log-odds matched slope +9.035770, p=.3444, all target omissions positive. Regional acoustic support too sparse for generalization. These are unadjusted descriptive spatial associations, not a causal claim; forest-pair comparisons are dependent.
+
+## Verification and reproducibility
+Local full bundle delivered as bat_vertical_niche_decomposition.zip SHA256 86578537d39d4997a70820064c4e6590979bc8945fd98ffabb1b4b37844cbc1b. Contains exact input tables, locally fixed PROTOCOL.md (SHA256 03bc8e620949d1c423346ad1d1447d321bbbc35fc5745d43c2fa250be322bef5), post-primary scale protocol, code run.py / scale_diagnostic.py / verify.py, full result tables, source manifest, logs, and Japanese decision. 116 pair decompositions independently replayed via distinct pair sums (464 component checks, maximum delta error 2.78e-16), 2809 donor-row checks (max error 1.11e-16). Archive CRC verified. This repository file records the verified numerical summary and local bundle receipt only; complete bundle bytes not uploaded here, no GitHub Actions execution performed.
+
+## Manuscript decision
+Replace the proposed sorting-versus-creation headline with the question of whether **vertical niche ordering and separation can be decoupled**. Recurrent relative ordering and poorly predictable interforest separation need different explanations. Context residual is not evidence of behavioral plasticity: it includes error of species reference estimates, sampling, detection and differences in sampling-height definitions. A conditional observation-noise null with fixed species effects, forest shifts and actual record totals/effort is needed before claiming that biological local reallocation dominates. Preserve B58 failed richness/strategy gates and all acoustic null results. No causal explanation or Ecology Letters readiness claim. No change to main.
