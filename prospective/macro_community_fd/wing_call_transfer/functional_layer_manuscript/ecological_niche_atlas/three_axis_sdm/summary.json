@@ -1,0 +1,394 @@
+{
+  "provenance": [
+    {
+      "path": "ecological_niche_atlas/neotropical_diversity/analyze.cjs",
+      "blob": "857794d6960d265d507a2cdd1c5eb41f32f61280"
+    },
+    {
+      "path": "all_pair_layer_transfer/bat_layer_sdm.nc",
+      "blob": "c12bda019154a175907be581927563987136111b"
+    },
+    {
+      "path": "all_pair_layer_transfer/pair_rank/vegetation/map_environment.csv.gz",
+      "blob": "97d0133b82bccb891dcffe4468f83765b949e7d3"
+    },
+    {
+      "path": "ecological_niche_atlas/functional_context/summary.json",
+      "blob": "e67a412de771dbaab06b89f8247bc9e3eb3bcd53"
+    },
+    {
+      "path": "ecological_niche_atlas/functional_context/matched_interaction_rows.csv",
+      "blob": "c2d9bfa67fca3ce8b3f50b7f8a3e7263c64970bb"
+    },
+    {
+      "path": "all_pair_layer_transfer/pair_rank/vegetation/reported_traits.csv",
+      "blob": "8a3a615e08a42f15df6baf319bd5393d13d801fa"
+    },
+    {
+      "path": "global_strategy_layers/observed_species_strategy.csv",
+      "blob": "cd6ff6b0c3bddb43e74635995e8fe47d1da34c0c"
+    },
+    {
+      "path": "all_pair_layer_transfer/pair_rank/vegetation/sites.csv",
+      "blob": "d902450a2400135b86a0cfcc205a988a2d09b7b5"
+    },
+    {
+      "path": "all_pair_layer_transfer/sdm_forest_inputs.csv",
+      "blob": "b896c98dd12d178db2e20c13fd8c50f629b41c43"
+    },
+    {
+      "path": "height_sdm/coastline.json",
+      "blob": "29ae5aa18c85cc827e28b72418ce0c1459bb8c37"
+    }
+  ],
+  "sourceFit": {
+    "environment": "canopy+profile",
+    "model": "ARreported+PFreported+plant",
+    "beta": {
+      "ARreported_canopy": -0.3446266430255001,
+      "PFreported_canopy": 0.18571413261444125,
+      "plant_canopy": 0.7756284785401583,
+      "ARreported_profile": -0.1449892873712647,
+      "PFreported_profile": -0.7130489089102229,
+      "plant_profile": -0.44307450633378
+    },
+    "base_SD": 0.9236802248867231,
+    "residual_SD": 0.7510169938472476,
+    "rows": 109,
+    "species": 25,
+    "forests": 11
+  },
+  "refEnvironment": {
+    "canopy": {
+      "mean": 26.433128943846157,
+      "sd": 5.220437603645045
+    },
+    "profile": {
+      "mean": -0.12464087054653636,
+      "sd": 0.15347038230796867
+    }
+  },
+  "inputError": 4.440892098500626e-16,
+  "interceptReplay": {
+    "iterations": 23,
+    "residualSD": 0.7510169938472476,
+    "convergence": 5.761641164170328e-13,
+    "forestMean": -3.7848512203130334e-17
+  },
+  "hull": [
+    [
+      19.026067734,
+      -0.37267493152
+    ],
+    [
+      32.79920578,
+      -0.281757978196
+    ],
+    [
+      32.174770355,
+      0.0257069662589
+    ],
+    [
+      29.547042847,
+      0.0877672934438
+    ],
+    [
+      27.223884583,
+      0.0304180794951
+    ],
+    [
+      23.402952194,
+      -0.0892293290469
+    ]
+  ],
+  "sourceFineCells": 18639,
+  "insideHull": 18639,
+  "fineCells": 18639,
+  "cells5": 18595,
+  "parents": 491,
+  "species": 25,
+  "incidences": 412987,
+  "maxMassError": 1.1102230246251565e-16,
+  "pairs": 276,
+  "pairSummary": [
+    {
+      "group": "plant_within",
+      "pairs": 91,
+      "wing": 0.08688232250726308,
+      "sensory": 0.30200659474149105,
+      "resource": 0.12841871661146922,
+      "net": 0.3431308069237896,
+      "cancellation": 0.3282691388195281,
+      "opposition": 0.3928132929290842,
+      "geographic_reversals": 33,
+      "repeated_pairs": 46
+    },
+    {
+      "group": "between_diet",
+      "pairs": 140,
+      "wing": 0.18706730041007788,
+      "sensory": 0.40695931969685456,
+      "resource": 0.6938385944097547,
+      "net": 0.9435044712935394,
+      "cancellation": 0.2508576394255101,
+      "opposition": 0.45982693430572286,
+      "geographic_reversals": 93,
+      "repeated_pairs": 39
+    },
+    {
+      "group": "low_plant_within",
+      "pairs": 45,
+      "wing": 0.2326645250231194,
+      "sensory": 0.29282560948942393,
+      "resource": 0.06352690534433357,
+      "net": 0.36023277491961847,
+      "cancellation": 0.36854819791973703,
+      "opposition": 0.30462512972875055,
+      "geographic_reversals": 10,
+      "repeated_pairs": 7
+    }
+  ],
+  "geographicReversalPairs": 136,
+  "observedRepeatedPairs": 92,
+  "observedRepeatedReversals": 47,
+  "matchedReversalPairs": 27,
+  "examples": [
+    {
+      "a": "phyllostomus_hastatus",
+      "b": "uroderma_bilobatum",
+      "group": "between_diet",
+      "min": -2.5389539328593242,
+      "max": 3.8688746250608044,
+      "observed_forests": 3,
+      "wing": 0.31736212015416954,
+      "sensory": 0.690378602351948,
+      "resource": 0.6907954995777936,
+      "cancellation": 0.33691603183211616,
+      "observations": [
+        {
+          "forest": "Amana",
+          "obs": -0.47957308026188583,
+          "pred": 0.868065206099411
+        },
+        {
+          "forest": "Madre_Selva",
+          "obs": -1.9352717508502577,
+          "pred": -2.5389539328593247
+        },
+        {
+          "forest": "Paracou",
+          "obs": 3.340350088745919,
+          "pred": 3.762540016358
+        }
+      ]
+    },
+    {
+      "a": "carollia_perspicillata",
+      "b": "phyllostomus_hastatus",
+      "group": "between_diet",
+      "min": -5.070710093128367,
+      "max": 0.6383448785766537,
+      "observed_forests": 4,
+      "wing": 0.3720399161613383,
+      "sensory": 0.29219507875298073,
+      "resource": 0.7771471551230301,
+      "cancellation": 0.25315028239846005,
+      "observations": [
+        {
+          "forest": "Amana",
+          "obs": -1.589510766201652,
+          "pred": -2.171693895680862
+        },
+        {
+          "forest": "BDFFP",
+          "obs": -4.77304360703466,
+          "pred": -3.8526546355492575
+        },
+        {
+          "forest": "Madre_Selva",
+          "obs": 1.0697085424857609,
+          "pred": 0.6383448785766532
+        },
+        {
+          "forest": "Paracou",
+          "obs": -2.974070906534375,
+          "pred": -4.396204092448997
+        }
+      ]
+    },
+    {
+      "a": "artibeus_obscurus",
+      "b": "phyllostomus_hastatus",
+      "group": "between_diet",
+      "min": -3.56239887482262,
+      "max": 1.7748358328354303,
+      "observed_forests": 4,
+      "wing": 0.2766726819065258,
+      "sensory": 0.3709346929571857,
+      "resource": 0.6974084430654405,
+      "cancellation": 0.2802459420180957,
+      "observations": [
+        {
+          "forest": "Amana",
+          "obs": -1.4749578118373339,
+          "pred": -0.9467252682938723
+        },
+        {
+          "forest": "BDFFP",
+          "obs": -3.3770998300830946,
+          "pred": -2.785811927528978
+        },
+        {
+          "forest": "Madre_Selva",
+          "obs": 0.836659462182148,
+          "pred": 1.7748358328354303
+        },
+        {
+          "forest": "Paracou",
+          "obs": -2.0607555116133924,
+          "pred": -3.1720486581982965
+        }
+      ]
+    },
+    {
+      "a": "carollia_perspicillata",
+      "b": "myotis_nigricans",
+      "group": "between_diet",
+      "min": -1.6770520630654056,
+      "max": 3.5642782245007116,
+      "observed_forests": 4,
+      "wing": 0.1077566835387868,
+      "sensory": 0.13745931992507024,
+      "resource": 0.8627355443134174,
+      "cancellation": 0.13192304944247846,
+      "observations": [
+        {
+          "forest": "Mocoa",
+          "obs": 3.289893312103481,
+          "pred": 0.9391378086992646
+        },
+        {
+          "forest": "Paracou",
+          "obs": -1.6603198780939123,
+          "pred": -1.1470112391796543
+        },
+        {
+          "forest": "Pinkaiti",
+          "obs": -0.4710889193087428,
+          "pred": 0.8208155398818873
+        },
+        {
+          "forest": "RioDoce",
+          "obs": -1.6685222264794728,
+          "pred": -1.0999275954445948
+        }
+      ]
+    },
+    {
+      "a": "artibeus_lituratus",
+      "b": "phyllostomus_hastatus",
+      "group": "between_diet",
+      "min": -2.7365412689142854,
+      "max": 2.41547580600461,
+      "observed_forests": 4,
+      "wing": 0.3720399161613383,
+      "sensory": 0.26186899529915003,
+      "resource": 0.6907974712204722,
+      "cancellation": 0.2565916717382897,
+      "observations": [
+        {
+          "forest": "Amana",
+          "obs": 0.25131442828090544,
+          "pred": -0.10195991886088374
+        },
+        {
+          "forest": "BDFFP",
+          "obs": -2.097141118779237,
+          "pred": -1.5651121597878683
+        },
+        {
+          "forest": "Madre_Selva",
+          "obs": 1.2367626271489272,
+          "pred": 2.4154758060046095
+        },
+        {
+          "forest": "Paracou",
+          "obs": -0.7348247200836824,
+          "pred": -2.080476821578906
+        }
+      ]
+    },
+    {
+      "a": "carollia_perspicillata",
+      "b": "desmodus_rotundus",
+      "group": "between_diet",
+      "min": -1.179195593494736,
+      "max": 3.8381626253227425,
+      "observed_forests": 3,
+      "wing": 0.15917266285781992,
+      "sensory": 0.03909883975701411,
+      "resource": 0.8627355443134174,
+      "cancellation": 0.0792319551887547,
+      "observations": [
+        {
+          "forest": "Amana",
+          "obs": 1.4862642150258751,
+          "pred": 1.4148153551428897
+        },
+        {
+          "forest": "Paracou",
+          "obs": -0.9970256606836481,
+          "pred": -0.4703116622688709
+        },
+        {
+          "forest": "RioDoce",
+          "obs": -0.5239468453020601,
+          "pred": -1.0065613016028965
+        }
+      ]
+    }
+  ],
+  "cellMeans": {
+    "TV": 0.4938400132115031,
+    "TVref": 0.4899758252680478,
+    "deltaTV": 0.0038641879434807604,
+    "wing": 0.16759056305161424,
+    "sensory": 0.3591618827998594,
+    "resource": 0.41669210558740033,
+    "net": 0.6692888993768792,
+    "cancellation": 0.3080647883426391,
+    "reverse": 0.1018592368349206,
+    "resource_sensory_opposition": 0.40274696797700515,
+    "plant_diff": 0.07956765626302122
+  },
+  "canopyGroups": [
+    {
+      "group": "short",
+      "n": 5488,
+      "TV": 0.5073323015306972,
+      "deltaTV": 0.011882625505888124,
+      "plant_diff": -0.02267074923856218,
+      "wing": 0.16053126982405966,
+      "sensory": 0.37103545316618564,
+      "resource": 0.2583514044265804,
+      "net": 0.49029520770088975,
+      "cancellation": 0.3536562357971891,
+      "reverse": 0.07618500206464869,
+      "resource_sensory_opposition": 0.4045591837840602
+    },
+    {
+      "group": "tall",
+      "n": 13107,
+      "TV": 0.4881906900791506,
+      "deltaTV": 0.0005068075099344471,
+      "plant_diff": 0.12237564965530705,
+      "wing": 0.17054634250021564,
+      "sensory": 0.3541903291132475,
+      "resource": 0.48299055435298993,
+      "net": 0.7442349114252335,
+      "cancellation": 0.2889753045835358,
+      "reverse": 0.11260923305215265,
+      "resource_sensory_opposition": 0.40198817951671206
+    }
+  ]
+}
