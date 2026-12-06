@@ -1,0 +1,52 @@
+name: U9A dated acoustic source recovery
+on:
+  push:
+    branches: [analysis/integrated-3d-sdm-observation-ledger-20261205]
+    paths: ['.github/workflows/u9a-dated-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Recover public 2024 Yoh archive and inspect date schema
+        run: |
+          python - <<'PY'
+          import urllib.request,json,pathlib,hashlib,zipfile,io,csv
+          out=pathlib.Path("u9a_source");out.mkdir(exist_ok=True)
+          receipt={}
+          def get(key,url,cap):
+              rec={"url":url}
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Academic source verification","Accept":"*/*"}),timeout=40) as r:
+                      b=r.read(cap+1);rec["status"]=r.status
+                      if len(b)>cap:raise ValueError("size cap")
+                      rec.update(size=len(b),sha256=hashlib.sha256(b).hexdigest())
+                      (out/(key+".bin")).write_bytes(b);receipt[key]=rec;return b
+              except Exception as e:
+                  rec["error"]=str(e);receipt[key]=rec;return b""
+          base="https://datadryad.org/api/v2/versions/286547"
+          get("files",base+"/files",2000000)
+          b=get("archive",base+"/download",40000000)
+          if b and zipfile.is_zipfile(io.BytesIO(b)):
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  receipt["members"]=[]
+                  for f in z.namelist():
+                      d=z.read(f);r={"name":f,"bytes":len(d),"sha256":hashlib.sha256(d).hexdigest()}
+                      if f.lower().endswith(".csv"):
+                          r["head"]=d.decode("utf-8-sig",errors="replace").splitlines()[:4]
+                      if f.lower().endswith((".md",".txt")):
+                          r["text"]=d.decode("utf-8-sig",errors="replace")[:16000]
+                      receipt["members"].append(r)
+                  receipt["crc"]=z.testzip()
+          (out/"receipt.json").write_text(json.dumps(receipt,indent=2))
+          print(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: u9a-dated-source
+          path: u9a_source/
+          retention-days: 30
