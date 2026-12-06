@@ -142,8 +142,8 @@ def main():
         x,y=proj.transform(q.lon.to_numpy(),q.lat.to_numpy());need(np.isfinite(x).all() and np.isfinite(y).all(),"coords")
         fx,fy=(~nT)*(x,y);gx,gy=(~pT)*(x,y)
         nc=np.floor(fx).astype(int);nr=np.floor(fy).astype(int);prr=np.floor(gy).astype(int);pcc=np.floor(gx).astype(int)
-        native=np.array([ni.get((r,c),-1) for r,c in zip(nr,nc)])
-        par=np.array([pi.get((r,c),-1) for r,c in zip(prr,pcc)])
+        native=np.array([ni.get((r,c),-1) for r,c in zip(nr,nc)],dtype=int)
+        par=np.array([pi.get((r,c),-1) for r,c in zip(prr,pcc)],dtype=int)
         nm=np.minimum.reduce([fx%1,1-fx%1,fy%1,1-fy%1])*12000
         pmargin=np.minimum(np.minimum(gx%1,1-gx%1)*abs(pT.a),np.minimum(gy%1,1-gy%1)*abs(pT.e))
         ok=(native>=0)&(par>=0)&(nm>=1000)&(pmargin>=1000)
