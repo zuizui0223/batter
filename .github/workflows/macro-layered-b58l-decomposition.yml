@@ -1,0 +1,31 @@
+name: B58L stored stature decomposition
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58l-decomposition.yml', 'prospective/macro_layered_sdm/stage_b58l_stored_decomposition.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - name: Recover exact B58K result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered b58l
+          gh api repos/zuizui0223/batter/actions/artifacts/15972841463/zip > recovered/b58k.zip
+      - run: python prospective/macro_layered_sdm/stage_b58l_stored_decomposition.py recovered b58l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b58l-stature-decomposition
+          path: b58l/
+          if-no-files-found: error
+          retention-days: 30
