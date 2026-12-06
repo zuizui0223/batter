@@ -1,0 +1,75 @@
+name: MD-SDM4N independent habitat sources
+on:
+  push:
+    branches: [analysis/md-sdm4-observation-operator-20261205]
+    paths: [.github/workflows/md-sdm4n-habitat-source.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: |
+          mkdir -p md4n
+          python - <<'PY'
+          import requests,hashlib,json,concurrent.futures,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from urllib.parse import quote,urljoin
+          root=Path("md4n")
+          def get(u,limit=30_000_000):
+              with requests.get(u,stream=True,timeout=(8,20),headers={"Accept":"application/json, application/xml, */*"}) as q:
+                  q.raise_for_status();b=bytearray()
+                  for c in q.iter_content(65536):
+                      b.extend(c)
+                      if len(b)>limit:raise ValueError("size cap")
+                  return bytes(b)
+          def dryad(doi):
+              r={"doi":doi,"files":[],"errors":[]};api="https://datadryad.org/api/v2/"
+              try:
+                  d=json.loads(get(api+"datasets/"+quote("doi:"+doi,safe=""),2_000_000))
+                  link=d["_links"]["stash:version"]["href"];v=json.loads(get(urljoin(api,link),2_000_000))
+                  r["version"]=v.get("versionNumber");r["version_id"]=v.get("id")
+                  f=json.loads(get(urljoin(api,v["_links"]["stash:files"]["href"]),4_000_000))
+                  r["inventory"]=f["_embedded"]["stash:files"]
+                  for x in r["inventory"]:
+                      name=x["path"]
+                      if Path(name).suffix.lower() not in [".csv",".tsv",".xlsx",".xls",".txt",".zip",".rdata",".rds"]:continue
+                      try:
+                          n=x["size"];assert n<=30000000
+                          u=urljoin(api,x["_links"]["stash:download"]["href"])
+                          b=get(u);assert len(b)==n
+                          alg=x.get("digestType","").lower().replace("-","")
+                          if alg in ["md5","sha256","sha1"] and x.get("digest"):assert hashlib.new(alg,b).hexdigest()==x["digest"]
+                          p=root/doi.split("/")[-1];p.mkdir(exist_ok=True);(p/Path(name).name).write_bytes(b)
+                          r["files"].append({"name":name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()})
+                      except Exception as e:r["errors"].append({"name":name,"error":str(e)[:240]})
+              except Exception as e:r["errors"].append({"error":str(e)[:240]})
+              return r
+          def xml(pmc):
+              r={"pmc":pmc}
+              try:
+                  b=get("https://www.ebi.ac.uk/europepmc/webservices/rest/"+pmc+"/fullTextXML",8_000_000)
+                  t=ET.fromstring(b);assert t.tag=="article"
+                  table=t.findall(".//table-wrap");r["tables"]=[{"id":v.attrib.get("id"),"label":''.join(v.find("label").itertext()) if v.find("label") is not None else None,"rows":len(v.findall(".//tr"))} for v in table]
+                  (root/(pmc+".xml")).write_bytes(b)
+                  r["sha256"]=hashlib.sha256(b).hexdigest();r["bytes"]=len(b)
+              except Exception as e:r["error"]=str(e)[:240]
+              return r
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as e:
+              futures=[e.submit(dryad,x) for x in ["10.5061/dryad.3td78sk","10.5061/dryad.dz08kprz9","10.7291/D1H670"]]+[e.submit(xml,x) for x in ["PMC4338972","PMC7970956"]]
+              rs=[f.result() for f in futures]
+          (root/"receipt.json").write_text(json.dumps(rs,indent=2,ensure_ascii=False)+"\n")
+          print(json.dumps(rs,ensure_ascii=False)[:25000])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: md4n-independent-habitat-sources
+          path: md4n/
+          retention-days: 90
