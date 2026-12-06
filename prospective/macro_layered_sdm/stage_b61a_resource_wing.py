@@ -110,7 +110,7 @@ if MODE=="prepare":
     info={"stage":"B61A_PREPARE","effect_scoring":False,"all_pairs":{k:counts(v) for k,v in d.groupby("lineage")},"support":summary,"pair_sha":sha((OUT/"pair_area.csv").read_bytes()),"traits_sha":sha((OUT/"trait_vectors.csv").read_bytes())}
     (OUT/"result.json").write_text(dump(info));print("B61A_SUPPORT",dump(info),flush=True)
 elif MODE=="score":
-    Z=zread("prepared.zip")
+    Z=zread("prepared.zip","3bd00a20822c6f92109c5d8db8204824e6525238eec7bb3e173476010b203635")
     S=json.loads(member(Z,"result.json"));req(S["effect_scoring"] is False,"frozen support")
     raw=member(Z,"pair_area.csv");req(sha(raw)==S["pair_sha"],"frozen pair bytes")
     d=pd.read_csv(io.BytesIO(raw),dtype={"group":str,"area":str});raw=member(Z,"trait_vectors.csv");req(sha(raw)==S["traits_sha"],"frozen traits")
@@ -125,8 +125,8 @@ elif MODE=="score":
     def arithmetic(q):
         q=q.reset_index(drop=True);w=weights(q);both=boolv(q.both_nonempty).to_numpy();v=q[both].reset_index(drop=True)
         if v.empty:return {"status":"EMPTY"}
-        ww=weights(v);a=v.full_jaccard.to_numpy(float);b=v.regional_jaccard.to_numpy(float)
-        return {**counts(v),"weighted_both":float(w@both),"full_jaccard":float(ww@a),"regional_jaccard":float(ww@b),"delta":float(ww@(b-a)),"zero_documented_shared":float(ww@(b==0)),"lost_all_given_original_overlap":float(ww@((a>0)&(b==0))/(ww@(a>0))) if (ww@(a>0))>0 else None,"positive_group_deltas":sum(float(weights(g.reset_index(drop=True))@(g.regional_jaccard-g.full_jaccard))>0 for _,g in v.groupby("group"))}
+        ww=w[both]/w[both].sum();req(abs(ww.sum()-1)<1e-12,"conditional weights");a=v.full_jaccard.to_numpy(float);b=v.regional_jaccard.to_numpy(float)
+        return {**counts(v),"weighted_both":float(w@both),"full_jaccard":float(ww@a),"regional_jaccard":float(ww@b),"delta":float(ww@(b-a)),"zero_documented_shared":float(ww@(b==0)),"lost_all_given_original_overlap":float(ww@((a>0)&(b==0))/(ww@(a>0))) if (ww@(a>0))>0 else None,"positive_group_deltas":sum(float(ww[v.group.to_numpy()==g]@(b-a)[v.group.to_numpy()==g])>0 for g in v.group.unique())}
     desc={k:arithmetic(v) for k,v in d.groupby("lineage")}
     req(abs(desc["new_world"]["full_jaccard"]-.077943682)<1e-8 and abs(desc["new_world"]["regional_jaccard"]-.124952639)<1e-8,"B58R arithmetic replay")
     def prep(q,tag):
