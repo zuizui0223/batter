@@ -1,0 +1,2513 @@
+{
+  "stage": "FG5",
+  "review_type": "interpretation_and_fixed_decision",
+  "review_date_jst": "2026-12-06",
+  "decision": "PASS_INTERPRETATION_WITH_REPORTED_NEGATIVE_EVIDENCE",
+  "protocol_commit": "db10221d25d17c4d77eff913d82bc091525e5902",
+  "executed_code_commit_reported_by_root": "faed8ef2e92d1f13cbbf418c4937c56c184fe11c",
+  "sources_sha256": {
+    "fg5_results/result.json": "007e1ca941223be2a5c6748d14fb323732e87a02234a1244a9825e89553f5503",
+    "fg5_results/manifest.json": "a13c15829b7fe04a9b61682f80f72fc0b8efcf07be6ea1c298306f1fcbd567b3",
+    "FG5_BOUNDED_RESPONSE_PROTOCOL.md": "e1436114d71cab7366b0135b95879d70a05aed2b3cb0e6c7cbc0d5e02beeb69f",
+    "FG5_NUMERICAL_NOTE.md": "cdb8f1b28e4da4a2932c3707566322265148b628857d131de7c4e4a5a4624cf7",
+    "fg5_bounded_response.py": "22c3e3ea42838340969c3b140eb98f85b5ffb57f4b948088d5bab22f459d5faf"
+  },
+  "scope": {
+    "new_ecological_fits": 0,
+    "new_sources": 0,
+    "modified_main_or_result_files": false,
+    "independent_flags_from_reported_fold_gains": true,
+    "species_summary_from_saved_species_fold_losses": true,
+    "prediction_level_reconstruction": "not part of this interpretation review"
+  },
+  "recommended_conclusion_ja": "林内群の平均では、自種の食物植物の指標を使う予測の改善が残る。ただし広域範囲のfractional logitでは改善が3/6地域にとどまり、FG5採点前に固定した地域横断の一貫性条件を満たさない。樹冠群との優位順位も範囲・境界処理に依存するため、安定した群間差は未確立である。",
+  "fixed_within_flags_verified": [
+    {
+      "arm": "raw_ridge",
+      "frame": "core",
+      "guild": "canopy",
+      "matches_reported": true,
+      "computed": {
+        "mean_positive": true,
+        "at_least_two_thirds_positive": false,
+        "every_leave_one_fold_positive": false
+      }
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "core",
+      "guild": "understory",
+      "matches_reported": true,
+      "computed": {
+        "mean_positive": true,
+        "at_least_two_thirds_positive": true,
+        "every_leave_one_fold_positive": true
+      }
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "broad",
+      "guild": "canopy",
+      "matches_reported": true,
+      "computed": {
+        "mean_positive": true,
+        "at_least_two_thirds_positive": false,
+        "every_leave_one_fold_positive": false
+      }
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "broad",
+      "guild": "understory",
+      "matches_reported": true,
+      "computed": {
+        "mean_positive": true,
+        "at_least_two_thirds_positive": true,
+        "every_leave_one_fold_positive": true
+      }
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "core",
+      "guild": "canopy",
+      "matches_reported": true,
+      "computed": {
+        "mean_positive": true,
+        "at_least_two_thirds_positive": false,
+        "every_leave_one_fold_positive": false
+      }
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "core",
+      "guild": "understory",
+      "matches_reported": true,
+      "computed": {
+        "mean_positive": true,
+        "at_least_two_thirds_positive": true,
+        "every_leave_one_fold_positive": true
+      }
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "broad",
+      "guild": "canopy",
+      "matches_reported": true,
+      "computed": {
+        "mean_positive": false,
+        "at_least_two_thirds_positive": false,
+        "every_leave_one_fold_positive": false
+      }
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "broad",
+      "guild": "understory",
+      "matches_reported": true,
+      "computed": {
+        "mean_positive": true,
+        "at_least_two_thirds_positive": true,
+        "every_leave_one_fold_positive": true
+      }
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "core",
+      "guild": "canopy",
+      "matches_reported": true,
+      "computed": {
+        "mean_positive": false,
+        "at_least_two_thirds_positive": false,
+        "every_leave_one_fold_positive": false
+      }
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "core",
+      "guild": "understory",
+      "matches_reported": true,
+      "computed": {
+        "mean_positive": true,
+        "at_least_two_thirds_positive": true,
+        "every_leave_one_fold_positive": true
+      }
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "broad",
+      "guild": "canopy",
+      "matches_reported": true,
+      "computed": {
+        "mean_positive": true,
+        "at_least_two_thirds_positive": true,
+        "every_leave_one_fold_positive": true
+      }
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "broad",
+      "guild": "understory",
+      "matches_reported": true,
+      "computed": {
+        "mean_positive": true,
+        "at_least_two_thirds_positive": false,
+        "every_leave_one_fold_positive": true
+      }
+    }
+  ],
+  "primary_mse": [
+    {
+      "arm": "raw_ridge",
+      "frame": "core",
+      "guild": "canopy",
+      "opposing_mse": 0.1091086499033092,
+      "own_mse": 0.10259304454845183,
+      "mean_gain": 0.006515605354857343,
+      "relative_gain": 0.05971667104882515,
+      "positive_folds": 2,
+      "fold_gains": {
+        "79": 0.04598530902116052,
+        "80": -0.001771183544604954,
+        "82": -0.011678605545435462,
+        "83": -0.003666001403627474,
+        "84": 0.0037085082467940844
+      },
+      "leave_one_fold_min": -0.0033518205617184514,
+      "leave_one_fold_max": 0.011064158079930544,
+      "within_frame_consistency": false
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "core",
+      "guild": "understory",
+      "opposing_mse": 0.18539827806906084,
+      "own_mse": 0.13306527339488217,
+      "mean_gain": 0.05233300467417869,
+      "relative_gain": 0.2822734127804825,
+      "positive_folds": 5,
+      "fold_gains": {
+        "79": 0.13305300266690784,
+        "80": 0.02635993753761509,
+        "82": 0.014790559925191248,
+        "83": 0.027819219906005388,
+        "84": 0.059642303335173855
+      },
+      "leave_one_fold_min": 0.032153005175996396,
+      "leave_one_fold_max": 0.061718615861425546,
+      "within_frame_consistency": true
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "broad",
+      "guild": "canopy",
+      "opposing_mse": 0.17993587910248102,
+      "own_mse": 0.17564246914525802,
+      "mean_gain": 0.0042934099572230445,
+      "relative_gain": 0.023860777398251785,
+      "positive_folds": 2,
+      "fold_gains": {
+        "79": 0.059562365873910283,
+        "80": -0.005147375636765896,
+        "82": -0.01597342059207095,
+        "83": -0.003342701856512382,
+        "84": -0.017005760405102044,
+        "85": 0.007667352359879254
+      },
+      "leave_one_fold_min": -0.0067603812261144034,
+      "leave_one_fold_max": 0.008553244029688063,
+      "within_frame_consistency": false
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "broad",
+      "guild": "understory",
+      "opposing_mse": 0.10448719336030989,
+      "own_mse": 0.09579193218552241,
+      "mean_gain": 0.008695261174787472,
+      "relative_gain": 0.08321843945796348,
+      "positive_folds": 5,
+      "fold_gains": {
+        "79": 0.0015009050444711458,
+        "80": 0.023340031414285978,
+        "82": 0.015669054622168048,
+        "83": 0.010933308220839932,
+        "84": 0.011588881329212986,
+        "85": -0.010860613582253265
+      },
+      "leave_one_fold_min": 0.005766307126887771,
+      "leave_one_fold_max": 0.012606436126195619,
+      "within_frame_consistency": true
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "core",
+      "guild": "canopy",
+      "opposing_mse": 0.08752963053473076,
+      "own_mse": 0.08693750960615301,
+      "mean_gain": 0.0005921209285777572,
+      "relative_gain": 0.006764805528829582,
+      "positive_folds": 2,
+      "fold_gains": {
+        "79": 0.0186989631595596,
+        "80": -0.0032003680289939725,
+        "82": -0.011652470305956092,
+        "83": -0.0047172791656967805,
+        "84": 0.00383175898397603
+      },
+      "leave_one_fold_min": -0.003934589629167704,
+      "leave_one_fold_max": 0.0036532687372112195,
+      "within_frame_consistency": false
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "core",
+      "guild": "understory",
+      "opposing_mse": 0.0888807813188736,
+      "own_mse": 0.06204264019699055,
+      "mean_gain": 0.026838141121883062,
+      "relative_gain": 0.3019566291344477,
+      "positive_folds": 5,
+      "fold_gains": {
+        "79": 0.005169924317098937,
+        "80": 0.02639601968424999,
+        "82": 0.014812915671132701,
+        "83": 0.028606156185405754,
+        "84": 0.05920568975152793
+      },
+      "leave_one_fold_min": 0.018746253964471847,
+      "leave_one_fold_max": 0.03225519532307909,
+      "within_frame_consistency": true
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "broad",
+      "guild": "canopy",
+      "opposing_mse": 0.14178286639309487,
+      "own_mse": 0.14345396645903422,
+      "mean_gain": -0.0016711000659393241,
+      "relative_gain": -0.011786332921963766,
+      "positive_folds": 2,
+      "fold_gains": {
+        "79": 0.0033419830057478395,
+        "80": -0.005399963363492688,
+        "82": -0.014047362001943398,
+        "83": -0.0009818196094396117,
+        "84": -0.017198726331652786,
+        "85": 0.0242592879051447
+      },
+      "leave_one_fold_min": -0.0068571776601561284,
+      "leave_one_fold_max": 0.0014344251872033683,
+      "within_frame_consistency": false
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "broad",
+      "guild": "understory",
+      "opposing_mse": 0.0779483528249416,
+      "own_mse": 0.07248722229578104,
+      "mean_gain": 0.00546113052916055,
+      "relative_gain": 0.07006088430662924,
+      "positive_folds": 4,
+      "fold_gains": {
+        "79": -0.0053085931150933345,
+        "80": 0.023340031414285978,
+        "82": 0.015294075239628294,
+        "83": 0.013272508647904191,
+        "84": 0.010513856960447182,
+        "85": -0.024345095972209005
+      },
+      "leave_one_fold_min": 0.0018853503521354647,
+      "leave_one_fold_max": 0.01142237582943446,
+      "within_frame_consistency": true
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "core",
+      "guild": "canopy",
+      "opposing_mse": 0.05133656448632966,
+      "own_mse": 0.05558397694974162,
+      "mean_gain": -0.004247412463411962,
+      "relative_gain": -0.08273659341857595,
+      "positive_folds": 1,
+      "fold_gains": {
+        "79": -0.0045317249362746,
+        "80": 0.004777567253081864,
+        "82": -0.0043575659852005495,
+        "83": -0.0033946834698143045,
+        "84": -0.013730655178852219
+      },
+      "leave_one_fold_min": -0.006503657392535419,
+      "leave_one_fold_max": -0.0018766017845518977,
+      "within_frame_consistency": false
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "core",
+      "guild": "understory",
+      "opposing_mse": 0.0882596973292957,
+      "own_mse": 0.07768489287713298,
+      "mean_gain": 0.010574804452162724,
+      "relative_gain": 0.11981464668645164,
+      "positive_folds": 5,
+      "fold_gains": {
+        "79": 0.0011139378135578692,
+        "80": 0.00597322180987743,
+        "82": 0.0011868159174477574,
+        "83": 0.0038140338590114953,
+        "84": 0.04078601286091907
+      },
+      "leave_one_fold_min": 0.003022002349973638,
+      "leave_one_fold_max": 0.012940021111813938,
+      "within_frame_consistency": true
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "broad",
+      "guild": "canopy",
+      "opposing_mse": 0.09800312358300765,
+      "own_mse": 0.08788119748421036,
+      "mean_gain": 0.010121926098797295,
+      "relative_gain": 0.10328166826462552,
+      "positive_folds": 4,
+      "fold_gains": {
+        "79": 0.016066797068328198,
+        "80": 0.006226157269836583,
+        "82": -0.002778889206041038,
+        "83": 0.0003821383017834877,
+        "84": -0.004568658719367291,
+        "85": 0.04540401187824383
+      },
+      "leave_one_fold_min": 0.003065508942907988,
+      "leave_one_fold_max": 0.013060043062430212,
+      "within_frame_consistency": true
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "broad",
+      "guild": "understory",
+      "opposing_mse": 0.0640712450702014,
+      "own_mse": 0.05964439995138827,
+      "mean_gain": 0.004426845118813122,
+      "relative_gain": 0.06909254087325335,
+      "positive_folds": 3,
+      "fold_gains": {
+        "79": -0.0011625168369173763,
+        "80": 0.01368338273580505,
+        "82": -0.0006852611314933244,
+        "83": 0.010627624802295815,
+        "84": 0.00604847100607997,
+        "85": -0.001950629862891403
+      },
+      "leave_one_fold_min": 0.0025755375954147363,
+      "leave_one_fold_max": 0.005702340115154027,
+      "within_frame_consistency": false
+    }
+  ],
+  "between_primary_mse": [
+    {
+      "arm": "raw_ridge",
+      "frame": "core",
+      "canopy_minus_understory_gain": -0.04581739931932134,
+      "fold_differences": {
+        "79": -0.08706769364574732,
+        "80": -0.028131121082220045,
+        "82": -0.02646916547062671,
+        "83": -0.03148522130963286,
+        "84": -0.05593379508837977
+      },
+      "positive_folds": 0,
+      "leave_one_fold_min": -0.050654457781494994,
+      "leave_one_fold_max": -0.035504825737714844,
+      "computed_components": {
+        "mean_favors_understory": true,
+        "at_least_two_thirds_favor_understory": true,
+        "every_leave_one_fold_favors_understory": true
+      },
+      "within_frame_consistency": true
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "broad",
+      "canopy_minus_understory_gain": -0.004401851217564427,
+      "fold_differences": {
+        "79": 0.05806146082943914,
+        "80": -0.028487407051051874,
+        "82": -0.031642475214239,
+        "83": -0.014276010077352314,
+        "84": -0.02859464173431503,
+        "85": 0.018527965942132518
+      },
+      "positive_folds": 2,
+      "leave_one_fold_min": -0.01689451362696514,
+      "leave_one_fold_max": 0.0010462735817704876,
+      "computed_components": {
+        "mean_favors_understory": true,
+        "at_least_two_thirds_favor_understory": true,
+        "every_leave_one_fold_favors_understory": false
+      },
+      "within_frame_consistency": false
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "core",
+      "canopy_minus_understory_gain": -0.026246020193305308,
+      "fold_differences": {
+        "79": 0.013529038842460664,
+        "80": -0.029596387713243962,
+        "82": -0.026465385977088793,
+        "83": -0.033323435351102534,
+        "84": -0.0553739307675519
+      },
+      "positive_folds": 1,
+      "leave_one_fold_min": -0.0361897849522468,
+      "leave_one_fold_max": -0.01896404254974366,
+      "computed_components": {
+        "mean_favors_understory": true,
+        "at_least_two_thirds_favor_understory": true,
+        "every_leave_one_fold_favors_understory": true
+      },
+      "within_frame_consistency": true
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "broad",
+      "canopy_minus_understory_gain": -0.007132230595099873,
+      "fold_differences": {
+        "79": 0.008650576120841174,
+        "80": -0.028739994777778666,
+        "82": -0.02934143724157169,
+        "83": -0.014254328257343803,
+        "84": -0.027712583292099968,
+        "85": 0.048604383877353705
+      },
+      "positive_folds": 2,
+      "leave_one_fold_min": -0.018279553489590587,
+      "leave_one_fold_max": -0.0026903892658055096,
+      "computed_components": {
+        "mean_favors_understory": true,
+        "at_least_two_thirds_favor_understory": true,
+        "every_leave_one_fold_favors_understory": true
+      },
+      "within_frame_consistency": true
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "core",
+      "canopy_minus_understory_gain": -0.014822216915574688,
+      "fold_differences": {
+        "79": -0.00564566274983247,
+        "80": -0.0011956545567955654,
+        "82": -0.005544381902648307,
+        "83": -0.0072087173288258,
+        "84": -0.05451666803977129
+      },
+      "positive_folds": 0,
+      "leave_one_fold_min": -0.018228857505269466,
+      "leave_one_fold_max": -0.004898604134525537,
+      "computed_components": {
+        "mean_favors_understory": true,
+        "at_least_two_thirds_favor_understory": true,
+        "every_leave_one_fold_favors_understory": true
+      },
+      "within_frame_consistency": true
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "broad",
+      "canopy_minus_understory_gain": 0.0056950809799841745,
+      "fold_differences": {
+        "79": 0.017229313905245576,
+        "80": -0.0074572254659684666,
+        "82": -0.0020936280745477136,
+        "83": -0.010245486500512328,
+        "84": -0.01061712972544726,
+        "85": 0.04735464174113524
+      },
+      "positive_folds": 2,
+      "leave_one_fold_min": -0.0026368311722460387,
+      "leave_one_fold_max": 0.008957523121070461,
+      "computed_components": {
+        "mean_favors_understory": false,
+        "at_least_two_thirds_favor_understory": true,
+        "every_leave_one_fold_favors_understory": false
+      },
+      "within_frame_consistency": false
+    }
+  ],
+  "understory_robust_to_both_bounded_treatments": false,
+  "species_primary_descriptive": [
+    {
+      "arm": "raw_ridge",
+      "frame": "broad",
+      "guild": "canopy",
+      "bat": "artibeus lituratus",
+      "own_mse": 0.2590670699037509,
+      "opposing_mse": 0.27186365015149855,
+      "mean_primary_gain": 0.012796580247747658,
+      "positive_folds": 3,
+      "folds": 6
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "broad",
+      "guild": "canopy",
+      "bat": "artibeus obscurus",
+      "own_mse": 0.16155721041520477,
+      "opposing_mse": 0.17822036530988425,
+      "mean_primary_gain": 0.016663154894679483,
+      "positive_folds": 3,
+      "folds": 6
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "broad",
+      "guild": "canopy",
+      "bat": "chiroderma villosum",
+      "own_mse": 0.10630312711681822,
+      "opposing_mse": 0.08972362184606031,
+      "mean_primary_gain": -0.01657950527075791,
+      "positive_folds": 2,
+      "folds": 6
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "broad",
+      "guild": "understory",
+      "bat": "carollia brevicauda",
+      "own_mse": 0.1029371287117876,
+      "opposing_mse": 0.11251836214207839,
+      "mean_primary_gain": 0.009581233430290784,
+      "positive_folds": 4,
+      "folds": 6
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "broad",
+      "guild": "understory",
+      "bat": "carollia perspicillata",
+      "own_mse": 0.09656007777763542,
+      "opposing_mse": 0.09525614089014513,
+      "mean_primary_gain": -0.0013039368874902951,
+      "positive_folds": 2,
+      "folds": 6
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "broad",
+      "guild": "understory",
+      "bat": "rhinophylla pumilio",
+      "own_mse": 0.08787859006714414,
+      "opposing_mse": 0.10568707704870602,
+      "mean_primary_gain": 0.017808486981561872,
+      "positive_folds": 4,
+      "folds": 6
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "core",
+      "guild": "canopy",
+      "bat": "artibeus lituratus",
+      "own_mse": 0.07229091324888412,
+      "opposing_mse": 0.0718616707087283,
+      "mean_primary_gain": -0.0004292425401558192,
+      "positive_folds": 2,
+      "folds": 5
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "core",
+      "guild": "canopy",
+      "bat": "artibeus obscurus",
+      "own_mse": 0.052261244687388506,
+      "opposing_mse": 0.0463886226295596,
+      "mean_primary_gain": -0.005872622057828902,
+      "positive_folds": 0,
+      "folds": 5
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "core",
+      "guild": "canopy",
+      "bat": "chiroderma villosum",
+      "own_mse": 0.18322697570908275,
+      "opposing_mse": 0.20907565637163952,
+      "mean_primary_gain": 0.025848680662556772,
+      "positive_folds": 3,
+      "folds": 5
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "core",
+      "guild": "understory",
+      "bat": "carollia brevicauda",
+      "own_mse": 0.13697723175291157,
+      "opposing_mse": 0.16636021567782988,
+      "mean_primary_gain": 0.02938298392491831,
+      "positive_folds": 5,
+      "folds": 5
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "core",
+      "guild": "understory",
+      "bat": "carollia perspicillata",
+      "own_mse": 0.06006799022336978,
+      "opposing_mse": 0.0788858070035506,
+      "mean_primary_gain": 0.018817816780180824,
+      "positive_folds": 4,
+      "folds": 5
+    },
+    {
+      "arm": "raw_ridge",
+      "frame": "core",
+      "guild": "understory",
+      "bat": "rhinophylla pumilio",
+      "own_mse": 0.20215059820836503,
+      "opposing_mse": 0.310948811525802,
+      "mean_primary_gain": 0.10879821331743697,
+      "positive_folds": 4,
+      "folds": 5
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "broad",
+      "guild": "canopy",
+      "bat": "artibeus lituratus",
+      "own_mse": 0.23403841713650878,
+      "opposing_mse": 0.2334094467399169,
+      "mean_primary_gain": -0.0006289703965918769,
+      "positive_folds": 2,
+      "folds": 6
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "broad",
+      "guild": "canopy",
+      "bat": "artibeus obscurus",
+      "own_mse": 0.11942513611225396,
+      "opposing_mse": 0.12244957140613792,
+      "mean_primary_gain": 0.0030244352938839647,
+      "positive_folds": 2,
+      "folds": 6
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "broad",
+      "guild": "canopy",
+      "bat": "chiroderma villosum",
+      "own_mse": 0.07689834612833975,
+      "opposing_mse": 0.06948958103322976,
+      "mean_primary_gain": -0.007408765095109987,
+      "positive_folds": 3,
+      "folds": 6
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "broad",
+      "guild": "understory",
+      "bat": "carollia brevicauda",
+      "own_mse": 0.0742480857246462,
+      "opposing_mse": 0.07926190237365013,
+      "mean_primary_gain": 0.005013816649003938,
+      "positive_folds": 3,
+      "folds": 6
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "broad",
+      "guild": "understory",
+      "bat": "carollia perspicillata",
+      "own_mse": 0.09006591744409444,
+      "opposing_mse": 0.09125171481092868,
+      "mean_primary_gain": 0.0011857973668342459,
+      "positive_folds": 2,
+      "folds": 6
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "broad",
+      "guild": "understory",
+      "bat": "rhinophylla pumilio",
+      "own_mse": 0.053147663718602335,
+      "opposing_mse": 0.06333144129024586,
+      "mean_primary_gain": 0.010183777571643522,
+      "positive_folds": 3,
+      "folds": 6
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "core",
+      "guild": "canopy",
+      "bat": "artibeus lituratus",
+      "own_mse": 0.06795273190057347,
+      "opposing_mse": 0.06661849069385822,
+      "mean_primary_gain": -0.001334241206715242,
+      "positive_folds": 1,
+      "folds": 5
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "core",
+      "guild": "canopy",
+      "bat": "artibeus obscurus",
+      "own_mse": 0.033281521184558224,
+      "opposing_mse": 0.02885122057901296,
+      "mean_primary_gain": -0.004430300605545265,
+      "positive_folds": 0,
+      "folds": 5
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "core",
+      "guild": "canopy",
+      "bat": "chiroderma villosum",
+      "own_mse": 0.15957827573332722,
+      "opposing_mse": 0.16711918033132103,
+      "mean_primary_gain": 0.007540904597993808,
+      "positive_folds": 2,
+      "folds": 5
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "core",
+      "guild": "understory",
+      "bat": "carollia brevicauda",
+      "own_mse": 0.07365426028874082,
+      "opposing_mse": 0.08237695944305332,
+      "mean_primary_gain": 0.008722699154312494,
+      "positive_folds": 4,
+      "folds": 5
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "core",
+      "guild": "understory",
+      "bat": "carollia perspicillata",
+      "own_mse": 0.05645884089628478,
+      "opposing_mse": 0.07552917343485951,
+      "mean_primary_gain": 0.019070332538574736,
+      "positive_folds": 4,
+      "folds": 5
+    },
+    {
+      "arm": "clipped_ridge",
+      "frame": "core",
+      "guild": "understory",
+      "bat": "rhinophylla pumilio",
+      "own_mse": 0.05601481940594592,
+      "opposing_mse": 0.10873621107870787,
+      "mean_primary_gain": 0.05272139167276195,
+      "positive_folds": 3,
+      "folds": 5
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "broad",
+      "guild": "canopy",
+      "bat": "artibeus lituratus",
+      "own_mse": 0.1375728998821594,
+      "opposing_mse": 0.1620904601563002,
+      "mean_primary_gain": 0.024517560274140787,
+      "positive_folds": 5,
+      "folds": 6
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "broad",
+      "guild": "canopy",
+      "bat": "artibeus obscurus",
+      "own_mse": 0.07883740647890855,
+      "opposing_mse": 0.08310540418624994,
+      "mean_primary_gain": 0.004267997707341389,
+      "positive_folds": 3,
+      "folds": 6
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "broad",
+      "guild": "canopy",
+      "bat": "chiroderma villosum",
+      "own_mse": 0.047233286091563,
+      "opposing_mse": 0.04881350640647272,
+      "mean_primary_gain": 0.0015802203149097235,
+      "positive_folds": 2,
+      "folds": 6
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "broad",
+      "guild": "understory",
+      "bat": "carollia brevicauda",
+      "own_mse": 0.07195961508132419,
+      "opposing_mse": 0.07331905352367583,
+      "mean_primary_gain": 0.001359438442351646,
+      "positive_folds": 4,
+      "folds": 6
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "broad",
+      "guild": "understory",
+      "bat": "carollia perspicillata",
+      "own_mse": 0.046746717012348525,
+      "opposing_mse": 0.047508650370951346,
+      "mean_primary_gain": 0.0007619333586028204,
+      "positive_folds": 3,
+      "folds": 6
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "broad",
+      "guild": "understory",
+      "bat": "rhinophylla pumilio",
+      "own_mse": 0.060226867760492,
+      "opposing_mse": 0.07138603131597686,
+      "mean_primary_gain": 0.01115916355548486,
+      "positive_folds": 4,
+      "folds": 6
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "core",
+      "guild": "canopy",
+      "bat": "artibeus lituratus",
+      "own_mse": 0.05418505732506338,
+      "opposing_mse": 0.044583623621014354,
+      "mean_primary_gain": -0.009601433704049027,
+      "positive_folds": 2,
+      "folds": 5
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "core",
+      "guild": "canopy",
+      "bat": "artibeus obscurus",
+      "own_mse": 0.03595673576780194,
+      "opposing_mse": 0.03342778792874568,
+      "mean_primary_gain": -0.0025289478390562586,
+      "positive_folds": 1,
+      "folds": 5
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "core",
+      "guild": "canopy",
+      "bat": "chiroderma villosum",
+      "own_mse": 0.07661013775635941,
+      "opposing_mse": 0.07599828190922882,
+      "mean_primary_gain": -0.0006118558471305963,
+      "positive_folds": 2,
+      "folds": 5
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "core",
+      "guild": "understory",
+      "bat": "carollia brevicauda",
+      "own_mse": 0.07794851244627769,
+      "opposing_mse": 0.074663182535271,
+      "mean_primary_gain": -0.0032853299110066903,
+      "positive_folds": 1,
+      "folds": 5
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "core",
+      "guild": "understory",
+      "bat": "carollia perspicillata",
+      "own_mse": 0.06206751981435136,
+      "opposing_mse": 0.07185233560713156,
+      "mean_primary_gain": 0.009784815792780198,
+      "positive_folds": 4,
+      "folds": 5
+    },
+    {
+      "arm": "fractional_logit",
+      "frame": "core",
+      "guild": "understory",
+      "bat": "rhinophylla pumilio",
+      "own_mse": 0.09303864637076978,
+      "opposing_mse": 0.11826357384548447,
+      "mean_primary_gain": 0.025224927474714692,
+      "positive_folds": 4,
+      "folds": 5
+    }
+  ],
+  "secondary_mse_all_fixed_contrasts": {
+    "raw_ridge": {
+      "core": {
+        "canopy": {
+          "own_vs_background": {
+            "mean_gain": 0.004412528713873905,
+            "relative_gain": 0.04123643824659979,
+            "positive_folds": 2,
+            "fold_gains": {
+              "79": 0.0497474989914585,
+              "80": 0.006268959914042641,
+              "82": -0.01298962476801109,
+              "83": -0.0008936018189959274,
+              "84": -0.020070588749124596
+            },
+            "leave_one_fold_min": -0.006921213855522244,
+            "leave_one_fold_max": 0.01053330807962353
+          },
+          "own_vs_same_guild": {
+            "mean_gain": 0.013829079993514213,
+            "relative_gain": 0.11878395148620843,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.03991730838918975,
+              "80": 0.010341109162350318,
+              "82": 0.003632780331461083,
+              "83": -0.0011701459296694222,
+              "84": 0.016424348014239337
+            },
+            "leave_one_fold_min": 0.007307022894595328,
+            "leave_one_fold_max": 0.01757888647431012
+          },
+          "own_conditional_on_opposing": {
+            "mean_gain": -0.005852481628506792,
+            "relative_gain": -0.05363902526237097,
+            "positive_folds": 2,
+            "fold_gains": {
+              "79": 0.0020359130656574242,
+              "80": 0.0027903788019733866,
+              "82": -0.018713343345364515,
+              "83": -0.0029319462531630716,
+              "84": -0.012443410411637185
+            },
+            "leave_one_fold_min": -0.008013196736126837,
+            "leave_one_fold_max": -0.0026372661992923613
+          },
+          "upper_half_given_own_secondary": {
+            "mean_gain": -0.010597828869362665,
+            "relative_gain": -0.10329968192295537,
+            "positive_folds": 3,
+            "fold_gains": {
+              "79": 0.0010894813344992926,
+              "80": -0.0014695628997471039,
+              "82": 0.0016151781650936559,
+              "83": 0.003954592675777004,
+              "84": -0.05817883362243617
+            },
+            "leave_one_fold_min": -0.014235934255647582,
+            "leave_one_fold_max": 0.001297422318905712
+          },
+          "total_resource_context_only": {
+            "mean_gain": 0.002294767077084023,
+            "relative_gain": 0.021878300648283725,
+            "positive_folds": 2,
+            "fold_gains": {
+              "79": 0.058189260685907046,
+              "80": 0.019066905952778237,
+              "82": -0.03887868010228196,
+              "83": -0.003448415863202006,
+              "84": -0.023455235287781206
+            },
+            "leave_one_fold_min": -0.011678856325121733,
+            "leave_one_fold_max": 0.012588128871925518
+          }
+        },
+        "understory": {
+          "own_vs_background": {
+            "mean_gain": 0.07379104115825852,
+            "relative_gain": 0.35672607489727776,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.2504849370871171,
+              "80": 0.03536419233111687,
+              "82": -0.004670696822088982,
+              "83": 0.02868400593338323,
+              "84": 0.059092767261764365
+            },
+            "leave_one_fold_min": 0.02961756717604387,
+            "leave_one_fold_max": 0.0934064756533454
+          },
+          "own_vs_same_guild": {
+            "mean_gain": -0.005538089481931414,
+            "relative_gain": -0.04342673704542616,
+            "positive_folds": 2,
+            "fold_gains": {
+              "79": -0.029969881693894196,
+              "80": 0.001190888355582509,
+              "82": -0.005452039561014511,
+              "83": 0.012585794712741294,
+              "84": -0.006045209223072168
+            },
+            "leave_one_fold_min": -0.010069060530599592,
+            "leave_one_fold_max": 0.0005698585710592809
+          },
+          "own_conditional_on_opposing": {
+            "mean_gain": 0.050434452733982206,
+            "relative_gain": 0.27203301594416845,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.16107021696816154,
+              "80": 0.026944476245260758,
+              "82": -0.006688603643505299,
+              "83": 0.026191487988940873,
+              "84": 0.04465468611105315
+            },
+            "leave_one_fold_min": 0.02277551167543737,
+            "leave_one_fold_max": 0.06471521682835409
+          },
+          "upper_half_given_own_secondary": {
+            "mean_gain": -0.0014855521378170082,
+            "relative_gain": -0.011164085864901129,
+            "positive_folds": 3,
+            "fold_gains": {
+              "79": -0.02294062706722333,
+              "80": 0.006908522458070825,
+              "82": 0.00475110428290949,
+              "83": 0.0190208975584594,
+              "84": -0.015167657921301425
+            },
+            "leave_one_fold_min": -0.00661216456188611,
+            "leave_one_fold_max": 0.003878216594534572
+          },
+          "total_resource_context_only": {
+            "mean_gain": 0.09684638582105944,
+            "relative_gain": 0.42123303425033215,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.3205438633504671,
+              "80": 0.09365530806548758,
+              "82": -0.007103967892763505,
+              "83": 0.02210003123841643,
+              "84": 0.055036694343689616
+            },
+            "leave_one_fold_min": 0.04092201643870752,
+            "leave_one_fold_max": 0.12283397424951517
+          }
+        }
+      },
+      "broad": {
+        "canopy": {
+          "own_vs_background": {
+            "mean_gain": 0.010498132377938485,
+            "relative_gain": 0.05639893871638869,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.05679376763787736,
+              "80": 0.0039054845482938624,
+              "82": -0.01907644009149158,
+              "83": 0.0017402841642349953,
+              "84": -0.004362692827027448,
+              "85": 0.023988390835743723
+            },
+            "leave_one_fold_min": 0.0012390053259507094,
+            "leave_one_fold_max": 0.016413046871824495
+          },
+          "own_vs_same_guild": {
+            "mean_gain": 0.013354339941037692,
+            "relative_gain": 0.07065907623308136,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.020927019339848196,
+              "80": 0.010293125160182087,
+              "82": 0.026881404759881697,
+              "83": -0.0014046511083250363,
+              "84": -0.0019772146140038527,
+              "85": 0.025406356108643058
+            },
+            "leave_one_fold_min": 0.01064892697726889,
+            "leave_one_fold_max": 0.016420650852046
+          },
+          "own_conditional_on_opposing": {
+            "mean_gain": 0.00043999702840187213,
+            "relative_gain": 0.0024452990176087974,
+            "positive_folds": 3,
+            "fold_gains": {
+              "79": 0.026273878690841912,
+              "80": 0.0020514628631608904,
+              "82": -0.01943727259608466,
+              "83": -0.0013048953299038303,
+              "84": -0.011712298302493929,
+              "85": 0.006769106844890849
+            },
+            "leave_one_fold_min": -0.004726779304086136,
+            "leave_one_fold_max": 0.004415450953299179
+          },
+          "upper_half_given_own_secondary": {
+            "mean_gain": 0.0015924728854720671,
+            "relative_gain": 0.009066559433043934,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.03268386081738883,
+              "80": 0.00015256982016666892,
+              "82": 0.020314940481098713,
+              "83": -0.007557081117764507,
+              "84": -0.05095517440385927,
+              "85": 0.014915721715801966
+            },
+            "leave_one_fold_min": -0.004625804700911286,
+            "leave_one_fold_max": 0.012102002343338334
+          },
+          "total_resource_context_only": {
+            "mean_gain": 0.08770307317535471,
+            "relative_gain": 0.33303420442400994,
+            "positive_folds": 5,
+            "fold_gains": {
+              "79": 0.2649211976363363,
+              "80": 0.0351016726899909,
+              "82": -0.02308234822467973,
+              "83": 0.017968112354886975,
+              "84": 0.01938733320808317,
+              "85": 0.2119224713875107
+            },
+            "leave_one_fold_min": 0.05225944828315839,
+            "leave_one_fold_max": 0.1098601574553616
+          }
+        },
+        "understory": {
+          "own_vs_background": {
+            "mean_gain": 0.029883419722124754,
+            "relative_gain": 0.23778266198199827,
+            "positive_folds": 5,
+            "fold_gains": {
+              "79": 0.06993561272071347,
+              "80": 0.030446998834214534,
+              "82": -0.0026117943285573902,
+              "83": 0.018624066980400172,
+              "84": 0.03599343168587496,
+              "85": 0.02691220244010277
+            },
+            "leave_one_fold_min": 0.021872981122407008,
+            "leave_one_fold_max": 0.036382462532261184
+          },
+          "own_vs_same_guild": {
+            "mean_gain": 0.0031801828439118195,
+            "relative_gain": 0.03213210956405282,
+            "positive_folds": 5,
+            "fold_gains": {
+              "79": 0.014113121058743516,
+              "80": 0.000494937346026153,
+              "82": -0.021527617592983047,
+              "83": 8.65560066966864e-05,
+              "84": 0.0052603012296913165,
+              "85": 0.020653799015296292
+            },
+            "leave_one_fold_min": -0.00031454039036507493,
+            "leave_one_fold_max": 0.008121742931290792
+          },
+          "own_conditional_on_opposing": {
+            "mean_gain": 0.014727378809298976,
+            "relative_gain": 0.14094912817223076,
+            "positive_folds": 5,
+            "fold_gains": {
+              "79": 0.026889626751447876,
+              "80": 0.024724021641752747,
+              "82": -0.009840106873966858,
+              "83": 0.01600494647782083,
+              "84": 0.015558686617688888,
+              "85": 0.015027098241050377
+            },
+            "leave_one_fold_min": 0.012294929220869198,
+            "leave_one_fold_max": 0.019640875945952145
+          },
+          "upper_half_given_own_secondary": {
+            "mean_gain": -0.0037573892894381873,
+            "relative_gain": -0.039224485859217936,
+            "positive_folds": 3,
+            "fold_gains": {
+              "79": -0.027815769785404898,
+              "80": 0.007833379579690262,
+              "82": 0.016920129249947388,
+              "83": 0.004636549667266232,
+              "84": -0.013340098644631482,
+              "85": -0.010778525803496627
+            },
+            "leave_one_fold_min": -0.007892892997315302,
+            "leave_one_fold_max": 0.0010542868097551546
+          },
+          "total_resource_context_only": {
+            "mean_gain": 0.11889764026362315,
+            "relative_gain": 0.5538119010963467,
+            "positive_folds": 6,
+            "fold_gains": {
+              "79": 0.24490184710236387,
+              "80": 0.09726328859773516,
+              "82": 0.03204056373199473,
+              "83": 0.045991328765201,
+              "84": 0.061048819263958304,
+              "85": 0.23213999412048575
+            },
+            "leave_one_fold_min": 0.09369679889587501,
+            "leave_one_fold_max": 0.13626905556994884
+          }
+        }
+      }
+    },
+    "clipped_ridge": {
+      "core": {
+        "canopy": {
+          "own_vs_background": {
+            "mean_gain": -0.0072843027750635865,
+            "relative_gain": -0.09145021355524952,
+            "positive_folds": 1,
+            "fold_gains": {
+              "79": -0.004483257117151418,
+              "80": 0.005901415443199984,
+              "82": -0.01496747985782721,
+              "83": -0.002643393854915594,
+              "84": -0.02022879848862369
+            },
+            "leave_one_fold_min": -0.010580732329629479,
+            "leave_one_fold_max": -0.004048178846673561
+          },
+          "own_vs_same_guild": {
+            "mean_gain": 0.0035019702901655514,
+            "relative_gain": 0.03872169868933648,
+            "positive_folds": 3,
+            "fold_gains": {
+              "79": -0.008586496426337964,
+              "80": 0.011393172460647975,
+              "82": 0.001185182440602603,
+              "83": -0.0026524867422263627,
+              "84": 0.016170479718141506
+            },
+            "leave_one_fold_min": 0.0003348429331715627,
+            "leave_one_fold_max": 0.00652408696929143
+          },
+          "own_conditional_on_opposing": {
+            "mean_gain": -0.009730170192076443,
+            "relative_gain": -0.1111643009645245,
+            "positive_folds": 1,
+            "fold_gains": {
+              "79": -0.015548123015893645,
+              "80": 0.002366655038240524,
+              "82": -0.018755402707228405,
+              "83": -0.004309044747141215,
+              "84": -0.012404935528359473
+            },
+            "leave_one_fold_min": -0.012754376499655684,
+            "leave_one_fold_max": -0.007473862063288452
+          },
+          "upper_half_given_own_secondary": {
+            "mean_gain": -0.011232674580163799,
+            "relative_gain": -0.12920400677510097,
+            "positive_folds": 3,
+            "fold_gains": {
+              "79": 0.00020594316763733467,
+              "80": 0.0027958637240316636,
+              "82": 0.0017510839831046537,
+              "83": -0.002738636952020007,
+              "84": -0.05817762682357264
+            },
+            "leave_one_fold_min": -0.014739809156212664,
+            "leave_one_fold_max": 0.0005035634806884112
+          },
+          "total_resource_context_only": {
+            "mean_gain": -0.011048595180492721,
+            "relative_gain": -0.1455890529481189,
+            "positive_folds": 2,
+            "fold_gains": {
+              "79": 0.001536636253522461,
+              "80": 0.016692715973100066,
+              "82": -0.04372041943894843,
+              "83": -0.006125759969447676,
+              "84": -0.02362614872069002
+            },
+            "leave_one_fold_min": -0.01798392296889092,
+            "leave_one_fold_max": -0.0028806391158787935
+          }
+        },
+        "understory": {
+          "own_vs_background": {
+            "mean_gain": 0.02287138163566252,
+            "relative_gain": 0.269347525203046,
+            "positive_folds": 3,
+            "fold_gains": {
+              "79": -0.00016362917701537305,
+              "80": 0.03539095101365757,
+              "82": -0.008782208911244791,
+              "83": 0.028697682259727922,
+              "84": 0.05921411299318727
+            },
+            "leave_one_fold_min": 0.013785698796281332,
+            "leave_one_fold_max": 0.030784779272389345
+          },
+          "own_vs_same_guild": {
+            "mean_gain": -0.0030656354034460354,
+            "relative_gain": -0.05198018132961532,
+            "positive_folds": 2,
+            "fold_gains": {
+              "79": -0.017914033114805262,
+              "80": 0.0011646257209747476,
+              "82": -0.005977603325045759,
+              "83": 0.013373239323139233,
+              "84": -0.005974405621493137
+            },
+            "leave_one_fold_min": -0.0071753540850923525,
+            "leave_one_fold_max": 0.0006464640243937711
+          },
+          "own_conditional_on_opposing": {
+            "mean_gain": 0.01828681514581671,
+            "relative_gain": 0.205745436465167,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 4.371912986184112e-05,
+              "80": 0.026975836061540366,
+              "82": -0.006762720867185205,
+              "83": 0.02627753589275049,
+              "84": 0.044899705512116056
+            },
+            "leave_one_fold_min": 0.011633592554241873,
+            "leave_one_fold_max": 0.02454919914906719
+          },
+          "upper_half_given_own_secondary": {
+            "mean_gain": 0.004587503112820582,
+            "relative_gain": 0.07394113303777655,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.0054332983108317245,
+              "80": 0.006941467148235514,
+              "82": 0.004784854195027676,
+              "83": 0.01568848739902403,
+              "84": -0.009910591489016032
+            },
+            "leave_one_fold_min": 0.0018122570412697197,
+            "leave_one_fold_max": 0.008212026763279735
+          },
+          "total_resource_context_only": {
+            "mean_gain": 0.02765438428060917,
+            "relative_gain": 0.3083088256457758,
+            "positive_folds": 3,
+            "fold_gains": {
+              "79": -0.014917855727968249,
+              "80": 0.09234450072809738,
+              "82": -0.01840217413616859,
+              "83": 0.02408156394547864,
+              "84": 0.05516588659360666
+            },
+            "leave_one_fold_min": 0.011481855168737114,
+            "leave_one_fold_max": 0.03916852388480361
+          }
+        }
+      },
+      "broad": {
+        "canopy": {
+          "own_vs_background": {
+            "mean_gain": 0.0022806599600111318,
+            "relative_gain": 0.015649403412565262,
+            "positive_folds": 3,
+            "fold_gains": {
+              "79": -0.0051319271203854044,
+              "80": 0.003659867386991332,
+              "82": -0.022905231019912063,
+              "83": 0.002793150681001645,
+              "84": -0.00367127956969987,
+              "85": 0.03893937940207115
+            },
+            "leave_one_fold_min": -0.005051083928400872,
+            "leave_one_fold_max": 0.00731783815599577
+          },
+          "own_vs_same_guild": {
+            "mean_gain": 0.011042692234353788,
+            "relative_gain": 0.0714752819105879,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": -0.01446054565215349,
+              "80": 0.011045480341929915,
+              "82": 0.025073051898014287,
+              "83": 0.002318492942594348,
+              "84": -0.004456736516910642,
+              "85": 0.04673641039264831
+            },
+            "leave_one_fold_min": 0.0039039486026948844,
+            "leave_one_fold_max": 0.016143339811655243
+          },
+          "own_conditional_on_opposing": {
+            "mean_gain": -0.0027591466294672345,
+            "relative_gain": -0.019460367106822796,
+            "positive_folds": 2,
+            "fold_gains": {
+              "79": -0.011193503953835116,
+              "80": 0.0018270605444963457,
+              "82": -0.0178292836061799,
+              "83": -0.0005290178850015786,
+              "84": -0.0115354827828614,
+              "85": 0.022705347906578244
+            },
+            "leave_one_fold_min": -0.00785204553667633,
+            "leave_one_fold_max": 0.00025488076587529827
+          },
+          "upper_half_given_own_secondary": {
+            "mean_gain": -0.0021933867402219487,
+            "relative_gain": -0.015289829862238829,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.005590793130128613,
+              "80": 0.004132240351497202,
+              "82": 0.020855388329154588,
+              "83": -0.011565486190171604,
+              "84": -0.04230300159207323,
+              "85": 0.010129745530132739
+            },
+            "leave_one_fold_min": -0.0068031417540972555,
+            "leave_one_fold_max": 0.005828536230148307
+          },
+          "total_resource_context_only": {
+            "mean_gain": 0.0322499031395316,
+            "relative_gain": 0.1835469145512481,
+            "positive_folds": 5,
+            "fold_gains": {
+              "79": 0.0004465971160683979,
+              "80": 0.03224879858244804,
+              "82": -0.0709429243978826,
+              "83": 0.025385350270634693,
+              "84": 0.01350414284367274,
+              "85": 0.19285745442224833
+            },
+            "leave_one_fold_min": 0.00012839288298825414,
+            "leave_one_fold_max": 0.05288846864701444
+          }
+        },
+        "understory": {
+          "own_vs_background": {
+            "mean_gain": 0.015773111304615797,
+            "relative_gain": 0.178711213307094,
+            "positive_folds": 5,
+            "fold_gains": {
+              "79": 4.084085390520381e-05,
+              "80": 0.030446998834214534,
+              "82": -0.016825180191654184,
+              "83": 0.019071595582655976,
+              "84": 0.03622147398540865,
+              "85": 0.025682938763164603
+            },
+            "leave_one_fold_min": 0.011683438768457228,
+            "leave_one_fold_max": 0.022292769603869795
+          },
+          "own_vs_same_guild": {
+            "mean_gain": -0.0008062660727272951,
+            "relative_gain": -0.011247981545033953,
+            "positive_folds": 5,
+            "fold_gains": {
+              "79": 0.0036808581893877784,
+              "80": 0.000494937346026153,
+              "82": -0.020519820079333888,
+              "83": 0.0025019611534502356,
+              "84": 0.005173194941524739,
+              "85": 0.0038312720125812105
+            },
+            "leave_one_fold_min": -0.002002158275577702,
+            "leave_one_fold_max": 0.003136444728594023
+          },
+          "own_conditional_on_opposing": {
+            "mean_gain": 0.008049362670949165,
+            "relative_gain": 0.1032653337656362,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": -1.5677894435005627e-05,
+              "80": 0.024724021641752747,
+              "82": -0.012686168853620151,
+              "83": 0.016138653822662843,
+              "84": 0.0157006472162165,
+              "85": 0.004434700093118055
+            },
+            "leave_one_fold_min": 0.004714430876788449,
+            "leave_one_fold_max": 0.012196468975863028
+          },
+          "upper_half_given_own_secondary": {
+            "mean_gain": 0.0014139130829796942,
+            "relative_gain": 0.019505687184567258,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.004777581350483806,
+              "80": 0.007833379579690262,
+              "82": 0.01662169000649876,
+              "83": 0.0005277133307514392,
+              "84": -0.010358530057385074,
+              "85": -0.01091835571216103
+            },
+            "leave_one_fold_min": -0.0016276423017241193,
+            "leave_one_fold_max": 0.003880366842007839
+          },
+          "total_resource_context_only": {
+            "mean_gain": 0.06689718543263974,
+            "relative_gain": 0.47994740963410687,
+            "positive_folds": 5,
+            "fold_gains": {
+              "79": 0.010133773503740978,
+              "80": 0.09725834961842462,
+              "82": -0.0446355825635262,
+              "83": 0.053062359970312084,
+              "84": 0.060587677278311686,
+              "85": 0.22497653478857527
+            },
+            "leave_one_fold_min": 0.03528131556145264,
+            "leave_one_fold_max": 0.08920373903187293
+          }
+        }
+      }
+    },
+    "fractional_logit": {
+      "core": {
+        "canopy": {
+          "own_vs_background": {
+            "mean_gain": -0.005419121148660338,
+            "relative_gain": -0.10802624790049793,
+            "positive_folds": 1,
+            "fold_gains": {
+              "79": -0.005019545467477987,
+              "80": 0.009350473022102011,
+              "82": -0.00653770564674013,
+              "83": -0.00041284842868051855,
+              "84": -0.024475979222505065
+            },
+            "leave_one_fold_min": -0.009111519691350925,
+            "leave_one_fold_max": -0.0006549066301991561
+          },
+          "own_vs_same_guild": {
+            "mean_gain": -0.004667205574154983,
+            "relative_gain": -0.09166342342736987,
+            "positive_folds": 2,
+            "fold_gains": {
+              "79": -0.009098225716732772,
+              "80": 0.011241383119739093,
+              "82": -0.006636541152250359,
+              "83": 0.0004927336147952759,
+              "84": -0.019335377736326154
+            },
+            "leave_one_fold_min": -0.008644352747628502,
+            "leave_one_fold_max": -0.0010001625336121906
+          },
+          "own_conditional_on_opposing": {
+            "mean_gain": -0.00785881089558338,
+            "relative_gain": -0.15308408293811895,
+            "positive_folds": 1,
+            "fold_gains": {
+              "79": -0.004783748261660656,
+              "80": 0.00546539375957497,
+              "82": -0.008084312976065024,
+              "83": -0.001308451646228101,
+              "84": -0.030582935353538093
+            },
+            "leave_one_fold_min": -0.011189862059372968,
+            "leave_one_fold_max": -0.0021777797810947023
+          },
+          "upper_half_given_own_secondary": {
+            "mean_gain": -0.025532031331094163,
+            "relative_gain": -0.45934157165796047,
+            "positive_folds": 1,
+            "fold_gains": {
+              "79": -0.014144310202313132,
+              "80": -0.001855580375419762,
+              "82": 0.0004157797380073894,
+              "83": -0.0033300458918165965,
+              "84": -0.10874599992392872
+            },
+            "leave_one_fold_min": -0.03201898409836955,
+            "leave_one_fold_max": -0.004728539182885523
+          },
+          "total_resource_context_only": {
+            "mean_gain": -0.0041421009797123695,
+            "relative_gain": -0.08052002190055461,
+            "positive_folds": 2,
+            "fold_gains": {
+              "79": -0.0031611992635571518,
+              "80": 0.019727964011460063,
+              "82": -0.00686528431221827,
+              "83": 0.0009964714283707023,
+              "84": -0.03140845676261719
+            },
+            "leave_one_fold_min": -0.010109617227505478,
+            "leave_one_fold_max": 0.0026744879660138363
+          }
+        },
+        "understory": {
+          "own_vs_background": {
+            "mean_gain": 0.017683096997260506,
+            "relative_gain": 0.1854196258152281,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 3.666698346035252e-05,
+              "80": 0.04263993667536334,
+              "82": -0.002507358138807575,
+              "83": 0.016728194426877133,
+              "84": 0.031518045039409276
+            },
+            "leave_one_fold_min": 0.011443887077734798,
+            "leave_one_fold_max": 0.022730710781277527
+          },
+          "own_vs_same_guild": {
+            "mean_gain": 0.0025957135852152065,
+            "relative_gain": 0.032333009173673884,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.0023454019373607693,
+              "80": -0.0009054752903652347,
+              "82": 0.0003932450092058188,
+              "83": 0.002525056550895466,
+              "84": 0.008620339718979214
+            },
+            "leave_one_fold_min": 0.0010895570517742048,
+            "leave_one_fold_max": 0.003471010804110317
+          },
+          "own_conditional_on_opposing": {
+            "mean_gain": 0.010727309033825027,
+            "relative_gain": 0.12154255405841226,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.0003463818980169245,
+              "80": 0.02665337166673977,
+              "82": -0.0037139049921558935,
+              "83": 0.01330942868057991,
+              "84": 0.01704126791594443
+            },
+            "leave_one_fold_min": 0.006745793375596342,
+            "leave_one_fold_max": 0.014337612540320259
+          },
+          "upper_half_given_own_secondary": {
+            "mean_gain": 0.004656948572660246,
+            "relative_gain": 0.05994664342301033,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.00973771732835274,
+              "80": 0.0055177218065882855,
+              "82": -0.0002920573629701141,
+              "83": 0.0006444098045433749,
+              "84": 0.007676951286786943
+            },
+            "leave_one_fold_min": 0.0033867563837371223,
+            "leave_one_fold_max": 0.005894200056567836
+          },
+          "total_resource_context_only": {
+            "mean_gain": 0.031053024099611776,
+            "relative_gain": 0.28557677913080615,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.009437918005653988,
+              "80": 0.10293008703495349,
+              "82": -0.002105541740250208,
+              "83": 0.02248717811666953,
+              "84": 0.022515479081032075
+            },
+            "leave_one_fold_min": 0.013083758365776348,
+            "leave_one_fold_max": 0.03934266555957727
+          }
+        }
+      },
+      "broad": {
+        "canopy": {
+          "own_vs_background": {
+            "mean_gain": 0.009910959844151957,
+            "relative_gain": 0.10134718483480594,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.015094096299177129,
+              "80": 0.011973067816203092,
+              "82": -0.004374647470405042,
+              "83": 0.004353081140752606,
+              "84": -0.020475148818693112,
+              "85": 0.05289531009787707
+            },
+            "leave_one_fold_min": 0.0013140897934069348,
+            "leave_one_fold_max": 0.015988181576720974
+          },
+          "own_vs_same_guild": {
+            "mean_gain": 0.0027349584986175713,
+            "relative_gain": 0.0301817978146839,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.00037618779441150885,
+              "80": 0.015892174137939558,
+              "82": -0.004123257982549208,
+              "83": 0.004431644673207967,
+              "84": -0.023159165199756915,
+              "85": 0.022992167568452515
+            },
+            "leave_one_fold_min": -0.0013164833153494176,
+            "leave_one_fold_max": 0.007913783238292468
+          },
+          "own_conditional_on_opposing": {
+            "mean_gain": 0.009360697750572257,
+            "relative_gain": 0.09551427963052464,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.014873442383833535,
+              "80": 0.006352483387254663,
+              "82": -0.005754961669870869,
+              "83": 0.003134068472544247,
+              "84": -0.01067376110034124,
+              "85": 0.0482329150300132
+            },
+            "leave_one_fold_min": 0.001586254294684067,
+            "leave_one_fold_max": 0.013367589520754956
+          },
+          "upper_half_given_own_secondary": {
+            "mean_gain": -0.014893108396587888,
+            "relative_gain": -0.16946865567306063,
+            "positive_folds": 2,
+            "fold_gains": {
+              "79": -0.008086539759656453,
+              "80": -0.00254823413078426,
+              "82": 5.727188346879228e-05,
+              "83": -0.009599775569416106,
+              "84": -0.07376156711741141,
+              "85": 0.004580194314272118
+            },
+            "leave_one_fold_min": -0.01878776893875989,
+            "leave_one_fold_max": -0.003119416652423182
+          },
+          "total_resource_context_only": {
+            "mean_gain": 0.028793582018521422,
+            "relative_gain": 0.2467849705072488,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": 0.04057442698377092,
+              "80": 0.025721428125245166,
+              "82": -0.004807717214381863,
+              "83": 0.008602393740315465,
+              "84": -0.01975483546360865,
+              "85": 0.1224257959397875
+            },
+            "leave_one_fold_min": 0.010067139234268208,
+            "leave_one_fold_max": 0.03850326551494744
+          }
+        },
+        "understory": {
+          "own_vs_background": {
+            "mean_gain": 0.01192476403682633,
+            "relative_gain": 0.16661874154056067,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": -0.0006323652044232225,
+              "80": 0.048653002089896105,
+              "82": -0.0023333378273138012,
+              "83": 0.01831522722745113,
+              "84": 0.004941179027131953,
+              "85": 0.002604878908215813
+            },
+            "leave_one_fold_min": 0.004579116426212374,
+            "leave_one_fold_max": 0.014776384409654356
+          },
+          "own_vs_same_guild": {
+            "mean_gain": 0.002296722648009507,
+            "relative_gain": 0.03707912533105812,
+            "positive_folds": 4,
+            "fold_gains": {
+              "79": -0.0007110377965256296,
+              "80": 0.003197483030703649,
+              "82": -0.00031258084810171843,
+              "83": 0.0028320591309290988,
+              "84": 0.00685865580761158,
+              "85": 0.001915756563440063
+            },
+            "leave_one_fold_min": 0.0013843360160890924,
+            "leave_one_fold_max": 0.0028982747369165345
+          },
+          "own_conditional_on_opposing": {
+            "mean_gain": 0.006351123675699177,
+            "relative_gain": 0.09912595999563292,
+            "positive_folds": 3,
+            "fold_gains": {
+              "79": -0.0022007353010421223,
+              "80": 0.030815738807154325,
+              "82": -0.0037380768603321414,
+              "83": 0.015013884272404743,
+              "84": 0.0026229121468921146,
+              "85": -0.004406981010881852
+            },
+            "leave_one_fold_min": 0.001458200649408148,
+            "leave_one_fold_max": 0.008502744613015385
+          },
+          "upper_half_given_own_secondary": {
+            "mean_gain": -0.005989513338578517,
+            "relative_gain": -0.10042038051284154,
+            "positive_folds": 2,
+            "fold_gains": {
+              "79": 0.002860358579620895,
+              "80": 0.004291166797200929,
+              "82": -9.328796234173674e-05,
+              "83": -0.008054627979123846,
+              "84": -0.02790421828279882,
+              "85": -0.007036471184028521
+            },
+            "leave_one_fold_min": -0.008045649365734407,
+            "leave_one_fold_max": -0.001606572349734456
+          },
+          "total_resource_context_only": {
+            "mean_gain": 0.030814464025754513,
+            "relative_gain": 0.3406461530794896,
+            "positive_folds": 5,
+            "fold_gains": {
+              "79": 0.00534686949049111,
+              "80": 0.09760171581359091,
+              "82": -0.0020194840440984534,
+              "83": 0.024369572917691304,
+              "84": 0.002468550631796018,
+              "85": 0.05711955934505618
+            },
+            "leave_one_fold_min": 0.017457013668187235,
+            "leave_one_fold_max": 0.03738125363972511
+          }
+        }
+      }
+    }
+  },
+  "fractional_logit_cross_entropy_secondary": {
+    "core": {
+      "guilds": {
+        "canopy": {
+          "species": [
+            "artibeus obscurus",
+            "artibeus lituratus",
+            "chiroderma villosum"
+          ],
+          "genera": 2,
+          "folds": 5,
+          "contrasts": {
+            "own_vs_opposing_primary": {
+              "mean_gain": -0.006298574909132018,
+              "relative_gain": -0.021438799618695367,
+              "positive_folds": 2,
+              "fold_gains": {
+                "79": 0.005451732029582879,
+                "80": 0.021062836770836174,
+                "82": -0.022517587308908557,
+                "83": -0.006427890470183828,
+                "84": -0.029061965566986758
+              },
+              "leave_one_fold_min": -0.013138927829124066,
+              "leave_one_fold_max": -0.0006077272446683331
+            },
+            "own_vs_background": {
+              "mean_gain": -0.011515056744875221,
+              "relative_gain": -0.03990292175172476,
+              "positive_folds": 3,
+              "fold_gains": {
+                "79": 2.3348572646408883e-05,
+                "80": 0.033612596661035804,
+                "82": -0.03400639948002092,
+                "83": 0.0015477672571275192,
+                "84": -0.05875259673516492
+              },
+              "leave_one_fold_min": -0.022796970096352977,
+              "leave_one_fold_max": 0.0002943282526972034
+            },
+            "own_vs_same_guild": {
+              "mean_gain": -0.006511010417343549,
+              "relative_gain": -0.022177914198700556,
+              "positive_folds": 2,
+              "fold_gains": {
+                "79": -0.008135154321554483,
+                "80": 0.044210675323184206,
+                "82": -0.03258359583595466,
+                "83": 0.004921053852352919,
+                "84": -0.04096803110474573
+              },
+              "leave_one_fold_min": -0.019191431852475488,
+              "leave_one_fold_max": 0.0021032447545069957
+            },
+            "own_conditional_on_opposing": {
+              "mean_gain": -0.01611253340969182,
+              "relative_gain": -0.05484310024146719,
+              "positive_folds": 2,
+              "fold_gains": {
+                "79": 0.0026358592000639836,
+                "80": 0.023202326458983763,
+                "82": -0.03486472831230944,
+                "83": -0.001685626493794945,
+                "84": -0.06985049790140246
+              },
+              "leave_one_fold_min": -0.025941248376860716,
+              "leave_one_fold_max": -0.0026780422867641596
+            },
+            "upper_half_given_own_secondary": {
+              "mean_gain": -0.06426065660094026,
+              "relative_gain": -0.2141366353224282,
+              "positive_folds": 1,
+              "fold_gains": {
+                "79": -0.04378682018437807,
+                "80": -0.006161540869365045,
+                "82": 0.0008031756514023103,
+                "83": -0.008568457118416306,
+                "84": -0.2635896404839442
+              },
+              "leave_one_fold_min": -0.0805266146640259,
+              "leave_one_fold_max": -0.014428410630189278
+            },
+            "total_resource_context_only": {
+              "mean_gain": -0.009991204842541948,
+              "relative_gain": -0.034440479201547074,
+              "positive_folds": 3,
+              "fold_gains": {
+                "79": 0.00858608290928653,
+                "80": 0.0554818916095218,
+                "82": -0.04199834303454207,
+                "83": 0.002475410434319758,
+                "84": -0.07450106613129576
+              },
+              "leave_one_fold_min": -0.026359478955557885,
+              "leave_one_fold_max": 0.006136260479646504
+            }
+          },
+          "mean_fractional_cross_entropy": {
+            "CF": 0.2901006337360469,
+            "CF_BG": 0.2885767818337136,
+            "CF_BG_OWN": 0.3000918385785888,
+            "CF_BG_OPP": 0.2937932636694568,
+            "CF_BG_SAME": 0.29358082816124526,
+            "CF_BG_OWN_OPP": 0.30990579707914867,
+            "CF_BG_OWN_HALF": 0.36435249517952906
+          }
+        },
+        "understory": {
+          "species": [
+            "rhinophylla pumilio",
+            "carollia perspicillata",
+            "carollia brevicauda"
+          ],
+          "genera": 2,
+          "folds": 5,
+          "contrasts": {
+            "own_vs_opposing_primary": {
+              "mean_gain": 0.024139871080102453,
+              "relative_gain": 0.06610714522943667,
+              "positive_folds": 4,
+              "fold_gains": {
+                "79": -0.0025197778484734867,
+                "80": 0.01243465393185561,
+                "82": 0.011960047865734624,
+                "83": 0.005541036733636817,
+                "84": 0.0932833947177587
+              },
+              "leave_one_fold_min": 0.006853990170688391,
+              "leave_one_fold_max": 0.03080478331224644
+            },
+            "own_vs_background": {
+              "mean_gain": 0.04409889522671723,
+              "relative_gain": 0.11450634845228692,
+              "positive_folds": 3,
+              "fold_gains": {
+                "79": -0.002595252248513674,
+                "80": 0.09348346384919637,
+                "82": -0.017778687593217574,
+                "83": 0.04964004045881598,
+                "84": 0.09774491166730503
+              },
+              "leave_one_fold_min": 0.030687391116570276,
+              "leave_one_fold_max": 0.05956829093170093
+            },
+            "own_vs_same_guild": {
+              "mean_gain": 0.005424398332832173,
+              "relative_gain": 0.015657208787584392,
+              "positive_folds": 4,
+              "fold_gains": {
+                "79": 0.0025879591915158318,
+                "80": -0.004590730165778767,
+                "82": 0.0013208167014987643,
+                "83": 0.009900045316630024,
+                "84": 0.01790390062029501
+              },
+              "leave_one_fold_min": 0.0023045227609664633,
+              "leave_one_fold_max": 0.007928180457484908
+            },
+            "own_conditional_on_opposing": {
+              "mean_gain": 0.023727077375044123,
+              "relative_gain": 0.06497670781659642,
+              "positive_folds": 3,
+              "fold_gains": {
+                "79": -0.0009241924271562729,
+                "80": 0.061476453617859195,
+                "82": -0.016375020629700407,
+                "83": 0.03427235958223285,
+                "84": 0.04018578673198525
+              },
+              "leave_one_fold_min": 0.014289733314340355,
+              "leave_one_fold_max": 0.033752601876230255
+            },
+            "upper_half_given_own_secondary": {
+              "mean_gain": 0.010336158727325406,
+              "relative_gain": 0.030309276799605732,
+              "positive_folds": 4,
+              "fold_gains": {
+                "79": 0.02740456898527066,
+                "80": 0.01735839738206335,
+                "82": -0.003068584105258343,
+                "83": 0.002692809456374956,
+                "84": 0.007293601918176407
+              },
+              "leave_one_fold_min": 0.006069056162839093,
+              "leave_one_fold_max": 0.013687344435471344
+            },
+            "total_resource_context_only": {
+              "mean_gain": 0.07342285464162715,
+              "relative_gain": 0.17715912511263504,
+              "positive_folds": 4,
+              "fold_gains": {
+                "79": 0.01453854039781316,
+                "80": 0.2254557889337906,
+                "82": -0.021809624082042497,
+                "83": 0.06067478038652041,
+                "84": 0.08825478757205407
+              },
+              "leave_one_fold_min": 0.03541462106858628,
+              "leave_one_fold_max": 0.09723097432254456
+            }
+          },
+          "mean_fractional_cross_entropy": {
+            "CF": 0.41444579608838117,
+            "CF_BG": 0.3851218366734712,
+            "CF_BG_OWN": 0.34102294144675405,
+            "CF_BG_OPP": 0.3651628125268564,
+            "CF_BG_SAME": 0.3464473397795862,
+            "CF_BG_OWN_OPP": 0.34143573515181236,
+            "CF_BG_OWN_HALF": 0.3306867827194286
+          }
+        }
+      },
+      "between_guild_gain_differences": {
+        "own_vs_opposing_primary": {
+          "canopy_minus_understory_gain": -0.030438445989234474,
+          "fold_differences": {
+            "79": 0.007971509878056365,
+            "80": 0.008628182838980564,
+            "82": -0.03447763517464318,
+            "83": -0.011968927203820645,
+            "84": -0.12234536028474546
+          },
+          "positive_folds": 2,
+          "leave_one_fold_min": -0.040205103196288235,
+          "leave_one_fold_max": -0.007461717415356728
+        },
+        "own_vs_background": {
+          "canopy_minus_understory_gain": -0.05561395197159245,
+          "fold_differences": {
+            "79": 0.002618600821160083,
+            "80": -0.059870867188160565,
+            "82": -0.016227711886803345,
+            "83": -0.04809227320168846,
+            "84": -0.15649750840246995
+          },
+          "positive_folds": 1,
+          "leave_one_fold_min": -0.07017209016978057,
+          "leave_one_fold_max": -0.03039306286387307
+        },
+        "own_vs_same_guild": {
+          "canopy_minus_understory_gain": -0.011935408750175722,
+          "fold_differences": {
+            "79": -0.010723113513070315,
+            "80": 0.04880140548896297,
+            "82": -0.033904412537453424,
+            "83": -0.004978991464277105,
+            "84": -0.05887193172504074
+          },
+          "positive_folds": 1,
+          "leave_one_fold_min": -0.027119612309960395,
+          "leave_one_fold_max": -0.00020127800645946756
+        },
+        "own_conditional_on_opposing": {
+          "canopy_minus_understory_gain": -0.03983961078473595,
+          "fold_differences": {
+            "79": 0.0035600516272202565,
+            "80": -0.03827412715887543,
+            "82": -0.018489707682609033,
+            "83": -0.03595798607602779,
+            "84": -0.11003628463338772
+          },
+          "positive_folds": 1,
+          "leave_one_fold_min": -0.050689526387725,
+          "leave_one_fold_max": -0.022290442322573004
+        },
+        "upper_half_given_own_secondary": {
+          "canopy_minus_understory_gain": -0.07459681532826566,
+          "fold_differences": {
+            "79": -0.07119138916964873,
+            "80": -0.023519938251428396,
+            "82": 0.003871759756660653,
+            "83": -0.011261266574791262,
+            "84": -0.2708832424021206
+          },
+          "positive_folds": 1,
+          "leave_one_fold_min": -0.09421395909949724,
+          "leave_one_fold_max": -0.025525208559801935
+        },
+        "total_resource_context_only": {
+          "canopy_minus_understory_gain": -0.0834140594841691,
+          "fold_differences": {
+            "79": -0.00595245748852663,
+            "80": -0.1699738973242688,
+            "82": -0.020188718952499574,
+            "83": -0.05819936995220065,
+            "84": -0.16275585370334983
+          },
+          "positive_folds": 0,
+          "leave_one_fold_min": -0.10277945998307972,
+          "leave_one_fold_max": -0.06177410002414418
+        }
+      }
+    },
+    "broad": {
+      "guilds": {
+        "canopy": {
+          "species": [
+            "artibeus obscurus",
+            "artibeus lituratus",
+            "chiroderma villosum"
+          ],
+          "genera": 2,
+          "folds": 6,
+          "contrasts": {
+            "own_vs_opposing_primary": {
+              "mean_gain": 0.028798110799526138,
+              "relative_gain": 0.07042786609668067,
+              "positive_folds": 4,
+              "fold_gains": {
+                "79": 0.044646185521164394,
+                "80": 0.028093182961664173,
+                "82": -0.01840441246869383,
+                "83": 0.0009591059049176565,
+                "84": -0.015892579090104664,
+                "85": 0.1333871819682091
+              },
+              "leave_one_fold_min": 0.007880296565789546,
+              "leave_one_fold_max": 0.03823861545317013
+            },
+            "own_vs_background": {
+              "mean_gain": 0.029486672494534464,
+              "relative_gain": 0.07199056670591703,
+              "positive_folds": 4,
+              "fold_gains": {
+                "79": 0.04886790510346284,
+                "80": 0.043362297403295655,
+                "82": -0.028485355296428774,
+                "83": 0.009940106561266426,
+                "84": -0.054515921520152166,
+                "85": 0.1577510027157628
+              },
+              "leave_one_fold_min": 0.0038338064502887958,
+              "leave_one_fold_max": 0.04628719129747179
+            },
+            "own_vs_same_guild": {
+              "mean_gain": 0.0054574660250268315,
+              "relative_gain": 0.014154590019210682,
+              "positive_folds": 3,
+              "fold_gains": {
+                "79": -0.00896526484830229,
+                "80": 0.06228810018930904,
+                "82": -0.024226304971053977,
+                "83": 0.010159821629883992,
+                "84": -0.06572564940644965,
+                "85": 0.05921409355677387
+              },
+              "leave_one_fold_min": -0.00590866080782961,
+              "leave_one_fold_max": 0.019694089111322127
+            },
+            "own_conditional_on_opposing": {
+              "mean_gain": 0.025475978088989482,
+              "relative_gain": 0.06230334989762055,
+              "positive_folds": 4,
+              "fold_gains": {
+                "79": 0.045893402392811145,
+                "80": 0.028586065222677495,
+                "82": -0.030100432983642955,
+                "83": 0.006582143012667463,
+                "84": -0.037549413598562564,
+                "85": 0.13944410448798633
+              },
+              "leave_one_fold_min": 0.002682352809190114,
+              "leave_one_fold_max": 0.03808105642649989
+            },
+            "upper_half_given_own_secondary": {
+              "mean_gain": -0.045218496213768083,
+              "relative_gain": -0.1189634500512766,
+              "positive_folds": 1,
+              "fold_gains": {
+                "79": -0.024377873106258274,
+                "80": -0.008839657573166432,
+                "82": -0.00105471468207248,
+                "83": -0.02425008109839466,
+                "84": -0.22401486135327053,
+                "85": 0.011226210530553893
+              },
+              "leave_one_fold_min": -0.056507437562632476,
+              "leave_one_fold_max": -0.009459223185867593
+            },
+            "total_resource_context_only": {
+              "mean_gain": 0.10523753706236894,
+              "relative_gain": 0.2168318706303005,
+              "positive_folds": 4,
+              "fold_gains": {
+                "79": 0.14374972000462005,
+                "80": 0.06996873784883938,
+                "82": -0.036363929428780015,
+                "83": 0.02009495978620557,
+                "84": -0.049032799352959344,
+                "85": 0.48300853351628803
+              },
+              "leave_one_fold_min": 0.029683337771585116,
+              "leave_one_fold_max": 0.1360916043454346
+            }
+          },
+          "mean_fractional_cross_entropy": {
+            "CF": 0.4853416463016154,
+            "CF_BG": 0.409590781733781,
+            "CF_BG_OWN": 0.3801041092392465,
+            "CF_BG_OPP": 0.4089022200387727,
+            "CF_BG_SAME": 0.38556157526427337,
+            "CF_BG_OWN_OPP": 0.3834262419497832,
+            "CF_BG_OWN_HALF": 0.4253226054530146
+          }
+        },
+        "understory": {
+          "species": [
+            "rhinophylla pumilio",
+            "carollia perspicillata",
+            "carollia brevicauda"
+          ],
+          "genera": 2,
+          "folds": 6,
+          "contrasts": {
+            "own_vs_opposing_primary": {
+              "mean_gain": 0.007811151763820354,
+              "relative_gain": 0.02682794273332954,
+              "positive_folds": 4,
+              "fold_gains": {
+                "79": -0.0023155905058385162,
+                "80": 0.03020513899279037,
+                "82": 0.000631394155414397,
+                "83": 0.02415921739244753,
+                "84": 0.0070057619931653825,
+                "85": -0.012819011445057038
+              },
+              "leave_one_fold_min": 0.003332354318026351,
+              "leave_one_fold_max": 0.011937184405595833
+            },
+            "own_vs_background": {
+              "mean_gain": 0.026097769383249262,
+              "relative_gain": 0.0843376349048131,
+              "positive_folds": 4,
+              "fold_gains": {
+                "79": -0.00046119704342498236,
+                "80": 0.10474084819799956,
+                "82": -0.01716780057698364,
+                "83": 0.04427091507112718,
+                "84": 0.009606951779258854,
+                "85": 0.015596898871518605
+              },
+              "leave_one_fold_min": 0.010369153620299203,
+              "leave_one_fold_max": 0.034750883375295846
+            },
+            "own_vs_same_guild": {
+              "mean_gain": 0.00460051774962066,
+              "relative_gain": 0.015976977888623012,
+              "positive_folds": 4,
+              "fold_gains": {
+                "79": -0.0002628004584918353,
+                "80": 0.004344144604673861,
+                "82": -0.002532879742332017,
+                "83": 0.004134163951131864,
+                "84": 0.01194234714866893,
+                "85": 0.009978130994073159
+              },
+              "leave_one_fold_min": 0.0031321518698110063,
+              "leave_one_fold_max": 0.0060271972480111955
+            },
+            "own_conditional_on_opposing": {
+              "mean_gain": 0.012972242888535018,
+              "relative_gain": 0.044554068319144595,
+              "positive_folds": 2,
+              "fold_gains": {
+                "79": -0.004080258423425742,
+                "80": 0.0700990779565735,
+                "82": -0.018841305964152233,
+                "83": 0.03519115260534961,
+                "84": -9.199235529955274e-05,
+                "85": -0.004443216487835466
+              },
+              "leave_one_fold_min": 0.0015468758749273225,
+              "leave_one_fold_max": 0.01933495265907247
+            },
+            "upper_half_given_own_secondary": {
+              "mean_gain": -0.01924689799808148,
+              "relative_gain": -0.06792715243443267,
+              "positive_folds": 2,
+              "fold_gains": {
+                "79": 0.007287577082563626,
+                "80": 0.015037202409406536,
+                "82": -0.002384968186448677,
+                "83": -0.021393065056439065,
+                "84": -0.09757406345963582,
+                "85": -0.01645407077793548
+              },
+              "leave_one_fold_min": -0.026103718079579084,
+              "leave_one_fold_max": -0.003581464905770612
+            },
+            "total_resource_context_only": {
+              "mean_gain": 0.0695888135146872,
+              "relative_gain": 0.1971717686479634,
+              "positive_folds": 5,
+              "fold_gains": {
+                "79": 0.01283930552295473,
+                "80": 0.2070296331151496,
+                "82": -0.02080169650231481,
+                "83": 0.058076446038704044,
+                "84": 0.005303562837156495,
+                "85": 0.1550856300764731
+              },
+              "leave_one_fold_min": 0.04210064959459471,
+              "leave_one_fold_max": 0.08766691551808758
+            }
+          },
+          "mean_fractional_cross_entropy": {
+            "CF": 0.3529349764008722,
+            "CF_BG": 0.3094439322694343,
+            "CF_BG_OWN": 0.283346162886185,
+            "CF_BG_OPP": 0.2911573146500054,
+            "CF_BG_SAME": 0.2879466806358057,
+            "CF_BG_OWN_OPP": 0.27818507176147034,
+            "CF_BG_OWN_HALF": 0.3025930608842665
+          }
+        }
+      },
+      "between_guild_gain_differences": {
+        "own_vs_opposing_primary": {
+          "canopy_minus_understory_gain": 0.02098695903570578,
+          "fold_differences": {
+            "79": 0.04696177602700291,
+            "80": -0.002111956031126197,
+            "82": -0.019035806624108226,
+            "83": -0.023200111487529873,
+            "84": -0.022898341083270046,
+            "85": 0.14620619341326613
+          },
+          "positive_folds": 2,
+          "leave_one_fold_min": -0.004056887839806289,
+          "leave_one_fold_max": 0.02982437314035291
+        },
+        "own_vs_background": {
+          "canopy_minus_understory_gain": 0.003388903111285202,
+          "fold_differences": {
+            "79": 0.04932910214688782,
+            "80": -0.061378550794703904,
+            "82": -0.011317554719445136,
+            "83": -0.034330808509860755,
+            "84": -0.06412287329941102,
+            "85": 0.1421541038442442
+          },
+          "positive_folds": 2,
+          "leave_one_fold_min": -0.0243641370353066,
+          "leave_one_fold_max": 0.016891258393424445
+        },
+        "own_vs_same_guild": {
+          "canopy_minus_understory_gain": 0.000856948275406171,
+          "fold_differences": {
+            "79": -0.008702464389810455,
+            "80": 0.05794395558463518,
+            "82": -0.02169342522872196,
+            "83": 0.006025657678752128,
+            "84": -0.07766799655511858,
+            "85": 0.049235962562700714
+          },
+          "positive_folds": 3,
+          "leave_one_fold_min": -0.01056045318643963,
+          "leave_one_fold_max": 0.016561937241511122
+        },
+        "own_conditional_on_opposing": {
+          "canopy_minus_understory_gain": 0.012503735200454467,
+          "fold_differences": {
+            "79": 0.04997366081623689,
+            "80": -0.041513012733896,
+            "82": -0.011259127019490722,
+            "83": -0.028609009592682144,
+            "84": -0.03745742124326301,
+            "85": 0.1438873209758218
+          },
+          "positive_folds": 2,
+          "leave_one_fold_min": -0.013772981954618999,
+          "leave_one_fold_max": 0.023307084787324562
+        },
+        "upper_half_given_own_secondary": {
+          "canopy_minus_understory_gain": -0.025971598215686603,
+          "fold_differences": {
+            "79": -0.0316654501888219,
+            "80": -0.023876859982572968,
+            "82": 0.001330253504376197,
+            "83": -0.0028570160419555957,
+            "84": -0.12644079789363472,
+            "85": 0.027680281308489374
+          },
+          "positive_folds": 2,
+          "leave_one_fold_min": -0.0367019741205218,
+          "leave_one_fold_max": -0.005877758280096979
+        },
+        "total_resource_context_only": {
+          "canopy_minus_understory_gain": 0.03564872354768175,
+          "fold_differences": {
+            "79": 0.13091041448166532,
+            "80": -0.1370608952663102,
+            "82": -0.015562232926465205,
+            "83": -0.037981486252498475,
+            "84": -0.05433636219011584,
+            "85": 0.3279229034398149
+          },
+          "positive_folds": 2,
+          "leave_one_fold_min": -0.022806112430744884,
+          "leave_one_fold_max": 0.07019064731048014
+        }
+      }
+    }
+  },
+  "projection_gain_decomposition": [
+    {
+      "frame": "core",
+      "guild": "canopy",
+      "raw_gain": 0.006515605354857343,
+      "clipped_gain": 0.0005921209285777572,
+      "opposing_mse_removed": 0.021579019368578436,
+      "own_mse_removed": 0.01565553494229882,
+      "relative_outside_error_advantage": 0.0059234844262796155,
+      "fraction_of_raw_gain_removed": 0.9091226530261943,
+      "identity_error": 2.970713952610282e-17
+    },
+    {
+      "frame": "core",
+      "guild": "understory",
+      "raw_gain": 0.05233300467417869,
+      "clipped_gain": 0.026838141121883062,
+      "opposing_mse_removed": 0.09651749675018724,
+      "own_mse_removed": 0.07102263319789162,
+      "relative_outside_error_advantage": 0.02549486355229562,
+      "fraction_of_raw_gain_removed": 0.4871660572715958,
+      "identity_error": 6.938893903907228e-18
+    },
+    {
+      "frame": "broad",
+      "guild": "canopy",
+      "raw_gain": 0.0042934099572230445,
+      "clipped_gain": -0.0016711000659393241,
+      "opposing_mse_removed": 0.03815301270938615,
+      "own_mse_removed": 0.03218850268622381,
+      "relative_outside_error_advantage": 0.005964510023162339,
+      "fraction_of_raw_gain_removed": 1.3892244352598893,
+      "identity_error": 2.927345865710862e-17
+    },
+    {
+      "frame": "broad",
+      "guild": "understory",
+      "raw_gain": 0.008695261174787472,
+      "clipped_gain": 0.00546113052916055,
+      "opposing_mse_removed": 0.026538840535368285,
+      "own_mse_removed": 0.02330470988974137,
+      "relative_outside_error_advantage": 0.0032341306456269148,
+      "fraction_of_raw_gain_removed": 0.3719417485704183,
+      "identity_error": 6.938893903907228e-18
+    }
+  ],
+  "interpretation_constraints": [
+    "Broad understory fractional logit fails only positive-fold frequency: 3/6 rather than required 4/6; its positive mean survives every single-fold omission.",
+    "Core understory fractional logit guild mean is positive in 5/5 folds, but Carollia brevicauda species mean is negative.",
+    "Broad fractional logit canopy has a larger mean primary gain, while understory has the larger gain in 4/6 folds; removing fold85 reverses the mean between-guild contrast.",
+    "Clipped ridge passes understory consistency and understory-favored between-guild direction in both frames, but fractional logit does not.",
+    "Cross-entropy is secondary and cannot replace the failed primary MSE decision.",
+    "Upper-half foliage has adverse fractional-logit mean effects in canopy under both frames and in broad understory; no stable foliage effect is supported.",
+    "Own-versus-same-guild result changes with model: understory logit positive, clipped ridge negative in both frames; do not claim model-robust species-specific matching.",
+    "Projection mechanically reduces absolute squared error; the fraction of raw contrast removed is not a fraction of biological effect.",
+    "Core and broad overlap, six species cover four genera with guild-genus confounding, and checklist/range-map proxies do not establish local resources, foraging height or causality.",
+    "The consistency flag is descriptive, not a significance test or equivalence test; this is post hoc model sensitivity on known FG4 data."
+  ],
+  "numerical_note_acknowledgment": "Pre-ecological synthetic Armijo roundoff guard documented before ecological fits; statistical objective, convergence thresholds and agreement gates unchanged. This review does not independently repeat numerical certification."
+}
