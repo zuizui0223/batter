@@ -1,0 +1,107 @@
+name: B58A full MODIS environment aggregation
+on:
+  push:
+    branches: [prospective/macro-foliage-richness-20261206]
+    paths: ['.github/workflows/macro-layered-b58a-modis-full.yml', 'prospective/macro_layered_sdm/stage_b58a_modis_full.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 pyproj==3.7.1 scipy==1.15.3 requests==2.32.5 pyhdf
+      - name: Recover pinned environment-only inputs and passed pilot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered
+          gh api repos/zuizui0223/batter/actions/artifacts/15965495377/zip > recovered/audit.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15964809694/zip > recovered/modis.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15967894230/zip > recovered/pilot.zip
+          python - <<'PY'
+          import hashlib,io,zipfile,json
+          from pathlib import Path
+          p=Path("recovered");b=(p/"pilot.zip").read_bytes()
+          assert hashlib.sha256(b).hexdigest()=="be14bbcdc791ec6d28ece8c19d82e8d6d492e85a1c171b9d0673c774024181c7"
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+              assert z.testzip() is None
+              n=[k for k in z.namelist() if k.endswith("pilot_receipt.json")];assert len(n)==1
+              b=z.read(n[0]);assert json.loads(b)["status"]=="PASS"
+              (p/"pilot_receipt.json").write_bytes(b)
+          PY
+      - run: python prospective/macro_layered_sdm/stage_b58a_modis_full.py recovered inventory inventory
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b58a-full-inventory
+          path: inventory/
+          retention-days: 30
+          if-no-files-found: error
+  ingest:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 pyproj==3.7.1 scipy==1.15.3 requests==2.32.5 earthaccess==1.0.0 pyhdf
+      - uses: actions/download-artifact@v4
+        with:
+          name: b58a-full-inventory
+          path: recovered
+      - name: Ingest frozen shard
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+        run: python prospective/macro_layered_sdm/stage_b58a_modis_full.py recovered shard_output shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b58a-shard-${{ matrix.shard }}
+          path: shard_output/
+          retention-days: 30
+          if-no-files-found: error
+  merge:
+    needs: [inventory, ingest]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 pyproj==3.7.1 scipy==1.15.3 requests==2.32.5 pyhdf
+      - uses: actions/download-artifact@v4
+        with:
+          name: b58a-full-inventory
+          path: recovered
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: b58a-shard-*
+          path: recovered
+      - name: Recover pinned environment and catalog receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15965495377/zip > recovered/audit.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15964809694/zip > recovered/modis.zip
+      - run: python prospective/macro_layered_sdm/stage_b58a_modis_full.py recovered full_modis merge
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b58a-full-modis-environment
+          path: full_modis/
+          retention-days: 30
+          if-no-files-found: error
