@@ -174,6 +174,21 @@ if ref_gate:
         rows,_=literature(mo,both,allmatched,ecto)
         a,pr=cv(rows,"literature",samec);a["eligible_rows"]=len(rows);a["eligible_species"]=len({r["bat"] for r in rows});a["eligible_citations"]=len({r["unit"] for r in rows})
         results["literature"][tag]=a;PRED.extend([{"analysis":"literature_"+tag,**r} for r in pr]);emit("B59F_LITERATURE",{"arm":tag,**a})
+    # Geographic transfer only on references with uniquely resolved full-source geographic group.
+    windows={"Europe":(-12,40,35,72),"North_America":(-170,-50,15,70),"East_Asia":(73,146,15,60),
+             "South_America":(-90,-30,-60,15),"Africa":(-20,52,-35,35),"Australasia":(110,180,-50,-10)}
+    la=pd.to_numeric(D.latitude,errors="coerce");lo=pd.to_numeric(D.longitude,errors="coerce")
+    reg=np.full(len(D),"",dtype=object)
+    for g,(x0,x1,y0,y1) in windows.items():
+        j=(lo>=x0)&(lo<x1)&(la>=y0)&(la<y1)
+        req((reg[j]=="").all(),"nonoverlapping fixed windows");reg[j]=g
+    geo=D[["ref"]].copy();geo["region"]=reg
+    safe={r:next(iter(set(q.region))) for r,q in geo[geo.ref.ne("")].groupby("ref") if len(set(q.region))==1 and q.region.iloc[0]!=""}
+    geo_rows=[{**r,"group":safe[r["unit"]]} for r in p0 if r["unit"] in safe]
+    a,pr=cv(geo_rows,"literature",True)
+    a["eligible_rows"]=len(geo_rows);a["safe_citations"]=len(safe);a["available_regions"]=len(set(safe.values()))
+    if a["held_groups"]<3:a["status"]="SUPPORT_STOP_DESCRIPTIVE_ONLY";a["screen_pass"]=False
+    results["literature"]["held_region"]=a;PRED.extend([{"analysis":"literature_held_region",**r} for r in pr]);emit("B59F_LITERATURE",{"arm":"held_region",**a})
 else:results["literature"]["primary"]={"status":"SOURCE_STOP","reason":"Original publication grouping not recovered"}
 # Saved same-coded pairs; no refit or reweighting of B58Y source geometry.
 p=csv(Y["matched_congeneric_pairs.csv.gz"],compression="gzip")
