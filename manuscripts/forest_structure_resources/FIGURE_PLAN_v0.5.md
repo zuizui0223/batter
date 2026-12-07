@@ -1,0 +1,7 @@
+# v0.5 publication figures
+
+The fixed numeric data and v0.4 figure meanings are unchanged. Main Figures 1–2 and supplementary S1–S4 retain original source files and captions. New Fig. 3, Fig. 4 and Fig. S5 were redrawn at 180 mm width with 7–9 pt type, PDF/SVG and 600 dpi PNG/RGB TIFF. [All new exports](https://github.com/zuizui0223/batter/actions/runs/47838621813/artifacts/16067193477) (finite retention); [reproducible generator](export_figures_v0.5.py); [export audit](FIGURE_EXPORT_RECEIPT_v0.5.json).
+
+Placement in shortened text: Fig. 1 Results 3.1, Fig. 2 Results 3.2, Fig. 3A–B Results 3.3, Fig. 3C–D Results 3.4, Fig. 4 Results 3.5, Fig. S5 Results 3.6. The v0.4 captions are retained in [FIGURE_PLAN_AND_CAPTIONS_EN_v0.4.md](FIGURE_PLAN_AND_CAPTIONS_EN_v0.4.md), except Fig. 3D now uses paired dots (common grey circle, phylogeny teal diamond) connected by a line, and Fig. 4A uses horizontal reference intervals with dashed observed values. Fig. 3A–B use actual spacing of the fixed SD values. Fig. 4B–C use shared observed/reference legend. Fig. S5 uses a symmetric −1 to +1 correlation colour scale. Map changes are still conditional scenarios, not observed local gradients.
+
+No new model fitted. Initial export stopped on out-of-axes tick labels; explicit tick positions resolved this and the final run completed. The three PDF renders were inspected. Final journal-specific dimension and all legacy figure production checks remain pending.
