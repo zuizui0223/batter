@@ -11,7 +11,6 @@ spec=importlib.util.spec_from_file_location("mechanism",HERE.parent/"phylogeneti
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 OUT=HERE/"results"
 ENV=("canopy","profile","aligned","heightgap")
-m.BASE=ENV
 TRAITS=("plant","AR","PF")
 def context(profile,geometry=False):
     return ("canopy",profile)+(("heightgap",) if geometry else ())+TRAITS+tuple(x+":"+profile for x in TRAITS)
@@ -78,6 +77,7 @@ def run(d,K,meta):
 def main():
     OUT.mkdir(exist_ok=True)
     rosters,K=m.inputs();d=rosters["joint11"]
+    m.BASE=ENV
     meta=metadata()
     meta.to_csv(OUT/"aligned_pavd.csv",index=False)
     rows,coef,cov=run(d,K,meta)
