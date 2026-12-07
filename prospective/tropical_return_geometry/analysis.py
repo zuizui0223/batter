@@ -41,14 +41,16 @@ def inventory():
         if u.hostname not in {"data.ceda.ac.uk","dap.ceda.ac.uk"} or not path.startswith(PREFIX+"/") or not name.lower().endswith(".laz"):continue
         urls[name]="https://dap.ceda.ac.uk"+u.path
     R["listing"]["laz_names"]=sorted(urls)
+    print("TROPICAL_LISTING",json.dumps(R["listing"]),flush=True)
     require(len(urls)==4,"directory does not expose exactly four published LAZ files")
     mapping={}
     for name,url in urls.items():
         t=re.sub(r"[^a-z0-9]","",name.lower())
-        hits=[p for p in PLOTS if re.sub(r"[^a-z0-9]","",p.lower()) in t]
+        hits=[p for p in PLOTS if (p=="IRD-CNES" and "ird" in t and "cnes" in t) or (p!="IRD-CNES" and p.lower().removeprefix("fg") in t)]
         require(len(hits)==1,"plot filename not uniquely matched")
         require(hits[0] not in mapping,"duplicate plot")
         mapping[hits[0]]=(name,url)
+        print("TROPICAL_NAME_MATCH",hits[0],name,flush=True)
     require(set(mapping)==set(PLOTS),"missing published plot")
     return mapping
 def download(name,url):
