@@ -1,0 +1,21 @@
+name: EL direct behavioral data intake
+on:
+  push:
+    branches:
+      - 'analysis/el-vertical-niche-turnover-20261206'
+    paths:
+      - 'prospective/el_vertical_niche_turnover/direct_behavior_sources/intake.py'
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'prospective/el_vertical_niche_turnover/direct_behavior_sources/intake.py'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: el-direct-behavior-intake
+          path: direct_behavior_intake/
+          retention-days: 14
