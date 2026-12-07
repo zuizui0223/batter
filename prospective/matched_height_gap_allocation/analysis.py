@@ -6,7 +6,6 @@ import json
 import numpy as np
 import pandas as pd
 from scipy.special import expit
-from scipy.optimize import minimize
 from threadpoolctl import threadpool_limits
 
 HERE=Path(__file__).resolve().parent
@@ -89,10 +88,27 @@ def predict(train,test,model,pen):
     def obj(beta):
         eta=x@beta;p=expit(eta)
         return np.sum(w*(np.logaddexp(0,eta)-y*eta))+.5*np.sum(penalty*beta**2), x.T@(w*(p-y))+penalty*beta
-    fit=minimize(obj,np.zeros(x.shape[1]),jac=True,method="L-BFGS-B",options={"ftol":1e-13,"gtol":1e-9,"maxiter":1000})
-    if not fit.success:raise RuntimeError(fit.message)
-    assert np.max(np.abs(obj(fit.x)[1]))<2e-6
-    return np.clip(expit(z@fit.x),1e-12,1-1e-12),list(zip(names,fit.x))
+    # Strictly convex objective (all ridge penalties positive). Newton with
+    # Armijo backtracking avoids L-BFGS-B roundoff near the stationary point.
+    beta=np.zeros(x.shape[1])
+    for step in range(100):
+        val,grad=obj(beta)
+        if np.max(np.abs(grad))<1e-9:break
+        prob=expit(x@beta)
+        hessian=x.T@((w*prob*(1-prob))[:,None]*x)+np.diag(penalty)
+        direction=np.linalg.solve(hessian,grad)
+        decrease=grad@direction
+        size=1.
+        for _ in range(60):
+            candidate=beta-size*direction
+            if obj(candidate)[0]<=val-1e-4*size*decrease+1e-15:
+                beta=candidate
+                break
+            size*=.5
+        else:raise RuntimeError("Newton line search failed")
+    else:raise RuntimeError("Newton iteration limit")
+    assert np.max(np.abs(obj(beta)[1]))<2e-6
+    return np.clip(expit(z@beta),1e-12,1-1e-12),list(zip(names,beta))
 def design(d,scheme):
     if scheme=="date":
         for date in sorted(d.date.unique()):yield date,d[d.date!=date],d[d.date==date]
