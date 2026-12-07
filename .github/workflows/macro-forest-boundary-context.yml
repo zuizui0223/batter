@@ -1,0 +1,62 @@
+name: Macro native forest boundary context
+on:
+  push:
+    branches:
+      - analysis/phylogenetic-layer-meta-regression-20261207
+    paths:
+      - 'prospective/macro_forest_boundary_context/**'
+      - '.github/workflows/macro-forest-boundary-context.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: bca6a2e68cdea296899ddbff10752e985e200c8b
+          path: prior
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.5.5 pandas==3.1.1 scipy==1.18.1 rasterio pyproj
+      - name: Recover exact archived inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C prior rev-parse HEAD)" = bca6a2e68cdea296899ddbff10752e985e200c8b
+          mkdir -p archives
+          fetch() {
+            local id="$1" digest="$2" dest="$3"
+            local archive="archives/$id.zip"
+            mkdir -p "$dest"
+            curl --fail --silent --show-error --location --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$archive"
+            printf '%s  %s\n' "$digest" "$archive" | sha256sum --check --strict
+            unzip -tq "$archive"
+            unzip -oq "$archive" -d "$dest"
+          }
+          fetch 15007174727 a5a08ae265f9729cd0b57f820b88b8440199288749006cb14dd82ee38616cbbb pilot
+          fetch 15043808816 b17bf5144a13570c0bf64c74c98a026c317a977a59acbd098128198efaccc3f0 baseline_terrain
+          fetch 15067409945 05d6e2b224ec82cbe6bcd429119d760357a8e7c0499fc4ff068ef2cc0aaa2e78 .
+          fetch 15070306227 7accd3a2be2c5f70ac8bfc6264af0e2c23fdd8637b0c8b266de60f9957590d8d .
+      - run: python prospective/macro_forest_boundary_context/extract.py
+      - run: python prospective/macro_forest_boundary_context/analysis.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: macro-forest-boundary-context-results
+          path: prospective/macro_forest_boundary_context/results/
+          retention-days: 90
