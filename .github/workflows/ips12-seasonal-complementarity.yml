@@ -1,0 +1,37 @@
+name: IPS12 measured seasonal food portfolio
+on:
+  push:
+    branches: [analysis/integrated-predictive-shapley-20261207]
+    paths:
+      - .github/workflows/ips12-seasonal-complementarity.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  complementarity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 numpy==2.2.6
+      - name: Retrieve exact food sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir ips12_inputs
+          gh api repos/zuizui0223/batter/actions/artifacts/15970516029/zip > ips12_inputs/b58f.zip
+          gh api repos/zuizui0223/batter/git/blobs/2ba5af4fc7c691174d872001e57234e5bc9d19da --jq .content | base64 -d > ips12_inputs/input.b64
+          cp prospective/integrated_predictive_shapley/IPS11B_RESULT.json ips12_inputs/ips11b.json
+      - run: python prospective/integrated_predictive_shapley/ips12.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ips12-seasonal-complementarity
+          path: ips12_output/
+          if-no-files-found: error
+          retention-days: 90
