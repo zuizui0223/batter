@@ -1,4 +1,4 @@
-import csv,json,hashlib,threading,time,requests
+import csv,json,hashlib,threading,time,requests,zipfile,io
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 O=Path("common_plant_facets");O.mkdir(exist_ok=True)
@@ -40,7 +40,13 @@ def match(row):
         q.update(status="MATCHED",key=k,genus_key=g,taxonomic_status=d["status"])
     except Exception as e:q.update(status="ERROR",error=repr(e)[:300])
     return q
-with ThreadPoolExecutor(max_workers=5) as ex:matches=list(ex.map(match,names))
+raw=Path("prior_matches.zip").read_bytes()
+assert sha(raw)=="e9db6b60acb570af836727bf4ab6ddfab6e146bcfaeee314c8cbe9b6b4b4422f"
+with zipfile.ZipFile(io.BytesIO(raw)) as z:
+    assert z.testzip() is None
+    matches=json.loads(z.read("matches.json"))
+assert [q["name"] for q in matches]==[n["accepted_name"] for n in names]
+assert all(q["status"]=="MATCHED" for q in matches)
 (O/"matches.json").write_text(json.dumps(matches,indent=2,ensure_ascii=False))
 good=[q for q in matches if q["status"]=="MATCHED"]
 keys=sorted(set(q["key"] for q in good));genera=sorted(set(q["genus_key"] for q in good))
@@ -74,7 +80,13 @@ ks=set(map(str,keys));cache={}
 for j in [len(cells)//6,len(cells)//2,5*len(cells)//6]:
     row=cells[j];pid=int(row["parent_id"])
     try:
-        a=facets(row,genera);b=facets(row,keys,True)
+        a=facets(row,genera)
+        chunks=[facets(row,keys[j:j+80],True) for j in range(0,len(keys),80)]
+        b={"status":"COMPLETE","species":{},"chunks":chunks,"total":0}
+        for q in chunks:
+            if q["status"]!="COMPLETE":b["status"]="CHUNK_STOP";continue
+            assert not (set(b["species"]) & set(q["species"]))
+            b["species"].update(q["species"]);b["total"]+=q["total"]
         eq=a["status"]==b["status"]=="COMPLETE" and {k:v for k,v in a["species"].items() if k in ks}==b["species"] and set(b["species"])<=ks
         report["pilot"].append({"pid":pid,"passed":eq,"target_group":a,"resource_only":b})
         if eq:cache[pid]=a

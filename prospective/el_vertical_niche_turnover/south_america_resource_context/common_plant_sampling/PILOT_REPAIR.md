@@ -1,0 +1,1 @@
+Run 47760653092: 218 exact or explicit synonym matches; genus-key query HTTP200 on all three pilot cells, 218-key independent comparison HTTP400. Reuse checksum-pinned matching artifact16034201229, divide direct-resource comparison into disjoint chunks <=80 keys. Sum non-overlapping species facets; no selection or filter changes. No ecological score examined.
