@@ -1,0 +1,31 @@
+name: PCC2 gradient random slope validation
+on:
+  push:
+    branches: [analysis/phylogenetic-gradient-pcc2-20261208]
+    paths: ['.github/workflows/pcc2-gradient.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas scipy threadpoolctl
+      - run: python prospective/phylogenetic_gradient_pcc2/gradient.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pcc2-gradient-results
+          path: prospective/phylogenetic_gradient_pcc2/PCC2_*.json
+          retention-days: 90
