@@ -1,0 +1,22 @@
+name: EL publisher supplement audit
+on:
+  push:
+    branches:
+      - 'analysis/el-vertical-niche-turnover-20261206'
+    paths:
+      - 'prospective/el_vertical_niche_turnover/direct_behavior_sources/elife_supplement.py'
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install openpyxl
+      - run: python 'prospective/el_vertical_niche_turnover/direct_behavior_sources/elife_supplement.py'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: elife-publisher-supplement
+          path: elife_publisher_supplement/
+          retention-days: 14
