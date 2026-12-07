@@ -49,15 +49,18 @@ try:
     if not selected:raise ValueError("empty window")
     S=fetch(*files[1])
     if S is None:raise ValueError("species data access stop")
-    seen=set();unknown=0;nr=0;ns=0
-    with S.open(encoding="utf-8-sig",newline="") as f,(out/"DT_window.tsv").open("w",newline="",encoding="utf-8") as dest:
+    seen=set();unknown=0;nr=0;ns=0;invalid_utf8_rows=0;invalid_utf8_window_rows=0
+    with S.open(encoding="utf-8-sig",errors="surrogateescape",newline="") as f,(out/"DT_window.tsv").open("w",newline="",encoding="utf-8",errors="surrogateescape") as dest:
         reader=csv.DictReader(f,delimiter="\t");cols=reader.fieldnames;report["DT_columns"]=cols;assert key in cols
         wr=csv.DictWriter(dest,fieldnames=cols,delimiter="\t");wr.writeheader()
         for row in reader:
             nr+=1;pid=row[key]
+            invalid=any(0xDC80<=ord(ch)<=0xDCFF for value in row.values() if isinstance(value,str) for ch in value)
+            invalid_utf8_rows+=int(invalid)
+            invalid_utf8_window_rows+=int(invalid and pid in selected)
             if pid not in keys:unknown+=1
             if pid in selected:wr.writerow(row);seen.add(pid);ns+=1
-    report.update(status="WINDOW_RECOVERED",DT_rows=nr,DT_window_rows=ns,window_plots_with_DT=len(seen),DT_keys_not_in_header=unknown)
+    report.update(status="WINDOW_RECOVERED",DT_rows=nr,DT_window_rows=ns,window_plots_with_DT=len(seen),DT_keys_not_in_header=unknown,invalid_utf8_rows=invalid_utf8_rows,invalid_utf8_window_rows=invalid_utf8_window_rows)
     for p in (out/"header_window.tsv",out/"DT_window.tsv"):report[p.name+"_sha256"]=hashlib.sha256(p.read_bytes()).hexdigest()
 except Exception as e:report.update(status="SOURCE_OR_SCHEMA_STOP",error=repr(e)[:400])
 (out/"receipt.json").write_text(json.dumps(report,indent=2))
