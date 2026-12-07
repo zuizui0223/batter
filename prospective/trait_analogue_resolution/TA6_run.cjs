@@ -9,11 +9,11 @@ function analyze(input,predtext,arrays,field,reported,external,scenario='primary
  const E=JSON.parse(external),targets=E.candidates.map(t=>t.species);
  check(old.length===29&&targets.length===6&&targets.every(s=>!old.includes(s)),"target roster");
  const novel=E.candidates.map(t=>{
-   let q=t.specimens.filter(r=>r.length===8&&r.slice(1).every(v=>Number.isFinite(v)&&v>0));
+   let q=t.specimens.filter(r=>r.length===9&&r.slice(1).every(v=>Number.isFinite(v)&&v>0));
    if(scenario==="chiroderma_type_omitted"&&t.species==="chiroderma_villosum")q=q.filter(r=>!r[0].includes("Peters"));
    check(q.length>0,"complete specimens");let tr=T.filter(r=>r.species===t.species);
    check(tr.length===1&&+tr[0]["aspect.ratio"]>0&&+tr[0]["peak.f"]>0,"AR/PF "+t.species);
-   return {species:t.species,FL:mean(q.map(r=>r[1])),LD3:mean(q.map(r=>sum(r.slice(2,6)))),LD5:mean(q.map(r=>sum(r.slice(6,8)))),AR:+tr[0]["aspect.ratio"],PF:+tr[0]["peak.f"],vouchers:q.length,source:"Husson 1962 p."+t.page,ratio3_individual_mean:mean(q.map(r=>sum(r.slice(2,6))/r[1])),ratio5_individual_mean:mean(q.map(r=>sum(r.slice(6,8))/r[1]))};
+   return {species:t.species,FL:mean(q.map(r=>r[1])),LD3:mean(q.map(r=>sum(r.slice(2,6)))),LD5:mean(q.map(r=>sum(r.slice(6,9)))),AR:+tr[0]["aspect.ratio"],PF:+tr[0]["peak.f"],vouchers:q.length,source:"Husson 1962 p."+t.page,ratio3_individual_mean:mean(q.map(r=>sum(r.slice(2,6))/r[1])),ratio5_individual_mean:mean(q.map(r=>sum(r.slice(6,9))/r[1]))};
  });
  const traits=[...I.traits,...novel],sp=traits.map(t=>t.species),ix=new Map(sp.map((s,i)=>[s,i])),sites=new Map(I.sites.map(s=>[s.forest,s]));
  const nn=arrays["names.npy"],ages=arrays["ages_ma.npy"],draw=arrays["draw_indices.npy"],N=nn.shape[0],names=Array.from({length:N},(_,i)=>nn.get(i)),ai=new Map(names.map((x,i)=>[x,i]));check(ages.shape.join(",")===[20,N,N].join(",")&&draw.shape[0]===20&&N===126&&ai.size===N&&sp.every(s=>ai.has(s)),"npz schema/names "+JSON.stringify({shape:ages.shape,N,targets:targets.map(s=>[s,ai.get(s)])}));
