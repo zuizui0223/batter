@@ -60,3 +60,5 @@ python prospective/batter_vertical_db/verify_db.py check-v2.sqlite
 v2から、同じ採餌戦略の種対についてPR #104の全160件の森林別比較を再計算した。照合対象は種対・森林・方法、条件数、両種の相対上層利用率とその差。最大差は0.000000005パーセントポイント未満だった。系統共分散はPR #104の計算式を採用し、各樹集合の対角を含む15,627値を収録した。DBの整合性検査と外部キー照合は合格。SQLiteへ追加・更新する接続では `PRAGMA foreign_keys=ON` で外部キー制約を有効にする。
 
 [構築スクリプト](./build_db.py) · [追加テーブルと解析ビュー](./schema.sql) · [独立検算](./verify_db.py) · [PR #104の種対比較](../el_vertical_niche_turnover/same_strategy_forest/)
+
+[DB第2版を用いた同一採餌戦略の種対・森林構造・二層SDMの検証](../el_vertical_niche_turnover/dbv2_forest_structure/README.md)
