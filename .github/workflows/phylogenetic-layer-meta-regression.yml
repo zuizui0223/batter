@@ -1,0 +1,47 @@
+name: Phylogenetic layer meta-regression
+on:
+  push:
+    branches:
+      - analysis/phylogenetic-layer-meta-regression-20261207
+    paths:
+      - 'prospective/phylogenetic_layer_meta_regression/**'
+      - '.github/workflows/phylogenetic-layer-meta-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [capture, acoustic]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install numerical libraries
+        run: python -m pip install numpy pandas scipy threadpoolctl
+      - name: Reproduce variance estimates and held-forest forecasts
+        run: python prospective/phylogenetic_layer_meta_regression/analysis.py --method ${{ matrix.method }} --forecast --out results
+      - name: Compare executed variance estimates
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          import numpy as np
+          expected=pd.read_csv("prospective/phylogenetic_layer_meta_regression/variance_reml_executed.csv")
+          actual=pd.read_csv("results/variance_reml.csv")
+          pair=actual.merge(expected,on=["method","scenario"],suffixes=("_new","_old"),validate="one_to_one")
+          assert len(pair)==4
+          for col in ["var_phylogeny","var_species","var_forest","var_species_forest","objective"]:
+              np.testing.assert_allclose(pair[col+"_new"],pair[col+"_old"],rtol=1e-3,atol=1e-3)
+          print(pair[["method","scenario","var_phylogeny_new","var_phylogeny_old"]].to_string(index=False))
+          print(pd.read_csv("results/held_forest_summary.csv").to_string(index=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: meta-regression-${{ matrix.method }}
+          path: results/
