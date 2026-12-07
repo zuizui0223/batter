@@ -43,15 +43,11 @@ def inventory():
     R["listing"]["laz_names"]=sorted(urls)
     print("TROPICAL_LISTING",json.dumps(R["listing"]),flush=True)
     require(len(urls)==4,"directory does not expose exactly four published LAZ files")
-    mapping={}
-    for name,url in urls.items():
-        t=re.sub(r"[^a-z0-9]","",name.lower())
-        hits=[p for p in PLOTS if (p=="IRD-CNES" and "ird" in t and "cnes" in t) or (p!="IRD-CNES" and p.lower().removeprefix("fg") in t)]
-        require(len(hits)==1,"plot filename not uniquely matched")
-        require(hits[0] not in mapping,"duplicate plot")
-        mapping[hits[0]]=(name,url)
-        print("TROPICAL_NAME_MATCH",hits[0],name,flush=True)
-    require(set(mapping)==set(PLOTS),"missing published plot")
+    # Exact filenames verified in public inventory run 47810360131.
+    names={"FG5c1":"ALS_Paracou_2022_P5c1.laz","FG6c2":"ALS_Paracou_2022_P6c2.laz","FG8c4":"ALS_Paracou_2022_P8c4.laz","IRD-CNES":"ALS_Paracou_2022_CNESplot.laz"}
+    require(set(urls)==set(names.values()),"published plot filenames differ from verified inventory")
+    mapping={plot:(name,urls[name]) for plot,name in names.items()}
+    for plot,(name,url) in mapping.items():print("TROPICAL_NAME_MATCH",plot,name,flush=True)
     return mapping
 def download(name,url):
     q=R["files"];entry={"name":name,"url":url};q.append(entry)
