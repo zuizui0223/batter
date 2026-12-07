@@ -1,0 +1,21 @@
+name: EL independent function-space source intake III
+on:
+  push:
+    branches:
+      - 'analysis/el-vertical-niche-turnover-20261206'
+    paths:
+      - 'prospective/el_vertical_niche_turnover/direct_behavior_sources/function_space_intake_iii.py'
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python 'prospective/el_vertical_niche_turnover/direct_behavior_sources/function_space_intake_iii.py'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: el-function-space-intake-iii
+          path: function_space_intake_iii/
+          retention-days: 14
