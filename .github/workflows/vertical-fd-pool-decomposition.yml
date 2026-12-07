@@ -1,0 +1,35 @@
+name: Vertical FD shared-pool decomposition
+on:
+  push:
+    branches:
+      - analysis/phylogenetic-layer-meta-regression-20261207
+    paths:
+      - 'prospective/vertical_fd_pool_decomposition/**'
+      - '.github/workflows/vertical-fd-pool-decomposition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: reml-layer-sdm-results
+          path: source-forecasts
+          run-id: 47764478918
+          github-token: ${{ github.token }}
+      - run: python -m pip install numpy pandas scipy netCDF4 threadpoolctl
+      - run: python prospective/vertical_fd_pool_decomposition/analysis.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vertical-fd-pool-decomposition-results
+          path: prospective/vertical_fd_pool_decomposition/results/
+          retention-days: 90
