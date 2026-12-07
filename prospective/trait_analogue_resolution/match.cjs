@@ -1,0 +1,19 @@
+const fs=require('fs'),crypto=require('crypto');
+function analyze(text){
+const [h,...ls]=text.trim().split(/\r?\n/).map(x=>x.split(","));let numeric=["observed","coarse","bone","age","FLgap","W","D","A","J","DW","JA","DWsign","JAsign"];const rows=ls.map(l=>Object.fromEntries(h.map((k,i)=>[k,numeric.includes(k)?+l[i]:l[i]])));
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null,uniq=a=>[...new Set(a)],group=(a,f)=>{let m=new Map;for(let r of a){let k=f(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)}return m},check=(v,m)=>{if(!v)throw Error(m)};
+check(rows.length===550&&rows.every(r=>numeric.every(k=>Number.isFinite(r[k]))&&r.age>=0),"source rows");
+const lr=rows.filter(r=>r.coarse_group==="low"),pairs=lr.flatMap(r=>[{...r,focal:r.a,other:r.b},{...r,focal:r.b,other:r.a}]);
+let attrition={opposite_skeletal:0,same_genus_status:0,age:0,FLgap:0,coarse:0},ledger=[],metrics=["gap","DW","JA","W_error","D_error","A_error","J_error","W_sign","D_sign","A_sign","J_sign","age","log_age","FLgap","coarse","bone"];
+function v(r){let z={gap:Math.abs(r.observed),DW:r.DW,JA:r.JA,age:r.age,log_age:Math.log1p(r.age),FLgap:r.FLgap,coarse:r.coarse,bone:r.bone};for(let m of ["W","D","A","J"]){z[m+"_error"]=Math.abs(r[m]-r.observed);z[m+"_sign"]=r[m]===0||r.observed===0?.5:+(Math.sign(r[m])===Math.sign(r.observed));}return z}
+for(let [key,g] of group(pairs,r=>[r.forest,r.condition,r.focal].join("|"))){let hi=g.filter(r=>r.skeletal_group==="high"),lo=g.filter(r=>r.skeletal_group==="low");for(let H of hi)for(let L of lo){attrition.opposite_skeletal++;if(H.same_genus!==L.same_genus)continue;attrition.same_genus_status++;if(Math.abs(Math.log1p(H.age)-Math.log1p(L.age))>Math.log(1.5)+1e-12)continue;attrition.age++;if(Math.abs(H.FLgap-L.FLgap)>.15+1e-12)continue;attrition.FLgap++;if(Math.abs(H.coarse-L.coarse)>.25+1e-12)continue;attrition.coarse++;let a=v(H),b=v(L);ledger.push({forest:H.forest,condition:H.condition,focal:H.focal,high_other:H.other,low_other:L.other,same_genus:H.same_genus,high:a,low:b,diff:Object.fromEntries(metrics.map(k=>[k,a[k]-b[k]]))});}}
+function agg(g){let cc=[...group(g,r=>r.condition).values()];return Object.fromEntries(["high","low","diff"].map(k=>[k,Object.fromEntries(metrics.map(m=>[m,mean(cc.map(c=>mean([...group(c,r=>r.focal).values()].map(f=>mean(f.map(r=>r[k][m]))))))]))]));}
+const forests=[...group(ledger,r=>r.forest)].map(([forest,g])=>({forest,n:g.length,focals:uniq(g.map(x=>x.focal)).length,...agg(g)}));
+const summary=Object.fromEntries(["high","low","diff"].map(k=>[k,Object.fromEntries(metrics.map(m=>[m,mean(forests.map(f=>f[k][m]))]))]));
+const support={forests:forests.length,comparisons:ledger.length,distinct_triplets:uniq(ledger.map(r=>[r.focal,r.high_other,r.low_other].join("|"))).length,focals:uniq(ledger.map(r=>r.focal)).length,species:uniq(ledger.flatMap(r=>[r.focal,r.high_other,r.low_other])).length};
+const direction=Object.fromEntries(["gap","DW","JA"].map(k=>[k,forests.filter(f=>f.diff[k]>0).length]));
+const loo=forests.map((f,i)=>({forest:f.forest,...Object.fromEntries(["gap","DW","JA"].map(k=>[k,mean(forests.filter((_,j)=>j!==i).map(x=>x.diff[k]))]))}));
+const gate=support.forests>=6&&support.distinct_triplets>=10&&support.focals>=10&&summary.diff.gap>0&&summary.diff.DW>0&&summary.diff.JA>0&&direction.gap>=2*forests.length/3&&direction.DW>=2*forests.length/3&&loo.every(x=>x.gap>0&&x.DW>0);
+return {attrition,support,summary,direction,loo,forests,gate,ledger}
+}
+let a=process.argv.slice(2);if(a.length!==2)throw Error('ledger.csv out.json');let b=fs.readFileSync(a[0]);if(crypto.createHash('sha1').update(Buffer.from('blob '+b.length+'\0')).update(b).digest('hex')!=="8a76ad01e0e07d81841df02437bbcdb1a7d4b340")throw Error('source mismatch');fs.writeFileSync(a[1],JSON.stringify(analyze(b.toString('utf8')),null,2)+'\n',{flag:'wx'});
