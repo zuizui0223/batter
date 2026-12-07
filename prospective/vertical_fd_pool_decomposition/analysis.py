@@ -89,8 +89,11 @@ def mapped(D,plant,lookup):
     return pd.DataFrame(rows),pd.DataFrame(support),err
 def observed(D,plant,lookup):
     path=SRC/"field_inventory.csv";assert blob(path)=="e5a8e8e7ca22604c4d9805e2ab46a0655d397d3d"
-    x=pd.read_csv(path,keep_default_na=False)
-    x=x[(~x.forest.str.lower().str.contains("pedras"))&x.tree_match.astype(str).str.lower().eq("true")&(x.effort_ratio>0)].copy()
+    x=pd.read_csv(path)
+    for col in ("records","low","high","effort_ratio"):
+        x[col]=pd.to_numeric(x[col],errors="raise")
+    x=x[(~x.forest.str.lower().str.contains("pedras"))&x.tree_match.astype(str).str.lower().eq("true")&(x.effort_ratio>0)].dropna(subset=["records","low","high","effort_ratio"]).copy()
+    assert np.allclose(x.low+x.high,x.records)
     x=x[x.species.isin(lookup)]
     rows=[];support=[];rosters=[]
     for nmin in (5,10):
