@@ -1,0 +1,27 @@
+name: REML layer SDM transfer and projection
+on:
+  push:
+    branches:
+      - analysis/phylogenetic-layer-meta-regression-20261207
+    paths:
+      - 'prospective/phylogenetic_layer_sdm_update/**'
+      - '.github/workflows/reml-layer-sdm-update.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas scipy netCDF4 threadpoolctl
+      - run: python prospective/phylogenetic_layer_sdm_update/analysis.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reml-layer-sdm-results
+          path: prospective/phylogenetic_layer_sdm_update/results/
