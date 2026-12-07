@@ -1,0 +1,73 @@
+name: IPS7 floral height source admission
+on:
+  workflow_dispatch:
+  push:
+    branches: [analysis/integrated-predictive-shapley-20261207]
+    paths:
+      - .github/workflows/ips7-floral-height-intake.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - name: Public source identity and schema check
+        run: |
+          python - <<'PY'
+          import concurrent.futures,hashlib,io,json,pathlib,urllib.request,urllib.parse,zipfile
+          from collections import Counter
+          import openpyxl
+          root="https://zenodo.org/records/10527420/files/"
+          pins={"Mist-netting_bats.xlsx":"777acca28e0f59fc0103aac35daef92a","CameraTraps.xlsx":"473bb5273b8f2e5369b4bfca0385b829","Nectar measurements_Strata.xlsx":"85e2a40e1a61421e19f86219fff87f9a","Anthesis_CameraTraps.xlsx":"57b404fbaa622d368436a4c7155042cc"}
+          def empty(x):
+              return x is None or isinstance(x,str) and not x.strip()
+          def inspect(item):
+              name,md5=item
+              r={"file":name,"expected_md5":md5}
+              try:
+                  url=root+urllib.parse.quote(name,safe="")+"?download=1"
+                  req=urllib.request.Request(url,headers={"User-Agent":"Academic dataset provenance audit; Python urllib"})
+                  with urllib.request.urlopen(req,timeout=35) as response:
+                      raw=response.read(2_000_001)
+                  assert 0<len(raw)<=2_000_000 and raw[:2]==b"PK", "invalid workbook bytes"
+                  assert hashlib.md5(raw).hexdigest()==md5,"published MD5 mismatch"
+                  with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                      assert z.testzip() is None,"ZIP CRC failed"
+                  r.update(bytes=len(raw),md5=md5,sha256=hashlib.sha256(raw).hexdigest(),zip_crc=True)
+                  wb=openpyxl.load_workbook(io.BytesIO(raw),read_only=True,data_only=True)
+                  r["sheets"]=[]
+                  for ws in wb:
+                      assert ws.max_row<=10000 and ws.max_column<=200
+                      rows=list(ws.iter_rows(values_only=True))
+                      non=[i for i,row in enumerate(rows) if any(not empty(x) for x in row)]
+                      idx=non[0] if non else 0
+                      header=rows[idx] if rows else []
+                      cols=[]
+                      for j,h in enumerate(header):
+                          if empty(h): continue
+                          values=[x[j] for x in rows[idx+1:] if j<len(x) and not empty(x[j])]
+                          cols.append({"col":j+1,"header":str(h)[:180],"nonempty":len(values),"unique":len(set(map(str,values))),"types":dict(Counter(type(x).__name__ for x in values))})
+                      r["sheets"].append({"sheet":ws.title,"dimensions":[ws.max_row,ws.max_column],"nonempty_rows":len(non),"first_header_row":idx+1,"columns":cols})
+                  wb.close()
+                  r["status"]="bytes_and_schema_verified"
+              except Exception as e:
+                  r.update(status="source_stop",error=type(e).__name__+": "+str(e)[:250])
+              return r
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              result=list(pool.map(inspect,pins.items()))
+          report={"protocol":"75e66f8ca26a315fcb64098e84f6815baf572a47","doi":"10.5281/zenodo.10527420","ecological_fit":False,"workbooks":result,"all_verified":all(r["status"]=="bytes_and_schema_verified" for r in result),"warning":"Schema only. Keys, units, effort, and biological linkage require separate admission. No source-level records included."}
+          pathlib.Path("ips7-source-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False))
+          print("IPS7_REPORT="+json.dumps(report,ensure_ascii=False,allow_nan=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ips7-floral-height-schema
+          path: ips7-source-report.json
+          if-no-files-found: error
+          retention-days: 90
