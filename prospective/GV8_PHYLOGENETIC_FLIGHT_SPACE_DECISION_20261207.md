@@ -1,0 +1,32 @@
+# GV8-P dated phylogenetic flight-space classification — decision
+2026-12-07 JST. Original GV8 at cb52aa532bac30afc5cad23e975211cd1d5b27be, same Orkney et al. CT and author-coded ecology. No independent field measurements. Prior interrupted-turn analysis at 4d7155228479fe180df374a7060020a04dced6d0 completed [47824285731](https://github.com/zuizui0223/batter/actions/runs/47824285731), artifact 16061997778, SHA256 828d84eac002d5e27e84d94c4ac07b9251d635aaae75f5d8690b456cad174991. During this continuation a partially overlapping additional implementation was launched before that run was located. Distinct addition: full Laplace integration of fixed-coefficient and latent-effect estimation uncertainty, and joint posterior predictive orientation score conditional on discordance. Treat these as model sensitivity analyses on ONE dataset, not two independent confirmations.
+
+Protocol 37b63d1495d55128bf4ef8ca852ce026d356dd9e, code 83fb8f76dc80c9adabbd839574861dbe081b2c8c, workflow e810fbb286ef65e11654a17f067104a343593497. [Successful run 47825919930](https://github.com/zuizui0223/batter/actions/runs/47825919930), job 146652109255, [artifact 16062442015](https://github.com/zuizui0223/batter/actions/runs/47825919930/artifacts/16062442015), SHA256 registry 8749989f79ba1678f36ef3c195809c971dca174f569bba631716a0ef2b52a4f0. 2303 converged fits, max gradient 9.255e-10; original 62-taxon GV8 B/LS prediction replay max error 7.99e-11. 13359 held prediction rows, 11000 pair-score rows, zero fold stops (repeated settings/models, not independent samples). Exact GV8 blob 585e17c6c507892754012fa1eb3ca315dd7e8d40. Both official tree ZIP and member SHA verified. 61/62 exact names (unmatched mormoops_blainvillii; no synonym substitution), 14 open/47 clutter, 12 families, three mixed families (original four reduced by one), coarse 33 species/10 families/two mixed families. 20 tree indices 25..975, matched crown age 66.52 Ma, max tip-depth spread 1.99e-13, min K eigenvalue .000570505. Did not perform a separate overlap check with earlier field-species age matrix; identical official release and index selection checked. No estimated random-effect variance or calibrated coefficient CI; prior width fixed as sensitivity, Laplace approximation rather than full posterior sampling.
+
+## Broad classification (held whole family)
+Earlier run 47824285731 uses penalized MAP plug-in with tau^2=1, species CE P/PB/PLS=.597078/.659875/.440243; PLS vs PB +.219632, 33.28% lower, 11/12 families, all 20 tree gains positive (range .212111-.225666). Coarse PB/PS=.649984/.539149, 10/10 families positive, 20/20 trees. Mean-tree matched no-phylogeny B/LS=.648726/.439413. Conditional-residual-only integration gives P/PB/PLS=.601037/.655276/.456681. These are not new biological replication.
+
+Full Laplace model (N=intercept+phylogeny, B adds size, LS adds L and S), mean-tree species CE:
+
+| Fixed latent SD | N | B | LS |
+|---:|---:|---:|---:|
+| 0 | .597037 | .647361 | .451517 |
+| 1 | .603777 | .654734 | .471226 |
+| 2 (primary) | .627838 | .662268 | .523837 |
+| 4 | .653239 | .667379 | .604742 |
+
+Primary B->LS gain .138431, 20.90% lower; family-equal CE .668548->.523335, 11/12 family gains. Improvement versus B and N in all four fixed SD settings; all 20 individual trees primary species gain .128592-.148345, family gain .138839-.155715; all 20 positive versus N also. At SD4 LS species CE .604742 is slightly worse than train-prevalence .597109, so do not claim robustness to every reference. Balanced accuracy .443769->.621581 at SD2; SD4 LS .496960. Coarse33 B->S .668805->.598512 (10.51% lower), family .658824->.567380; weaker than prior plug-in result. LS improves B in primary fixed insect, edge0, Rmax sensitivities (.703073->.545644; .558133->.469262; .663111->.523747). Genus-held primary .429372->.389140; not independent tree holdout. Full-fit standardized LS coefficients L=-.466592, S=+.462915 at SD2, conditional Laplace SD .324931/.311119; L negative and S positive at all four chosen SDs, magnitudes attenuate with stronger phylogenetic covariance. L is common relative elongation, S relative third-to-fifth digit length. Relative ratios may still contain allometry. No significance claim.
+
+## Within-family conditional predictive orientation
+For 54 dependent discordant pairs across three mixed families, evaluate integrated joint predictive P(open taxon=1, clutter taxon=0) conditional on one open/one clutter; NOT the original GV8 fitted within-family pair-contrast regression. Family-equal CE (uniform .693147):
+| SD | B | LS |
+|---:|---:|---:|
+|0|.768169|.743978|
+|1|.712738|.699844|
+|2|.690127|.672825|
+|4|.688212|.673246|
+
+At primary SD2 improvement .017302 (2.51%) versus B; LS versus uniform .020322 (2.93%); all 20 tree B-LS gains positive .008960-.022182, but relative to uniform not verified per-tree. Pair-equal sign .777778 for B and .740741 for LS (worse), not family-equal accuracy. At SD0/1 LS fails uniform; edge0 LS .693516 slightly worse than uniform; coarse33 S .702211 vs B .698867 (28 dependent pairs in only two families); no robust within-clade gain. L alone primary pair CE .630515, but not prespecified primary; do not select it to rescue conclusion. Original GV8 conditional-fit result (B .517887, LS .690303) remains separate and failed. Neither endpoint supports universal within-lineage fine digit effect.
+
+## Decision
+BROAD_LABEL_INFORMATION_AFTER_FIXED_PHYLOGENETIC_ADJUSTMENT / WITHIN_CLADE_GENERALITY_UNRESOLVED. The coarse flight-space labels are associated with skeletal proportions beyond fixed BM covariance and size, including measured coarse trait subset, with model-dependent prediction gains. The effect of adding ratios does not establish a mechanistic change of actual wing movement, phylogeny-independent evolution, a general within-family rule, or observed vertical allocation. Labels/shape are from the same original Orkney study; many families have one label, broad prediction can benefit from family-level ecological differences. Retain field GV1 covariance redistribution as descriptive, GV2 and FC1 transfer failures, and previous vertical FD context-specific/detection limitations. No promotion of geographic SDM. This closes the current same-label adjustment ladder; next substantive progress requires new measured paired biological source or integrated paper/atlas reporting rather than retuning this roster. No novel field data or main merge.
