@@ -1,0 +1,29 @@
+// Run from repository root: node prospective/batter_vertical_db/reversal_v4/independent_audit_20261207/night_calibration.mjs
+import fs from 'node:fs';
+import zlib from 'node:zlib';
+import crypto from 'node:crypto';
+const bpath="prospective/batter_vertical_db/reversal_v4/erasmy_species_act.csv.gz", npath="prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/other_axes/nouragues_counts.csv";
+const b=fs.readFileSync(bpath), n=fs.readFileSync(npath);
+const gitBlob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');
+if(gitBlob(b)!=='fc1ab4139bc9a91da9512b01eb2c366438ef1af9'||gitBlob(n)!=='f12c522c7c874d6a4f6547dbed089b05fd9eb203')throw Error('pinned blob mismatch');
+function analyze(bcsv,ncsv){
+const parse=s=>{const [h,...ls]=s.trim().split(/\r?\n/),keys=h.split(",");return ls.map(l=>{let v=l.split(",");if(v.length!==keys.length)throw Error("csv width");return Object.fromEntries(keys.map((k,i)=>[k,v[i]]))})};
+const group=(a,key)=>{let m=new Map();for(const x of a){let k=key(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return m},sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),mean=a=>sum(a,x=>x)/a.length;
+const b=parse(bcsv),n=parse(ncsv),codes=["Pnat","Ppyg","Vmur","Mnat","Mdas","Bbar","Mdau","Ppip","Enil","Nlei","Nnoc","Eser","Malc"];
+const B=[],blocks=group(b,x=>x.plot_def+"|"+x.date);
+for(const [k,g] of blocks){if(new Set(g.map(x=>x.height+"|"+x.structure)).size!==g.length)throw Error("duplicate");if(g.length!==6)continue;let low=g.find(x=>x.height==="low"&&x.structure==="closed canopy"),high=g.find(x=>x.height==="high"&&x.structure==="closed canopy");if(!low||!high)throw Error("missing");for(const sp of codes)B.push({source:"Belarus",plot:low.plot_def,date:low.date,sp,h:+high[sp],l:+low[sp]})}
+const N=[];for(const [k,g] of group(n,x=>[x.station,x.date,x.species].join("|"))){let [plot,date,sp]=k.split("|");N.push({source:"Nouragues",plot,date,sp,h:sum(g,x=>+x.high),l:sum(g,x=>+x.low)})}
+let out={};const positive=x=>x.h+x.l>0;
+function moments(rows){let Q=0,Q0=0,B=0,n_groups=0,details=[];for(const [k,g0] of group(rows,x=>x.plot+"|"+x.sp)){const g=g0.filter(positive),H=sum(g,x=>x.h),L=sum(g,x=>x.l),T=H+L,p=H/T;if(g.length<3||T<10||H===0||L===0)continue;let q=sum(g,x=>(x.h-(x.h+x.l)*p)**2/((x.h+x.l)*p*(1-p))),q0=T*(g.length-1)/(T-1),bb=sum(g,x=>(1-(x.h+x.l)/T)*(x.h+x.l-1));Q+=q;Q0+=q0;B+=bb;n_groups++;details.push({group:k,nights:g.length,N:T,Q:q,Q0:q0,B:bb,rho:bb>0?Math.max(0,(q-q0)/bb):null})}return{groups:n_groups,Q,Q0,B,rho:B?Math.max(0,(Q-Q0)/B):null,details}}
+function rnd(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed+.5)/4294967296}}
+function quant(a,p){let z=[...a].sort((x,y)=>x-y);return z[Math.floor(p*(z.length-1))]}
+function boot(rows,reps=10000){let dates=[...new Set(rows.map(x=>x.date))].sort(),species=[...new Set(rows.map(x=>x.sp))].sort(),ix=group(rows,x=>x.date),totals=group(rows,x=>x.sp),raw=species.map(sp=>{let g=totals.get(sp),h=sum(g,x=>x.h),l=sum(g,x=>x.l);return{sp,h,l,N:h+l,p:h/(h+l)}}).filter(x=>x.N>0),draws=new Map(raw.map(x=>[x.sp,[]])),rng=rnd(20261207);
+let pairs=rows[0].source==="Nouragues"?["cormura_brevirostris","peropteryx_macrotis","saccopteryx_bilineata","saccopteryx_leptura"]:[],pairdraw=new Map(pairs.map(sp=>[sp,[]]));
+for(let i=0;i<reps;i++){let a=new Map(raw.map(x=>[x.sp,[0,0]]));for(let j=0;j<dates.length;j++){let d=dates[Math.floor(rng()*dates.length)];for(const x of ix.get(d)){let v=a.get(x.sp);if(v){v[0]+=x.h;v[1]+=x.l}}}let p=new Map();for(const [sp,[h,l]] of a)if(h+l){p.set(sp,h/(h+l));draws.get(sp).push(h/(h+l))}for(const sp of pairs)if(p.has(sp)&&p.has("peropteryx_kappleri"))pairdraw.get(sp).push(100*(p.get("peropteryx_kappleri")-p.get(sp)))}
+const results=raw.map(x=>{let v=draws.get(x.sp),m=mean(v),varb=sum(v,y=>(y-m)**2)/(v.length-1),deff=x.p>0&&x.p<1?varb*x.N/(x.p*(1-x.p)):null;return{...x,dates:dates.length,draws:v.length,lo:quant(v,.025),hi:quant(v,.975),deff,rho_aggregate:deff!==null&&x.N>1?Math.max(0,(deff-1)/(x.N-1)):null,n_eff:deff!==null&&deff>0?Math.min(x.N,x.N/deff):null}});
+let focal=[];if(pairs.length){let k=raw.find(x=>x.sp==="peropteryx_kappleri");for(const sp of pairs){let b=raw.find(x=>x.sp===sp),v=pairdraw.get(sp);let loc=[];for(const [plot,g] of group(rows,x=>x.plot)){let gg=group(g,x=>x.sp),a=gg.get(k.sp)||[],q=gg.get(sp)||[];let h1=sum(a,x=>x.h),l1=sum(a,x=>x.l),h2=sum(q,x=>x.h),l2=sum(q,x=>x.l);let eligible=[];for(const [date,dd] of group(g,x=>x.date)){let a1=dd.find(x=>x.sp===k.sp),a2=dd.find(x=>x.sp===sp);if(a1&&a2&&a1.h+a1.l>=5&&a2.h+a2.l>=5)eligible.push(100*(a1.h/(a1.h+a1.l)-a2.h/(a2.h+a2.l)))}loc.push({plot,delta:100*(h1/(h1+l1)-h2/(h2+l2)),eligible_nights:eligible.length,negative:eligible.filter(x=>x<0).length,positive:eligible.filter(x=>x>0).length,ties:eligible.filter(x=>x===0).length})}focal.push({sp,delta:100*(k.p-b.p),lo:quant(v,.025),hi:quant(v,.975),fraction_negative:v.filter(x=>x<0).length/v.length,draws:v.length,loc})}}
+return{dates:dates.length,results,focal}}
+for(const [name,rows] of [["Belarus",B],["Nouragues",N]]){let m=moments(rows),plots=[...new Set(rows.map(x=>x.plot))],ds=[...new Set(rows.map(x=>x.date))];out[name]={rows:rows.length,positive:rows.filter(positive).length,plots:plots.length,dates:ds.length,plot_nights:new Set(rows.map(x=>x.plot+"|"+x.date)).size,nominal_counts:sum(rows,x=>x.h+x.l),moment:m,leave_plot:plots.map(p=>({plot:p,rho:moments(rows.filter(x=>x.plot!==p)).rho})),leave_date:ds.map(d=>({date:d,rho:moments(rows.filter(x=>x.date!==d)).rho})),bootstrap:boot(rows)}}
+return {raw_belarus:b.length,raw_nouragues:n.length,nouragues_positive_windows:new Set(n.map(x=>[x.station,x.date,x.hour].join("|"))).size,results:out}
+}
+console.log(JSON.stringify(analyze(zlib.gunzipSync(b).toString('utf8'),n.toString('utf8')),null,2));
