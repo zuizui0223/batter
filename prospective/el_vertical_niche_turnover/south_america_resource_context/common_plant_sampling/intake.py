@@ -60,22 +60,32 @@ def facets(row,taxa,only=False):
     l=max(float(row["lon_min"]),-90);r=min(float(row["lon_max"]),-30)
     b=max(float(row["lat_min"]),-60);t=min(float(row["lat_max"]),15)
     assert l<r and b<t
-    params=base+[("decimalLongitude",f"{l:.10f},{r-1e-9:.10f}"),("decimalLatitude",f"{b+1e-9:.10f},{t:.10f}"),("limit",0),("facet","speciesKey"),("speciesKey.facetLimit",10000),("facetMincount",1)]
-    if not only:params += [("facet","datasetKey"),("datasetKey.facetLimit",500)]
+    params=base+[("decimalLongitude",f"{l:.10f},{r-1e-9:.10f}"),("decimalLatitude",f"{b+1e-9:.10f},{t:.10f}"),("limit",0),("facet","speciesKey"),("facetLimit",100),("facetMincount",1)]
+    if not only:params += [("facet","datasetKey")]
     params += [("taxonKey",k) for k in taxa]
-    d,rr=get("occurrence/search",params)
-    if d is None:return {"status":"HTTP_STOP","receipt":rr}
-    assert d.get("limit")==0 and not d.get("results")
-    fs={str(x["field"]).replace("_","").lower():x["counts"] for x in d["facets"]}
-    def table(field):
-        a=fs.get(field,[]);v={str(x["name"]):int(x["count"]) for x in a}
-        assert len(v)==len(a) and all(n>0 for n in v.values());return v
-    s=table("specieskey");ds=table("datasetkey");total=int(d["count"])
+    receipts=[];s={};ds={};total=None
+    for offset in range(0,10000,100):
+        d,rr=get("occurrence/search",params+[("facetOffset",offset)])
+        receipts.append(rr)
+        if d is None:return {"status":"HTTP_STOP","pages":receipts}
+        assert d.get("limit")==0 and not d.get("results")
+        if total is None:total=int(d["count"])
+        assert int(d["count"])==total
+        fs={str(x["field"]).replace("_","").lower():x["counts"] for x in d["facets"]}
+        def table(field):
+            a=fs.get(field,[]);v={str(x["name"]):int(x["count"]) for x in a}
+            assert len(v)==len(a) and len(v)<=100 and all(n>0 for n in v.values())
+            return v
+        ss=table("specieskey");dd=table("datasetkey")
+        assert not(set(s)&set(ss)) and not(set(ds)&set(dd))
+        s.update(ss);ds.update(dd)
+        rr.update(total=total,offset=offset,species_buckets=len(ss),dataset_buckets=len(dd))
+        if len(ss)<100 and len(dd)<100:break
+    else:return {"status":"FACET_TRUNCATION_STOP","pages":receipts,"total":total}
     assert sum(s.values())<=total and sum(ds.values())<=total and all(k.isdigit() for k in s)
-    if total>0 and not s:return {"status":"SPECIES_SCHEMA_STOP","receipt":rr,"total":total}
-    if len(s)>=10000 or len(ds)>=500:return {"status":"FACET_TRUNCATION_STOP","receipt":rr,"total":total}
-    if not only and sum(ds.values())!=total:return {"status":"DATASET_CLOSURE_STOP","receipt":rr,"total":total,"dataset_count":sum(ds.values())}
-    return {"status":"COMPLETE","receipt":rr,"total":total,"species":s,"datasets":ds}
+    if total>0 and not s:return {"status":"SPECIES_SCHEMA_STOP","pages":receipts,"total":total}
+    if not only and sum(ds.values())!=total:return {"status":"DATASET_CLOSURE_STOP","pages":receipts,"total":total,"dataset_count":sum(ds.values())}
+    return {"status":"COMPLETE","pages":receipts,"total":total,"species":s,"datasets":ds}
 ks=set(map(str,keys));cache={}
 for j in [len(cells)//6,len(cells)//2,5*len(cells)//6]:
     row=cells[j];pid=int(row["parent_id"])
