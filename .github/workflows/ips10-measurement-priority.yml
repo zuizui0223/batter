@@ -1,0 +1,42 @@
+name: IPS10 resource-height measurement priorities
+on:
+  push:
+    branches: [analysis/integrated-predictive-shapley-20261207]
+    paths:
+      - .github/workflows/ips10-measurement-priority.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  priorities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - name: Retrieve pinned model and resource inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir ips9_inputs ips10_inputs
+          gh api repos/zuizui0223/batter/git/blobs/a6ea90ea7cad52eb83c233bbd9b41220f2217b1f --jq .content | base64 -d > ips9_inputs/H.csv
+          gh api repos/zuizui0223/batter/git/blobs/be1dbca89036a6d97804355fe274052a72928824 --jq .content | base64 -d > ips9_inputs/species.csv
+          gh api repos/zuizui0223/batter/git/blobs/2f30a2b834d62ff4ae92b66b7622a79f38bcf6fe --jq .content | base64 -d > ips9_inputs/parents.csv
+          gh api repos/zuizui0223/batter/git/blobs/e7fccbef9d4437509372a233d0ac8d29c1014668 --jq .content | base64 -d > ips9_inputs/summary.json
+          gh api repos/zuizui0223/batter/git/blobs/97d0133b82bccb891dcffe4468f83765b949e7d3 --jq .content | base64 -d > ips9_inputs/env.gz
+          gh api repos/zuizui0223/batter/git/blobs/2ba5af4fc7c691174d872001e57234e5bc9d19da --jq .content | base64 -d > ips9_inputs/input.b64
+          gh api repos/zuizui0223/batter/actions/artifacts/15970516029/zip > ips10_inputs/b58f.zip
+      - name: Evaluate exact conditional measurement priorities
+        run: python prospective/integrated_predictive_shapley/ips10.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ips10-measurement-priorities
+          path: ips10_output/
+          if-no-files-found: error
+          retention-days: 90
