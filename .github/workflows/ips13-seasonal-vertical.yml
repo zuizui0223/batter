@@ -1,0 +1,35 @@
+name: IPS13 seasonal vertical activity transfer
+on:
+  push:
+    branches: [analysis/integrated-predictive-shapley-20261207]
+    paths:
+      - .github/workflows/ips13-seasonal-vertical.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  seasonality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve exact archived seasonal panels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir ips13_inputs
+          gh api repos/zuizui0223/batter/git/blobs/3d683af10ae4e57bd957f4243d946be090d92121 --jq .content | base64 -d > ips13_inputs/greensboro.csv
+          gh api repos/zuizui0223/batter/git/blobs/74da551f6049b1b0a23b7ad8c1eaab34793f65ee --jq .content | base64 -d > ips13_inputs/amana.csv
+          gh api repos/zuizui0223/batter/git/blobs/ca30470baa7322ab3a821461585411ff96a39b70 --jq .content | base64 -d > ips13_inputs/amana_supply.csv
+      - run: python prospective/integrated_predictive_shapley/ips13.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ips13-seasonal-vertical
+          path: ips13_output/
+          if-no-files-found: error
+          retention-days: 90
