@@ -1,0 +1,46 @@
+name: CT dated-phylogenetic flight-space classification
+on:
+  push:
+    branches:
+      - analysis/phylogenetic-layer-meta-regression-20261207
+    paths:
+      - 'prospective/ct_phylogenetic_space/**'
+      - '.github/workflows/ct-phylogenetic-space.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: cb52aa532bac30afc5cad23e975211cd1d5b27be
+          path: prior-gv8
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/ct_skeletal_source_transfer/GV8_RESULT.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas scipy biopython threadpoolctl
+      - name: Acquire exact previously used dated tree release
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 --max-time 300 -o dated.zip https://github.com/MegaPast2Future/PHYLACINE_1.2/releases/download/v1.2.1/PHYLACINE_1.2.1.zip
+          echo '6f37526e6b5871d1a24fac5aa868835735359af902e1f555d1d7dfd1c8075e01  dated.zip' | sha256sum --check
+      - run: python prospective/ct_phylogenetic_space/analysis.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ct-phylogenetic-space-results
+          path: prospective/ct_phylogenetic_space/results/
+          retention-days: 90
