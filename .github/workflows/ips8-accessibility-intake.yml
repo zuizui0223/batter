@@ -1,0 +1,77 @@
+name: IPS8 public sensory access experiment intake
+on:
+  push:
+    branches: [analysis/integrated-predictive-shapley-20261207]
+    paths:
+      - .github/workflows/ips8-accessibility-intake.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - name: Verify public original experiment data
+        run: |
+          python - <<'PY'
+          import json, pathlib, hashlib, urllib.request, urllib.parse, zipfile, io
+          import openpyxl
+          base="https://datadryad.org"
+          doi="10.5061/dryad.tm361"
+          report={"doi":doi,"protocol":"f1a5cadeb50d35484ba9ae9255c112299facc7d6","ecological_fit":False,"requests":[]}
+          def get(url,cap=4_000_000):
+              assert url.startswith(base+"/api/")
+              with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Academic public source verification","Accept":"*/*"}),timeout=45) as f:
+                  b=f.read(cap+1)
+              assert len(b)<=cap
+              report["requests"].append({"url":url,"size":len(b),"sha256":hashlib.sha256(b).hexdigest()})
+              return b
+          def obj(url): return json.loads(get(url))
+          def href(j,k):
+              u=j.get("_links",{}).get(k,{}).get("href","")
+              return urllib.parse.urljoin(base,u) if u else ""
+          try:
+              m=obj(base+"/api/v2/datasets/doi%3A"+urllib.parse.quote(doi,safe=""))
+              assert "background clutter" in m["title"].lower()
+              report["metadata"]={k:m.get(k) for k in ["title","identifier","publicationDate","license","versionNumber"]}
+              vv=obj(href(m,"stash:versions"))["_embedded"]["stash:versions"]
+              v=max([x for x in vv if x.get("publicationDate")],key=lambda x:int(x["versionNumber"]))
+              vid=v.get("id") or href(v,"self").rsplit("/",1)[-1]
+              report["version"]={"id":vid,"number":v["versionNumber"]}
+              fs=obj(href(v,"stash:files") or base+"/api/v2/versions/"+str(vid)+"/files")["_embedded"]["stash:files"]
+              assert len(fs)==1 and pathlib.Path(fs[0]["path"]).name=="Dryad_diani_stats.xlsx"
+              f=fs[0]
+              report["manifest"]={k:f.get(k) for k in ["path","size","digest","digestType"]}
+              raw=get(href(v,"stash:download") or base+"/api/v2/versions/"+str(vid)+"/download")
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None
+                  zz=[x for x in z.infolist() if not x.is_dir()]
+                  assert len(zz)==1 and pathlib.Path(zz[0].filename).name==pathlib.Path(f["path"]).name
+                  b=z.read(zz[0])
+              assert len(b)==int(f["size"]) and hashlib.new(str(f["digestType"]).lower().replace("-",""),b).hexdigest()==str(f["digest"]).lower()
+              with zipfile.ZipFile(io.BytesIO(b)) as z: assert z.testzip() is None
+              report["file_sha256"]=hashlib.sha256(b).hexdigest()
+              w=openpyxl.load_workbook(io.BytesIO(b),data_only=True,read_only=True)
+              report["sheets"]=[]
+              for s in w:
+                  a=[list(row) for row in s.iter_rows(values_only=True) if any(x is not None for x in row)]
+                  assert len(a)<=300 and s.max_column<=50
+                  # Public experimental animal choice table, limited to schema and exact numeric/categorical source cells.
+                  report["sheets"].append({"sheet":s.title,"rows":len(a),"columns":s.max_column,"table":[[x if x is None or isinstance(x,(str,int,float,bool)) else str(x) for x in row] for row in a]})
+              report["status"]="verified_workbook"
+          except Exception as e:
+              report.update(status="source_stop",error=type(e).__name__+": "+str(e)[:400])
+          pathlib.Path("ips8-intake.json").write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False))
+          print("IPS8_REPORT="+json.dumps(report,ensure_ascii=False,allow_nan=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ips8-sensory-experiment
+          path: ips8-intake.json
+          retention-days: 90
