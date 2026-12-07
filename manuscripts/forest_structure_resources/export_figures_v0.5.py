@@ -52,7 +52,7 @@ def save(fig,name):
     assert abs(width_mm-180)<.05,(name,width_mm)
     # Ensure extractable text, actual nonblank raster and no replacement chars.
     t=page.get_text()
-    assert len(t)>100 and "\ufffd" not in t and "A  " not in "" # check extractability
+    assert len(t)>100 and "\ufffd" not in t # check extractability
     pix=page.get_pixmap(matrix=pymupdf.Matrix(1.8,1.8),alpha=False)
     im=Image.frombytes("RGB",(pix.width,pix.height),pix.samples)
     arr=np.asarray(im);assert np.mean(np.any(arr<245,axis=2))>.02
@@ -76,7 +76,7 @@ for i,(k,letter,head,ref,refname) in enumerate([("broad","A","Held-family flight
     a.plot(z["width"],z["baseline"],"o-",color=blue,label="Size + phylogeny",lw=1.35,ms=4)
     a.plot(z["width"],z["digit"],"o-",color=teal,label="+ both digit axes",lw=1.35,ms=4)
     a.axhline(ref,c="#7D858A",ls="--",lw=.9,label=refname)
-    a.set_xticks(z["width"]);a.set_ylim(.35,.83);a.set_xlabel("Fixed latent SD");a.set_ylabel("Cross-entropy loss")
+    a.set_xticks(z["width"]);a.set_ylim(.35,.83);a.set_yticks([.4,.5,.6,.7,.8]);a.set_xlabel("Fixed latent SD");a.set_ylabel("Cross-entropy loss")
     title(a,letter,head);grid(a);a.legend(frameon=False,loc="best",fontsize=7)
     a.text(.02,.02,"61 species; 12 families" if i==0 else "54 pairs; 3 mixed families",transform=a.transAxes,fontsize=7,color="#5B6970")
 a=ax[1,0];title(a,"C","Latent allocation heterogeneity")
@@ -94,7 +94,7 @@ for i,row in enumerate(d["transfer"]):
     a.plot([row["common"],row["phy"]],[i,i],color="#CBD5D9",lw=1.5,zorder=1)
     a.scatter(row["common"],i,s=26,c=grey,label="Common" if i==0 else None,zorder=2)
     a.scatter(row["phy"],i,s=29,c=teal,marker="D",label="Phylogeny" if i==0 else None,zorder=3)
-a.set_yticks(range(3),["Capture: one","Acoustic: one","Capture: five"]);a.invert_yaxis();a.set_xlim(.55,.735);a.set_xlabel("Cross-entropy loss");grid(a,"x");a.legend(frameon=False,loc="lower left",bbox_to_anchor=(0,-.36),ncol=2)
+a.set_yticks(range(3),["Capture: one","Acoustic: one","Capture: five"]);a.invert_yaxis();a.set_xlim(.55,.735);a.set_xticks([.55,.60,.65,.70]);a.set_xlabel("Cross-entropy loss");grid(a,"x");a.legend(frameon=False,loc="lower left",bbox_to_anchor=(0,-.36),ncol=2)
 save(fig,"fig3_functional_vertical")
 
 fig=plt.figure(figsize=(W,5.65),layout="constrained");gs=fig.add_gridspec(2,2,height_ratios=[1.1,1])
@@ -107,16 +107,16 @@ for k,row in enumerate(d["nullDifference"]):
     a.plot([row["observed"]]*2,[y[0]-.35,y[-1]+.35],ls="--",c=teal,lw=1.3)
     a.text(row["observed"]+.003,y[1],f"Obs. {row['observed']:.3f}",color=teal,va="center",fontsize=8)
     yy.extend(y);labs.extend([f"Min {row['min']}, binomial","Dispersion 0.05","Dispersion 0.15"])
-a.set_yticks(yy,labs);a.invert_yaxis();a.set_xlim(.035,.237);a.set_xlabel("Mean absolute between-forest TV difference");grid(a,"x")
+a.set_yticks(yy,labs);a.invert_yaxis();a.set_xlim(.035,.237);a.set_xticks([.05,.10,.15,.20]);a.set_xlabel("Mean absolute between-forest TV difference");grid(a,"x")
 a=fig.add_subplot(gs[1,0]);title(a,"B","Cancellation does not imply stability")
 x=np.arange(5);w=.24
 for j,(key,col,label) in enumerate([("obs",teal,"Observed"),("binomial",grey,"Binomial"),("over",blue,"Dispersion 0.15")]):
     a.bar(x+(j-1)*w,d["cancellation"][key],w,color=col,label=label)
-a.set_xticks(x,["Species\nTV","Phylo.","Wing","Call","Diet"]);a.set_ylim(0,.85);a.set_ylabel("Cancellation fraction");grid(a);a.legend(frameon=False,loc="upper left",bbox_to_anchor=(0,-.22),ncol=2)
+a.set_xticks(x,["Species\nTV","Phylo.","Wing","Call","Diet"]);a.set_ylim(0,.85);a.set_yticks([0,.2,.4,.6,.8]);a.set_ylabel("Cancellation fraction");grid(a);a.legend(frameon=False,loc="upper left",bbox_to_anchor=(0,-.22),ncol=2)
 a=fig.add_subplot(gs[1,1]);title(a,"C","Species TV change components")
 x=np.arange(2)
 for j,(key,col) in enumerate([("obs",teal),("binomial",grey),("over",blue)]):a.bar(x+(j-1)*w,d["components"][key],w,color=col)
-a.set_xticks(x,["Membership","Shared\nallocation"]);a.set_ylim(0,.235);a.set_ylabel("Mean absolute contribution");grid(a)
+a.set_xticks(x,["Membership","Shared\nallocation"]);a.set_ylim(0,.235);a.set_yticks([0,.05,.1,.15,.2]);a.set_ylabel("Mean absolute contribution");grid(a)
 save(fig,"fig4_context_null")
 
 fig=plt.figure(figsize=(W,5.9),layout="constrained");gs=fig.add_gridspec(2,2,height_ratios=[.9,1.2])
