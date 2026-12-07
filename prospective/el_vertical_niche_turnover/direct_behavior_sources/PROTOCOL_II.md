@@ -1,0 +1,7 @@
+# Independent movement/function source intake II
+2026-12-07 JST. Follow BARRE_HEIGHT_SCORE_DECOMPOSITION_DECISION_20261207. No repeat of original solar analysis. Admission: paired height (or explicit measured recorder height, separately), feeding-buzz observation, effort/trajectory/time denominator, and habitat/structure context at a common sampling unit. No joining marginal tables using year/species alone. Admit horizontal movement-state/feeding comparison separately when no altitude. Record raw sources, checksums, literal schemas and all stops; outcome model frozen only after source eligibility inspection.
+- Nagy DOI 10.6084/m9.figshare.31112509: repair previous incorrect Figshare download_url key. Public metadata, retrieve each small workbook, verify official MD5.
+- Roeleke et al. DOI 10.1111/oik.07158, data DOI 10.4228/ZALF.DK.112, Movebank study 622521340: retrieve public DOI catalogue, use explicitly listed download links only. No login bypass or restriction circumvention. Obtain annotated GPS and buzz data if publicly accessible; otherwise source stop. Forest-dominated vs cropland-dominated landscapes are not a local forest-structure manipulation.
+- Barré et al. 2021 DOI 10.1186/s40462-020-00238-2, Zenodo 4036279: independent forest-edge lighting experiment. Retrieve public data/code; no feeding interpretation from flight alone.
+- Delmotte 2025 reuses the 2024 solar campaign; not independent. Hermans data restricted; no retries. 
+No model fitting in intake. No raw data or sensitive animal locations committed to git.
