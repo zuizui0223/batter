@@ -1,0 +1,33 @@
+name: Tropical return geometry
+on:
+  push:
+    branches:
+      - analysis/phylogenetic-layer-meta-regression-20261207
+    paths:
+      - 'prospective/tropical_return_geometry/**'
+      - '.github/workflows/tropical-return-geometry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy requests laspy lazrs pyproj threadpoolctl
+      - run: python prospective/tropical_return_geometry/analysis.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tropical-return-geometry-results
+          path: prospective/tropical_return_geometry/results/
+          retention-days: 90
