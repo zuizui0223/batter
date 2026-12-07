@@ -9,7 +9,7 @@ try:
     r=requests.get(u,timeout=30);r.raise_for_status()
     (out/"metadata.json").write_bytes(r.content)
     d=r.json()["resource"]
-    assert d["pk"]==914 and "foraging_strategies_study" in d["title"]
+    assert str(d["pk"])=="914" and "foraging_strategies_study" in d["title"]
     assert "download_resourcebase" in d["perms"], "no anonymous download permission"
     url=d.get("download_url")
     assert url, "public resource does not expose download URL"
@@ -26,6 +26,6 @@ try:
         else:raise ValueError("unexpected content type or file signature")
         (out/name).write_bytes(b)
         receipt.update(file=name,bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
-except Exception as e:receipt["error"]=str(e)
+except Exception as e:receipt["error"]=repr(e)
 (out/"receipt.json").write_text(json.dumps(receipt,indent=2))
 print(json.dumps(receipt))
