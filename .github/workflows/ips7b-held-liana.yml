@@ -1,0 +1,30 @@
+name: IPS7B held liana resource test
+on:
+  workflow_dispatch:
+  push:
+    branches: [analysis/integrated-predictive-shapley-20261207]
+    paths:
+      - .github/workflows/ips7b-held-liana.yml
+permissions:
+  contents: read
+jobs:
+  held-liana:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5 numpy==2.2.6 scipy==1.15.3
+      - name: Run frozen public-source prediction
+        run: python prospective/integrated_predictive_shapley/ips7b.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ips7b-held-liana-report
+          path: ips7b-report.json
+          if-no-files-found: error
+          retention-days: 90
