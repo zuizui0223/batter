@@ -1,0 +1,21 @@
+name: IPS11 source identity diagnosis
+on:
+  push:
+    branches: [analysis/integrated-predictive-shapley-20261207]
+    paths:
+      - .github/workflows/ips11-identity-diagnosis.yml
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python prospective/integrated_predictive_shapley/ips11_diagnose.py
