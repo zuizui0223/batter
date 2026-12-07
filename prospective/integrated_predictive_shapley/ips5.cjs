@@ -1,0 +1,16 @@
+function run(data){
+ const mean=a=>a.reduce((s,x)=>s+x,0)/a.length, sum=a=>a.reduce((s,x)=>s+x,0),sign=x=>Math.abs(x)<1e-12?0:Math.sign(x);
+ const metrics=(rows)=>{const x=rows.map(r=>r.f),y=rows.map(r=>r.r),mx=mean(x),my=mean(y),dx=x.map(v=>v-mx),dy=y.map(v=>v-my),vx=mean(dx.map(v=>v*v)),vy=mean(dy.map(v=>v*v)),cov=mean(dx.map((v,i)=>v*dy[i])),beta=cov/vx,alpha=my-beta*mx,res=y.map((v,i)=>v-alpha-beta*x[i]),rv=mean(res.map(v=>v*v)),msd=mean(y.map((v,i)=>(v-x[i])**2)),shift=my-mx,scale=(beta-1)**2*vx,pp=[];for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){let a=x[i]-x[j],b=y[i]-y[j];pp.push({a:rows[i].species,b:rows[j].species,forest_delta:a,river_delta:b,agree:sign(a)===0||sign(b)===0?.5:sign(a)===sign(b)?1:0,compression:Math.abs(b)<Math.abs(a)-1e-12});}return{n:rows.length,mean_f:mx,mean_r:my,shift,sd_f:Math.sqrt(vx),sd_r:Math.sqrt(vy),sd_ratio:Math.sqrt(vy/vx),pair_abs_f:mean(pp.map(p=>Math.abs(p.forest_delta))),pair_abs_r:mean(pp.map(p=>Math.abs(p.river_delta))),pair_abs_ratio:sum(pp.map(p=>Math.abs(p.river_delta)))/sum(pp.map(p=>Math.abs(p.forest_delta))),beta,alpha,correlation:cov/Math.sqrt(vx*vy),r2:1-rv/vy,positive_scale_r2:beta>0?1-rv/vy:0,residual_rms:Math.sqrt(rv),msd,shift_sq:shift**2,scale_sq:scale,residual_var:rv,closure:msd-shift**2-scale-rv,rank_agreement:mean(pp.map(p=>p.agree)),pairs:pp.length,compressed_pairs:pp.filter(p=>p.compression).length,reversed_pairs:pp.filter(p=>p.agree===0).length,tied_pairs:pp.filter(p=>p.agree===.5).length,pair_ledger:pp};};
+ function evaluate(cut,pseudo,dropComplex,endpoint){
+ const selected=data.rows.filter(r=>sum(r.slice(1,4))>=cut&&sum(r.slice(4,7))>=cut&&(!dropComplex||r[0]!=="Myotis nigricans"));
+ if(selected.length<3)return{status:"support_stop",n:selected.length};
+ if(pseudo===0&&selected.some(r=>r.slice(1).some(n=>n===0)))return{status:"unsmoothed_stop_zero_cells",n:selected.length,zero_species:selected.filter(r=>r.slice(1).some(n=>n===0)).map(r=>r[0])};
+ const fn=(n,e)=>{const q=n.map((v,i)=>(v+pseudo)/e[i]);if(endpoint==="top_bottom")return Math.log(q[2]/q[0]);if(endpoint==="centroid")return (q[1]*.5+q[2])/sum(q);if(endpoint==="upper_two")return Math.log(((n[1]+n[2]+2*pseudo)/(e[1]+e[2]))/q[0]);throw Error("endpoint")};
+ const rows=selected.map(r=>({species:r[0],forest_count:sum(r.slice(1,4)),river_count:sum(r.slice(4,7)),f:fn(r.slice(1,4),data.effort.forest),r:fn(r.slice(4,7),data.effort.river)})),m=metrics(rows),omissions=rows.map(r=>{const a=metrics(rows.filter(x=>x.species!==r.species));return{species:r.species,beta:a.beta,sd_ratio:a.sd_ratio,rank_agreement:a.rank_agreement,pair_abs_ratio:a.pair_abs_ratio};});
+ const gate=x=>x.beta>0&&x.sd_ratio<.8&&x.rank_agreement>=.75;
+ return{status:"complete",cut,pseudo,dropComplex,endpoint,...m,rows,omissions,screen:gate(m)&&omissions.every(gate)};
+ }
+ const results={};for(const cut of [5,10,20])for(const ep of ["top_bottom","centroid","upper_two"])for(const p of [.5,1,.25,0])for(const complex of [false,true])results[[cut,ep,p,complex].join("|")]=evaluate(cut,p,complex,ep);return{results};
+}
+if(require.main===module){const fs=require("fs");const [input,out]=process.argv.slice(2);fs.writeFileSync(out,JSON.stringify(run(JSON.parse(fs.readFileSync(input,"utf8"))),null,2));}
+module.exports=run;
