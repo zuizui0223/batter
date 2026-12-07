@@ -1,0 +1,22 @@
+# Tropical return geometry: source-stop and evidence boundary (2026-12-07 JST)
+
+Parent 402d1e8b43db6a6d370996606405fc0ebc44528b. Frozen protocol 6da0b79081f43f6c76057fbe6c410e7e8bb3fb07; script 251bbd750250dd37cbc6040bb2b4d5217cfadf53. No horizontal edge retuning.
+
+## New public archive verified
+Vincent, G. (2025), ForestScan ALS FBRMS-01 Paracou November 2022, DOI 10.5285/7bef89a9dc404683a46642625a024a4b. Catalogue: https://catalogue.ceda.ac.uk/uuid/7bef89a9dc404683a46642625a024a4b/ . Public/nonregistered access and restored availability 2026-02-04 are catalogue statements, not confirmation of file access. Four LAZ plot files, roughly 160 MB archive, pulse density ~200/m2. Directory HTTP 200; exact names and plot crosswalk verified:
+- FG5c1 = ALS_Paracou_2022_P5c1.laz
+- FG6c2 = ALS_Paracou_2022_P6c2.laz
+- FG8c4 = ALS_Paracou_2022_P8c4.laz
+- IRD-CNES = ALS_Paracou_2022_CNESplot.laz
+
+Execution chain: 47810182138 stopped on filename mismatch; 47810360131 exposed exact filenames and stopped before download; exact mapping fix 140fdca74068b961d836e06073050487f7d25d81, run 47810496389 then stopped at first DAP file with HTTP 500. Diagnostic fix 269e9808a8097ddefd882a288d3c42cc1dbc1262 preserves actual public index href including ?download=1; run 47810653366 (job 146599887364) also returned HTTP 500 at first file. [Final source-stop artifact 16054628069](https://github.com/zuizui0223/batter/actions/runs/47810653366/artifacts/16054628069). Index response SHA256 914a26dbf15b29124814c953801359d512dbdaa520e7cd1f0741036696fe22b5; actual binary downloads 0/4, point cloud metrics 0, new ecological fits 0. Workflow exit success means source-stop report was uploaded, not successful scientific fit. No reattempt of same public endpoint, no access workaround. Synthetic geometry checks completed before inventory; no measured data scored. Code is unvalidated on real tropical point clouds. Direct file URLs in final logs; ordinary download may work outside runner. No source substitution.
+
+## Co-location source audit
+- Hermans et al. 2023 DOI 10.1186/s40462-023-00387-0; dataset DOI 10.34894/CHW0HB is on request per paper. 7 sites, array/TLS alignment, guild-level IDs, not open paired coordinates verified.
+- Cameroon hammer-headed bat Dryad DOI 10.5061/dryad.7m0cfxq4t has documented x,y,time,trackId GPS fields and UAV-LiDAR structural rasters (10–15 and 15–20m PVD); no flight altitude in listed GPS file, no multilayer flight test. No bytes acquired.
+- Gomes et al. 2020 DOI 10.7717/peerj.10591, Parare 2018 acoustic two towers 180 m apart, published site 4°2'30"N 52°40'30"W. Nouragues 2015 TLS Zenodo 4497751 describes plot NOU-11 near 4.08,-52.68; new candidate 2019 ALS DOI 10.5285/7bdc5bfc06264802be34f918597150e8 catalogue lists same approximate point, not actual surveyed footprint. Published representative locations are about 4.30 km apart (haversine R=6371.0088 km); do not infer actual ALS coverage or precise tower distance from this. Tower coordinates and exact ALS tiles not verified. No matched volume/period. CEDA 2019 archive advertises 497 files / 16GB; no blind bulk download.
+- Paracou 2022 ForestScan plots cannot be joined to 1991–94 pooled Simmons/Voss ground/elevated capture counts at exact net/period scale. Do not infer a site-level bat-height response from later LiDAR.
+
+Existing evidence remains: V3 geometry-only in 7 QA-passing plots/2 US ALS projects; vertical neighbor overlap above 97.5th percentile of horizontal-layer-shift null in 7/7 at 1 and 2m clearance; periodic largest component above null in 2/7 and 6/7. Receipt pinned at 89b72bee6781e9e082d985ea46887df29ea6a6a7/prospective/gedi_trait_macro_sdm/RETURN_TOPOLOGY_ALIGNMENT_RECEIPT_V3.json. Strong site and support selection; 6 of 7 WA1. These are point-return avoidance proxies, not direct physical empty space or flight connectivity; no new computation of those values or ecological validation. Geometry and ecological data remain separate.
+
+Decision TROPICAL_ALS_SOURCE_STOP / COLOCATED_HEIGHT_ACTIVITY_NOT_ADMITTED. Keep conditional two-layer SDM and archive macro boundary test. Do not continue tuning horizontal proxies or claim a verified topology mechanism. Reopen tropical geometry only on actual source bytes; biological test additionally requires matched detector/net geometry, height-specific activity/effort and spatial/temporal coverage. New sources are metadata discoveries, not successful acquisition. No main merge.
