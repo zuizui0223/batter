@@ -23,6 +23,12 @@ try:
             if len(b)>25000000:raise ValueError("size budget")
         if b[:4]==b"PK\x03\x04":name="layer.zip"
         elif "csv" in resp.headers.get("Content-Type","").lower():name="layer.csv"
+        elif "json" in resp.headers.get("Content-Type","").lower():
+            data=json.loads(b)
+            assert data.get("type")=="FeatureCollection" and len(data.get("features",[]))>0
+            assert {"altitude_asl","timestamp","buzz","individual_local_identifier"}.issubset(data["features"][0]["properties"])
+            name="layer.geojson"
+            receipt.update(feature_count=len(data["features"]))
         else:raise ValueError("unexpected content type or file signature")
         (out/name).write_bytes(b)
         receipt.update(file=name,bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
