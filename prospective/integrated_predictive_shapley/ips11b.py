@@ -50,19 +50,29 @@ def main():
             missing[str(v)]+=1;v=None
         rows.append({"id":i,"species":name,"cohort":cohort,"cycle":cycle,"month":month,"score":v})
     keys=[(r["id"],r["cycle"],r["month"]) for r in rows]
-    assert len(set(keys))==18000 and len(ids)==750 and all(len(v)==1 for v in ids.values())
+    assert len(rows)==18000 and len(ids)==750 and all(len(v)==1 for v in ids.values())
     assert all(len(a)==24 for a in group(rows,lambda r:r["id"]).values())
     assert len(variants)==16
-    focus=[r for r in rows if r["species"] in FOCUS]
-    assert {r["species"] for r in focus}==FOCUS
+    expected={(cy,mo) for cy in [2015,2016] for mo in MONTHS}
+    bad={i for i,a in group(rows,lambda r:r["id"]).items() if len({(r["cycle"],r["month"]) for r in a})!=24 or {(r["cycle"],r["month"]) for r in a}!=expected}
+    assert len(set(keys))==17860
+    raw_focus=[r for r in rows if r["species"] in FOCUS]
+    excluded_species=dict(collections.Counter(next(iter(ids[i]))[0] for i in bad))
+    calendar_audit={"original_rows":len(rows),"original_trees":len(ids),"original_unique_keys":len(set(keys)),"excluded_trees":len(bad),"excluded_rows":sum(r["id"] in bad for r in rows),"excluded_trees_by_species":excluded_species,"original_focus_rows":len(raw_focus)}
+    focus=[r for r in raw_focus if r["id"] not in bad]
+    focus_names={r["species"] for r in focus}
+    assert len({(r["id"],r["cycle"],r["month"]) for r in focus})==len(focus)
+    calendar_audit["retained_source_trees"]=len(ids)-len(bad)
+    calendar_audit["retained_focus_species"]=sorted(focus_names)
+    calendar_audit["retained_focus_trees"]=len({r["id"] for r in focus})
     observed=[r for r in focus if r["score"] is not None]
     monthly=[]
     for (s,cy,mo),a in sorted(group(focus,lambda r:(r["species"],r["cycle"],MONTHS.index(r["month"]))).items()):
         q=[r["score"] for r in a if r["score"] is not None]
         monthly.append({"species":s,"cycle":cy,"month":MONTHS[mo],"scheduled":len(a),**score_summary(q)})
-    assert len(monthly)==120 and all(r["n"] for r in monthly)
+    assert len(monthly)==24*len(focus_names) and all(r["n"] for r in monthly)
     species={}
-    for s in sorted(FOCUS):
+    for s in sorted(focus_names):
         m=[r for r in monthly if r["species"]==s]
         y={}
         for cy in [2015,2016]:
@@ -133,7 +143,7 @@ def main():
         if s not in TARGET:continue
         ix=[i for i,n in fs];assert len(set(ix))==len(ix)
         exact={match[i] for i in ix if i in match}
-        itu=sorted(exact&FOCUS); pp=sorted(exact&pset)
+        itu=sorted(exact&focus_names); pp=sorted(exact&pset)
         b={"compact_documented_food_labels":len(ix),"exact_name_labels":len(exact),"itu_matches":itu,"itu_fraction":len(itu)/len(ix),"piper_matches":pp,"piper_fraction":len(pp)/len(ix),"piper_durations":{n:pmap[n]["duration_months"] for n in pp}}
         if len(itu)>=2:
             b["restricted_itu_index"]=[]
@@ -145,8 +155,8 @@ def main():
         bats[s]=b
     assert set(bats)==TARGET
     top=json.loads(pathlib.Path("ips11_inputs/ips10_result.json").read_text())
-    priority=[{"rank":r["rank"],"name":r["name"],"itu_monthly":norm(r["name"]) in FOCUS,"la_selva_duration":norm(r["name"]) in pset} for r in top["top"][:10]]
-    out={"protocol":"6fb218661ebddc26b4e6473f7ab2dca81d5a238f","status":"COMPLETE_SEASONAL_NOT_HEIGHT","scope":"Measured ordinal ripe intensity in one restoration landscape; annual duration composite from another landscape; no new height or bat observation.","input":{"source_rows":len(rows),"tree_ids":len(ids),"normalized_species":len(variants),"name_variants":{k:sorted(v) for k,v in variants.items()},"missing_ripe_tokens":dict(missing),"focus_rows":len(focus),"focus_observed":len(observed),"focus_complete_trees":len(complete),"metadata":meta},"itu_monthly":monthly,"itu_species":species,"transfer":{"paired":transfer(False),"complete24":transfer(True)},"piper":piper,"piper_duration_summary":{"min":min(r["duration_months"] for r in piper),"max":max(r["duration_months"] for r in piper),"median":statistics.median(r["duration_months"] for r in piper),"all_year":sum(r["duration_months"]==12 for r in piper)},"exact_food_linkage":bats,"priority_top10":priority}
+    priority=[{"rank":r["rank"],"name":r["name"],"itu_monthly":norm(r["name"]) in focus_names,"la_selva_duration":norm(r["name"]) in pset} for r in top["top"][:10]]
+    out={"protocol":"6fb218661ebddc26b4e6473f7ab2dca81d5a238f","date_amendment":"12ddf5c05c35e3d197d8723a2afc79e46a13ae35","status":"COMPLETE_SEASONAL_NOT_HEIGHT","scope":"Measured ordinal ripe intensity in one restoration landscape; annual duration composite from another landscape; no new height or bat observation.","input":{"source_rows":len(rows),"tree_ids":len(ids),"normalized_species":len(variants),"name_variants":{k:sorted(v) for k,v in variants.items()},"missing_ripe_tokens":dict(missing),"calendar_audit":calendar_audit,"focus_rows":len(focus),"focus_observed":len(observed),"focus_complete_trees":len(complete),"metadata":meta},"itu_monthly":monthly,"itu_species":species,"transfer":{"paired":transfer(False),"complete24":transfer(True)},"piper":piper,"piper_duration_summary":{"min":min(r["duration_months"] for r in piper),"max":max(r["duration_months"] for r in piper),"median":statistics.median(r["duration_months"] for r in piper),"all_year":sum(r["duration_months"]==12 for r in piper)},"exact_food_linkage":bats,"priority_top10":priority}
     (OUT/"summary.json").write_text(json.dumps(out,ensure_ascii=False,indent=2,allow_nan=False))
     with (OUT/"monthly_ripe_scores.csv").open("w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(monthly[0]));w.writeheader();w.writerows(monthly)
