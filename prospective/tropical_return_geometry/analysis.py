@@ -39,7 +39,10 @@ def inventory():
         u=urlparse(urljoin(q.url.rstrip("/")+"/",v))
         path=unquote(u.path);name=path.split("/")[-1]
         if u.hostname not in {"data.ceda.ac.uk","dap.ceda.ac.uk"} or not path.startswith(PREFIX+"/") or not name.lower().endswith(".laz"):continue
-        urls[name]="https://dap.ceda.ac.uk"+u.path
+        # Preserve the exact link advertised by the index. Previous replay
+        # constructed the DAP URL; it returned HTTP 500. Only this official
+        # linked route is considered (no alternate hosts or auth bypass).
+        urls[name]=u.geturl()
     R["listing"]["laz_names"]=sorted(urls)
     print("TROPICAL_LISTING",json.dumps(R["listing"]),flush=True)
     require(len(urls)==4,"directory does not expose exactly four published LAZ files")
@@ -47,7 +50,7 @@ def inventory():
     names={"FG5c1":"ALS_Paracou_2022_P5c1.laz","FG6c2":"ALS_Paracou_2022_P6c2.laz","FG8c4":"ALS_Paracou_2022_P8c4.laz","IRD-CNES":"ALS_Paracou_2022_CNESplot.laz"}
     require(set(urls)==set(names.values()),"published plot filenames differ from verified inventory")
     mapping={plot:(name,urls[name]) for plot,name in names.items()}
-    for plot,(name,url) in mapping.items():print("TROPICAL_NAME_MATCH",plot,name,flush=True)
+    for plot,(name,url) in mapping.items():print("TROPICAL_NAME_MATCH",plot,name,url,flush=True)
     return mapping
 def download(name,url):
     q=R["files"];entry={"name":name,"url":url};q.append(entry)
@@ -157,6 +160,9 @@ def process(p,plot,index):
 def main():
     selftest();save();mapping=inventory()
     R["metric_order"]=["straight_column_fraction","up_reachable_top_fraction","up_reachable_given_top_candidate","down_reachable_bottom_fraction","down_reachable_given_bottom_candidate","vertical_neighbor_overlap"]
+    # Do not repeat the failed exact DAP route when the published link is identical.
+    if all(url=="https://dap.ceda.ac.uk"+urlparse(url).path for _,url in mapping.values()):
+        raise SourceStop("advertised links equal previously failed DAP route; no repeat")
     files={k:download(*v) for k,v in sorted(mapping.items())}
     for i,k in enumerate(PLOTS):process(files[k],k,i)
     good=[x for x in R["plots"] if x["status"]=="COMPLETE_GEOMETRY_ONLY"]
