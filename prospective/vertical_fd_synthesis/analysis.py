@@ -114,7 +114,7 @@ def map_summary(x):
                              mean_range_four=float((p[MODELS].max(1)-p[MODELS].min(1)).mean())))
     return pd.DataFrame(rows)
 def held_metrics(path,lookup,D,plant):
-    a=pd.read_csv(path).query("domain=='mapped13'").copy()
+    a=pd.read_csv(path,keep_default_na=False).query("domain=='mapped13'").copy()
     key=["holdout","forest","condition","species"]
     assert not a.duplicated(key+["model"]).any()
     x=a[a.model=="null"][key+["high","records","effort_ratio"]].set_index(key).join(a.pivot(index=key,columns="model",values="p")).reset_index()
