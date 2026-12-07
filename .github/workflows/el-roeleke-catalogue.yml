@@ -1,0 +1,21 @@
+name: EL Roeleke public data catalogue
+on:
+  push:
+    branches:
+      - 'analysis/el-vertical-niche-turnover-20261206'
+    paths:
+      - 'prospective/el_vertical_niche_turnover/direct_behavior_sources/roeleke_catalogue.py'
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python 'prospective/el_vertical_niche_turnover/direct_behavior_sources/roeleke_catalogue.py'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roeleke-public-catalogue
+          path: roeleke_public_catalogue/
+          retention-days: 14
