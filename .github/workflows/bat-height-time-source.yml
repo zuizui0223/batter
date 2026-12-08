@@ -1,0 +1,66 @@
+name: Bat height-time source
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/bat-height-time-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests,json,pathlib,hashlib,zipfile,io,concurrent.futures
+          from urllib.parse import quote
+          p=pathlib.Path('recovered')
+          def get(u,limit=30_000_000):
+            with requests.get(u,timeout=30,stream=True) as r:
+              print(r.status_code,u,flush=True);r.raise_for_status()
+              if int(r.headers.get('Content-Length',0))>limit:raise ValueError('size')
+              b=bytearray()
+              for c in r.iter_content(65536):
+                b.extend(c)
+                if len(b)>limit:raise ValueError('size')
+              return bytes(b)
+          def save(n,b):
+            (p/n).write_bytes(b); print('SAVED',n,len(b),hashlib.sha256(b).hexdigest(),flush=True)
+          def zen():
+            b=get('https://zenodo.org/api/records/4019867');save('gomes_v1.json',b)
+            m=json.loads(b)
+            print('VERSION_LINKS',m.get('links'),flush=True)
+            latest=m.get('links',{}).get('latest')
+            if latest:
+              try:
+                x=get(latest);mm=json.loads(x);save('gomes_latest.json',x)
+                if mm.get('files'):m=mm
+              except Exception as e:print('LATEST_STOP',str(e),flush=True)
+            for f in m['files']:
+              n=f['key']
+              if not n.lower().endswith(('.csv','.r','.txt')):continue
+              b=get(f['links'].get('self') or f['links'].get('download'))
+              assert f['checksum']=='md5:'+hashlib.md5(b).hexdigest()
+              save(n,b);print('HEADER',n,repr(b[:1200]),flush=True)
+          def dry():
+            base='https://datadryad.org'
+            b=get(base+'/api/v2/datasets/'+quote('doi:10.5061/dryad.0vt4b8h2d',safe=''));save('amazon_meta.json',b)
+            v=json.loads(b)['_links']['stash:version']['href'];v=base+v if v.startswith('/') else v
+            b=get(v);save('amazon_version.json',b)
+            b=get(v.rstrip('/')+'/download');save('amazon.zip',b)
+            with zipfile.ZipFile(io.BytesIO(b)) as z:
+              assert z.testzip() is None
+              for n in z.namelist():
+                a=z.read(n);print('MEMBER',n,len(a),hashlib.sha256(a).hexdigest(),repr(a[:1000]),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as e:
+            for f in [e.submit(zen),e.submit(dry)]:
+              try:f.result()
+              except Exception as ex:print('STOP',type(ex).__name__,str(ex),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bat-height-time-source
+          path: recovered/
+          retention-days: 90
