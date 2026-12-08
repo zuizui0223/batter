@@ -1,0 +1,65 @@
+name: Dynamic prey signal source
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/dynamic-signal-intake.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests, pathlib, hashlib, json, io, zipfile, concurrent.futures
+          from urllib.parse import quote
+          p=pathlib.Path('recovered')
+          base='https://datadryad.org'
+          def get(u,limit=2_000_000):
+            with requests.get(u,timeout=20,stream=True,headers={'User-Agent':'Mozilla/5.0 research source retrieval'}) as r:
+              print(r.status_code,u,r.headers.get('Content-Type'),flush=True)
+              r.raise_for_status()
+              if int(r.headers.get('Content-Length',0))>limit: raise ValueError('size limit')
+              b=bytearray()
+              for c in r.iter_content(65536):
+                b.extend(c)
+                if len(b)>limit: raise ValueError('size limit')
+              return bytes(b)
+          m=get(base+'/api/v2/datasets/'+quote('doi:10.5061/dryad.q88pm45',safe=''))
+          (p/'metadata.json').write_bytes(m)
+          v=json.loads(m)['_links']['stash:version']['href'];v=base+v if v.startswith('/') else v
+          b=get(v);(p/'version.json').write_bytes(b)
+          j=json.loads(b);print('VERSION',v, j.get('_links'),flush=True)
+          u=j.get('_links',{}).get('stash:files',{}).get('href',v+'/files')
+          u=base+u if u.startswith('/') else u
+          f=get(u);(p/'files.json').write_bytes(f)
+          a=json.loads(f);print('FILES',a,flush=True)
+          files=a.get('_embedded',{}).get('stash:files',[])
+          def fetch(x):
+            name=x.get('path',x.get('filename',''))
+            if not name.lower().endswith('.xlsx'):return
+            links=x.get('_links',{})
+            fid=str(x.get('id') or links.get('self',{}).get('href','').split('/')[-1])
+            urls=[links.get('stash:download',{}).get('href',''),base+'/downloads/file_stream/'+fid,base+'/api/v2/files/'+fid+'/download']
+            for u in dict.fromkeys(urls):
+              if not u:continue
+              u=base+u if u.startswith('/') else u
+              try:
+                b=get(u)
+                if not zipfile.is_zipfile(io.BytesIO(b)):raise ValueError('not xlsx')
+                with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert 'xl/workbook.xml' in z.namelist() and z.testzip() is None
+                (p/pathlib.Path(name).name).write_bytes(b)
+                print('RECOVERED',name,len(b),hashlib.sha256(b).hexdigest(),flush=True)
+                return
+              except Exception as e:print('STOP',name,u,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as e:list(e.map(fetch,files))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dynamic-signal-source
+          path: recovered/
+          retention-days: 90
