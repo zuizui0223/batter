@@ -1,0 +1,26 @@
+name: NDT5 public Ghana resource intake
+on:
+  push:
+    branches: [analysis/amana-floodplain-guild-contrast-20261208]
+    paths: ['.github/workflows/ndt5-ghana-intake.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve public manifest and verified workbook
+        run: |
+          python -m pip install requests openpyxl
+          python prospective/amana_floodplain_guild_contrast/ndt5_intake.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ndt5-ghana-intake
+          path: ndt5_intake/
+          retention-days: 30
