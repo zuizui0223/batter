@@ -1,0 +1,45 @@
+name: NDT6B verified foraging tracks
+on:
+  push:
+    branches: [analysis/amana-floodplain-guild-contrast-20261208]
+    paths: ['.github/workflows/ndt6b-tracks.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          mkdir ndt6b
+          python - <<'PY'
+          import urllib.request,json,hashlib,zipfile,io,concurrent.futures,pathlib
+          root=pathlib.Path('ndt6b')
+          u='https://data.mendeley.com/public-api/datasets/brrpng6gzy/files?folder_id=root&version=1'
+          def get(u):
+              with urllib.request.urlopen(u,timeout=40) as r:return r.read(6000000)
+          a=json.loads(get(u))
+          assert len(a)==40 and sum(f['size'] for f in a)==22559840
+          def retrieve(f):
+              n=f['filename'];c=f['content_details'];assert pathlib.Path(n).name==n
+              try:
+                  b=get(c['download_url'])
+                  assert len(b)==c['size'] and hashlib.sha256(b).hexdigest()==c['sha256_hash']
+                  if n.endswith('.kmz'):
+                      with zipfile.ZipFile(io.BytesIO(b)) as z:assert z.testzip() is None
+                  (root/n).write_bytes(b)
+                  return {'file':n,'status':'verified','sha256':c['sha256_hash']}
+              except Exception as e:return {'file':n,'error':str(e)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:res=list(ex.map(retrieve,a))
+          (root/'receipt.json').write_text(json.dumps(res,indent=2))
+          print(json.dumps(res),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ndt6b-verified-tracks
+          path: ndt6b/
+          retention-days: 30
