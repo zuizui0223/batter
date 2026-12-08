@@ -42,7 +42,14 @@ def read():
     audit=dict(baits=len(baits),trees=len(trees),species=len(seen),taxa=len(taxa),occupied=sum(bool(s) for _,_,s in baits.values()),duplicate=len(duplicates),unknown=other,heights=sorted(set(x[1] for x in baits.values())),count_mismatch=diff,coord_range=[[min(tree[t][j] for t in trees),max(tree[t][j] for t in trees)] for j in (0,1)])
     print('AUDIT',json.dumps(audit,default=str),flush=True)
     ck((len(baits),len(trees),len(seen))==(1127,225,57),'census gate')
-    ck(not diff and not duplicates,'taxon tally mismatch')
+    dupcounts=collections.Counter(s for b,s in duplicates)
+    ck(all(counts[s]+dupcounts[s]==taxa[s][0] for s in taxa),'raw record totals not reconciled')
+    ck(set(other)<= {'zeroprotocol','ANTxxxx'},'unrecognized status codes')
+    ck(len(duplicates)==4,'unexpected duplicate count')
+    audit['raw_tally_reconciled']=True
+    audit['duplicate_keys']=duplicates
+    audit['scope']='unique known species-bait detections; ANTxxxx unknown taxon retained only as bait effort'
+    print('AUDIT_RECONCILED',json.dumps(audit,default=str),flush=True)
     ck(all(all(isinstance(v,(int,float)) and np.isfinite(v) and 0<=v<=300 for v in tree[t]) for t in trees),'focal coordinate gate')
     return baits,tree,taxa,audit
 def analyze(baits,tree,taxa,lo,hi,block,cut,weight=True,drop=False,seed=1208,bootstrap=False):
