@@ -2,8 +2,16 @@ import urllib.request,pathlib,hashlib,zipfile,io,json,collections,itertools,re
 import numpy as np,openpyxl
 N=4999
 url='https://zenodo.org/api/records/16912015/files/KatkaSam-CATEX_BABE-CATEX_BABE.zip/content'
-with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Research reproducibility audit'}),timeout=60) as r: z=r.read()
-assert hashlib.md5(z).hexdigest()=='997a0092543ed5141d7c4e1cc68cbf39'
+z=None
+for u in [url,'https://zenodo.org/records/16912015/files/KatkaSam-CATEX_BABE-CATEX_BABE.zip?download=1','https://github.com/KatkaSam/CATEX_BABE/archive/refs/tags/CATEX_BABE.zip']:
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Research reproducibility audit'}),timeout=30) as r: v=r.read()
+        md5=hashlib.md5(v).hexdigest()
+        print('ARCHIVE',u,len(v),md5,flush=True)
+        if md5=='997a0092543ed5141d7c4e1cc68cbf39':
+            z=v;break
+    except Exception as e:print('ARCHIVE_ERROR',u,repr(e),flush=True)
+assert z is not None,'No byte-identical CC BY archive verified'
 with zipfile.ZipFile(io.BytesIO(z)) as a:
     fn=[f for f in a.namelist() if f.endswith('/data/input/CATEX_birds_Raw.xlsx')]
     assert len(fn)==1,fn
