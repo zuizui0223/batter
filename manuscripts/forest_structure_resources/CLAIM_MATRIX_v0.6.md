@@ -75,3 +75,21 @@ The [batch 2 supplement](SUPPLEMENT_SOURCE_RECONCILIATION_BATCH2_v0.6.md) distin
 | Total retrieved inventory | 118 |
 
 The [batch 3 supplement](SUPPLEMENT_SOURCE_RECONCILIATION_BATCH3_v0.6.md) adds S058–S073 (16 ledger rows, 14 formerly pending inventory entries, four partial matches). Particularly, MD4H/I separates independent morphological measurement from independent field validation; U12C/D distinguishes the within-family genus signal from diet-guarded limited exchangeability; B59T and V4 show why observation weighting and extra-binomial variability cannot be replaced by biological plasticity claims. B59KLM and B59DEFG distinguish measured within-campaign prey activity/composition and documented prey signatures from general transfer or actual vertical diet. The numeric ledger is now 153 rows and the separate PCC ledger remains 13. The original 131-entry list is still unavailable; no new biological model, source-data rerun, or operational SDM promotion.
+
+
+## First-pass inventory disposition after batch 4
+
+| Disposition | Count |
+|---|---:|
+| MAIN_CORE | 9 |
+| MAIN_PARTIAL | 10 |
+| SUPPLEMENT_SOURCE_CHECKED | 54 |
+| SUPPLEMENT_SOURCE_PARTIAL | 18 |
+| SUPPLEMENT_SOURCE_CORRECTED | 4 |
+| SUPPLEMENT_EXISTING | 3 |
+| SOURCE_SEARCH_STOP | 4 |
+| SOURCE_RECONCILIATION_STOP | 8 |
+| SEPARATE_PAPER | 8 |
+| Total retrieved inventory | 118 |
+
+[Batch 4](SUPPLEMENT_SOURCE_RECONCILIATION_BATCH4_v0.6.md) adds eight rows S074–S081: seven recovered previously pending sources, one partly recovered guild-context result. All original 118 entries have a first-pass disposition, not a verified estimate. The four search stops are not positive evidence. Main/supplementary partial matches total 28 and estimator-reconciliation stops eight; 13 entries of the later reported 131-entry list remain unavailable. Numerical ledger 161 rows; separate PCC ledger 13 rows, overlapping evidence. No prior result deleted and no successful fit rerun.
