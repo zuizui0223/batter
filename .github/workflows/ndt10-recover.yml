@@ -1,0 +1,24 @@
+name: NDT10 observed field inventory recovery
+on:
+  push:
+    branches: [analysis/amana-floodplain-guild-contrast-20261208]
+    paths: ['.github/workflows/ndt10-recover.yml']
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Recover exact field archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered
+          gh api repos/zuizui0223/batter/git/blobs/e5a8e8e7ca22604c4d9805e2ab46a0655d397d3d --jq .content | base64 -d > recovered/field_inventory.csv
+          test "$(git hash-object recovered/field_inventory.csv)" = e5a8e8e7ca22604c4d9805e2ab46a0655d397d3d
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ndt10-field-inventory
+          path: recovered/
+          retention-days: 30
