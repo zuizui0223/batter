@@ -1,0 +1,40 @@
+name: Reciprocal chorus masking source
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/chorus-masking-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests,json,pathlib,zipfile,io,hashlib
+          from urllib.parse import quote
+          root=pathlib.Path('recovered')
+          base='https://datadryad.org'
+          def get(u):
+            r=requests.get(u,timeout=35); print(r.status_code,u,len(r.content),hashlib.sha256(r.content).hexdigest()); r.raise_for_status(); return r.content
+          m=get(base+'/api/v2/datasets/'+quote('doi:10.5061/dryad.gmsbcc2n8',safe='')); (root/'metadata.json').write_bytes(m)
+          v=json.loads(m)['_links']['stash:version']['href']; v=base+v if v.startswith('/') else v
+          (root/'version.json').write_bytes(get(v)); b=get(v.rstrip('/')+'/download'); (root/'chorus.zip').write_bytes(b)
+          def inspect(b,prefix=''):
+            with zipfile.ZipFile(io.BytesIO(b)) as z:
+              assert z.testzip() is None
+              for f in z.namelist():
+                d=z.read(f); print('MEMBER',prefix+f,len(d),hashlib.sha256(d).hexdigest())
+                if f.lower().endswith('.zip'): inspect(d,prefix+f+'/')
+                elif f.lower().endswith(('.r','.txt','.csv','.md')):
+                  try: print('PREVIEW',f,d.decode('utf-8-sig')[:5000])
+                  except UnicodeError: pass
+          inspect(b)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chorus-masking-source
+          path: recovered/
+          retention-days: 90
