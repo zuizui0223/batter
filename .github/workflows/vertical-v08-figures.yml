@@ -1,0 +1,29 @@
+name: v0.8 resource and FD figure export
+on:
+  push:
+    branches: [paper/vertical-niche-resource-access-v08-20261208]
+    paths: ['.github/workflows/vertical-v08-figures.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy matplotlib pillow
+      - run: python manuscripts/forest_structure_resources/export_resource_figures_v0.8.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vertical-niche-v08-resource-figures
+          path: |
+            manuscripts/forest_structure_resources/figures_v0.8/
+            manuscripts/forest_structure_resources/RESOURCE_FIGURE_RECEIPT_v0.8.json
+          retention-days: 90
