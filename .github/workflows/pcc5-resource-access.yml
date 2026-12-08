@@ -1,0 +1,31 @@
+name: PCC5 resource access context
+on:
+  push:
+    branches: [analysis/resource-access-context-pcc5-20261208]
+    paths: ['.github/workflows/pcc5-resource-access.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas scipy threadpoolctl
+      - run: python prospective/resource_access_context_pcc5/fit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pcc5-resource-access
+          path: prospective/resource_access_context_pcc5/PCC5_*.json
+          retention-days: 90
