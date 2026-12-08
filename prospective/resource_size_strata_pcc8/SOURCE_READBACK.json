@@ -1,0 +1,474 @@
+{
+  "run": 47967774780,
+  "job": 147145806872,
+  "artifacts": [
+    {
+      "id": 16126521469,
+      "name": "pcc8-source-intake",
+      "size": 1139529
+    }
+  ],
+  "sources": {
+    "diniz": {
+      "doi": "10.5061/dryad.sxksn03gp",
+      "requests": [
+        {
+          "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.sxksn03gp",
+          "status": 200,
+          "size": 6836,
+          "sha256": "c06f1056425210b3d2ce361d6bfed3ab7bcaa5b5f91e245ed196eccfaa7111e1"
+        },
+        {
+          "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.sxksn03gp/versions",
+          "status": 200,
+          "size": 7107,
+          "sha256": "b40d032dedb40ea084709b97903e3283d4c8fab037da0be131da32dd838fcf1c"
+        },
+        {
+          "url": "https://datadryad.org/api/v2/versions/405111/files",
+          "status": 200,
+          "size": 4828,
+          "sha256": "f1b2b1b8e58eb11f081b604f56c890cad14287e7d0939f945701741322d5a03c"
+        },
+        {
+          "url": "https://datadryad.org/api/v2/versions/405111/download",
+          "status": 200,
+          "size": 856787,
+          "sha256": "312cd1de7914a9beb8a65cc8df79d8ddfb81db94053ecf330ad3e764ca6ad1ea"
+        }
+      ],
+      "files": [
+        {
+          "name": "abundances.xlsx",
+          "size": 450631,
+          "sha256": "5498f7e14ee622c5185493a40b51893b1e024db64299548a0e0b5c628ba84540",
+          "sheets": [
+            {
+              "sheet": "Sheet1",
+              "rows": 24495,
+              "cols": [
+                "polGroup",
+                "species",
+                "plot",
+                "level"
+              ],
+              "missing": {
+                "polGroup": 0,
+                "species": 0,
+                "plot": 0,
+                "level": 0
+              },
+              "types": {
+                "polGroup": "str",
+                "species": "str",
+                "plot": "str",
+                "level": "str"
+              },
+              "categories": {
+                "polGroup": {
+                  "Moth_Arctiinae": 11612,
+                  "Apidae_Meliponini": 7134,
+                  "Apidae_Euglossini": 4600,
+                  "Halictidae_Megalopta": 493,
+                  "Halictidae_Augochlorini": 335,
+                  "Moth_Sphingidae": 264,
+                  "Bats": 57
+                },
+                "level": {
+                  "Understory": 16089,
+                  "Canopy": 8292,
+                  "Understrory": 114
+                }
+              },
+              "unique": {
+                "species": 530,
+                "plot": 62
+              }
+            }
+          ]
+        },
+        {
+          "name": "moth_traits.xlsx",
+          "size": 31448,
+          "sha256": "14521e48f98f0955b72868d379fc4aa59ecfb443ce9ac7ee28d1d4ba23802486",
+          "sheets": [
+            {
+              "sheet": "Sheet1",
+              "rows": 302,
+              "cols": [
+                "Group",
+                "Species",
+                "n",
+                "PL_mean",
+                "PL_sd",
+                "BL_mean",
+                "BL_sd",
+                "PBR_mean",
+                "PBR_sd"
+              ],
+              "missing": {
+                "Group": 0,
+                "Species": 0,
+                "n": 0,
+                "PL_mean": 33,
+                "PL_sd": 183,
+                "BL_mean": 1,
+                "BL_sd": 122,
+                "PBR_mean": 34,
+                "PBR_sd": 186
+              },
+              "types": {
+                "Group": "str",
+                "Species": "str",
+                "n": "int64",
+                "PL_mean": "float64",
+                "PL_sd": "float64",
+                "BL_mean": "float64",
+                "BL_sd": "float64",
+                "PBR_mean": "float64",
+                "PBR_sd": "float64"
+              },
+              "categories": {
+                "Group": {
+                  "Erebidae: Arctiinae": 266,
+                  "Sphingidae": 36
+                }
+              },
+              "unique": {
+                "Species": 302
+              }
+            }
+          ]
+        },
+        {
+          "name": "README.md",
+          "size": 3825,
+          "sha256": "049cbf06ed4475a4cf3f542d2c93bf4c712cae84b8c94df688ea7f104443c98d",
+          "sheets": [],
+          "readme": "# Data and code from: The neglected pollinators: Settling moths are keystone floral visitors essential to network connectivity and tropical forest recovery\n\nDataset DOI: [10.5061/dryad.sxksn03gp](https://doi.org/10.5061/dryad.sxksn03gp)\n\n## Description of the data and file structure\n\nThe provided code and data sheets are linked to the manuscript \"The neglected pollinators: settling moths are keystone floral visitors essential for network connectivity and tropical forest recovery\". Submitted to: Proceedings of the Royal Society B. The dataset includes data on the abundance of pollinators (tiger moths, hawkmoths, diurnal bees, nocturnal bees, and bats) sampled at a regeneration gradient in the lowland Chocó forests of Ecuador. Additionally, data on their interaction networks with plants, assessed via metabarcoding, are included. Data were collected in 2022 and 2023 in 62 plots. \n\n### Files and variables\n\n#### File: analyses.R\n\n**Description:** R script to perform all the analysis. Please select the correct working directory (folder) where the files below are located before starting, and install all necessary packages. R version: 4.4.2\n\n#### File: centrality.xlsx\n\n**Description:** Centrality and specialization values computed using bipartite, here with the added pollinator species for analysis.\n\n##### Variables\n\n* species - pollinator species\n* d - specialization index\n* closeness - closeness centrality (cC)\n* weighted.closeness - same as above but weighted (not used in the paper).\n\n#### File: centrality_arctiinae.xlsx\n\n**Description:** Same as above, but subset for Arctiinae only and with tribe classification.\n\n##### Variables\n\n* group - tribe or infragenus classification of tiger moths and Sphingidae.\n* All others: same as above\n\n#### File: network.xlsx\n\n**Description:** Data frame containing interaction data. Rows correspond to interactions between a pollinator species (polSpecies) and a plant species (ASV).\n\n##### Variables\n\n* sample - individual pollen sample code\n* colDate - date when the sample was collected\n* plot - collection plot (categorical)\n* Stratum - stratum in which the sample was collected (canopy or understory)\n* regen_age - the plot's time of regeneration. NAs are missing values in old-growth plots (no age)\n* numPols - number of pollinator individuals in the pollen pool.\n* polGroup - pollinator higher taxonomical group\n* polSpecies - pollinator species\n*  polGenus - pollinator genus\n* ASV - plant species unit identified via metabarcoding (Amplicon Sequence Variant). When not known, may contain higher taxonimic levels (e.g., genus or family).\n* plantFamily - family of the ASV\n* plantGenus - genus of the ASV. When not known, may contain higher taxonimic levels (e.g., family).\n* relAbund - relative read abundance of the ASV in the pollen sample.\n* weight_1000 - transformation used as interaction weights in the paper (relAbund*1000).\n\n#### File: moth_traits.xlsx\n\n**Description:** Trait data from all moth species, including the mean values of proboscis length (PL), body length (BL) and effective proboscis length (PBR). NAs denote missing values.\n\n##### Variables\n\n* Group - pollinator group\n* Species - pollinator species\n* n - number of measured individuals\n* PL_mean - mean proboscis length (mm)\n* PL_sd - standard deviation of proboscis length\n* BL_mean - mean body length (mm)\n* BL_sd - standard deviation of body length\n* PBR_mean - mean relative proboscis length (no unit)\n* PBR_sd - standard deviation of the relative proboscis length\n\n#### File: abundances.xlsx\n\n**Description:** Pollinator abundance data in the study plots. Each row corresponds to an individual.\n\n##### Variables\n\n* polGroup: species group\n* species - species name\n* plot - collection plot (categorical)\n* level - canopy or understory\n\n## Code/software\n\nR version 4.4.2\n\n"
+        }
+      ],
+      "metadata": {
+        "title": "Data and code from: The neglected pollinators: Settling moths are keystone floral visitors essential to network connectivity and tropical forest recovery",
+        "identifier": "doi:10.5061/dryad.sxksn03gp",
+        "publicationDate": "2025-10-31",
+        "license": "https://spdx.org/licenses/CC0-1.0.html",
+        "versionNumber": 4
+      },
+      "version": {
+        "id": "405111",
+        "number": 4
+      },
+      "manifest": [
+        {
+          "path": "abundances.xlsx",
+          "size": 450631,
+          "digest": "5498f7e14ee622c5185493a40b51893b1e024db64299548a0e0b5c628ba84540",
+          "digestType": "sha-256"
+        },
+        {
+          "path": "analyses.R",
+          "size": 30804,
+          "digest": "db11ac8dfa249006931e822f45d9111aab96be9a4ce7b85300869ab82859ebf5",
+          "digestType": "sha-256"
+        },
+        {
+          "path": "centrality_arctiinae.xlsx",
+          "size": 20857,
+          "digest": "abc81ad3d239dab205acbb7588b0df98c08c60cc880b0e5c76443d98d526aa4a",
+          "digestType": "sha-256"
+        },
+        {
+          "path": "centrality.xlsx",
+          "size": 26632,
+          "digest": "03a690066128091616cc328209773b7ee37dab0dcf183a27da763b3a95dd44b1",
+          "digestType": "sha-256"
+        },
+        {
+          "path": "moth_traits.xlsx",
+          "size": 31448,
+          "digest": "14521e48f98f0955b72868d379fc4aa59ecfb443ce9ac7ee28d1d4ba23802486",
+          "digestType": "sha-256"
+        },
+        {
+          "path": "network.xlsx",
+          "size": 291514,
+          "digest": "25c7f25790843efd4f722cabf97b8e81904b04f6167acb49f1cf67ae8f770b19",
+          "digestType": "sha-256"
+        },
+        {
+          "path": "README.md",
+          "size": 3825,
+          "digest": "049cbf06ed4475a4cf3f542d2c93bf4c712cae84b8c94df688ea7f104443c98d",
+          "digestType": "sha-256"
+        }
+      ],
+      "status": "verified"
+    },
+    "boettger": {
+      "doi": "10.5061/dryad.w3r22816r",
+      "requests": [
+        {
+          "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.w3r22816r",
+          "status": 200,
+          "size": 5187,
+          "sha256": "760d959e98371a31fd4f99cced8cd07446e7ca25e64aa4fdf8a4e7971696fc3d"
+        },
+        {
+          "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.w3r22816r/versions",
+          "status": 200,
+          "size": 5375,
+          "sha256": "e72f77238ffc983db38d776daa7c7e373fcbe7beb7078a883617d4599921f1e3"
+        },
+        {
+          "url": "https://datadryad.org/api/v2/versions/434337/files",
+          "status": 200,
+          "size": 2246,
+          "sha256": "d081b609db6029d21cd1968f567fbf487e34c7ff77f4d3fb2f86f82370010537"
+        },
+        {
+          "url": "https://datadryad.org/api/v2/versions/434337/download",
+          "status": 200,
+          "size": 2301600,
+          "sha256": "756349b7a176aa7dced900c3b65eeb1da759e1b69f6c7bdd0c6c8a533275e74b"
+        }
+      ],
+      "files": [],
+      "metadata": {
+        "title": "Moth communities are more diverse in the understory than in the canopy of a tropical lowland rainforest in NW Ecuador",
+        "identifier": "doi:10.5061/dryad.w3r22816r",
+        "publicationDate": "2026-04-01",
+        "license": "https://spdx.org/licenses/CC0-1.0.html",
+        "versionNumber": 5
+      },
+      "version": {
+        "id": "434337",
+        "number": 5
+      },
+      "manifest": [
+        {
+          "path": "Moth_comm_more_diverse_in_understory_than_canopy_tropical_lowland_rainforest_nw_Ecuador__Individuals.csv",
+          "size": 2249229,
+          "digest": "6c46ed0ce49459fc7160aefcee3af8238aef054ccc6b0eb253ceed3260e34b54",
+          "digestType": "sha-256"
+        },
+        {
+          "path": "Moth_comm_more_diverse_in_understory_than_canopy_tropical_lowland_rainforest_nw_Ecuador__Species.csv",
+          "size": 42224,
+          "digest": "b37fd73c52a270bdb82e7cad1cf0a35617d84d143925e2f2a424e408607bd1c9",
+          "digestType": "sha-256"
+        },
+        {
+          "path": "README.md",
+          "size": 9017,
+          "digest": "11d2409f2c7f8fe9b6b738ec2af2e6733133ad99448af39e14fd635b35b6ae97",
+          "digestType": "sha-256"
+        }
+      ],
+      "status": "source_stop",
+      "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xca in position 1608: invalid continuation byte"
+    },
+    "sivault": {
+      "doi": "10.5061/dryad.xpnvx0kq2",
+      "requests": [
+        {
+          "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.xpnvx0kq2",
+          "status": 200,
+          "size": 9367,
+          "sha256": "65c259b114dd07c7a14c8b821f2aae7af171ab023cbede403e2d5d2d2864b7a1"
+        },
+        {
+          "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.xpnvx0kq2/versions",
+          "status": 200,
+          "size": 10084,
+          "sha256": "9140bc61b29857b2b3294812fed053e6619e2b26819bc62d12425b4485e4e9fc"
+        },
+        {
+          "url": "https://datadryad.org/api/v2/versions/299553/files",
+          "status": 200,
+          "size": 2198,
+          "sha256": "312dd7ca990104cc0220d9ebd6e922a9fafcb9ee302219d1e643dff8755ffdc3"
+        },
+        {
+          "url": "https://datadryad.org/api/v2/versions/299553/download",
+          "status": 200,
+          "size": 695481,
+          "sha256": "a1b069812c7a9b08192f6a50c70e200fa25a8179192b331c0c4bf1ac70c688a0"
+        }
+      ],
+      "files": [
+        {
+          "name": "Arthropod_dataset.xlsx",
+          "size": 70875,
+          "sha256": "e0a4093abc22895ba10b54e15c446dd4babbd420c8b71fafb417ff5e65419669",
+          "sheets": [
+            {
+              "sheet": "Feuille 1",
+              "rows": 720,
+              "cols": [
+                "PlantSpeciesAnal",
+                "Strata",
+                "Patrol",
+                "Treatment",
+                "Total.arth",
+                "Herb",
+                "NR",
+                "Pred",
+                "Sap",
+                "TotalLeafArea",
+                "Tot.ab.f",
+                "Tot.ab.herb",
+                "Tot.ab.NR",
+                "Tot.ab.Pred",
+                "Tot.ab.Sap"
+              ],
+              "missing": {
+                "PlantSpeciesAnal": 0,
+                "Strata": 0,
+                "Patrol": 0,
+                "Treatment": 0,
+                "Total.arth": 0,
+                "Herb": 0,
+                "NR": 0,
+                "Pred": 0,
+                "Sap": 0,
+                "TotalLeafArea": 0,
+                "Tot.ab.f": 0,
+                "Tot.ab.herb": 0,
+                "Tot.ab.NR": 0,
+                "Tot.ab.Pred": 0,
+                "Tot.ab.Sap": 0
+              },
+              "types": {
+                "PlantSpeciesAnal": "str",
+                "Strata": "str",
+                "Patrol": "str",
+                "Treatment": "str",
+                "Total.arth": "int64",
+                "Herb": "int64",
+                "NR": "int64",
+                "Pred": "int64",
+                "Sap": "int64",
+                "TotalLeafArea": "float64",
+                "Tot.ab.f": "float64",
+                "Tot.ab.herb": "float64",
+                "Tot.ab.NR": "float64",
+                "Tot.ab.Pred": "float64",
+                "Tot.ab.Sap": "float64"
+              },
+              "categories": {
+                "Strata": {
+                  "Understory": 552,
+                  "Canopy": 168
+                },
+                "Treatment": {
+                  "ALL": 122,
+                  "ANT": 122,
+                  "CN2": 122,
+                  "VER": 122,
+                  "BAT": 64,
+                  "BIR": 64,
+                  "CN1": 64,
+                  "FCN2": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Herbivory_dataset.xlsx",
+          "size": 622108,
+          "sha256": "ae55b47b88a03927f59a09f82e1c9e139fc1da0bb2ba72704bfea0c58468fb37",
+          "sheets": [
+            {
+              "sheet": "Herbivory_complete_ForDATABASE",
+              "rows": 20829,
+              "cols": [
+                "Strata",
+                "Treatment",
+                "Experiment",
+                "Patrol",
+                "HerbProp",
+                "Twig",
+                "SpeciesAnal"
+              ],
+              "missing": {
+                "Strata": 0,
+                "Treatment": 0,
+                "Experiment": 0,
+                "Patrol": 0,
+                "HerbProp": 0,
+                "Twig": 0,
+                "SpeciesAnal": 0
+              },
+              "types": {
+                "Strata": "str",
+                "Treatment": "str",
+                "Experiment": "str",
+                "Patrol": "str",
+                "HerbProp": "float64",
+                "Twig": "str",
+                "SpeciesAnal": "str"
+              },
+              "categories": {
+                "Strata": {
+                  "Understory": 16850,
+                  "Canopy": 3979
+                },
+                "Treatment": {
+                  "VER": 3361,
+                  "CN2": 3189,
+                  "ANT": 3173,
+                  "ALL": 3115,
+                  "BAT": 2421,
+                  "BIR": 2350,
+                  "CN1": 2290,
+                  "CN3": 930
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "README.md",
+          "size": 1918,
+          "sha256": "8a07be52822f5e55a78c50b428206b920fd8b694227883800ecbf4e7f9064ee4",
+          "sheets": [],
+          "readme": "# Insectivorous birds and bats outperform ants in the top-down regulation of arthropods across strata of a Japanese temperate forest\n\n[https://doi.org/10.5061/dryad.xpnvx0kq2](https://doi.org/10.5061/dryad.xpnvx0kq2)\n\nHere are the two main important datasets used throughout the manuscript.\n\nArthropod_dataset.xlsx shows the total arthropod density per sample found in our study as well as the densities partionned into four feeding guilds: NR, Sapsuckers, Herbivores and Predators.\n\nHerbivory_datatset.xlsx presents the herbivory estimations found for each twig in our study.\n\n## Description of Arthropod\\_dataset.xlsx\n\nPlantSpeciesAnal : Tree species \n\nStrata : Stratum where the arthropods were collected to measure herbivory (Understory or Canopy)\n\nPatrol : Season of Collection (A or B)\n\nTreatment : Name of each treatment (ALL, ANT, CN2, CN3, BIR, BAT, CN1)\n\nTotal.arth : Total number of collected arthropods \n\nHerb : Number of collected herbivorous arthropods\n\nNR : Number of collected NR arthropods (Arthropods with No Relationships with herbivory or other predators) \n\nPred : Number of collected Predatory arthropods\n\nSap : Number of collected sapsucking arthropods\n\nTotalLeafArea : Mean area of the leaves (cm²)\n\nTot.ab.f : Total density of arthropods (abundance of arthropods / mean leaf area)\n\nTot.ab.herb : Density of herbivorous arthropods\n\nTot.ab.NR : Density of NR arthropods\n\nTot.ab.Pred : Density of predatory arthropods\n\nTot.ab.sap : Density of sapsucking arthropods\n\n## Description of Herbivory\\_dataset.xlsx\n\nStrata : Stratum where the leaves were collected to measure herbivory (Understory or Canopy)\n\nTreatment: Name of each treatment (ALL, ANT, CN2, CN3, BIR, BAT, CN1)\n\nExperiment : Name of the experiment (CUVA, UBB or CN3)\n\nPatrol : Season of Collection (A or B)\n\nHerbProp : Herbivory estimation (proportions)\n\nTwig : Color of the twig of the selected branch\n\nSpeciesAnal : Tree species\n"
+        }
+      ],
+      "metadata": {
+        "title": "Data from: Insectivorous birds and bats outperform ants in the top-down regulation of arthropods across strata of a Japanese temperate forest",
+        "identifier": "doi:10.5061/dryad.xpnvx0kq2",
+        "publicationDate": "2024-06-14",
+        "license": "https://spdx.org/licenses/CC0-1.0.html",
+        "versionNumber": 2
+      },
+      "version": {
+        "id": "299553",
+        "number": 2
+      },
+      "manifest": [
+        {
+          "path": "Arthropod_dataset.xlsx",
+          "size": 70875,
+          "digest": "e0a4093abc22895ba10b54e15c446dd4babbd420c8b71fafb417ff5e65419669",
+          "digestType": "sha-256"
+        },
+        {
+          "path": "Herbivory_dataset.xlsx",
+          "size": 622108,
+          "digest": "ae55b47b88a03927f59a09f82e1c9e139fc1da0bb2ba72704bfea0c58468fb37",
+          "digestType": "sha-256"
+        },
+        {
+          "path": "README.md",
+          "size": 1918,
+          "digest": "8a07be52822f5e55a78c50b428206b920fd8b694227883800ecbf4e7f9064ee4",
+          "digestType": "sha-256"
+        }
+      ],
+      "status": "verified"
+    }
+  }
+}
