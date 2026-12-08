@@ -1,0 +1,49 @@
+name: Published profitability supplement
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/profitability-published-supplement.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests, hashlib, json, pathlib, zipfile, io, xml.etree.ElementTree as ET
+          from urllib.parse import urljoin
+          root=pathlib.Path('recovered')
+          base='https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10112884'
+          ledger=[]
+          def get(key,url):
+            try:
+              r=requests.get(url,timeout=25)
+              b=r.content
+              ledger.append(dict(key=key,status=r.status_code,bytes=len(b),sha256=hashlib.sha256(b).hexdigest()))
+              if r.ok:
+                (root/key).write_bytes(b)
+                return b
+            except Exception as e:ledger.append(dict(key=key,error=str(e)))
+          b=get('article.xml',base+'/fullTextXML')
+          if b is not None:
+            tree=ET.fromstring(b)
+            for e in tree.iter():
+              if e.tag.split('}')[-1]=='supplementary-material':
+                print('SUPPLEMENT',ET.tostring(e,encoding='unicode')[:1500])
+          b=get('supplements.zip',base+'/supplementaryFiles')
+          if b is not None and zipfile.is_zipfile(io.BytesIO(b)):
+            with zipfile.ZipFile(io.BytesIO(b)) as z:
+              print('MEMBERS',[(n,len(z.read(n))) for n in z.namelist()])
+              assert z.testzip() is None
+          print(json.dumps(ledger))
+          (root/'receipt.json').write_text(json.dumps(ledger,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: profitability-published-supplement
+          path: recovered/
+          retention-days: 90
