@@ -1,0 +1,61 @@
+name: Profitability source diagnostic
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/profitability-stidsholt-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests, hashlib, json, pathlib, concurrent.futures, zipfile, io
+          from urllib.parse import urlsplit
+          root=pathlib.Path('recovered')
+          base='https://data.mendeley.com'
+          ds='smx7n93syw'
+          f=requests.get(base+'/public-api/datasets/'+ds+'/files?folder_id=root&version=2',timeout=20)
+          f.raise_for_status()
+          entries=f.json()
+          assert isinstance(entries,list) and len(entries)==12
+          (root/'files_v2.json').write_bytes(f.content)
+          m=entries[0]; fid=m['id']; raw=m['content_details']['download_url']
+          candidates={
+            'version2':raw+'?version=2',
+            'view2':m['content_details']['view_url']+'?version=2',
+            'zip2':base+'/public-files/datasets/'+ds+'/zip/file_downloaded?version=2',
+            'publiczip2':base+'/public-api/datasets/'+ds+'/zip?version=2',
+            'gateway2':'https://api.data.mendeley.com/datasets/'+ds+'/files/'+fid+'/file_downloaded?version=2',
+            'article_xml':'https://www.ebi.ac.uk/europepmc/webservices/rest/MED/36988407/fullTextXML',
+            'elife_supplement':'https://cdn.elifesciences.org/articles/84190/elife-84190-supp1-v1.docx'}
+          def fetch(kv):
+            k,u=kv
+            try:
+              r=requests.get(u,timeout=25,allow_redirects=True)
+              b=r.content
+              x=dict(key=k,source=u,status=r.status_code,bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),type=r.headers.get('content-type'),redirects=[{'status':h.status_code,'host':urlsplit(h.url).netloc} for h in r.history],final_host=urlsplit(r.url).netloc)
+              if not r.ok:x['body']=r.text[:350]
+              if r.ok and len(b)<=10_000_000 and ('html' not in str(x['type'])):
+                (root/k).write_bytes(b)
+              if zipfile.is_zipfile(io.BytesIO(b)):
+                with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  x['members']=[{'name':n,'sha256':hashlib.sha256(z.read(n)).hexdigest()} for n in z.namelist()]
+                  x['crc_ok']=z.testzip() is None
+              x['exact_first_file']=x['sha256']==m['content_details']['sha256_hash']
+              return x
+            except Exception as e:return dict(key=k,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+            ledger=list(ex.map(fetch,candidates.items()))
+          (root/'receipt.json').write_text(json.dumps(ledger,indent=2))
+          print(json.dumps(ledger))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: profitability-source-diagnostic
+          path: recovered/
+          retention-days: 90
