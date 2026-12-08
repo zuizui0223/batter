@@ -1,0 +1,80 @@
+name: External nutrient public page download verification
+on:
+  push:
+    branches: [analysis/letter-forest-regime-gate-20261208]
+    paths: ['.github/workflows/external-nutrient-public-page.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Follow explicitly advertised public download links
+        run: |
+          mkdir -p intake
+          python - <<'PY'
+          import urllib.request,urllib.parse,json,pathlib,hashlib,re,html,concurrent.futures,io,zipfile
+          from html.parser import HTMLParser
+          OUT=pathlib.Path('intake')
+          receipt=[]
+          def get(u,name,maxbytes=12000000):
+              try:
+                  req=urllib.request.Request(u,headers={'User-Agent':'Research public data intake/1.0','Accept':'*/*'})
+                  with urllib.request.urlopen(req,timeout=18) as r:
+                      b=r.read(maxbytes+1)
+                      if len(b)>maxbytes:raise ValueError('limit')
+                      (OUT/name).write_bytes(b)
+                      return {'name':name,'url':u,'final_url':r.url,'status':r.status,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'type':r.headers.get('Content-Type','')}
+              except Exception as e:return {'name':name,'url':u,'error':str(e)[:400]}
+          uid='62bf0251-ca8d-4288-a274-0ff6e39b3a3c'
+          dry='https://datadryad.org/dataset/doi:10.5061/dryad.cvdncjt9n'
+          my='https://catalogue.ceh.ac.uk/documents/'+uid
+          urls={'us_landing.html':dry,'my_landing.html':my,'my_metadata.json':my+'?format=json'}
+          with concurrent.futures.ThreadPoolExecutor(3) as ex:receipt.extend(ex.map(lambda kv:get(kv[1],kv[0]),urls.items()))
+          class Links(HTMLParser):
+              def __init__(self):super().__init__();self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag in ['a','button','form','input']:
+                      self.links.append((tag,a))
+          def getlinks(n):
+              if not (OUT/n).exists():return []
+              p=Links();p.feed((OUT/n).read_text(errors='replace'));return p.links
+          links=getlinks('us_landing.html')
+          # Only links actually advertised in the public landing HTML. Stop at authentication.
+          usfiles={'3695065':'bait_biomass.csv','3695066':'bait_unpool.csv','3695067':'bait_heights.csv','3695070':'README.md'}
+          used=set()
+          for tag,a in links:
+              h=a.get('href','')
+              if 'download' not in h.lower():continue
+              for fid,n in usfiles.items():
+                  if fid in h and n not in used and '/api/' not in h:
+                      u=urllib.parse.urljoin(dry,h)
+                      if urllib.parse.urlparse(u).netloc in ['datadryad.org','www.datadryad.org']:
+                          receipt.append(get(u,'us_'+n));used.add(n)
+          # Preserve public links and fetch the official record's download URL.
+          if (OUT/'my_metadata.json').exists():
+              m=json.loads((OUT/'my_metadata.json').read_text())
+              for a in m.get('onlineResources',[]):
+                  if a.get('function')=='download' and a.get('url','').startswith('https://data-package.ceh.ac.uk/data/'):
+                      receipt.append(get(a['url'],'my_download_response'))
+                  elif a.get('name')=='Supporting information' and a.get('url','').startswith('https://data-package.ceh.ac.uk/sd/'):
+                      receipt.append(get(a['url'],'my_support.zip'))
+          # A download response can be the official landing page with a further public archive link.
+          if (OUT/'my_download_response').exists():
+              b=(OUT/'my_download_response').read_bytes()
+              if not zipfile.is_zipfile(io.BytesIO(b)):
+                  p=Links();p.feed(b.decode(errors='replace'))
+                  for tag,a in p.links:
+                      h=a.get('href','');u=urllib.parse.urljoin('https://data-package.ceh.ac.uk/data/'+uid,h)
+                      if urllib.parse.urlparse(u).netloc=='data-package.ceh.ac.uk' and uid in u and u.endswith('.zip'):
+                          receipt.append(get(u,'my_data.zip'));break
+          (OUT/'links.json').write_text(json.dumps({'us':[(t,a) for t,a in links if 'download' in str(a).lower()],'my':[(t,a) for t,a in getlinks('my_landing.html') if 'download' in str(a).lower()]},indent=2))
+          (OUT/'receipt.json').write_text(json.dumps(receipt,indent=2))
+          print(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: external-nutrient-public-page
+          path: intake
