@@ -58,3 +58,20 @@ The source-reconciled supplement includes V12, B55, B51, B42, B57, V71, V78, V83
 | Total retrieved inventory | 118 |
 
 The [batch 2 supplement](SUPPLEMENT_SOURCE_RECONCILIATION_BATCH2_v0.6.md) distinguishes individual-forest/rank and regional-label transfer, finite-donor spread, within-layer acoustic contrasts, regional strategy and food-association geography, and conditional vertical projections. In particular S044 and S055 are distinct observation references: same-order conditional separation changes, but invariant ordering and biologically identifiable plasticity remain unsupported. V32 climate gain is conditional on its comparator; the latitude control fails the original broad consistency gate. VRA9 assigns known documented positive links, not real resource supply. The numerical ledger contains 137 rows, and none of these additions is an independent replication simply by appearing in a new analysis. No new fitting or operational SDM promotion.
+
+## Current inventory coverage after batch 3
+
+| Disposition | Count |
+|---|---:|
+| MAIN_CORE | 9 |
+| SUPPLEMENT_SOURCE_CHECKED | 50 |
+| SUPPLEMENT_SOURCE_PARTIAL | 17 |
+| MAIN_PARTIAL | 10 |
+| SUPPLEMENT_ROUTE_PENDING | 11 |
+| SEPARATE_PAPER | 8 |
+| SUPPLEMENT_SOURCE_CORRECTED | 1 |
+| SOURCE_RECONCILIATION_STOP | 9 |
+| SUPPLEMENT_EXISTING | 3 |
+| Total retrieved inventory | 118 |
+
+The [batch 3 supplement](SUPPLEMENT_SOURCE_RECONCILIATION_BATCH3_v0.6.md) adds S058–S073 (16 ledger rows, 14 formerly pending inventory entries, four partial matches). Particularly, MD4H/I separates independent morphological measurement from independent field validation; U12C/D distinguishes the within-family genus signal from diet-guarded limited exchangeability; B59T and V4 show why observation weighting and extra-binomial variability cannot be replaced by biological plasticity claims. B59KLM and B59DEFG distinguish measured within-campaign prey activity/composition and documented prey signatures from general transfer or actual vertical diet. The numeric ledger is now 153 rows and the separate PCC ledger remains 13. The original 131-entry list is still unavailable; no new biological model, source-data rerun, or operational SDM promotion.
