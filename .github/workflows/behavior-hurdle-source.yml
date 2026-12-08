@@ -1,0 +1,39 @@
+name: Prey behavior hurdle source
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/behavior-hurdle-source.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests, pathlib, json, hashlib, io, zipfile
+          from urllib.parse import quote
+          p=pathlib.Path('recovered')
+          base='https://datadryad.org'
+          def get(u):
+            r=requests.get(u,timeout=35); r.raise_for_status()
+            b=r.content; print(r.status_code,u,len(b),hashlib.sha256(b).hexdigest(),flush=True); return b
+          b=get(base+'/api/v2/datasets/'+quote('doi:10.5061/dryad.866t1g24s',safe=''))
+          (p/'metadata.json').write_bytes(b)
+          v=json.loads(b)['_links']['stash:version']['href'];v=base+v if v.startswith('/') else v
+          (p/'version.json').write_bytes(get(v))
+          b=get(v.rstrip('/')+'/download')
+          (p/'behavior.zip').write_bytes(b)
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+            assert z.testzip() is None
+            for n in z.namelist():
+              d=z.read(n); print('MEMBER',n,len(d),hashlib.sha256(d).hexdigest(),repr(d[:500]),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prey-behavior-hurdle-source
+          path: recovered/
+          retention-days: 90
