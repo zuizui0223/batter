@@ -1,0 +1,53 @@
+name: Diel height source
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/diel-height-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests,pathlib,json,hashlib,concurrent.futures,io,zipfile
+          p=pathlib.Path('recovered')
+          def get(u,maxbytes=15_000_000):
+            with requests.get(u,timeout=25,stream=True) as r:
+              print(r.status_code,u,flush=True);r.raise_for_status()
+              if int(r.headers.get('Content-Length',0))>maxbytes:raise ValueError('size')
+              b=bytearray()
+              for c in r.iter_content(65536):
+                b.extend(c)
+                if len(b)>maxbytes:raise ValueError('size')
+              return bytes(b)
+          def save(n,b):
+            (p/n).write_bytes(b);print('SAVED',n,len(b),hashlib.sha256(b).hexdigest(),flush=True)
+          def fig():
+            api='https://api.figshare.com/v2'
+            a=get(api+'/collections/7056707/articles');save('collection.json',a)
+            for x in json.loads(a):
+              print('ARTICLE',x['id'],x['title'],flush=True)
+              b=get(api+'/articles/'+str(x['id']));save('figshare_'+str(x['id'])+'.json',b)
+              for f in json.loads(b).get('files',[]):
+                if f['size']>15_000_000:continue
+                d=get(f['downloadUrl'])
+                assert hashlib.md5(d).hexdigest()==f['computed_md5']
+                save(pathlib.Path(f['name']).name,d)
+          def tai():
+            b=get('https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41598-025-05200-z/MediaObjects/41598_2025_5200_MOESM1_ESM.xlsx')
+            assert zipfile.is_zipfile(io.BytesIO(b));save('tai.xlsx',b)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as e:
+            for f in [e.submit(fig),e.submit(tai)]:
+              try:f.result()
+              except Exception as ex:print('STOP',type(ex).__name__,str(ex),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diel-height-source
+          path: recovered/
+          retention-days: 90
