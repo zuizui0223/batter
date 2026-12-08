@@ -1,0 +1,29 @@
+name: PCC11C expanded source verification
+on:
+  push:
+    branches: [analysis/acoustic-forest-transition-pcc11-20261208]
+    paths: ['.github/workflows/pcc11c-raw.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pandas numpy
+      - run: python prospective/acoustic_forest_transition_pcc11/raw_intake.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pcc11c-raw-source
+          path: |
+            prospective/acoustic_forest_transition_pcc11/RAW_RECEIPT.json
+            prospective/acoustic_forest_transition_pcc11/original_source.csv
+          retention-days: 90
