@@ -1,0 +1,31 @@
+name: RFD1 covariance and retained pair mass audit
+on:
+  push:
+    branches: ['analysis/rank-fd-disturbance-20261208']
+    paths: ['prospective/rank_fd_disturbance/decompose.py','.github/workflows/rank-fd-decompose.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rfd1-results
+          run-id: 48086907385
+          github-token: ${{ github.token }}
+          path: .
+      - run: pip install numpy==1.26.4
+      - run: python prospective/rank_fd_disturbance/decompose.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rfd1-decomposition
+          path: rfd1_decomposition.json
