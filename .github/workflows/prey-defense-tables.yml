@@ -1,0 +1,33 @@
+name: Prey defense tabular extraction
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/prey-defense-tables.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          mkdir -p tables
+          gh api repos/zuizui0223/batter/actions/artifacts/16160817637/zip > original.zip
+          python - <<'PY'
+          import zipfile,hashlib,io,pathlib
+          with zipfile.ZipFile('original.zip') as outer:
+            b=outer.read('defense.zip')
+            assert hashlib.sha256(b).hexdigest()=='5612792d1d63bf1e2f65ea36cd2f06d9090c8a060947baf124e45e9c584863fd'
+            with zipfile.ZipFile(io.BytesIO(b)) as z:
+              for n in z.namelist():
+                if n.lower().endswith(('.csv','.md')):
+                  d=z.read(n); print(n,len(d),hashlib.sha256(d).hexdigest()); pathlib.Path('tables',n).write_bytes(d)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prey-defense-tables
+          path: tables/
+          retention-days: 90
