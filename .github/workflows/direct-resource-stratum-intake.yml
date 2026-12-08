@@ -1,0 +1,72 @@
+name: Direct resource stratum public source intake
+on:
+  push:
+    branches: [analysis/letter-forest-regime-gate-20261208]
+    paths: ['.github/workflows/direct-resource-stratum-intake.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Retrieve public deposited data and source manifests
+        shell: bash
+        run: |
+          mkdir -p intake
+          python - <<'PY'
+          import urllib.request, urllib.parse, json, hashlib, pathlib, concurrent.futures
+          OUT=pathlib.Path('intake')
+          def get(url, filename, maxbytes=12000000):
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'research-source-intake/1.0','Accept':'*/*'})
+                  with urllib.request.urlopen(req,timeout=15) as r:
+                      raw=r.read(maxbytes+1)
+                      if len(raw)>maxbytes: raise ValueError('size limit')
+                      (OUT/filename).write_bytes(raw)
+                      return {'url':url,'status':r.status,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'filename':filename}
+              except Exception as e:
+                  return {'url':url,'error':str(e)[:300],'filename':filename}
+          urls={
+            'china_dryad.json':'https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.6q573n5w6',
+            'china_datacite.json':'https://api.datacite.org/dois/10.5061/dryad.6q573n5w6',
+            'china_zenodo.json':'https://zenodo.org/api/records/?q=doi%3A%2210.5061%2Fdryad.6q573n5w6%22',
+            'china_sciencedb.json':'https://api.datacite.org/dois/10.57760/sciencedb.07609',
+            'peru_zenodo.json':'https://zenodo.org/api/records/6799010'}
+          with concurrent.futures.ThreadPoolExecutor(5) as ex:
+              receipt=list(ex.map(lambda kv:get(kv[1],kv[0]),urls.items()))
+          def read(n):
+              try:return json.loads((OUT/n).read_text())
+              except Exception:return {}
+          # Fetch only links explicitly supplied by official repository manifests.
+          d=read('china_dryad.json')
+          vv=d.get('_links',{}).get('stash:versions',{}).get('href')
+          if vv:
+              receipt.append(get(urllib.parse.urljoin(urls['china_dryad.json'],vv),'china_versions.json'))
+              v=read('china_versions.json').get('_embedded',{}).get('stash:versions',[])
+              if v:
+                  f=v[0].get('_links',{}).get('stash:files',{}).get('href')
+                  if f:
+                      receipt.append(get(urllib.parse.urljoin(urls['china_dryad.json'],f),'china_files.json'))
+                      for j in read('china_files.json').get('_embedded',{}).get('stash:files',[]):
+                          if j.get('path','').endswith('Dujiangyan_Frugivory_Obs.csv'):
+                              a=j.get('_links',{}).get('stash:download',{}).get('href')
+                              if a: receipt.append(get(urllib.parse.urljoin(urls['china_dryad.json'],a),'china_direct.csv'))
+          z=read('peru_zenodo.json')
+          for k,f in enumerate(z.get('files',[])):
+              u=f.get('links',{}).get('self') or f.get('links',{}).get('content')
+              if u and str(f.get('key','')).lower().endswith(('.csv','.xlsx','.xls','.zip','.txt','.r','.rdata','.rds')):
+                  receipt.append(get(u,'peru_'+str(k)+'_'+pathlib.Path(f['key']).name))
+          z=read('china_zenodo.json')
+          for rec in z.get('hits',{}).get('hits',[])[:3]:
+              for f in rec.get('files',[]):
+                  if str(f.get('key','')).endswith('Dujiangyan_Frugivory_Obs.csv'):
+                      u=f.get('links',{}).get('self') or f.get('links',{}).get('content')
+                      if u: receipt.append(get(u,'china_zenodo_direct.csv'))
+          (OUT/'receipt.json').write_text(json.dumps(receipt,indent=2,ensure_ascii=False))
+          print(json.dumps(receipt,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: direct-resource-stratum-intake
+          path: intake
