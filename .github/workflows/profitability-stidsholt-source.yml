@@ -65,20 +65,7 @@ jobs:
               try:
                 j=r.json()
                 if key=='files_v2.json':
-                    visit(j)
-                  if key=='folders.json':
-                  print('FOLDERS',str(j)[:10000])
-                  def walk(n):
-                    if isinstance(n,list):
-                      for x in n:walk(x)
-                    elif isinstance(n,dict):
-                      fid=n.get('id')
-                      if fid and n.get('name'):
-                        rr=get(base+'/files?version=1&folder_id='+str(fid),'folder_'+str(fid)+'.json')
-                        if rr is not None: visit(rr.json())
-                      for v in n.values():
-                        if isinstance(v,(list,dict)):walk(v)
-                  walk(j)
+                  visit(j)
               except Exception as e: print(str(e))
           (root/'receipt.json').write_text(json.dumps(ledger,indent=2))
           PY
