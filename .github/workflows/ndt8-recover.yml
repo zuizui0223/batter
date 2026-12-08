@@ -1,0 +1,29 @@
+name: NDT8 immutable atlas input recovery
+on:
+  push:
+    branches: [analysis/amana-floodplain-guild-contrast-20261208]
+    paths: ['.github/workflows/ndt8-recover.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Recover exact inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered
+          for item in H.csv:a6ea90ea7cad52eb83c233bbd9b41220f2217b1f species.csv:be1dbca89036a6d97804355fe274052a72928824 parents.csv:2f30a2b834d62ff4ae92b66b7622a79f38bcf6fe summary.json:e7fccbef9d4437509372a233d0ac8d29c1014668 env.gz:97d0133b82bccb891dcffe4468f83765b949e7d3 node_ages.npz:f94a6f2547711512d8191e69861d331936bfc12a; do
+            gh api repos/zuizui0223/batter/git/blobs/${item#*:} --jq .content | base64 -d > recovered/${item%%:*}
+            test "$(git hash-object recovered/${item%%:*})" = "${item#*:}"
+          done
+          gh api repos/zuizui0223/batter/actions/artifacts/15911971675/zip > recovered/b57.zip
+          echo '8fe6ac6bf59b19ddb8deab97917ab113f99afd53068d8decfd2f7954274dd213  recovered/b57.zip' | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ndt8-immutable-inputs
+          path: recovered/
+          retention-days: 30
