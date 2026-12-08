@@ -1,0 +1,44 @@
+name: Asian prey layer access intake
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/prey-layer-access-intake.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests, pathlib, json, zipfile,io,hashlib,concurrent.futures
+          p=pathlib.Path('recovered')
+          ids={'species':'30a14970-3f5c-4f39-bb8f-1ecb7a698fd0','family':'7ea1fc18-5e4c-44a6-a5cd-35a746b13dbb'}
+          def load(kv):
+            k,i=kv
+            try:
+              r=requests.get('https://api.gbif.org/v1/dataset/'+i,timeout=20);r.raise_for_status()
+              j=r.json();(p/(k+'.json')).write_bytes(r.content)
+              print(k,'endpoints',j.get('endpoints'),flush=True)
+              for e in j.get('endpoints',[]):
+                if e.get('type')=='DWC_ARCHIVE':
+                  u=e['url'];s=requests.get(u,timeout=30)
+                  b=s.content
+                  print(k,u,s.status_code,len(b),hashlib.sha256(b).hexdigest(),flush=True)
+                  if s.ok and zipfile.is_zipfile(io.BytesIO(b)):
+                    (p/(k+'.zip')).write_bytes(b)
+                    with zipfile.ZipFile(io.BytesIO(b)) as z:
+                      assert z.testzip() is None
+                      for n in z.namelist():
+                        a=z.read(n);print(k,n,len(a),hashlib.sha256(a).hexdigest(),repr(a[:1000]),flush=True)
+            except Exception as e:print(k,type(e).__name__,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as x:list(x.map(load,ids.items()))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: asian-prey-layer-source
+          path: recovered/
+          retention-days: 90
