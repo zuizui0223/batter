@@ -1,0 +1,31 @@
+name: PCC7 directional mass response
+on:
+  push:
+    branches: [analysis/mass-directional-response-pcc7-20261208]
+    paths: ['.github/workflows/pcc7-directional.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas scipy threadpoolctl
+      - run: python prospective/mass_directional_response_pcc7/directional.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pcc7-directional
+          path: prospective/mass_directional_response_pcc7/PCC7_*.json
+          retention-days: 90
