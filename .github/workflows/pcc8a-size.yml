@@ -1,0 +1,36 @@
+name: PCC8A resource size stratification
+on:
+  push:
+    branches: [analysis/resource-size-strata-pcc8-20261208]
+    paths: ['.github/workflows/pcc8a-size.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pandas numpy openpyxl
+      - uses: actions/download-artifact@v4
+        with:
+          name: pcc8-source-intake
+          run-id: 47967774780
+          github-token: ${{ github.token }}
+          path: prospective/resource_size_strata_pcc8/intake_artifact
+      - run: python prospective/resource_size_strata_pcc8/size_analysis.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pcc8a-size-results
+          path: |
+            prospective/resource_size_strata_pcc8/PCC8A_RESULT.json
+            prospective/resource_size_strata_pcc8/BOETTGER_SCHEMA_REPAIR.json
+          retention-days: 90
