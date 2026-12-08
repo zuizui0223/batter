@@ -1,0 +1,28 @@
+name: RFD4 geographic vulnerability composition and context
+on:
+  push:
+    branches: ['analysis/rank-fd-disturbance-20261208']
+    paths: ['prospective/rank_fd_disturbance/rfd4.py','.github/workflows/rfd4.yml']
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy==1.26.4
+      - run: python prospective/rank_fd_disturbance/rfd4.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rfd4-results
+          path: |
+            rfd4_results.json
+            rfd4_parents.json
+          if-no-files-found: error
