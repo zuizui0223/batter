@@ -24,7 +24,7 @@ The recovered library document is titled internally “batter 独自成果の総
 | SOURCE_RECONCILIATION_STOP | 9 | Original estimator or exact projection not verified; later related results are not reproductions. |
 | SEPARATE_PAPER | 8 | Individual, roost or behavioural endpoint outside this species-level paper. |
 
-All 118 are indexed; 19 have a main-text core/partial counterpart; **this is not complete quantitative integration**. The [numerical evidence ledger](EVIDENCE_LEDGER_v0.6.csv) preserves all 63 previous rows and adds 17 new or rechecked anchor rows (80 total). The two counts cannot be summed to estimate independent studies or positive findings.
+All 118 are indexed; 19 had a main-text core/partial counterpart at the first v0.6 checkpoint. After the new source-reconciliation pass, 36 formerly pending entries have checked or partially checked supplementary sources, and two previously partial main entries have additional sources. The table above records the initial checkpoint, not the current coverage. Current counts and source IDs are given in [the updated crosswalk](INVENTORY_CROSSWALK_v0.6.csv) and [source-reconciled supplement](SUPPLEMENT_SOURCE_RECONCILIATION_v0.6.md). **This is not complete quantitative integration.** The [numerical evidence ledger](EVIDENCE_LEDGER_v0.6.csv) preserves all 63 original rows and the 17 spine/macro anchors and adds 37 source-reconciliation rows (117 total). The [PCC ledger](PCC_EVIDENCE_LEDGER_v0.6.csv) separately retains 13 context entries from the parallel draft; PCC1 duplicates VS01 and is not an additional evidence unit. The two counts cannot be summed to estimate independent studies or positive findings.
 
 ## Evidence families and anti-double-counting rules
 
@@ -37,3 +37,6 @@ All 118 are indexed; 19 have a main-text core/partial counterpart; **this is not
 ## Editorial decision
 
 Use the common allocation hierarchy and strict measured-trait transfer as the manuscript spine, not the number of positive tests. Preserve the distinct macroecological geographic evidence in Results 3.4 and the conditional SDM limits in 3.5. No pooled causal mediation, no claim that diet is irrelevant, and no assertion of independent replication by same-archive diagnostics. Full source reconciliation remains a submission gate.
+## Updated reconciliation
+
+The source-reconciled supplement includes V12, B55, B51, B42, B57, V71, V78, V83/84, MR1 and resource-identity limitations. The independent PCC context supplement adds the explicit failed environmental-gradient tests, mass correction, observation-design rivals and resource-source stops. Those tests share the field archive; they do not validate a universal local environment response. In the recovered inventory, the B53 endpoint is corrected: original habitat scores predict wing measurements, rather than the reverse. Forty-two entries remain pending, with additional partial and source-reconciliation stops. The 131-entry inventory remains unavailable.
