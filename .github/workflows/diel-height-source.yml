@@ -34,12 +34,14 @@ jobs:
               b=get(api+'/articles/'+str(x['id']));save('figshare_'+str(x['id'])+'.json',b)
               for f in json.loads(b).get('files',[]):
                 if f['size']>15_000_000:continue
-                d=get(f['downloadUrl'])
+                d=get(f['download_url'])
                 assert hashlib.md5(d).hexdigest()==f['computed_md5']
                 save(pathlib.Path(f['name']).name,d)
           def tai():
             b=get('https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41598-025-05200-z/MediaObjects/41598_2025_5200_MOESM1_ESM.xlsx')
-            assert zipfile.is_zipfile(io.BytesIO(b));save('tai.xlsx',b)
+            print('TAI_SIGNATURE',repr(b[:160]),flush=True)
+            if zipfile.is_zipfile(io.BytesIO(b)):save('tai.xlsx',b)
+            else:print('TAI_STOP not a workbook',flush=True)
           with concurrent.futures.ThreadPoolExecutor(max_workers=2) as e:
             for f in [e.submit(fig),e.submit(tai)]:
               try:f.result()
