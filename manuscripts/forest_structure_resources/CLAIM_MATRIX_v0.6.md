@@ -39,4 +39,22 @@ All 118 are indexed; 19 had a main-text core/partial counterpart at the first v0
 Use the common allocation hierarchy and strict measured-trait transfer as the manuscript spine, not the number of positive tests. Preserve the distinct macroecological geographic evidence in Results 3.4 and the conditional SDM limits in 3.5. No pooled causal mediation, no claim that diet is irrelevant, and no assertion of independent replication by same-archive diagnostics. Full source reconciliation remains a submission gate.
 ## Updated reconciliation
 
-The source-reconciled supplement includes V12, B55, B51, B42, B57, V71, V78, V83/84, MR1 and resource-identity limitations. The separate PCC context supplement adds the explicit failed environmental-gradient tests, mass correction, observation-design rivals and resource-source stops. Those tests share the field archive; they do not validate a universal local environment response. In the recovered inventory, the B53 endpoint is corrected: original habitat scores predict wing measurements, rather than the reverse. Forty-two entries remain pending, with additional partial and source-reconciliation stops. The 131-entry inventory remains unavailable.
+The source-reconciled supplement includes V12, B55, B51, B42, B57, V71, V78, V83/84, MR1 and resource-identity limitations. The separate PCC context supplement adds the explicit failed environmental-gradient tests, mass correction, observation-design rivals and resource-source stops. Those tests share the field archive; they do not validate a universal local environment response. In the recovered inventory, the B53 endpoint is corrected: original habitat scores predict wing measurements, rather than the reverse. At the first reconciliation checkpoint, forty-two entries remained pending. Batch 2 adds twenty ledger rows (S038–S057), links seventeen formerly pending inventory rows and extends the already linked VNV2 entry with the finite-donor reference. The separate 13-row PCC ledger is retained. The 131-entry inventory remains unavailable.
+
+
+## Current inventory coverage after batch 2
+
+| Disposition | Count |
+|---|---:|
+| MAIN_CORE | 9 |
+| MAIN_PARTIAL | 10 |
+| SUPPLEMENT_SOURCE_CHECKED | 40 |
+| SUPPLEMENT_SOURCE_PARTIAL | 13 |
+| SUPPLEMENT_SOURCE_CORRECTED | 1 |
+| SUPPLEMENT_EXISTING | 3 |
+| SUPPLEMENT_ROUTE_PENDING | 25 |
+| SOURCE_RECONCILIATION_STOP | 9 |
+| SEPARATE_PAPER | 8 |
+| Total retrieved inventory | 118 |
+
+The [batch 2 supplement](SUPPLEMENT_SOURCE_RECONCILIATION_BATCH2_v0.6.md) distinguishes individual-forest/rank and regional-label transfer, finite-donor spread, within-layer acoustic contrasts, regional strategy and food-association geography, and conditional vertical projections. In particular S044 and S055 are distinct observation references: same-order conditional separation changes, but invariant ordering and biologically identifiable plasticity remain unsupported. V32 climate gain is conditional on its comparator; the latitude control fails the original broad consistency gate. VRA9 assigns known documented positive links, not real resource supply. The numerical ledger contains 137 rows, and none of these additions is an independent replication simply by appearing in a new analysis. No new fitting or operational SDM promotion.
