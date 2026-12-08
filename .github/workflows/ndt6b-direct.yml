@@ -1,0 +1,40 @@
+name: NDT6B direct pinned file recovery
+on:
+  push:
+    branches: [analysis/amana-floodplain-guild-contrast-20261208]
+    paths: ['.github/workflows/ndt6b-direct.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          mkdir ndt6b
+          python - <<'PY'
+          import urllib.request,hashlib,zipfile,io,json,pathlib,concurrent.futures
+          root=pathlib.Path('ndt6b')
+          files=[('07.kmz',1149591,'338ec410a9cb49ad7e48f8a36f422f994997c8cc18d6ca7395b1dc570161e7df','72903989-5aef-44c1-9b89-fe00bd40f87a'),('104_1.kmz',376463,'6190cbcf8fc2c5d4bc13f885c383b839e4a30d5654c6b07eb37f505acbcf99bb','45e935dc-53ad-4dcd-9fbf-38c7c1fe3c7d'),('104_2.kmz',289981,'038892592c8e1b0286317e8aab78d4edc47e1a3c4cca632fb03a7f94fdfc06f0','bbca86e3-2ac8-474d-af9f-268c59aa90b0'),('Bats_table.mat',21884,'76554b14703ec5fa7949dd854831c66b2eff6eb3d220a747f3cd880ded4ccf58','df25e792-74cb-42d6-90d6-d92008a41aad')]
+          def fetch(f):
+              n,size,h,fid=f
+              u='https://data.mendeley.com/public-files/datasets/brrpng6gzy/files/'+fid+'/file_downloaded'
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Academic public data audit','Accept':'*/*'}),timeout=25) as r:raw=r.read(3000000)
+                  assert len(raw)==size and hashlib.sha256(raw).hexdigest()==h
+                  if n.endswith('.kmz'):
+                      with zipfile.ZipFile(io.BytesIO(raw)) as z:assert z.testzip() is None
+                  (root/n).write_bytes(raw)
+                  return {'file':n,'status':'verified','sha256':h}
+              except Exception as e:return {'file':n,'error':str(e)}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:a=list(ex.map(fetch,files))
+          (root/'receipt.json').write_text(json.dumps(a,indent=2));print(json.dumps(a),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ndt6b-direct
+          path: ndt6b/
+          retention-days: 30
