@@ -1,0 +1,37 @@
+name: NDT7 guild separation stress test
+on:
+  push:
+    branches: [analysis/amana-floodplain-guild-contrast-20261208]
+    paths: ['.github/workflows/ndt7-guild-diversity.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy
+      - name: Recover exact archived layer allocations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir recovered ndt7
+          for item in H.csv:a6ea90ea7cad52eb83c233bbd9b41220f2217b1f species.csv:be1dbca89036a6d97804355fe274052a72928824 parents.csv:2f30a2b834d62ff4ae92b66b7622a79f38bcf6fe summary.json:e7fccbef9d4437509372a233d0ac8d29c1014668 env.gz:97d0133b82bccb891dcffe4468f83765b949e7d3; do
+            gh api repos/zuizui0223/batter/git/blobs/${item#*:} --jq .content | base64 -d > recovered/${item%%:*}
+          done
+          gh api repos/zuizui0223/batter/actions/artifacts/15911971675/zip > recovered/b57.zip
+      - run: python prospective/amana_floodplain_guild_contrast/ndt7.py recovered ndt7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ndt7-guild-diversity
+          path: ndt7/
+          retention-days: 30
