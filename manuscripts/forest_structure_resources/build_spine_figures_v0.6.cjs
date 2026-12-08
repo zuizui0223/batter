@@ -16,7 +16,7 @@ function figures(d){
  q+=txt(455,55,"B  Strict trait-block diagnostic (86 rows)",15,'font-weight="bold"');
  const xx=[515,595,675,755,835],y2=v=>300-(v-.55)/.15*220;
  for(let a=.55;a<=.701;a+=.05){let y=y2(a);q+=`<line x1="484" y1="${y}" x2="898" y2="${y}" stroke="#d9dfe4"/>`+txt(477,y+4,a.toFixed(2),11,'text-anchor="end"')}
- d.trait.loss.forEach((a,i)=>q+=`<rect x="${xx[i]-21}" y="${y2(a)}" width="42" height="${300-y2(a)}" fill="${i===4?cs[1]:cs[0]}" />`+txt(xx[i],y2(a)-8,a.toFixed(3),12,'text-anchor="middle"')+txt(xx[i],320,d.trait.models[i],13,'text-anchor="middle"'));
+ d.trait.loss.forEach((a,i)=>q+=`<circle cx="${xx[i]}" cy="${y2(a)}" r="6" fill="${i===4?cs[1]:cs[0]}" stroke="white" stroke-width="1"/>`+txt(xx[i],y2(a)-8,a.toFixed(3),12,'text-anchor="middle"')+txt(xx[i],320,d.trait.models[i],13,'text-anchor="middle"'));
  q+=txt(455,350,"Net P→T CE gain attribution",13,'font-weight="bold"');let xx0=455;let total=d.trait.shapley.reduce((a,b)=>a+b,0);const colors=[cs[0],cs[1],"#C78A48"];d.trait.shapley.forEach((a,i)=>{let f=a/total;q+=`<rect x="${xx0}" y="363" width="${f*440}" height="22" fill="${colors[i]}"/>`;if(f>.1)q+=`<text x="${xx0+f*220}" y="378" fill="white" font-family="Arial" font-size="12" text-anchor="middle">${(f*100).toFixed(1)}%</text>`;xx0+=f*440});
  q+=txt(455,405,"Forearm + AR 45.5%   |   Digits 47.0%   |   PF 7.5%",12)+txt(18,440,"Lower cross entropy is better. Different support in A and B; no cross-panel absolute-loss comparison.",12);q+="</svg>";
  return [s,q]
