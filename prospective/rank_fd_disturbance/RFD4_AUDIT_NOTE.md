@@ -1,0 +1,1 @@
+Initial run48142349247 computed both H-weighted arms but stopped on equal-H sensitivity because integer array could not be normalized in-place. Explicit float dtype repair only; no estimator, threshold or output selection change. All arms and checks must complete before final decision.

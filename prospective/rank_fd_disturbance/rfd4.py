@@ -104,7 +104,7 @@ def arm(axes,equal):
     for pa,e in sorted(cells.items()):
         sp=sorted(hs[pa]);ix=np.array([idx[s] for s in sp]);n=len(ix)
         if n<5:continue
-        X=Xa[ix];h=np.array([1 if equal else hs[pa][s] for s in sp]);h/=h.sum();a=A[ix]
+        X=Xa[ix];h=np.array([1 if equal else hs[pa][s] for s in sp],dtype=float);h/=h.sum();a=A[ix]
         z=np.array([[(v[i]-env[f]['mean'])/env[f]['sd'] for i,f in enumerate(('canopy','profile'))] for v in e])
         b=Bcoef[ix];components=np.einsum('cf,skf->cks',z,b)
         eta=a+components.sum(axis=1);q=sig(eta);q0=sig(a)[None,:]
