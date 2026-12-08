@@ -1,0 +1,56 @@
+name: NDT5B verified archive fallback
+on:
+  push:
+    branches: [analysis/amana-floodplain-guild-contrast-20261208]
+    paths: ['.github/workflows/ndt5b-ghana-intake.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl
+      - name: Verify dataset-level download against official file digest
+        shell: bash
+        run: |
+          mkdir ndt5b
+          python - <<'PY'
+          import urllib.request, urllib.error, hashlib, io, zipfile, json
+          from pathlib import Path
+          import openpyxl
+          root=Path('ndt5b')
+          urls=['https://datadryad.org/api/v2/versions/25982/download','https://datadryad.org/stash/downloads/download/25982']
+          receipt=[]
+          for u in urls:
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Academic public-data provenance audit','Accept':'*/*'}),timeout=35) as f:
+                      raw=f.read(2*1024**2)
+                  with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                      assert z.testzip() is None
+                      files=[n for n in z.namelist() if Path(n).name=='Dyriad data.xlsx']
+                      assert len(files)==1
+                      b=z.read(files[0])
+                  assert len(b)==29828 and hashlib.md5(b).hexdigest()=='e71a3af7a37e77eb9dce1e580b5bcb15'
+                  with zipfile.ZipFile(io.BytesIO(b)) as z: assert z.testzip() is None
+                  (root/'Ghana.xlsx').write_bytes(b)
+                  w=openpyxl.load_workbook(io.BytesIO(b),data_only=True)
+                  schema=[{'name':s.title,'rows':s.max_row,'cols':s.max_column,'first_rows':[[str(x) if x is not None else None for x in row] for row in s.iter_rows(min_row=1,max_row=min(8,s.max_row),values_only=True)]} for s in w]
+                  (root/'schema.json').write_text(json.dumps(schema,indent=2))
+                  receipt.append({'url':u,'status':'verified','sha256':hashlib.sha256(b).hexdigest()})
+                  print('SCHEMA',json.dumps(schema),flush=True)
+                  break
+              except Exception as e: receipt.append({'url':u,'status':'stop','error':str(e)})
+          (root/'receipt.json').write_text(json.dumps(receipt,indent=2))
+          print('RECEIPT',json.dumps(receipt),flush=True)
+          assert (root/'Ghana.xlsx').exists(),'verified archive not recovered'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ndt5b-ghana-intake
+          path: ndt5b/
+          retention-days: 30
