@@ -1,0 +1,30 @@
+name: PCC4 canopy arrangement source intake
+on:
+  push:
+    branches: [analysis/phylogenetic-geometry-pcc3-20261208]
+    paths: ['.github/workflows/pcc4-geometry.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas rasterio requests
+      - run: python prospective/phylogenetic_geometry_pcc3/geometry_intake.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pcc4-geometry-source
+          path: prospective/phylogenetic_geometry_pcc3/GEOMETRY_*
+          retention-days: 90
