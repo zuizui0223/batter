@@ -1,0 +1,31 @@
+name: PCC6 trait context attribution
+on:
+  push:
+    branches: [analysis/trait-context-attribution-pcc6-20261208]
+    paths: ['.github/workflows/pcc6-attribution.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  attribution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas scipy threadpoolctl
+      - run: python prospective/trait_context_attribution_pcc6/attribute.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pcc6-attribution
+          path: prospective/trait_context_attribution_pcc6/PCC6_*.json
+          retention-days: 90
