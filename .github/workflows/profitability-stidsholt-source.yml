@@ -64,7 +64,9 @@ jobs:
             if r is not None:
               try:
                 j=r.json()
-                if key=='folders.json':
+                if key=='files_v2.json':
+                    visit(j)
+                  if key=='folders.json':
                   print('FOLDERS',str(j)[:10000])
                   def walk(n):
                     if isinstance(n,list):
