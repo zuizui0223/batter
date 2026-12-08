@@ -27,9 +27,9 @@ jobs:
                 (root/key).write_bytes(b)
                 return r
             except Exception as e: ledger.append(dict(key=key,url=url,error=str(e))); print(key,str(e))
-          get(base+'/versions/1','version.json')
+          get(base+'/snapshot/1','version.json')
           get(base+'?version=1','dataset.json')
-          r=get(base+'/files?version=1','files.json')
+          r=get(base+'/files?folder_id=root&version=1','files.json')
           seen=set()
           def visit(node):
             if isinstance(node,list):
@@ -59,7 +59,7 @@ jobs:
               print('ROOT',str(j)[:12000])
               visit(j)
             except Exception as e: print('parse',str(e))
-          for url,key in [(base+'/folders?version=1','folders.json'),('https://api.datacite.org/dois/10.17632/smx7n93syw.1','datacite.json')]:
+          for url,key in [(base+'/files?folder_id=root&version=2','files_v2.json'),('https://api.datacite.org/dois/10.17632/smx7n93syw.1','datacite.json')]:
             r=get(url,key)
             if r is not None:
               try:
