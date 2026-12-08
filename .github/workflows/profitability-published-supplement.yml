@@ -33,7 +33,7 @@ jobs:
             for e in tree.iter():
               if e.tag.split('}')[-1]=='supplementary-material':
                 print('SUPPLEMENT',ET.tostring(e,encoding='unicode')[:1500])
-          b=get('supplements.zip',base+'/supplementaryFiles')
+          b=get('elife-84190-supp1.xlsx','https://cdn.elifesciences.org/articles/84190/elife-84190-supp1.xlsx')
           if b is not None and zipfile.is_zipfile(io.BytesIO(b)):
             with zipfile.ZipFile(io.BytesIO(b)) as z:
               print('MEMBERS',[(n,len(z.read(n))) for n in z.namelist()])
