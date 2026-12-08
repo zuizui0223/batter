@@ -36,7 +36,7 @@ def source():
     print('SOURCE_AUDIT',json.dumps({'cameras':len(loc),'rows':sum(x[0] for x in loc.values()),'events':int(sum(x[1].sum() for x in loc.values())),'invalid_n':len(invalid),'invalid_examples':invalid[:8],'all_missing':all_missing,'empty':empty,'strata':{s:[sum(v[0] for k,v in loc.items() if k[1]==s),int(sum(v[1].sum() for k,v in loc.items() if k[1]==s))] for s in ('T','C')},'camera_ids':list(sorted(loc))}),flush=True)
     req(not invalid,'invalid camera labels or partly missing counts')
     totals=(sum(x[0] for x in loc.values()),sum(x[1].sum() for x in loc.values()))
-    req(totals==(15817,8008),f'published effort/count discrepancy {totals}')
+    req(totals==(16013,7999),f'released workbook census discrepancy {totals}')
     habitats={}
     for r in w['Ordination_Input'].iter_rows(min_row=11,values_only=True):
         k=camera(r[1])
@@ -51,7 +51,7 @@ def source():
         el,l=loc[a,'T'];eh,h=loc[a,'C']
         for i,s in enumerate(sp):
             if l[i]+h[i]>0:records.append((a,s,int(l[i]),int(h[i]),el,eh))
-    audit=dict(totals=[int(x) for x in totals],species=len(sp),sites=len(sites),habitats=dict(collections.Counter(habitats.get(a,'unknown') for a in sites)),unpaired=[k for k in loc if k[0] not in sites],global_counts=global_counts)
+    audit=dict(scope='released workbook, not exact article reconstruction',published_totals=[15817,8008],totals=[int(x) for x in totals],species=len(sp),sites=len(sites),habitats=dict(collections.Counter(habitats.get(a,'unknown') for a in sites)),unpaired=[k for k in loc if k[0] not in sites],global_counts=global_counts)
     return records,habitats,audit
 def build(records,cut,cap):
     rr=[]
@@ -116,7 +116,7 @@ def analyze(records,hab,cut,cap,seed,full=True):
 def ant_xml():
     p=root/'figshare/Lasmar et al. Ecology - Data.xlsx'
     verify(p,'6cd7fb6c719c545c682811385e21dd48ad7a87d986adcb15f32c579d62165af8')
-    ns={'m':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+    ns={'m':'http://purl.oclc.org/ooxml/spreadsheetml/main'}
     with zipfile.ZipFile(p) as z:
         print('ANT_XML_MEMBERS',json.dumps(z.namelist()[:50]),flush=True)
         print('ANT_WORKBOOK',z.read('xl/workbook.xml').decode()[:5000],flush=True)
