@@ -1,0 +1,43 @@
+name: Independent resource access source
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/resource-access-hendel.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests, pathlib, json, hashlib, zipfile, io
+          from urllib.parse import quote
+          root=pathlib.Path('recovered')
+          base='https://datadryad.org'
+          u=base+'/api/v2/datasets/'+quote('doi:10.5061/dryad.xksn02vr1',safe='')
+          def get(u):
+            r=requests.get(u,timeout=40,headers={'User-Agent':'Mozilla/5.0 research source retrieval'})
+            print(r.status_code,u,len(r.content),hashlib.sha256(r.content).hexdigest())
+            r.raise_for_status()
+            return r.content
+          b=get(u);(root/'metadata.json').write_bytes(b)
+          v=json.loads(b)['_links']['stash:version']['href']
+          v=base+v if v.startswith('/') else v
+          b=get(v);(root/'version.json').write_bytes(b)
+          b=get(v.rstrip('/')+'/download')
+          assert zipfile.is_zipfile(io.BytesIO(b))
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+            assert z.testzip() is None
+            for f in z.namelist():
+              print(f,len(z.read(f)),hashlib.sha256(z.read(f)).hexdigest())
+          (root/'hendel.zip').write_bytes(b)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hendel-resource-access-source
+          path: recovered/
+          retention-days: 90
