@@ -1,0 +1,52 @@
+name: Lunar prey matched source
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/lunar-prey-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests, pathlib, json, hashlib, concurrent.futures
+          p=pathlib.Path('recovered')
+          def get(u,limit=20_000_000):
+            with requests.get(u,timeout=35,stream=True) as r:
+              print(r.status_code,u,r.headers.get('Content-Type'),flush=True);r.raise_for_status()
+              b=bytearray()
+              for x in r.iter_content(65536):
+                b.extend(x)
+                if len(b)>limit:raise ValueError('size cap')
+              return bytes(b)
+          def save(n,b):
+            (p/n).write_bytes(b);print('SAVED',n,len(b),hashlib.sha256(b).hexdigest(),repr(b[:200]),flush=True)
+          def usgs():
+            u='https://www.sciencebase.gov/catalog/item/62eafa71d34eacf53971d30b?format=json'
+            b=get(u);save('usgs.json',b)
+            m=json.loads(b); print('USGS_FILES',m.get('files'),flush=True)
+            for f in m.get('files',[]):
+              n=pathlib.Path(f['name']).name
+              if n.lower().endswith(('.csv','.xlsx','.xml','.txt','.zip','.r')):
+                try:
+                  b=get(f['url']);save(n,b)
+                except Exception as e:print('FILE_STOP',n,str(e),flush=True)
+          def cotton():
+            b=get('https://rune.une.edu.au/server/api/core/bitstreams/fd540996-303c-4077-bed8-c8584ac9b17a/content')
+            assert b[:100].lstrip()[:1]!=b'<','not CSV'
+            save('R2_UNI.csv',b)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as e:
+            for f in [e.submit(usgs),e.submit(cotton)]:
+              try:f.result()
+              except Exception as ex:print('STOP',type(ex).__name__,str(ex),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lunar-prey-matched-source
+          path: recovered/
+          retention-days: 90
