@@ -1,0 +1,38 @@
+name: Independent prey defense source
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/prey-defense-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests,json,pathlib,zipfile,io,hashlib
+          from urllib.parse import quote
+          root=pathlib.Path('recovered')
+          base='https://datadryad.org'
+          def get(u):
+            r=requests.get(u,timeout=35); print(r.status_code,u,len(r.content),hashlib.sha256(r.content).hexdigest()); r.raise_for_status(); return r.content
+          m=get(base+'/api/v2/datasets/'+quote('doi:10.5061/dryad.4mw6m90fr',safe='')); (root/'metadata.json').write_bytes(m)
+          v=json.loads(m)['_links']['stash:version']['href']; v=base+v if v.startswith('/') else v
+          (root/'version.json').write_bytes(get(v)); b=get(v.rstrip('/')+'/download'); (root/'defense.zip').write_bytes(b)
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+            assert z.testzip() is None
+            for f in z.namelist():
+              d=z.read(f); print('MEMBER',f,len(d),hashlib.sha256(d).hexdigest())
+              if f.lower().endswith(('.r','.txt','.csv','.md')):
+                try: print('PREVIEW',f,d.decode('utf-8-sig')[:1600])
+                except UnicodeError: pass
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-prey-defense-source
+          path: recovered/
+          retention-days: 90
