@@ -1,0 +1,74 @@
+name: IPS15 controlled fruit chemistry source intake
+on:
+  push:
+    branches: [analysis/integrated-predictive-shapley-20261207]
+    paths:
+      - .github/workflows/ips15-chemistry-intake.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify original archive and inspect experimental units
+        run: |
+          python - <<'PY'
+          import urllib.request,urllib.parse,json,zipfile,io,hashlib,csv,pathlib,collections
+          base="https://datadryad.org"
+          doi="10.5061/dryad.br022"
+          out={"protocol":"409b98b32fbc4f3e94e7dd1a022859d5b207514e","doi":doi,"fit":False}
+          def get(url,cap=2_000_000):
+              assert url.startswith(base+"/api/")
+              with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Academic source audit","Accept":"*/*"}),timeout=40) as r:
+                  b=r.read(cap+1)
+              assert len(b)<=cap
+              return b
+          def obj(url):return json.loads(get(url))
+          def link(j,k):
+              return urllib.parse.urljoin(base,j.get("_links",{}).get(k,{}).get("href",""))
+          try:
+              m=obj(base+"/api/v2/datasets/doi%3A"+urllib.parse.quote(doi,safe=""))
+              assert doi in m["identifier"]
+              v=max([x for x in obj(link(m,"stash:versions"))["_embedded"]["stash:versions"] if x.get("publicationDate")],key=lambda x:int(x["versionNumber"]))
+              vid=v.get("id") or link(v,"self").rsplit("/",1)[-1]
+              fs=obj(base+"/api/v2/versions/"+str(vid)+"/files")["_embedded"]["stash:files"]
+              names=["AmidesAndBats_FruitChoiceByBat.csv","AmidesAndBats_FruitChoiceByFruit.csv","AmidesAndBats_FruitChoiceByGroup.csv","AmidesAndBats_NoChoice.csv","README_for_AmidesAndBats_FruitChoiceByGroup.txt"]
+              fdict={pathlib.Path(x["path"]).name:x for x in fs}
+              assert set(fdict)==set(names)
+              raw=get(base+"/api/v2/versions/"+str(vid)+"/download")
+              out.update(version={"id":vid,"number":v["versionNumber"]},metadata={k:m.get(k) for k in ["title","identifier","license","publicationDate"]},archive_sha256=hashlib.sha256(raw).hexdigest(),files={})
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.testzip() is None
+                  zz={pathlib.Path(x.filename).name:x for x in z.infolist() if not x.is_dir()}
+                  assert set(zz)==set(names)
+                  for n in names:
+                      b=z.read(zz[n]);f=fdict[n]
+                      assert len(b)==int(f["size"]) and hashlib.new(f["digestType"].lower().replace("-",""),b).hexdigest()==f["digest"].lower()
+                      info={"size":len(b),"digest":f["digest"],"digestType":f["digestType"],"sha256":hashlib.sha256(b).hexdigest()}
+                      t=b.decode("utf-8-sig",errors="strict")
+                      if n.endswith(".txt"):
+                          info["documentation"]=t
+                      else:
+                          rows=list(csv.DictReader(io.StringIO(t)))
+                          info["rows"]=len(rows);info["headers"]=list(rows[0]);info["columns"]={}
+                          for k in rows[0]:
+                              c=collections.Counter(r[k] for r in rows)
+                              info["columns"][k]={"unique":len(c),"levels":dict(c) if len(c)<=40 else None}
+                          info["first_three"]=rows[:3]
+                      out["files"][n]=info
+              out["status"]="verified_schema"
+          except Exception as e:
+              out.update(status="source_stop",error=type(e).__name__+": "+str(e)[:400])
+          pathlib.Path("ips15-intake.json").write_text(json.dumps(out,ensure_ascii=False,indent=2,allow_nan=False))
+          print("IPS15_REPORT="+json.dumps(out,ensure_ascii=False,separators=(",",":"),allow_nan=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ips15-chemistry-intake
+          path: ips15-intake.json
+          retention-days: 90
