@@ -1,0 +1,88 @@
+name: Direct profitability source
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/profitability-stidsholt-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests, json, pathlib, hashlib, re
+          root=pathlib.Path('recovered')
+          base='https://data.mendeley.com/public-api/datasets/smx7n93syw'
+          ledger=[]
+          def get(url, key):
+            try:
+              r=requests.get(url,timeout=25,headers={'User-Agent':'Mozilla/5.0 research source retrieval'})
+              b=r.content
+              ledger.append(dict(key=key,url=url,status=r.status_code,bytes=len(b),sha256=hashlib.sha256(b).hexdigest()))
+              print(key,r.status_code,len(b),r.headers.get('Content-Type',''))
+              if r.ok:
+                (root/key).write_bytes(b)
+                return r
+            except Exception as e: ledger.append(dict(key=key,url=url,error=str(e))); print(key,str(e))
+          get(base+'/versions/1','version.json')
+          get(base+'?version=1','dataset.json')
+          r=get(base+'/files?version=1','files.json')
+          seen=set()
+          def visit(node):
+            if isinstance(node,list):
+              for x in node: visit(x)
+            elif isinstance(node,dict):
+              url=node.get('downloadUrl') or node.get('download_url')
+              if not url and isinstance(node.get('content_details'),dict):
+                url=node['content_details'].get('download_url')
+              if not url and isinstance(node.get('contentDetails'),dict):
+                url=node['contentDetails'].get('downloadUrl')
+              if isinstance(url,str) and url.startswith('https://') and url not in seen:
+                seen.add(url)
+                name=str(node.get('filename') or node.get('name') or node.get('id') or 'file')
+                name=re.sub(r'[^A-Za-z0-9._-]','_',name)
+                if re.search(r'\.(mat|csv|tsv|xlsx|xls|txt|r|m|py|rds|rdata|zip|pdf)$',name,re.I):
+                  print('FILE',name,node.get('size'),node.get('id'))
+                  size=node.get('size') or (node.get('content_details') or {}).get('size') or 0
+                  try: size=int(size)
+                  except: size=0
+                  if size<=100_000_000:
+                    get(url, f'{len(seen):03d}_{name}')
+              for v in node.values():
+                if isinstance(v,(dict,list)):visit(v)
+          if r is not None:
+            try:
+              j=r.json()
+              print('ROOT',str(j)[:12000])
+              visit(j)
+            except Exception as e: print('parse',str(e))
+          for url,key in [(base+'/folders?version=1','folders.json'),('https://api.datacite.org/dois/10.17632/smx7n93syw.1','datacite.json')]:
+            r=get(url,key)
+            if r is not None:
+              try:
+                j=r.json()
+                if key=='folders.json':
+                  print('FOLDERS',str(j)[:10000])
+                  def walk(n):
+                    if isinstance(n,list):
+                      for x in n:walk(x)
+                    elif isinstance(n,dict):
+                      fid=n.get('id')
+                      if fid and n.get('name'):
+                        rr=get(base+'/files?version=1&folder_id='+str(fid),'folder_'+str(fid)+'.json')
+                        if rr is not None: visit(rr.json())
+                      for v in n.values():
+                        if isinstance(v,(list,dict)):walk(v)
+                  walk(j)
+              except Exception as e: print(str(e))
+          (root/'receipt.json').write_text(json.dumps(ledger,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stidsholt-profitability-source
+          path: recovered/
+          retention-days: 90
