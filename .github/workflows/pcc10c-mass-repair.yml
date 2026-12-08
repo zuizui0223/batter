@@ -1,0 +1,30 @@
+name: PCC10C audited body mass repair
+on:
+  push:
+    branches: [analysis/cross-method-size-pcc10-20261208]
+    paths: ['.github/workflows/pcc10c-mass-repair.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas scipy threadpoolctl
+      - run: python prospective/cross_method_size_pcc10/mass_repair.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pcc10c-mass-repair
+          path: prospective/cross_method_size_pcc10/MASS_REPAIR_RESULT.json
+          retention-days: 90
