@@ -1,0 +1,47 @@
+name: NDT6B direct file schema retry
+on:
+  push:
+    branches: [analysis/amana-floodplain-guild-contrast-20261208]
+    paths: ['.github/workflows/ndt6b-schema-retry.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: |
+          mkdir ndt6b
+          python - <<'PY'
+          import requests,json,hashlib,zipfile,io,concurrent.futures,pathlib
+          root=pathlib.Path('ndt6b')
+          h={'User-Agent':'Academic public data audit','Accept':'*/*'}
+          u='https://data.mendeley.com/public-api/datasets/brrpng6gzy/files?folder_id=root&version=1'
+          def get(u):
+              r=requests.get(u,headers=h,timeout=30);r.raise_for_status();return r.content
+          a=json.loads(get(u))
+          assert len(a)==40 and sum(f['size'] for f in a)==22559840
+          def retrieve(f):
+              n=f['filename'];c=f['content_details']
+              try:
+                  b=get(c['download_url']);assert len(b)==c['size'] and hashlib.sha256(b).hexdigest()==c['sha256_hash']
+                  if n.endswith('.kmz'):
+                      with zipfile.ZipFile(io.BytesIO(b)) as z:assert z.testzip() is None
+                  (root/n).write_bytes(b)
+                  return {'file':n,'status':'verified','sha256':c['sha256_hash']}
+              except Exception as e:return {'file':n,'error':str(e)}
+          subset=[f for f in a if f['filename'] in ['Bats_table.mat','07.kmz','104_1.kmz','104_2.kmz']]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:res=list(ex.map(retrieve,subset))
+          (root/'receipt.json').write_text(json.dumps(res,indent=2))
+          print(json.dumps(res),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ndt6b-schema-retry
+          path: ndt6b/
+          retention-days: 30
