@@ -1,0 +1,33 @@
+name: PCC8B source schema repair
+on:
+  push:
+    branches: [analysis/resource-size-strata-pcc8-20261208]
+    paths: ['.github/workflows/pcc8b-repair.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pandas
+      - uses: actions/download-artifact@v4
+        with:
+          name: pcc8-source-intake
+          run-id: 47967774780
+          github-token: ${{ github.token }}
+          path: prospective/resource_size_strata_pcc8/intake_artifact
+      - run: python prospective/resource_size_strata_pcc8/repair_schema.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pcc8b-schema
+          path: prospective/resource_size_strata_pcc8/BOETTGER_REPAIR_FINAL.json
+          retention-days: 90
