@@ -132,7 +132,7 @@ def summary(rows):
 # Post-outcome algebraic decomposition; no model fit or Monte Carlo replay.
 old=json.loads(pathlib.Path('rfd1_results.json').read_text())
 parents=json.loads(pathlib.Path('rfd1_parents.json').read_text())
-res={};err=0;checks2=0
+res={};err=0;readback_err=0;checks2=0
 for k,led0 in parents.items():
     oldsum=old['summary'][k]
     # readback all saved summaries, including equal-parent and positivity fractions.
@@ -142,8 +142,8 @@ for k,led0 in parents.items():
             for metric,v in o.items():
                 if metric in ('parent_positive_fraction','parent_loss_quantile'):continue
                 x=np.mean([r['scenarios'][sc][label][metric] for r in led0])
-                err=max(err,abs(x-v));checks2+=1
-    assert err<1e-10
+                readback_err=max(readback_err,abs(x-v));checks2+=1
+    assert readback_err<1e-10,('saved summary',k,readback_err)
     name=k.replace('_equalH','');equal=k.endswith('_equalH');tr,cols=traits[name]
     records=[]
     for r in led0:
@@ -193,6 +193,6 @@ for k,led0 in parents.items():
     res[k]={'decomposition':summ,'fine_equal_original':fsummary}
     print('DECOMP',k,json.dumps(summ),flush=True)
     print('FINE_EQUAL',k,json.dumps(fsummary),flush=True)
-assert err<1e-8,err
-print('READBACK_AUDIT',json.dumps(dict(checks=checks2,max_error=err)),flush=True)
-pathlib.Path('rfd1_decomposition.json').write_text(json.dumps(dict(results=res,checks=checks2,max_error=err),indent=2,allow_nan=False))
+assert err<1e-8,('decomposition',err)
+print('READBACK_AUDIT',json.dumps(dict(checks=checks2,max_error=err,saved_summary_error=readback_err)),flush=True)
+pathlib.Path('rfd1_decomposition.json').write_text(json.dumps(dict(results=res,checks=checks2,max_error=err,saved_summary_error=readback_err),indent=2,allow_nan=False))

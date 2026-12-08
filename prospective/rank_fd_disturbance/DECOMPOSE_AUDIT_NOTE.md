@@ -1,0 +1,1 @@
+Initial run48087354997 stopped after two arms because the cumulative decomposition error was incorrectly compared with the stricter saved-summary-only threshold on the next arm. Separate accumulators; retain original 1e-10 saved-summary and 1e-8 analytic decomposition thresholds. No estimator or scenario change. Prior partial logs not a completed analysis.
