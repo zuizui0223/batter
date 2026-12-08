@@ -1,0 +1,36 @@
+name: Temporal diet stability source
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/diet-stability-intake.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests, pathlib, hashlib, zipfile, io, json
+          p=pathlib.Path('recovered')
+          def get(u):
+            r=requests.get(u,timeout=45);r.raise_for_status();return r.content
+          d=get('https://zenodo.org/records/5076026/files/Metabarcoding_sequences_with_sampling_information_and_taxonomic_ID.csv?download=1')
+          assert hashlib.sha256(d).hexdigest()=='442ed5bac146d6b368e63aebae229844393fd6dc74bdd2330ccb47c04d145aac'
+          (p/'diet.csv').write_bytes(d)
+          b=get('https://data-package.ceh.ac.uk/data/8f9bb7c8-42b6-46f3-9718-84755810be7a.zip')
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+            assert z.testzip() is None
+            for k,h in [('micro','30b1d67ce2821c63ac8c74bc5efcfcc9a543e1cfa2efcffef8313113ef7e01a2'),('macro','a9a5f5ac7862ae9a9bc4ac1e8dbd8bc61440a701211b0545475468c70aa1cced')]:
+              a=z.read('data/'+k+'moth_traits_landspaes_2023.csv')
+              assert hashlib.sha256(a).hexdigest()==h
+              (p/(k+'.csv')).write_bytes(a)
+          print([(x.name,x.stat().st_size,hashlib.sha256(x.read_bytes()).hexdigest()) for x in p.iterdir()])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: temporal-diet-source
+          path: recovered/
+          retention-days: 90
