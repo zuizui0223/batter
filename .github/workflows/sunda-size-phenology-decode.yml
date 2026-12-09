@@ -1,0 +1,35 @@
+name: Decode pinned public fruit size class XLS source
+on:
+  push:
+    branches: [analysis/letter-forest-regime-gate-20261208]
+    paths: ['.github/workflows/sunda-size-phenology-decode.yml']
+permissions:
+  contents: read
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          python -m pip download --no-deps xlrd==2.0.2 -d intake
+          python -m pip install --no-deps intake/xlrd-2.0.2-py2.py3-none-any.whl
+          python - <<'PY'
+          import urllib.request,hashlib,json,pathlib,csv,xlrd
+          O=pathlib.Path('intake')
+          url='https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0021278.s002'
+          with urllib.request.urlopen(url,timeout=30) as r:b=r.read(10000001)
+          assert hashlib.sha256(b).hexdigest()=='cd84562152b7f179557bfad22461c734f42817de93c0a17aebb3cc1d25e985be'
+          w=xlrd.open_workbook(file_contents=b)
+          info=[]
+          for i,s in enumerate(w.sheets()):
+              out=O/f'sheet_{i}.csv'
+              with out.open('w',newline='',encoding='utf8') as f:
+                  csv.writer(f).writerows(s.row_values(j) for j in range(s.nrows))
+              info.append(dict(index=i,name=s.name,rows=s.nrows,cols=s.ncols,sha256=hashlib.sha256(out.read_bytes()).hexdigest(),sample=[s.row_values(j) for j in range(min(5,s.nrows))]))
+          (O/'receipt.json').write_text(json.dumps({'source_sha256':hashlib.sha256(b).hexdigest(),'xlrd':xlrd.__version__,'date_mode':w.datemode,'sheets':info},ensure_ascii=False,indent=2))
+          print(json.dumps(info,ensure_ascii=False)[:10000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sunda-size-phenology-decoded
+          path: intake
