@@ -1,5 +1,9 @@
 # batter
 
+## Research scope (2026-12-09)
+
+**batter is the bat-only research repository.** The cross-taxon vertical order and spacing programme (Paper B), including its protocols, code, decisions and pinned comparative inputs, has moved to [narabi](https://github.com/zuizui0223/narabi) ([migration manifest](https://github.com/zuizui0223/narabi/blob/bfcc2b8f5b32cada02f84e7be8ee374a4602c898/MIGRATION_MANIFEST.json)). Do not add new non-bat rank/gap analyses here. Bat-specific rank, spacing, skeletal traits, resource-guild contrasts and conditional 3D SDM analyses remain in batter for Paper A. Historical branches are retained for reproducibility; their cross-taxon material is superseded for active work. This split does not turn comparative observations into causal or independent evidence.
+
 Ecological analysis of repeatable individual shapes of vertical space use in three-dimensional bat airspace.
 
 ## Biological question
