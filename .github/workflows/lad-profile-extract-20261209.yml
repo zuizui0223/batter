@@ -1,0 +1,23 @@
+name: LAD profile extraction 20261209
+on:
+  push:
+    branches: [analysis/measured-structure-join-20261209]
+    paths: ['.github/workflows/lad-profile-extract-20261209.yml']
+permissions:
+  contents: read
+jobs:
+  extraction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip -q install requests pandas numpy rdata
+      - run: python prospective/amana_floodplain_guild_contrast/extract_lad_profile.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lad-profile-extracted
+          path: lad_extract/
