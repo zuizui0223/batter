@@ -1,0 +1,32 @@
+name: Pakke monthly phenology intake
+on:
+  push:
+    branches: [analysis/letter-forest-regime-gate-20261208]
+    paths: ['.github/workflows/pakke-phenology-intake.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          mkdir -p intake
+          python - <<'PY'
+          import urllib.request,json,hashlib,pathlib
+          O=pathlib.Path('intake')
+          url='https://zenodo.org/api/records/15469670'
+          with urllib.request.urlopen(url,timeout=30) as r:b=r.read()
+          (O/'manifest.json').write_bytes(b)
+          m=json.loads(b)
+          f=next(x for x in m['files'] if x['key']=='2011-2023_phenology_data_full.csv')
+          u=f['links'].get('self') or f['links']['content']
+          with urllib.request.urlopen(u,timeout=45) as r: raw=r.read(20000001)
+          assert len(raw)<=20000000 and hashlib.md5(raw).hexdigest()==f['checksum'].split(':')[1]=='21857ff2e1fed40b6a80ebc548111bef'
+          (O/f['key']).write_bytes(raw)
+          (O/'receipt.json').write_text(json.dumps({'record':15469670,'url':u,'sha256':hashlib.sha256(raw).hexdigest(),'md5':hashlib.md5(raw).hexdigest(),'bytes':len(raw)},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pakke-phenology-intake
+          path: intake
