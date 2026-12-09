@@ -1,0 +1,23 @@
+name: External multilayer source intake 20261209
+on:
+  push:
+    branches: [analysis/external-multilayer-transfer-20261209]
+    paths: ['.github/workflows/external-multilayer-20261209.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip -q install requests openpyxl
+      - run: python prospective/amana_floodplain_guild_contrast/external_multilayer_intake.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-multilayer-20261209
+          path: external_multilayer/
