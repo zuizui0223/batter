@@ -1,0 +1,58 @@
+name: Nectar renewal archive schema
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/renewal-nectar-archive.yml']
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests,pathlib,json,hashlib
+          p=pathlib.Path('recovered')
+          r=requests.get('https://zenodo.org/api/records/164615',timeout=30);r.raise_for_status()
+          (p/'metadata.json').write_bytes(r.content)
+          f=next(x for x in r.json()['files'] if x['key']=='vpe_data.7z')
+          assert f['size']==178991972
+          h=hashlib.md5();s=hashlib.sha256();n=0
+          with requests.get(f['links']['self'],timeout=60,stream=True) as r:
+            r.raise_for_status()
+            with open('vpe_data.7z','wb') as o:
+              for b in r.iter_content(1048576):
+                n+=len(b)
+                assert n<=180000000
+                h.update(b);s.update(b);o.write(b)
+          assert n==f['size'] and f['checksum']=='md5:'+h.hexdigest()
+          print('VERIFIED',n,s.hexdigest())
+          (p/'archive_receipt.json').write_text(json.dumps(dict(size=n,md5=h.hexdigest(),sha256=s.hexdigest())))
+          PY
+          7z l -slt vpe_data.7z > recovered/members.txt
+          python - <<'PY'
+          import pathlib,re,subprocess
+          p=pathlib.Path('recovered')
+          t=(p/'members.txt').read_text()
+          files=[]
+          for part in t.split('\n\n'):
+            d=dict(x.split(' = ',1) for x in part.splitlines() if ' = ' in x)
+            if 'Path' in d and 'Size' in d and d.get('Folder')!='+':
+              files.append((d['Path'],int(d['Size'])))
+          print('FILES',len(files),files[:100])
+          for i,(n,size) in enumerate(files):
+            if size>3000000 or not (n.lower().endswith(('.r','.rmd','.txt','.md','.csv','.tsv'))):continue
+            if sum(x.stat().st_size for x in p.iterdir() if x.is_file())>12000000:break
+            b=subprocess.check_output(['7z','x','-so','vpe_data.7z',n])
+            if len(b)!=size:continue
+            (p/(str(i)+'_'+pathlib.Path(n).name)).write_bytes(b)
+            print('EXTRACTED',n,size)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nectar-renewal-schema
+          path: recovered/
+          retention-days: 90
