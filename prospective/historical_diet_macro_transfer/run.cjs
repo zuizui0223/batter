@@ -1,0 +1,37 @@
+function analyze(dietCSV,studyCSV,fieldCSV,strategyCSV,ledgerCSV){
+ function csv(s){let rows=[],r=[],v="",q=false;for(let i=0;i<s.length;i++){let c=s[i];if(q){if(c==='"'&&s[i+1]==='"'){v+='"';i++}else if(c==='"')q=false;else v+=c;}else if(c==='"')q=true;else if(c===","){r.push(v);v=""}else if(c==="\n"){r.push(v.replace(/\r$/,""));rows.push(r);r=[];v=""}else v+=c}if(v||r.length){r.push(v);rows.push(r)}let h=rows.shift();if(q||rows.some(x=>x.length!==h.length))throw Error("csv width");return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])))}
+ const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null, uniq=a=>[...new Set(a)],norm=s=>s.trim().toLowerCase().replace(/\s+/g,"_"),gn=s=>s.split("_")[0],sgn=(x)=>Math.abs(x)<1e-12?0:Math.sign(x),acc=(x,y)=>(1+sgn(x)*sgn(y))/2;
+ const metadata={Amana:[2007,"Brazil"],Caparu:[2004,"Colombia"],Catuaba:[2014,"Brazil"],Madre_Selva:[2004,"Peru"],Mocoa:[2022,"Colombia"],Paracou:[1991,"French Guiana"],Paranapiacaba:[2017,"Brazil"],Pinkaiti:[2002,"Brazil"],Rio_Itaya:[2009,"Peru"],SaltoMorato:[2013,"Brazil"]};
+ const fixed=uniq(["platyrrhinus_helleri","vampyriscus_brocki","uroderma_bilobatum","artibeus_planirostris","artibeus_lituratus","artibeus_obscurus","rhinophylla_pumilio","carollia_castanea","sturnira_tildae","carollia_perspicillata","artibeus_fimbriatus","sturnira_lilium"]);
+ const wide=csv(strategyCSV).filter(r=>r.family==="Phyllostomidae"&&+r.dphy_plant>50&&r.split_source==="False").map(r=>r.species);
+ const studies=csv(studyCSV),sm=new Map(studies.map(r=>[r.study_id,r]));if(sm.size!==studies.length)throw Error("duplicate study");
+ const ledger=csv(ledgerCSV);
+ for(let [f,[y]] of Object.entries(metadata)){let z=ledger.filter(r=>r.method==="capture"&&r.forest===f);if(!z.length||z.some(r=>!r.survey_period.includes(String(y))))throw Error("ledger date "+f)}
+ const knownStatuses=["NO_CONFIRMED_PUBLICATION_MATCH_CAMPAIGN_UNVERIFIED","EXCLUDE_CONFIRMED_PUBLICATION_OVERLAP"];
+ const food=csv(dietCSV).filter(r=>r.range_family==="Phyllostomidae"&&knownStatuses.includes(r.admission_status)).map(r=>{
+ let st=sm.get(r.study_id);if(!st)throw Error("missing study");let bat=norm(r["animal.accepted.species"]),plant=norm(r.WCVP_plant_species_name),g=gn(plant),year=Number(r.year),pub=Number(st.citation_year);
+ return {bat,plant,g,year,pub,study:r.study_id,country:(r["country "]||"").trim().toLowerCase(),status:r.admission_status,valid:!!r.year.trim()&&!!st.citation_year.trim()&&Number.isInteger(year)&&Number.isInteger(pub)&&st.label_citation_year_disagreement==="False"&&["JOURNAL_ARTICLE","THESIS","MONOGRAPH","BOOK_CHAPTER","PROJECT_REPORT"].includes(st.source_type)}
+ }).filter(r=>r.valid&&["ficus","cecropia","piper","solanum"].includes(r.g)&&r.country);
+ const raw=csv(fieldCSV).filter(r=>r.method==="capture"&&metadata[r.forest]).map(r=>({...r,low:+r.low,high:+r.high,records:+r.records,effort:+r.effort_ratio}));if(raw.some(r=>!Number.isInteger(r.low)||!Number.isInteger(r.high)||r.low<0||r.high<0||r.low+r.high!==r.records||!(r.effort>0)))throw Error("bad field");
+ function history(sp,f,geo,status){let [start,country]=metadata[f],rows=food.filter(r=>r.bat===sp&&r.year<start&&r.pub<start&&(status==="expanded"||r.status===knownStatuses[0])&&(geo==="all"||(geo==="outside"?r.country!==country.toLowerCase():r.country===country.toLowerCase())));let m=new Map;for(let r of rows){if(!m.has(r.study))m.set(r.study,new Set);m.get(r.study).add(r.plant)}let profile=[...m].sort((a,b)=>a[0].localeCompare(b[0])).map(([id,p])=>({id,plants:[...p].sort(),score:mean([...p].map(x=>+["ficus","cecropia"].includes(gn(x))))}));return {score:mean(profile.map(x=>x.score)),plants:uniq(rows.map(r=>r.plant)).length,studies:profile.length,countries:uniq(rows.map(r=>r.country)),maxPub:rows.length?Math.max(...rows.map(r=>r.pub)):null,profile};}
+ function arm({roster="fixed",geo="outside",status="clean",cut=5,minPlants=3,minStudies=2}={}){
+ let rr=raw.filter(r=>(roster==="fixed"?fixed:wide).includes(r.species)&&r.records>=cut);
+ let pm=new Map;for(let r of rr){let k=r.forest+"|"+r.condition;if(!pm.has(k))pm.set(k,[]);pm.get(k).push({...r,y:Math.log((r.high+.5)/(r.low+.5))})}
+ let rankRows=[],profiles=[],pairs=[];
+ for(let [k,p] of pm){if(uniq(p.map(r=>r.species)).length!==p.length)throw Error("duplicate panel");if(p.some(r=>Math.abs(r.effort-p[0].effort)>1e-9))throw Error("effort mismatch");if(p.length<2)continue;
+ for(let r of p){let v=mean(p.filter(t=>t!==r).map(t=>acc(r.y-t.y,1)));rankRows.push({forest:r.forest,species:r.species,genus:gn(r.species),rank:v});}}
+ function baseline(f,sp,key){let z=rankRows.filter(r=>r.forest!==f&&r[key]===(key==="genus"?gn(sp):sp)),fs=uniq(z.map(r=>r.forest));return mean(fs.map(q=>mean(z.filter(r=>r.forest===q).map(r=>r.rank))))}
+ const support=[];
+ for(let [k,p] of pm){let f=p[0].forest;let usable=[];
+ for(let r of p){let h=history(r.species,f,geo,status),eligible=h.plants>=minPlants&&h.studies>=minStudies;profiles.push({forest:f,condition:r.condition,species:r.species,records:r.records,eligible,...h});if(eligible)usable.push({...r,...h,genus:gn(r.species),genusBase:baseline(f,r.species,"genus"),speciesBase:baseline(f,r.species,"species")});}
+ support.push({forest:f,condition:p[0].condition,capture:p.length,eligible:usable.length});
+ for(let i=0;i<usable.length;i++)for(let j=i+1;j<usable.length;j++){let a=usable[i],b=usable[j];if(a.species>b.species)[a,b]=[b,a];let dy=a.y-b.y,dx=a.score-b.score,gb=a.genus===b.genus?0:a.genusBase!==null&&b.genusBase!==null?a.genusBase-b.genusBase:null,sb=a.speciesBase!==null&&b.speciesBase!==null?a.speciesBase-b.speciesBase:null;
+ pairs.push({forest:f,condition:a.condition,a:a.species,b:b.species,id:a.species+"|"+b.species,sameGenus:a.genus===b.genus,dy,dx,gb,sb,food:acc(dx,dy),genus:gb===null?null:acc(gb,dy),species:sb===null?null:acc(sb,dy)});}}
+ function summary(z,base=null){let use=z.filter(r=>base===null||r[base]!==null),forests=uniq(use.map(r=>r.forest)).sort();let by=forests.map(f=>{let x=use.filter(r=>r.forest===f),ids=uniq(x.map(r=>r.id)),av=k=>mean(ids.map(id=>mean(x.filter(r=>r.id===id).map(r=>r[k]))));let a=av("food"),b=base?av(base):.5;return {forest:f,rows:x.length,pairs:ids.length,taxa:uniq(x.flatMap(r=>[r.a,r.b])).length,food:a,reference:b,gain:a-b};});return {rows:use.length,forests:forests.length,taxa:uniq(use.flatMap(r=>[r.a,r.b])).length,pairs:uniq(use.map(r=>r.id)).length,food:mean(by.map(r=>r.food)),reference:mean(by.map(r=>r.reference)),gain:mean(by.map(r=>r.gain)),positive:by.filter(r=>r.gain>1e-12).length,negative:by.filter(r=>r.gain< -1e-12).length,leaveForest:by.map(r=>({omit:r.forest,gain:mean(by.filter(x=>x.forest!==r.forest).map(x=>x.gain))})),by};}
+ return {settings:{roster,geo,status,cut,minPlants,minStudies},captureRows:rr.length,support,overall:summary(pairs),withinGenus:summary(pairs.filter(r=>r.sameGenus)),betweenGenus:summary(pairs.filter(r=>!r.sameGenus)),genusComparison:summary(pairs,"genus"),speciesComparison:summary(pairs,"species"),profiles,pairs};
+ }
+ const settings=[{}, {cut:10},{minPlants:5},{minStudies:3},{status:"expanded"},{geo:"all"},{geo:"inside"},{roster:"wide"},{roster:"wide",status:"expanded"},{status:"expanded",geo:"all"}];
+ return {metadata,fixed,wide,sourceCounts:{dietRows:csv(dietCSV).length,studies:studies.length,qualifiedFoodRows:food.length,datedCaptureRows:raw.length},arms:settings.map(arm)};
+}
+if(require.main===module){const fs=require('fs'); console.log(JSON.stringify(analyze(...process.argv.slice(2).map(p=>fs.readFileSync(p,'utf8'))),null,2));}
+module.exports=analyze;
