@@ -1,0 +1,61 @@
+name: Narabi original result archive handoff
+on:
+  push:
+    branches: [archive/narabi-verified-artifact-handoff-20261209]
+    paths: ['.github/workflows/narabi-archive-handoff.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  export-original:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: b4a-results
+            artifact: '16167909271'
+            digest: '5d91b6ebbbed5c933090fb46b18b2710621d2beb040a333a6a71dde68a65650e'
+          - name: b4a-readback
+            artifact: '16169198626'
+            digest: '34c20834ab6f2d6d2b6a95ec5ba7500f46567448c7f2a6b8f95a20fbba13c12c'
+          - name: b4b-results
+            artifact: '16168678141'
+            digest: '1aef3a5f74d11a68bb388619bca6c128319b8e3d385efb670de85ed6a97ae8c5'
+          - name: n1-results
+            artifact: '16161028079'
+            digest: 'b1ffc73f8a889a573112a35517968b343df25dcf0ffb96ef090350981738d71c'
+          - name: n2-results
+            artifact: '16161047899'
+            digest: 'f6ea8381f13a15907f198897841c5910f2e47aa32ad86e205872133266ee01c1'
+          - name: n3-results
+            artifact: '16161858862'
+            digest: '16b0b9b66606091b88016ab601167489c18c590cef565b8f21de8827dbb2eac0'
+          - name: n3-readback
+            artifact: '16163742112'
+            digest: '113cf9979fbd223a3bfdc92df94c11472cafc0f6668303d0b9e7c2607e831911'
+    name: handoff-${{ matrix.name }}
+    steps:
+      - name: Read and verify one previously executed derived result (no refits)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE_NAME: ${{ matrix.name }}
+          ARTIFACT_ID: ${{ matrix.artifact }}
+          EXPECTED_SHA256: ${{ matrix.digest }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" > original.zip
+          python - <<'PY'
+          import hashlib,base64,os,pathlib,zipfile,io,json
+          raw=pathlib.Path('original.zip').read_bytes()
+          assert hashlib.sha256(raw).hexdigest()==os.environ['EXPECTED_SHA256']
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert z.testzip() is None and len(z.namelist())==1
+              json.loads(z.read(z.namelist()[0]))
+          data=base64.b64encode(raw).decode('ascii')
+          print('NARABI_SHA256 '+hashlib.sha256(raw).hexdigest())
+          for i in range(0,len(data),512):
+              print(f'NARABI_CHUNK {i//512:06d} '+data[i:i+512])
+          print('NARABI_END '+str(len(data)))
+          PY
