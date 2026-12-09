@@ -1,0 +1,33 @@
+name: Nectar renewal field tables
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/renewal-nectar-field.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests,hashlib
+          m=requests.get('https://zenodo.org/api/records/164615',timeout=30);m.raise_for_status()
+          f=next(x for x in m.json()['files'] if x['key']=='vpe_data.7z')
+          h=hashlib.sha256();n=0
+          with requests.get(f['links']['self'],timeout=90,stream=True) as r:
+            r.raise_for_status()
+            with open('vpe_data.7z','wb') as o:
+              for b in r.iter_content(1048576):
+                n+=len(b);assert n<=180000000;h.update(b);o.write(b)
+          assert n==178991972 and h.hexdigest()=='997c36140bdde8904d66a1b6eed0113311bfde0ee44db8d7608eb705f9fbb2c5'
+          PY
+          7z x -y -orecovered vpe_data.7z 'Bat_data/Selection-CR-high.xlsx' 'Bat_data/Selection-CR-low.xlsx' README.txt
+          sha256sum recovered/Bat_data/* recovered/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nectar-renewal-field
+          path: recovered/
+          retention-days: 90
