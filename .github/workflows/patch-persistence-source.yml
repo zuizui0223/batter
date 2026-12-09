@@ -1,0 +1,54 @@
+name: Patch persistence source
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/patch-persistence-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pyreadr pandas
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests, pathlib, json, hashlib, concurrent.futures
+          p=pathlib.Path('recovered')
+          r=requests.get('https://api.figshare.com/v2/articles/24543688/versions/1',timeout=20);r.raise_for_status()
+          (p/'metadata.json').write_bytes(r.content)
+          def load(f):
+            name=pathlib.Path(f['name']).name
+            if f['size']>30_000_000:raise ValueError('size cap')
+            with requests.get(f['download_url'],timeout=45,stream=True) as r:
+              r.raise_for_status()
+              b=bytearray()
+              for c in r.iter_content(65536):
+                b.extend(c)
+                if len(b)>30_000_000:raise ValueError('size cap')
+            assert len(b)==f['size'] and hashlib.md5(b).hexdigest()==f['computed_md5']
+            (p/name).write_bytes(b)
+            print('VERIFIED',name,len(b),hashlib.sha256(b).hexdigest(),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as e:list(e.map(load,r.json()['files']))
+          PY
+          python - <<'PY'
+          import pyreadr, pathlib, json
+          p=pathlib.Path('recovered')
+          for f in p.glob('*.RData'):
+            try:
+              d=pyreadr.read_r(str(f))
+              for i,(k,v) in enumerate(d.items()):
+                print('OBJECT',f.name,k,v.shape,list(v.columns),flush=True)
+                v.to_csv(p/(f.stem+'_obj'+str(i)+'.csv'),index=False)
+            except Exception as e:print('CONVERT_STOP',f.name,str(e),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: patch-persistence-source
+          path: recovered/
+          retention-days: 90
