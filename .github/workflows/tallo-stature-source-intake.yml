@@ -1,0 +1,41 @@
+name: Tallo independent tree stature source intake
+on:
+  push:
+    branches: [analysis/letter-forest-regime-gate-20261208]
+    paths: ['.github/workflows/tallo-stature-source-intake.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Acquire pinned author-repository data and verify Git object hashes
+        run: |
+          mkdir -p intake
+          python - <<'PY'
+          import urllib.request,urllib.parse,hashlib,json,pathlib,zipfile,io,concurrent.futures
+          root='https://raw.githubusercontent.com/selva-lab-repo/TALLO/95d7788d204c090fa4c425ac21db76d2b5bb25c9/'
+          files=[('DB/Tallo.csv.zip','1ce15c5ad44601e25d2fb7a334e14e07f76d1fa7'),('DB/Tallo_metadata.csv','b864227bfefb82458f91d878f96f3134441fe74b'),('DB/Reference_look_up_table.csv','2cc7c0e3c85aa292cab266d0cb4cbc0021df0f5e'),('Jucker et al. 2022/Tallo_environment.csv.zip','70b602a2911e91bed3033b55e023a5f85dc335b1'),('Jucker et al. 2022/Tallo_environment_metadata.csv','55f78625f7679be0836cbe389551081c2ddd4a60')]
+          def get(item):
+              path,pin=item
+              with urllib.request.urlopen(root+urllib.parse.quote(path),timeout=40) as r:
+                  b=r.read(15000001)
+                  assert len(b)<=15000000,path
+              actual=hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()
+              assert actual==pin,(path,actual,pin)
+              name=pathlib.Path(path).name
+              (pathlib.Path('intake')/name).write_bytes(b)
+              if name.endswith('.zip'):
+                  z=zipfile.ZipFile(io.BytesIO(b));assert z.testzip() is None
+                  members=[{'name':n,'sha256':hashlib.sha256(z.read(n)).hexdigest()} for n in z.namelist() if not n.endswith('/')]
+              else:members=[]
+              return {'path':path,'git_blob':actual,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'members':members}
+          with concurrent.futures.ThreadPoolExecutor(5) as ex: receipt=list(ex.map(get,files))
+          pathlib.Path('intake/receipt.json').write_text(json.dumps(receipt,indent=2))
+          print(json.dumps(receipt,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tallo-stature-source-intake
+          path: intake
