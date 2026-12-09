@@ -1,0 +1,78 @@
+name: Joint reproductive phenology and size public intake
+on:
+  push:
+    branches: [analysis/letter-forest-regime-gate-20261208]
+    paths: ['.github/workflows/joint-phenology-stature-intake.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          mkdir -p intake
+          python - <<'PY'
+          import urllib.request,urllib.parse,json,pathlib,hashlib,concurrent.futures
+          O=pathlib.Path('intake')
+          def get(u,n,limit=40000000,md5=None):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Public research data intake/1.0','Accept':'*/*'}),timeout=20) as r:
+                      b=r.read(limit+1)
+                      if len(b)>limit:raise ValueError('size limit')
+                      if md5 and hashlib.md5(b).hexdigest()!=md5:raise ValueError('checksum')
+                      (O/n).write_bytes(b)
+                      return dict(name=n,url=u,final_url=r.url,status=r.status,bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),md5=hashlib.md5(b).hexdigest(),type=r.headers.get('Content-Type',''))
+              except Exception as e:return dict(name=n,url=u,error=str(e)[:400])
+          def read(n):
+              try:return json.loads((O/n).read_text())
+              except Exception:return {}
+          base='https://repository.si.edu/server/api'
+          dry='https://datadryad.org'
+          urls={
+            'ngeln_manifest.json':'https://zenodo.org/api/records/15022471',
+            'uakari_code_manifest.json':'https://zenodo.org/api/records/24330032',
+            'uakari_data_manifest.json':dry+'/api/v2/datasets/doi%3A10.5061%2Fdryad.tht76hff0',
+            'cameroon_data_manifest.json':dry+'/api/v2/datasets/doi%3A10.5061%2Fdryad.r7sqv9shz',
+            'bci_bundles.json':base+'/core/items/65616668-d609-4b30-80e8-7ec875c1edb4/bundles'
+          }
+          with concurrent.futures.ThreadPoolExecutor(5) as ex:receipt=list(ex.map(lambda kv:get(kv[1],kv[0]),urls.items()))
+          tasks=[]
+          for n in ('ngeln_manifest.json','uakari_code_manifest.json'):
+              for f in read(n).get('files',[]):
+                  name=pathlib.Path(f['key']).name
+                  u=f.get('links',{}).get('self') or f.get('links',{}).get('content')
+                  if u and f.get('size',10**9)<=40000000 and (n.startswith('ngeln') and name.lower().endswith(('.csv','.zip','.rds','.rdata','.xlsx','.txt','.md')) or name in ('phenology_census_records.csv','DATA_DICTIONARY.md','README.md')):
+                      tasks.append((u,n.split('_')[0]+'_'+name,40000000,str(f.get('checksum','')).removeprefix('md5:') or None))
+          for n in ('uakari','cameroon'):
+              d=read(n+'_data_manifest.json');v=d.get('_links',{}).get('stash:versions',{}).get('href')
+              if not v:continue
+              receipt.append(get(urllib.parse.urljoin(dry,v),n+'_versions.json'))
+              vers=read(n+'_versions.json').get('_embedded',{}).get('stash:versions',[])
+              if not vers:continue
+              v=vers[0].get('_links',{}).get('stash:files',{}).get('href')
+              if not v:continue
+              receipt.append(get(urllib.parse.urljoin(dry,v),n+'_files.json'))
+              for f in read(n+'_files.json').get('_embedded',{}).get('stash:files',[]):
+                  p=pathlib.Path(f.get('path','')).name
+                  u=f.get('_links',{}).get('stash:download',{}).get('href')
+                  if u and p.lower() in ['phenology_census_records.csv','data_dictionary.md','readme.md','phenology_mb_2010-2014.csv']:
+                      tasks.append((urllib.parse.urljoin(dry,u),n+'_'+p,40000000,None))
+          for bundle in read('bci_bundles.json').get('_embedded',{}).get('bundles',[]):
+              if bundle.get('name')!='ORIGINAL':continue
+              u=bundle.get('_links',{}).get('bitstreams',{}).get('href')
+              if not u:continue
+              receipt.append(get(u,'bci_bitstreams.json'))
+              for f in read('bci_bitstreams.json').get('_embedded',{}).get('bitstreams',[]):
+                  n=f.get('name','');u=f.get('_links',{}).get('content',{}).get('href')
+                  if u and n in ['Dataset3_BCIreproduction.csv','Metadata_Dataset3Nov2015.pdf']:
+                      c=f.get('checkSum',{})
+                      tasks.append((u,'bci_'+n,4000000,c.get('value') if c.get('checkSumAlgorithm')=='MD5' else None))
+          with concurrent.futures.ThreadPoolExecutor(6) as ex:receipt+=list(ex.map(lambda a:get(*a),tasks))
+          (O/'receipt.json').write_text(json.dumps(receipt,indent=2))
+          print(json.dumps(receipt,indent=2)[:24000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joint-phenology-stature-intake
+          path: intake
