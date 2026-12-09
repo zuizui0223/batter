@@ -1,0 +1,58 @@
+name: Resource supply and concentration source
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/resource-supply-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests,pathlib,json,hashlib,zipfile,io,concurrent.futures
+          from urllib.parse import quote
+          p=pathlib.Path('recovered')
+          def get(u,limit=15_000_000):
+            with requests.get(u,timeout=20,stream=True) as r:
+              print(r.status_code,u,r.headers.get('Content-Type'),flush=True)
+              r.raise_for_status()
+              if int(r.headers.get('Content-Length',0))>limit:raise ValueError('size')
+              b=bytearray()
+              for c in r.iter_content(65536):
+                b.extend(c)
+                if len(b)>limit:raise ValueError('size')
+              return bytes(b)
+          def save(n,b):
+            (p/n).write_bytes(b);print('SAVED',n,len(b),hashlib.sha256(b).hexdigest(),flush=True)
+          def dry():
+            base='https://datadryad.org'
+            b=get(base+'/api/v2/datasets/'+quote('doi:10.7291/D1HM40',safe=''));save('frick_meta.json',b)
+            v=json.loads(b)['_links']['stash:version']['href'];v=base+v if v.startswith('/') else v
+            save('frick_version.json',get(v));b=get(v.rstrip('/')+'/download');save('frick.zip',b)
+            with zipfile.ZipFile(io.BytesIO(b)) as z:
+              assert z.testzip() is None
+              for n in z.namelist():
+                a=z.read(n);print('MEMBER',n,len(a),hashlib.sha256(a).hexdigest(),repr(a[:600]),flush=True)
+          def supp(k):
+            for ext in ['xlsx','docx','pdf','csv','zip']:
+              u=f'https://ars.els-cdn.com/content/image/1-s2.0-S0048969723057078-mmc{k}.{ext}'
+              try:
+                b=get(u)
+                if not (zipfile.is_zipfile(io.BytesIO(b)) or b.startswith(b'%PDF') or (ext=='csv' and not b.lstrip().startswith(b'<'))):continue
+                save(f'German_mmc{k}.{ext}',b);break
+              except Exception as e: print('SUPP_STOP',k,ext,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as e:
+            for f in [e.submit(dry),e.submit(supp,1),e.submit(supp,2),e.submit(supp,3)]:
+              try:f.result()
+              except Exception as ex:print('STOP',str(ex),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resource-supply-source
+          path: recovered/
+          retention-days: 90
