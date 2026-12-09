@@ -1,0 +1,67 @@
+name: Supply lag source intake
+on:
+  push:
+    branches: [analysis/paired-bat-resource-follow-20261208]
+    paths: ['.github/workflows/supply-lag-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          mkdir -p recovered
+          python - <<'PY'
+          import requests, pathlib, json, hashlib, concurrent.futures, re, zipfile, io
+          p=pathlib.Path('recovered')
+          log=[]
+          def get(u,limit=15_000_000):
+            with requests.get(u,timeout=25,stream=True) as r:
+              print(r.status_code,u,r.headers.get('Content-Type'),flush=True)
+              log.append({'url':u,'status':r.status_code,'content_type':r.headers.get('Content-Type')})
+              r.raise_for_status()
+              if int(r.headers.get('Content-Length',0))>limit:raise ValueError('size cap')
+              b=bytearray()
+              for c in r.iter_content(65536):
+                b.extend(c)
+                if len(b)>limit:raise ValueError('size cap')
+              return bytes(b)
+          def save(n,b):
+            (p/n).write_bytes(b);print('SAVED',n,len(b),hashlib.sha256(b).hexdigest(),flush=True)
+          def fig():
+            b=get('https://api.figshare.com/v2/articles/24543688/versions/1');save('kohles_metadata.json',b)
+            for f in json.loads(b).get('files',[]):
+              n=pathlib.Path(f['name']).name;print('KOHLES_FILE',n,f.get('size'),flush=True)
+              if f.get('size',999999999)<=15_000_000 and n.lower().endswith(('.csv','.xlsx','.r','.rdata','.rds','.txt','.zip')):
+                try:
+                  x=get(f['download_url']);assert hashlib.md5(x).hexdigest()==f['computed_md5'];save('kohles_'+n,x)
+                except Exception as e:print('FILE_STOP',n,str(e),flush=True)
+          def meadow():
+            base='https://edmond.mpg.de'
+            u=base+'/api/datasets/:persistentId/?persistentId=doi:10.17617/3.2PNZX2'
+            b=get(u);save('meadow_metadata.json',b)
+            j=json.loads(b)['data']['latestVersion']
+            for f in j.get('files',[]):
+              d=f['dataFile'];n=pathlib.Path(d['filename']).name;size=d.get('filesize',999999999)
+              print('MEADOW_FILE',d.get('id'),n,size,flush=True)
+              if size<=15_000_000 and n.lower().endswith(('.csv','.xlsx','.r','.rdata','.rds','.txt','.zip','.tab','.tsv')):
+                try:
+                  x=get(base+'/api/access/datafile/'+str(d['id'])+'?format=original')
+                  checksum=d.get('checksum',{})
+                  if checksum.get('type','').upper()=='MD5':assert hashlib.md5(x).hexdigest()==checksum['value']
+                  if checksum.get('type','').upper()=='SHA-1':assert hashlib.sha1(x).hexdigest()==checksum['value']
+                  save('meadow_'+n,x)
+                except Exception as e:print('FILE_STOP',n,str(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+            for f in [ex.submit(meadow),ex.submit(fig)]:
+              try:f.result()
+              except Exception as e:print('STOP',str(e),flush=True)
+          (p/'receipt.json').write_text(json.dumps(log,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: supply-lag-source
+          path: recovered/
+          retention-days: 90
