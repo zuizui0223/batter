@@ -1,0 +1,23 @@
+name: Measured structure join intake 20261209
+on:
+  push:
+    branches: [analysis/measured-structure-join-20261209]
+    paths: ['.github/workflows/measured-structure-join-20261209.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip -q install requests pandas openpyxl
+      - run: python prospective/amana_floodplain_guild_contrast/measured_structure_intake.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: measured-structure-intake
+          path: measured_structure_intake/
