@@ -1,0 +1,22 @@
+# Decision — RWL positive on full cohort; comparative superiority FAIL
+
+Frozen design b23bfe86c8de1712d1a72d71b332f7269d9bf20f, corrected AF count before fitting 2ca4e401f51af10814a81e8ae2e4a38fec7bf5e5; transcription 58b2a2f31e8809f6d2da530bf16265be3ce3be73, Git blob 4b525fa356f75635c206ee84f000a8a01e19c47e, runner SHA256 89ed759c4cb8d194d8cc5dd52c8d23b983962981567e548f066d38ee9c92c766. Source Ospina-Garces et al. 2024, doi:10.1093/biolinnean/blad157, Table 1. Published means visible before design; not blinded preregistration. Original individual photographs and observations not acquired. This is a separately measured regional dataset, not a new field experiment or an independent species-evolution sample.
+
+Implementation 3259a355f2e09d6c8731a5d95336aaa020fcb330; workflow fffb6317113c5f3c074ec73f9069569349fbbef1, run [46621939140](https://github.com/zuizui0223/batter/actions/runs/46621939140), job 142553668548 success. Artifact 15472318843 ZIP 23975 bytes, independently downloaded and verified SHA256 3b32e917c0ad89285a1690f9d2b8756d2f3002172bc61b622fb77ca6e1b141f7 and CRC. Result JSON 52465 bytes SHA256 e8670fd7d41c8f8b4637e40ba0935015b6123146801e0abc60440911cec874bb; covariance NPZ SHA256 1227a93810f18d7a51b8f1c6769717e059fdd3bdbf1fa567215b4c9abb7931ad. Runner verified exact source table blob, original 97-roster artifact hashes, full 20-tree source and covariance checks, direct GLS coefficient replay. Output status COMPLETE, primary_support_pass=true, primary_pass=false.
+
+## Support
+31 aerial forager species (13 open,18 edge), sum source n 345; after exact PHYLACINE matching, 25 (12 open,13 edge), sum n 212. Open 7 genera/4 families, edge 6 genera/3 families; only Emballonuridae and Vespertilionidae contain both arms. Six exact unmatched names: lasiurus_frantzii, molossus_nigricans, myotis_pilosatibialis, parastrellus_hesperus, pteronotus_fulvus, rhogeessa_aenea. No aliases inserted. Eight matched names overlap previous 97, 17 are new names to that analysis; separate wing measurements are not proof of fully independent specimens, and guild definitions overlap earlier literature. Relative wing loading (RWL, size-normalized by source) and single-wing photo protocol differ from original absolute WL and full wing-area convention. No numerical pooling or mass reconstruction.
+
+## PGLS primary lambda=1, conditional on fixed sample scales and mean 20-tree covariance
+| Endpoint | Standardized open-edge contrast | 95% conditional t CI | p |
+|---|---:|---|---:|
+| log WAR | +0.817376 | [-0.106486,1.741238] | .080208 |
+| log RWL | +1.046706 | [0.118975,1.974437] | .028698 |
+| paired difference RWL-AR | +0.229330 | [-0.872652,1.331313] | .670837 |
+
+Raw geometric mean ratios, WAR +13.8193% [-1.6722,+31.7514], RWL +23.8218% [+2.4585,+49.6396]. Do not compare the individual significance tests as a test of their difference. RWL positive is a component result; the conjunctive superiority screen fails on paired D. Residual correlation .291590, joint GLS direct covariance check passed in runner.
+
+## Fixed sensitivities
+Lambda 0/.5/1 paired D -0.164882/-0.053627/+0.229330, intervals all cross zero. 19/20 individual trees have both positive RWL and positive D; not 19 independent replications. Family deletions: D +.2882 (Emballonuridae), +.2058 (Molossidae), -.2535 (Mormoopidae), -.3997 (Phyllostomidae); Vespertilionidae deletion fails support. Exclude n=1 species: 20 species, 10 per arm, D=-.634830 [-1.553766,+.284107], WAR +25.4077% [12.2378,40.1230], RWL +17.6154% [-4.4137,44.7214]. RWL superiority not robust to fixed family/singleton sensitivities.
+
+Decision: distinct regional measurement check finds full-cohort positive RWL association, not demonstrated stronger association than WAR. This is compatible with prior bounded open-edge absolute WL contrast, but it does not confirm comparative superiority, convergence, a universal flight mechanism, actual forest structure, or sensory partitioning. Prior 97 gradient FAIL and previous 42-species result unchanged. Do not chase additional sources based on favorable trait directions or relax thresholds. For the main original macro paper, distinguish general guild/wing association (previously established literature, not in itself a novel mechanism) from measured-structure prediction/transfer failures. Further independent ecological claim requires a new estimand and actual structural use data. No main merge/submission.

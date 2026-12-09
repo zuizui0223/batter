@@ -1,0 +1,82 @@
+name: Clutter niche measured-profile transfer v1
+on:
+  workflow_dispatch:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths:
+      - .github/workflows/clutter-niche-transfer-v1.yml
+      - prospective/macro_community_fd/wing_call_transfer/clutter_niche_transfer_v1.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: bca6a2e68cdea296899ddbff10752e985e200c8b
+          path: prior
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.5.5 pandas==3.1.1 scipy==1.18.1
+      - name: Compile and exercise fixed proxy
+        run: |
+          python -m py_compile prospective/macro_community_fd/wing_call_transfer/clutter_niche_transfer_v1.py
+          python prospective/macro_community_fd/wing_call_transfer/clutter_niche_transfer_v1.py --self-test
+      - name: Download and verify exact legacy input archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C prior rev-parse HEAD)" = bca6a2e68cdea296899ddbff10752e985e200c8b
+          mkdir -p archives
+          fetch() {
+            local id="$1" digest="$2" dest="$3"
+            local archive="archives/$id.zip"
+            mkdir -p "$dest"
+            curl --fail --silent --show-error --location --retry 3 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H 'Accept: application/vnd.github+json' \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "$archive"
+            printf '%s  %s\n' "$digest" "$archive" | sha256sum --check --strict
+            unzip -tq "$archive"
+            unzip -oq "$archive" -d "$dest"
+          }
+          fetch 15007174727 a5a08ae265f9729cd0b57f820b88b8440199288749006cb14dd82ee38616cbbb pilot
+          fetch 15043808816 b17bf5144a13570c0bf64c74c98a026c317a977a59acbd098128198efaccc3f0 baseline_terrain
+          fetch 15067409945 05d6e2b224ec82cbe6bcd429119d760357a8e7c0499fc4ff068ef2cc0aaa2e78 .
+          fetch 15070306227 7accd3a2be2c5f70ac8bfc6264af0e2c23fdd8637b0c8b266de60f9957590d8d .
+          fetch 15069926561 fd85d85ddf925b022a5af225eff5dc205b06a468299c605953bc952d410ff66e gedi_raw
+          python - <<'PY'
+          import hashlib, json, pathlib
+          for folder,filename,status in [
+              ('gedi_grid','cell_gedi_profiles.csv.gz','GRID_PROFILE_SUPPORT_READY'),
+              ('gedi_raw','l2b_quality_sample.csv.gz','DIRECT_L2B_PROFILE_READ_OK')]:
+              p=pathlib.Path(folder)
+              r=json.loads((p/'receipt.json').read_text())
+              assert r['status']==status
+              with (p/filename).open('rb') as f:
+                  assert hashlib.file_digest(f,'sha256').hexdigest()==r['output_sha256']
+              print('VERIFIED_RECEIPT',folder,r['output_sha256'])
+          PY
+      - name: Replay legacy then fit frozen two-axis model
+        run: python prospective/macro_community_fd/wing_call_transfer/clutter_niche_transfer_v1.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clutter-niche-transfer-v1
+          path: clutter_niche_transfer/report.json
+          if-no-files-found: warn
+          retention-days: 90

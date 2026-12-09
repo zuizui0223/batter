@@ -1,0 +1,36 @@
+name: Wing guild lineage audit
+on:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths: ['.github/workflows/wing-guild-lineage.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install fixed runtime
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 biopython==1.85 python-docx==1.1.2 requests==2.32.5
+      - name: Verify source, sample trees, run frozen comparison
+        run: |
+          python -m py_compile prospective/macro_community_fd/wing_call_transfer/outputs/wing_guild_lineage/wing_guild_lineage.py
+          python prospective/macro_community_fd/wing_call_transfer/outputs/wing_guild_lineage/wing_guild_lineage.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wing-guild-lineage-audit
+          path: wing_guild_lineage_result.json
+          retention-days: 30
+          if-no-files-found: error

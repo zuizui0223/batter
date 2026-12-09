@@ -1,0 +1,73 @@
+name: Amana original workbook source admission
+on:
+  workflow_dispatch:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths:
+      - .github/workflows/amana-workbook-admission-v1.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 openpyxl==3.1.5
+      - name: Verify and inspect original workbook
+        run: |
+          python - <<'PY'
+          import hashlib,io,json,pathlib,re
+          import requests,openpyxl
+          out=pathlib.Path("amana_workbook");out.mkdir(exist_ok=True)
+          report={"status":"START","protocol_commit":"c343280788e4c64754b668d988bba583d9e50fc7","doi":"10.6084/m9.figshare.1466945.v1","ecological_fit":False,"sheets":[]}
+          def save():
+              (out/"report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+"\n",encoding="utf-8")
+          def get(url):
+              r=requests.get(url,timeout=(15,40));r.raise_for_status();return r
+          save()
+          try:
+              meta=get("https://api.figshare.com/v2/articles/1466945/versions/1").json()
+              assert meta["doi"]=="10.6084/m9.figshare.1466945.v1"
+              assert "rainforest vertical space" in meta["title"].lower() and "bat" in meta["title"].lower()
+              fs=[f for f in meta["files"] if f["name"]=="data_Amana.xlsx"]
+              assert len(fs)==1
+              f=fs[0];md5=f.get("computed_md5") or f.get("supplied_md5")
+              assert f["size"]==14070 and md5=="aaa617cb69ed98dbbd437ed852ef9807"
+              url=f.get("downloadUrl") or f.get("download_url") or f"https://ndownloader.figshare.com/files/{f['id']}"
+              data=get(url).content
+              assert len(data)==14070 and hashlib.md5(data).hexdigest()==md5 and data[:2]==b"PK"
+              report["source"]={"id":f["id"],"filename":f["name"],"size":len(data),"md5":md5,"sha256":hashlib.sha256(data).hexdigest(),"license":meta.get("license"),"description":str(meta.get("description",""))[:4000]}
+              wb=openpyxl.load_workbook(io.BytesIO(data),read_only=True,data_only=True)
+              for ws in wb.worksheets:
+                  rows=list(ws.iter_rows(values_only=True))
+                  assert len(rows)<=10000 and ws.max_column<=300
+                  def empty(v):
+                      return v is None or (isinstance(v,str) and not v.strip())
+                  nonempty=[i for i,r in enumerate(rows) if any(not empty(v) for v in r)]
+                  first=nonempty[0] if nonempty else 0
+                  header=rows[first] if rows else ()
+                  cols=[]
+                  for j,h in enumerate(header):
+                      v=[r[j] for r in rows[first+1:] if j<len(r) and not empty(r[j])]
+                      cols.append({"column":j+1,"header":str(h) if h is not None else None,"nonmissing":len(v),"distinct_nonmissing":len(set(map(str,v))),"types":sorted(set(type(x).__name__ for x in v))})
+                  report["sheets"].append({"name":ws.title,"rows":ws.max_row,"columns":ws.max_column,"first_nonempty_row":first+1,"column_schema":cols,"metadata_like_rows_before_header":first,"nonempty_rows":len(nonempty)})
+              wb.close()
+              report["status"]="WORKBOOK_RETRIEVED_SCHEMA_REVIEW_REQUIRED"
+          except Exception as e:
+              report.update(status="SOURCE_STOP",error=type(e).__name__+": "+str(e)[:400])
+          save()
+          print("AMANA_WORKBOOK_REPORT="+json.dumps(report,ensure_ascii=False,allow_nan=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amana-original-workbook-admission
+          path: amana_workbook/report.json
+          if-no-files-found: error
+          retention-days: 90
