@@ -1,0 +1,23 @@
+name: Resource access intake 20261209
+on:
+  push:
+    branches: [analysis/vegetation-resource-access-20261209]
+    paths: ['.github/workflows/resource-access-intake-20261209.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip -q install requests openpyxl
+      - run: python prospective/amana_floodplain_guild_contrast/resource_access_intake.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resource-access-intake
+          path: resource_access_intake/
