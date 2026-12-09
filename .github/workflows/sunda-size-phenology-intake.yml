@@ -1,0 +1,27 @@
+name: Sumatran Bornean size-class phenology intake
+on:
+  push:
+    branches: [analysis/letter-forest-regime-gate-20261208]
+    paths: ['.github/workflows/sunda-size-phenology-intake.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          mkdir -p intake
+          python - <<'PY'
+          import urllib.request,hashlib,json,pathlib
+          base='https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0021278.s002'
+          with urllib.request.urlopen(base,timeout=30) as r:b=r.read(10000001)
+          assert len(b)<10000001
+          assert b[:8]==bytes.fromhex('d0cf11e0a1b11ae1') or b[:4]==b'PK\x03\x04',b[:80]
+          pathlib.Path('intake/s002.xls').write_bytes(b)
+          pathlib.Path('intake/receipt.json').write_text(json.dumps({'url':base,'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'doi':'10.1371/journal.pone.0021278.s002'},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sunda-size-phenology
+          path: intake
