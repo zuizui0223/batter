@@ -1,0 +1,809 @@
+{
+  "run": 48308975279,
+  "job": 148320750164,
+  "receipt": [
+    {
+      "source": "dryad",
+      "result": [
+        {
+          "name": "yoh/Auto_UC_orginial.csv",
+          "size": 28959294,
+          "sha256": "ee4e5f78392e936ae1120832dd45040a60c7cec031e39db0d623e8dcff3dbe1e",
+          "schema": {
+            "rows": 287699,
+            "columns": [
+              "Unnamed: 0",
+              "Filename",
+              "Species",
+              "Code",
+              "Location",
+              "Season",
+              "Transect",
+              "Distance",
+              "Habitat"
+            ],
+            "keys": {
+              "Unnamed: 0": {
+                "nunique": 287699,
+                "nonmissing": 287699,
+                "dtype": "int64"
+              },
+              "Filename": {
+                "nunique": 192252,
+                "nonmissing": 287699,
+                "dtype": "str"
+              },
+              "Species": {
+                "nunique": 17,
+                "nonmissing": 287699,
+                "dtype": "str"
+              },
+              "Code": {
+                "nunique": 284,
+                "nonmissing": 287699,
+                "dtype": "str"
+              },
+              "Location": {
+                "nunique": 2,
+                "nonmissing": 287699,
+                "dtype": "str"
+              },
+              "Season": {
+                "nunique": 2,
+                "nonmissing": 287699,
+                "dtype": "str"
+              },
+              "Transect": {
+                "nunique": 4,
+                "nonmissing": 287699,
+                "dtype": "str",
+                "values": [
+                  "C1",
+                  "D1",
+                  "D2",
+                  "C2"
+                ]
+              },
+              "Distance": {
+                "nunique": 41,
+                "nonmissing": 287699,
+                "dtype": "int64",
+                "min": -1000,
+                "max": 1000
+              },
+              "Habitat": {
+                "nunique": 2,
+                "nonmissing": 287699,
+                "dtype": "str",
+                "values": [
+                  "C",
+                  "U"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "yoh/Auto_UC_species_clean.csv",
+          "size": 80235,
+          "sha256": "cd4dd59e8e6ad93ed60bcd2c568f997cd97b7872846f1377bdd47f84749900c7",
+          "schema": {
+            "rows": 2664,
+            "columns": [
+              "Season",
+              "Location",
+              "Transect",
+              "Distance",
+              "Habitat",
+              "Species",
+              "No."
+            ],
+            "keys": {
+              "Season": {
+                "nunique": 2,
+                "nonmissing": 2664,
+                "dtype": "str"
+              },
+              "Location": {
+                "nunique": 2,
+                "nonmissing": 2664,
+                "dtype": "str"
+              },
+              "Transect": {
+                "nunique": 4,
+                "nonmissing": 2664,
+                "dtype": "str",
+                "values": [
+                  "C1",
+                  "C2",
+                  "D1",
+                  "D2"
+                ]
+              },
+              "Distance": {
+                "nunique": 41,
+                "nonmissing": 2664,
+                "dtype": "int64",
+                "min": -1000,
+                "max": 1000
+              },
+              "Habitat": {
+                "nunique": 2,
+                "nonmissing": 2664,
+                "dtype": "str",
+                "values": [
+                  "C",
+                  "U"
+                ]
+              },
+              "Species": {
+                "nunique": 17,
+                "nonmissing": 2664,
+                "dtype": "str"
+              },
+              "No.": {
+                "nunique": 409,
+                "nonmissing": 2664,
+                "dtype": "int64"
+              }
+            }
+          }
+        },
+        {
+          "name": "yoh/README.md",
+          "size": 1538,
+          "sha256": "2fed5276a952f0147a396734a2772abdf787c14145238fc5ca972599daaf7855"
+        },
+        {
+          "name": "yoh/README.txt",
+          "size": 6850,
+          "sha256": "b4676856470564efacb54b0a0ff794f95f08e6ea942ae0f339847a80e65ed21f",
+          "text": "﻿This EDGEBAT_readme.txt file was generated on 2022-05-23 by N. YOH\r\n\r\n\r\nGENERAL INFORMATION\r\n\r\n1. Title of Dataset: Edge effects and vertical stratification of aerial insectivorous bats across the interface of primary-secondary Amazonian rainforest\r\n\r\n2. Author Information\r\n\tA. Principal Investigator Contact Information\r\n\t\tName: Natalie Yoh\r\n\t\tInstitution: University of Kent\r\n\t\tAddress: Giles Lane, Canterbury\r\n\t\tEmail: tallyyoh@gmail.com\r\n\r\n\tB. Associate or Co-investigator Contact Information\r\n\t\tName: Christoph FJ Meyer\r\n\t\tInstitution: University of Salford\r\n\t\tAddress: \r\n\t\tEmail: C.F.J.Meyer@salford.ac.uk\r\n\r\n\r\n3. Date of data collection (single date, range, approximate date): 2013-07-01 to 2014-11-01\r\n\r\n4. Geographic location of data collection: Biological Dynamics of Forest Fragments Project (BDFFP; 2024’26’’S, 59043’40’’W)\r\n\r\n5. Information about funding sources that supported the collection of the data: \r\nFunding was provided by the Portuguese Foundation for Science and Technology to CFJM (PTDC/BIA-BIC/111184/2009), \r\nRR (SFRH/BD/80488/2011 and 2020.01129.CEECIND/CP1601/CT0004) and A.L.-B (FCT PD/BD/52597/2014). \r\nP.E.D.B. was supported by a postdoctoral scholarship provided by the FIXAM/FAPEAM (Edital 17/2014) and PNPD/CAPES (#88887.370067/2019-00). \r\nNY(NE/L002582/1) and JC (NE/S007334/1) was supported by NERC studentships.  \r\nAdditional funding was provided by Bat Conservation International student research fellowships to AL-B and \r\nFundação Amazônica de Defesa da Biosfera (FDB) to P.E.D.B. \r\n\r\n\r\nSHARING/ACCESS INFORMATION\r\n\r\n1. Licenses/restrictions placed on the data: NA\r\n\r\n2. Links to publications that cite or use the data: NA\r\n\r\n3. Links to other publicly accessible locations of the data: NA\r\n\r\n4. Links/relationships to ancillary data sets: NA\r\n\r\n5. Was data derived from another source? yes\r\n\tA. If yes, list source(s): Raw WAV acoustic files which were processed using an automatic classifier\r\n\r\n6. Recommended citation for this dataset: \r\n\r\n\r\nDATA & FILE OVERVIEW\r\n\r\n1. File List: \r\n-Auto_UC_orginial.csv: each row represents one bat pass for each sample point across each season, strata, and transect\r\n-Auto_UC_species_clean.csv: summary dataset of the number of bat passes per species for each sample point across each season, strata, and transect\r\n\r\n2. Relationship between files, if important: Auto_UC_species_clean.csv is a summary of Auto_UC_orginial.csv\r\n\r\n3. Additional related data collected that was not included in the current data package: Manually processed acoustic data for the understory exclusively\r\n\r\n4. Are there multiple versions of the dataset? no\r\n\tA. If yes, name of file(s) that was updated: \r\n\t\ti. Why was the file updated? \r\n\t\tii. When was the file updated? \r\n\r\n\r\nMETHODOLOGICAL INFORMATION\r\n\r\n1. Description of methods used for collection/generation of data: \r\nAcoustic recordings were collected from the Central Brazilian Amazon, 80 km north of Manaus, at the Biological Dynamics of Forest Fragments Project (BDFFP; 2024’26’’S, 59043’40’’W). \r\nTwo static detectors (SM2Bat+, Wildlife Acoustics) with omnidirectional microphones (SMX-US Ultrasonic Microphone) were placed in the understory and canopy of 164 sample points. \r\nThese sample points were spaced 50 m apart along four 2-km transects. \r\nTransects were located across two spatially independent sites to reduce site bias. Each transect extended through 1 km of secondary forest and then continued 1 km into the \r\nneighbouring primary forest. Surveys were conducted in the dry season of 2013 and the wet season of 2014 to minimise seasonal bias, equating to eight transect visits in total. \r\nThe understory was defined as extending from the ground to a height of approximately 10 m and the canopy was defined as approximately 30 m from ground level. \r\nTo ensure the understory and canopy samples were independent, plastic dividers were attached to the detectors to create discrete directional microphones. \r\nAdditionally, sample points were rotationally sampled so that actively recording detectors were always 250 m apart. \r\nEach active detector was programmed to record for 12 hours (18:00-06:00) for three consecutive nights, amounting to 11,808 recording hours. \r\n\r\n2. Methods for processing the data: \r\nRecordings were split into five-second fragments with at least two distinguishable pulses to define a bat pass which was used as the surrogate measure of bat activity.\r\nRecordings were scrubbed for noise using Kaliedoscope software. See https://doi.org/10.1016/j.ecoinf.2018.11.004 for settings \r\n \r\nBat passes were automatically classified to species using the classifier for Amazonian bats, developed by López-Baucells et al. (2019) (https://doi.org/10.1016/j.ecoinf.2018.11.004). \r\nBat passes that were automatically classified with an accuracy above the 60% threshold were subjected to manual post-validation. \r\nThe data has been limited to species where additional analysis showed no significant difference in the performance of the acoustic classifier and manual identification of the calls. \r\n\r\n\r\n3. Instrument- or software-specific information needed to interpret the data: \r\nNA\r\n\r\n4. Standards and calibration information, if appropriate: See https://doi.org/10.1016/j.ecoinf.2018.11.004 for settings\r\n\r\n5. Environmental/experimental conditions: \r\n\r\n6. Describe any quality-assurance procedures performed on the data: \r\n\r\n7. People involved with sample collection, processing, analysis and/or submission: \r\nNatalie Yoh, James Clarke, Adrià López-Baucells, Maria Mas, Paulo E.D. Bobrowiec, Ricardo Rocha, Christoph F.J. Meyer\r\n\r\n\r\n\r\nDATA-SPECIFIC INFORMATION FOR: [Auto_UC_species_clean.csv]\r\n\r\n1. Number of variables: 7\r\n\r\n2. Number of cases/rows: 2664\r\n\r\n3. Variable List: \r\n- Season: Season when the data was collected, Edge1 = dry season (July - October 2013), Edge2 = wet season (November and June 2014)\r\n- Location: One of two sites across the Biological Dynamics of Forest Fragments Project, Cabo Frio or Dimona\r\n-Transect: One of four transects. There are two transects per location\r\n-Distance: Distance from the habitat edge (m), Minus values represent secondary forest, Positive values represent primary forest, 0 represents habitat boundary\r\n-Habitat: Either understory (U) or canopy (C) where detectors were placed\r\n\r\n-Species: Species/sonotype codes. Cormura brevirostris (CB), Centronycteris maximiliani/centralis (CM), Eptesicus brasiliensis (EB)\r\nEptesicus spp. (E1), Furipterus horrens (FH), Molossidae spp. (M), Myotis riparius (MRN), Peropteryx kappleri (PK), Peropteryx macrotis (PM)\r\nPteronotus gymonotus (PG), Pteronotus alitonus (P5), Pteronotus cf. rubiginosus (P6), Pteronotus personatus (PP), Rhynchonycteris naso (RN),\r\nSaccopteryx bilineata (SB), Saccopteryx leptura (SL)\r\n\r\n-No.: Sum of bat passes automatically identified to species/sonotypes\r\n"
+        }
+      ]
+    },
+    {
+      "source": "zenodo",
+      "result": [
+        {
+          "name": "almeida/dados_field_gLiDAR_byTransecto.csv",
+          "size": 25127,
+          "sha256": "291c4f99cb22f2e61c554c2c437e70dbd3f3dc545f05fc9fdab9e5c8906e0046",
+          "schema": {
+            "rows": 35,
+            "columns": [
+              "transect",
+              "date.first",
+              "BA.first",
+              "BIOMASS.first",
+              "n.first",
+              "BA.suc.first",
+              "BIOMASS.suc.first",
+              "n.suc.first",
+              "date.5years",
+              "BA.5years",
+              "BIOMASS.5years",
+              "n.5years",
+              "BA.suc.5years",
+              "BIOMASS.suc.5years",
+              "n.suc.5years",
+              "date.10years",
+              "BA.10years",
+              "BIOMASS.10years",
+              "n.10years",
+              "BA.suc.10years",
+              "BIOMASS.suc.10years",
+              "n.suc.10years",
+              "date.2008",
+              "BA.2008",
+              "BIOMASS.2008",
+              "n.2008",
+              "BA.suc.2008",
+              "BIOMASS.suc.2008",
+              "n.suc.2008",
+              "change.BA.5years",
+              "change.BA.10years",
+              "change.BA.2008",
+              "change.BIOMASS.5years",
+              "change.BIOMASS.10years",
+              "change.BIOMASS.2008",
+              "change.n.5years",
+              "change.n.10years",
+              "change.n.2008",
+              "change.suc.BA.5years",
+              "change.suc.BA.10years",
+              "change.suc.BA.2008",
+              "change.suc.BIOMASS.5years",
+              "change.suc.BIOMASS.10years",
+              "change.suc.BIOMASS.2008",
+              "change.suc.n.5years",
+              "change.suc.n.10years",
+              "change.suc.n.2008",
+              "BA.2015",
+              "n.2015",
+              "change.BA.2015",
+              "change.n.2015",
+              "local",
+              "parcela",
+              "posicao",
+              "dist.edge",
+              "altura_maxima",
+              "altura_media",
+              "rugosidade",
+              "skyshots",
+              "gap.frac_10m",
+              "gap.frac_15m",
+              "quartil_1",
+              "mediana",
+              "quartil_3",
+              "LAI",
+              "low.lai_1",
+              "low.lai_2",
+              "PLOT"
+            ],
+            "keys": {
+              "transect": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "str"
+              },
+              "date.first": {
+                "nunique": 2,
+                "nonmissing": 35,
+                "dtype": "str"
+              },
+              "BA.first": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "BIOMASS.first": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "n.first": {
+                "nunique": 30,
+                "nonmissing": 35,
+                "dtype": "int64"
+              },
+              "BA.suc.first": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "BIOMASS.suc.first": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "n.suc.first": {
+                "nunique": 13,
+                "nonmissing": 35,
+                "dtype": "int64"
+              },
+              "date.5years": {
+                "nunique": 2,
+                "nonmissing": 35,
+                "dtype": "str",
+                "values": [
+                  "1990-08-01",
+                  "1988-09-01"
+                ]
+              },
+              "BA.5years": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": 7.230127144,
+                "max": 16.7345462117515
+              },
+              "BIOMASS.5years": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": 81541.81661,
+                "max": 275260.648396486
+              },
+              "n.5years": {
+                "nunique": 26,
+                "nonmissing": 35,
+                "dtype": "int64",
+                "min": 217,
+                "max": 323
+              },
+              "BA.suc.5years": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": 0,
+                "max": 0.778706571045302
+              },
+              "BIOMASS.suc.5years": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": 0,
+                "max": 12374.8999858199
+              },
+              "n.suc.5years": {
+                "nunique": 14,
+                "nonmissing": 35,
+                "dtype": "int64",
+                "min": 0,
+                "max": 24
+              },
+              "date.10years": {
+                "nunique": 2,
+                "nonmissing": 35,
+                "dtype": "str",
+                "values": [
+                  "1997-09-01",
+                  "1997-02-01"
+                ]
+              },
+              "BA.10years": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": 9.082873437,
+                "max": 17.1026505499634
+              },
+              "BIOMASS.10years": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": 93705.42349,
+                "max": 278875.93619676
+              },
+              "n.10years": {
+                "nunique": 31,
+                "nonmissing": 35,
+                "dtype": "int64",
+                "min": 191,
+                "max": 344
+              },
+              "BA.suc.10years": {
+                "nunique": 34,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": 0,
+                "max": 1.058375063
+              },
+              "BIOMASS.suc.10years": {
+                "nunique": 34,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": 0,
+                "max": 14620.9328325877
+              },
+              "n.suc.10years": {
+                "nunique": 18,
+                "nonmissing": 35,
+                "dtype": "int64",
+                "min": 0,
+                "max": 62
+              },
+              "date.2008": {
+                "nunique": 2,
+                "nonmissing": 35,
+                "dtype": "str"
+              },
+              "BA.2008": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "BIOMASS.2008": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "n.2008": {
+                "nunique": 26,
+                "nonmissing": 35,
+                "dtype": "int64"
+              },
+              "BA.suc.2008": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "BIOMASS.suc.2008": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "n.suc.2008": {
+                "nunique": 22,
+                "nonmissing": 35,
+                "dtype": "int64"
+              },
+              "change.BA.5years": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": -3.677801749,
+                "max": 0.876715982
+              },
+              "change.BA.10years": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": -3.68681056083316,
+                "max": 1.41646872927995
+              },
+              "change.BA.2008": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "change.BIOMASS.5years": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": -43924.83716,
+                "max": 10930.72629
+              },
+              "change.BIOMASS.10years": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": -45913.6433240658,
+                "max": 19430.8175380024
+              },
+              "change.BIOMASS.2008": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "change.n.5years": {
+                "nunique": 19,
+                "nonmissing": 35,
+                "dtype": "int64",
+                "min": -66,
+                "max": 17
+              },
+              "change.n.10years": {
+                "nunique": 26,
+                "nonmissing": 35,
+                "dtype": "int64",
+                "min": -50,
+                "max": 96
+              },
+              "change.n.2008": {
+                "nunique": 27,
+                "nonmissing": 35,
+                "dtype": "int64"
+              },
+              "change.suc.BA.5years": {
+                "nunique": 34,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": -0.159010955,
+                "max": 0.240940551
+              },
+              "change.suc.BA.10years": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": -0.4185386812745,
+                "max": 0.805895575
+              },
+              "change.suc.BA.2008": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "change.suc.BIOMASS.5years": {
+                "nunique": 34,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": -3991.55978,
+                "max": 1709.9013
+              },
+              "change.suc.BIOMASS.10years": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": -7540.35393327679,
+                "max": 4839.57931976005
+              },
+              "change.suc.BIOMASS.2008": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "change.suc.n.5years": {
+                "nunique": 10,
+                "nonmissing": 35,
+                "dtype": "int64",
+                "min": -4,
+                "max": 11
+              },
+              "change.suc.n.10years": {
+                "nunique": 15,
+                "nonmissing": 35,
+                "dtype": "int64",
+                "min": -3,
+                "max": 57
+              },
+              "change.suc.n.2008": {
+                "nunique": 19,
+                "nonmissing": 35,
+                "dtype": "int64"
+              },
+              "BA.2015": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "n.2015": {
+                "nunique": 29,
+                "nonmissing": 35,
+                "dtype": "int64"
+              },
+              "change.BA.2015": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "change.n.2015": {
+                "nunique": 31,
+                "nonmissing": 35,
+                "dtype": "int64"
+              },
+              "local": {
+                "nunique": 2,
+                "nonmissing": 35,
+                "dtype": "str"
+              },
+              "parcela": {
+                "nunique": 9,
+                "nonmissing": 35,
+                "dtype": "str"
+              },
+              "posicao": {
+                "nunique": 2,
+                "nonmissing": 35,
+                "dtype": "str"
+              },
+              "dist.edge": {
+                "nunique": 4,
+                "nonmissing": 35,
+                "dtype": "str"
+              },
+              "altura_maxima": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "altura_media": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "rugosidade": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "skyshots": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "gap.frac_10m": {
+                "nunique": 3,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": 0,
+                "max": 0.04
+              },
+              "gap.frac_15m": {
+                "nunique": 4,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": 0,
+                "max": 0.06
+              },
+              "quartil_1": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "mediana": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "quartil_3": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64"
+              },
+              "LAI": {
+                "nunique": 35,
+                "nonmissing": 35,
+                "dtype": "float64",
+                "min": 4.85447478714424,
+                "max": 6.80808003571604
+              },
+              "low.lai_1": {
+                "nunique": 4,
+                "nonmissing": 35,
+                "dtype": "int64",
+                "min": 0,
+                "max": 6
+              },
+              "low.lai_2": {
+                "nunique": 7,
+                "nonmissing": 35,
+                "dtype": "int64",
+                "min": 0,
+                "max": 12
+              },
+              "PLOT": {
+                "nunique": 18,
+                "nonmissing": 35,
+                "dtype": "str",
+                "values": [
+                  "2303_1",
+                  "2303_2",
+                  "2303_3",
+                  "2303_4",
+                  "2303_5",
+                  "2303_6",
+                  "2303_7",
+                  "2303_8",
+                  "2303_9",
+                  "1301_1",
+                  "1301_2",
+                  "1301_3",
+                  "1301_4",
+                  "1301_5",
+                  "1301_6",
+                  "1301_7",
+                  "1301_8",
+                  "1301_9"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "almeida/8 O SCRIPT_analysis to paper.R",
+          "size": 111821,
+          "sha256": "7d9101094a5aa6785912ec745e3d812e514c301a12ae5f7c7b92e11198ea0606"
+        },
+        {
+          "name": "almeida/SITE_bdf_dimona_dtm.tif",
+          "size": 11624159,
+          "sha256": "01f50389b8f5fe564307fd2aa253fd6946ec9dc7a6ffacbe96e8f131e7d7ac44"
+        },
+        {
+          "name": "almeida/LiDAR_metrics_field_plots.csv",
+          "size": 16044,
+          "sha256": "1362fa7e16b95d4d035315cf525f7c5fca589527d7e41296ab67688dbea75368",
+          "inspect_error": "ParserError('Error tokenizing data. C error: Expected 19 fields in line 3, saw 20\\n')"
+        },
+        {
+          "name": "almeida/LAD_PROFILE_n3_p097_nperc500_ALL.Rdata",
+          "size": 9401,
+          "sha256": "fa62d0cd1ac5b8fa19af6134e99821a5cb5c77cf127d67d91609ac5a039ff104"
+        },
+        {
+          "name": "almeida/Fragment_Distance_SITE_bdf_e.tif",
+          "size": 600209,
+          "sha256": "567d5812832274fc38c2b765b7dea7ccaf10c8734ac55bcfd0f88dcf286b472b"
+        },
+        {
+          "name": "almeida/Fragment_Distance_SITE_bdf_dimona.tif",
+          "size": 3271336,
+          "sha256": "ce408a274d024f70993fa5461d324f36027a7f7b4be22702d87d279a8a722774"
+        },
+        {
+          "name": "almeida/SITE_bdf_e.tif",
+          "size": 5642155,
+          "sha256": "8db391e4e1b86f0ace0fe0a13c5a1ea6359ae6ada60ce3288e47286753a54b1f"
+        },
+        {
+          "name": "almeida/distance_plots_byPDBFF..xlsx",
+          "size": 10174,
+          "sha256": "36c0b8d4e6ebb9d131e8273a04ca3153b99af8ff3f3edfd90340738edbe66fd1",
+          "sheets": [
+            {
+              "sheet": "Planilha1",
+              "rows": 69,
+              "cols": 3,
+              "header": [
+                "site",
+                "plot",
+                "edge.distance"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "almeida/dados_plot_field_ALSLiDAR.csv",
+          "size": 62278,
+          "sha256": "3bb194dac61457913959cd220fe505729ec0fc53212ee2975895ab77f21aea4a",
+          "inspect_error": "ParserError('Error tokenizing data. C error: Expected 54 fields in line 5, saw 58\\n')"
+        }
+      ]
+    },
+    {
+      "source": "belarus",
+      "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=35)\"))"
+    },
+    {
+      "source": "hermans",
+      "result": {
+        "title": [
+          {
+            "typeName": "title",
+            "multiple": false,
+            "typeClass": "primitive",
+            "value": "Replication Data for: Combining acoustic tracking and LiDAR to study bat flight behaviour in three-dimensional space"
+          }
+        ],
+        "files": [
+          {
+            "name": "case_study1_bats.csv",
+            "size": 4242723,
+            "restricted": true,
+            "id": 358847
+          },
+          {
+            "name": "case_study1_lidar_raw.las",
+            "size": 547322539,
+            "restricted": true,
+            "id": 358842
+          },
+          {
+            "name": "case_study2_bats_pip.csv",
+            "size": 8966140,
+            "restricted": true,
+            "id": 358845
+          },
+          {
+            "name": "case_study2_distance_corridor.csv",
+            "size": 1001823,
+            "restricted": true,
+            "id": 358846
+          },
+          {
+            "name": "case_study2_distance_species.csv",
+            "size": 9137422,
+            "restricted": true,
+            "id": 358841
+          },
+          {
+            "name": "case_study2_lidar_raw.las",
+            "size": 2607303525,
+            "restricted": true,
+            "id": 358848
+          },
+          {
+            "name": "case_study2_lidar_voxel.laz",
+            "size": 597934,
+            "restricted": true,
+            "id": 358843
+          },
+          {
+            "name": "multiple_tracks.csv",
+            "size": 18522,
+            "restricted": true,
+            "id": 358844
+          },
+          {
+            "name": "single_track.csv",
+            "size": 19985,
+            "restricted": true,
+            "id": 358840
+          }
+        ]
+      }
+    }
+  ]
+}
