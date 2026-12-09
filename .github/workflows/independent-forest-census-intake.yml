@@ -1,0 +1,83 @@
+name: Independent forest census source intake
+on:
+  push:
+    branches: [analysis/letter-forest-regime-gate-20261208]
+    paths: ['.github/workflows/independent-forest-census-intake.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Retrieve public forest census data
+        run: |
+          mkdir -p intake
+          python - <<'PY'
+          import urllib.request,urllib.parse,json,pathlib,hashlib,re,concurrent.futures,zipfile,io
+          O=pathlib.Path('intake')
+          def get(u,n,cap=50000000):
+              try:
+                  req=urllib.request.Request(u,headers={'User-Agent':'Public research data intake/1.0','Accept':'*/*'})
+                  with urllib.request.urlopen(req,timeout=35) as r:
+                      b=r.read(cap+1)
+                      if len(b)>cap:raise ValueError('size limit')
+                      (O/n).write_bytes(b)
+                      return dict(name=n,url=u,final_url=r.url,status=r.status,bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),md5=hashlib.md5(b).hexdigest(),content_type=r.headers.get('Content-Type'))
+              except Exception as e:return dict(name=n,url=u,error=str(e)[:400])
+          def read(n):
+              try:return json.loads((O/n).read_text())
+              except Exception:return {}
+          site=['GUAN','HARV','BART','SCBI','SERC','ORNL','TALL','OSBS','UNDE','WREF','ABBY']
+          base='https://data.neonscience.org/api/v0/'
+          p='DP1.10098.001'
+          initial=[(base+'products/'+p,'neon_product.json'),('https://zenodo.org/api/records/14882506','safe_manifest.json'),('https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.c59zw3rgb','choco_manifest.json')]
+          with concurrent.futures.ThreadPoolExecutor(3) as pool: receipts=list(pool.map(lambda v:get(*v),initial))
+          tasks=[]
+          for s in read('neon_product.json').get('data',{}).get('siteCodes',[]):
+              if s.get('siteCode') in site:
+                  for m in s.get('availableMonths',[]):
+                      if m.startswith('2023-'):
+                          code=s['siteCode'];tasks.append((base+'data/'+p+'/'+code+'/'+m+'?package=basic','neon_'+code+'_'+m+'.json'))
+          with concurrent.futures.ThreadPoolExecutor(8) as pool: receipts+=list(pool.map(lambda v:get(*v),tasks))
+          download=[]
+          for u,n in tasks:
+              d=read(n).get('data',{})
+              for f in d.get('files',[]):
+                  name=f.get('name','');url=f.get('url')
+                  if url and name.endswith('.csv') and any(k in name.lower() for k in ['vst_apparentindividual','vst_mappingandtagging','vst_perplotperyear','variables','validation']):
+                      download.append((url,name,f.get('md5'),'NEON'))
+          for f in read('safe_manifest.json').get('files',[]):
+              u=f.get('links',{}).get('self') or f.get('links',{}).get('content')
+              if u and f.get('key') in ['TreeCensus11_20.xlsx','14882506_GEMINI.xml']:
+                  download.append((u,'SAFE_'+f['key'],str(f.get('checksum','')).removeprefix('md5:'),'SAFE'))
+          d=read('choco_manifest.json');v=d.get('_links',{}).get('stash:versions',{}).get('href')
+          if v:
+              receipts.append(get(urllib.parse.urljoin('https://datadryad.org',v),'choco_versions.json'))
+              versions=read('choco_versions.json').get('_embedded',{}).get('stash:versions',[])
+              if versions:
+                  v=versions[0].get('_links',{}).get('stash:files',{}).get('href')
+                  if v:
+                      receipts.append(get(urllib.parse.urljoin('https://datadryad.org',v),'choco_files.json'))
+                      for f in read('choco_files.json').get('_embedded',{}).get('stash:files',[]):
+                          n=pathlib.Path(f.get('path','')).name;u=f.get('_links',{}).get('stash:download',{}).get('href')
+                          if u and n in ['tree_data.csv','tree_data_measures.csv','plots_reassembly.csv','README.md']:
+                              download.append((urllib.parse.urljoin('https://datadryad.org',u),'CHOCO_'+n,None,'Choco'))
+          seen=set();unique=[]
+          for v in download:
+              if v[1] not in seen:seen.add(v[1]);unique.append(v)
+          def dl(v):
+              u,n,md5,source=v
+              r=get(u,n)
+              if md5 and r.get('md5') and r['md5'].lower()!=md5.lower():
+                  (O/n).unlink();r['error']='MD5 mismatch; deleted'
+              r['source']=source;r['published_md5']=md5
+              return r
+          with concurrent.futures.ThreadPoolExecutor(8) as pool:receipts+=list(pool.map(dl,unique))
+          (O/'receipt.json').write_text(json.dumps(receipts,indent=2))
+          print(json.dumps({'monthly_manifests':len(tasks),'downloads':len(unique),'success':sum('error' not in r for r in receipts),'errors':[r for r in receipts if 'error'in r]},indent=2)[:20000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-forest-census-intake
+          path: intake
