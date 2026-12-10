@@ -1,0 +1,63 @@
+name: Sensorimotor archive audit
+on:
+  push:
+    branches: [analysis/sensorimotor-turn-transfer-20261210]
+    paths: ['.github/workflows/sensorimotor-turn-intake.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: python -m pip install --quiet scipy numpy h5py requests
+      - run: |
+          python - <<'PY'
+          import requests, pathlib, json, hashlib, zipfile, io, numpy as np, h5py
+          from scipy.io import whosmat,loadmat
+          root=pathlib.Path('source');root.mkdir(exist_ok=True)
+          sha='59928a71887d521fec143080b0b187736c046a0e'
+          def get(url,limit=20000000):
+              with requests.get(url,timeout=25,stream=True) as r:
+                  r.raise_for_status();b=bytearray()
+                  for c in r.iter_content(65536):
+                      b.extend(c)
+                      if len(b)>limit:raise ValueError('size gate')
+                  return bytes(b)
+          b=get('https://codeload.github.com/00keveland/Tunnel_2026/zip/'+sha);(root/'tunnel.zip').write_bytes(b)
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+              assert z.testzip() is None
+              entries=[n for n in z.namelist() if n.endswith('_RESULTS.mat')]
+              print('TRIAL_FILES',len(entries),[pathlib.Path(n).name for n in entries])
+              def shape(x,depth=0):
+                  if depth>3:return 'depth limit'
+                  if hasattr(x,'_fieldnames'):return {k:shape(getattr(x,k),depth+1) for k in x._fieldnames}
+                  if isinstance(x,np.ndarray):return {'shape':x.shape,'dtype':str(x.dtype),'first':shape(x.flat[0],depth+1) if x.dtype.kind=='O' and x.size else None}
+                  return {'type':type(x).__name__}
+              for n in [entries[0],entries[-1]]+[n for n in z.namelist() if n.endswith('CAROLLIA_POP_FINAL.mat')]:
+                  a=z.read(n);print('MEMBER',n,len(a),hashlib.sha256(a).hexdigest())
+                  try:
+                      d=loadmat(io.BytesIO(a),squeeze_me=True,struct_as_record=False)
+                      print('SCHEMA',json.dumps({k:shape(v) for k,v in d.items() if not k.startswith('__')}))
+                  except NotImplementedError:
+                      with h5py.File(io.BytesIO(a)) as f:
+                          def visitor(n,v):
+                              if n.startswith('#refs#'):return
+                              print('H5_SCHEMA',n,str(v.shape) if hasattr(v,'shape') else 'group',str(v.dtype) if hasattr(v,'dtype') else '')
+                          f.visititems(visitor)
+          try:
+              u='https://figshare.com/s/243c0fb5199f93aabccc'
+              a=get(u,4000000);(root/'aoki_landing.html').write_bytes(a)
+              import re
+              h=a.decode('utf-8',errors='replace')
+              print('FIGSHARE_PAGE',re.findall(r'<title[^>]*>(.*?)</title>',h,re.S)[:1],len(h))
+              for k in ['articleId','article_id','downloadUrl','download_url','fileName','file_name','ndownloader','123669']:
+                  m=re.search(re.escape(k),h,re.I)
+                  if m:print('PAGE_HINT',k,h[max(0,m.start()-60):m.start()+180])
+          except Exception as e:print('FIGSHARE_FAIL',repr(e))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sensorimotor-source
+          path: source/
+          retention-days: 90
