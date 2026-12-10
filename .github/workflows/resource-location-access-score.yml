@@ -1,0 +1,96 @@
+name: Resource location paired source analysis
+on:
+  push:
+    branches: [analysis/resource-location-access-20261210]
+    paths: ['.github/workflows/resource-location-access-score.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: resource-location-source-intake
+          path: recovered
+          github-token: ${{ github.token }}
+          run-id: 48458090172
+      - run: |
+          python - <<'PY'
+          import pathlib, hashlib, zipfile, xml.etree.ElementTree as ET, itertools, statistics as st, math, json
+          root=pathlib.Path('recovered')
+          def check(path, expected):
+              b=path.read_bytes()
+              assert hashlib.sha256(b).hexdigest()==expected
+              return path
+          x=check(root/'Dryad_diani_stats.xlsx','9ebc0384f204708ba36f5b3072d9f86e77e0abf2b61f082eec8e64f4e121877c')
+          ns={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+          with zipfile.ZipFile(x) as z:
+              assert z.testzip() is None
+              ss=[''.join(t.text or '' for t in si.findall('.//s:t',ns)) for si in ET.fromstring(z.read('xl/sharedStrings.xml')).findall('s:si',ns)]
+              rows=[]
+              for row in ET.fromstring(z.read('xl/worksheets/sheet1.xml')).findall('.//s:sheetData/s:row',ns):
+                  d={}
+                  for c in row.findall('s:c',ns):
+                      v=c.find('s:v',ns)
+                      if v is None: continue
+                      d[''.join(a for a in c.attrib['r'] if a.isalpha())]=ss[int(v.text)] if c.attrib.get('t')=='s' else v.text
+                  rows.append(d)
+          data={}
+          for d in rows:
+              if d.get('A') not in list('ABCDEFGHIJKL'): continue
+              i,sp,b,sc=d['A'],d['B'],d['C'].strip().lower(),d['D']
+              y=tuple(int(float(d[k])) for k in ('E','F'))
+              assert all(0<=v<=20 for v in y)
+              a=data.setdefault(i,{'sp':sp,'scent':sc,'conditions':{}})
+              assert (a['sp'],a['scent'])==(sp,sc)
+              assert b not in a['conditions']
+              a['conditions'][b]=y
+          assert len(data)==12 and all(set(a['conditions'])=={'simple','complex'} for a in data.values()), data
+          assert sorted(sum(a['sp']==sp for a in data.values()) for sp in set(a['sp'] for a in data.values()))==[6,6]
+          def count(a,c):return sum(a['conditions'][c])
+          def delta(a):return (count(a,'complex')-count(a,'simple'))/40
+          ds=[delta(a) for a in data.values()]
+          m=st.mean(ds)
+          ref=sum(abs(st.mean(d*s for d,s in zip(ds,sign)))>=abs(m)-1e-12 for sign in itertools.product((-1,1),repeat=12))/4096
+          def loss(y,n,p):return -(y*math.log(p)+(n-y)*math.log1p(-p))/n
+          held=[]
+          for i,a in data.items():
+              tr=[v for j,v in data.items() if i!=j]
+              ps={c:(sum(count(v,c) for v in tr)+.5)/(40*len(tr)+1) for c in ('simple','complex')}
+              p0=(sum(count(v,c) for v in tr for c in ps)+.5)/(80*len(tr)+1)
+              l0=loss(sum(count(a,c) for c in ps),80,p0)
+              l1=st.mean(loss(count(a,c),40,ps[c]) for c in ps)
+              held.append({'id':i,'loss_null':l0,'loss_context':l1,'gain':l0-l1})
+          result={'n_bats':len(data),'n_choices':len(data)*80,
+                  'proportions':{c:st.mean(count(a,c)/40 for a in data.values()) for c in ('simple','complex')},
+                  'mean_delta':m,'median_delta':st.median(ds),'signs':[sum(d>0 for d in ds),sum(d<0 for d in ds),sum(d==0 for d in ds)],
+                  'signflip_p':ref,'omit_range':[min(st.mean(ds[:i]+ds[i+1:]) for i in range(12)),max(st.mean(ds[:i]+ds[i+1:]) for i in range(12))],
+                  'species_delta':{s:st.mean(delta(a) for a in data.values() if a['sp']==s) for s in set(a['sp'] for a in data.values())},
+                  'trial_props':{c:[st.mean(a['conditions'][c][j]/20 for a in data.values()) for j in (0,1)] for c in ('simple','complex')},
+                  'held_null':st.mean(v['loss_null'] for v in held),'held_context':st.mean(v['loss_context'] for v in held),'held_gain':st.mean(v['gain'] for v in held),'held_wins':sum(v['gain']>0 for v in held),
+                  'individuals':data,'held':held}
+          pathlib.Path('RESULT.json').write_text(json.dumps(result,indent=2,sort_keys=True))
+          print('SCORE_JSON',json.dumps(result,sort_keys=True))
+          p=check(root/'thailand.docx','6253da3541debd474dc9dce07944bb0e303e9ee6cbfc65930dbe34b7a9d3f080')
+          w={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              tree=ET.fromstring(z.read('word/document.xml'))
+              def txt(e):return ''.join(t.text or '' for t in e.findall('.//w:t',w))
+              body=tree.find('w:body',w)
+              paras=[txt(e) for e in body.findall('w:p',w) if txt(e).strip()]
+              tables=[[[txt(c) for c in r.findall('w:tc',w)] for r in t.findall('w:tr',w)] for t in body.findall('w:tbl',w)]
+              audit={'paragraphs':paras,'tables':[{'rows':len(t),'first_rows':t[:5],'last_row':t[-1] if t else []} for t in tables],'embedded_files':[n for n in z.namelist() if n.startswith('word/embeddings/')]}
+              pathlib.Path('THAI_SCHEMA.json').write_text(json.dumps(audit,indent=2,ensure_ascii=False))
+              print('THAI_SCHEMA_JSON',json.dumps(audit,ensure_ascii=False)[:12000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resource-location-paired-results
+          path: |
+            RESULT.json
+            THAI_SCHEMA.json
+          retention-days: 90
