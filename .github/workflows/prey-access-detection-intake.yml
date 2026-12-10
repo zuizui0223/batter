@@ -1,0 +1,51 @@
+name: Prey access detection field intake
+on:
+  push:
+    branches: [analysis/prey-access-detection-field-20261210]
+    paths: ['.github/workflows/prey-access-detection-intake.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          python - <<'PY'
+          import requests, json, pathlib, hashlib, zipfile, io, csv
+          from urllib.parse import quote
+          root=pathlib.Path('recovered');root.mkdir(exist_ok=True)
+          base='https://datadryad.org'
+          def get(u):
+              r=requests.get(u,timeout=40);r.raise_for_status();return r.content
+          d=json.loads(get(base+'/api/v2/datasets/'+quote('doi:10.5061/dryad.vq83bk3zm',safe='')))
+          v=d['_links']['stash:version']['href'];v=base+v if v.startswith('/') else v
+          print('METADATA',json.dumps({'version':v,'license':d.get('license'),'title':d.get('title')},ensure_ascii=False))
+          b=get(v.rstrip('/')+'/download')
+          (root/'source.zip').write_bytes(b)
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+              assert z.testzip() is None
+              for f in z.namelist():
+                  if f.endswith('/'):continue
+                  data=z.read(f);print('MEMBER',f,len(data),hashlib.sha256(data).hexdigest())
+                  if f.lower().endswith('.csv'):
+                      t=data.decode('utf-8-sig',errors='strict')
+                      dialect=csv.Sniffer().sniff(t[:8192],delimiters=',;\t')
+                      rows=list(csv.reader(io.StringIO(t),dialect))
+                      print('SCHEMA',json.dumps({'name':f,'rows':len(rows)-1,'header':rows[0],'row_widths':sorted(set(len(x) for x in rows))},ensure_ascii=False))
+                  if f.lower().endswith('readme.md'):
+                      print('README',data.decode('utf-8-sig',errors='replace')[:16000])
+          try:
+              j=json.loads(get('https://zenodo.org/api/records/8157409'))
+              print('ZENODO_FILES',json.dumps([{'key':x['key'],'size':x['size']} for x in j['files']]))
+              for x in j['files']:
+                  if x['key'].lower().endswith(('.r','.rmd','.txt')) and x['size']<200000:
+                      data=get(x['links']['self']);(root/pathlib.Path(x['key']).name).write_bytes(data)
+                      print('CODE_FILE',x['key'],hashlib.sha256(data).hexdigest())
+          except Exception as e: print('ZENODO_CODE_FAIL',repr(e))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prey-access-source
+          path: recovered/
+          retention-days: 90
