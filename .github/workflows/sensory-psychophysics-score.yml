@@ -1,0 +1,27 @@
+name: Sensory geometry held-individual test
+on:
+  push:
+    branches: [analysis/sensory-access-window-20261210]
+    paths: ['.github/workflows/sensory-psychophysics-score.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sensory-access-source
+          path: recovered
+          github-token: ${{ github.token }}
+          run-id: 48467923184
+      - run: python -m pip install --quiet numpy scipy
+      - run: python prospective/sensory_access_window/psychophysics.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sensory-psychophysics-results
+          path: RESULT.json
+          retention-days: 90
