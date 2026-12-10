@@ -1,0 +1,41 @@
+name: Prey access source design audit
+on:
+  push:
+    branches: [analysis/prey-access-detection-field-20261210]
+    paths: ['.github/workflows/prey-access-design-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: prey-access-source
+          path: recovered
+          github-token: ${{ github.token }}
+          run-id: 48459597309
+      - run: |
+          python - <<'PY'
+          import pathlib, zipfile, csv, io, json, hashlib, collections
+          root=pathlib.Path('recovered')
+          f=root/'Bats_in_wild_flower_fields_-_preparation.Rmd'
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='5635a03322ff9157f165990f2a1a622fbbc766ecf2e9fb7c1caa1effbe56b3'
+          print('PREPARATION_START')
+          print(f.read_text())
+          print('PREPARATION_END')
+          with zipfile.ZipFile(root/'source.zip') as z:
+              assert z.testzip() is None
+              data={}
+              for name in ['Plots','Batscope','Invertebrates_raw','Transmission_ambient','Feeding_buzz']:
+                  t=z.read(name+'.csv').decode('utf-8-sig')
+                  data[name]=list(csv.DictReader(io.StringIO(t),dialect=csv.Sniffer().sniff(t[:8192],delimiters=',;\t')))
+          for name, cols in [('Plots',['plot','habitat']),('Batscope',['samplingday','Verification 1','Verification 2','Verification 3']),('Invertebrates_raw',['sampling_day','order']),('Transmission_ambient',['type','direction','channel','distance_m'])]:
+              for col in cols:
+                  print('KEYS',json.dumps({'name':name,'col':col,'counts':dict(collections.Counter(row[col] for row in data[name]))}))
+          for name, datecol, daycol in [('Batscope','date_YYYYMMDD','samplingday'),('Invertebrates_raw','date_YYYYMMDD','sampling_day'),('Feeding_buzz','date',None),('Transmission_ambient','date',None)]:
+              keys=sorted({(r['plot'],r[datecol],r[daycol] if daycol else '') for r in data[name]})
+              print('VISIT_KEYS',json.dumps({'name':name,'keys':keys}))
+          PY
