@@ -1,0 +1,91 @@
+name: Sensory archive schema audit
+on:
+  push:
+    branches: [analysis/sensory-access-window-20261210]
+    paths: ['.github/workflows/sensory-access-schema.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sensory-access-source
+          path: recovered
+          github-token: ${{ github.token }}
+          run-id: 48467923184
+      - run: |
+          python - <<'PY'
+          import requests, json, pathlib, zipfile, io, hashlib, base64, concurrent.futures
+          root=pathlib.Path('recovered')
+          H=lambda b:hashlib.sha256(b).hexdigest()
+          def get(u,lim=20000000):
+              with requests.get(u,timeout=25,stream=True,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json, */*'}) as r:
+                  r.raise_for_status()
+                  out=bytearray()
+                  for chunk in r.iter_content(65536):
+                      out.extend(chunk)
+                      if len(out)>lim: raise ValueError('size limit')
+                  return bytes(out)
+          def save(n,b):
+              (root/n).write_bytes(b);print('SAVED',n,len(b),H(b),flush=True)
+          def dry():
+              with zipfile.ZipFile(root/'baier.zip') as z:
+                  assert z.testzip() is None
+                  b=z.read('DataS1.zip')
+                  assert H(b)=='c0c99bdd293716be866a24f954535df5109389cfc5aca464d9c8706bf7f3ce18'
+                  with zipfile.ZipFile(io.BytesIO(b)) as q:
+                      assert q.testzip() is None
+                      for i in q.infolist():
+                          if i.is_dir():continue
+                          print('NESTED',i.filename,i.file_size,flush=True)
+                          if i.filename.lower().endswith(('.csv','.txt','.md','.r','.m','.xlsx','.mat')) and i.file_size<500000:
+                              d=q.read(i);print('MEMBER_HASH',i.filename,H(d),flush=True)
+                              if i.filename.lower().endswith(('.csv','.txt','.md','.r','.m')):
+                                  t=d.decode('utf-8-sig',errors='replace')
+                                  print('NESTED_SCHEMA',i.filename,len(t.splitlines()),repr(t.splitlines()[:3])[:2500],flush=True)
+          def mend():
+              base='https://data.mendeley.com/public-api/datasets/wnx6zftj88'
+              f=json.loads(get(base+'/files?version=1&folder_id=root'))
+              print('ROOT_TYPE',type(f).__name__,str(f)[:12000],flush=True)
+              if not isinstance(f,list):raise ValueError('not list')
+              def walk(a,depth=0):
+                  if depth>4:return
+                  for x in a:
+                      n=x.get('filename',x.get('name',''));id=x.get('id','');typ=x.get('type','')
+                      if typ=='folder' or x.get('is_folder'):
+                          y=json.loads(get(base+'/files?version=1&folder_id='+id))
+                          print('FOLDER',n,str(y)[:16000],flush=True)
+                          if isinstance(y,list):walk(y,depth+1)
+                      else:
+                          p=x.get('content_details',{}) or {}
+                          sz=p.get('size',x.get('size',0));u=p.get('download_url',x.get('download_url',''))
+                          if not u or (isinstance(sz,(float,int)) and sz>2000000):continue
+                          if not (any(w in n.lower() for w in ['fig4','fig_4','noise','attack','behavior','behaviour','jamming','prey']) or n.lower().endswith(('.csv','.xlsx','.r','.rmd','.txt'))):continue
+                          try:
+                              b=get(u,2000000);save(id[:12]+'_'+pathlib.Path(n).name,b)
+                              if n.lower().endswith(('.csv','.txt','.r','.rmd')):
+                                  t=b.decode('utf-8-sig',errors='replace')
+                                  print('MENDELEY_SCHEMA',n,repr(t.splitlines()[:3]),'lines',len(t.splitlines()),flush=True)
+                          except Exception as e:print('MFILE_FAIL',n,repr(e),flush=True)
+              walk(f)
+          def fig():
+              u='https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs42003-026-10217-9/MediaObjects/42003_2026_10217_Fig4_HTML.png'
+              b=get(u,4000000)
+              assert b[:8]==b'\x89PNG\r\n\x1a\n', b[:50]
+              save('yoshida_fig4.png',b)
+              print('FIG4_BASE64',base64.b64encode(b).decode(),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+              for name,f in [(x,ex.submit(y)) for x,y in [('dryad',dry),('mendeley',mend),('figure',fig)]]:
+                  try:f.result()
+                  except Exception as e:print('AUDIT_FAIL',name,repr(e),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sensory-access-schema
+          path: recovered/
+          retention-days: 90
