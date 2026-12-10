@@ -1,0 +1,82 @@
+name: Matched Malaysian bat morphology source intake
+on:
+  push:
+    branches: [analysis/attack-retrieval-trait-boundary-20261210]
+    paths: ['.github/workflows/attack-retrieval-trait-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          python - <<'PY'
+          import requests, json, pathlib, hashlib, zipfile, io, tarfile, xml.etree.ElementTree as ET, concurrent.futures
+          from urllib.parse import quote
+          root=pathlib.Path('recovered');root.mkdir(exist_ok=True)
+          def get(u,limit=20000000):
+              with requests.get(u,timeout=25,stream=True) as r:
+                  print('HTTP',r.status_code,u,r.headers.get('Content-Type'),flush=True);r.raise_for_status()
+                  b=bytearray()
+                  for c in r.iter_content(65536):
+                      b.extend(c)
+                      if len(b)>limit:raise ValueError('size gate')
+                  return bytes(b)
+          def save(n,b):
+              (root/n).write_bytes(b);print('MEMBER',n,len(b),hashlib.sha256(b).hexdigest(),flush=True)
+              if n.lower().endswith('.csv'):
+                  t=b.decode('utf-8-sig',errors='strict')
+                  print('CSV_SCHEMA',n,len(t.splitlines()),repr(t.splitlines()[0]),flush=True)
+              elif n.lower().endswith('.docx'):
+                  with zipfile.ZipFile(io.BytesIO(b)) as z:
+                      assert z.testzip() is None
+                      ns={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+                      x=ET.fromstring(z.read('word/document.xml'))
+                      txt=lambda e:''.join(t.text or '' for t in e.findall('.//w:t',ns))
+                      tables=[[[txt(c) for c in r.findall('w:tc',ns)] for r in t.findall('w:tr',ns)] for t in x.findall('.//w:tbl',ns)]
+                      print('DOCX_TABLE_SCHEMA',json.dumps([{'rows':len(t),'header':t[:2]} for t in tables],ensure_ascii=False),flush=True)
+          def azhar():
+              url='https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12789661/supplementaryFiles'
+              try:
+                  b=get(url)
+                  with zipfile.ZipFile(io.BytesIO(b)) as z:
+                      assert z.testzip() is None
+                      for i in z.infolist():
+                          if not i.is_dir() and 'ece372687-sup-' in i.filename:
+                              save(pathlib.Path(i.filename).name,z.read(i))
+                  if not list(root.glob('ece372687-sup-*')):raise ValueError('no original supplementary members')
+                  return
+              except Exception as e:print('EUROPEPMC_FAIL',repr(e),flush=True)
+              try:
+                  a=ET.fromstring(get('https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id=PMC12789661',100000))
+                  links=a.findall('.//link')
+                  print('OA_LINKS',[(v.get('format'),v.get('href')) for v in links],flush=True)
+                  u=next(v.attrib['href'] for v in links if v.get('format')=='tgz')
+                  b=get(u.replace('ftp://','https://',1))
+                  with tarfile.open(fileobj=io.BytesIO(b),mode='r:gz') as t:
+                      for m in t.getmembers():
+                          if m.isfile() and 'ece372687-sup-' in m.name:
+                              save(pathlib.Path(m.name).name,t.extractfile(m).read())
+              except Exception as e:print('PMC_OA_FAIL',repr(e),flush=True)
+          def senawi():
+              base='https://datadryad.org'
+              j=json.loads(get(base+'/api/v2/datasets/'+quote('doi:10.5061/dryad.q2n24',safe='')))
+              v=j['_links']['stash:version']['href'];v=base+v if v.startswith('/') else v
+              print('DRYAD_METADATA',json.dumps({'version':v,'title':j.get('title'),'license':j.get('license')}),flush=True)
+              b=get(v+'/download')
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert z.testzip() is None
+                  for i in z.infolist():
+                      if not i.is_dir():save(pathlib.Path(i.filename).name,z.read(i))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+              for n,f in [(x,ex.submit(y)) for x,y in [('azhar',azhar),('senawi',senawi)]]:
+                  try:f.result()
+                  except Exception as e:print('INTAKE_FAIL',n,repr(e),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: attack-retrieval-trait-source
+          path: recovered/
+          retention-days: 90
