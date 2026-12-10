@@ -38,10 +38,11 @@ for code,(name,n,m,ms,fa,fs) in expected.items():
             excluded.append({'band':band,'age':age,'valid_weight':w is not None,'valid_fa':a is not None});continue
         records.append({'band':band,'mass_g':w,'forearm_mm':a,'sex':r.get('E','')})
     dup={k:v for k,v in seen.items() if v>1}
-    if dup:raise ValueError((code,dup))
     assert records
-    w=describe([r['mass_g'] for r in records]);a=describe([r['forearm_mm'] for r in records]);raw[code]=records
-    out[name]={'code':code,'source_rows':len(rr),'unique_bands':len(seen),'excluded':excluded,'mass_g':w,'forearm_mm':a,'published':{'n':n,'mass_mean':m,'mass_sd':ms,'forearm_mean':fa,'forearm_sd':fs},'printed_differences':{'mass_mean':w['mean']-m,'mass_sd':w['sd']-ms,'forearm_mean':a['mean']-fa,'forearm_sd':a['sd']-fs},'sex_counts':dict(collections.Counter(r['sex'] for r in records))}
+    unique=[r for r in records if r['band'] not in dup]
+    assert unique
+    w=describe([r['mass_g'] for r in records]);a=describe([r['forearm_mm'] for r in records]);raw[code]=unique
+    out[name]={'code':code,'source_rows':len(rr),'unique_bands':len(seen),'excluded':excluded,'duplicate_ids':dup,'duplicate_records':[r for r in records if r['band'] in dup],'mass_g':w,'forearm_mm':a,'unique_id_sensitivity':{'mass_g':describe([r['mass_g'] for r in unique]),'forearm_mm':describe([r['forearm_mm'] for r in unique])},'published':{'n':n,'mass_mean':m,'mass_sd':ms,'forearm_mean':fa,'forearm_sd':fs},'printed_differences':{'mass_mean':w['mean']-m,'mass_sd':w['sd']-ms,'forearm_mean':a['mean']-fa,'forearm_sd':a['sd']-fs},'sex_counts':dict(collections.Counter(r['sex'] for r in records))}
 def probability(xs,ys):
     return sum((x>y)+.5*(x==y) for x in xs for y in ys)/(len(xs)*len(ys))
 contrast={}
