@@ -1,0 +1,48 @@
+name: Malaysian morphology schema audit
+on:
+  push:
+    branches: [analysis/attack-retrieval-trait-boundary-20261210]
+    paths: ['.github/workflows/attack-retrieval-morphology-schema.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: attack-retrieval-trait-source
+          path: recovered
+          github-token: ${{ github.token }}
+          run-id: 48475693121
+      - run: |
+          python - <<'PY'
+          import zipfile, xml.etree.ElementTree as ET, pathlib, hashlib, collections, json
+          p=pathlib.Path('recovered/Raw data for bite force.xlsx')
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='70bebf94e5343ae9efbc046830c0827b468304e0a7a9519565877900fea543c4'
+          ns={'x':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              ss=[]
+              if 'xl/sharedStrings.xml' in z.namelist():
+                  ss=[''.join(t.text or '' for t in si.findall('.//x:t',ns)) for si in ET.fromstring(z.read('xl/sharedStrings.xml')).findall('x:si',ns)]
+              rel={v.attrib['Id']:v.attrib['Target'] for v in ET.fromstring(z.read('xl/_rels/workbook.xml.rels'))}
+              for s in ET.fromstring(z.read('xl/workbook.xml')).findall('x:sheets/x:sheet',ns):
+                  target=rel[s.attrib['{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id']]
+                  path=target.lstrip('/') if target.startswith('/') else 'xl/'+target
+                  rows=[]
+                  for row in ET.fromstring(z.read(path)).findall('.//x:sheetData/x:row',ns):
+                      cells={}
+                      for c in row.findall('x:c',ns):
+                          v=c.find('x:v',ns)
+                          if v is None and c.attrib.get('t')!='inlineStr':continue
+                          a=''.join(t.text or '' for t in c.findall('.//x:t',ns)) if c.attrib.get('t')=='inlineStr' else ss[int(v.text)] if c.attrib.get('t')=='s' else v.text
+                          col=''.join(v for v in c.attrib['r'] if v.isalpha());cells[col]=a
+                      rows.append(cells)
+                  print('SCHEMA',json.dumps({'sheet':s.attrib['name'],'rows':len(rows),'headers':rows[:3]},ensure_ascii=False))
+                  if 'Species Name' in rows[0].values():
+                      col=next(k for k,v in rows[0].items() if v=='Species Name')
+                      print('SPECIES_CODES',json.dumps(collections.Counter(r.get(col,'') for r in rows[1:])))
+          PY
