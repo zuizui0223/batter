@@ -1,0 +1,26 @@
+name: Comparative sensorimotor strategy test
+on:
+  push:
+    branches: [analysis/sensorimotor-turn-transfer-20261210]
+    paths: ['.github/workflows/sensorimotor-aoki-score.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: aoki-comparative-source
+          path: source
+          github-token: ${{ github.token }}
+          run-id: 48483239900
+      - run: python prospective/sensorimotor_turn_transfer/aoki_score.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aoki-sensorimotor-result
+          path: AOKI_RESULT.json
+          retention-days: 90
