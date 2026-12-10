@@ -1,0 +1,83 @@
+name: Sensory access source intake
+on:
+  push:
+    branches: [analysis/sensory-access-window-20261210]
+    paths: ['.github/workflows/sensory-access-intake.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - run: |
+          python - <<'PY'
+          import requests, json, pathlib, hashlib, zipfile, io, csv, concurrent.futures
+          from urllib.parse import quote
+          root=pathlib.Path('recovered');root.mkdir(exist_ok=True)
+          def get(u,lim=20000000):
+              with requests.get(u,timeout=25,stream=True,headers={'User-Agent':'Mozilla/5.0 research data retrieval','Accept':'*/*'}) as r:
+                  r.raise_for_status()
+                  b=bytearray()
+                  for chunk in r.iter_content(65536):
+                      b.extend(chunk)
+                      if len(b)>lim:raise ValueError('size limit')
+                  return bytes(b)
+          def save(n,b):
+              (root/n).write_bytes(b)
+              print('SOURCE',n,len(b),hashlib.sha256(b).hexdigest(),flush=True)
+          def mend():
+              base='https://data.mendeley.com/public-api/datasets/wnx6zftj88'
+              f=json.loads(get(base+'/files?version=1'))
+              save('mendeley_root.json',json.dumps(f).encode())
+              print('MENDELEY_ROOT',json.dumps(f)[:18000],flush=True)
+              def walk(a,depth=0):
+                  if depth>4:return
+                  if isinstance(a,dict):a=a.get('files',a.get('data',a.get('items',[])))
+                  for x in a:
+                      n=x.get('filename',x.get('name',''));typ=x.get('type','');id=x.get('id','')
+                      if typ=='folder':
+                          try:
+                              y=json.loads(get(base+'/files?version=1&folder_id='+id))
+                              print('MENDELEY_FOLDER',n,json.dumps(y)[:18000],flush=True)
+                              walk(y,depth+1)
+                          except Exception as e:print('FOLDER_FAIL',n,repr(e),flush=True)
+                      else:
+                          p=x.get('content_details',{}) or {}
+                          sz=p.get('size',x.get('size',0))
+                          url=p.get('download_url',x.get('download_url',''))
+                          if not url or not n:continue
+                          if isinstance(sz,(int,float)) and sz>2000000:continue
+                          if not (any(w in n.lower() for w in ('fig4','fig_4','noise','attack','behavior','behaviour','jamming','prey')) or n.lower().endswith(('.csv','.xlsx','.r','.rmd','.txt'))):continue
+                          try:
+                              b=get(url,2000000);save(id[:12]+'_'+pathlib.Path(n).name,b)
+                              if n.lower().endswith(('.csv','.txt','.r','.rmd')):
+                                  t=b.decode('utf-8-sig',errors='replace')
+                                  print('TEXT_SCHEMA',n,repr(t.splitlines()[:2]),'lines',len(t.splitlines()),flush=True)
+                          except Exception as e:print('FILE_FAIL',n,repr(e),flush=True)
+              walk(f)
+          def dryad():
+              base='https://datadryad.org'
+              d=json.loads(get(base+'/api/v2/datasets/'+quote('doi:10.5061/dryad.tx95x69vz',safe='')))
+              v=d['_links']['stash:version']['href'];v=base+v if v.startswith('/') else v
+              print('DRYAD_METADATA',json.dumps({'version':v,'title':d.get('title'),'license':d.get('license')}),flush=True)
+              b=get(v+'/download',20000000);save('baier.zip',b)
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert z.testzip() is None
+                  for i in z.infolist():
+                      if i.is_dir():continue
+                      data=z.read(i);print('DRYAD_MEMBER',i.filename,len(data),hashlib.sha256(data).hexdigest(),flush=True)
+                      if i.filename.lower().endswith(('.csv','.txt','.md')):
+                          t=data.decode('utf-8-sig',errors='replace')
+                          print('DRYAD_SCHEMA',i.filename,'lines',len(t.splitlines()),repr(t.splitlines()[:3])[:2000],flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+              for name,f in [(x,ex.submit(y)) for x,y in [('mendeley',mend),('dryad',dryad)]]:
+                  try:f.result()
+                  except Exception as e:print('INTAKE_FAIL',name,repr(e),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sensory-access-source
+          path: recovered/
+          retention-days: 90
