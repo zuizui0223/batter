@@ -1,0 +1,26 @@
+name: Matched prey and detector field scoring
+on:
+  push:
+    branches: [analysis/prey-access-detection-field-20261210]
+    paths: ['.github/workflows/prey-access-field-score.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: prey-access-source
+          path: recovered
+          github-token: ${{ github.token }}
+          run-id: 48459597309
+      - run: python prospective/prey_access_detection_field/score.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prey-access-field-results
+          path: RESULT.json
+          retention-days: 90
