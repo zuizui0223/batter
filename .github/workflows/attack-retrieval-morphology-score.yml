@@ -1,0 +1,26 @@
+name: Matched Malaysian morphology calculation
+on:
+  push:
+    branches: [analysis/attack-retrieval-trait-boundary-20261210]
+    paths: ['.github/workflows/attack-retrieval-morphology-score.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: attack-retrieval-trait-source
+          path: recovered
+          github-token: ${{ github.token }}
+          run-id: 48475693121
+      - run: python prospective/attack_retrieval_trait_boundary/morphology.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: attack-retrieval-morphology-result
+          path: MORPHOLOGY_RESULT.json
+          retention-days: 90
