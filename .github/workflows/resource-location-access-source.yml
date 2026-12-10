@@ -1,0 +1,89 @@
+name: Resource location access source intake
+on:
+  push:
+    branches: [analysis/resource-location-access-20261210]
+    paths: ['.github/workflows/resource-location-access-source.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          python - <<'PY'
+          import requests, json, hashlib, pathlib, zipfile, io, base64, gzip, concurrent.futures
+          from urllib.parse import quote
+          root=pathlib.Path('recovered'); root.mkdir(exist_ok=True)
+          headers={'User-Agent':'Mozilla/5.0 (research data retrieval)'}
+          def get(url):
+              r=requests.get(url, timeout=30,headers=headers)
+              print('HTTP', r.status_code, r.url, len(r.content),r.headers.get('Content-Type'),flush=True)
+              r.raise_for_status()
+              return r.content
+          def save(name,b):
+              (root/name).write_bytes(b); print('SOURCE',name,len(b),hashlib.sha256(b).hexdigest(),flush=True)
+          def dryad():
+              base='https://datadryad.org'
+              u=base+'/api/v2/datasets/'+quote('doi:10.5061/dryad.tm361',safe='')
+              b=get(u);save('dryad_metadata.json',b)
+              d=json.loads(b); print('LICENSE',json.dumps(d.get('license')),json.dumps(d.get('_links',{}).get('stash:version')),flush=True)
+              v=d['_links']['stash:version']['href'];v=base+v if v.startswith('/') else v
+              b=get(v);save('dryad_version.json',b)
+              b=get(v.rstrip('/')+'/download');save('dryad.zip',b)
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  assert z.testzip() is None
+                  for f in z.namelist():
+                      if f.endswith('/'):continue
+                      data=z.read(f);print('MEMBER',f,len(data),hashlib.sha256(data).hexdigest(),flush=True)
+                      if f.endswith('.xlsx'):
+                          (root/'Dryad_diani_stats.xlsx').write_bytes(data)
+                          # XML member schema, not user or private data
+                          import xml.etree.ElementTree as ET
+                          with zipfile.ZipFile(io.BytesIO(data)) as x:
+                              n={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+                              st=[]
+                              if 'xl/sharedStrings.xml' in x.namelist():
+                                  st=[''.join(t.text or '' for t in si.findall('.//s:t',n)) for si in ET.fromstring(x.read('xl/sharedStrings.xml')).findall('s:si',n)]
+                              for sh in [a for a in x.namelist() if a.startswith('xl/worksheets/sheet') and a.endswith('.xml')]:
+                                  rows=[]
+                                  for row in ET.fromstring(x.read(sh)).findall('.//s:sheetData/s:row',n):
+                                      cells=[]
+                                      for c in row.findall('s:c',n):
+                                          v=c.find('s:v',n); val=v.text if v is not None else ''.join(t.text or '' for t in c.findall('.//s:t',n))
+                                          if c.attrib.get('t')=='s' and val:val=st[int(val)]
+                                          cells.append([c.attrib.get('r'),val])
+                                      rows.append(cells)
+                                  print('SCHEMA',sh,'nrows',len(rows),'first',json.dumps(rows[:3]),flush=True)
+                          # CC0 Dryad source; lossless compact workbook to facilitate numeric checks
+                          print('DRYAD_WORKBOOK_BASE64',base64.b64encode(data).decode(),flush=True)
+          def wiley():
+              urls=['https://nph.onlinelibrary.wiley.com/doi/suppl/10.1111/nph.20075/supinfo/nph20075-sup-0001-DatasetS1.csv','https://onlinelibrary.wiley.com/doi/suppl/10.1111/nph.20075/supinfo/nph20075-sup-0001-DatasetS1.csv']
+              for u in urls:
+                  try:
+                      b=get(u)
+                      if b.lstrip().startswith(b'<'): raise ValueError('HTML rather than CSV')
+                      text=b.decode('utf-8-sig')
+                      if ',' not in text or len(text.splitlines())<20:raise ValueError('unexpected CSV')
+                      save('nph20075.csv',b);print('WILEY_SCHEMA',repr(text.splitlines()[:3]),flush=True);return
+                  except Exception as e:print('WILEY_FAIL',repr(e),flush=True)
+          def primary():
+              for name,u in [('eusebio.pdf','https://tesisdigitales.umich.mx/server/api/core/bitstreams/f6e6d9a5-fafd-48be-8451-57e46ed50cb1/content'),('salto.pdf','https://acervodigital.ufpr.br/xmlui/bitstream/handle/1884/41807/R%20-%20T%20-%20FERNANDO%20CARVALHO.pdf?isAllowed=y&sequence=2'),('thailand.docx','https://ars.els-cdn.com/content/image/1-s2.0-S2351989419302422-mmc1.docx')]:
+                  try:
+                      b=get(u)
+                      if name.endswith('.pdf') and not b.startswith(b'%PDF'):raise ValueError('not PDF')
+                      if name.endswith('.docx') and not zipfile.is_zipfile(io.BytesIO(b)):raise ValueError('not docx')
+                      save(name,b)
+                  except Exception as e:print('PRIMARY_FAIL',name,repr(e),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+              fs={ex.submit(f):f.__name__ for f in [dryad,wiley,primary]}
+              for f in concurrent.futures.as_completed(fs):
+                  try:f.result()
+                  except Exception as e:print('INTAKE_FAIL',fs[f],repr(e),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resource-location-source-intake
+          path: recovered/
+          retention-days: 90
