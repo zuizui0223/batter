@@ -1,0 +1,44 @@
+name: Weighted functional substitution sensitivity
+on:
+  push:
+    branches: [analysis/vertical-functional-substitution-20261211]
+    paths: ['.github/workflows/vertical-substitution-sensitivity.yml']
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve and verify exact source blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import urllib.request, os, json, base64, hashlib, pathlib
+          for name,sha in [('traits.json','e197a2f2ab3b8705f45d8fbbde07ec3e63b3515f'),('field.csv','e5a8e8e7ca22604c4d9805e2ab46a0655d397d3d')]:
+              req=urllib.request.Request('https://api.github.com/repos/zuizui0223/batter/git/blobs/'+sha,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              d=json.load(urllib.request.urlopen(req,timeout=30))
+              b=base64.b64decode(d['content'])
+              assert d['sha']==sha and hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==sha
+              pathlib.Path(name).write_bytes(b)
+              print('verified',name,sha,len(b))
+          PY
+      - name: Execute fixed sensitivity arms
+        run: |
+          node prospective/vertical_functional_substitution/weighted_sensitivity.cjs traits.json field.csv > result.json
+          python - <<'PY'
+          import json
+          r=json.load(open('result.json'))
+          print('AUDIT',json.dumps(r['audit']))
+          keys=['rows','forestPairs','forests','mean','obs','ref','tv','wins','deleteRange']
+          for a in r['arms']:
+              s={t:{m:{h:{k:x[k] for k in keys} for h,x in z.items()} for m,z in v.items()} for t,v in a['stats'].items()}
+              print('ARM_JSON',json.dumps({'name':a['name'],'scope':a['scope'],'rows':a['rows'],'forests':a['forests'],'forestPairs':a['forestPairs'],'stats':s},separators=(',',':')))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weighted-substitution-sensitivity
+          path: result.json
+          retention-days: 90
