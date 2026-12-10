@@ -1,0 +1,88 @@
+name: Recorded weight allocation decomposition
+on:
+  push:
+    branches: [analysis/vertical-weight-allocation-decomposition-20261211]
+    paths: ['.github/workflows/vertical-weight-allocation-decomposition.yml']
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact source blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import urllib.request, os, json, base64, hashlib, pathlib
+          for name,sha in [('traits.json','e197a2f2ab3b8705f45d8fbbde07ec3e63b3515f'),('field.csv','e5a8e8e7ca22604c4d9805e2ab46a0655d397d3d')]:
+              req=urllib.request.Request('https://api.github.com/repos/zuizui0223/batter/git/blobs/'+sha,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              d=json.load(urllib.request.urlopen(req,timeout=30))
+              b=base64.b64decode(d['content'])
+              assert d['sha']==sha and hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==sha
+              pathlib.Path(name).write_bytes(b)
+              print('verified',name,sha,len(b))
+          PY
+      - name: Execute crossed distributions and shared null
+        run: |
+          node prospective/vertical_weight_allocation_decomposition/run.cjs traits.json field.csv > result.json
+          python - <<'PY'
+          import json,math
+          r=json.load(open('result.json'))
+          old=json.load(open('prospective/vertical_functional_substitution/RESULT.json'))
+          sens=json.load(open('prospective/vertical_functional_substitution/WEIGHTED_SENSITIVITY.json'))
+          prior={a['name']:a for a in old['arms'] if a['scope']=='different' and a['name']=='countWeighted'}
+          prior.update({a['name']:a for a in sens['arms'] if a['scope']=='different'})
+          ledger={a['id']:a for a in json.load(open('prospective/vertical_functional_substitution/TRANSPORT_LEDGER.json'))}
+          n=0;err=0.
+          def ck(x,y):
+              global n,err
+              if x is None and y is None:return
+              assert x is not None and y is not None,(x,y)
+              d=abs(x-y); assert d<1e-8,(x,y,d)
+              n+=1;err=max(err,d)
+          for a in r['ledger']:
+              if 'stop' in a or a['id'] not in ledger:continue
+              b=ledger[a['id']]
+              for h in ['U','L']:
+                  x,y=a['layers'][h],b['layers'][h]
+                  for i in range(len(a['sp'])):
+                      ck(x['p']['AA'][i],y['pa'][i]);ck(x['p']['BB'][i],y['pb'][i])
+                  ck(x['TV']['d'],y['tv'])
+                  for m in ['D','A','J']:
+                      ck(x['observed'][m]['d']/x['TV']['d'],y['observed'][m])
+                      for t in ['all','genus']:
+                          ck(x['nulls'][t][m]['mean']['d']/x['TV']['d'],y['nulls'][t][m]['mean'])
+          for a in r['arms']:
+              if a['scope']!='different':continue
+              o=prior['countWeighted' if a['name']=='primary' else 'weighted_'+a['name']]
+              for t in ['all','genus']:
+                  for m in ['D','A','J']:
+                      for h in ['U','L','both']:
+                          x=a['stats'][t][m][h];y=o['stats'][t][m][h]
+                          for k in ['rows','forestPairs','forests']:ck(x[k],y[k])
+                          for k,v in [('total','mean'),('obs','obs'),('ref','ref'),('tv','tv')]:ck(x['means'][k],y[v])
+          print('PRIOR_REPLAY',json.dumps({'checks':n,'max_error':err}))
+          print('AUDIT_JSON',json.dumps({'solver':r['audit'],'decomposition':r['extra']}))
+          # compact, exact per-layer decomposition for the independent aggregation replay
+          for a in r['ledger']:
+              if 'stop' in a:continue
+              for h in ['U','L']:
+                  v=a['layers'][h]
+                  o={}
+                  for t in ['all','genus']:
+                      o[t]={m:{'attribution':v['nulls'][t][m]['attribution'],'path':v['nulls'][t][m]['path'],'informative':v['nulls'][t][m]['informative'],'mean':v['nulls'][t][m]['mean'],'observed':v['observed'][m]} for m in ['D','A','J']}
+                  print('PAIR_JSON',json.dumps({'id':a['id'],'a':a['forestA'],'b':a['forestB'],'h':h,'n':len(a['sp']),'TV':v['TV'],'metrics':o},separators=(',',':')))
+          for a in r['arms']:
+              s={}
+              for t in ['all','genus']:
+                  s[t]={m:{h:{k:v[k] for k in ['rows','forestPairs','forests','means','wins','deleteRanges']} for h,v in z.items()} for m,z in a['stats'][t].items()}
+              print('ARM_JSON',json.dumps({'name':a['name'],'scope':a['scope'],'ids':a['ids'],'stats':s},separators=(',',':')))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weight-allocation-decomposition
+          path: result.json
+          retention-days: 90
