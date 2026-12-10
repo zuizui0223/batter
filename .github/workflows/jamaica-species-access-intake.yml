@@ -1,0 +1,74 @@
+name: Comparative bat habitat source intake
+on:
+  push:
+    branches: [analysis/species-access-comparison-20261210]
+    paths: ['.github/workflows/jamaica-species-access-intake.yml']
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          python - <<'PY'
+          import requests, json, pathlib, hashlib, zipfile, io
+          from urllib.parse import quote
+          import xml.etree.ElementTree as ET
+          root=pathlib.Path('recovered');root.mkdir(exist_ok=True)
+          base='https://datadryad.org'
+          def get(url,limit=10000000):
+              with requests.get(url,timeout=30,stream=True) as r:
+                  r.raise_for_status()
+                  b=bytearray()
+                  for c in r.iter_content(65536):
+                      b.extend(c)
+                      if len(b)>limit:raise ValueError('size gate')
+                  return bytes(b)
+          def resolve(u):return base+u if u.startswith('/') else u
+          d=json.loads(get(base+'/api/v2/datasets/'+quote('doi:10.5061/dryad.gm354',safe='')))
+          v=resolve(d['_links']['stash:version']['href'])
+          print('METADATA',json.dumps({'version':v,'title':d.get('title'),'license':d.get('license')}))
+          fs=json.loads(get(v+'/files?per_page=100'))
+          items=fs['_embedded']['stash:files']
+          print('FILE_LIST',json.dumps([{'path':x.get('path'),'size':x.get('size'),'links':x.get('_links')} for x in items]))
+          for x in items:
+              name=x['path'];n=pathlib.Path(name).name
+              if not (n.lower().endswith('.xlsx') or 'read me' in n.lower()):continue
+              assert x.get('size',0)<1000000
+              b=get(resolve(x['_links']['stash:download']['href']))
+              (root/n).write_bytes(b)
+              print('FILE',n,len(b),hashlib.sha256(b).hexdigest())
+              if n.endswith('.xlsx'):
+                  with zipfile.ZipFile(io.BytesIO(b)) as z:
+                      assert z.testzip() is None
+                      ns={'m':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+                      relns={'r':'http://schemas.openxmlformats.org/package/2006/relationships'}
+                      ss=[]
+                      if 'xl/sharedStrings.xml' in z.namelist():
+                          ss=[''.join(t.text or '' for t in v.findall('.//m:t',ns)) for v in ET.fromstring(z.read('xl/sharedStrings.xml')).findall('m:si',ns)]
+                      wb=ET.fromstring(z.read('xl/workbook.xml'))
+                      rel={r.attrib['Id']:r.attrib['Target'] for r in ET.fromstring(z.read('xl/_rels/workbook.xml.rels'))}
+                      for sheet in wb.findall('m:sheets/m:sheet',ns):
+                          rid=sheet.attrib['{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id'];path=rel[rid]
+                          path=path.lstrip('/') if path.startswith('/') else 'xl/'+path
+                          rows=ET.fromstring(z.read(path)).findall('.//m:sheetData/m:row',ns)
+                          # Only first populated header row and column patterns; avoid joined score inspection.
+                          heads=[]
+                          for row in rows[:3]:
+                              a=[]
+                              for c in row.findall('m:c',ns):
+                                  t=c.attrib.get('t');u=c.find('m:v',ns)
+                                  if t=='s' and u is not None:a.append([c.attrib['r'],ss[int(u.text)]])
+                                  elif t=='inlineStr':a.append([c.attrib['r'],''.join(t.text or '' for t in c.findall('.//m:t',ns))])
+                                  elif u is not None:a.append([c.attrib['r'],'<numeric>'])
+                              heads.append(a)
+                          print('SHEET',json.dumps({'file':n,'sheet':sheet.attrib['name'],'rows':len(rows),'header_samples':heads},ensure_ascii=False))
+              else:
+                  print('README',b.decode('utf-8',errors='replace')[:3000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jamaica-small-source
+          path: recovered/
+          retention-days: 90
