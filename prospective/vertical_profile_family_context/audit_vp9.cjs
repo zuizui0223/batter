@@ -1,0 +1,30 @@
+// node audit_vp9.cjs VP9_INPUT.json VP9_RESULT.json
+function audit(input,r){
+ const sum=a=>a.reduce((s,v)=>s+v,0),mean=a=>sum(a)/a.length,dot=(a,b)=>sum(a.map((x,i)=>x*b[i])),cent=a=>a.map(x=>x-mean(a)),sg=x=>Math.abs(x)<1e-10?0:Math.sign(x);let checks=0,max=0,fitCount=0;
+ const ok=(x,m)=>{checks++;if(!x)throw Error(m)},near=(a,b,m)=>{let e=Math.abs(a-b);max=Math.max(max,e);ok(Number.isFinite(e)&&e<=1e-8,m+" "+e)},group=(a,k)=>Object.values(Object.groupBy(a,k));
+ const chol=(A,b)=>{let n=b.length,L=Array.from({length:n},()=>Array(n).fill(0));for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let v=A[i][j];for(let k=0;k<j;k++)v-=L[i][k]*L[j][k];L[i][j]=i===j?Math.sqrt(v):v/L[j][j]}let z=[];for(let i=0;i<n;i++)z[i]=(b[i]-dot(L[i].slice(0,i),z.slice(0,i)))/L[i][i];let q=Array(n).fill(0);for(let i=n-1;i>=0;i--){let v=z[i];for(let j=i+1;j<n;j++)v-=L[j][i]*q[j];q[i]=v/L[i][i]}return q};
+ let mast=input.roemer.filter(x=>x.family==="Vespertilionidae"&&x.p!==null),T=new Map(input.roemer.filter(x=>x.family==="Vespertilionidae").map(x=>[x.species,x]));
+ for(let i=0;i<9;i++)near(sum(input.table.map(x=>i<6?x.periods[i]:x.overall[i-6])),r.census.actualMargins[i],"table total");
+ for(let a of r.arms){let h=a.setting.h??.5,clip=a.setting.clip??.005,cut=a.setting.cut??10;for(let [name,rows] of Object.entries(a.panels)){
+   let expected=[];
+   if(name==="Austria"){for(let x of input.table){if(!x.single||!T.has(x.species)||x.overall[2]<cut||x.overall[2]<5)continue;let lo=sum([x.periods[0],x.periods[2],x.periods[4]]),up=sum([x.periods[1],x.periods[3],x.periods[5]]);if(lo!==x.overall[0]||up!==x.overall[1]||lo+up!==x.overall[2])continue;expected.push([x.species,lo,up,1,1])}}
+   else if(name.startsWith("Germany")){for(let x of input.E){let sp=input.alias[x.species]?.accepted??x.species;if(!x.spaced||!T.has(sp)||sum(x.counts)<cut||x.counts[0]+x.counts[4]<5)continue;let u=x.counts[name==="Germany_above"?4:3],l=x.counts[0];if(l+u>=5)expected.push([sp,l,u,1,1])}}
+   else {let j=name==="Belarus_gap"?1:0;for(let x of input.Belarus){let c=x.counts[j],e=x.effort[j];if(T.has(x.species)&&sum(c)>=cut&&c[0]+c[2]>=5&&e[0]>0&&e[2]>0)expected.push([x.species,c[0],c[2],e[0],e[2]])}}
+   near(expected.length,rows.length,"roster size");ok(new Set(rows.map(x=>x.species)).size===rows.length,"unique roster");
+   for(let [sp,l,u,eL,eU] of expected){let x=rows.find(z=>z.species===sp);ok(!!x,"roster");near(x.l,l,"l");near(x.u,u,"u");near(x.eL,eL,"effort L");near(x.eU,eU,"effort U");near(x.y,Math.log((u+h)*eL/((l+h)*eU)),"y");for(let k of ["mass","ARI","PF"])near(x[k],T.get(sp)[k],"trait")}
+   let d=a.descriptions[name],p=a.forecast[name],raw=[];
+   for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){let x=rows[i],y=rows[j],s=[...new Set([x.genus,y.genus])].sort(),tr=mast.filter(z=>!s.includes(z.genus));raw.push({x,y,d:x.y-y.y,tr,support:tr.length>=6&&new Set(tr.map(z=>z.genus)).size>=4})}
+   near(raw.length,d.pairs,"pairs");near(raw.filter(x=>x.support).length,p.supported,"supported");near(p.coverage,raw.length?raw.filter(x=>x.support).length/raw.length:0,"coverage");
+   for(let k of ["mass","ARI","PF"]){let q=raw.map(x=>[sg((x.x[k]-x.y[k])*(k==="PF"?-1:1)),sg(x.d),x.d]).filter(x=>x[0]),c=q.filter(x=>x[0]===x[1]).length,w=q.filter(x=>x[0]===-x[1]).length,t=q.length-c-w;near(c,d.traits[k].c,"concordance correct");near(w,d.traits[k].w,"wrong");near(t,d.traits[k].t,"tie");let b=q.filter(x=>Math.abs(x[2])>2*Math.log(2)+1e-10);near(b.filter(x=>x[0]===x[1]).length,d.traits[k].K2.correct,"K2 correct");near(b.filter(x=>x[0]===-x[1]).length,d.traits[k].K2.wrong,"K2 wrong")}
+   if(p.status!=="EXECUTED"){ok(rows.length<4||p.genera<3||p.supported<6||p.coverage<.6,"gate");continue}
+   for(let [key,v] of Object.entries(p.fitCache)){let tr=mast.filter(x=>!key.split("|").includes(x.genus));ok(tr.length===v.training.length&&tr.every(x=>v.training.includes(x.species)),"genus exclusion");for(let f of Object.values(v.fits)){let X=f.keys.map(k=>tr.map(x=>Math.log(x[k]))),mu=X.map(mean),sd=X.map(x=>Math.sqrt(mean(cent(x).map(v=>v*v)))),Z=X.map((x,j)=>cent(x).map(v=>v/sd[j])),y=tr.map(x=>Math.log(Math.max(clip,Math.min(1-clip,x.p))/(1-Math.max(clip,Math.min(1-clip,x.p))))),yc=cent(y),A=Z.map((x,i)=>Z.map((z,j)=>dot(x,z)/tr.length+(i===j?.1:0))),b=Z.map(x=>dot(x,yc)/tr.length),beta=chol(A,b);near(f.beta[0],mean(y),"intercept");for(let i=0;i<beta.length;i++){near(beta[i],f.beta[i+1],"coef");near(mu[i],f.mu[i],"mean");near(sd[i],f.sd[i],"sd")}fitCount++}}
+   const good=p.ledger.filter(x=>x.status==="EXECUTED");
+   for(let x of good){let rr=raw.find(z=>z.x.species===x.a&&z.y.species===x.b);ok(rr?.support,"pair admitted");near(rr.d,x.delta,"delta");for(let [k,f] of Object.entries(p.fitCache[x.fitKey].fits)){let xx=f.keys.map((k,i)=>(Math.log(rr.x[k])-Math.log(rr.y[k]))/f.sd[i]);near(dot(xx,f.beta.slice(1)),x.preds[k],"prediction")}}
+   function score(rows,s,equal=false){if(!rows.length){ok(s===null,"empty score");return}let gs=equal?group(rows,x=>[x.ga,x.gb].sort().join("|")):[rows];let mse={};for(let k of ["zero","M","MA","MP","MAP"]){mse[k]=mean(gs.map(z=>mean(z.map(x=>(x.delta-(k==="zero"?0:x.preds[k]))**2))));near(mse[k],s.mse[k],"MSE")};near(mse.M-mse.MP,s.gain_M,"gain M");near(mse.MA-mse.MAP,s.gain_MA,"gain MA")}
+   score(good,p.scores);score(good,p.genusPair,true);for(let l of p.loo)score(good.filter(x=>x.ga!==l.genus&&x.gb!==l.genus),l.score);
+ }
+ for(let s of a.season)for(let x of s.rows){let r=input.table.find(t=>t.species===x.species);near(x.l,r.periods[(s.period-1)*2],"season lower");near(x.u,r.periods[(s.period-1)*2+1],"season upper");near(x.y,Math.log((x.u+h)/(x.l+h)),"season log")}
+ }
+ return {checks,maxAbsError:max,independentFitsReplayed:fitCount,scope:"Independent saved-data roster and aggregate count check, centered covariance/Cholesky ridge replay, paired-genus exclusion and predictions/scores; not independent transcription, field replication or calibrated detection."}
+}
+if(require.main===module){let fs=require('node:fs');console.log(JSON.stringify(audit(...process.argv.slice(2,4).map(f=>JSON.parse(fs.readFileSync(f,'utf8')))),null,2))}module.exports=audit;
