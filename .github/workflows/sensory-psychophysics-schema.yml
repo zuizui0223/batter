@@ -1,0 +1,49 @@
+name: Psychophysics data schema
+on:
+  push:
+    branches: [analysis/sensory-access-window-20261210]
+    paths: ['.github/workflows/sensory-psychophysics-schema.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sensory-access-source
+          path: recovered
+          github-token: ${{ github.token }}
+          run-id: 48467923184
+      - run: python -m pip install --quiet numpy scipy pypdf
+      - run: |
+          python - <<'PY'
+          import hashlib, zipfile, io, numpy as np, scipy.io, json
+          from pypdf import PdfReader
+          H=lambda x:hashlib.sha256(x).hexdigest()
+          with zipfile.ZipFile('recovered/baier.zip') as z:
+              b=z.read('DataS1.zip')
+              assert H(b)=='c0c99bdd293716be866a24f954535df5109389cfc5aca464d9c8706bf7f3ce18'
+              with zipfile.ZipFile(io.BytesIO(b)) as q:
+                  read=q.read('data_deposit/README_for_DataS1.pdf')
+                  t='\n'.join(x.extract_text() or '' for x in PdfReader(io.BytesIO(read)).pages)
+                  print('README_START');print(t[:26000]);print('README_END')
+                  def shape(x,depth=0):
+                      if depth>4: return 'depth limit'
+                      if isinstance(x,np.ndarray):
+                          d={'shape':x.shape,'dtype':str(x.dtype)}
+                          if x.dtype.names:
+                              d['fields']={k:shape(x[k].flat[0],depth+1) for k in x.dtype.names}
+                          elif x.dtype.kind=='O' and x.size:
+                              d['first_structure']=shape(x.flat[0],depth+1)
+                          return d
+                      if hasattr(x,'_fieldnames'):
+                          return {k:shape(getattr(x,k),depth+1) for k in x._fieldnames}
+                      return {'type':type(x).__name__}
+                  for i in q.infolist():
+                      if not i.filename.startswith('data_deposit/psychophysical_data/') or not i.filename.endswith('.mat'):continue
+                      d=q.read(i);v=scipy.io.loadmat(io.BytesIO(d),struct_as_record=False,squeeze_me=False)
+                      print('MAT_SCHEMA',i.filename,H(d),json.dumps({k:shape(x) for k,x in v.items() if not k.startswith('__')},default=str))
+          PY
