@@ -1,0 +1,61 @@
+name: Comparative head beam archive audit
+on:
+  push:
+    branches: [analysis/sensorimotor-turn-transfer-20261210]
+    paths: ['.github/workflows/sensorimotor-aoki-intake.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sensorimotor-source
+          path: prior
+          github-token: ${{ github.token }}
+          run-id: 48483145076
+      - run: python -m pip install --quiet scipy numpy h5py requests
+      - run: |
+          python - <<'PY'
+          import requests,pathlib,zipfile,io,hashlib,json,re,html,csv
+          import scipy.io,h5py,numpy as np
+          src=pathlib.Path('prior/aoki_landing.html').read_text()
+          url='https://figshare.com/ndownloader/files/62459248?private_link=243c0fb5199f93aabccc'
+          assert url in html.unescape(src)
+          root=pathlib.Path('source');root.mkdir(exist_ok=True)
+          r=requests.get(url,timeout=40);r.raise_for_status();b=r.content
+          assert len(b)<20000000 and zipfile.is_zipfile(io.BytesIO(b))
+          (root/'aoki.zip').write_bytes(b);print('ZIP',len(b),hashlib.sha256(b).hexdigest())
+          def shape(x,d=0):
+              if d>3:return 'depth'
+              if hasattr(x,'_fieldnames'):return {k:shape(getattr(x,k),d+1) for k in x._fieldnames}
+              if isinstance(x,np.ndarray):return {'shape':x.shape,'dtype':str(x.dtype),'first':shape(x.flat[0],d+1) if x.dtype.kind=='O' and x.size else None}
+              return {'type':type(x).__name__}
+          with zipfile.ZipFile(io.BytesIO(b)) as z:
+              assert z.testzip() is None
+              for i in z.infolist():
+                  if i.is_dir():continue
+                  a=z.read(i);p=i.filename;print('MEMBER',p,len(a),hashlib.sha256(a).hexdigest())
+                  if p.startswith('__MACOSX/'):continue
+                  if p.lower().endswith(('.txt','.md','.r','.py','.m')):
+                      s=a.decode('utf-8-sig',errors='replace')
+                      print('SOURCE_CODE',p,len(s),s[:16000])
+                  elif p.lower().endswith('.csv'):
+                      s=a.decode('utf-8-sig',errors='replace');rows=list(csv.reader(io.StringIO(s)))
+                      print('CSV_SCHEMA',p,len(rows),json.dumps(rows[:2]))
+                  elif p.lower().endswith('.mat'):
+                      try:
+                          d=scipy.io.loadmat(io.BytesIO(a),squeeze_me=True,struct_as_record=False)
+                          print('MAT_SCHEMA',p,json.dumps({k:shape(v) for k,v in d.items() if not k.startswith('__')}))
+                      except NotImplementedError:
+                          with h5py.File(io.BytesIO(a)) as f:
+                              print('H5_TOP',p,list(f.keys()))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aoki-comparative-source
+          path: source/
+          retention-days: 90
