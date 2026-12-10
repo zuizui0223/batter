@@ -1,0 +1,26 @@
+name: Head beam figure reconciliation
+on:
+  push:
+    branches: [analysis/sensorimotor-turn-transfer-20261210]
+    paths: ['.github/workflows/sensorimotor-aoki-reconcile.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: aoki-comparative-source
+          path: source
+          github-token: ${{ github.token }}
+          run-id: 48483239900
+      - run: python prospective/sensorimotor_turn_transfer/aoki_reconcile.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aoki-reconciliation-result
+          path: AOKI_RESULT.json
+          retention-days: 90
