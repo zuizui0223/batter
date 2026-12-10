@@ -1,0 +1,28 @@
+name: Sensory geometry independent readback
+on:
+  push:
+    branches: [analysis/sensory-access-window-20261210]
+    paths: ['.github/workflows/sensory-psychophysics-verify.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: sensory-access-source
+          path: source
+          github-token: ${{ github.token }}
+          run-id: 48467923184
+      - uses: actions/download-artifact@v4
+        with:
+          name: sensory-psychophysics-results
+          path: scores
+          github-token: ${{ github.token }}
+          run-id: 48468453530
+      - run: python -m pip install --quiet numpy scipy
+      - run: python prospective/sensory_access_window/verify_psychophysics.py
