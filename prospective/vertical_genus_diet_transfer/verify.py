@@ -29,7 +29,7 @@ for arm,(n,ns,v,complete) in specs.items():
     d=collections.defaultdict(dict)
     for x in raw:
         s=x["species"]
-        if x["method"]!="capture" or x["forest"]=="PedrasGrandes" or s not in T or int(x["records"])<n or T[s]["vouchers"]<v or (complete and s not in diet):continue
+        if x["method"]!="capture" or x["forest"]=="PedrasGrandes" or s not in T or not x["records"].strip() or int(x["records"])<n or T[s]["vouchers"]<v or (complete and s not in diet):continue
         k=x["forest"]+"|"+x["condition"]
         assert s not in d[k]
         d[k][s]=(int(x["low"]),int(x["high"])/float(x["effort_ratio"]))
