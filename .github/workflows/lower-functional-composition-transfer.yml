@@ -1,0 +1,58 @@
+name: Held forest genus diet functional transfer
+on:
+  push:
+    branches: [analysis/lower-functional-composition-transfer-20261211]
+    paths: ['.github/workflows/lower-functional-composition-transfer.yml']
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact archived source bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import urllib.request,os,json,base64,hashlib,pathlib
+          for name,sha in [('traits.json','e197a2f2ab3b8705f45d8fbbde07ec3e63b3515f'),('field.csv','e5a8e8e7ca22604c4d9805e2ab46a0655d397d3d'),('diet.csv','4918c802c8eced5472e6e6bf791ee597abd6973f')]:
+              req=urllib.request.Request('https://api.github.com/repos/zuizui0223/batter/git/blobs/'+sha,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              d=json.load(urllib.request.urlopen(req,timeout=30))
+              b=base64.b64decode(d['content'])
+              assert d['sha']==sha and hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==sha
+              pathlib.Path(name).write_bytes(b)
+              print('VERIFIED',name,sha,len(b))
+          PY
+      - name: Execute all frozen folds and permutation references
+        run: |
+          node prospective/lower_functional_composition_transfer/run.cjs traits.json field.csv diet.csv prospective/vertical_functional_substitution/TRANSPORT_LEDGER.json > result.json
+          python - <<'PY'
+          import json,hashlib
+          b=open('result.json','rb').read()
+          r=json.loads(b)
+          print('RESULT_HASH',hashlib.sha256(b).hexdigest(),len(b))
+          print('AUDIT_JSON',json.dumps({'solver':r['audit'],'models':r['modelAudit'],'dietRoster':r['dietRoster'],'nFolds':len(r['fitLedger']),'nTargets':len(r['targetLedger']),'nPairs':len(r['pairLedger'])},separators=(',',':')))
+          for a in r['arms']:
+              out={k:a[k] for k in ['name','useDiet','lambda','models','taxa','targets','stops','pairStops']}
+              out['stats']={}
+              for h,v in a['stats'].items():
+                  z={k:v[k] for k in ['observedPairs','eligibleOrdered','commonBufferRows','bufferMissing','missingByModel','targetNovelty']}
+                  for key in ['composition','pairComposition','buffer']:
+                      s=v[key]['scores']
+                      z[key]={'rows':s['rows'],'forests':s['forests'],'means':s['means'],'contrasts':v[key]['contrasts']}
+                  out['stats'][h]=z
+              print('ARM_JSON',json.dumps(out,separators=(',',':')))
+          for row in r['targetLedger']:
+              if row['arm'] in ('primary','full36'):print('TARGET_JSON',json.dumps(row,separators=(',',':')))
+          for row in r['pairLedger']:
+              if row['arm'] in ('primary','full36'):print('PAIR_JSON',json.dumps(row,separators=(',',':')))
+          for row in r['fitLedger']:
+              if row['arm'] in ('primary','full36'):print('FIT_JSON',json.dumps(row,separators=(',',':')))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lower-functional-composition-transfer
+          path: result.json
+          retention-days: 90
