@@ -1,0 +1,14 @@
+name: Cistrone result readback 20261211
+on:
+  push:
+    branches: [analysis/vertical-prey-source-recovery-20261211]
+    paths: ['.github/workflows/cistrone-readback-20261211.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 prospective/vertical_prey_source_recovery/readback.py
