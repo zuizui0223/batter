@@ -1,0 +1,809 @@
+{
+  "input": {
+    "rainho": {
+      "doi": "10.1111/j.1365-2664.2010.01820.x",
+      "male_bats": 8,
+      "cutoff": 30,
+      "target_3h": 12,
+      "minutes": 180,
+      "sparse": {
+        "cover": [
+          14,
+          22
+        ],
+        "p": 1,
+        "t": 3
+      },
+      "medium": {
+        "cover": [
+          55,
+          64
+        ],
+        "p": 1,
+        "t": 8
+      },
+      "dense": {
+        "cover": [
+          93,
+          100
+        ],
+        "p": 0.4,
+        "t": 24
+      },
+      "note": "p=1 is explicit optimistic reference to qualitative close-to-100%; dense p and successful times approximate printed summaries, not original trials",
+      "sensitivity": {
+        "p_s": [
+          0.9,
+          0.95,
+          1
+        ],
+        "p_m": [
+          0.9,
+          0.95,
+          1
+        ],
+        "p_d": [
+          0.35,
+          0.4,
+          0.45
+        ],
+        "t_s": [
+          2,
+          3,
+          4
+        ],
+        "t_m": [
+          7,
+          8,
+          9
+        ],
+        "t_d": [
+          23,
+          24,
+          25
+        ]
+      },
+      "S": [
+        0,
+        5,
+        15,
+        30,
+        60,
+        66,
+        90,
+        120
+      ],
+      "R": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        null
+      ]
+    },
+    "frick": {
+      "doi": "10.1002/2688-8319.12217",
+      "data_doi": "10.7291/D1HM40",
+      "fall": {
+        "buzz": [
+          3,
+          1.5,
+          5.8
+        ],
+        "prey": [
+          16.7,
+          6.4,
+          43.2
+        ],
+        "echo": null
+      },
+      "spring": {
+        "buzz": [
+          8.5,
+          4.5,
+          16
+        ],
+        "prey": [
+          26.1,
+          9.2,
+          72.9
+        ],
+        "echo": [
+          4.4,
+          3,
+          6.5
+        ]
+      },
+      "note": "Separate published model ratios; marginal interval rectangle not joint CI. No raw data."
+    }
+  },
+  "checks": {
+    "n": 6703,
+    "max_scaled": 1.6003214769371628e-16
+  },
+  "primary": {
+    "conditions": {
+      "sparse": {
+        "p": 1,
+        "t": 3,
+        "d": 3,
+        "v": 0.3333333333333333,
+        "three_hour_equivalent": 60,
+        "minimum_cycle_minutes": 3
+      },
+      "medium": {
+        "p": 1,
+        "t": 8,
+        "d": 8,
+        "v": 0.125,
+        "three_hour_equivalent": 22.5,
+        "minimum_cycle_minutes": 8
+      },
+      "dense": {
+        "p": 0.4,
+        "t": 24,
+        "d": 27.6,
+        "v": 0.014492753623188406,
+        "three_hour_equivalent": 2.608695652173913,
+        "minimum_cycle_minutes": 69
+      }
+    },
+    "comparison": {
+      "success_only_sparse_dense": 2.5,
+      "successful_trial_time_dense_sparse": 8,
+      "throughput_sparse_dense": 23,
+      "throughput_medium_dense": 8.625,
+      "dense_fraction_of_12": 0.21739130434782608,
+      "dense_minutes_per_12_at_ceiling": 828
+    },
+    "critical_search_sparse": 66,
+    "critical_search_medium": 61,
+    "scenarios": [
+      {
+        "S": 0,
+        "R_min_dense_vs_sparse": null,
+        "R_min_dense_vs_medium": null,
+        "rates": [
+          {
+            "R": 1,
+            "sparse": 0.3333333333333333,
+            "dense": 0.014492753623188406,
+            "ratio_dense_enriched_to_sparse_base": 0.04347826086956522,
+            "q_dense_same_enrichment": 0.04166666666666667
+          },
+          {
+            "R": 2,
+            "sparse": 0.3333333333333333,
+            "dense": 0.014492753623188406,
+            "ratio_dense_enriched_to_sparse_base": 0.04347826086956522,
+            "q_dense_same_enrichment": 0.04166666666666667
+          },
+          {
+            "R": 4,
+            "sparse": 0.3333333333333333,
+            "dense": 0.014492753623188406,
+            "ratio_dense_enriched_to_sparse_base": 0.04347826086956522,
+            "q_dense_same_enrichment": 0.04166666666666667
+          },
+          {
+            "R": 8,
+            "sparse": 0.3333333333333333,
+            "dense": 0.014492753623188406,
+            "ratio_dense_enriched_to_sparse_base": 0.04347826086956522,
+            "q_dense_same_enrichment": 0.04166666666666667
+          },
+          {
+            "R": 16,
+            "sparse": 0.3333333333333333,
+            "dense": 0.014492753623188406,
+            "ratio_dense_enriched_to_sparse_base": 0.04347826086956522,
+            "q_dense_same_enrichment": 0.04166666666666667
+          },
+          {
+            "R": 32,
+            "sparse": 0.3333333333333333,
+            "dense": 0.014492753623188406,
+            "ratio_dense_enriched_to_sparse_base": 0.04347826086956522,
+            "q_dense_same_enrichment": 0.04166666666666667
+          },
+          {
+            "R": 64,
+            "sparse": 0.3333333333333333,
+            "dense": 0.014492753623188406,
+            "ratio_dense_enriched_to_sparse_base": 0.04347826086956522,
+            "q_dense_same_enrichment": 0.04166666666666667
+          },
+          {
+            "R": null,
+            "sparse": 0.3333333333333333,
+            "dense": 0.014492753623188406,
+            "ratio_dense_enriched_to_sparse_base": 0.04347826086956522,
+            "q_dense_same_enrichment": 0.04166666666666667
+          }
+        ]
+      },
+      {
+        "S": 5,
+        "R_min_dense_vs_sparse": null,
+        "R_min_dense_vs_medium": null,
+        "rates": [
+          {
+            "R": 1,
+            "sparse": 0.125,
+            "dense": 0.012269938650306749,
+            "ratio_dense_enriched_to_sparse_base": 0.09815950920245399,
+            "q_dense_same_enrichment": 0.08938547486033518
+          },
+          {
+            "R": 2,
+            "sparse": 0.18181818181818182,
+            "dense": 0.013289036544850499,
+            "ratio_dense_enriched_to_sparse_base": 0.10631229235880399,
+            "q_dense_same_enrichment": 0.06811145510835913
+          },
+          {
+            "R": 4,
+            "sparse": 0.23529411764705882,
+            "dense": 0.01386481802426343,
+            "ratio_dense_enriched_to_sparse_base": 0.11091854419410745,
+            "q_dense_same_enrichment": 0.05564648117839607
+          },
+          {
+            "R": 8,
+            "sparse": 0.27586206896551724,
+            "dense": 0.0141718334809566,
+            "ratio_dense_enriched_to_sparse_base": 0.1133746678476528,
+            "q_dense_same_enrichment": 0.04886267902274643
+          },
+          {
+            "R": 16,
+            "sparse": 0.3018867924528302,
+            "dense": 0.014330497089117778,
+            "ratio_dense_enriched_to_sparse_base": 0.11464397671294223,
+            "q_dense_same_enrichment": 0.045318512184694314
+          },
+          {
+            "R": 32,
+            "sparse": 0.31683168316831684,
+            "dense": 0.014411168655708174,
+            "ratio_dense_enriched_to_sparse_base": 0.11528934924566539,
+            "q_dense_same_enrichment": 0.0435063536506569
+          },
+          {
+            "R": 64,
+            "sparse": 0.3248730964467005,
+            "dense": 0.014451845997516088,
+            "ratio_dense_enriched_to_sparse_base": 0.11561476798012871,
+            "q_dense_same_enrichment": 0.04258999027132202
+          },
+          {
+            "R": null,
+            "sparse": 0.3333333333333333,
+            "dense": 0.014492753623188406,
+            "ratio_dense_enriched_to_sparse_base": 0.11594202898550725,
+            "q_dense_same_enrichment": 0.04166666666666667
+          }
+        ]
+      },
+      {
+        "S": 15,
+        "R_min_dense_vs_sparse": null,
+        "R_min_dense_vs_medium": null,
+        "rates": [
+          {
+            "R": 1,
+            "sparse": 0.05555555555555555,
+            "dense": 0.009389671361502348,
+            "ratio_dense_enriched_to_sparse_base": 0.16901408450704228,
+            "q_dense_same_enrichment": 0.14457831325301207
+          },
+          {
+            "R": 2,
+            "sparse": 0.09523809523809523,
+            "dense": 0.011396011396011397,
+            "ratio_dense_enriched_to_sparse_base": 0.20512820512820515,
+            "q_dense_same_enrichment": 0.1068702290076336
+          },
+          {
+            "R": 4,
+            "sparse": 0.14814814814814814,
+            "dense": 0.012759170653907496,
+            "ratio_dense_enriched_to_sparse_base": 0.22966507177033493,
+            "q_dense_same_enrichment": 0.07929515418502203
+          },
+          {
+            "R": 8,
+            "sparse": 0.20512820512820512,
+            "dense": 0.013570822731128074,
+            "ratio_dense_enriched_to_sparse_base": 0.24427480916030536,
+            "q_dense_same_enrichment": 0.06205250596658711
+          },
+          {
+            "R": 16,
+            "sparse": 0.25396825396825395,
+            "dense": 0.01401664476565922,
+            "ratio_dense_enriched_to_sparse_base": 0.252299605781866,
+            "q_dense_same_enrichment": 0.052303860523038606
+          },
+          {
+            "R": 32,
+            "sparse": 0.2882882882882883,
+            "dense": 0.014250723669561345,
+            "ratio_dense_enriched_to_sparse_base": 0.25651302605210424,
+            "q_dense_same_enrichment": 0.047103755569700825
+          },
+          {
+            "R": 64,
+            "sparse": 0.30917874396135264,
+            "dense": 0.014370719658695408,
+            "ratio_dense_enriched_to_sparse_base": 0.25867295385651734,
+            "q_dense_same_enrichment": 0.04441583521081429
+          },
+          {
+            "R": null,
+            "sparse": 0.3333333333333333,
+            "dense": 0.014492753623188406,
+            "ratio_dense_enriched_to_sparse_base": 0.2608695652173913,
+            "q_dense_same_enrichment": 0.04166666666666667
+          }
+        ]
+      },
+      {
+        "S": 30,
+        "R_min_dense_vs_sparse": null,
+        "R_min_dense_vs_medium": null,
+        "rates": [
+          {
+            "R": 1,
+            "sparse": 0.030303030303030304,
+            "dense": 0.006944444444444445,
+            "ratio_dense_enriched_to_sparse_base": 0.22916666666666669,
+            "q_dense_same_enrichment": 0.1864406779661017
+          },
+          {
+            "R": 2,
+            "sparse": 0.05555555555555555,
+            "dense": 0.009389671361502348,
+            "ratio_dense_enriched_to_sparse_base": 0.30985915492957744,
+            "q_dense_same_enrichment": 0.14457831325301207
+          },
+          {
+            "R": 4,
+            "sparse": 0.09523809523809523,
+            "dense": 0.011396011396011397,
+            "ratio_dense_enriched_to_sparse_base": 0.37606837606837606,
+            "q_dense_same_enrichment": 0.1068702290076336
+          },
+          {
+            "R": 8,
+            "sparse": 0.14814814814814814,
+            "dense": 0.012759170653907496,
+            "ratio_dense_enriched_to_sparse_base": 0.42105263157894735,
+            "q_dense_same_enrichment": 0.07929515418502203
+          },
+          {
+            "R": 16,
+            "sparse": 0.20512820512820512,
+            "dense": 0.013570822731128074,
+            "ratio_dense_enriched_to_sparse_base": 0.44783715012722647,
+            "q_dense_same_enrichment": 0.06205250596658711
+          },
+          {
+            "R": 32,
+            "sparse": 0.25396825396825395,
+            "dense": 0.01401664476565922,
+            "ratio_dense_enriched_to_sparse_base": 0.46254927726675427,
+            "q_dense_same_enrichment": 0.052303860523038606
+          },
+          {
+            "R": 64,
+            "sparse": 0.2882882882882883,
+            "dense": 0.014250723669561345,
+            "ratio_dense_enriched_to_sparse_base": 0.47027388109552437,
+            "q_dense_same_enrichment": 0.047103755569700825
+          },
+          {
+            "R": null,
+            "sparse": 0.3333333333333333,
+            "dense": 0.014492753623188406,
+            "ratio_dense_enriched_to_sparse_base": 0.4782608695652174,
+            "q_dense_same_enrichment": 0.04166666666666667
+          }
+        ]
+      },
+      {
+        "S": 60,
+        "R_min_dense_vs_sparse": null,
+        "R_min_dense_vs_medium": null,
+        "rates": [
+          {
+            "R": 1,
+            "sparse": 0.015873015873015872,
+            "dense": 0.004566210045662101,
+            "ratio_dense_enriched_to_sparse_base": 0.28767123287671237,
+            "q_dense_same_enrichment": 0.22340425531914898
+          },
+          {
+            "R": 2,
+            "sparse": 0.030303030303030304,
+            "dense": 0.006944444444444445,
+            "ratio_dense_enriched_to_sparse_base": 0.43750000000000006,
+            "q_dense_same_enrichment": 0.1864406779661017
+          },
+          {
+            "R": 4,
+            "sparse": 0.05555555555555555,
+            "dense": 0.009389671361502348,
+            "ratio_dense_enriched_to_sparse_base": 0.591549295774648,
+            "q_dense_same_enrichment": 0.14457831325301207
+          },
+          {
+            "R": 8,
+            "sparse": 0.09523809523809523,
+            "dense": 0.011396011396011397,
+            "ratio_dense_enriched_to_sparse_base": 0.7179487179487181,
+            "q_dense_same_enrichment": 0.1068702290076336
+          },
+          {
+            "R": 16,
+            "sparse": 0.14814814814814814,
+            "dense": 0.012759170653907496,
+            "ratio_dense_enriched_to_sparse_base": 0.8038277511961723,
+            "q_dense_same_enrichment": 0.07929515418502203
+          },
+          {
+            "R": 32,
+            "sparse": 0.20512820512820512,
+            "dense": 0.013570822731128074,
+            "ratio_dense_enriched_to_sparse_base": 0.8549618320610688,
+            "q_dense_same_enrichment": 0.06205250596658711
+          },
+          {
+            "R": 64,
+            "sparse": 0.25396825396825395,
+            "dense": 0.01401664476565922,
+            "ratio_dense_enriched_to_sparse_base": 0.8830486202365309,
+            "q_dense_same_enrichment": 0.052303860523038606
+          },
+          {
+            "R": null,
+            "sparse": 0.3333333333333333,
+            "dense": 0.014492753623188406,
+            "ratio_dense_enriched_to_sparse_base": 0.9130434782608696,
+            "q_dense_same_enrichment": 0.04166666666666667
+          }
+        ]
+      },
+      {
+        "S": 66,
+        "R_min_dense_vs_sparse": null,
+        "R_min_dense_vs_medium": 33,
+        "rates": [
+          {
+            "R": 1,
+            "sparse": 0.014492753623188406,
+            "dense": 0.004273504273504274,
+            "ratio_dense_enriched_to_sparse_base": 0.2948717948717949,
+            "q_dense_same_enrichment": 0.22772277227722773
+          },
+          {
+            "R": 2,
+            "sparse": 0.027777777777777776,
+            "dense": 0.006600660066006601,
+            "ratio_dense_enriched_to_sparse_base": 0.45544554455445546,
+            "q_dense_same_enrichment": 0.19200000000000003
+          },
+          {
+            "R": 4,
+            "sparse": 0.05128205128205128,
+            "dense": 0.009070294784580499,
+            "ratio_dense_enriched_to_sparse_base": 0.6258503401360545,
+            "q_dense_same_enrichment": 0.15028901734104047
+          },
+          {
+            "R": 8,
+            "sparse": 0.08888888888888889,
+            "dense": 0.011157601115760111,
+            "ratio_dense_enriched_to_sparse_base": 0.7698744769874477,
+            "q_dense_same_enrichment": 0.11152416356877322
+          },
+          {
+            "R": 16,
+            "sparse": 0.14035087719298245,
+            "dense": 0.01260835303388495,
+            "ratio_dense_enriched_to_sparse_base": 0.8699763593380615,
+            "q_dense_same_enrichment": 0.08242950108459872
+          },
+          {
+            "R": 32,
+            "sparse": 0.19753086419753085,
+            "dense": 0.0134850400337126,
+            "ratio_dense_enriched_to_sparse_base": 0.9304677623261695,
+            "q_dense_same_enrichment": 0.06390532544378699
+          },
+          {
+            "R": 64,
+            "sparse": 0.24806201550387597,
+            "dense": 0.013970748744815542,
+            "ratio_dense_enriched_to_sparse_base": 0.9639816633922724,
+            "q_dense_same_enrichment": 0.053316800991940486
+          },
+          {
+            "R": null,
+            "sparse": 0.3333333333333333,
+            "dense": 0.014492753623188406,
+            "ratio_dense_enriched_to_sparse_base": 1,
+            "q_dense_same_enrichment": 0.04166666666666667
+          }
+        ]
+      },
+      {
+        "S": 90,
+        "R_min_dense_vs_sparse": 9.374999999999998,
+        "R_min_dense_vs_medium": 7.758620689655172,
+        "rates": [
+          {
+            "R": 1,
+            "sparse": 0.010752688172043012,
+            "dense": 0.0034013605442176874,
+            "ratio_dense_enriched_to_sparse_base": 0.3163265306122449,
+            "q_dense_same_enrichment": 0.24031007751937986
+          },
+          {
+            "R": 2,
+            "sparse": 0.020833333333333332,
+            "dense": 0.005509641873278238,
+            "ratio_dense_enriched_to_sparse_base": 0.5123966942148761,
+            "q_dense_same_enrichment": 0.20915032679738566
+          },
+          {
+            "R": 4,
+            "sparse": 0.0392156862745098,
+            "dense": 0.007984031936127746,
+            "ratio_dense_enriched_to_sparse_base": 0.7425149700598803,
+            "q_dense_same_enrichment": 0.1691542288557214
+          },
+          {
+            "R": 8,
+            "sparse": 0.07017543859649122,
+            "dense": 0.010296010296010296,
+            "ratio_dense_enriched_to_sparse_base": 0.9575289575289574,
+            "q_dense_same_enrichment": 0.12794612794612795
+          },
+          {
+            "R": 16,
+            "sparse": 0.11594202898550725,
+            "dense": 0.012039127163280662,
+            "ratio_dense_enriched_to_sparse_base": 1.1196388261851014,
+            "q_dense_same_enrichment": 0.09406952965235173
+          },
+          {
+            "R": 32,
+            "sparse": 0.17204301075268819,
+            "dense": 0.013152486642005754,
+            "ratio_dense_enriched_to_sparse_base": 1.223181257706535,
+            "q_dense_same_enrichment": 0.07101947308132875
+          },
+          {
+            "R": 64,
+            "sparse": 0.22695035460992907,
+            "dense": 0.01379013143719026,
+            "ratio_dense_enriched_to_sparse_base": 1.2824822236586941,
+            "q_dense_same_enrichment": 0.05728214503351615
+          },
+          {
+            "R": null,
+            "sparse": 0.3333333333333333,
+            "dense": 0.014492753623188406,
+            "ratio_dense_enriched_to_sparse_base": 1.3478260869565217,
+            "q_dense_same_enrichment": 0.04166666666666667
+          }
+        ]
+      },
+      {
+        "S": 120,
+        "R_min_dense_vs_sparse": 5.555555555555555,
+        "R_min_dense_vs_medium": 5.084745762711864,
+        "rates": [
+          {
+            "R": 1,
+            "sparse": 0.008130081300813009,
+            "dense": 0.002710027100271003,
+            "ratio_dense_enriched_to_sparse_base": 0.33333333333333337,
+            "q_dense_same_enrichment": 0.25
+          },
+          {
+            "R": 2,
+            "sparse": 0.015873015873015872,
+            "dense": 0.004566210045662101,
+            "ratio_dense_enriched_to_sparse_base": 0.5616438356164384,
+            "q_dense_same_enrichment": 0.22340425531914898
+          },
+          {
+            "R": 4,
+            "sparse": 0.030303030303030304,
+            "dense": 0.006944444444444445,
+            "ratio_dense_enriched_to_sparse_base": 0.8541666666666666,
+            "q_dense_same_enrichment": 0.1864406779661017
+          },
+          {
+            "R": 8,
+            "sparse": 0.05555555555555555,
+            "dense": 0.009389671361502348,
+            "ratio_dense_enriched_to_sparse_base": 1.1549295774647885,
+            "q_dense_same_enrichment": 0.14457831325301207
+          },
+          {
+            "R": 16,
+            "sparse": 0.09523809523809523,
+            "dense": 0.011396011396011397,
+            "ratio_dense_enriched_to_sparse_base": 1.4017094017094016,
+            "q_dense_same_enrichment": 0.1068702290076336
+          },
+          {
+            "R": 32,
+            "sparse": 0.14814814814814814,
+            "dense": 0.012759170653907496,
+            "ratio_dense_enriched_to_sparse_base": 1.5693779904306218,
+            "q_dense_same_enrichment": 0.07929515418502203
+          },
+          {
+            "R": 64,
+            "sparse": 0.20512820512820512,
+            "dense": 0.013570822731128074,
+            "ratio_dense_enriched_to_sparse_base": 1.669211195928753,
+            "q_dense_same_enrichment": 0.06205250596658711
+          },
+          {
+            "R": null,
+            "sparse": 0.3333333333333333,
+            "dense": 0.014492753623188406,
+            "ratio_dense_enriched_to_sparse_base": 1.7826086956521738,
+            "q_dense_same_enrichment": 0.04166666666666667
+          }
+        ]
+      }
+    ]
+  },
+  "sensitivity": {
+    "scenarios": 729,
+    "dense_3h": [
+      2.230088495575221,
+      3.016759776536313
+    ],
+    "sparse_3h": [
+      24.54545454545455,
+      90
+    ],
+    "medium_3h": [
+      14.594594594594598,
+      25.71428571428571
+    ],
+    "critical_sparse": [
+      47.1,
+      78.71428571428572
+    ],
+    "critical_medium": [
+      42.60000000000001,
+      73.71428571428572
+    ],
+    "throughput_ratio_s": [
+      8.136363636363638,
+      40.35714285714286
+    ],
+    "throughput_ratio_m": [
+      4.837837837837839,
+      11.53061224489796
+    ],
+    "parity_by_S": [
+      {
+        "S": 0,
+        "finite": 0,
+        "total": 729,
+        "finite_range": null
+      },
+      {
+        "S": 5,
+        "finite": 0,
+        "total": 729,
+        "finite_range": null
+      },
+      {
+        "S": 15,
+        "finite": 0,
+        "total": 729,
+        "finite_range": null
+      },
+      {
+        "S": 30,
+        "finite": 0,
+        "total": 729,
+        "finite_range": null
+      },
+      {
+        "S": 60,
+        "finite": 333,
+        "total": 729,
+        "finite_range": [
+          9.302325581395355,
+          399.9999999999943
+        ]
+      },
+      {
+        "S": 66,
+        "finite": 459,
+        "total": 729,
+        "finite_range": [
+          6.984126984126987,
+          198.0000000000028
+        ]
+      },
+      {
+        "S": 90,
+        "finite": 729,
+        "total": 729,
+        "finite_range": [
+          4.195804195804197,
+          22.784810126582304
+        ]
+      },
+      {
+        "S": 120,
+        "finite": 729,
+        "total": 729,
+        "finite_range": [
+          3.2921810699588483,
+          8.304498269896197
+        ]
+      }
+    ]
+  },
+  "frick": {
+    "fall": {
+      "buzz_to_prey": {
+        "point": 0.17964071856287425,
+        "rectangle": [
+          0.03472222222222222,
+          0.9062499999999999
+        ]
+      },
+      "log_response_ratio": {
+        "point": 0.3902141387462125,
+        "rectangle": [
+          0.10766921982478711,
+          0.946969681956148
+        ]
+      },
+      "buzz_to_echo": null,
+      "rectangular_subproportional": true
+    },
+    "spring": {
+      "buzz_to_prey": {
+        "point": 0.32567049808429116,
+        "rectangle": [
+          0.06172839506172839,
+          1.7391304347826089
+        ]
+      },
+      "log_response_ratio": {
+        "point": 0.6560725327984398,
+        "rectangle": [
+          0.35067528870697934,
+          1.249362098681291
+        ]
+      },
+      "buzz_to_echo": {
+        "point": 1.9318181818181817,
+        "rectangle": [
+          0.6923076923076923,
+          5.333333333333333
+        ]
+      },
+      "rectangular_subproportional": false
+    }
+  },
+  "code_commit": "fc419ac38e497423f912dac215ce2ffb299ae2ad"
+}
