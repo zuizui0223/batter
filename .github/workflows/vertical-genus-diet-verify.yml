@@ -1,0 +1,37 @@
+name: Verify held-forest genus diet transfer
+on:
+  push:
+    branches: [analysis/vertical-genus-diet-transfer-20261211]
+    paths: ['.github/workflows/vertical-genus-diet-verify.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: vertical-genus-diet-transfer-results
+          path: scores
+          github-token: ${{ github.token }}
+          run-id: 48697974520
+      - name: Verify exact source blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import urllib.request, os, json, base64, hashlib, pathlib
+          p=pathlib.Path('source');p.mkdir()
+          for name,sha in [('traits.json','e197a2f2ab3b8705f45d8fbbde07ec3e63b3515f'),('field.csv','e5a8e8e7ca22604c4d9805e2ab46a0655d397d3d')]:
+              req=urllib.request.Request('https://api.github.com/repos/zuizui0223/batter/git/blobs/'+sha,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              d=json.load(urllib.request.urlopen(req,timeout=30))
+              b=base64.b64decode(d['content'])
+              assert d['sha']==sha and hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==sha
+              (p/name).write_bytes(b)
+              print('VERIFIED',name,sha,len(b))
+          PY
+      - run: python -m pip install --quiet numpy scipy
+      - run: python prospective/vertical_genus_diet_transfer/verify.py
