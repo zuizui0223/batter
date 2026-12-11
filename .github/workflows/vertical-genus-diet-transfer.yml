@@ -1,0 +1,44 @@
+name: Held-forest genus diet functional transfer
+on:
+  push:
+    branches: [analysis/vertical-genus-diet-transfer-20261211]
+    paths: ['.github/workflows/vertical-genus-diet-transfer.yml']
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify pinned source blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import urllib.request, os, json, base64, hashlib, pathlib
+          for name,sha in [('traits.json','e197a2f2ab3b8705f45d8fbbde07ec3e63b3515f'),('field.csv','e5a8e8e7ca22604c4d9805e2ab46a0655d397d3d'),('diet.csv','4918c802c8eced5472e6e6bf791ee597abd6973f')]:
+              req=urllib.request.Request('https://api.github.com/repos/zuizui0223/batter/git/blobs/'+sha,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              d=json.load(urllib.request.urlopen(req,timeout=30))
+              b=base64.b64decode(d['content'])
+              assert d['sha']==sha and hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==sha
+              pathlib.Path(name).write_bytes(b)
+              print('VERIFIED',name,sha,len(b))
+          PY
+      - name: Fit and score frozen comparisons
+        run: |
+          node prospective/vertical_genus_diet_transfer/run.cjs traits.json field.csv diet.csv > result.json
+          python - <<'PY'
+          import json,hashlib
+          r=json.load(open('result.json'))
+          print('AUDIT_JSON',json.dumps({'support':r['support'],'audit':r['audit'],'solver':r['solver'],'diet':r['diet'],'nPredictions':len(r['predictions']),'nFits':len(r['fits']),'sha256':hashlib.sha256(open('result.json','rb').read()).hexdigest()}))
+          def small(x):
+              return {k:x[k] for k in ['rows','forestPairs','forests','means','wins','deleteRanges']}
+          for a in r['arms']:
+              print('ARM_JSON',json.dumps({'name':a['name'],'lambda':a['lambda'],'nRows':a['nRows'],'by':{h:{'models':{m:{**small(v),'B':small(v['B'])} for m,v in z['models'].items()},'comp':{k:small(v) for k,v in z['comp'].items()},'Bcomp':{k:small(v) for k,v in z['Bcomp'].items()},'strongScalar':{k:small(v) for k,v in z['strongScalar'].items()}} for h,z in a['by'].items()}},separators=(',',':')))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vertical-genus-diet-transfer-results
+          path: result.json
+          retention-days: 90
