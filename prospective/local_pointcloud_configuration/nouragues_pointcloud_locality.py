@@ -49,9 +49,13 @@ def bat_intake():
         if f['key'].endswith('.csv'):
             import io
             d=pd.read_csv(io.StringIO(txt),low_memory=False)
-            rec.update(rows=len(d),columns=list(d.columns),missing={str(k):int(v) for k,v in d.isna().sum().items()},coordinate_fields=[str(k) for k in d.columns if re.search(r'latitud|longitud|gps|easting|northing',str(k),re.I)])
+            rec.update(rows=len(d),columns=list(d.columns),missing={str(k):int(v) for k,v in d.isna().sum().items()},coordinate_fields=[str(k) for k in d.columns if re.fullmatch(r'lat|lon|long|latitude|longitude|gps|easting|northing',str(k),re.I)])
+            if {'COLOR','POS','LAT','LON'}.issubset(d.columns):
+                pairs=d.groupby(['COLOR','POS','LAT','LON'],dropna=False).size().reset_index(name='rows')
+                rec['coordinate_pair_count']=len(pairs)
+                rec['coordinates_by_tower_and_height']=pairs.sort_values('rows',ascending=False).head(40).to_dict('records')
         else:
-            rec['coordinate_height_effort_mentions']=[x[:500] for x in txt.splitlines() if re.search(r'coord|latitude|longitude|tower|height|effort|hour|detector|microphone|time zone|timezone',x,re.I)][:70]
+            rec['coordinate_height_effort_mentions']=[x[:2500] for x in txt.splitlines() if re.search(r'coord|\bLAT\b|\bLON\b|latitude|longitude|tower|height|effort|hour|detector|microphone|time zone|timezone',x,re.I)][:70]
         rows.append(rec)
     assert {v['name'] for v in rows}==want
     report['bat_raw_metadata']={'status':'VERIFIED','files':rows}
@@ -82,7 +86,20 @@ def download(h):
         assert np.allclose(hd.mins,[h['xmin'],h['ymin'],h['zmin']],atol=.001,rtol=0)
         assert np.allclose(hd.maxs,[h['xmax'],h['ymax'],h['zmax']],atol=.001,rtol=0)
         crs=hd.parse_crs()
-        if crs is not None and not crs.equals(CRS.from_epsg(2972),ignore_axis_order=True):raise ValueError('unexpected embedded CRS')
+        if crs is not None:
+            hcrs=crs.to_2d()
+            report['embedded_crs_diagnostic']={'crs':str(crs),'horizontal_crs':str(hcrs),'wkt':hcrs.to_wkt()[:5000],'epsg':hcrs.to_epsg()}
+            if not hcrs.equals(CRS.from_epsg(2972),ignore_axis_order=True):
+                assert hcrs.is_projected and all(abs(a.unit_conversion_factor-1)<1e-9 for a in hcrs.axis_info[:2]),'not projected metric CRS'
+                probe=Transformer.from_crs(4326,hcrs,always_xy=True,allow_ballpark=False)
+                ll=[(-52.675,4.041666666666667),(-52.67283,4.03792),(-52.68,4.08)]
+                shifts=[float(np.linalg.norm(np.asarray(probe.transform(*p))-np.asarray(T.transform(*p)))) for p in ll]
+                report['embedded_crs_diagnostic'].update(shifts_m=shifts,transform_accuracy_m=probe.accuracy)
+                if max(shifts)>1:raise ValueError('embedded horizontal CRS differs by >1m from catalogue; recompute support before processing')
+            # Retain catalogue frame only when independently verified equivalent to <=1m at local probes.
+            prior=report.get('validated_horizontal_crs_wkt')
+            if prior and not CRS.from_wkt(prior).equals(hcrs,ignore_axis_order=True):raise ValueError('inconsistent tile horizontal CRS')
+            report['validated_horizontal_crs_wkt']=hcrs.to_wkt()
         rec.update(point_count=int(hd.point_count),embedded_crs=str(crs) if crs is not None else None,crs_basis='embedded' if crs is not None else 'catalogue EPSG:2972 and header bounds',point_format=int(hd.point_format.id),dimensions=list(hd.point_format.dimension_names))
     report['tiles'].append(rec);save()
     return dst
