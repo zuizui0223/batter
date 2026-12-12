@@ -1,0 +1,49 @@
+name: Nouragues independent terrain registration diagnostic
+on:
+  push:
+    branches: [analysis/local-pointcloud-configuration-gate-20261212]
+    paths:
+      - '.github/workflows/nouragues-control-alignment.yml'
+      - 'prospective/local_pointcloud_configuration/nouragues_control_alignment.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  alignment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: nouragues-return-geometry
+          run-id: 48970609337
+          github-token: ${{ github.token }}
+          path: control
+      - uses: actions/download-artifact@v4
+        with:
+          name: nouragues-source-gate
+          run-id: 48969403822
+          github-token: ${{ github.token }}
+          path: headers
+      - run: python -m pip install requests numpy pandas scipy geopandas pyogrio pyproj 'laspy[lazrs]'
+      - run: python -m py_compile prospective/local_pointcloud_configuration/nouragues_control_alignment.py
+      - run: python prospective/local_pointcloud_configuration/nouragues_control_alignment.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nouragues-control-alignment
+          path: |
+            control_alignment_output/receipt.json
+            control_alignment_output/control_ground_join.csv
+          if-no-files-found: warn
+          retention-days: 90
