@@ -1,0 +1,83 @@
+{
+  "status": "FOOTPRINT_SCREEN_ONLY",
+  "sources": {
+    "1515_flight_footprints": {
+      "url": "https://data.ornldaac.earthdata.nasa.gov/public/global_vegetation/Forested_Areas_Amazonas_Brazil/comp/amazonas_lidar_footprints.kmz",
+      "final_url": "https://d3o6w55j8uz1ro.cloudfront.net/s3-d0f68fa49c8cba12794bb586349f2341/ornl-cumulus-prod-public.s3.us-west-2.amazonaws.com/global_vegetation/Forested_Areas_Amazonas_Brazil/comp/amazonas_lidar_footprints.kmz",
+      "bytes": 440496,
+      "sha256": "58143e41a943ef15e55b88bb5b5527095f62cc0188449321abf72856ff59da7e",
+      "all_polygons": 28,
+      "original_invalid_polygons": 21,
+      "repaired_polygons": 21,
+      "unrecoverable_polygons": 0,
+      "invalid_reasons": {
+        "Ring Self-intersection": 4,
+        "Self-intersection": 17
+      },
+      "near_region_polygons": 3,
+      "near_region_envelopes": 3,
+      "counts": {
+        "100": {
+          "any_overlap": 0,
+          "at_least_80_percent": 0,
+          "center_inside": 0,
+          "envelope_any_overlap": 0,
+          "envelope_at_least_80_percent": 0
+        },
+        "250": {
+          "any_overlap": 5,
+          "at_least_80_percent": 0,
+          "center_inside": 0,
+          "envelope_any_overlap": 5,
+          "envelope_at_least_80_percent": 0
+        },
+        "500": {
+          "any_overlap": 11,
+          "at_least_80_percent": 0,
+          "center_inside": 0,
+          "envelope_any_overlap": 22,
+          "envelope_at_least_80_percent": 0
+        }
+      },
+      "status": "NOMINAL_SCREEN_COMPLETE"
+    },
+    "1644_tile_inventory": {
+      "url": "https://data.ornldaac.earthdata.nasa.gov/protected/cms/LiDAR_Forest_Inventory_Brazil/data/cms_brazil_lidar_tile_inventory.kmz",
+      "status": "ACCESS_OR_SCHEMA_STOP",
+      "error": "HTTPError: HTTP Error 401: Unauthorized"
+    }
+  },
+  "limits": [
+    "Candidate thesis crosswalk; not verified canopy GPS.",
+    "KMZ coverage is nominal; point-return coverage and time/disturbance gates still required.",
+    "1644 inventory tiles, if available, are tile bounds, not observed flight coverage."
+  ],
+  "1644_catalog_inventory_candidates": [
+    {
+      "name": "LiDAR_Forest_Inventory_Brazil.cms_brazil_lidar_tile_inventory.csv",
+      "id": "G3012891627-ORNL_CLOUD"
+    },
+    {
+      "name": "LiDAR_Forest_Inventory_Brazil.cms_brazil_lidar_tile_inventory.kmz",
+      "id": "G3012899107-ORNL_CLOUD"
+    }
+  ],
+  "1644_inventory_links": [
+    "https://daac.ornl.gov/CMS/guides/LiDAR_Forest_Inventory_Brazil.html",
+    "https://data.ornldaac.earthdata.nasa.gov/protected/cms/LiDAR_Forest_Inventory_Brazil/data/cms_brazil_lidar_tile_inventory.csv",
+    "https://data.ornldaac.earthdata.nasa.gov/protected/cms/LiDAR_Forest_Inventory_Brazil/data/cms_brazil_lidar_tile_inventory.kmz",
+    "https://data.ornldaac.earthdata.nasa.gov/public/cms/LiDAR_Forest_Inventory_Brazil/comp/LiDAR_Forest_Inventory_Brazil.pdf"
+  ],
+  "1644_inventory_query_count": 0,
+  "run_id": 48963549842,
+  "job_id": 150598064043,
+  "artifacts": [
+    {
+      "id": 16611214733,
+      "name": "bdffp-local-footprint-gate",
+      "digest": "sha256:5dc8ab9fcc3b5babaf6584aa6e9d13ec8da5cdc8c47776349e7e450b9aa77884",
+      "size": 3534
+    }
+  ],
+  "decision": "2008 nominal spatial gate fails at every frozen buffer (0 sites with >=80% area); 1644 protected inventory access stop, no biological evidence or exact return coverage. Candidate thesis positions not independently confirmed. Parsed completed log, ZIP not independently re-opened."
+}
