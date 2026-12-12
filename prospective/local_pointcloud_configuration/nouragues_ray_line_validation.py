@@ -260,9 +260,14 @@ def main():
         assert receipt['status']=='OBSERVED_RAY_VOXEL_PILOT_COMPLETE'
         assert sha(old)==receipt['resolutions'][str(cell)]['artifact_sha256']
         with np.load(old,allow_pickle=False) as p0:
-            for name,new in [('state',state),('vegetation_hit_count',hit),('ray_count',rc),('source_id_mask',bits),('source_ids',SRC_IDS),('dtm',zz),('origin',lo)]:
+            for name,new in [('state',state),('vegetation_hit_count',hit),('ray_count',rc),('source_id_mask',bits),('source_ids',SRC_IDS),('origin',lo)]:
                 assert np.array_equal(p0[name],new,equal_nan=True),name
-        s['independent_artifact_replay']='HASH_AND_ARRAYS_EXACT'
+            z0=p0['dtm'];mask=np.isfinite(zz)
+            assert np.array_equal(np.isfinite(z0),mask),'dtm finite support'
+            max_delta=float(np.max(np.abs(z0[mask]-zz[mask]))) if mask.any() else 0.
+            R['replay_dtm_max_abs_diff_m_'+str(cell)]=max_delta
+            assert max_delta<=1e-8,('DTM non-roundoff disagreement',max_delta)
+        s['independent_artifact_replay']='HASH_AND_DISCRETE_ARRAYS_EXACT_DTM_WITHIN_1E-8_M'
         s['naive_nohit_diagnostic']=[naive(m,hit,lc,z0,z1) for z0,z1,m in [(1,35,domain&(height<35)),(1,60,domain)]+[(j,j+5,domain&(height>=j)&(height<j+5)) for j in range(0,60,5)]]
         canopy=domain&(height<35)
         s['within_canopy']=fractions(canopy,state,lc)
