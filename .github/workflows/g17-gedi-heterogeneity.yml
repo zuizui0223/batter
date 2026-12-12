@@ -1,0 +1,53 @@
+name: G17 GEDI landscape heterogeneity
+on:
+  push:
+    branches: [analysis/fd-transfer-error-geometry-20261212]
+    paths: ['.github/workflows/g17-gedi-heterogeneity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  g17:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/held_forest_configuration_spine/gedi_heterogeneity_transfer_20261212.py
+      - uses: actions/checkout@v4
+        with:
+          ref: 96ca71a77b4ced7679f6425efa7f7a05b907cfaa
+          path: db-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/batter_vertical_db/macro_v3/batter_vertical_db_v3.sqlite.zip
+      - uses: actions/checkout@v4
+        with:
+          ref: 2ce88d9f2ecdc7aa8c2c67c782f70e74e6a92645
+          path: field-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/field_inventory.csv
+            /prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/sdm_forest_inputs.csv
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas pyproj
+      - name: Run frozen profile and contrast diagnostic
+        run: |
+          p=field-source/prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer
+          python prospective/held_forest_configuration_spine/gedi_heterogeneity_transfer_20261212.py db-source/prospective/batter_vertical_db/macro_v3/batter_vertical_db_v3.sqlite.zip "$p/field_inventory.csv" "$p/sdm_forest_inputs.csv" output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g17-gedi-heterogeneity
+          path: output/
+          retention-days: 90
