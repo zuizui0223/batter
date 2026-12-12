@@ -1,0 +1,363 @@
+{
+  "classification": "Published group-mean arithmetic only; no new ecological fit, site-level inference, or causal identification.",
+  "audit": {
+    "margin_checks": 12,
+    "mixture_checks": 3825,
+    "max_margin_error": 0
+  },
+  "habitats": [
+    {
+      "id": "open",
+      "sites": 12,
+      "bat": {
+        "L": 219,
+        "U": 232.75,
+        "total": 451.75
+      },
+      "prey": {
+        "L": 0.85,
+        "U": 0.5,
+        "total": 1.35,
+        "orders": {
+          "Coleoptera": {
+            "L": 0.65,
+            "U": 0.38
+          },
+          "Lepidoptera": {
+            "L": 0.17,
+            "U": 0.08
+          },
+          "Diptera": {
+            "L": 0.01,
+            "U": 0.02
+          },
+          "other_pooled": {
+            "L": 0.019999999999999907,
+            "U": 0.019999999999999962
+          }
+        }
+      },
+      "structure": {
+        "midstorey_stems_ha": 2130,
+        "canopy_height_m": 18.05
+      },
+      "q_bat": 0.515218594355285,
+      "q_prey": 0.37037037037037035,
+      "activity_per_biomass": {
+        "L": 257.6470588235294,
+        "U": 465.5
+      }
+    },
+    {
+      "id": "sclerophyll",
+      "sites": 6,
+      "bat": {
+        "L": 104.83,
+        "U": 362.25,
+        "total": 467.08
+      },
+      "prey": {
+        "L": 1.21,
+        "U": 0.54,
+        "total": 1.75,
+        "orders": {
+          "Coleoptera": {
+            "L": 1.1,
+            "U": 0.36
+          },
+          "Lepidoptera": {
+            "L": 0.07,
+            "U": 0.09
+          },
+          "Diptera": {
+            "L": 0.02,
+            "U": 0.02
+          },
+          "other_pooled": {
+            "L": 0.019999999999999796,
+            "U": 0.07000000000000006
+          }
+        }
+      },
+      "structure": {
+        "midstorey_stems_ha": 7050,
+        "canopy_height_m": 18.19
+      },
+      "q_bat": 0.775563072707031,
+      "q_prey": 0.3085714285714286,
+      "activity_per_biomass": {
+        "L": 86.63636363636364,
+        "U": 670.8333333333333
+      }
+    },
+    {
+      "id": "rainforest",
+      "sites": 6,
+      "bat": {
+        "L": 7.75,
+        "U": 157.58,
+        "total": 165.33
+      },
+      "prey": {
+        "L": 1.15,
+        "U": 0.68,
+        "total": 1.83,
+        "orders": {
+          "Coleoptera": {
+            "L": 0.95,
+            "U": 0.44
+          },
+          "Lepidoptera": {
+            "L": 0.14,
+            "U": 0.18
+          },
+          "Diptera": {
+            "L": 0.01,
+            "U": 0.01
+          },
+          "other_pooled": {
+            "L": 0.050000000000000044,
+            "U": 0.050000000000000044
+          }
+        }
+      },
+      "structure": {
+        "midstorey_stems_ha": 10580,
+        "canopy_height_m": 18.87
+      },
+      "q_bat": 0.9531240549204621,
+      "q_prey": 0.37158469945355194,
+      "activity_per_biomass": {
+        "L": 6.739130434782609,
+        "U": 231.73529411764707
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "from": "open",
+      "to": "rainforest",
+      "batRat": {
+        "L": 0.03538812785388128,
+        "U": 0.6770354457572503,
+        "total": 0.3659767570558938
+      },
+      "preyRat": {
+        "L": 1.352941176470588,
+        "U": 1.36,
+        "total": 1.3555555555555556
+      },
+      "K_bat": 19.131711305914557,
+      "K_total_prey": 1.005217391304348,
+      "relative_activity_per_biomass_shift": 19.032411766264477,
+      "log_odds_shift": 2.951347236111611,
+      "log_shift_components": {
+        "upper": -0.3900316503396344,
+        "lower": 3.341378886451245
+      },
+      "three_order_bound": {
+        "component_ratios": {
+          "L": [
+            1.4615384615384615,
+            0.823529411764706,
+            1
+          ],
+          "U": [
+            1.1578947368421053,
+            2.25,
+            0.5
+          ]
+        },
+        "K_min": 0.34210526315789475,
+        "K_max": 2.7321428571428568,
+        "minimum_relative_mismatch": 7.002456425694218
+      },
+      "pooled_other_point_bound": {
+        "component_ratios": {
+          "L": [
+            1.4615384615384615,
+            0.823529411764706,
+            1,
+            2.5000000000000138
+          ],
+          "U": [
+            1.1578947368421053,
+            2.25,
+            0.5,
+            2.500000000000007
+          ]
+        },
+        "K_min": 0.1999999999999989,
+        "K_max": 3.035714285714294,
+        "minimum_relative_mismatch": 6.302210783124778
+      },
+      "rounding_sensitivity": [
+        {
+          "rounding": "two_decimal",
+          "K_bat_min": 19.074709641267393,
+          "K_bat_max": 19.188791263934082,
+          "K_prey_max": 7.3999999999999995,
+          "min_residual": 2.5776634650361343
+        },
+        {
+          "rounding": "literal",
+          "K_bat_min": 19.074709641267393,
+          "K_bat_max": 19.188791263934082,
+          "K_prey_max": 7.3999999999999995,
+          "min_residual": 2.5776634650361343
+        }
+      ]
+    },
+    {
+      "from": "open",
+      "to": "sclerophyll",
+      "batRat": {
+        "L": 0.478675799086758,
+        "U": 1.556390977443609,
+        "total": 1.03393469839513
+      },
+      "preyRat": {
+        "L": 1.423529411764706,
+        "U": 1.08,
+        "total": 1.2962962962962963
+      },
+      "K_bat": 3.2514511500539003,
+      "K_total_prey": 0.7586776859504133,
+      "relative_activity_per_biomass_shift": 4.285681799090653,
+      "log_odds_shift": 1.1791014043956347,
+      "log_shift_components": {
+        "upper": 0.44236966504361536,
+        "lower": 0.7367317393520195
+      },
+      "three_order_bound": {
+        "component_ratios": {
+          "L": [
+            1.6923076923076923,
+            0.411764705882353,
+            2
+          ],
+          "U": [
+            0.9473684210526315,
+            1.125,
+            1
+          ]
+        },
+        "K_min": 0.47368421052631576,
+        "K_max": 2.7321428571428568,
+        "minimum_relative_mismatch": 1.19007362354914
+      },
+      "pooled_other_point_bound": {
+        "component_ratios": {
+          "L": [
+            1.6923076923076923,
+            0.411764705882353,
+            2,
+            0.9999999999999944
+          ],
+          "U": [
+            0.9473684210526315,
+            1.125,
+            1,
+            3.5000000000000098
+          ]
+        },
+        "K_min": 0.47368421052631576,
+        "K_max": 8.500000000000023,
+        "minimum_relative_mismatch": 0.38252366471222254
+      },
+      "rounding_sensitivity": [
+        {
+          "rounding": "two_decimal",
+          "K_bat_min": 3.2437585676823253,
+          "K_bat_max": 3.2591449950980365,
+          "K_prey_max": 4.487179487179488,
+          "min_residual": 0.7228947665120609
+        },
+        {
+          "rounding": "literal",
+          "K_bat_min": 3.2437585676823253,
+          "K_bat_max": 3.2591449950980365,
+          "K_prey_max": 4.487179487179488,
+          "min_residual": 0.7228947665120609
+        }
+      ]
+    },
+    {
+      "from": "sclerophyll",
+      "to": "rainforest",
+      "batRat": {
+        "L": 0.07392921873509492,
+        "U": 0.4350034506556246,
+        "total": 0.35396505951871204
+      },
+      "preyRat": {
+        "L": 0.9504132231404958,
+        "U": 1.2592592592592593,
+        "total": 1.0457142857142858
+      },
+      "K_bat": 5.884053126739242,
+      "K_total_prey": 1.3249597423510469,
+      "relative_activity_per_biomass_shift": 4.44092974198477,
+      "log_odds_shift": 1.772245831715976,
+      "log_shift_components": {
+        "upper": -0.8324013153832496,
+        "lower": 2.6046471470992256
+      },
+      "three_order_bound": {
+        "component_ratios": {
+          "L": [
+            0.8636363636363635,
+            2,
+            0.5
+          ],
+          "U": [
+            1.2222222222222223,
+            2,
+            0.5
+          ]
+        },
+        "K_min": 0.25,
+        "K_max": 4,
+        "minimum_relative_mismatch": 1.4710132816848105
+      },
+      "pooled_other_point_bound": {
+        "component_ratios": {
+          "L": [
+            0.8636363636363635,
+            2,
+            0.5,
+            2.500000000000028
+          ],
+          "U": [
+            1.2222222222222223,
+            2,
+            0.5,
+            0.7142857142857143
+          ]
+        },
+        "K_min": 0.19999999999999776,
+        "K_max": 4,
+        "minimum_relative_mismatch": 1.4710132816848105
+      },
+      "rounding_sensitivity": [
+        {
+          "rounding": "two_decimal",
+          "K_bat_min": 5.879711217882549,
+          "K_bat_max": 5.888400674650134,
+          "K_prey_max": 10.882352941176473,
+          "min_residual": 0.5402977875892071
+        },
+        {
+          "rounding": "literal",
+          "K_bat_min": 5.879711217882549,
+          "K_bat_max": 5.888400674650134,
+          "K_prey_max": 10.882352941176473,
+          "min_residual": 0.5402977875892071
+        }
+      ]
+    }
+  ],
+  "protocol_commit": "725c3941c2b5a3515eaaa6976707cdba5f6f7434",
+  "input_commit": "8039081494de82b12c1538f1e98972104610df3e",
+  "execution": "Connected JS; standalone Node wrapper not separately executed."
+}
