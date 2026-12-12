@@ -35,9 +35,15 @@ prey=["AquaDipCR","AquaTriCR","AquaOtherCR","TerrMothCR","TerrOtherCR"]
 p=df[prey].to_numpy(float);total=p.sum(axis=1);reported=df.TotalPreyRate.to_numpy(float)
 assert np.isfinite(p).all() and (p>=0).all() and np.isfinite(reported).all() and (reported>=0).all()
 # Source rounds rates; preserve discrepancies and use component sum for proportions.
-eq(total,reported,tol=1e-3)
-eq(p[:,:3].sum(axis=1),df.AquaticPreyRate.to_numpy(),tol=1e-3)
-eq(p[:,3:].sum(axis=1),df.TerrestrialPreyRate.to_numpy(),tol=1e-3)
+# For k components and one published total rounded to 0.01, the maximum
+# absolute discrepancy is (k+1)*0.005, plus floating-point tolerance.
+# All affected columns must be at most two decimal places before accepting.
+for name in prey+["TotalPreyRate","AquaticPreyRate","TerrestrialPreyRate"]:
+    v=df[name].to_numpy(float)
+    assert np.allclose(v*100,np.round(v*100),rtol=0,atol=1e-7),name
+eq(total,reported,tol=.0300001)
+eq(p[:,:3].sum(axis=1),df.AquaticPreyRate.to_numpy(),tol=.0200001)
+eq(p[:,3:].sum(axis=1),df.TerrestrialPreyRate.to_numpy(),tol=.0150001)
 shares=np.divide(p,total[:,None],out=np.zeros_like(p),where=total[:,None]>0)
 eq(shares.sum(axis=1),(total>0).astype(float))
 df["small_myotis"]=df.MYCA+df.MYYU;df["canyon_bat"]=df.LABL+df.PAHE
