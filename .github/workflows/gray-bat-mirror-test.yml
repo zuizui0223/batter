@@ -1,0 +1,35 @@
+name: Gray bat measured obstacle mirror test
+on:
+  push:
+    branches: [analysis/local-pointcloud-configuration-gate-20261212]
+    paths: ['.github/workflows/gray-bat-mirror-test.yml','prospective/local_pointcloud_configuration/gray_bat_mirror_test.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: gray-bat-source-intake
+          run-id: 49016718119
+          github-token: ${{ github.token }}
+          path: prior
+      - run: pip install numpy scipy
+      - run: python -m py_compile prospective/local_pointcloud_configuration/gray_bat_mirror_test.py
+      - run: python prospective/local_pointcloud_configuration/gray_bat_mirror_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gray-bat-mirror-test
+          path: gray_bat_mirror_output/
+          retention-days: 90
