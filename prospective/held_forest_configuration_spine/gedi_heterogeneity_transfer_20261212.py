@@ -147,9 +147,9 @@ def evaluate(edges):
             row={"forest":f,"edges":len(test),"pairs":int(test.pair.nunique()),"coefficients":{}}
             for m,names in models.items():
                 pred,beta=fit_predict(train,test,names)
-                test[m]=abs(test.y-pred);row["coefficients"][m]=beta
+                test["err_"+m]=abs(test.y-pred);row["coefficients"][m]=beta
                 if m=="P0":eq(pred,train.groupby("pair").y.mean().loc[test.pair].to_numpy())
-            row["mae"]=test.groupby("pair")[list(models)].mean().mean().to_dict()
+            row["mae"]={m:float(test.groupby("pair")["err_"+m].mean().mean()) for m in models}
             row["gain_H"]=row["mae"]["B"]-row["mae"]["H"]
             fs.append(row);alltest.append(test[["a","b","pair"]])
         if not fs:continue
