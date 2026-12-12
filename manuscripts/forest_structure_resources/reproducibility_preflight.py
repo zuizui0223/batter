@@ -1,7 +1,7 @@
 """Read-only source pin audit. Every claim's historical source location is preserved."""
 import csv,json,hashlib,os,pathlib,re,posixpath,subprocess,concurrent.futures,urllib.parse,time
 import requests
-ROOT=pathlib.Path(__file__).parent
+ROOT=pathlib.Path('manuscripts/forest_structure_resources')
 BASE="94b1334d436930e0075c178aa8827f2cea8f442e"
 O=pathlib.Path("batter_review_index");O.mkdir(exist_ok=True)
 repo=os.environ.get("GITHUB_REPOSITORY","zuizui0223/batter")
