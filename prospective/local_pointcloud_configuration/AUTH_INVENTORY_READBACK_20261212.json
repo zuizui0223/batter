@@ -1,0 +1,82 @@
+{
+  "status": "FOOTPRINT_SCREEN_ONLY",
+  "sources": {
+    "1644_tile_inventory": {
+      "url": "https://data.ornldaac.earthdata.nasa.gov/protected/cms/LiDAR_Forest_Inventory_Brazil/data/cms_brazil_lidar_tile_inventory.kmz",
+      "final_url": "https://data.ornldaac.earthdata.nasa.gov/protected/cms/LiDAR_Forest_Inventory_Brazil/data/cms_brazil_lidar_tile_inventory.kmz",
+      "bytes": 358571,
+      "sha256": "6fa311e7aa172a6cdf904a2804de5091da0d2b327cb0672e13b6617b47aa3d85",
+      "all_polygons": 3152,
+      "original_invalid_polygons": 0,
+      "repaired_polygons": 0,
+      "unrecoverable_polygons": 0,
+      "invalid_reasons": {},
+      "near_region_polygons": 0,
+      "near_region_envelopes": 0,
+      "counts": {
+        "100": {
+          "any_overlap": 0,
+          "at_least_80_percent": 0,
+          "center_inside": 0,
+          "envelope_any_overlap": 0,
+          "envelope_at_least_80_percent": 0
+        },
+        "250": {
+          "any_overlap": 0,
+          "at_least_80_percent": 0,
+          "center_inside": 0,
+          "envelope_any_overlap": 0,
+          "envelope_at_least_80_percent": 0
+        },
+        "500": {
+          "any_overlap": 0,
+          "at_least_80_percent": 0,
+          "center_inside": 0,
+          "envelope_any_overlap": 0,
+          "envelope_at_least_80_percent": 0
+        }
+      },
+      "status": "NOMINAL_SCREEN_COMPLETE"
+    }
+  },
+  "limits": [
+    "Candidate thesis crosswalk; not verified canopy GPS.",
+    "KMZ coverage is nominal; point-return coverage and time/disturbance gates still required.",
+    "1644 inventory tiles, if available, are tile bounds, not observed flight coverage."
+  ],
+  "token_present": true,
+  "http_status": {
+    "cms_brazil_lidar_tile_inventory.csv": 200,
+    "cms_brazil_lidar_tile_inventory.kmz": 200
+  },
+  "csv_inventory": {
+    "sha256": "e9397be9cccc69ca175401d620d9886e1b7667d6c99a91bcf5afc345aad67837",
+    "size": 644060,
+    "rows": 3152,
+    "columns": [
+      "filename",
+      "max_lat",
+      "min_lat",
+      "max_lon",
+      "min_lon",
+      "file_type",
+      "file_size_mb",
+      "file_format",
+      "version",
+      "created",
+      "utmzone",
+      "srs"
+    ]
+  },
+  "run_id": 48963722593,
+  "job_id": 150598615526,
+  "decision": "Both authenticated metadata files read. No tiles overlap any candidate 100/250/500 m buffer; nominal spatial support fails. Do not fetch LAZ from 1644. No biological fit.",
+  "artifacts": [
+    {
+      "id": 16612236919,
+      "name": "bdffp-authenticated-inventory-gate",
+      "digest": "sha256:519ab1d78ba2af691d7ed8a96dabf3117c221061b8d7c85323192534fbf95499",
+      "size": 2790
+    }
+  ]
+}
