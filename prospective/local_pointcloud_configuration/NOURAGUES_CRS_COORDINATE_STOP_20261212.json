@@ -1,0 +1,120 @@
+{
+  "status": "SOURCE_OR_QC_STOP",
+  "scope": "Locality-only engineering screen, no exact tower linkage or biological association",
+  "radius_m": 100,
+  "ground_margin_m": 20,
+  "ground_interpolation": "class 2 points, median 2m cells, linear TIN with nearest cell <=5m; no extrapolation",
+  "limits": [
+    "Nominal LAS bounds and observed returns do not establish ray-traced free air.",
+    "Ground class required; no height model if unavailable.",
+    "Return histograms are sensor sampling distributions, not PAVD, vegetation volume or flight occupancy.",
+    "The two centers are separate locality references, not Red and Green towers."
+  ],
+  "tiles": [],
+  "sites": {},
+  "bat_raw_metadata": {
+    "status": "VERIFIED",
+    "files": [
+      {
+        "name": "FrenchGuianaBatIDs.csv",
+        "sha256": "5aba77fa9a342c8bd3d41cbd6b83b511505845ff9c2d22f2241e37c58d969aa9",
+        "size": 1851314,
+        "encoding": "cp1252",
+        "rows": 16123,
+        "columns": [
+          "IN.FILE",
+          "DATE",
+          "TIME",
+          "HOUR",
+          "SERIAL.NO",
+          "MANUAL_ID",
+          "buzz",
+          "COLOR",
+          "POS",
+          "LAT",
+          "LON"
+        ],
+        "missing": {
+          "IN.FILE": 0,
+          "DATE": 0,
+          "TIME": 0,
+          "HOUR": 0,
+          "SERIAL.NO": 0,
+          "MANUAL_ID": 0,
+          "buzz": 0,
+          "COLOR": 0,
+          "POS": 0,
+          "LAT": 0,
+          "LON": 0
+        },
+        "coordinate_fields": [
+          "LAT",
+          "LON"
+        ],
+        "coordinate_pair_count": 4,
+        "coordinates_by_tower_and_height": [
+          {
+            "COLOR": "green",
+            "POS": "above",
+            "LAT": "4°2'30\" N",
+            "LON": "52°40'30\" W",
+            "rows": 11776
+          },
+          {
+            "COLOR": "red",
+            "POS": "below",
+            "LAT": "4°2'30\" N",
+            "LON": "52°40'30\" W",
+            "rows": 2631
+          },
+          {
+            "COLOR": "green",
+            "POS": "below",
+            "LAT": "4°2'30\" N",
+            "LON": "52°40'30\" W",
+            "rows": 1341
+          },
+          {
+            "COLOR": "red",
+            "POS": "above",
+            "LAT": "4°2'30\" N",
+            "LON": "52°40'30\" W",
+            "rows": 375
+          }
+        ]
+      },
+      {
+        "name": "README.txt",
+        "sha256": "07648429986c4722e0f69e95c198cb2fdb1b318c73ea893e7f3aece488c5ec2b",
+        "size": 6921,
+        "encoding": "utf-8-sig",
+        "coordinate_height_effort_mentions": [
+          "The data in this repository are sound files from an acoustic monitoring study of bats in French Guiana. There were two canopy towers in which passive monitoring occurred from; one was painted green and one painted red. We recorded bat activity at the top (above) and bottom (below) each canopy tower. In the repository, there are 9 .zip files containing bat echolocation calls (Below_Green.zip, Below_Red.zip, Above_Red.zip, and 5 files for Above Green that are sorted by date: \"Above_Green_2018_04_10-11.zip\", \"Above_Green_2018_04_12-13.zip\", \"Above_Green_2018_04_14-15.zip\", \"Above_Green_2018_04_16-17.zip\", \"Above_Green_2018_04_18-19.zip\"). There are multiple files for above the green tower because bat activity at this location was much higher than for the other locations, and large file sizes were causing upload issues for Zenodo.",
+          "We worked at the Saut Pararé Nourages research station (4°2′30″ N, 52°40′30″ W), French Guiana from the evening of 10 April 2018, to the morning of 19 April 2018 in the wet season. The area contains a dense, nearly undisturbed old-growth rainforest, dominated by Burseraceae trees. This location has a humid climate (300 cm of precipitation per year) with a short dry season from mid-August to mid-November with less than 10 cm of rainfall (Joetzjer et al., 2017). Mean monthly air temperature in this location ranges from 25.5 °C in January to 27.5 °C in October (Obregon et al., 2011). We sampled above and below the forest canopy at two canopy towers (180 m apart), which are a part of the COPAS infrastructure (Gottsberger & Döring, 1995; Gottsberger, 2017). Canopy towers were 45 m high (Gottsberger, 2017), placing them above the nearby forest canopy which was approximately 40 m high or less (Joetzjer et al., 2017).",
+          "We conducted paired sampling on top of and below the canopy towers, to get a measure of bat activity above the forest canopy and within the forest understory, respectively. At each sample site, we deployed a passive acoustic monitoring unit (Song Meter SM3) with an omnidirectional ultrasonic microphone (SMU; Wildlife Acoustics, MA, USA). To reduce echoes in recordings, microphones on canopy towers were attached to the ends of 2 m poles, which in turn were attached to the COPAS platform. Thus the above-canopy microphones were 45 m off the ground. The passive acoustic monitoring units in the forest understory were placed in relatively open, non-dense flyways that had little vegetation. The microphones were also attached to the ends 2 m poles as above, which were in turn attached to the trunks of trees, 1.5 m off the ground, far from any vegetation to reduce echoes. The absolute detection range of the microphones is dependent on many factors including sonar emission intensity, ambient background sound levels and the frequency of the signal. Conservative detection estimates are between 8 and 30 m for a sonar emission of 100–120 dB, a peak frequency of 30–50 kHz, and a 20 dB background sound level, with no interfering vegetation (Agranat, 2014). Further, the vegetation of the forest canopy formed a barrier to the transmission of the short ultrasonic wavelengths of bat echolocation between the recorders. Thus it was exceedingly unlikely that both acoustic monitors simultaneously detected bats both above and below the canopy. We left passive acoustic monitors in the field for the duration of the study, and they were programmed to automatically turn on at sunset and off at sunrise (12 h per night × 9 nights × 4 locations = 432 monitored hours) and to record with a 16-bit depth, 384 kHz sample rate, with an internal 16 kHz high pass filter, and a 1.5 ms minimum trigger duration.",
+          "Bat recordings were batch processed with Sonobatch automatic scrubbing software to exclude files that did not contain bat calls (Szewczak, 2015). We then visualized the remaining 16,123 sequences with Kaleidoscope Software (version 4.3.2; Wildlife Acoustics, MA, USA) and identified the calls following the libraries of Amazonian bat echolocation (López-Baucells, 2018) and echolocation characteristics from the literature (Barataud et al., 2013; Arias-Aguilar et al., 2018). When possible, we identified bat calls to the species level or identified the call as an acoustic complex when species-level identification was impossible (López-Baucells, 2018; Torrent et al., 2018). Our data included a total of 13 species and eight acoustic complexes, with a total of 21 sonotypes from the families Emballonuridae, Molossidae, Mormoopidae, Phyllostomidae and Vespertilionidae (Table 1). We defined bat activity as the number of bat passes per hour each night. A bat pass is a sequence of 5-s recording that has a minimum of two recognizable search-phase calls per species (Torrent et al., 2018; Appel et al., 2019)."
+        ]
+      }
+    ]
+  },
+  "source_headers_sha256": "34b201634eaa284cab1925b1bd6c20ead31f434e37e3bb794b14f64422b79e47",
+  "selected_tile_count": 8,
+  "downloaded_bytes": 41248251,
+  "embedded_crs_diagnostic": {
+    "crs": "EPSG:2971",
+    "horizontal_crs": "PROJCRS[\"CSG67 / UTM zone 22N\",BASEGEOGCRS[\"CSG67\",DATUM[\"Centre Spatial Guyanais 1967\",ELLIPSOID[\"International 1924\",6378388,297,LENGTHUNIT[\"metre\",1]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],ID[\"EPSG\",4623]],CONVERSION[\"UTM zone 22N\",METHOD[\"Transverse Mercator\",ID[\"EPSG\",9807]],PARAMETER[\"Latitude of natural origin\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-51,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"Scale factor at natural origin\",0.9996,SCALEUNIT[\"unity\",1],ID[\"EPSG\",8805]],PARAMETER[\"False easting\",500000,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1]],USAGE[SCOPE[\"Engineering survey, topographic mapping.\"],AREA[\"French Guiana - coastal area east of 54°W.\"],BBOX[3.43,-54,5.81,-51.61]],ID[\"EPSG\",2971]]",
+    "wkt": "PROJCRS[\"CSG67 / UTM zone 22N\",BASEGEOGCRS[\"CSG67\",DATUM[\"Centre Spatial Guyanais 1967\",ELLIPSOID[\"International 1924\",6378388,297,LENGTHUNIT[\"metre\",1]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],ID[\"EPSG\",4623]],CONVERSION[\"UTM zone 22N\",METHOD[\"Transverse Mercator\",ID[\"EPSG\",9807]],PARAMETER[\"Latitude of natural origin\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8801]],PARAMETER[\"Longitude of natural origin\",-51,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"Scale factor at natural origin\",0.9996,SCALEUNIT[\"unity\",1],ID[\"EPSG\",8805]],PARAMETER[\"False easting\",500000,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1]],USAGE[SCOPE[\"Engineering survey, topographic mapping.\"],AREA[\"French Guiana - coastal area east of 54°W.\"],BBOX[3.43,-54,5.81,-51.61]],ID[\"EPSG\",2971]]",
+    "epsg": 2971,
+    "shifts_m": [
+      112.88886397362118,
+      112.88631505942202,
+      112.91377127131638
+    ],
+    "transform_accuracy_m": 10
+  },
+  "error_type": "ValueError",
+  "error": "embedded horizontal CRS differs by >1m from catalogue; recompute support before processing",
+  "run_id": 48969855966,
+  "job_id": 150617951425,
+  "decision": "All 16123 published bat ID rows share identical study-location latitude/longitude across towers/strata. Actual first LAZ embedded EPSG:2971 CSG67 vs catalogue EPSG:2972 RGFG95; local shifts 112.89m, datum operation nominal accuracy 10m. Coordinate conflict unresolved: do not adopt either as true physical frame. Next bounded processing as two explicit coordinate hypotheses, no tower assignments or ecological association."
+}
