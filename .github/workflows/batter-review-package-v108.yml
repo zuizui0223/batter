@@ -1,0 +1,25 @@
+name: Letter review package v1.0.8
+on:
+  push:
+    branches: [paper/vertical-functional-geometry-consolidated-20261212]
+    paths: ['.github/workflows/batter-review-package-v108.yml']
+permissions:
+  contents: read
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy editorial package and verify exact manuscript
+        run: |
+          mkdir -p review
+          cd manuscripts/forest_structure_resources
+          test "$(git hash-object MANUSCRIPT_EN_v1.0.8_geometry.md)" = "54745da76cddec025ea59d0d1ee1775ddd177495"
+          cp MANUSCRIPT_EN_v1.0.8_geometry.md CURRENT_EVIDENCE_CROSSWALK_v1.0.8.md REVIEW_PACKAGE_PREFLIGHT_v1.0.8.md REPRODUCIBILITY_INDEX_v1.0.7.json REPRODUCIBILITY_PREFLIGHT_PROTOCOL_v1.0.7.md reproducibility_preflight.py PRIMARY_SOURCE_BIBLIOGRAPHY_v1.0.7.md PRIMARY_SOURCE_BIBLIOGRAPHY_v1.0.7.csv FIELD_SOURCE_LEDGER_v1.0.2.csv GEOMETRY_SUPPLEMENT_v1.0.md GEOMETRY_UPDATE_20261211.md GEOMETRY_UPDATE_20261212.md NDT_SUPPLEMENT_EN_v0.9.md FIGURE_CAPTIONS_v1.0.6_geometry.md FIGURE_BUILD_RECEIPT_v1.0.6_geometry.json HISTORICAL_COVERAGE_v0.9.8.csv NDT_SOURCE_LEDGER_v0.9.csv RESOURCE_ACCESS_LEDGER_v0.8.csv LINEAGE_TRANSFER_LEDGER_v0.7.csv PCC_EVIDENCE_LEDGER_v0.6.csv EVIDENCE_LEDGER_v0.4.csv ../../review/
+          cd ../../review
+          sha256sum * > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: batter-review-v1.0.8
+          path: review/
