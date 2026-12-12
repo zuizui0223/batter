@@ -1,0 +1,74 @@
+{
+  "status": "SOURCE_OR_QC_STOP",
+  "scope": "Locality-only engineering screen, no exact tower linkage or biological association",
+  "radius_m": 100,
+  "ground_margin_m": 20,
+  "ground_interpolation": "class 2 points, median 2m cells, linear TIN with nearest cell <=5m; no extrapolation",
+  "limits": [
+    "Nominal LAS bounds and observed returns do not establish ray-traced free air.",
+    "Ground class required; no height model if unavailable.",
+    "Return histograms are sensor sampling distributions, not PAVD, vegetation volume or flight occupancy.",
+    "The two centers are separate locality references, not Red and Green towers."
+  ],
+  "tiles": [],
+  "sites": {},
+  "bat_raw_metadata": {
+    "status": "VERIFIED",
+    "files": [
+      {
+        "name": "FrenchGuianaBatIDs.csv",
+        "sha256": "5aba77fa9a342c8bd3d41cbd6b83b511505845ff9c2d22f2241e37c58d969aa9",
+        "size": 1851314,
+        "encoding": "cp1252",
+        "rows": 16123,
+        "columns": [
+          "IN.FILE",
+          "DATE",
+          "TIME",
+          "HOUR",
+          "SERIAL.NO",
+          "MANUAL_ID",
+          "buzz",
+          "COLOR",
+          "POS",
+          "LAT",
+          "LON"
+        ],
+        "missing": {
+          "IN.FILE": 0,
+          "DATE": 0,
+          "TIME": 0,
+          "HOUR": 0,
+          "SERIAL.NO": 0,
+          "MANUAL_ID": 0,
+          "buzz": 0,
+          "COLOR": 0,
+          "POS": 0,
+          "LAT": 0,
+          "LON": 0
+        },
+        "coordinate_fields": []
+      },
+      {
+        "name": "README.txt",
+        "sha256": "07648429986c4722e0f69e95c198cb2fdb1b318c73ea893e7f3aece488c5ec2b",
+        "size": 6921,
+        "encoding": "utf-8-sig",
+        "coordinate_height_effort_mentions": [
+          "The data in this repository are sound files from an acoustic monitoring study of bats in French Guiana. There were two canopy towers in which passive monitoring occurred from; one was painted green and one painted red. We recorded bat activity at the top (above) and bottom (below) each canopy tower. In the repository, there are 9 .zip files containing bat echolocation calls (Below_Green.zip, Below_Red.zip, Above_Red.zip, and 5 files for Above Green that are sorted by date: \"Above_Green_2018_04_1",
+          "We worked at the Saut Pararé Nourages research station (4°2′30″ N, 52°40′30″ W), French Guiana from the evening of 10 April 2018, to the morning of 19 April 2018 in the wet season. The area contains a dense, nearly undisturbed old-growth rainforest, dominated by Burseraceae trees. This location has a humid climate (300 cm of precipitation per year) with a short dry season from mid-August to mid-November with less than 10 cm of rainfall (Joetzjer et al., 2017). Mean monthly air temperature in thi",
+          "We conducted paired sampling on top of and below the canopy towers, to get a measure of bat activity above the forest canopy and within the forest understory, respectively. At each sample site, we deployed a passive acoustic monitoring unit (Song Meter SM3) with an omnidirectional ultrasonic microphone (SMU; Wildlife Acoustics, MA, USA). To reduce echoes in recordings, microphones on canopy towers were attached to the ends of 2 m poles, which in turn were attached to the COPAS platform. Thus the",
+          "Bat recordings were batch processed with Sonobatch automatic scrubbing software to exclude files that did not contain bat calls (Szewczak, 2015). We then visualized the remaining 16,123 sequences with Kaleidoscope Software (version 4.3.2; Wildlife Acoustics, MA, USA) and identified the calls following the libraries of Amazonian bat echolocation (López-Baucells, 2018) and echolocation characteristics from the literature (Barataud et al., 2013; Arias-Aguilar et al., 2018). When possible, we identi"
+        ]
+      }
+    ]
+  },
+  "source_headers_sha256": "34b201634eaa284cab1925b1bd6c20ead31f434e37e3bb794b14f64422b79e47",
+  "selected_tile_count": 8,
+  "downloaded_bytes": 41248251,
+  "error_type": "ValueError",
+  "error": "unexpected embedded CRS",
+  "run_id": 48969688872,
+  "job_id": 150617421962,
+  "decision": "Actual LAZ file downloaded 41,248,251 bytes; verified header against earlier range request, stopped before point analysis due embedded CRS mismatch. Raw acoustic identification CSV decoded as cp1252 and verified hash; contains LAT/LON fields, but previous regex omitted abbreviated fields, values not yet inspected. Patch c3f5b4ab7d5499734439f33902d7e6986fca372b reports coordinate pairs and compares horizontal CRS at fixed probes. No exact tower or point-profile admission yet."
+}
