@@ -1,0 +1,37 @@
+name: Nouragues observed-ray voxel pilot
+on:
+  push:
+    branches: [analysis/local-pointcloud-configuration-gate-20261212]
+    paths:
+      - '.github/workflows/nouragues-ray-voxel.yml'
+      - 'prospective/local_pointcloud_configuration/nouragues_ray_voxel.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  voxel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      NUMBA_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests numpy pandas scipy numba 'laspy[lazrs]'
+      - run: python -m py_compile prospective/local_pointcloud_configuration/nouragues_ray_voxel.py
+      - run: python prospective/local_pointcloud_configuration/nouragues_ray_voxel.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nouragues-ray-voxel
+          path: |
+            ray_voxel_output/receipt.json
+            ray_voxel_output/voxel_*.npz
+          if-no-files-found: warn
+          retention-days: 90
