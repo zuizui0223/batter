@@ -1,0 +1,26 @@
+name: BatVerticalDB systematic bibliography census
+on:
+  push:
+    branches: [analysis/bat-vertical-db-systematic-search-20261213]
+    paths:
+      - 'prospective/bat_vertical_db/systematic_search/**'
+      - '.github/workflows/bat-vertical-db-systematic-search-v02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test deduplication
+        run: python3 prospective/bat_vertical_db/systematic_search/search.py --self-test
+      - name: Execute frozen public-index queries
+        run: python3 prospective/bat_vertical_db/systematic_search/search.py --out search_receipt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bat-vertical-search-v02
+          path: search_receipt/
+          if-no-files-found: warn
