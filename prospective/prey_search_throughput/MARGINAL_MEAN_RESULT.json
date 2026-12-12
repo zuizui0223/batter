@@ -1,0 +1,103 @@
+{
+  "classification": "Outcome-aware descriptive decomposition of published GLMM predicted means, not trial-level estimates",
+  "source": "Prakash et al. 2021 doi:10.1242/jeb.233262, supplementary R code and Tables S1–S3, https://www.academia.edu/84417201/Acoustically_eavesdropping_bat_predators_take_longer_to_capture_katydid_prey_signalling_in_aggregation",
+  "source_values": {
+    "S": {
+      "time_s": 3.281,
+      "passes": 0.28
+    },
+    "SC": {
+      "time_s": 10.496,
+      "passes": 0.922
+    },
+    "A": {
+      "time_s": 23.49,
+      "passes": 3.417
+    },
+    "AC": {
+      "time_s": 22.443,
+      "passes": 3.07
+    }
+  },
+  "states": {
+    "S": {
+      "time_s": 3.281,
+      "passes": 0.28,
+      "pass_equivalent": 1.28,
+      "time_per_pass_equivalent": 2.56328125
+    },
+    "SC": {
+      "time_s": 10.496,
+      "passes": 0.922,
+      "pass_equivalent": 1.9220000000000002,
+      "time_per_pass_equivalent": 5.460978147762747
+    },
+    "A": {
+      "time_s": 23.49,
+      "passes": 3.417,
+      "pass_equivalent": 4.417,
+      "time_per_pass_equivalent": 5.318089200815033
+    },
+    "AC": {
+      "time_s": 22.443,
+      "passes": 3.07,
+      "pass_equivalent": 4.07,
+      "time_per_pass_equivalent": 5.5142506142506145
+    }
+  },
+  "contrasts": {
+    "S->SC": {
+      "time_ratio": 3.1990246875952453,
+      "pass_equivalent_ratio": 1.5015625000000001,
+      "time_per_equivalent_ratio": 2.130463891842827,
+      "log_time": 1.1628459782227687,
+      "log_pass_equivalent": 0.40650623261657504,
+      "log_time_per_equivalent": 0.7563397456061935
+    },
+    "A->AC": {
+      "time_ratio": 0.9554278416347383,
+      "pass_equivalent_ratio": 0.9214398913289564,
+      "time_per_equivalent_ratio": 1.0368856944719014,
+      "log_time": -0.04559603711244379,
+      "log_pass_equivalent": -0.08181773315988565,
+      "log_time_per_equivalent": 0.03622169604744193
+    },
+    "S->A": {
+      "time_ratio": 7.159402621152087,
+      "pass_equivalent_ratio": 3.45078125,
+      "time_per_equivalent_ratio": 2.0747193468586533,
+      "log_time": 1.9684265446918567,
+      "log_pass_equivalent": 1.2386006546828636,
+      "log_time_per_equivalent": 0.7298258900089931
+    },
+    "SC->AC": {
+      "time_ratio": 2.1382431402439024,
+      "pass_equivalent_ratio": 2.117585848074922,
+      "time_per_equivalent_ratio": 1.00975511438545,
+      "log_time": 0.7599845293566443,
+      "log_pass_equivalent": 0.7502766889064029,
+      "log_time_per_equivalent": 0.009707840450241662
+    },
+    "S->AC": {
+      "time_ratio": 6.8402925937214265,
+      "pass_equivalent_ratio": 3.1796875,
+      "time_per_equivalent_ratio": 2.1512468108018243,
+      "log_time": 1.922830507579413,
+      "log_pass_equivalent": 1.156782921522978,
+      "log_time_per_equivalent": 0.7660475860564351
+    }
+  },
+  "interaction": {
+    "time_ratio": 0.2986622283158895,
+    "pass_equivalent_ratio": 0.613654037929794,
+    "time_per_equivalent_ratio": 0.4866947984624171
+  },
+  "multiplicative_independence": {
+    "expected_combined_time_s": 75.14508991161232,
+    "observed_model_prediction_s": 22.443,
+    "ratio": 0.2986622283158895
+  },
+  "checks": 5,
+  "max_log_identity_error": 2.393918396847994e-16,
+  "notes": "P excludes final successful encounter, N=P+1 is a pass-equivalent count, not actual attempts; T/N is ratio of separate model means, not mean individual pass duration. No confidence intervals or new tests from rounded model outputs. Interaction already reported in source; only accounting decomposition is new."
+}
