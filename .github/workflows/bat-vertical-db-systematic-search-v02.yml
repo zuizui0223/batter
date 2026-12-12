@@ -17,10 +17,10 @@ jobs:
       - name: Test deduplication
         run: python3 prospective/bat_vertical_db/systematic_search/search.py --self-test
       - name: Execute frozen public-index queries
-        run: python3 prospective/bat_vertical_db/systematic_search/search.py --out search_receipt
+        run: python3 prospective/bat_vertical_db/systematic_search/search.py --out search_receipt --only oa_en_core oa_en_canopy oa_es dc_en
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bat-vertical-search-v02
+          name: bat-vertical-search-v02-retry1
           path: search_receipt/
           if-no-files-found: warn
