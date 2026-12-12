@@ -33,10 +33,12 @@ def zen(z):
         ret.update(title=m.get("title"),doi=m.get("doi"),license=m.get("license"),resource_type=m.get("resource_type"),related_identifiers=m.get("related_identifiers"),files=[])
         for k,f in enumerate(j.get("files",[])[:8]):
             rec={"key":f.get("key"),"size":f.get("size"),"checksum":f.get("checksum"),"link":(f.get("links") or {}).get("self")}
-            if rec["link"] and (rec["key"] or "").lower().endswith((".pdf",".csv",".tsv",".xlsx",".xls",".zip")) and (rec["size"] or 0)<=35_000_000:
+            if rec["link"] and (rec["key"] or "").lower().endswith((".pdf",".csv",".tsv",".xlsx",".xls",".zip",".rar")) and (rec["size"] or 0)<=35_000_000:
                 try:
                     bb,final,ct=get(rec["link"]);rec["sha256"]=hashlib.sha256(bb).hexdigest();rec["bytes"]=len(bb)
-                    if bb.startswith(b"%PDF"):rec.update(pdf_probe(bb,source+str(k)))
+                    if bb.startswith(b"%PDF"):
+                        try:rec.update(pdf_probe(bb,source+str(k)))
+                        except FileNotFoundError:rec["pdf_probe_pending"]="pdftotext unavailable; inspect local licensed copy"
                     # Preserve only openly licensed source files in the output artifact; no
                     # copyrighted or ambiguous-rights PDFs re-uploaded.
                     lic=m.get("license") or {}; lid=(lic.get("id","") if isinstance(lic,dict) else str(lic)).lower()

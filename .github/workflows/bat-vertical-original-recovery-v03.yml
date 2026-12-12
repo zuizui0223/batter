@@ -14,10 +14,12 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: python3 prospective/bat_vertical_db/original_recovery/recover.py
+      - run: |
+          cp prospective/bat_vertical_db/original_recovery/sources_retry.json prospective/bat_vertical_db/original_recovery/sources.json
+          python3 prospective/bat_vertical_db/original_recovery/recover.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bat-vertical-original-recovery-v03
+          name: bat-vertical-original-recovery-v03-retry1
           path: recovery_receipt/
           if-no-files-found: warn
