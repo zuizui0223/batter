@@ -1,0 +1,55 @@
+{
+  "status": "FIRST_RUN_INVALID_GEOMETRY_STOP",
+  "sources": {
+    "1515_flight_footprints": {
+      "url": "https://data.ornldaac.earthdata.nasa.gov/public/global_vegetation/Forested_Areas_Amazonas_Brazil/comp/amazonas_lidar_footprints.kmz",
+      "final_url": "https://d3o6w55j8uz1ro.cloudfront.net/s3-d0f68fa49c8cba12794bb586349f2341/ornl-cumulus-prod-public.s3.us-west-2.amazonaws.com/global_vegetation/Forested_Areas_Amazonas_Brazil/comp/amazonas_lidar_footprints.kmz",
+      "bytes": 440496,
+      "sha256": "58143e41a943ef15e55b88bb5b5527095f62cc0188449321abf72856ff59da7e",
+      "all_polygons": 28,
+      "invalid_polygons": 21,
+      "near_region_polygons": 1,
+      "counts": {
+        "100": {
+          "any_overlap": 0,
+          "at_least_80_percent": 0,
+          "center_inside": 0
+        },
+        "250": {
+          "any_overlap": 0,
+          "at_least_80_percent": 0,
+          "center_inside": 0
+        },
+        "500": {
+          "any_overlap": 0,
+          "at_least_80_percent": 0,
+          "center_inside": 0
+        }
+      },
+      "status": "NOMINAL_SCREEN_COMPLETE"
+    },
+    "1644_tile_inventory": {
+      "status": "DISCOVERY_STOP",
+      "error": "ValueError: unique public inventory KMZ not discovered: []"
+    }
+  },
+  "limits": [
+    "Candidate thesis crosswalk; not verified canopy GPS.",
+    "KMZ coverage is nominal; point-return coverage and time/disturbance gates still required.",
+    "1644 inventory tiles, if available, are tile bounds, not observed flight coverage."
+  ],
+  "1644_catalog_inventory_candidates": [
+    {
+      "name": "LiDAR_Forest_Inventory_Brazil.cms_brazil_lidar_tile_inventory.csv",
+      "id": "G3012891627-ORNL_CLOUD"
+    },
+    {
+      "name": "LiDAR_Forest_Inventory_Brazil.cms_brazil_lidar_tile_inventory.kmz",
+      "id": "G3012899107-ORNL_CLOUD"
+    }
+  ],
+  "1644_inventory_query_count": 0,
+  "run_id": 48963431950,
+  "job_id": 150597714592,
+  "note": "21 of 28 polygons were discarded by original parser; the first zero-overlap result is NOT accepted as a complete footprint audit. Geometry repair and envelope upper-bound screen triggered in run 48963549842."
+}
