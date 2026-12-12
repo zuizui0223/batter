@@ -1,0 +1,21 @@
+# Decision — accessibility costs depend on prey arrangement; trial-level decomposition not admitted
+2026-12-12 JST. Outcome-aware extension of Baker prey-access bound. Protocol 6c693b713af491c87698991bf983de3829d8e4a2; public-source script 13f348db03093482b8cdad25c23a25d689db3cbf; workflow 9edc25cdc80b284e8d5bec60b2806d2ba1d8cd25, run 48968789914 / job 150614613882, completed successfully as a source gate, not an analysis success. Marginal result 96ccc098a7dd6092e9d4a29b737e20ceb7c16a83; intake receipt 123ed6d039f9b7919b5e0ff8e740a8d7da0bea33. No original model, main, or manuscript modification.
+
+## Source and observed boundary
+Prakash H, Greif S, Yovel Y, Balakrishnan R (2021), DOI 10.1242/jeb.233262, https://pubmed.ncbi.nlm.nih.gov/34047777/. Methods and supplementary tables/code at https://www.academia.edu/84417201/Acoustically_eavesdropping_bat_predators_take_longer_to_capture_katydid_prey_signalling_in_aggregation. Megaderma spasma in flight-cage tasks, playback of single/aggregate katydid calls, vegetation absent/present. Distinct choice experiment 13/17 approaching individuals choose aggregated signals; this is not a natural encounter rate. Capture timing starts at entry to experimental arena, ends with prey in mouth. P counts close passes before capture. Source's complete four-task subset n=13 bats. Original GLMM interaction for time already reported, not newly discovered.
+
+## New descriptive estimand
+For published predicted means, Tbar is seconds and Pbar is mean passes before capture. Define Nbar=Pbar+1 and Dbar=Tbar/Nbar. Exact accounting identity, not actual pass duration, capture probability, energy or causal mediation. Individual geometric ratios cannot be inferred from separate GLMM means.
+| Treatment | Tbar | Pbar | Dbar |
+|---|---:|---:|---:|
+| S |3.281|.280|2.563281|
+| SC |10.496|.922|5.460978|
+| A |23.490|3.417|5.318089|
+| AC |22.443|3.070|5.514251|
+S->SC T/N/D ratios 3.199025/1.501563/2.130464; S->A 7.159403/3.450781/2.074719; A->AC .955428/.921440/1.036886; SC->AC 2.138243/2.117586/1.009755. Multiplicative separability on capture time would predict AC=75.145090 s; source prediction 22.443 s (ratio .298662), factorized into pass-equivalent interaction .613654 and time-per-equivalent interaction .486695. Five arithmetic identity checks max error 2.394e-16. This is a calculation on rounded published model predictions; no new sampling CI or significance tests. Do not interpret near-zero A->AC difference as equivalence. Fixed-prey task results cannot estimate forest-layer accessibility, trait-specific coefficients, realized prey intake, field movement, detection, or population activity.
+
+## Data gate and next step
+Dryad DOI 10.5061/dryad.pk0p2ngng publicly listed CC0, version 119506/versionNumber4. SSCAAC.csv file 693766, 3884 bytes, expected SHA256 965a6113e01a078684ba2683d6771a025ac8669184411d4f5e09f1531249841b. Public metadata and file list obtained HTTP 200; both documented API download routes returned HTTP 401; public landing page did not provide a usable directly advertised archive link to the script. No bypass attempted, no raw CSV bytes obtained. Source admitted for marginal descriptive readout only. Complete-case analysis and bootstrap not run; do not claim 52 observations analyzed. Existing script can process exact source once legitimately obtained, after matching expected hash and author's headers/design. User may upload SSCAAC.csv from https://doi.org/10.5061/dryad.pk0p2ngng; no email sent or token assumed.
+
+## Implication for batter
+Keep resource amount, approach opportunity, localization/acquisition cost and recording probability as separate concepts. A single universally separable vegetation penalty times resource abundance is not a general mechanistic law: the published controlled task illustrates context-specific acquisition cost. This is not independent support for the observed digit/PF switching mechanism. Current atlas remains conditional suitability and relative allocation; no operational access multiplier installed. Do not accumulate further model-mean proxies as new field evidence. Priority is actual paired individual or taxon/site/layer resource and activity records, with effort and detector calibration. Decision: MARGINAL_ACQUISITION_ACCOUNTING_COMPLETE / TRIAL_LEVEL_SOURCE_STOP / NO_FIELD_ACCESS_CALIBRATION.
