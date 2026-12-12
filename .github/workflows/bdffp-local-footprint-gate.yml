@@ -1,0 +1,37 @@
+name: BDFFP local LiDAR footprint gate
+on:
+  push:
+    branches: [analysis/local-pointcloud-configuration-gate-20261212]
+    paths:
+      - '.github/workflows/bdffp-local-footprint-gate.yml'
+      - 'prospective/local_pointcloud_configuration/bdffp_footprint_gate.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  footprints:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: bdffp-local-pointcloud-gate
+          run-id: 48963211160
+          github-token: ${{ github.token }}
+          path: prior
+      - run: python -m pip install shapely pyproj
+      - run: python -m py_compile prospective/local_pointcloud_configuration/bdffp_footprint_gate.py
+      - run: python prospective/local_pointcloud_configuration/bdffp_footprint_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bdffp-local-footprint-gate
+          path: prospective/local_pointcloud_configuration/footprint_output/
+          retention-days: 90
