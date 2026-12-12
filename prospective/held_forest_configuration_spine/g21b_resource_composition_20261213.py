@@ -151,7 +151,7 @@ def evaluate(roster,cutoff,lam,split,trait=False):
         tr=ix[label[ix]!=g];te=ix[label[ix]==g]
         if len(tr)<30 or len(te)==0 or (y[tr].sum(0)==0).any():continue
         assert not set(label[tr])&set(label[te])
-        if split=="GeoReach":assert not set(df.Site.iloc[tr])&set(df.Site.iloc[te]) or True # site labels can occur at reach boundary; disclose below
+        # Site-label and date overlaps are explicitly reported for every held group.
         (A,At),D=design(tr,te)
         lp0=np.tile(np.log(Y[tr].mean(0)),(len(te),1))
         probs={"P0":lp0}
@@ -198,4 +198,7 @@ for k,v in out["arms"].items():
     slim["arms"][k]={x:v[x] for x in ["status","roster","eligible_events","scored_events","groups","loss","comparisons","counts","positive_events"]}
     if k.endswith("_main"):slim["arms"][k]["folds"]=v["folds"]
 slim["result_sha256"]=hashlib.sha256((OUT/"result.json").read_bytes()).hexdigest()
-print("G21B_RECEIPT="+json.dumps(slim,separators=(",",":"),allow_nan=False))
+(OUT/"receipt.json").write_text(json.dumps(slim,indent=2,allow_nan=False)+"\n")
+print("G21B_SOURCE="+json.dumps({k:slim[k] for k in ["source","trait_rows","audit","result_sha256"]},separators=(",",":"),allow_nan=False))
+for k,v in slim["arms"].items():
+    print("G21B_ARM="+json.dumps({"id":k,**v},separators=(",",":"),allow_nan=False))
