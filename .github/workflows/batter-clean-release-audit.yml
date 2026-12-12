@@ -1,0 +1,24 @@
+name: Batter clean release replay
+on:
+  push:
+    branches: [paper/vertical-functional-geometry-release-audit-20261212]
+    paths: ['.github/workflows/batter-clean-release-audit.yml','manuscripts/forest_structure_resources/release_audit/clean_replay.py']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 manuscripts/forest_structure_resources/release_audit/clean_replay.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-replay-receipt
+          path: release_receipt.json
