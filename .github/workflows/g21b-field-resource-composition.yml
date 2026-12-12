@@ -1,0 +1,43 @@
+name: G21b field resource composition transfer
+on:
+  push:
+    branches: [analysis/fd-transfer-error-geometry-20261212]
+    paths: ['.github/workflows/g21b-field-resource-composition.yml','prospective/held_forest_configuration_spine/g21b_resource_composition_20261213.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/held_forest_configuration_spine/g21b_resource_composition_20261213.py
+      - uses: actions/checkout@v4
+        with:
+          ref: 96ca71a77b4ced7679f6425efa7f7a05b907cfaa
+          path: db-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/batter_vertical_db/macro_v3/batter_vertical_db_v3.sqlite.zip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests numpy pandas scipy
+      - name: Run frozen held-reach and held-year comparisons
+        run: python prospective/held_forest_configuration_spine/g21b_resource_composition_20261213.py db-source/prospective/batter_vertical_db/macro_v3/batter_vertical_db_v3.sqlite.zip output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g21b-field-resource-composition
+          path: output/
+          retention-days: 90
