@@ -35,7 +35,7 @@ def save(n,b,meta=None):
 n="elife-84190-supp1-v1.xlsx"
 b=get("https://cdn.elifesciences.org/articles/84190/"+n,1000000)
 if b:save(n,b)
-base="https://data.mendeley.com/public-api/datasets/smx7n93syw/files?version=1"
+base="https://data.mendeley.com/public-api/datasets/smx7n93syw/files?version=1&folder_id=root"
 b=get(base,1000000)
 if b:
     try:
