@@ -71,8 +71,17 @@ try:
     s=d['9_24_singletons_obsref.mat'];g=d['9_24_obsref.mat']
     obs=s['mu_obs'];wall=s['wall']
     assert obs.shape==(18,3) and wall.shape==(5,3)
-    assert np.array_equal(obs,g['mu_obs']) and np.array_equal(wall,g['wall']),'within-night geometry mismatch'
     assert np.isfinite(obs).all() and np.isfinite(wall).all()
+    R['geometry_equality']={}
+    for key,u,v in [('centres',obs,g['mu_obs']),('wall',wall,g['wall'])]:
+        assert u.shape==v.shape and np.isfinite(v).all()
+        delta=u-v
+        distances=np.linalg.norm(u[:,None,:]-v[None,:,:],axis=2)
+        up=np.linalg.norm(u[:,None,:]-u[None,:,:],axis=2)
+        vp=np.linalg.norm(v[:,None,:]-v[None,:,:],axis=2)
+        R['geometry_equality'][key]={'shape':list(u.shape),'exact':bool(np.array_equal(u,v)),'max_abs_xyz_m':float(np.max(np.abs(delta))),'max_abs_xy_m':float(np.max(np.abs(delta[:,:2]))),'max_row_distance_m':float(np.max(np.linalg.norm(delta,axis=1))),'nearest_order_matches':int((np.argmin(distances,axis=1)==np.arange(len(u))).sum()),'max_pairwise_distance_difference_m':float(np.max(np.abs(up-vp)))}
+    save()
+    assert all(z['max_abs_xyz_m']<=1e-8 and z['nearest_order_matches']==z['shape'][0] for z in R['geometry_equality'].values()),'within-night geometry mismatch exceeds numerical tolerance'
     obs=obs[:,:2];wall=wall[:,:2]
     assert len(np.unique(obs,axis=0))==18
     origin=wall.mean(axis=0);_,_,v=np.linalg.svd(wall-origin,full_matrices=False)
