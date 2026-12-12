@@ -1,0 +1,22 @@
+# G12b decision — overall spacing deficit is compatible with sampling and shrinkage; species-level local prediction discrepancy remains
+2026-12-12 JST. Protocol frozen at 1cf2402ef5fa4096babc1da16b619ec31286c7e2; executable ef7c2aa4e4f7c2a6c256bb72e70e4e9dcc958220; result dcfb18170a4623f51d6304cdc6656de5eff49a6a. Connected JS execution, standalone Node CLI not separately executed. 645 observed target/prediction/metric and design checks, maximum absolute error 1.9993e-11. 499 replicates x 6 references x 2 count cutoffs = 5988; training refitted for each held forest in each replicate via equivalent precomputed ridge weights. Overlapping rosters reuse one panel-species count draw. No new observations.
+
+## Primary (12 forests, 16 taxa, 42 rosters, capture >=5)
+Full-count additive plug-in model with original effort offset, unit species/panel ridge penalty, no species-by-panel interaction. Count-cap fit and beta-binomial rho=.02/.05 are illustrative sensitivities, not calibrated overdispersion. Target logit uses original cap30+.5. R is normalized allocation variance, F is between-layer Rao fraction, MSE is corrected logit MSE. Forest-equal, panels/rosters nested.
+
+| Statistic | Observed | Full binomial mean [central 95%] | Full rho=.05 mean [central 95%] | Cap30 rho=.05 mean [central 95%] |
+|---|---:|---:|---:|---:|
+| R observed minus M1 | .046588 | .044396 [.017185,.072867] | .059274 [.026225,.096730] | .060632 [.028963,.096362] |
+| Corrected logit MSE | 2.143519 | 1.013766 [.698538,1.429216] | 1.361126 [.931844,1.888665] | 1.379578 [.891153,1.951071] |
+| Digit distribution-oracle MAE gain | .051078 | .026644 [.010395,.042653] | .029630 [.008667,.050006] | .034815 [.011438,.057689] |
+| PF distribution-oracle MAE gain | .052558 | .026589 [.012939,.041202] | .031387 [.011416,.051043] | .030651 [.011500,.053262] |
+
+R excess lies inside every simulated reference range (upper-tail fractions .410–.784); its existence is not evidence of ecological expansion. The point estimate of logit MSE is beyond every central 95% reference (upper-tail .002–.010); measured residual is not exhausted by these additive reference settings. This could reflect unmodeled forest shifts, taxon-specific allocation, catchability/strata, or clustering not captured by row beta-binomial; do not equate with identified species×forest ecology. Both oracle gains exceed strict binomial central intervals; digit and PF gains do not both exceed all overdispersed references, notably cap30 rho=.05. Signed digit deficit is within all primary central intervals; signed PF deficit exceeds both strict binomial intervals but not all overdispersed intervals. No calibrated hypothesis test or universal rank/spacing ordering.
+
+## Strict count sensitivity
+Five forests, eight taxa, nine rosters. R excess .031932 lies inside all six intervals; logit MSE 1.328982 exceeds both strict binomial upper quantiles but is within three of four overdispersed intervals. Both distribution-oracle gains have mixed reference excess. The broad taxon gate fails. Audio not simulated; recording units/effort not comparable. No claim of independent replication.
+
+## Mechanism boundary
+Existing resource/observation analyses are not new validation: [VP10](https://github.com/zuizui0223/batter/blob/f7d69882afc6310576b410955a968413b3ceffe0/prospective/vertical_profile_observation_resource/VP10_DECISION.md) leaves taxon-specific directional detection unresolved; [habitat spacing](https://github.com/zuizui0223/batter/blob/57185dab2ca7ade7b9b4c17d1a27e4624f9e10f4/prospective/amana_floodplain_guild_contrast/HABITAT_CONTEXT_DECISION.md) shows two-layer aggregation can change signs and independent flooding replication is missing. [G3 magnitude audit](https://github.com/zuizui0223/batter/blob/fb4a388d71a4736701276a6d4f7e4a906c01a572/prospective/geometry_switch_margin_audit/DECISION.md) retains raw switches but not robust large switch magnitude. Do not promote a universal vegetation/resource spacing mechanism or calibrate atlas response from this archive. No further post-hoc threshold tuning. Independent paired multi-height resource, vegetation, detector effort and taxon-resolved use observations are the next evidentiary gate. Main/manuscript/atlas unchanged.
+
+Decision: R_EXCESS_COMPATIBLE_WITH_ADDITIVE_REFERENCE / PRIMARY_LOGIT_ERROR_EXCEEDS_ILLUSTRATIVE_REFERENCES / FD_ORACLE_EXCESS_SENSITIVE / MECHANISM_NOT_IDENTIFIED.
