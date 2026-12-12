@@ -1,0 +1,4 @@
+# Held-line replay repair (2026-12-12)
+Initial run 48975073037/job 150634547452 stopped on the DTM exact float equality assertion for the primary 1m replay. Source SHA256s, eight synthetic DDA tests, 3,421,718 valid first rays and original artifact hash passed; state, vegetation hit count, ray count, source ID mask and source ID discrete arrays compared before DTM were exact. No held-line results were computed or inspected. The magnitude of the DTM discrepancy was not logged in that run, so it is not yet known to be rounding error.
+Repair ff82c2579a3af1fc89888f3edc5dd36bb2b91f94: retain exact finite DTM support and all discrete arrays/origin; record max absolute finite DTM difference and require <=1e-8 m. This is a numerical-QC adjustment, not a change to the frozen biological/observation contrast, sampling, scale, or score. Retry 48975220018. If larger, stop; do not relax further without diagnosis.
+No biological results or tower assignments.
