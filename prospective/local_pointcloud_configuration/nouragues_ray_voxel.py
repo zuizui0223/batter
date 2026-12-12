@@ -147,7 +147,7 @@ def main():
     bad=np.r_[False,same&((a[1:,2]!=a[:-1,2]+1)|(a[1:,3]!=a[:-1,3]))]
     comp=(size==a[st,3])&(a[st,2]==1)&(a[en-1,2]==size)&(np.add.reduceat(bad.astype(np.int8),st)==0)
     R['pulse_inventory']={'groups':len(st),'complete':int(comp.sum()),'incomplete':int((~comp).sum())}
-    first=a[st[comp&np.isin(a[st,0],SRC_IDS)]],:7].copy()
+    first=a[st[comp&np.isin(a[st,0],SRC_IDS)],:7].copy()
     del a,st,en,size,bad,comp,same
     assert len(first)>1000
     t=first[:,1]
