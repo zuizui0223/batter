@@ -1,0 +1,42 @@
+name: Nouragues spatial tile transfer
+on:
+  push:
+    branches: [analysis/local-pointcloud-configuration-gate-20261212]
+    paths:
+      - '.github/workflows/nouragues-spatial-transfer.yml'
+      - 'prospective/local_pointcloud_configuration/nouragues_spatial_transfer.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    strategy:
+      fail-fast: false
+      matrix:
+        tile: ['314000_447000','314250_446250','313750_446750']
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      NUMBA_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests numpy pandas scipy numba 'laspy[lazrs]'
+      - run: python -m py_compile prospective/local_pointcloud_configuration/nouragues_spatial_transfer.py
+      - run: python prospective/local_pointcloud_configuration/nouragues_spatial_transfer.py "${{ matrix.tile }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nouragues-spatial-${{ matrix.tile }}
+          path: |
+            spatial_transfer_output/receipt.json
+            spatial_transfer_output/matched_*.csv
+            spatial_transfer_output/voxel_*.npz
+          if-no-files-found: warn
+          retention-days: 90
