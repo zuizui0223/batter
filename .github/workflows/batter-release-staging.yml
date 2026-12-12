@@ -1,0 +1,43 @@
+name: Batter release staging index
+on:
+  push:
+    branches: [paper/vertical-functional-geometry-release-audit-20261212]
+    paths: ['.github/workflows/batter-release-staging.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and package documentation only
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import csv,json,hashlib,shutil
+          p=Path("manuscripts/forest_structure_resources/release_audit")
+          out=Path("release_staging")
+          out.mkdir()
+          names=["PROTOCOL.md","README.md","DATA_DICTIONARY.md","PRIMARY_RIGHTS_REGISTER.csv","ANCILLARY_SOURCE_REGISTER.csv","RIGHTS_DECISION.md","INPUT_MANIFEST.json","CLEAN_REPLAY_RECEIPT.json","clean_replay.py"]
+          for n in names:
+              shutil.copyfile(p/n,out/n)
+          rows=list(csv.DictReader((p/"PRIMARY_RIGHTS_REGISTER.csv").open()))
+          assert len(rows)==25 and len({(x["method"],x["forest"]) for x in rows})==25
+          assert sum(x["core_G3"]=="YES" for x in rows)==7
+          assert all(x["release_gate"].startswith("HOLD_") for x in rows)
+          receipt=json.loads((p/"CLEAN_REPLAY_RECEIPT.json").read_text())
+          assert receipt["all_pass"] and receipt["total_checks"]==39713
+          assert sum(x["numeric_checks"] for x in receipt["runs"])==34282
+          m=json.loads((p/"INPUT_MANIFEST.json").read_text())
+          assert len(m["core_runs"])==4 and m["status"]=="STAGING_ONLY_NO_PERMISSION_OR_DOI"
+          from collections import Counter
+          summary={"status":"STAGING_ONLY","reports":len(rows),"core_forests":7,"categories":dict(Counter(x["evidence_category"] for x in rows)),"ancillary_rows":sum(1 for _ in csv.DictReader((p/"ANCILLARY_SOURCE_REGISTER.csv").open())),"replay_checks":receipt["total_checks"],"replay_numeric_checks":34282,"core_runs_passed":4,"git_inputs":len(m["git_inputs"]),"packaged_files":names,"raw_data_included":False,"archive_deposited":False}
+          (out/"STAGING_RECEIPT.json").write_text(json.dumps(summary,indent=2)+"\n")
+          (out/"SHA256SUMS.txt").write_text("".join(hashlib.sha256(f.read_bytes()).hexdigest()+"  "+f.name+"\n" for f in sorted(out.iterdir())))
+          print("STAGING="+json.dumps(summary))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: batter-release-staging-v108
+          path: release_staging/
