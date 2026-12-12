@@ -1,0 +1,27 @@
+name: Letter reproducibility preflight v1.0.7
+on:
+  push:
+    branches: [paper/vertical-functional-geometry-consolidated-20261212]
+    paths: ['.github/workflows/batter-reproducibility-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 15
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip -q install requests
+      - run: python manuscripts/forest_structure_resources/reproducibility_preflight.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batter-review-index
+          path: batter_review_index/
