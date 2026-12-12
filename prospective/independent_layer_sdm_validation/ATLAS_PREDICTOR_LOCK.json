@@ -1,0 +1,458 @@
+{
+  "classification": "Exact conditional atlas coefficient, support and aggregate prediction replay; no new ecological or horizontal SDM fit.",
+  "audit": {
+    "species_coefficient_checks": 175,
+    "max_species_coefficient_error": 0,
+    "fine_grid_checks": 18639,
+    "max_grid_center_error_m": 0.0000014152924201622602,
+    "max_projection_error_m": 0.0017061538640949058,
+    "max_projection_error_cell": {
+      "row": 691,
+      "col": 927,
+      "lat": -20.0515400682,
+      "lon": -63.7762221651,
+      "x_error_m": -0.000005276873707771301,
+      "y_error_m": 0.001706145703792572
+    },
+    "site_grid_checks": 13,
+    "max_site_distance_error_km": 2.0954202817335954e-9,
+    "parent_checks": 491,
+    "max_parent_upper_mass_error": 1.6653345369377348e-16,
+    "incidences": 412987,
+    "max_mass_error": 1.1102230246251565e-16,
+    "paired_guild_parents": 480,
+    "paired_guild_fine_cells": 18474
+  },
+  "grid": {
+    "crs": "EPSG:6933",
+    "spacing_m": 12000,
+    "x_center_col0": -17277530.44516,
+    "y_center_row0": 5784540.83064,
+    "origin_basis": "Recovered from archived fine-cell centres; validate exact cell assignment and 13 source-site lookups; projection residual reported separately."
+  },
+  "refEnvironment": {
+    "canopy": {
+      "mean": 26.433128943846157,
+      "sd": 5.220437603645045
+    },
+    "profile": {
+      "mean": -0.12464087054653636,
+      "sd": 0.15347038230796867
+    }
+  },
+  "hull": [
+    [
+      19.026067734,
+      -0.37267493152
+    ],
+    [
+      32.79920578,
+      -0.281757978196
+    ],
+    [
+      32.174770355,
+      0.0257069662589
+    ],
+    [
+      29.547042847,
+      0.0877672934438
+    ],
+    [
+      27.223884583,
+      0.0304180794951
+    ],
+    [
+      23.402952194,
+      -0.0892293290469
+    ]
+  ],
+  "sourceFit": {
+    "environment": "canopy+profile",
+    "model": "ARreported+PFreported+plant",
+    "beta": {
+      "ARreported_canopy": -0.3446266430255001,
+      "PFreported_canopy": 0.18571413261444125,
+      "plant_canopy": 0.7756284785401583,
+      "ARreported_profile": -0.1449892873712647,
+      "PFreported_profile": -0.7130489089102229,
+      "plant_profile": -0.44307450633378
+    },
+    "base_SD": 0.9236802248867231,
+    "residual_SD": 0.7510169938472476,
+    "rows": 109,
+    "species": 25,
+    "forests": 11
+  },
+  "species": {
+    "artibeus_concolor": {
+      "alpha": 0.6482380099869515,
+      "canopy_slope": 0.8505505926332382,
+      "profile_slope": 0.3230439596343887,
+      "q_ref": 0.6566132924761662,
+      "donor_forests": 4,
+      "AR": 6.46,
+      "PF": 37.21,
+      "plant_fraction": 0.9
+    },
+    "artibeus_lituratus": {
+      "alpha": 0.7093854681651512,
+      "canopy_slope": 1.2440053778806175,
+      "profile_slope": -0.6359644149946425,
+      "q_ref": 0.6702653565211101,
+      "donor_forests": 11,
+      "AR": 6.1,
+      "PF": 62.06,
+      "plant_fraction": 0.9
+    },
+    "artibeus_obscurus": {
+      "alpha": -0.10897820961533602,
+      "canopy_slope": 1.1718164136536156,
+      "profile_slope": -0.8955509179902155,
+      "q_ref": 0.4727823792053107,
+      "donor_forests": 10,
+      "AR": 6.45,
+      "PF": 68.88,
+      "plant_fraction": 0.9
+    },
+    "artibeus_planirostris": {
+      "alpha": 0.3364813355195618,
+      "canopy_slope": 0.9792498378780183,
+      "profile_slope": -0.6668296986978473,
+      "q_ref": 0.5833355448694496,
+      "donor_forests": 6,
+      "AR": 6.39,
+      "PF": 65,
+      "plant_fraction": 0.8
+    },
+    "carollia_brevicauda": {
+      "alpha": -1.9364174941302619,
+      "canopy_slope": 1.823901095418384,
+      "profile_slope": -1.2657793809380555,
+      "q_ref": 0.12604196042216653,
+      "donor_forests": 5,
+      "AR": 5.5,
+      "PF": 85,
+      "plant_fraction": 1
+    },
+    "carollia_perspicillata": {
+      "alpha": -1.4740244001158218,
+      "canopy_slope": 1.4422703889224269,
+      "profile_slope": -0.7966503688500637,
+      "q_ref": 0.1863316954797463,
+      "donor_forests": 10,
+      "AR": 6.1,
+      "PF": 63.83,
+      "plant_fraction": 1
+    },
+    "chiroderma_villosum": {
+      "alpha": 2.8390991610668954,
+      "canopy_slope": 1.4711710649291598,
+      "profile_slope": -1.3695000887629092,
+      "q_ref": 0.9447524615396008,
+      "donor_forests": 3,
+      "AR": 6.4,
+      "PF": 83.29,
+      "plant_fraction": 1
+    },
+    "choeroniscus_minor": {
+      "alpha": -0.04458261834975369,
+      "canopy_slope": 0.9200132775469811,
+      "profile_slope": -0.7495403916557679,
+      "q_ref": 0.48885619114678097,
+      "donor_forests": 2,
+      "AR": 6.2,
+      "PF": 72.5,
+      "plant_fraction": 0.7
+    },
+    "cormura_brevirostris": {
+      "alpha": 0.3375442577080448,
+      "canopy_slope": -1.170063774440774,
+      "profile_slope": 1.6328302432492703,
+      "q_ref": 0.5835938707140785,
+      "donor_forests": 2,
+      "AR": 7.2,
+      "PF": 29.38,
+      "plant_fraction": 0
+    },
+    "desmodus_rotundus": {
+      "alpha": -1.7334299795440713,
+      "canopy_slope": -0.625818208735432,
+      "profile_slope": 0.23564135010025408,
+      "q_ref": 0.15014937337768738,
+      "donor_forests": 3,
+      "AR": 6.7,
+      "PF": 61.56,
+      "plant_fraction": 0
+    },
+    "glossophaga_soricina": {
+      "alpha": -1.1743846599611998,
+      "canopy_slope": 0.7555527874598382,
+      "profile_slope": -1.0240937267200168,
+      "q_ref": 0.2360633510300286,
+      "donor_forests": 3,
+      "AR": 6.4,
+      "PF": 86.48,
+      "plant_fraction": 0.6
+    },
+    "lonchophylla_thomasi": {
+      "alpha": 1.1756699185681017,
+      "canopy_slope": 0.8343630368584085,
+      "profile_slope": -1.2512280597829062,
+      "q_ref": 0.7641683505924223,
+      "donor_forests": 2,
+      "AR": 6.35,
+      "PF": 97.35,
+      "plant_fraction": 0.6
+    },
+    "molossus_molossus": {
+      "alpha": 1.7687643544189842,
+      "canopy_slope": -1.469303066189131,
+      "profile_slope": 0.9611049518563217,
+      "q_ref": 0.8543039391632847,
+      "donor_forests": 2,
+      "AR": 8.7,
+      "PF": 37.66,
+      "plant_fraction": 0
+    },
+    "myotis_nigricans": {
+      "alpha": -1.2714239840377748,
+      "canopy_slope": -0.6043884474761192,
+      "profile_slope": 0.4449226352070802,
+      "q_ref": 0.21901358695478285,
+      "donor_forests": 4,
+      "AR": 6.5,
+      "PF": 56.2,
+      "plant_fraction": 0
+    },
+    "phylloderma_stenops": {
+      "alpha": -0.8318964779348899,
+      "canopy_slope": 1.120917000796937,
+      "profile_slope": -0.5951405968689386,
+      "q_ref": 0.303244219279517,
+      "donor_forests": 3,
+      "AR": 6.38,
+      "PF": 59.5,
+      "plant_fraction": 0.9
+    },
+    "phyllostomus_elongatus": {
+      "alpha": -2.710554893922422,
+      "canopy_slope": -0.26297843672503807,
+      "profile_slope": 0.17373313256507325,
+      "q_ref": 0.06235340137493517,
+      "donor_forests": 3,
+      "AR": 6.61,
+      "PF": 57.5,
+      "plant_fraction": 0.2
+    },
+    "phyllostomus_hastatus": {
+      "alpha": 1.9832222500562324,
+      "canopy_slope": -0.84783648275413,
+      "profile_slope": 0.4760231517443114,
+      "q_ref": 0.8790242369064296,
+      "donor_forests": 4,
+      "AR": 7.6,
+      "PF": 48.68,
+      "plant_fraction": 0.1
+    },
+    "pteronotus_parnellii": {
+      "alpha": -2.684653962318201,
+      "canopy_slope": -0.6309571027389318,
+      "profile_slope": 0.2553721197009077,
+      "q_ref": 0.06388498671262814,
+      "donor_forests": 3,
+      "AR": 6.7,
+      "PF": 60.95,
+      "plant_fraction": 0
+    },
+    "rhinophylla_pumilio": {
+      "alpha": -0.53066685133076,
+      "canopy_slope": 1.1862252449023194,
+      "profile_slope": -0.5860613516824947,
+      "q_ref": 0.3703613689810359,
+      "donor_forests": 6,
+      "AR": 6.21,
+      "PF": 60,
+      "plant_fraction": 0.9
+    },
+    "saccopteryx_bilineata": {
+      "alpha": 0.4492999953802715,
+      "canopy_slope": -0.5670052625106529,
+      "profile_slope": 0.9124378622791753,
+      "q_ref": 0.610472788694851,
+      "donor_forests": 2,
+      "AR": 6.1,
+      "PF": 45.76,
+      "plant_fraction": 0
+    },
+    "saccopteryx_leptura": {
+      "alpha": 1.1914574439548649,
+      "canopy_slope": -0.868868841841544,
+      "profile_slope": 0.6109515320748178,
+      "q_ref": 0.7670016255787061,
+      "donor_forests": 2,
+      "AR": 7.1,
+      "PF": 49.54,
+      "plant_fraction": 0
+    },
+    "sturnira_tildae": {
+      "alpha": -0.8790701821397591,
+      "canopy_slope": 1.063302583920828,
+      "profile_slope": -0.6656281236206105,
+      "q_ref": 0.293370497058805,
+      "donor_forests": 6,
+      "AR": 7,
+      "PF": 55.93,
+      "plant_fraction": 1
+    },
+    "tonatia_saurophila": {
+      "alpha": -1.093804405507273,
+      "canopy_slope": -0.1265656096206555,
+      "profile_slope": 0.4337418581950524,
+      "q_ref": 0.2509025612062496,
+      "donor_forests": 3,
+      "AR": 5.76,
+      "PF": 56.5,
+      "plant_fraction": 0.11
+    },
+    "trachops_cirrhosus": {
+      "alpha": -2.6986867295025734,
+      "canopy_slope": -0.2760234643505414,
+      "profile_slope": 0.0853917221263909,
+      "q_ref": 0.06305089363524609,
+      "donor_forests": 5,
+      "AR": 6.3,
+      "PF": 64.87,
+      "plant_fraction": 0.1
+    },
+    "uroderma_bilobatum": {
+      "alpha": -0.1660532285146,
+      "canopy_slope": 1.376266197691578,
+      "profile_slope": -1.4541538076559033,
+      "q_ref": 0.45858182011473214,
+      "donor_forests": 5,
+      "AR": 6.3,
+      "PF": 92.35,
+      "plant_fraction": 0.9
+    }
+  },
+  "source_training_site_lookup": [
+    {
+      "forest": "Amana",
+      "lat": -2.616667,
+      "lon": -64.616667,
+      "row": 510,
+      "col": 920
+    },
+    {
+      "forest": "BDFFP",
+      "lat": -2.407222,
+      "lon": -59.727778,
+      "row": 508,
+      "col": 960
+    },
+    {
+      "forest": "Caparu",
+      "lat": -1.083333,
+      "lon": -69.533333,
+      "row": 494,
+      "col": 881
+    },
+    {
+      "forest": "Catuaba",
+      "lat": -10.08138889,
+      "lon": -67.62194444,
+      "row": 589,
+      "col": 896
+    },
+    {
+      "forest": "Guacharacal",
+      "lat": 8.181861,
+      "lon": -75.549417,
+      "row": 395,
+      "col": 832
+    },
+    {
+      "forest": "Madre_Selva",
+      "lat": -3.616833,
+      "lon": -72.261667,
+      "row": 520,
+      "col": 859
+    },
+    {
+      "forest": "Mocoa",
+      "lat": 1.0877777778,
+      "lon": -76.631388889,
+      "row": 470,
+      "col": 824
+    },
+    {
+      "forest": "Paracou",
+      "lat": 5.27527778,
+      "lon": -52.92361111,
+      "row": 426,
+      "col": 1014
+    },
+    {
+      "forest": "Paranapiacaba",
+      "lat": -23.77819444,
+      "lon": -46.32208333,
+      "row": 728,
+      "col": 1067
+    },
+    {
+      "forest": "Pinkaiti",
+      "lat": -7.683333,
+      "lon": -51.866667,
+      "row": 563,
+      "col": 1023
+    },
+    {
+      "forest": "RioDoce",
+      "lat": -19.805,
+      "lon": -42.641667,
+      "row": 689,
+      "col": 1097
+    },
+    {
+      "forest": "Rio_Itaya",
+      "lat": -4.219408,
+      "lon": -73.709638,
+      "row": 527,
+      "col": 847
+    },
+    {
+      "forest": "SaltoMorato",
+      "lat": -25.166667,
+      "lon": -48.3,
+      "row": 741,
+      "col": 1051
+    }
+  ],
+  "support": {
+    "parents": 491,
+    "fine_cells": 18639,
+    "modeled_taxa": 25,
+    "parent_species": 10563,
+    "incidences": 412987
+  },
+  "boundary": "Capture-model q; exact fine cell and positive parent H only. No nearest supported-cell fallback, new taxon substitution or novel-species intercept. Projection residual is distinct from cell assignment and ecological error.",
+  "pins": {
+    "summary": "e7fccbef9d4437509372a233d0ac8d29c1014668",
+    "species": "be1dbca89036a6d97804355fe274052a72928824",
+    "parents": "2f30a2b834d62ff4ae92b66b7622a79f38bcf6fe",
+    "H": "a6ea90ea7cad52eb83c233bbd9b41220f2217b1f",
+    "env": "97d0133b82bccb891dcffe4468f83765b949e7d3",
+    "sites": "d902450a2400135b86a0cfcc205a988a2d09b7b5"
+  },
+  "env_ref": "aa3f56ab45d8323b56c66664899fce14848139f0",
+  "env_path": "prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/all_pair_layer_transfer/pair_rank/vegetation/map_environment.csv.gz",
+  "source_original_formula_commit": "46231611784a7ef94f36fc0c3f051dbe927b73af",
+  "artifact": {
+    "id": 16153971970,
+    "run": 48030933581,
+    "sha256": "d6e15c27780b78de8f053429e67ed95115d4d74aa8894fb8d9deb56b2d870d36"
+  },
+  "execution": "Connected JavaScript actual replay, custom gzip decoder verified CRC; portable Node wrapper uses native gzip and Git blob verification; wrapper not separately run.",
+  "target_outcomes_accessed": false,
+  "diagnostic_amendment": "First execution stopped on 1 mm projection residual; retain exact grid assignment criterion, grid-centre check, original site check and report measured projection residual without asserting millimetre coordinate accuracy. No coefficients, grid, support or outcome criteria changed."
+}
