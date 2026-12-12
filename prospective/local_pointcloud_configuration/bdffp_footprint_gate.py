@@ -2,6 +2,8 @@
 from pathlib import Path
 import csv, hashlib, io, json, re, urllib.parse, urllib.request, zipfile, xml.etree.ElementTree as ET
 from shapely.geometry import Polygon, Point, box
+from shapely import make_valid, is_valid_reason
+from collections import Counter
 from shapely.ops import transform, unary_union
 from pyproj import Transformer
 
@@ -21,7 +23,7 @@ def get(url,cap=30_000_000):
     return b,final
 def load_kmz(url):
     b,final=get(url)
-    polygons=[];total=0;invalid=0
+    polygons=[];envelopes=[];total=0;invalid=0;repaired=0;unrecoverable=0;reasons=Counter()
     with zipfile.ZipFile(io.BytesIO(b)) as z:
         assert z.testzip() is None
         members=[n for n in z.namelist() if n.lower().endswith('.kml')]
@@ -39,35 +41,44 @@ def load_kmz(url):
                         t=p.findtext('.//{*}coordinates') or ''
                         return [tuple(map(float,v.split(',')[:2])) for v in t.split() if ',' in v]
                     outer=node.find('./{*}outerBoundaryIs')
-                    if outer is None:invalid+=1;continue
+                    if outer is None:invalid+=1;unrecoverable+=1;continue
                     holes=[ring(x) for x in node.findall('./{*}innerBoundaryIs')]
                     xy=ring(outer)
-                    if len(xy)<4:invalid+=1;continue
+                    if len(xy)<4:invalid+=1;unrecoverable+=1;continue
                     p=Polygon(xy,holes)
-                    if not p.is_valid or p.area<=0:invalid+=1;continue
+                    if p.envelope.intersects(target):envelopes.append(transform(utm,p.envelope))
+                    if not p.is_valid or p.area<=0:
+                        invalid+=1;reasons[is_valid_reason(p).split('[')[0]]+=1
+                        p=make_valid(p)
+                        if p.is_empty or p.area<=0 or not p.is_valid:
+                            unrecoverable+=1;continue
+                        repaired+=1
                     if p.intersects(target):
                         polygons.append((name,attrs,desc[:1000],transform(utm,p)))
-    return polygons,{'url':url,'final_url':final,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'all_polygons':total,'invalid_polygons':invalid,'near_region_polygons':len(polygons)}
+    return polygons,envelopes,{'url':url,'final_url':final.split('?')[0],'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'all_polygons':total,'original_invalid_polygons':invalid,'repaired_polygons':repaired,'unrecoverable_polygons':unrecoverable,'invalid_reasons':dict(reasons),'near_region_polygons':len(polygons),'near_region_envelopes':len(envelopes)}
 def assess(label,url):
     try:
-        pp,meta=load_kmz(url)
+        pp,envelopes,meta=load_kmz(url)
         assert meta['all_polygons']>0
-        union=unary_union([x[3] for x in pp])
+        union=unary_union([x[3] for x in pp]); envelope_union=unary_union(envelopes)
         rows=[];by={}
         for rad in (100,250,500):
-            n=0;covered80=0;centers=0
+            n=0;covered80=0;centers=0;env_n=0;env80=0
             for s in sites:
                 p=transform(utm,Point(float(s['lon']),float(s['lat'])))
                 b=p.buffer(rad)
                 frac=union.intersection(b).area/b.area
                 hits=[{'name':x[0],'metadata':x[1],'description':x[2]} for x in pp if x[3].intersects(b)]
+                envfrac=envelope_union.intersection(b).area/b.area
+                if envfrac>0:env_n+=1
+                if envfrac>=.8:env80+=1
                 if frac>0:n+=1
                 if frac>=.8:covered80+=1
                 if union.covers(p):centers+=1
-                rows.append({'point':s['thesis_point'],'transect':s['transect'],'radius_m':rad,'nominal_union_fraction':frac,'hits':hits})
-            by[str(rad)]={'any_overlap':n,'at_least_80_percent':covered80,'center_inside':centers}
+                rows.append({'point':s['thesis_point'],'transect':s['transect'],'radius_m':rad,'nominal_union_fraction':frac,'envelope_union_fraction':envfrac,'hits':hits})
+            by[str(rad)]={'any_overlap':n,'at_least_80_percent':covered80,'center_inside':centers,'envelope_any_overlap':env_n,'envelope_at_least_80_percent':env80}
         (out/(label+'_site_coverage.json')).write_text(json.dumps(rows))
-        r['sources'][label]={**meta,'counts':by,'status':'NOMINAL_SCREEN_COMPLETE'}
+        r['sources'][label]={**meta,'counts':by,'status':'NOMINAL_SCREEN_PARTIAL' if meta['unrecoverable_polygons'] else 'NOMINAL_SCREEN_COMPLETE'}
     except Exception as e:r['sources'][label]={'url':url,'status':'ACCESS_OR_SCHEMA_STOP','error':type(e).__name__+': '+str(e)[:500]}
 assess('1515_flight_footprints',public1515)
 # Discover actual 1644 public inventory link from previous run, no guessed protected download.
@@ -75,6 +86,7 @@ try:
     entries=json.loads((Path('prior')/'LiDAR_Forest_Inventory_Brazil_1644_granules.json').read_text())
     links=sorted({x.get('href','') for g in entries for x in g.get('links',[]) if isinstance(x,dict)})
     r['1644_catalog_inventory_candidates']=[{'name':g.get('producer_granule_id',g.get('title')),'id':g.get('id')} for g in entries]
+    r['1644_inventory_links']=[x for x in links if 'inventory' in x.lower() and x.startswith('https://')]
     urls=[x for x in links if '/public/' in x and x.lower().endswith('.kmz') and 'inventory' in x.lower()]
     if not urls:
         # Official CMR query without the spatial filter for inventory granule only.
@@ -83,7 +95,9 @@ try:
         entries=json.loads(b)['feed']['entry']
         r['1644_inventory_query_count']=len(entries)
         urls=sorted({x.get('href','') for g in entries for x in g.get('links',[]) if isinstance(x,dict) and '/public/' in x.get('href','') and x.get('href','').lower().endswith('.kmz')})
-    if len(urls)!=1:raise ValueError('unique public inventory KMZ not discovered: '+str(urls))
+    if not urls:
+        urls=[x for x in links if x.startswith('https://data.ornldaac.earthdata.nasa.gov/') and x.lower().endswith('.kmz') and 'inventory' in x.lower()]
+    if len(urls)!=1:raise ValueError('unique official inventory KMZ not discovered: '+str(urls))
     assess('1644_tile_inventory',urls[0])
 except Exception as e:r['sources']['1644_tile_inventory']={'status':'DISCOVERY_STOP','error':type(e).__name__+': '+str(e)[:500]}
 (out/'receipt.json').write_text(json.dumps(r,indent=2,allow_nan=False))
