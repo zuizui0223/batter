@@ -1,0 +1,23 @@
+name: BatVerticalDB original source recovery
+on:
+  push:
+    branches: [analysis/bat-vertical-db-original-recovery-20261213]
+    paths:
+      - 'prospective/bat_vertical_db/original_recovery/**'
+      - '.github/workflows/bat-vertical-original-recovery-v03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 prospective/bat_vertical_db/original_recovery/recover.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bat-vertical-original-recovery-v03
+          path: recovery_receipt/
+          if-no-files-found: warn
