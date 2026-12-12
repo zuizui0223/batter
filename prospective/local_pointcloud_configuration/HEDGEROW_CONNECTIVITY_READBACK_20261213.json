@@ -1,0 +1,762 @@
+{
+  "status": "COMPLETE",
+  "limits": [
+    "Recorded conditional SRE/LRE composition, not flight-space availability or true abundance.",
+    "Three regions are not a large independent population.",
+    "Solar source schema audit only, no directional response scored."
+  ],
+  "hedgerow": {
+    "status": "ANALYSIS_COMPLETE",
+    "regions": [
+      {
+        "region": "EAST",
+        "sites": 42,
+        "nights": 46,
+        "connectivity_levels": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "region": "NORTH",
+        "sites": 138,
+        "nights": 217,
+        "connectivity_levels": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "region": "WEST",
+        "sites": 268,
+        "nights": 964,
+        "connectivity_levels": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "predictors": [
+      "height_< 5 m",
+      "height_> 7 m",
+      "width_> 2 m",
+      "foliage_density_low",
+      "woody_plant_diversity_low",
+      "trimming_method_pollarding",
+      "trimming_method_vertical_trimming",
+      "device_type_SM",
+      "recording_duration",
+      "night_length",
+      "julian_day",
+      "min_temperature",
+      "cumulated_rainfall",
+      "mean_wind_speed",
+      "crop_cover_1000m",
+      "grassland_cover_1000m",
+      "forest_cover_1000m",
+      "hedgerow_density_1000m",
+      "river_density_1000m",
+      "log1p_dist_nearest_forest_m",
+      "log1p_dist_nearest_water_point_m",
+      "connectivity"
+    ],
+    "results": [
+      {
+        "threshold": 90,
+        "penalty": 0.05,
+        "kind": "binomial",
+        "endpoint": "SRE_share",
+        "n_rows": 1176,
+        "n_sites": 428,
+        "folds": [
+          {
+            "region": "EAST",
+            "sites": 39,
+            "nights": 43,
+            "loss_base": 0.6884645220110966,
+            "loss_plus_connectivity": 0.6852367365671461,
+            "gain": 0.003227785443950526,
+            "training_connectivity_slope": 0.20920506268787759,
+            "max_gradient": 3.2960051464612367e-8
+          },
+          {
+            "region": "NORTH",
+            "sites": 126,
+            "nights": 199,
+            "loss_base": 0.7757542113953982,
+            "loss_plus_connectivity": 0.7765471794851776,
+            "gain": -0.0007929680897793556,
+            "training_connectivity_slope": -0.005484672345590059,
+            "max_gradient": 9.147099593216634e-8
+          },
+          {
+            "region": "WEST",
+            "sites": 263,
+            "nights": 934,
+            "loss_base": 0.8100932255851859,
+            "loss_plus_connectivity": 0.8252911131263855,
+            "gain": -0.01519788754119955,
+            "training_connectivity_slope": 0.1982952925283825,
+            "max_gradient": 1.867193511221818e-7
+          }
+        ],
+        "within_region": [
+          {
+            "region": "EAST",
+            "connectivity_log_slope_per_end": 0.06612101723689273,
+            "ratio_per_end": 1.068355998834177,
+            "max_gradient": 1.1075069088206657e-7
+          },
+          {
+            "region": "NORTH",
+            "connectivity_log_slope_per_end": 0.3263007473400382,
+            "ratio_per_end": 1.3858320915207942,
+            "max_gradient": 1.1663588166122008e-7
+          },
+          {
+            "region": "WEST",
+            "connectivity_log_slope_per_end": -0.03417750567946911,
+            "ratio_per_end": 0.9663999479324157,
+            "max_gradient": 3.617633562418704e-8
+          }
+        ],
+        "mean_gain": -0.00425435672900946,
+        "positive_regions": 1,
+        "min_leave_region_gain": -0.007995427815489453,
+        "transfer_screen": false
+      },
+      {
+        "threshold": 50,
+        "penalty": 0.05,
+        "kind": "binomial",
+        "endpoint": "SRE_share",
+        "n_rows": 1205,
+        "n_sites": 436,
+        "folds": [
+          {
+            "region": "EAST",
+            "sites": 42,
+            "nights": 46,
+            "loss_base": 0.6829220639384856,
+            "loss_plus_connectivity": 0.6877811794275039,
+            "gain": -0.004859115489018295,
+            "training_connectivity_slope": 0.15495994312604036,
+            "max_gradient": 9.47842154694345e-8
+          },
+          {
+            "region": "NORTH",
+            "sites": 127,
+            "nights": 204,
+            "loss_base": 0.7480174705421139,
+            "loss_plus_connectivity": 0.7749216930697023,
+            "gain": -0.026904222527588395,
+            "training_connectivity_slope": -0.20013632801251235,
+            "max_gradient": 2.42116699591087e-7
+          },
+          {
+            "region": "WEST",
+            "sites": 267,
+            "nights": 955,
+            "loss_base": 0.7751799839196464,
+            "loss_plus_connectivity": 0.7763910937756999,
+            "gain": -0.0012111098560535494,
+            "training_connectivity_slope": 0.028698928394210666,
+            "max_gradient": 1.5394256429844544e-7
+          }
+        ],
+        "within_region": [
+          {
+            "region": "EAST",
+            "connectivity_log_slope_per_end": -0.1976502691062043,
+            "ratio_per_end": 0.8206568119960761,
+            "max_gradient": 1.2271068690903122e-7
+          },
+          {
+            "region": "NORTH",
+            "connectivity_log_slope_per_end": 0.25372328255453963,
+            "ratio_per_end": 1.288815117292398,
+            "max_gradient": 3.0794631022436347e-7
+          },
+          {
+            "region": "WEST",
+            "connectivity_log_slope_per_end": -0.05279759131636629,
+            "ratio_per_end": 0.948571992260741,
+            "max_gradient": 3.696891750322104e-8
+          }
+        ],
+        "mean_gain": -0.01099148262422008,
+        "positive_regions": 0,
+        "min_leave_region_gain": -0.015881669008303345,
+        "transfer_screen": false
+      },
+      {
+        "threshold": 90,
+        "penalty": 0.01,
+        "kind": "binomial",
+        "endpoint": "SRE_share",
+        "n_rows": 1176,
+        "n_sites": 428,
+        "folds": [
+          {
+            "region": "EAST",
+            "sites": 39,
+            "nights": 43,
+            "loss_base": 0.7044750877057175,
+            "loss_plus_connectivity": 0.696869535501558,
+            "gain": 0.0076055522041595935,
+            "training_connectivity_slope": 0.24847186125884596,
+            "max_gradient": 4.938845935832355e-7
+          },
+          {
+            "region": "NORTH",
+            "sites": 126,
+            "nights": 199,
+            "loss_base": 0.8111664263887282,
+            "loss_plus_connectivity": 0.8077096638798847,
+            "gain": 0.003456762508843414,
+            "training_connectivity_slope": 0.020450894414783857,
+            "max_gradient": 1.8377995855082402e-7
+          },
+          {
+            "region": "WEST",
+            "sites": 263,
+            "nights": 934,
+            "loss_base": 0.8235770165215206,
+            "loss_plus_connectivity": 0.8748145825023125,
+            "gain": -0.05123756598079188,
+            "training_connectivity_slope": 0.2837106861389974,
+            "max_gradient": 4.2638710735223503e-7
+          }
+        ],
+        "within_region": [
+          {
+            "region": "EAST",
+            "connectivity_log_slope_per_end": 0.20118013235593138,
+            "ratio_per_end": 1.2228450259407466,
+            "max_gradient": 1.3029053891073367e-7
+          },
+          {
+            "region": "NORTH",
+            "connectivity_log_slope_per_end": 0.3979056608360168,
+            "ratio_per_end": 1.4887035802312514,
+            "max_gradient": 1.7203202282037398e-7
+          },
+          {
+            "region": "WEST",
+            "connectivity_log_slope_per_end": -0.06616996126553384,
+            "ratio_per_end": 0.9359717718253799,
+            "max_gradient": 2.256817529522337e-7
+          }
+        ],
+        "mean_gain": -0.01339175042259629,
+        "positive_regions": 2,
+        "min_leave_region_gain": -0.02389040173597423,
+        "transfer_screen": false
+      },
+      {
+        "threshold": 90,
+        "penalty": 0.2,
+        "kind": "binomial",
+        "endpoint": "SRE_share",
+        "n_rows": 1176,
+        "n_sites": 428,
+        "folds": [
+          {
+            "region": "EAST",
+            "sites": 39,
+            "nights": 43,
+            "loss_base": 0.6789814393381337,
+            "loss_plus_connectivity": 0.6780452320061674,
+            "gain": 0.00093620733196631,
+            "training_connectivity_slope": 0.13353513349405383,
+            "max_gradient": 1.379244185812224e-7
+          },
+          {
+            "region": "NORTH",
+            "sites": 126,
+            "nights": 199,
+            "loss_base": 0.7502296774848383,
+            "loss_plus_connectivity": 0.7511463160640021,
+            "gain": -0.0009166385791637977,
+            "training_connectivity_slope": -0.00805625669248336,
+            "max_gradient": 1.4739628292730067e-7
+          },
+          {
+            "region": "WEST",
+            "sites": 263,
+            "nights": 934,
+            "loss_base": 0.758859302901033,
+            "loss_plus_connectivity": 0.7590878639502521,
+            "gain": -0.00022856104921908926,
+            "training_connectivity_slope": 0.1035882581786843,
+            "max_gradient": 2.1643021699390558e-7
+          }
+        ],
+        "within_region": [
+          {
+            "region": "EAST",
+            "connectivity_log_slope_per_end": 0.019479164488495522,
+            "ratio_per_end": 1.019670121290785,
+            "max_gradient": 6.919073197372838e-8
+          },
+          {
+            "region": "NORTH",
+            "connectivity_log_slope_per_end": 0.19515409305908893,
+            "ratio_per_end": 1.2154982719067042,
+            "max_gradient": 1.457910434775946e-7
+          },
+          {
+            "region": "WEST",
+            "connectivity_log_slope_per_end": -0.0075611309131863435,
+            "ratio_per_end": 0.9924673825272795,
+            "max_gradient": 2.925322615740522e-8
+          }
+        ],
+        "mean_gain": -0.00006966409880552564,
+        "positive_regions": 1,
+        "min_leave_region_gain": -0.0005725998141914435,
+        "transfer_screen": false
+      },
+      {
+        "threshold": 90,
+        "penalty": 0.05,
+        "kind": "poisson",
+        "endpoint": "SRE",
+        "n_rows": 1227,
+        "n_sites": 448,
+        "folds": [
+          {
+            "region": "EAST",
+            "sites": 42,
+            "nights": 46,
+            "loss_base": -31.11588087991327,
+            "loss_plus_connectivity": -29.03898183608207,
+            "gain": -2.076899043831201,
+            "training_connectivity_slope": 0.49088142414932484,
+            "max_gradient": 0.00007246667835619433
+          },
+          {
+            "region": "NORTH",
+            "sites": 138,
+            "nights": 217,
+            "loss_base": -2.8460520494738,
+            "loss_plus_connectivity": -4.468054566757327,
+            "gain": 1.6220025172835268,
+            "training_connectivity_slope": 0.1424694027825654,
+            "max_gradient": 0.0000942874407706823
+          },
+          {
+            "region": "WEST",
+            "sites": 268,
+            "nights": 964,
+            "loss_base": -76.43386129619948,
+            "loss_plus_connectivity": -72.70266844269503,
+            "gain": -3.731192853504453,
+            "training_connectivity_slope": 0.2468938448914723,
+            "max_gradient": 0.000012157263098899924
+          }
+        ],
+        "within_region": [
+          {
+            "region": "EAST",
+            "connectivity_log_slope_per_end": 0.45363132201483175,
+            "ratio_per_end": 1.5740175848571112,
+            "max_gradient": 0.000015007869426632292
+          },
+          {
+            "region": "NORTH",
+            "connectivity_log_slope_per_end": 0.6365824089640258,
+            "ratio_per_end": 1.8900105460262002,
+            "max_gradient": 0.000006802586164776636
+          },
+          {
+            "region": "WEST",
+            "connectivity_log_slope_per_end": 0.39095158999185536,
+            "ratio_per_end": 1.4783869429568486,
+            "max_gradient": 0.00003084181335420797
+          }
+        ],
+        "mean_gain": -1.3953631266840425,
+        "positive_regions": 1,
+        "min_leave_region_gain": -2.904045948667827,
+        "transfer_screen": false
+      },
+      {
+        "threshold": 90,
+        "penalty": 0.05,
+        "kind": "poisson",
+        "endpoint": "LRE",
+        "n_rows": 1227,
+        "n_sites": 448,
+        "folds": [
+          {
+            "region": "EAST",
+            "sites": 42,
+            "nights": 46,
+            "loss_base": -32.1825899742509,
+            "loss_plus_connectivity": -30.12649181420269,
+            "gain": -2.0560981600482116,
+            "training_connectivity_slope": 0.42418377945701075,
+            "max_gradient": 0.000038309771706723957
+          },
+          {
+            "region": "NORTH",
+            "sites": 138,
+            "nights": 217,
+            "loss_base": -25.566305649191165,
+            "loss_plus_connectivity": -25.753054721928898,
+            "gain": 0.186749072737733,
+            "training_connectivity_slope": 0.12418226541112401,
+            "max_gradient": 0.000017888768922183496
+          },
+          {
+            "region": "WEST",
+            "sites": 268,
+            "nights": 964,
+            "loss_base": -13.473114608678255,
+            "loss_plus_connectivity": -11.644190605696416,
+            "gain": -1.8289240029818394,
+            "training_connectivity_slope": 0.1421132661309803,
+            "max_gradient": 0.000024461048678056305
+          }
+        ],
+        "within_region": [
+          {
+            "region": "EAST",
+            "connectivity_log_slope_per_end": 0.27541761165812567,
+            "ratio_per_end": 1.3170805882428525,
+            "max_gradient": 0.0000430915370515407
+          },
+          {
+            "region": "NORTH",
+            "connectivity_log_slope_per_end": 0.4056798559619223,
+            "ratio_per_end": 1.5003221563705933,
+            "max_gradient": 0.00001199705817683111
+          },
+          {
+            "region": "WEST",
+            "connectivity_log_slope_per_end": 0.44582665950475386,
+            "ratio_per_end": 1.5617807232250027,
+            "max_gradient": 0.000003365965787016298
+          }
+        ],
+        "mean_gain": -1.232757696764106,
+        "positive_regions": 1,
+        "min_leave_region_gain": -1.9425110815150255,
+        "transfer_screen": false
+      }
+    ]
+  },
+  "solar": {
+    "site_treatment_counts": [
+      {
+        "site_code": "20220921_stpaul1_Cstpaul1_control",
+        "type": "C",
+        "rows": 258,
+        "trajectory_ids": 42
+      },
+      {
+        "site_code": "20220921_stpaul1_Tstpaul1_traitement",
+        "type": "T",
+        "rows": 229,
+        "trajectory_ids": 31
+      },
+      {
+        "site_code": "20220922_BLV1_TBLV1_traitement",
+        "type": "T",
+        "rows": 556,
+        "trajectory_ids": 40
+      },
+      {
+        "site_code": "20220922_BLV2_CBLV2_control",
+        "type": "C",
+        "rows": 670,
+        "trajectory_ids": 64
+      },
+      {
+        "site_code": "20220923_DON1_TDON1_traitement",
+        "type": "T",
+        "rows": 380,
+        "trajectory_ids": 40
+      },
+      {
+        "site_code": "20220923_DON2_CDON2_control",
+        "type": "C",
+        "rows": 946,
+        "trajectory_ids": 91
+      },
+      {
+        "site_code": "20220923_DON2_TDON2_traitement",
+        "type": "T",
+        "rows": 348,
+        "trajectory_ids": 29
+      },
+      {
+        "site_code": "20220925_ROC1_CROC1_control",
+        "type": "C",
+        "rows": 3199,
+        "trajectory_ids": 251
+      },
+      {
+        "site_code": "20220925_ROC1_TROC1_traitement",
+        "type": "T",
+        "rows": 273,
+        "trajectory_ids": 26
+      },
+      {
+        "site_code": "20220925_ROC2_CROC2_control",
+        "type": "C",
+        "rows": 457,
+        "trajectory_ids": 50
+      },
+      {
+        "site_code": "20220925_ROC2_TROC2_traitement",
+        "type": "T",
+        "rows": 194,
+        "trajectory_ids": 19
+      },
+      {
+        "site_code": "20220926_BOL1_CBOL1_control",
+        "type": "C",
+        "rows": 434,
+        "trajectory_ids": 45
+      },
+      {
+        "site_code": "20220926_BOL1_TBOL1_traitement",
+        "type": "T",
+        "rows": 639,
+        "trajectory_ids": 56
+      },
+      {
+        "site_code": "20220926_BOL2_CBOL2_control",
+        "type": "C",
+        "rows": 659,
+        "trajectory_ids": 65
+      },
+      {
+        "site_code": "20220926_BOL2_TBOL2_traitement",
+        "type": "T",
+        "rows": 625,
+        "trajectory_ids": 39
+      },
+      {
+        "site_code": "20220927_STGE1_CSTGE1_control",
+        "type": "C",
+        "rows": 317,
+        "trajectory_ids": 36
+      },
+      {
+        "site_code": "20220927_STGE1_TSTGE1_traitement",
+        "type": "T",
+        "rows": 475,
+        "trajectory_ids": 49
+      },
+      {
+        "site_code": "20220927_STGE2_CSTGE2_control",
+        "type": "C",
+        "rows": 347,
+        "trajectory_ids": 28
+      },
+      {
+        "site_code": "20220927_STGE2_TSTGE2_traitement",
+        "type": "T",
+        "rows": 216,
+        "trajectory_ids": 21
+      },
+      {
+        "site_code": "20220928_SAU1_CSAU1_control",
+        "type": "C",
+        "rows": 554,
+        "trajectory_ids": 40
+      },
+      {
+        "site_code": "20220928_SAU1_TSAU1_traitement",
+        "type": "T",
+        "rows": 1010,
+        "trajectory_ids": 56
+      },
+      {
+        "site_code": "20220928_SAU2_CSAU2_control",
+        "type": "C",
+        "rows": 719,
+        "trajectory_ids": 57
+      },
+      {
+        "site_code": "20220928_SAU2_TSAU2_traitement",
+        "type": "T",
+        "rows": 1295,
+        "trajectory_ids": 89
+      },
+      {
+        "site_code": "20220929_CAD1_TCAD1_traitment",
+        "type": "T",
+        "rows": 111,
+        "trajectory_ids": 13
+      },
+      {
+        "site_code": "20220929_CAD2_CCAD2_control",
+        "type": "C",
+        "rows": 169,
+        "trajectory_ids": 15
+      },
+      {
+        "site_code": "20220930_OZON1_COZON1_control",
+        "type": "C",
+        "rows": 23,
+        "trajectory_ids": 3
+      },
+      {
+        "site_code": "20220930_OZON1_TOZON1_traitement",
+        "type": "T",
+        "rows": 102,
+        "trajectory_ids": 11
+      },
+      {
+        "site_code": "20220930_OZON2_COZON2_control",
+        "type": "C",
+        "rows": 46,
+        "trajectory_ids": 5
+      },
+      {
+        "site_code": "20220930_OZON2_TOZON2_traitement",
+        "type": "T",
+        "rows": 95,
+        "trajectory_ids": 8
+      }
+    ],
+    "guild_labels": [
+      "CF",
+      "LRE",
+      "MRE",
+      "SRE"
+    ],
+    "taxon_labels": [
+      "Barbar",
+      "Eptser",
+      "Hypsav",
+      "Minsch",
+      "MyoGT",
+      "Myocap",
+      "Myodau",
+      "Myonat",
+      "Nyclei",
+      "Nycnoc",
+      "Pipkuh",
+      "Pipnat",
+      "Pippip",
+      "Pippyg",
+      "Pleaus",
+      "Rhifer",
+      "Rhihip"
+    ],
+    "time_examples": [
+      "19:28:08+02:00",
+      "19:28:10+02:00",
+      "19:35:36+02:00",
+      "19:36:26+02:00",
+      "19:36:28+02:00",
+      "19:36:40+02:00",
+      "19:37:04+02:00",
+      "19:37:06+02:00"
+    ],
+    "date_formats": [
+      "2022:09:21",
+      "2022:09:22",
+      "2022:09:23",
+      "2022:09:25",
+      "2022:09:26",
+      "2022:09:27",
+      "2022:09:28",
+      "2022:09:29",
+      "2022:09:30"
+    ],
+    "trajectory_group_count": 1319,
+    "mixed_taxon_trajectories": 0,
+    "mixed_guild_trajectories": 0,
+    "same_time_repeated_rows_within_trajectory": 11885,
+    "group_size_quantiles": {
+      "0.0": 1,
+      "0.25": 6,
+      "0.5": 9,
+      "0.75": 15,
+      "1.0": 84
+    },
+    "numeric_schema": {
+      "x (m)": {
+        "finite": 15346,
+        "negative": 5478,
+        "zero": 0,
+        "positive": 9868
+      },
+      "y (m)": {
+        "finite": 15346,
+        "negative": 6083,
+        "zero": 0,
+        "positive": 9263
+      },
+      "z (m)": {
+        "finite": 15346,
+        "negative": 1857,
+        "zero": 0,
+        "positive": 13489
+      },
+      "-dx (m)": {
+        "finite": 15346,
+        "negative": 5974,
+        "zero": 0,
+        "positive": 9372
+      },
+      "+dx (m)": {
+        "finite": 15346,
+        "negative": 3914,
+        "zero": 0,
+        "positive": 11432
+      },
+      "-dy (m)": {
+        "finite": 15346,
+        "negative": 6638,
+        "zero": 0,
+        "positive": 8708
+      },
+      "+dy (m)": {
+        "finite": 15346,
+        "negative": 3954,
+        "zero": 0,
+        "positive": 11392
+      },
+      "-dz (m)": {
+        "finite": 15346,
+        "negative": 4415,
+        "zero": 0,
+        "positive": 10931
+      },
+      "+dz (m)": {
+        "finite": 15346,
+        "negative": 0,
+        "zero": 0,
+        "positive": 15346
+      },
+      "Imprecision": {
+        "finite": 15346,
+        "negative": 0,
+        "zero": 0,
+        "positive": 15346
+      }
+    },
+    "status": "PAIRING_AND_NUMERIC_SCHEMA_AUDITED"
+  },
+  "run_id": 49012104564,
+  "job_id": 150753594022,
+  "artifacts": [
+    {
+      "id": 16633500035,
+      "name": "biological-bridge-test",
+      "digest": "sha256:912fa01beeb7554c4fb8ef61b2bb7fd37bf71b3ba272e9c4ced91090542f8cd8",
+      "size": 4292
+    }
+  ],
+  "decision": "Conditional short/long-range guild share does not pass cross-region transfer at any frozen penalty or confidence threshold. Local working count slopes positive for both guilds in three regions, but count predictions fail regional transfer. Local slopes descriptive, not causal or significant. Solar schema shows matching date/site code and C/T prefix, but repeated second-resolution timestamps and archive differs from paper; use order-free geometry, exact paired keys only, no AGL inference. Raw files and scores from completed runner logs; metadata checked, no independent artifact replay."
+}
