@@ -1,0 +1,23 @@
+name: BatVerticalDB raw source schema audit v05
+on:
+  push:
+    branches: [analysis/bat-vertical-db-original-recovery-20261213]
+    paths:
+      - 'prospective/bat_vertical_db/original_recovery/v05/raw_schema_audit.py'
+      - '.github/workflows/bat-vertical-raw-schema-v05.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 prospective/bat_vertical_db/original_recovery/v05/raw_schema_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bat-vertical-raw-schema-v05
+          path: raw_schema_receipt/
+          if-no-files-found: warn
