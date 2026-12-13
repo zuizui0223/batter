@@ -1,0 +1,25 @@
+name: Pinned branch evidence census
+on:
+  push:
+    branches: ['audit/branch-evidence-census-20261213']
+    paths:
+      - 'audits/branch_evidence_census_20261213/**'
+      - '.github/workflows/pinned-branch-evidence-census.yml'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Census immutable branch tips
+        run: python3 audits/branch_evidence_census_20261213/census.py --snapshot audits/branch_evidence_census_20261213/branch_snapshot.tsv --source "$RUNNER_TEMP/batter-source" --out "$RUNNER_TEMP/evidence-census"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: branch-evidence-census-20261213
+          path: ${{ runner.temp }}/evidence-census/
+          retention-days: 14
