@@ -73,9 +73,11 @@ def tunnel():
         assert len(b)==x["size"]
         assert hashlib.sha1(("blob "+str(len(b))+"\0").encode()+b).hexdigest()==x["sha"]
         q={"path":x["path"],"size":len(b),"sha256":sha(b)}
-        if h5py.is_hdf5(io.BytesIO(b)):
+        local=OUT/"tunnel"/Path(x["path"]).name
+        save_bytes("tunnel/"+Path(x["path"]).name,b)
+        if h5py.is_hdf5(local):
             q["format"]="MATLAB_v7.3_HDF5"
-            with h5py.File(io.BytesIO(b),"r") as f:
+            with h5py.File(local,"r") as f:
                 q["variables"]=sorted(k for k in f if not k.startswith("#"))
                 schema=[]
                 def visit(n,o):
