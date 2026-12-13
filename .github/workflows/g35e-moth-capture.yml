@@ -1,0 +1,36 @@
+name: G35e moth capture transfer
+on:
+  push:
+    branches: [analysis/fd-transfer-error-geometry-20261212]
+    paths: ['.github/workflows/g35e-moth-capture.yml','prospective/held_forest_configuration_spine/g35e_moth_capture_transfer_20261213.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/held_forest_configuration_spine/g35e_moth_capture_transfer_20261213.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Recover verified G35d source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/16659463140/zip > source.zip
+          echo 'd57af1e8cff46e874ee01d18da927131a68b48e51a84b58804c8ae63b9855553  source.zip' | sha256sum -c
+      - run: python -m pip install numpy pandas openpyxl
+      - run: python prospective/held_forest_configuration_spine/g35e_moth_capture_transfer_20261213.py source.zip output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g35e-moth-capture
+          path: output/
+          retention-days: 90
