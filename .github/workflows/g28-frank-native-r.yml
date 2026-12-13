@@ -1,0 +1,47 @@
+name: G28 native R repeated detection intake
+on:
+  push:
+    branches: [analysis/fd-transfer-error-geometry-20261212]
+    paths: ['.github/workflows/g28-frank-native-r.yml','prospective/held_forest_configuration_spine/g28_frank_native_r_20261213.R']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/held_forest_configuration_spine/g28_frank_native_r_20261213.R
+      - name: Recover exact input artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/16647264316/zip > source.zip
+          echo '8f77bcc540fe76585e427c6e10c7b501d54c2badc98b5a204e1441269e11c4ff  source.zip' | sha256sum -c
+          unzip -p source.zip frank/array.rdata > array.rdata
+          echo 'bf5037fb71f6f35afafd697702dad6b79f5ba048373e7f302c4eac62d2ed8f9c  array.rdata' | sha256sum -c
+      - name: Ensure native R
+        run: |
+          if ! command -v Rscript >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends r-base-core
+          fi
+          Rscript --version
+      - name: Native R array inspection
+        run: Rscript --vanilla prospective/held_forest_configuration_spine/g28_frank_native_r_20261213.R array.rdata output
+      - name: Output hashes
+        if: always()
+        run: |
+          if test -d output; then sha256sum output/*; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g28-frank-native-r
+          path: output/
+          retention-days: 90
