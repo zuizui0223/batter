@@ -1,0 +1,2 @@
+# v0.6 original audit gate
+Retrieve institutional public PDFs for source verification, no paywall bypass. Render selected source pages temporarily for inspection; do not add source PDFs/images to repository or release. Record hashes, page locators, errors. Compare Guaribas Table 2 cellwise and verify effort using independent report of same campaign, not independent ecology. Keep same-landscape campaigns separate. No outcome fit or acceptance based on effect direction.
