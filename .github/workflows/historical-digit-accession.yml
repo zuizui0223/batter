@@ -1,0 +1,28 @@
+name: Historical digit measurement source
+on:
+  push:
+    branches: [analysis/local-pointcloud-configuration-gate-20261212]
+    paths: ['.github/workflows/historical-digit-accession.yml','prospective/local_pointcloud_configuration/historical_digit_accession.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  accession:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pymupdf
+      - run: python -m py_compile prospective/local_pointcloud_configuration/historical_digit_accession.py
+      - run: python prospective/local_pointcloud_configuration/historical_digit_accession.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-digit-accession
+          path: historical_digit_output/
+          retention-days: 30
