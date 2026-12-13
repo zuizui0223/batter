@@ -1,0 +1,26 @@
+name: Retrieve pinned decision corpus
+on:
+  push:
+    branches: ['audit/branch-evidence-census-20261213']
+    paths:
+      - 'audits/decision_adjudication_20261213/**'
+      - '.github/workflows/pinned-decision-corpus.yml'
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reproduce pinned census
+        run: python3 audits/branch_evidence_census_20261213/census.py --snapshot audits/branch_evidence_census_20261213/branch_snapshot.tsv --source "$RUNNER_TEMP/batter-source" --out "$RUNNER_TEMP/census"
+      - name: Extract hash-verified existing decision texts and derived ledgers
+        run: python3 audits/decision_adjudication_20261213/extract.py --source "$RUNNER_TEMP/batter-source" --census "$RUNNER_TEMP/census" --out "$RUNNER_TEMP/decision-corpus"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinned-decision-corpus-20261213
+          path: ${{ runner.temp }}/decision-corpus/
+          retention-days: 7
