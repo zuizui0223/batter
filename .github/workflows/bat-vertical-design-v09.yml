@@ -1,0 +1,35 @@
+name: BatVerticalDB explicit development design v09
+on:
+  push:
+    branches: [analysis/bat-vertical-db-consolidation-20261213]
+    paths:
+      - 'prospective/bat_vertical_db/consolidation/v09/**'
+      - '.github/workflows/bat-vertical-design-v09.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16668371304'
+          run-id: '49095075621'
+          path: bat_vertical_db_v08_pinned
+          merge-multiple: true
+          github-token: ${{ github.token }}
+      - run: python prospective/bat_vertical_db/consolidation/v09/prepare.py --input-dir bat_vertical_db_v08_pinned --out-dir bat_vertical_db_v09_design
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bat-vertical-db-v09-design
+          path: bat_vertical_db_v09_design/
+          retention-days: 14
+          if-no-files-found: error
