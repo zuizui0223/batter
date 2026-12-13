@@ -1,0 +1,40 @@
+name: G25 baseline atlas geographical partition
+on:
+  push:
+    branches: [analysis/fd-transfer-error-geometry-20261212]
+    paths: ['.github/workflows/g25-atlas-geography.yml','prospective/held_forest_configuration_spine/g25_atlas_geographic_partition_20261213.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/held_forest_configuration_spine/g25_atlas_geographic_partition_20261213.py
+      - name: Recover immutable source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/16153971970/zip > atlas-input.zip
+          echo 'd6e15c27780b78de8f053429e67ed95115d4d74aa8894fb8d9deb56b2d870d36  atlas-input.zip' | sha256sum -c
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas scipy
+      - run: python prospective/held_forest_configuration_spine/g25_atlas_geographic_partition_20261213.py atlas-input.zip output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g25-atlas-geography
+          path: output/
+          retention-days: 90
