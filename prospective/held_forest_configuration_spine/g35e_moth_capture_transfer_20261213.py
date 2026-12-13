@@ -106,11 +106,11 @@ res["aim"]["mixture"]={"bats":len(mi),"rows":mi,"mean":{k:float(np.mean([r[k] fo
 literal_codes={str(k):int(v) for k,v in l.moth.value_counts(dropna=False).items()}
 normalized=set(l.moth.astype(str).str.strip().str.lower())
 print("G35E_LATENCY_SCHEMA="+json.dumps({"literal_moth_codes":literal_codes,"normalized_codes":sorted(normalized)}),flush=True)
-if normalized!={"intact","ablated"} or not l["attack latency (sec)"].notna().all() or not (l["attack latency (sec)"]>0).all():
+if normalized!={"intact","no tail"} or not l["attack latency (sec)"].notna().all() or not (l["attack latency (sec)"]>0).all():
     res["latency"]={"status":"support_stop","literal_moth_codes":literal_codes,"normalized_codes":sorted(normalized),"rows":len(l),"reason":"unexpected source treatment codes or nonpositive/missing duration; no alias guessed; capture analysis remains separate"}
 else:
     assert l["attack latency (sec)"].notna().all() and (l["attack latency (sec)"]>0).all()
-    l["condition"]=l.moth.astype(str).str.strip().str.lower();l["logtime"]=np.log(l["attack latency (sec)"])
+    l["condition"]=l.moth.astype(str).str.strip().str.lower().map({"intact":"intact","no tail":"ablated"});l["logtime"]=np.log(l["attack latency (sec)"])
     counts=d.groupby(["bat","date","condition"]).size().rename("captures")
     lc=l.groupby(["bat","date","condition"]).size().rename("latencies")
     join=pd.concat([counts,lc],axis=1).fillna(0)
