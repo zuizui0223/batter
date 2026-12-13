@@ -103,21 +103,26 @@ for b in common:
     eq(ablated-observed,(ablated-body)+loss)
     mi.append({"bat":b,"tail_aim_fraction":p,"intact_capture":observed,"body_aim_capture":body,"tail_aim_capture":tail,"ablated_capture":ablated,"target_mixture_component":loss,"remaining_ablated_minus_body":ablated-body,"total_gap":ablated-observed})
 res["aim"]["mixture"]={"bats":len(mi),"rows":mi,"mean":{k:float(np.mean([r[k] for r in mi])) for k in mi[0] if k!="bat"} if mi else None}
-assert l["attack latency (sec)"].notna().all() and (l["attack latency (sec)"]>0).all()
-assert set(l.moth.str.lower())=={"intact","ablated"}
-l["condition"]=l.moth.str.lower();l["logtime"]=np.log(l["attack latency (sec)"])
-counts=d.groupby(["bat","date","condition"]).size().rename("captures")
-lc=l.groupby(["bat","date","condition"]).size().rename("latencies")
-join=pd.concat([counts,lc],axis=1).fillna(0)
-res["latency"]={"rows":len(l),"bats":int(l.bat.nunique()),"repeated_latency_group_rows":int(l.duplicated(["bat","date","condition"]).sum()),"overlapping_keys":int(((join.captures>0)&(join.latencies>0)).sum()),"overlap_singleton_keys":int(((join.captures==1)&(join.latencies==1)).sum()),"exact_trial_id":False,"arms":{}}
-for name,dates in [("bat",False),("batdate",True)]:
-    z=matched(l,dates=dates);rr=[]
-    for b,g in z.groupby("bat"):
-        p=(g.groupby(["date","condition"]).logtime.mean().groupby("condition").mean() if dates else g.groupby("condition").logtime.mean())
-        rr.append({"bat":b,"n":len(g),"intact_geomean":float(np.exp(p["intact"])),"ablated_geomean":float(np.exp(p["ablated"])),"logratio":float(p["intact"]-p["ablated"])})
-    if rr:
-        v=np.array([r["logratio"] for r in rr]);delv=[np.delete(v,i).mean() for i in range(len(v))] if len(v)>1 else []
-        res["latency"]["arms"][name]={"bats":len(rr),"n":len(z),"rows":rr,"logratio":float(v.mean()),"ratio":float(np.exp(v.mean())),"positive":int((v>0).sum()),"delete_range":[float(min(delv)),float(max(delv))] if delv else None}
+literal_codes={str(k):int(v) for k,v in l.moth.value_counts(dropna=False).items()}
+normalized=set(l.moth.astype(str).str.strip().str.lower())
+print("G35E_LATENCY_SCHEMA="+json.dumps({"literal_moth_codes":literal_codes,"normalized_codes":sorted(normalized)}),flush=True)
+if normalized!={"intact","ablated"} or not l["attack latency (sec)"].notna().all() or not (l["attack latency (sec)"]>0).all():
+    res["latency"]={"status":"support_stop","literal_moth_codes":literal_codes,"normalized_codes":sorted(normalized),"rows":len(l),"reason":"unexpected source treatment codes or nonpositive/missing duration; no alias guessed; capture analysis remains separate"}
+else:
+    assert l["attack latency (sec)"].notna().all() and (l["attack latency (sec)"]>0).all()
+    l["condition"]=l.moth.astype(str).str.strip().str.lower();l["logtime"]=np.log(l["attack latency (sec)"])
+    counts=d.groupby(["bat","date","condition"]).size().rename("captures")
+    lc=l.groupby(["bat","date","condition"]).size().rename("latencies")
+    join=pd.concat([counts,lc],axis=1).fillna(0)
+    res["latency"]={"literal_moth_codes":literal_codes,"rows":len(l),"bats":int(l.bat.nunique()),"repeated_latency_group_rows":int(l.duplicated(["bat","date","condition"]).sum()),"overlapping_keys":int(((join.captures>0)&(join.latencies>0)).sum()),"overlap_singleton_keys":int(((join.captures==1)&(join.latencies==1)).sum()),"exact_trial_id":False,"arms":{}}
+    for name,dates in [("bat",False),("batdate",True)]:
+        z=matched(l,dates=dates);rr=[]
+        for b,g in z.groupby("bat"):
+            p=(g.groupby(["date","condition"]).logtime.mean().groupby("condition").mean() if dates else g.groupby("condition").logtime.mean())
+            rr.append({"bat":b,"n":len(g),"intact_geomean":float(np.exp(p["intact"])),"ablated_geomean":float(np.exp(p["ablated"])),"logratio":float(p["intact"]-p["ablated"])})
+        if rr:
+            v=np.array([r["logratio"] for r in rr]);delv=[np.delete(v,i).mean() for i in range(len(v))] if len(v)>1 else []
+            res["latency"]["arms"][name]={"bats":len(rr),"n":len(z),"rows":rr,"logratio":float(v.mean()),"ratio":float(np.exp(v.mean())),"positive":int((v>0).sum()),"delete_range":[float(min(delv)),float(max(delv))] if delv else None}
 res["audit"]={"checks":checks,"max_error":maxerr}
 (OUT/"result.json").write_text(json.dumps(res,indent=2,allow_nan=False)+"\n")
 print("G35E_RESULT="+json.dumps({**res,"sha256":sha((OUT/"result.json").read_bytes())},separators=(",",":"),allow_nan=False))
