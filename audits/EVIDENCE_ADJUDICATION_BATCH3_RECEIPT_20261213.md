@@ -1,0 +1,27 @@
+# Batch 3 — macro layered SDM evidence review (2026-12-13 JST)
+
+Audit only; no new field data, new ecological fits, frozen Letter or operational atlas edits.
+
+## Coverage
+The same frozen 431 branch / 427 tip / 665 decision corpus was reopened. All 665 Git blob SHA1s reproduced from extracted original bytes. Reviewed the 125 previously unadjudicated documents in prospective/macro_layered_sdm, grouped into 45 related endpoint/source-admission reviews, with source pins and exact text anchors for every reviewed document. Source-admission documents are not ecological effect results. Remaining unadjudicated in that directory: 0. This is endpoint review, not exhaustive re-analysis of every numerical subcontrast or original paper.
+
+Catalog 94 -> 121 rows (+27: limited support 16; conditional model 4; descriptive mapped association 4; method/measurement 2; descriptive recorded association 1). Not independent discoveries. Full status: 48 earlier selected-claim reviews, 66 batch-2 endpoint reviews, 125 batch-3 reviews, 78 exact legacy-ledger links without new scientific review, 348 pending. All original decisions, negative findings and support stops retained. The previous external Claude 47-item table and proposed 96.6%, AUC .86 and 20% overlap headline definitions remain unresolved.
+
+## Principal additions and corrections
+- B11: fixed relative q and uniform height compression leave relative TV .275109 invariant; absolute 5m-binned TV .258215 -> .176186 (31.77% lower) at half height. B12: D0 .240931 -> horizontal pool .234169 -> 5m .225874 -> 10m .169392. Loss relative to D0 is 2.8065%, 6.2494%, 29.69% respectively. 26.8861% is the additional 10m loss AFTER pooling, expressed relative to D0, not total. Fixed scenario geometry, not ecological compression response. [B11](https://github.com/zuizui0223/batter/blob/000f3d7319404f5ee9aa3d1d89e4b4d134ea10b6/prospective/macro_layered_sdm/STAGE_B11_CANOPY_COMPRESSION_DECISION.md) [B12](https://github.com/zuizui0223/batter/blob/000f3d7319404f5ee9aa3d1d89e4b4d134ea10b6/prospective/macro_layered_sdm/STAGE_B12_HORIZONTAL_POOLING_DECISION.md).
+- B22 conservative 8-species subset of one published table: 4->2 layer mutual-information losses 19.4836%/10.9283%, yet held habitat transfer favors coarse model (.464117288 vs full four-layer .475525667). Table margin conflicts and observation kernels limit conclusions.
+- B55: 8422 mapped cells/869 active taxa; family, genus-within-family, species-within-genus signed covariance shares 88.4806%,6.5747%,4.9447%. Europe within-genus 72.559%; B56 local residual concentrated in Myotis coarse stratum coding, restricted null and matched regional generality not supported. These are not causal variance or empirical height use. [B55](https://github.com/zuizui0223/batter/blob/000f3d7319404f5ee9aa3d1d89e4b4d134ea10b6/prospective/macro_layered_sdm/STAGE_B55_GLOBAL_LINEAGE_TURNOVER_DECISION.md)
+- B58YZ: 68.0849% of all within-genus wing Rao Q comes from pairs with identical coarse diet/stratum codes (88.4010% among matched Q; unresolved 22.9818% of full Q). Fine ecological matching primary not supported; label resolution not biological niche identity. [B58YZ](https://github.com/zuizui0223/batter/blob/27b663fd5e778f69f5cac87511215fcebe20dc92/prospective/macro_layered_sdm/STAGE_B58YZ_CONGENERIC_FUNCTIONAL_MATCHING_RESULT_DECISION.md)
+- B60E: one 830-plant source, 16.6790% of log1p crop midpoint SS within nominal taxa. Plant individual stature improves held elevation/site crop-midpoint MSE 74.052%/73.688%. Not feeding height or fruit biomass. B60K equal-plant foliage contrast is not robust to count weighting. [B60E](https://github.com/zuizui0223/batter/blob/000f3d7319404f5ee9aa3d1d89e4b4d134ea10b6/prospective/macro_layered_sdm/STAGE_B60E_CROP_HEIGHT_RESULT_DECISION.md)
+- B63A: all four of 31 singleton recorded-food targets with admissible held-out records have additional native recorded food plants; 27 untested. Do not use B62 hypothetical portfolio loss as actual ecological vulnerability. [B63A](https://github.com/zuizui0223/batter/blob/2cd93460b961fa4f33ca03c9c1f12674b9d726e8/prospective/macro_layered_sdm/STAGE_B63A_RESULT_DECISION.md)
+- EXT12/13 wing-Q prediction gain 14.029355% under PHY vs TAX despite worse geographically weighted individual point MSE. Gain concentrated between families; regional failures retained. No broad imputation promotion.
+- B59U: common mean held-landscape conditional count RPS improves 6.1099% raw / 7.9135% nominal when mixing contexts, but generic beta-binomial dispersion also helps, and jurisdiction consistency gate fails.
+
+## Local files (not uploaded to repository)
+batter_evidence_audit_v3_20261213.zip, bytes 742380, SHA256 6f9142177d125d8977e833ee8791450c39f7433918d7b15a18e1601b44787934, ZIP CRC PASS.
+- batter_evidence_catalog_v3_20261213.tsv SHA256 adc0c30016299ef8a1facc1b198bd19d91622a6613110e397e36a8becca830f7
+- batter_665_crosswalk_v3_20261213.tsv SHA256 e98afcb3aa5793508a31b4b85ecdc1d2bad72a3a6c0fb45e1e7264807ffbf178
+- batter_batch3_review_20261213.tsv SHA256 ca1fa00dca8a07af25fb3a717d2118dc5e96cb228fdcf27c0d33e0978a18db22
+- Reproducible manual curation script, status summary, legacy/historical crosswalks and next queue included.
+
+Next largest remaining directory: macro_community_fd (60 direct documents plus nested subseries). No scientific promotion based on lexical markers. No claims of independent model reproduction beyond document/hash/anchor verification.
