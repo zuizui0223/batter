@@ -1,0 +1,27 @@
+name: Direct flight source accession
+on:
+  push:
+    branches: [analysis/local-pointcloud-configuration-gate-20261212]
+    paths: ['.github/workflows/direct-flight-accession.yml','prospective/local_pointcloud_configuration/direct_flight_accession.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests numpy scipy openpyxl
+      - run: python prospective/local_pointcloud_configuration/direct_flight_accession.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: direct-flight-accession
+          path: direct_flight_accession_output/
+          retention-days: 90
