@@ -1,0 +1,22 @@
+name: BatVerticalDB unified observation database v07
+on:
+  push:
+    branches: [analysis/bat-vertical-db-consolidation-20261213]
+    paths:
+      - 'prospective/bat_vertical_db/consolidation/v07/**'
+      - '.github/workflows/bat-vertical-unified-v07.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 prospective/bat_vertical_db/consolidation/v07/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bat-vertical-db-v07-internal
+          path: bat_vertical_db_v07/
+          retention-days: 14
