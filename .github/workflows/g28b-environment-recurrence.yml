@@ -1,0 +1,43 @@
+name: G28b environmental local recurrence
+on:
+  push:
+    branches: [analysis/fd-transfer-error-geometry-20261212]
+    paths: ['.github/workflows/g28b-environment-recurrence.yml','prospective/held_forest_configuration_spine/g28b_environment_local_recurrence_20261213.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/held_forest_configuration_spine/g28b_environment_local_recurrence_20261213.py
+      - name: Recover verified native and trait artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/16647987719/zip > frank.zip
+          echo '872adc6359899fb17afa2e7f92d42e8c774efba8329d5f0cd0d88c8be400b9d6  frank.zip' | sha256sum -c
+          gh api repos/zuizui0223/batter/actions/artifacts/15911971675/zip > b57.zip
+          echo '8fe6ac6bf59b19ddb8deab97917ab113f99afd53068d8decfd2f7954274dd213  b57.zip' | sha256sum -c
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas scipy
+      - run: python prospective/held_forest_configuration_spine/g28b_environment_local_recurrence_20261213.py frank.zip b57.zip output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g28b-environment-recurrence
+          path: output/
+          retention-days: 90
