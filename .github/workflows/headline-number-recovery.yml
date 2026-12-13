@@ -1,0 +1,26 @@
+name: Recover unresolved headline numbers
+on:
+  push:
+    branches: ['audit/branch-evidence-census-20261213']
+    paths:
+      - 'audits/headline_number_recovery_20261213/**'
+      - '.github/workflows/headline-number-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reproduce pinned census
+        run: python3 audits/branch_evidence_census_20261213/census.py --snapshot audits/branch_evidence_census_20261213/branch_snapshot.tsv --source "$RUNNER_TEMP/batter-source" --out "$RUNNER_TEMP/census"
+      - name: Search source-pinned results
+        run: python3 audits/headline_number_recovery_20261213/search.py --source "$RUNNER_TEMP/batter-source" --census "$RUNNER_TEMP/census" --out "$RUNNER_TEMP/headlines"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: headline-number-candidates-20261213
+          path: ${{ runner.temp }}/headlines/
+          retention-days: 7
