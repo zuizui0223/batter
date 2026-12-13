@@ -1,0 +1,27 @@
+name: Pafuri five candidate verbatim record audit
+on:
+  push:
+    branches: [analysis/local-pointcloud-configuration-gate-20261212]
+    paths: ['.github/workflows/pafuri-voucher-detail.yml','prospective/local_pointcloud_configuration/pafuri_voucher_detail.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python prospective/local_pointcloud_configuration/pafuri_voucher_detail.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pafuri-voucher-detail
+          path: pafuri_detail_output/
+          retention-days: 90
