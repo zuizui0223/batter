@@ -3,6 +3,7 @@ import csv, hashlib, io, json, re, zipfile
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlparse
 import requests
+import h5py
 from scipy.io import whosmat, loadmat
 from openpyxl import load_workbook
 
@@ -14,7 +15,16 @@ S=requests.Session()
 S.headers["User-Agent"]="Public scientific source accession (bounded data audit)"
 def save():
     (OUT/"receipt.json").write_text(json.dumps(R,indent=2,allow_nan=False)+"\n")
-    print("DIRECT_FLIGHT "+json.dumps(R,allow_nan=False),flush=True)
+    short={}
+    for k,v in R["sources"].items():
+        short[k]={a:b for a,b in v.items() if a not in ("files","members")}
+        if "files" in v:
+            short[k]["file_count"]=len(v["files"])
+            short[k]["file_receipts"]=[{a:x.get(a) for a in ("path","size","sha256","format")} for x in v["files"]]
+            if v["files"]:short[k]["example_schema"]=v["files"][0]
+        if "members" in v:
+            short[k]["member_paths"]=[{"path":m["path"],"size":m["size"],"members":[s["path"] for s in m.get("members",[])],"sheets":m.get("sheets")} for m in v["members"]]
+    print("DIRECT_FLIGHT "+json.dumps({"status":R["status"],"sources":short},allow_nan=False),flush=True)
 def get(url,cap=20_000_000):
     with S.get(url,stream=True,timeout=(20,60)) as x:
         x.raise_for_status()
@@ -63,12 +73,26 @@ def tunnel():
         assert len(b)==x["size"]
         assert hashlib.sha1(("blob "+str(len(b))+"\0").encode()+b).hexdigest()==x["sha"]
         q={"path":x["path"],"size":len(b),"sha256":sha(b)}
-        q["variables"]=[{"name":n,"shape":list(s),"type":t} for n,s,t in whosmat(io.BytesIO(b))]
-        d=loadmat(io.BytesIO(b),simplify_cells=True)
-        if isinstance(d.get("RESULTS"),dict):
-            q["result_fields"]=sorted(d["RESULTS"])
-            q["nested_fields"]={k:sorted(v) for k,v in d["RESULTS"].items() if isinstance(v,dict)}
-            q["array_shapes"]={k:list(v.shape) for k,v in d["RESULTS"].items() if hasattr(v,"shape")}
+        if h5py.is_hdf5(io.BytesIO(b)):
+            q["format"]="MATLAB_v7.3_HDF5"
+            with h5py.File(io.BytesIO(b),"r") as f:
+                q["variables"]=sorted(k for k in f if not k.startswith("#"))
+                schema=[]
+                def visit(n,o):
+                    if n.startswith("#"):return
+                    if isinstance(o,h5py.Dataset):
+                        schema.append({"path":n,"shape":list(o.shape),"dtype":str(o.dtype)})
+                f.visititems(visit)
+                q["dataset_schema"]=schema
+                assert schema,"missing HDF datasets"
+        else:
+            q["format"]="MATLAB_pre7.3"
+            q["variables"]=[{"name":n,"shape":list(s),"type":t} for n,s,t in whosmat(io.BytesIO(b))]
+            d=loadmat(io.BytesIO(b),simplify_cells=True)
+            if isinstance(d.get("RESULTS"),dict):
+                q["result_fields"]=sorted(d["RESULTS"])
+                q["nested_fields"]={k:sorted(v) for k,v in d["RESULTS"].items() if isinstance(v,dict)}
+                q["array_shapes"]={k:list(v.shape) for k,v in d["RESULTS"].items() if hasattr(v,"shape")}
         r["files"].append(q)
         save_bytes("tunnel/"+Path(x["path"]).name,b)
     r["n_trials"]=len(r["files"])

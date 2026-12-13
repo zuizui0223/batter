@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install requests numpy scipy openpyxl
+      - run: pip install requests numpy scipy openpyxl h5py
       - run: python prospective/local_pointcloud_configuration/direct_flight_accession.py
       - uses: actions/upload-artifact@v4
         if: always()
