@@ -30,7 +30,10 @@ for(n in nm) {
     cat("G28_SCHEMA_END ",n,"\n",sep="")
 }
 # Flatten arrays with explicit index/label columns; export only if exact dimensional matches.
-X <- get("X",envir=e); nrep <- get("nrep",envir=e)
+stopifnot(identical(nm,"my.data"))
+dat <- get("my.data",envir=e)
+stopifnot(is.list(dat), all(c("X","nrep","env","terrain","coffee.dummy","D","VCOV") %in% names(dat)))
+X <- dat$X; nrep <- dat$nrep
 stopifnot(length(dim(X))==4,length(dim(nrep))==2,all(dim(X)[1:2]==dim(nrep)))
 stopifnot(all(is.finite(nrep)),all(nrep>=0),all(nrep%%1==0),max(nrep)<=dim(X)[3])
 if(!is.null(dimnames(X)[[1]]) && !is.null(rownames(nrep))) stopifnot(identical(dimnames(X)[[1]],rownames(nrep)))
@@ -49,18 +52,25 @@ v <- g[g$valid,]
 v$site <- s[v$si];v$year <- yr[v$yi];v$visit <- rr[v$ri];v$taxon <- sp[v$ti]
 write.csv(v[,c("si","yi","ri","ti","site","year","visit","taxon","y")],file.path(out,"detections.csv"),row.names=FALSE,na="")
 write.csv(data.frame(si=rep(seq_along(s),times=length(yr)),yi=rep(seq_along(yr),each=length(s)),nrep=as.vector(nrep)),file.path(out,"visits.csv"),row.names=FALSE)
-en <- if("Env" %in% nm) get("Env",envir=e) else get("env",envir=e)
-stopifnot(is.matrix(en),nrow(en)==length(s),all(is.finite(en)))
+en <- dat$env
+# Archive provides one standardized tree-cover vector, not a scale matrix.
+stopifnot(is.numeric(en), length(en)==length(s), all(is.finite(en)))
+en <- matrix(en,ncol=1)
 if(!is.null(rownames(en)) && !is.null(dimnames(X)[[1]])) stopifnot(identical(rownames(en),dimnames(X)[[1]]))
-terrain <- get("terrain",envir=e);coffee <- get("coffee.dummy",envir=e)
+terrain <- dat$terrain;coffee <- dat$coffee.dummy
 stopifnot(length(terrain)==length(s),length(coffee)==length(s),all(is.finite(terrain)),all(coffee %in% c(0,1)))
 cov <- data.frame(si=seq_along(s),site=s,terrain=as.numeric(terrain),coffee=as.numeric(coffee),check.names=FALSE)
 colnames(en) <- paste0("cover_",seq_len(ncol(en)))
 write.csv(cbind(cov,en),file.path(out,"site_covariates.csv"),row.names=FALSE)
-if("D" %in% nm) {
-    D <- get("D",envir=e)
-    if(is.matrix(D)&&all(dim(D)==length(s))) write.csv(D,file.path(out,"distance.csv"),row.names=FALSE)
-}
+D <- dat$D
+stopifnot(is.matrix(D),all(dim(D)==length(s)),identical(rownames(D),s),identical(colnames(D),s),max(abs(D-t(D)))<1e-9)
+write.csv(D,file.path(out,"distance.csv"),row.names=TRUE)
+K <- dat$VCOV
+stopifnot(all(dim(K)==c(length(sp),length(sp),100L)),identical(dimnames(K)[[1]],sp),identical(dimnames(K)[[2]],sp),all(is.finite(K)))
+KK <- apply(K,c(1,2),mean)
+stopifnot(max(abs(KK-t(KK)))<1e-9,max(abs(diag(KK)-1))<1e-9)
+write.csv(KK,file.path(out,"phylo_mean.csv"),row.names=TRUE)
+cat("G28_COFFEE=",sum(coffee),";COVER_MEAN=",mean(en),";COVER_SD=",sd(en),"\n",sep="")
 cat("G28_EXPORT=",nrow(v),";DETECTIONS=",sum(v$y),";SITE_N=",length(s),";YEAR_N=",length(yr),";TAXA_N=",length(sp),";COVER_SCALES=",ncol(en),"\n",sep="")
 cat("G28_TAXA=",paste(sp,collapse="|"),"\n",sep="")
 cat("G28_SITE_LABELS=",paste(s,collapse="|"),";YEARS=",paste(yr,collapse="|"),"\n",sep="")
