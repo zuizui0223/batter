@@ -1,0 +1,40 @@
+name: G32b GPS attack versus observed exposure
+on:
+  push:
+    branches: [analysis/fd-transfer-error-geometry-20261212]
+    paths: ['.github/workflows/g32b-gps-exposure.yml','prospective/held_forest_configuration_spine/g32b_gps_exposure_20261213.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/held_forest_configuration_spine/g32b_gps_exposure_20261213.py
+      - name: Recover immutable source archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/16651185796/zip > source.zip
+          echo '1d5cf7ded77fa792cf23aa87fc7ab207635b45112fa9109aeef507b50a72d3e5  source.zip' | sha256sum -c
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests numpy pandas openpyxl pillow
+      - run: python prospective/held_forest_configuration_spine/g32b_gps_exposure_20261213.py source.zip output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g32b-gps-exposure
+          path: output/
+          retention-days: 90
