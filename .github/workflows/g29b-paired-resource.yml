@@ -1,0 +1,40 @@
+name: G29b paired resource response
+on:
+  push:
+    branches: [analysis/fd-transfer-error-geometry-20261212]
+    paths: ['.github/workflows/g29b-paired-resource.yml','prospective/held_forest_configuration_spine/g29b_paired_resource_response_20261213.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/held_forest_configuration_spine/g29b_paired_resource_response_20261213.py
+      - name: Recover immutable resource archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/16649105132/zip > source.zip
+          echo 'c49acf4dd939403a584e2fb9da63668cd7e1bd2ffdaeda3641bd6962fefe1091  source.zip' | sha256sum -c
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas openpyxl
+      - run: python prospective/held_forest_configuration_spine/g29b_paired_resource_response_20261213.py source.zip output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g29b-paired-resource
+          path: output/
+          retention-days: 90
