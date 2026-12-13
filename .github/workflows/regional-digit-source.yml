@@ -1,0 +1,29 @@
+name: Regional adult digit and voucher source
+on:
+  push:
+    branches: [analysis/local-pointcloud-configuration-gate-20261212]
+    paths: ['.github/workflows/regional-digit-source.yml','prospective/local_pointcloud_configuration/regional_digit_source.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pymupdf python-docx
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq antiword
+      - run: python -m py_compile prospective/local_pointcloud_configuration/regional_digit_source.py
+      - run: python prospective/local_pointcloud_configuration/regional_digit_source.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regional-digit-source
+          path: regional_digit_output/
+          retention-days: 30
