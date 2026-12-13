@@ -1,0 +1,1937 @@
+{
+  "intake_run": 49058180749,
+  "intake_artifact": 16653090268,
+  "intake_digest": "9f3bf67551962e4a02d7106b5ced827eef61a66b1e3ebd41ba1b55c005d5a3b6",
+  "binary_protocol": "5f7ee47c117a391ae0dfc2d90880405a83b1647a",
+  "first_binary_run": 49059384844,
+  "second_binary_run": 49059451417,
+  "corrected_binary_code": "fd3883435aa3405997169a1634ff5678a7624cb3",
+  "binary_gate": "STOP: 172 explicit positives, 439 blanks, no explicit zero labels. No fitted success models.",
+  "schema": {
+    "rows": 611,
+    "columns": [
+      "TimeInSeconds",
+      "NumberOfBuzzes",
+      "DurationInSeconds",
+      "AltitudeChange",
+      "CaptureAltitude",
+      "Success",
+      "ChewingTime",
+      "AltitudeChangePerBuzz",
+      "AltitudeChangePerSec",
+      "AnimalNo",
+      "Bird"
+    ],
+    "fig03_rows": 372,
+    "fig03_columns": [
+      "buzzDuration",
+      "meanCI",
+      "pitch",
+      "roll",
+      "turnangles",
+      "strategy",
+      "batId",
+      "tagDeployment",
+      "captureIndex"
+    ],
+    "file_checks": 755,
+    "nulls": {
+      "TimeInSeconds": 0,
+      "NumberOfBuzzes": 0,
+      "DurationInSeconds": 393,
+      "AltitudeChange": 393,
+      "CaptureAltitude": 0,
+      "Success": 439,
+      "ChewingTime": 439,
+      "AltitudeChangePerBuzz": 0,
+      "AltitudeChangePerSec": 393,
+      "AnimalNo": 0,
+      "Bird": 0
+    },
+    "duplicate_full_rows": 0,
+    "codes": {
+      "Success": [
+        {
+          "value": "nan",
+          "n": 439
+        },
+        {
+          "value": "1.0",
+          "n": 172
+        }
+      ],
+      "Bird": [
+        {
+          "value": "0",
+          "n": 609
+        },
+        {
+          "value": "1",
+          "n": 2
+        }
+      ],
+      "AnimalNo": [
+        {
+          "value": "22",
+          "n": 91
+        },
+        {
+          "value": "17",
+          "n": 77
+        },
+        {
+          "value": "18",
+          "n": 76
+        },
+        {
+          "value": "21",
+          "n": 68
+        },
+        {
+          "value": "19",
+          "n": 54
+        },
+        {
+          "value": "13",
+          "n": 33
+        },
+        {
+          "value": "12",
+          "n": 29
+        },
+        {
+          "value": "15",
+          "n": 27
+        },
+        {
+          "value": "2",
+          "n": 21
+        },
+        {
+          "value": "5",
+          "n": 21
+        },
+        {
+          "value": "8",
+          "n": 18
+        },
+        {
+          "value": "9",
+          "n": 15
+        },
+        {
+          "value": "1",
+          "n": 14
+        },
+        {
+          "value": "14",
+          "n": 14
+        },
+        {
+          "value": "6",
+          "n": 13
+        },
+        {
+          "value": "11",
+          "n": 11
+        },
+        {
+          "value": "10",
+          "n": 8
+        },
+        {
+          "value": "16",
+          "n": 8
+        },
+        {
+          "value": "3",
+          "n": 5
+        },
+        {
+          "value": "20",
+          "n": 5
+        },
+        {
+          "value": "7",
+          "n": 2
+        },
+        {
+          "value": "4",
+          "n": 1
+        }
+      ]
+    },
+    "ranges": {
+      "CaptureAltitude": [
+        6.926507821905757,
+        1414.1674785085954
+      ],
+      "TimeInSeconds": [
+        13.75,
+        10721.62
+      ],
+      "DurationInSeconds": [
+        0.34999999999990905,
+        132.80999999999995
+      ],
+      "ChewingTime": [
+        1.490000000000009,
+        1330.5100000000002
+      ],
+      "AltitudeChange": [
+        0.533716713566605,
+        870.8413317714693
+      ]
+    },
+    "figure_code_lines": [
+      "y(:,1) = Data.DurationInSeconds; ylabels{1} = 'Buzz duration (s)';",
+      "y(:,3) = Data.CaptureAltitude;  ylabels{3} = 'Altitude at prey detection (m)'; % detection and capture altitudes are the same for the short insect hunts.",
+      "y(:,4) = Data.AltitudeChange; ylabels{4} = '\\Delta altitude during buzzing (m)';",
+      "    [V,b,s] = raincloud_plot_separated(y(Data.Bird==0,index),zeros(length(y)-2,1),col,Binwidth(index)); s.SizeData = 15; s.MarkerEdgeAlpha = 0.8;",
+      "        hold on, plot(1,y(Data.Bird==1,index),'kp')"
+    ],
+    "extraction_code_lines": [
+      "bird_success_captures = find(X(:,8)==20); bird_success_captures = bird_success_captures(1:length(bird_success_captures)-2);",
+      "X(bird_success_captures,6) = 1;",
+      "bird_failed_captures = find(X(:,8)==12);",
+      "bird_failed_captures = bird_failed_captures(5:43);",
+      "X(bird_failed_captures,6) = 1;",
+      "vnames = {'buzzDuration','meanCI','pitch','roll','turnangles','strategy','batId','tagDeployment','captureIndex'};",
+      "    [v,b,s,p] = raincloud_plot_separated(x,Data.strategy,col);",
+      "grpstats(Data,'strategy','median')",
+      "% grpstats(Data,'strategy','iqr')"
+    ],
+    "fig03_id_counts": {
+      "batId": 16,
+      "tagDeployment": 22,
+      "captureIndex": 84
+    },
+    "animal_timelines": [
+      {
+        "id": "1",
+        "n": 14,
+        "unique_times": 14,
+        "strict_monotone": true
+      },
+      {
+        "id": "2",
+        "n": 21,
+        "unique_times": 21,
+        "strict_monotone": true
+      },
+      {
+        "id": "3",
+        "n": 5,
+        "unique_times": 5,
+        "strict_monotone": true
+      },
+      {
+        "id": "4",
+        "n": 1,
+        "unique_times": 1,
+        "strict_monotone": true
+      },
+      {
+        "id": "5",
+        "n": 21,
+        "unique_times": 21,
+        "strict_monotone": true
+      },
+      {
+        "id": "6",
+        "n": 13,
+        "unique_times": 13,
+        "strict_monotone": true
+      },
+      {
+        "id": "7",
+        "n": 2,
+        "unique_times": 2,
+        "strict_monotone": true
+      },
+      {
+        "id": "8",
+        "n": 18,
+        "unique_times": 18,
+        "strict_monotone": true
+      },
+      {
+        "id": "9",
+        "n": 15,
+        "unique_times": 15,
+        "strict_monotone": true
+      },
+      {
+        "id": "10",
+        "n": 8,
+        "unique_times": 8,
+        "strict_monotone": true
+      },
+      {
+        "id": "11",
+        "n": 11,
+        "unique_times": 11,
+        "strict_monotone": true
+      },
+      {
+        "id": "12",
+        "n": 29,
+        "unique_times": 29,
+        "strict_monotone": true
+      },
+      {
+        "id": "13",
+        "n": 33,
+        "unique_times": 33,
+        "strict_monotone": true
+      },
+      {
+        "id": "14",
+        "n": 14,
+        "unique_times": 14,
+        "strict_monotone": true
+      },
+      {
+        "id": "15",
+        "n": 27,
+        "unique_times": 27,
+        "strict_monotone": true
+      },
+      {
+        "id": "16",
+        "n": 8,
+        "unique_times": 8,
+        "strict_monotone": true
+      },
+      {
+        "id": "17",
+        "n": 77,
+        "unique_times": 77,
+        "strict_monotone": true
+      },
+      {
+        "id": "18",
+        "n": 76,
+        "unique_times": 76,
+        "strict_monotone": true
+      },
+      {
+        "id": "19",
+        "n": 54,
+        "unique_times": 54,
+        "strict_monotone": true
+      },
+      {
+        "id": "20",
+        "n": 5,
+        "unique_times": 5,
+        "strict_monotone": true
+      },
+      {
+        "id": "21",
+        "n": 68,
+        "unique_times": 68,
+        "strict_monotone": true
+      },
+      {
+        "id": "22",
+        "n": 91,
+        "unique_times": 91,
+        "strict_monotone": true
+      }
+    ]
+  },
+  "protocol": "e532b3d2d957fa6dd1db083ea2a944ecaf15dcf5",
+  "code": "b1452426e6c9947f0c38b4a1a552ca08326271bb",
+  "workflow": "cb69cc0ec5a8552be23fda92f7296288c3ccca57",
+  "run": 49059617743,
+  "job": 150907841571,
+  "source": {
+    "events": 611,
+    "source_ids": 22,
+    "bird_rows": [
+      {
+        "AnimalNo": 12,
+        "CaptureAltitude": 42.35872986612377,
+        "Success": null,
+        "DurationInSeconds": 46.47000000000003,
+        "AltitudeChange": 379.74558779354066,
+        "NumberOfBuzzes": 39,
+        "ChewingTime": null
+      },
+      {
+        "AnimalNo": 20,
+        "CaptureAltitude": 231.8171390376965,
+        "Success": 1,
+        "DurationInSeconds": 132.80999999999995,
+        "AltitudeChange": 870.8413317714693,
+        "NumberOfBuzzes": 79,
+        "ChewingTime": 1330.5100000000002
+      }
+    ],
+    "nonbird": {
+      "n": 609,
+      "mark": 171,
+      "unknown": 438,
+      "mark_fraction": 0.28078817733990147,
+      "success_bounds": [
+        0.28078817733990147,
+        1
+      ],
+      "chewing_measured": 171,
+      "duration_measured": 216
+    },
+    "nonbird_source_ids": 22,
+    "mark_chewing_crosstab": {
+      "mark_and_chewing": 171,
+      "mark_without_chewing": 0,
+      "unknown_with_chewing": 0,
+      "unknown_without_chewing": 438
+    },
+    "by_id": [
+      {
+        "id": 1,
+        "all": {
+          "n": 14,
+          "mark": 5,
+          "unknown": 9,
+          "mark_fraction": 0.35714285714285715,
+          "success_bounds": [
+            0.35714285714285715,
+            1
+          ],
+          "chewing_measured": 5,
+          "duration_measured": 6
+        },
+        "low": {
+          "n": 11,
+          "mark": 2,
+          "unknown": 9,
+          "mark_fraction": 0.18181818181818182,
+          "success_bounds": [
+            0.18181818181818182,
+            1
+          ],
+          "chewing_measured": 2,
+          "duration_measured": 4
+        },
+        "high": {
+          "n": 3,
+          "mark": 3,
+          "unknown": 0,
+          "mark_fraction": 1,
+          "success_bounds": [
+            1,
+            1
+          ],
+          "chewing_measured": 3,
+          "duration_measured": 2
+        }
+      },
+      {
+        "id": 2,
+        "all": {
+          "n": 21,
+          "mark": 10,
+          "unknown": 11,
+          "mark_fraction": 0.47619047619047616,
+          "success_bounds": [
+            0.47619047619047616,
+            1
+          ],
+          "chewing_measured": 10,
+          "duration_measured": 10
+        },
+        "low": {
+          "n": 18,
+          "mark": 9,
+          "unknown": 9,
+          "mark_fraction": 0.5,
+          "success_bounds": [
+            0.5,
+            1
+          ],
+          "chewing_measured": 9,
+          "duration_measured": 7
+        },
+        "high": {
+          "n": 3,
+          "mark": 1,
+          "unknown": 2,
+          "mark_fraction": 0.3333333333333333,
+          "success_bounds": [
+            0.3333333333333333,
+            1
+          ],
+          "chewing_measured": 1,
+          "duration_measured": 3
+        }
+      },
+      {
+        "id": 3,
+        "all": {
+          "n": 5,
+          "mark": 0,
+          "unknown": 5,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 1
+        },
+        "low": {
+          "n": 4,
+          "mark": 0,
+          "unknown": 4,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 0
+        },
+        "high": {
+          "n": 1,
+          "mark": 0,
+          "unknown": 1,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 1
+        }
+      },
+      {
+        "id": 4,
+        "all": {
+          "n": 1,
+          "mark": 0,
+          "unknown": 1,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 0
+        },
+        "low": {
+          "n": 1,
+          "mark": 0,
+          "unknown": 1,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 0
+        },
+        "high": {
+          "n": 0,
+          "mark": 0,
+          "unknown": 0,
+          "mark_fraction": null,
+          "success_bounds": null,
+          "chewing_measured": 0,
+          "duration_measured": 0
+        }
+      },
+      {
+        "id": 5,
+        "all": {
+          "n": 21,
+          "mark": 0,
+          "unknown": 21,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 5
+        },
+        "low": {
+          "n": 17,
+          "mark": 0,
+          "unknown": 17,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 4
+        },
+        "high": {
+          "n": 4,
+          "mark": 0,
+          "unknown": 4,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 1
+        }
+      },
+      {
+        "id": 6,
+        "all": {
+          "n": 13,
+          "mark": 5,
+          "unknown": 8,
+          "mark_fraction": 0.38461538461538464,
+          "success_bounds": [
+            0.38461538461538464,
+            1
+          ],
+          "chewing_measured": 5,
+          "duration_measured": 2
+        },
+        "low": {
+          "n": 13,
+          "mark": 5,
+          "unknown": 8,
+          "mark_fraction": 0.38461538461538464,
+          "success_bounds": [
+            0.38461538461538464,
+            1
+          ],
+          "chewing_measured": 5,
+          "duration_measured": 2
+        },
+        "high": {
+          "n": 0,
+          "mark": 0,
+          "unknown": 0,
+          "mark_fraction": null,
+          "success_bounds": null,
+          "chewing_measured": 0,
+          "duration_measured": 0
+        }
+      },
+      {
+        "id": 7,
+        "all": {
+          "n": 2,
+          "mark": 0,
+          "unknown": 2,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 0
+        },
+        "low": {
+          "n": 2,
+          "mark": 0,
+          "unknown": 2,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 0
+        },
+        "high": {
+          "n": 0,
+          "mark": 0,
+          "unknown": 0,
+          "mark_fraction": null,
+          "success_bounds": null,
+          "chewing_measured": 0,
+          "duration_measured": 0
+        }
+      },
+      {
+        "id": 8,
+        "all": {
+          "n": 18,
+          "mark": 4,
+          "unknown": 14,
+          "mark_fraction": 0.2222222222222222,
+          "success_bounds": [
+            0.2222222222222222,
+            1
+          ],
+          "chewing_measured": 4,
+          "duration_measured": 5
+        },
+        "low": {
+          "n": 17,
+          "mark": 3,
+          "unknown": 14,
+          "mark_fraction": 0.17647058823529413,
+          "success_bounds": [
+            0.17647058823529413,
+            1
+          ],
+          "chewing_measured": 3,
+          "duration_measured": 5
+        },
+        "high": {
+          "n": 1,
+          "mark": 1,
+          "unknown": 0,
+          "mark_fraction": 1,
+          "success_bounds": [
+            1,
+            1
+          ],
+          "chewing_measured": 1,
+          "duration_measured": 0
+        }
+      },
+      {
+        "id": 9,
+        "all": {
+          "n": 15,
+          "mark": 11,
+          "unknown": 4,
+          "mark_fraction": 0.7333333333333333,
+          "success_bounds": [
+            0.7333333333333333,
+            1
+          ],
+          "chewing_measured": 11,
+          "duration_measured": 4
+        },
+        "low": {
+          "n": 15,
+          "mark": 11,
+          "unknown": 4,
+          "mark_fraction": 0.7333333333333333,
+          "success_bounds": [
+            0.7333333333333333,
+            1
+          ],
+          "chewing_measured": 11,
+          "duration_measured": 4
+        },
+        "high": {
+          "n": 0,
+          "mark": 0,
+          "unknown": 0,
+          "mark_fraction": null,
+          "success_bounds": null,
+          "chewing_measured": 0,
+          "duration_measured": 0
+        }
+      },
+      {
+        "id": 10,
+        "all": {
+          "n": 8,
+          "mark": 0,
+          "unknown": 8,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 3
+        },
+        "low": {
+          "n": 6,
+          "mark": 0,
+          "unknown": 6,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 3
+        },
+        "high": {
+          "n": 2,
+          "mark": 0,
+          "unknown": 2,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 0
+        }
+      },
+      {
+        "id": 11,
+        "all": {
+          "n": 11,
+          "mark": 0,
+          "unknown": 11,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 5
+        },
+        "low": {
+          "n": 3,
+          "mark": 0,
+          "unknown": 3,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 1
+        },
+        "high": {
+          "n": 8,
+          "mark": 0,
+          "unknown": 8,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 4
+        }
+      },
+      {
+        "id": 12,
+        "all": {
+          "n": 28,
+          "mark": 5,
+          "unknown": 23,
+          "mark_fraction": 0.17857142857142858,
+          "success_bounds": [
+            0.17857142857142858,
+            1
+          ],
+          "chewing_measured": 5,
+          "duration_measured": 3
+        },
+        "low": {
+          "n": 22,
+          "mark": 4,
+          "unknown": 18,
+          "mark_fraction": 0.18181818181818182,
+          "success_bounds": [
+            0.18181818181818182,
+            1
+          ],
+          "chewing_measured": 4,
+          "duration_measured": 3
+        },
+        "high": {
+          "n": 6,
+          "mark": 1,
+          "unknown": 5,
+          "mark_fraction": 0.16666666666666666,
+          "success_bounds": [
+            0.16666666666666666,
+            1
+          ],
+          "chewing_measured": 1,
+          "duration_measured": 0
+        }
+      },
+      {
+        "id": 13,
+        "all": {
+          "n": 33,
+          "mark": 10,
+          "unknown": 23,
+          "mark_fraction": 0.30303030303030304,
+          "success_bounds": [
+            0.30303030303030304,
+            1
+          ],
+          "chewing_measured": 10,
+          "duration_measured": 2
+        },
+        "low": {
+          "n": 31,
+          "mark": 9,
+          "unknown": 22,
+          "mark_fraction": 0.2903225806451613,
+          "success_bounds": [
+            0.2903225806451613,
+            1
+          ],
+          "chewing_measured": 9,
+          "duration_measured": 2
+        },
+        "high": {
+          "n": 2,
+          "mark": 1,
+          "unknown": 1,
+          "mark_fraction": 0.5,
+          "success_bounds": [
+            0.5,
+            1
+          ],
+          "chewing_measured": 1,
+          "duration_measured": 0
+        }
+      },
+      {
+        "id": 14,
+        "all": {
+          "n": 14,
+          "mark": 0,
+          "unknown": 14,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 1
+        },
+        "low": {
+          "n": 12,
+          "mark": 0,
+          "unknown": 12,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 1
+        },
+        "high": {
+          "n": 2,
+          "mark": 0,
+          "unknown": 2,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 0
+        }
+      },
+      {
+        "id": 15,
+        "all": {
+          "n": 27,
+          "mark": 9,
+          "unknown": 18,
+          "mark_fraction": 0.3333333333333333,
+          "success_bounds": [
+            0.3333333333333333,
+            1
+          ],
+          "chewing_measured": 9,
+          "duration_measured": 5
+        },
+        "low": {
+          "n": 22,
+          "mark": 7,
+          "unknown": 15,
+          "mark_fraction": 0.3181818181818182,
+          "success_bounds": [
+            0.3181818181818182,
+            1
+          ],
+          "chewing_measured": 7,
+          "duration_measured": 4
+        },
+        "high": {
+          "n": 5,
+          "mark": 2,
+          "unknown": 3,
+          "mark_fraction": 0.4,
+          "success_bounds": [
+            0.4,
+            1
+          ],
+          "chewing_measured": 2,
+          "duration_measured": 1
+        }
+      },
+      {
+        "id": 16,
+        "all": {
+          "n": 8,
+          "mark": 4,
+          "unknown": 4,
+          "mark_fraction": 0.5,
+          "success_bounds": [
+            0.5,
+            1
+          ],
+          "chewing_measured": 4,
+          "duration_measured": 3
+        },
+        "low": {
+          "n": 8,
+          "mark": 4,
+          "unknown": 4,
+          "mark_fraction": 0.5,
+          "success_bounds": [
+            0.5,
+            1
+          ],
+          "chewing_measured": 4,
+          "duration_measured": 3
+        },
+        "high": {
+          "n": 0,
+          "mark": 0,
+          "unknown": 0,
+          "mark_fraction": null,
+          "success_bounds": null,
+          "chewing_measured": 0,
+          "duration_measured": 0
+        }
+      },
+      {
+        "id": 17,
+        "all": {
+          "n": 77,
+          "mark": 6,
+          "unknown": 71,
+          "mark_fraction": 0.07792207792207792,
+          "success_bounds": [
+            0.07792207792207792,
+            1
+          ],
+          "chewing_measured": 6,
+          "duration_measured": 32
+        },
+        "low": {
+          "n": 74,
+          "mark": 6,
+          "unknown": 68,
+          "mark_fraction": 0.08108108108108109,
+          "success_bounds": [
+            0.08108108108108109,
+            1
+          ],
+          "chewing_measured": 6,
+          "duration_measured": 31
+        },
+        "high": {
+          "n": 3,
+          "mark": 0,
+          "unknown": 3,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 1
+        }
+      },
+      {
+        "id": 18,
+        "all": {
+          "n": 76,
+          "mark": 2,
+          "unknown": 74,
+          "mark_fraction": 0.02631578947368421,
+          "success_bounds": [
+            0.02631578947368421,
+            1
+          ],
+          "chewing_measured": 2,
+          "duration_measured": 34
+        },
+        "low": {
+          "n": 76,
+          "mark": 2,
+          "unknown": 74,
+          "mark_fraction": 0.02631578947368421,
+          "success_bounds": [
+            0.02631578947368421,
+            1
+          ],
+          "chewing_measured": 2,
+          "duration_measured": 34
+        },
+        "high": {
+          "n": 0,
+          "mark": 0,
+          "unknown": 0,
+          "mark_fraction": null,
+          "success_bounds": null,
+          "chewing_measured": 0,
+          "duration_measured": 0
+        }
+      },
+      {
+        "id": 19,
+        "all": {
+          "n": 54,
+          "mark": 0,
+          "unknown": 54,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 20
+        },
+        "low": {
+          "n": 42,
+          "mark": 0,
+          "unknown": 42,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 17
+        },
+        "high": {
+          "n": 12,
+          "mark": 0,
+          "unknown": 12,
+          "mark_fraction": 0,
+          "success_bounds": [
+            0,
+            1
+          ],
+          "chewing_measured": 0,
+          "duration_measured": 3
+        }
+      },
+      {
+        "id": 20,
+        "all": {
+          "n": 4,
+          "mark": 1,
+          "unknown": 3,
+          "mark_fraction": 0.25,
+          "success_bounds": [
+            0.25,
+            1
+          ],
+          "chewing_measured": 1,
+          "duration_measured": 1
+        },
+        "low": {
+          "n": 0,
+          "mark": 0,
+          "unknown": 0,
+          "mark_fraction": null,
+          "success_bounds": null,
+          "chewing_measured": 0,
+          "duration_measured": 0
+        },
+        "high": {
+          "n": 4,
+          "mark": 1,
+          "unknown": 3,
+          "mark_fraction": 0.25,
+          "success_bounds": [
+            0.25,
+            1
+          ],
+          "chewing_measured": 1,
+          "duration_measured": 1
+        }
+      },
+      {
+        "id": 21,
+        "all": {
+          "n": 68,
+          "mark": 31,
+          "unknown": 37,
+          "mark_fraction": 0.45588235294117646,
+          "success_bounds": [
+            0.45588235294117646,
+            1
+          ],
+          "chewing_measured": 31,
+          "duration_measured": 36
+        },
+        "low": {
+          "n": 49,
+          "mark": 22,
+          "unknown": 27,
+          "mark_fraction": 0.4489795918367347,
+          "success_bounds": [
+            0.4489795918367347,
+            1
+          ],
+          "chewing_measured": 22,
+          "duration_measured": 24
+        },
+        "high": {
+          "n": 19,
+          "mark": 9,
+          "unknown": 10,
+          "mark_fraction": 0.47368421052631576,
+          "success_bounds": [
+            0.47368421052631576,
+            1
+          ],
+          "chewing_measured": 9,
+          "duration_measured": 12
+        }
+      },
+      {
+        "id": 22,
+        "all": {
+          "n": 91,
+          "mark": 68,
+          "unknown": 23,
+          "mark_fraction": 0.7472527472527473,
+          "success_bounds": [
+            0.7472527472527473,
+            1
+          ],
+          "chewing_measured": 68,
+          "duration_measured": 38
+        },
+        "low": {
+          "n": 88,
+          "mark": 67,
+          "unknown": 21,
+          "mark_fraction": 0.7613636363636364,
+          "success_bounds": [
+            0.7613636363636364,
+            1
+          ],
+          "chewing_measured": 67,
+          "duration_measured": 36
+        },
+        "high": {
+          "n": 3,
+          "mark": 1,
+          "unknown": 2,
+          "mark_fraction": 0.3333333333333333,
+          "success_bounds": [
+            0.3333333333333333,
+            1
+          ],
+          "chewing_measured": 1,
+          "duration_measured": 2
+        }
+      }
+    ]
+  },
+  "pooled": {
+    "low": {
+      "n": 531,
+      "mark": 151,
+      "unknown": 380,
+      "mark_fraction": 0.2843691148775895,
+      "success_bounds": [
+        0.2843691148775895,
+        1
+      ],
+      "chewing_measured": 151,
+      "duration_measured": 185
+    },
+    "high": {
+      "n": 78,
+      "mark": 20,
+      "unknown": 58,
+      "mark_fraction": 0.2564102564102564,
+      "success_bounds": [
+        0.2564102564102564,
+        1
+      ],
+      "chewing_measured": 20,
+      "duration_measured": 31
+    },
+    "mark_diff": -0.027958858467333092,
+    "success_diff_bounds": [
+      -0.7435897435897436,
+      0.7156308851224105
+    ],
+    "successful_event_high_share_bounds": [
+      0.036297640653357534,
+      0.3406113537117904
+    ]
+  },
+  "paired": {
+    "3": {
+      "n": 10,
+      "rows": [
+        {
+          "id": 1,
+          "low": {
+            "n": 11,
+            "mark": 2,
+            "unknown": 9,
+            "mark_fraction": 0.18181818181818182,
+            "success_bounds": [
+              0.18181818181818182,
+              1
+            ],
+            "chewing_measured": 2,
+            "duration_measured": 4
+          },
+          "high": {
+            "n": 3,
+            "mark": 3,
+            "unknown": 0,
+            "mark_fraction": 1,
+            "success_bounds": [
+              1,
+              1
+            ],
+            "chewing_measured": 3,
+            "duration_measured": 2
+          },
+          "mark_diff": 0.8181818181818181,
+          "bounds": [
+            0,
+            0.8181818181818181
+          ]
+        },
+        {
+          "id": 2,
+          "low": {
+            "n": 18,
+            "mark": 9,
+            "unknown": 9,
+            "mark_fraction": 0.5,
+            "success_bounds": [
+              0.5,
+              1
+            ],
+            "chewing_measured": 9,
+            "duration_measured": 7
+          },
+          "high": {
+            "n": 3,
+            "mark": 1,
+            "unknown": 2,
+            "mark_fraction": 0.3333333333333333,
+            "success_bounds": [
+              0.3333333333333333,
+              1
+            ],
+            "chewing_measured": 1,
+            "duration_measured": 3
+          },
+          "mark_diff": -0.16666666666666669,
+          "bounds": [
+            -0.6666666666666667,
+            0.5
+          ]
+        },
+        {
+          "id": 5,
+          "low": {
+            "n": 17,
+            "mark": 0,
+            "unknown": 17,
+            "mark_fraction": 0,
+            "success_bounds": [
+              0,
+              1
+            ],
+            "chewing_measured": 0,
+            "duration_measured": 4
+          },
+          "high": {
+            "n": 4,
+            "mark": 0,
+            "unknown": 4,
+            "mark_fraction": 0,
+            "success_bounds": [
+              0,
+              1
+            ],
+            "chewing_measured": 0,
+            "duration_measured": 1
+          },
+          "mark_diff": 0,
+          "bounds": [
+            -1,
+            1
+          ]
+        },
+        {
+          "id": 11,
+          "low": {
+            "n": 3,
+            "mark": 0,
+            "unknown": 3,
+            "mark_fraction": 0,
+            "success_bounds": [
+              0,
+              1
+            ],
+            "chewing_measured": 0,
+            "duration_measured": 1
+          },
+          "high": {
+            "n": 8,
+            "mark": 0,
+            "unknown": 8,
+            "mark_fraction": 0,
+            "success_bounds": [
+              0,
+              1
+            ],
+            "chewing_measured": 0,
+            "duration_measured": 4
+          },
+          "mark_diff": 0,
+          "bounds": [
+            -1,
+            1
+          ]
+        },
+        {
+          "id": 12,
+          "low": {
+            "n": 22,
+            "mark": 4,
+            "unknown": 18,
+            "mark_fraction": 0.18181818181818182,
+            "success_bounds": [
+              0.18181818181818182,
+              1
+            ],
+            "chewing_measured": 4,
+            "duration_measured": 3
+          },
+          "high": {
+            "n": 6,
+            "mark": 1,
+            "unknown": 5,
+            "mark_fraction": 0.16666666666666666,
+            "success_bounds": [
+              0.16666666666666666,
+              1
+            ],
+            "chewing_measured": 1,
+            "duration_measured": 0
+          },
+          "mark_diff": -0.015151515151515166,
+          "bounds": [
+            -0.8333333333333334,
+            0.8181818181818181
+          ]
+        },
+        {
+          "id": 15,
+          "low": {
+            "n": 22,
+            "mark": 7,
+            "unknown": 15,
+            "mark_fraction": 0.3181818181818182,
+            "success_bounds": [
+              0.3181818181818182,
+              1
+            ],
+            "chewing_measured": 7,
+            "duration_measured": 4
+          },
+          "high": {
+            "n": 5,
+            "mark": 2,
+            "unknown": 3,
+            "mark_fraction": 0.4,
+            "success_bounds": [
+              0.4,
+              1
+            ],
+            "chewing_measured": 2,
+            "duration_measured": 1
+          },
+          "mark_diff": 0.08181818181818185,
+          "bounds": [
+            -0.6,
+            0.6818181818181819
+          ]
+        },
+        {
+          "id": 17,
+          "low": {
+            "n": 74,
+            "mark": 6,
+            "unknown": 68,
+            "mark_fraction": 0.08108108108108109,
+            "success_bounds": [
+              0.08108108108108109,
+              1
+            ],
+            "chewing_measured": 6,
+            "duration_measured": 31
+          },
+          "high": {
+            "n": 3,
+            "mark": 0,
+            "unknown": 3,
+            "mark_fraction": 0,
+            "success_bounds": [
+              0,
+              1
+            ],
+            "chewing_measured": 0,
+            "duration_measured": 1
+          },
+          "mark_diff": -0.08108108108108109,
+          "bounds": [
+            -1,
+            0.9189189189189189
+          ]
+        },
+        {
+          "id": 19,
+          "low": {
+            "n": 42,
+            "mark": 0,
+            "unknown": 42,
+            "mark_fraction": 0,
+            "success_bounds": [
+              0,
+              1
+            ],
+            "chewing_measured": 0,
+            "duration_measured": 17
+          },
+          "high": {
+            "n": 12,
+            "mark": 0,
+            "unknown": 12,
+            "mark_fraction": 0,
+            "success_bounds": [
+              0,
+              1
+            ],
+            "chewing_measured": 0,
+            "duration_measured": 3
+          },
+          "mark_diff": 0,
+          "bounds": [
+            -1,
+            1
+          ]
+        },
+        {
+          "id": 21,
+          "low": {
+            "n": 49,
+            "mark": 22,
+            "unknown": 27,
+            "mark_fraction": 0.4489795918367347,
+            "success_bounds": [
+              0.4489795918367347,
+              1
+            ],
+            "chewing_measured": 22,
+            "duration_measured": 24
+          },
+          "high": {
+            "n": 19,
+            "mark": 9,
+            "unknown": 10,
+            "mark_fraction": 0.47368421052631576,
+            "success_bounds": [
+              0.47368421052631576,
+              1
+            ],
+            "chewing_measured": 9,
+            "duration_measured": 12
+          },
+          "mark_diff": 0.02470461868958107,
+          "bounds": [
+            -0.5263157894736843,
+            0.5510204081632653
+          ]
+        },
+        {
+          "id": 22,
+          "low": {
+            "n": 88,
+            "mark": 67,
+            "unknown": 21,
+            "mark_fraction": 0.7613636363636364,
+            "success_bounds": [
+              0.7613636363636364,
+              1
+            ],
+            "chewing_measured": 67,
+            "duration_measured": 36
+          },
+          "high": {
+            "n": 3,
+            "mark": 1,
+            "unknown": 2,
+            "mark_fraction": 0.3333333333333333,
+            "success_bounds": [
+              0.3333333333333333,
+              1
+            ],
+            "chewing_measured": 1,
+            "duration_measured": 2
+          },
+          "mark_diff": -0.42803030303030304,
+          "bounds": [
+            -0.6666666666666667,
+            0.23863636363636365
+          ]
+        }
+      ],
+      "events": 412,
+      "mark_diff": 0.023377505276001503,
+      "positive": 3,
+      "bounds": [
+        -0.7292982456140351,
+        0.7526757508900366
+      ],
+      "delete_range": [
+        -0.064934085046867,
+        0.07353392842114645
+      ]
+    },
+    "5": {
+      "n": 4,
+      "rows": [
+        {
+          "id": 12,
+          "low": {
+            "n": 22,
+            "mark": 4,
+            "unknown": 18,
+            "mark_fraction": 0.18181818181818182,
+            "success_bounds": [
+              0.18181818181818182,
+              1
+            ],
+            "chewing_measured": 4,
+            "duration_measured": 3
+          },
+          "high": {
+            "n": 6,
+            "mark": 1,
+            "unknown": 5,
+            "mark_fraction": 0.16666666666666666,
+            "success_bounds": [
+              0.16666666666666666,
+              1
+            ],
+            "chewing_measured": 1,
+            "duration_measured": 0
+          },
+          "mark_diff": -0.015151515151515166,
+          "bounds": [
+            -0.8333333333333334,
+            0.8181818181818181
+          ]
+        },
+        {
+          "id": 15,
+          "low": {
+            "n": 22,
+            "mark": 7,
+            "unknown": 15,
+            "mark_fraction": 0.3181818181818182,
+            "success_bounds": [
+              0.3181818181818182,
+              1
+            ],
+            "chewing_measured": 7,
+            "duration_measured": 4
+          },
+          "high": {
+            "n": 5,
+            "mark": 2,
+            "unknown": 3,
+            "mark_fraction": 0.4,
+            "success_bounds": [
+              0.4,
+              1
+            ],
+            "chewing_measured": 2,
+            "duration_measured": 1
+          },
+          "mark_diff": 0.08181818181818185,
+          "bounds": [
+            -0.6,
+            0.6818181818181819
+          ]
+        },
+        {
+          "id": 19,
+          "low": {
+            "n": 42,
+            "mark": 0,
+            "unknown": 42,
+            "mark_fraction": 0,
+            "success_bounds": [
+              0,
+              1
+            ],
+            "chewing_measured": 0,
+            "duration_measured": 17
+          },
+          "high": {
+            "n": 12,
+            "mark": 0,
+            "unknown": 12,
+            "mark_fraction": 0,
+            "success_bounds": [
+              0,
+              1
+            ],
+            "chewing_measured": 0,
+            "duration_measured": 3
+          },
+          "mark_diff": 0,
+          "bounds": [
+            -1,
+            1
+          ]
+        },
+        {
+          "id": 21,
+          "low": {
+            "n": 49,
+            "mark": 22,
+            "unknown": 27,
+            "mark_fraction": 0.4489795918367347,
+            "success_bounds": [
+              0.4489795918367347,
+              1
+            ],
+            "chewing_measured": 22,
+            "duration_measured": 24
+          },
+          "high": {
+            "n": 19,
+            "mark": 9,
+            "unknown": 10,
+            "mark_fraction": 0.47368421052631576,
+            "success_bounds": [
+              0.47368421052631576,
+              1
+            ],
+            "chewing_measured": 9,
+            "duration_measured": 12
+          },
+          "mark_diff": 0.02470461868958107,
+          "bounds": [
+            -0.5263157894736843,
+            0.5510204081632653
+          ]
+        }
+      ],
+      "events": 177,
+      "mark_diff": 0.022842821339061938,
+      "positive": 2,
+      "bounds": [
+        -0.7399122807017544,
+        0.7627551020408163
+      ],
+      "delete_range": [
+        0.003184367846021968,
+        0.035507600169254305
+      ]
+    },
+    "10": {
+      "n": 2,
+      "rows": [
+        {
+          "id": 19,
+          "low": {
+            "n": 42,
+            "mark": 0,
+            "unknown": 42,
+            "mark_fraction": 0,
+            "success_bounds": [
+              0,
+              1
+            ],
+            "chewing_measured": 0,
+            "duration_measured": 17
+          },
+          "high": {
+            "n": 12,
+            "mark": 0,
+            "unknown": 12,
+            "mark_fraction": 0,
+            "success_bounds": [
+              0,
+              1
+            ],
+            "chewing_measured": 0,
+            "duration_measured": 3
+          },
+          "mark_diff": 0,
+          "bounds": [
+            -1,
+            1
+          ]
+        },
+        {
+          "id": 21,
+          "low": {
+            "n": 49,
+            "mark": 22,
+            "unknown": 27,
+            "mark_fraction": 0.4489795918367347,
+            "success_bounds": [
+              0.4489795918367347,
+              1
+            ],
+            "chewing_measured": 22,
+            "duration_measured": 24
+          },
+          "high": {
+            "n": 19,
+            "mark": 9,
+            "unknown": 10,
+            "mark_fraction": 0.47368421052631576,
+            "success_bounds": [
+              0.47368421052631576,
+              1
+            ],
+            "chewing_measured": 9,
+            "duration_measured": 12
+          },
+          "mark_diff": 0.02470461868958107,
+          "bounds": [
+            -0.5263157894736843,
+            0.5510204081632653
+          ]
+        }
+      ],
+      "events": 122,
+      "mark_diff": 0.012352309344790535,
+      "positive": 1,
+      "bounds": [
+        -0.7631578947368421,
+        0.7755102040816326
+      ],
+      "delete_range": [
+        0,
+        0.02470461868958107
+      ]
+    }
+  },
+  "mark_rank": {
+    "n": 12,
+    "rows": [
+      {
+        "id": 1,
+        "n_mark": 5,
+        "n_unknown": 9,
+        "mark_auc": 0.7555555555555555,
+        "mean_difference_m": 24.12013446072345
+      },
+      {
+        "id": 2,
+        "n_mark": 10,
+        "n_unknown": 11,
+        "mark_auc": 0.4818181818181818,
+        "mean_difference_m": -16.399029742094577
+      },
+      {
+        "id": 6,
+        "n_mark": 5,
+        "n_unknown": 8,
+        "mark_auc": 0.55,
+        "mean_difference_m": 6.7378060552641585
+      },
+      {
+        "id": 8,
+        "n_mark": 4,
+        "n_unknown": 14,
+        "mark_auc": 0.625,
+        "mean_difference_m": 21.66693566517869
+      },
+      {
+        "id": 9,
+        "n_mark": 11,
+        "n_unknown": 4,
+        "mark_auc": 0.13636363636363635,
+        "mean_difference_m": -8.85586647477745
+      },
+      {
+        "id": 12,
+        "n_mark": 5,
+        "n_unknown": 23,
+        "mark_auc": 0.5217391304347826,
+        "mean_difference_m": 9.539948467507827
+      },
+      {
+        "id": 13,
+        "n_mark": 10,
+        "n_unknown": 23,
+        "mark_auc": 0.8565217391304348,
+        "mean_difference_m": 37.52531058958479
+      },
+      {
+        "id": 15,
+        "n_mark": 9,
+        "n_unknown": 18,
+        "mark_auc": 0.6111111111111112,
+        "mean_difference_m": 5.08721625217143
+      },
+      {
+        "id": 16,
+        "n_mark": 4,
+        "n_unknown": 4,
+        "mark_auc": 0.6875,
+        "mean_difference_m": 2.532504689607194
+      },
+      {
+        "id": 17,
+        "n_mark": 6,
+        "n_unknown": 71,
+        "mark_auc": 0.2981220657276995,
+        "mean_difference_m": -12.140871011149855
+      },
+      {
+        "id": 21,
+        "n_mark": 31,
+        "n_unknown": 37,
+        "mark_auc": 0.5614646904969486,
+        "mean_difference_m": 17.30554054557237
+      },
+      {
+        "id": 22,
+        "n_mark": 68,
+        "n_unknown": 23,
+        "mark_auc": 0.6234015345268542,
+        "mean_difference_m": 8.524617081334824
+      }
+    ],
+    "equal_id_auc": 0.5590498037637671,
+    "above_half": 9
+  },
+  "audit": {
+    "checks": 15,
+    "max_error": 0
+  },
+  "sha256": "93f4fa7ee40aeed5efa31f383cbebb0ef0ff568a30675cadab34caf61e79c357",
+  "artifacts": [
+    {
+      "id": 16652724522,
+      "digest": "sha256:08d577b922e96b357ebd9a17c6d61fd2c7a5ef695058fbdecd8cf47622c5e341",
+      "size": 3286,
+      "expired": false
+    }
+  ],
+  "readback": {
+    "checks": 76,
+    "max": 1.0408340855860843e-17,
+    "scope": "aggregate identities, not independently validated outcome labels or raw refit"
+  }
+}
