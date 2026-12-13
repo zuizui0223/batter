@@ -1,0 +1,40 @@
+name: G27b local composition recurrence
+on:
+  push:
+    branches: [analysis/fd-transfer-error-geometry-20261212]
+    paths: ['.github/workflows/g27b-local-composition.yml','prospective/held_forest_configuration_spine/g27b_local_composition_20261213.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/held_forest_configuration_spine/g27b_local_composition_20261213.py
+      - name: Recover exact input artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/16647264316/zip > source.zip
+          echo '8f77bcc540fe76585e427c6e10c7b501d54c2badc98b5a204e1441269e11c4ff  source.zip' | sha256sum -c
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy pandas openpyxl
+      - run: python prospective/held_forest_configuration_spine/g27b_local_composition_20261213.py source.zip output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g27b-local-composition
+          path: output/
+          retention-days: 90
