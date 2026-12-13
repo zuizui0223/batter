@@ -100,20 +100,28 @@ if "accepted" in mdd_rows:
 if accepted and "synonyms" in mdd_rows:
     try:
         sr=mdd_rows["synonyms"]
-        target=col(sr,["MDD_ID","MDD_species_ID","accepted_id","valid_id"],False)
-        targetname=col(sr,["MDD_name","MDD_sciName","accepted_name","valid_name"],False)
-        # Species-level synonymous name combinations only; not arbitrary fields such as notes.
-        syncol=col(sr,["name","synonym","synonymName","sciName","scientificName","originalName","nameCombination","synonym_name"],False)
-        if not syncol or not(target or targetname):raise ValueError("unrecognized synonym schema: "+str(list(sr[0])))
-        syn_schema={"synonym":syncol,"target_id":target,"target_name":targetname}
+        # v2.5 exact fields confirmed in executed receipt, no guessed schema.
+        target=col(sr,["MDD_species_id"])
+        targetname=col(sr,["MDD_species"])
+        syncol=col(sr,["MDD_normalized_original_combination"])
+        original=col(sr,["MDD_original_combination"])
+        ordercol=col(sr,["MDD_order"])
+        syn_schema={"synonym":syncol,"original_combination":original,"target_id":target,"target_name":targetname,"scope":"exact binomial combinations only; no fuzzy, root-name-only or name-usages parsing"}
+        sr_hits=0;target_conflict=0;unresolved_target=0
         for r in sr:
-            sk=norm(r.get(syncol))
-            if sk not in labelset or not binomial(sk):continue
-            t=accepted_ids.get(r.get(target,"")) if target else None
-            if not t and targetname:
-                v=norm(r.get(targetname));t=v if v in accepted else None
-            if t:syn[sk].add(t)
-        mdd_receipt["synonyms"]["schema_used"]=syn_schema
+            if norm(r.get(ordercol))!="chiroptera":continue
+            kk={norm(r.get(syncol)),norm(r.get(original))}
+            kk={sk for sk in kk if sk in labelset and binomial(sk)}
+            if not kk:continue
+            t=accepted_ids.get(str(r.get(target,"")).strip())
+            tn=norm(r.get(targetname));tn=tn if tn in accepted else None
+            if t and tn and t!=tn:target_conflict+=1;continue
+            t=t or tn
+            if not t:unresolved_target+=1;continue
+            for sk in kk:syn[sk].add(t)
+            sr_hits+=1
+        mdd_receipt["synonyms"].update(schema_used=syn_schema,matched_source_rows=sr_hits,conflicting_id_name_rows=target_conflict,unresolved_target_rows=unresolved_target,matched_label_keys=len(syn))
+        ck(len(sr)==66616,"MDD synonym release scope")
     except Exception as e:mdd_receipt["synonyms"]["schema_error"]=str(e)[:400];syn.clear()
 def candidates(name):
     k=norm(name)
@@ -228,7 +236,7 @@ for method in ("capture","acoustic"):
         groups[method+"_"+str(cut)]={"paired_known":stat(z),"with_effort_ratio":stat([r for r in z if r["effort_ratio_present"]]),"with_absolute_area_effort":stat([r for r in z if r["absolute_area_effort_present"]]),"joint_JDF":stat([r for r in z if r["joint_JDF"] and r["phylo"] and r["effort_ratio_present"]]),"joint_JDF_GEDI":stat([r for r in z if r["joint_JDF"] and r["phylo"] and r["effort_ratio_present"] and r["gedi"]]),"functional_complete":stat([r for r in z if r["functional_complete"] and r["effort_ratio_present"]]),"functional_complete_GEDI":stat([r for r in z if r["functional_complete"] and r["effort_ratio_present"] and r["gedi"]])}
 for r in coverage:
     r["observed_landscapes"]=len({x["landscape_id"] for x in support if x["taxon_key"]==r["taxon_key"] and x["known_counts"] and x["count_total"]>0})
-summary=dict(status="STRUCTURAL_JOIN_ONLY_NO_ECOLOGICAL_FIT",binary_keys=len(keys),binary_landscapes=len(forests),taxonomy_counts=dict(Counter(r["name_match_status"] for r in tax)),original_key_pairs=len(raw_tax),original_key_name_conflicts=sum(r["name_conflict"] for r in raw_tax),original_key_literal_differences=sum(r["literal_name_differs"] for r in raw_tax),trait_coverage={k:sum(r[k] for r in coverage) for k in coverage[0] if isinstance(coverage[0][k],int) and k!="observed_landscapes"},environment_coverage={k:sum(r[k] for r in env_cov) for k in ("coordinate_reference","coarse_canopy","gedi_profile","archived_climate","local_matched_structure")},phylo_matrices={"bm_species":len(names),"age_species":len(an),"age_draws":ages.shape[0]},support=groups,mdd_receipt=mdd_receipt,independent_holdouts=0,limitations=["Exact name matches not verified historical taxonomic concepts. No automatic rekey, no synonym merge.","Traits retained as archived source values, flags and units, no gap-filling or cross-source averaging.","Forest context is coarse or regional, not contemporary local vertical measurements.","Counts are source records, not true height occupancy. Coverage is not final modeling eligibility."])
+summary=dict(status="STRUCTURAL_JOIN_ONLY_NO_ECOLOGICAL_FIT",binary_keys=len(keys),binary_landscapes=len(forests),taxonomy_counts=dict(Counter(r["name_match_status"] for r in tax)),taxonomy_synonym_schema_succeeded=bool(syn_schema and not mdd_receipt.get("synonyms",{}).get("schema_error")),original_key_pairs=len(raw_tax),original_key_name_conflicts=sum(r["name_conflict"] for r in raw_tax),original_key_literal_differences=sum(r["literal_name_differs"] for r in raw_tax),trait_coverage={k:sum(r[k] for r in coverage) for k in coverage[0] if isinstance(coverage[0][k],int) and k!="observed_landscapes"},environment_coverage={k:sum(r[k] for r in env_cov) for k in ("coordinate_reference","coarse_canopy","gedi_profile","archived_climate","local_matched_structure")},phylo_matrices={"bm_species":len(names),"age_species":len(an),"age_draws":ages.shape[0]},support=groups,mdd_receipt=mdd_receipt,independent_holdouts=0,limitations=["Exact name matches not verified historical taxonomic concepts. No automatic rekey, no synonym merge.","Traits retained as archived source values, flags and units, no gap-filling or cross-source averaging.","Forest context is coarse or regional, not contemporary local vertical measurements.","Counts are source records, not true height occupancy. Coverage is not final modeling eligibility."])
 with sqlite3.connect(db) as con:
     table(con,"taxonomy_name_audit",tax,unique=["taxon_key"])
     table(con,"taxonomy_candidate_links",tax_candidates,cols=["taxon_key","candidate_id","candidate_name","candidate_family","relation","automatic_rekey"])
