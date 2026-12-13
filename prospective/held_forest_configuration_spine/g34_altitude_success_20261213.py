@@ -20,10 +20,12 @@ with zipfile.ZipFile(SRC) as z:
     manifest=json.loads(z.read(next(n for n in z.namelist() if Path(n).name=="receipt.json")))
     all_records=[r for r in manifest["files"] if r.get("dataset")=="9gnxdgxm95.4" and not r.get("stop")]
     file_checks=0
+    filemap={(m["path"],m["name"]):m["id"] for m in manifest["datasets"]["9gnxdgxm95.4"]["manifest"]}
     for r in all_records:
-        ns=[n for n in z.namelist() if Path(n).name==r["name"]]
-        assert len(ns)==1,(r["name"],ns)
-        assert sha(z.read(ns[0]))==r["sha256"]==r["expected"]
+        fid=filemap[(r["path"],r["name"])]
+        name=f'{r["dataset"]}/{fid}/{r["name"]}'
+        assert name in z.namelist(),r["name"]
+        assert sha(z.read(name))==r["sha256"]==r["expected"]
         file_checks+=1
 d=pd.read_excel(io.BytesIO(files["Figure01Data.xlsx"]))
 d3=pd.read_excel(io.BytesIO(files["Figure03Data.xlsx"]))
