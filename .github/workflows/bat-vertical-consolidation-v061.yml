@@ -1,0 +1,22 @@
+name: BatVerticalDB adjudicated consolidation v061
+on:
+  push:
+    branches: [analysis/bat-vertical-db-consolidation-20261213]
+    paths:
+      - 'prospective/bat_vertical_db/consolidation/v06_1/**'
+      - '.github/workflows/bat-vertical-consolidation-v061.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 prospective/bat_vertical_db/consolidation/v06_1/adjudicate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bat-vertical-consolidation-v061
+          path: consolidation_receipt/
+          retention-days: 14
