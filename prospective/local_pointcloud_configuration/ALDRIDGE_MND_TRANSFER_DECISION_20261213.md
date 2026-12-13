@@ -1,0 +1,11 @@
+# Decision — 2026-12-13 JST
+
+- Primary source target Senawi & Kingston 2019: access stop; no species-level performance numbers recovered. Do not impute.
+- Alternate source Aldridge & Rautenbach 1987: visual transcription of Table 1 and Table 3; 17 historical taxa, 5 families, reported performance n sum 100; species means, not individual records.
+- CT join: exact historical name overlap one (taxonomic concept unresolved), another possible combination alias requires specimen/geography review. No digit regression.
+- Frozen protocol 04f3f001e417c477666cd62e9af00d2713862b08: exclude two flagged rows (P. nanus mean below labelled minimum; H. commersoni likely young males, historical complex); restore each cohort as specified before scores.
+- Result f1af5896b43f219e7f5bac0fe6e5aff719bb178b: primary equal-family log MAE mass .551659095482 -> mass+WL .262666686200; gain .288992409282; four of five families improve; minimum leave-one-family mean gain .188667810263. Descriptive metre MAE .122418437815 -> .057616605657. Full model .287311557399 log MAE. Rhinolophidae worsens with WL. All three fixed cohorts pass. All five WL standardized slopes positive in primary fits.
+- Sensitivities: restore_nanus gain .335645366780, min leave-family mean .209734810741; all_literal gain .222786825299, minimum .135033847311; both four of five improve. 
+- Independent NumPy replay at b50d90281054d19db6ce1e469e2c553bd01c11b1, workflow 91fda55faed65b7a8aae34a62aed22e3033efebb, run https://github.com/zuizui0223/batter/actions/runs/49046121233, job 150863823113: completed success, source Git blob hash verified, all 192 ledger predictions, coefficients and scores reproduced (atol 1e-10, rtol 1e-9).
+- Scope: small same-study held-family predictive result, not independent study validation or new discovery of morphology correlation. Three of five primary held-family groups are single taxa. Wing loading alone is not a validated physical flight clearance; experimental MND is course-specific. No field occupancy, voxel threshold, or causal digit inference. No manuscript/main/atlas changes.
+- Next acquisition gate: direct measured obstacle performance with sufficient exact taxon/specimen concept overlap with independent digit morphometry. No tuning of frozen models or imputation of unmeasured performance to inflate coverage.
