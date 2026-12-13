@@ -1,0 +1,36 @@
+name: BatVerticalDB consolidation v06
+on:
+  push:
+    branches: [analysis/bat-vertical-db-consolidation-20261213]
+    paths:
+      - 'prospective/bat_vertical_db/consolidation/v06/**'
+      - '.github/workflows/bat-vertical-consolidation-v06.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 prospective/bat_vertical_db/consolidation/v06/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bat-vertical-consolidation-v06
+          path: consolidation_receipt/
+          retention-days: 14
+  campaign-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch all current branch tips with bounded small blobs
+        run: git fetch --no-tags --depth=1 --filter=blob:limit=524289 origin '+refs/heads/*:refs/remotes/origin/*'
+      - run: python3 prospective/bat_vertical_db/consolidation/v06/scan_campaigns.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bat-vertical-branch-campaign-audit-v06
+          path: branch_campaign_receipt/
+          if-no-files-found: warn
