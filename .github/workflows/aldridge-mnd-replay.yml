@@ -1,0 +1,22 @@
+name: Aldridge MND independent replay
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - analysis/local-pointcloud-configuration-gate-20261212
+    paths:
+      - '.github/workflows/aldridge-mnd-replay.yml'
+      - 'prospective/local_pointcloud_configuration/aldridge_mnd_replay.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python prospective/local_pointcloud_configuration/aldridge_mnd_replay.py
