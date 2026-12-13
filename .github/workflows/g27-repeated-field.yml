@@ -1,0 +1,30 @@
+name: G27 repeated field source admission
+on:
+  push:
+    branches: [analysis/fd-transfer-error-geometry-20261212]
+    paths: ['.github/workflows/g27-repeated-field.yml','prospective/held_forest_configuration_spine/g27_repeated_field_intake_20261213.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /prospective/held_forest_configuration_spine/g27_repeated_field_intake_20261213.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install requests pandas numpy rdata pyreadr openpyxl
+      - run: python prospective/held_forest_configuration_spine/g27_repeated_field_intake_20261213.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g27-repeated-field
+          path: output/
+          retention-days: 90
