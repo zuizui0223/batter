@@ -116,7 +116,7 @@ for name,dates in [("bat",False),("batdate",True)]:
         p=(g.groupby(["date","condition"]).logtime.mean().groupby("condition").mean() if dates else g.groupby("condition").logtime.mean())
         rr.append({"bat":b,"n":len(g),"intact_geomean":float(np.exp(p["intact"])),"ablated_geomean":float(np.exp(p["ablated"])),"logratio":float(p["intact"]-p["ablated"])})
     if rr:
-        v=np.array([r["logratio"] for r in rr]);delv=[np.delete(v,i).mean() for i in range(len(v)) if len(v)>1 else []
+        v=np.array([r["logratio"] for r in rr]);delv=[np.delete(v,i).mean() for i in range(len(v))] if len(v)>1 else []
         res["latency"]["arms"][name]={"bats":len(rr),"n":len(z),"rows":rr,"logratio":float(v.mean()),"ratio":float(np.exp(v.mean())),"positive":int((v>0).sum()),"delete_range":[float(min(delv)),float(max(delv))] if delv else None}
 res["audit"]={"checks":checks,"max_error":maxerr}
 (OUT/"result.json").write_text(json.dumps(res,indent=2,allow_nan=False)+"\n")
