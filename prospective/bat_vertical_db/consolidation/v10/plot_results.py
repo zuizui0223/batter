@@ -192,9 +192,11 @@ def coefficient_figure(summary: dict, rows: list[dict], out: Path, receipt: dict
         ax.vlines([lo, hi], y - .04, y + .04, color=COLORS[model], linewidth=1., zorder=3)
         ax.scatter(med, y, s=42, color=COLORS[model], edgecolor="white", linewidth=.5, zorder=4)
 
-    fig, (left, right) = plt.subplots(1, 2, figsize=(11.8, 5.7),
+    fig, (left, right) = plt.subplots(1, 2, figsize=(11.8, 6.2),
                                      gridspec_kw={"width_ratios": [1.05, 1.0]})
-    fig.subplots_adjust(left=.19, right=.975, bottom=.25, top=.80, wspace=.80)
+    # Preserve the physical plotting height while reserving a separate legend
+    # row above the three footer lines.
+    fig.subplots_adjust(left=.19, right=.975, bottom=.31, top=.815, wspace=.80)
     title = "Recorded-capture model: full-data posterior coefficients"
     fig.suptitle(title, x=.075, y=.965, ha="left", fontsize=14, fontweight="bold")
     fig.text(.075, .905, f"Descriptive fit | {summary['roster_pairs']} paired observations, "
@@ -211,10 +213,10 @@ def coefficient_figure(summary: dict, rows: list[dict], out: Path, receipt: dict
     left.set_yticks(range(5), [x[1] for x in TRAIT_LABELS])
     left.set_ylim(4.5, -.55)
     left.set_title("A  Trait coefficients", loc="left", pad=12, fontweight="bold")
-    left.legend(handles=[Line2D([0], [0], color=COLORS[m], marker="o", markersize=4.5,
+    fig.legend(handles=[Line2D([0], [0], color=COLORS[m], marker="o", markersize=4.5,
                                 linewidth=1.4, label=f"{m}: {label}")
                          for m, label in (("M2", "traits"), ("M4", "traits + forest + interaction"))],
-                loc="upper left", bbox_to_anchor=(-.53, -.19), ncol=2, frameon=False,
+                loc="upper left", bbox_to_anchor=(.075, .214), ncol=2, frameon=False,
                 fontsize=8, handlelength=1.5, columnspacing=1.1, borderaxespad=0.)
     for i, (model, term) in enumerate((("M3", "gamma"), ("M4", "gamma"), ("M4", "delta"))):
         interval(right, model, term, i)

@@ -368,6 +368,62 @@ def mean_metrics(rows: list[dict]) -> dict[str, float]:
     return {key: float(np.mean([row[key] for row in rows])) for key in METRICS}
 
 
+def stratified_cv_diagnostics(mode: str, prediction_rows: list[dict]) -> list[dict]:
+    """Add the predefined seen/unseen report without changing primary scores.
+
+    Caller must pass a mode with every supported canonical fold complete for
+    every model. Each subgroup has its own panel and landscape coverage; this
+    does not create a matched seen-versus-unseen contrast.
+    """
+    grouped_models = {model: [r for r in prediction_rows if r["kind"] == "cv"
+                             and r["mode"] == mode and r["model"] == model]
+                      for model in MODELS}
+    require(all(grouped_models.values()), "stratified diagnostics require every model")
+    reference = {r["pair_id"] for r in grouped_models["M0"]}
+    for model, rows in grouped_models.items():
+        require(len(rows) == len({r["pair_id"] for r in rows}),
+                "duplicate test pair within stratified CV mode " + mode + " " + model)
+        require({r["pair_id"] for r in rows} == reference,
+                "different model rosters in stratified CV mode " + mode)
+        require(all(r["cv_mode_complete"] == 1 for r in rows),
+                "incomplete CV mode cannot release stratified diagnostic scores")
+    output = []
+    for grouping in ("taxon_seen_in_training", "genus_seen_in_training"):
+        for seen in (1, 0):
+            reference_subgroup = {r["pair_id"] for r in grouped_models["M0"] if r[grouping] == seen}
+            for model, rows in grouped_models.items():
+                selected = [r for r in rows if r[grouping] == seen]
+                require({r["pair_id"] for r in selected} == reference_subgroup,
+                        "seen/unseen membership differs between matched models")
+                panels = collections.defaultdict(list)
+                for row in selected:
+                    panels[row["fold_id"]].append(row)
+                forests = collections.defaultdict(list)
+                for panel_rows in panels.values():
+                    forests[panel_rows[0]["landscape_id"]].append(mean_metrics(panel_rows))
+                forest_scores = [mean_metrics(panel_means) for panel_means in forests.values()]
+                record = dict(
+                    mode=mode, model=model, grouping=grouping,
+                    subgroup="seen" if seen else "unseen", seen_in_training=seen,
+                    status="complete_mode_subgroup_diagnostic" if selected else "empty_subgroup_in_complete_mode",
+                    test_rows=len(selected), taxon_keys=len({r["taxon_key"] for r in selected}),
+                    genera=len({r["genus"] for r in selected}), panels=len(panels), landscapes=len(forests),
+                    landscape_ids=";".join(sorted(forests)),
+                    panels_with_one_subgroup_row=sum(len(rr) == 1 for rr in panels.values()),
+                    mode_test_rows=len(rows), mode_panels=len({r["fold_id"] for r in rows}),
+                    mode_landscapes=len({r["landscape_id"] for r in rows}),
+                    fraction_of_mode_test_rows=len(selected) / len(rows),
+                    subgroup_pair_ids_sha256=hashlib.sha256(
+                        ("\n".join(sorted(reference_subgroup)) + "\n").encode()).hexdigest(),
+                    aggregation="mean subgroup rows within panel; mean nonempty panels within landscape; mean subgroup landscapes",
+                    interpretation="descriptive within subgroup; seen/unseen groups differ in taxa and spatial coverage and are not a matched contrast",
+                )
+                if forest_scores:
+                    record.update(mean_metrics(forest_scores))
+                output.append(record)
+    return output
+
+
 def delta_summary(values: np.ndarray, label: str) -> dict:
     values = np.asarray(values, dtype=float)
     require(values.ndim == 1 and values.size > 0 and bool(np.isfinite(values).all()), "invalid forest deltas")
@@ -461,34 +517,44 @@ def main() -> None:
         parameter_out.extend(fit["parameters"])
         ppc_out["models"][model] = fit["ppc"] | {"fit_key": fit["meta"]["fit_key"],
                                                  "diagnostics_passed": True}
+        training_taxa = {by_id[x]["taxon_key"] for x in fit["meta"]["train_pair_ids"]}
+        training_genera = {by_id[x]["genus"] for x in fit["meta"]["train_pair_ids"]}
         for pid in fit["meta"]["test_pair_ids"]:
             original = by_id[pid]
             rows_out.append(dict(kind="full", model=model, fit_key=fit["meta"]["fit_key"],
                 fold_id="full", mode="full_descriptive", pair_id=pid,
                 landscape_id=original["landscape_id"], panel_id=original["panel_id"],
-                taxon_key=original["taxon_key"], diagnostics_passed=1,
+                taxon_key=original["taxon_key"], genus=original["genus"],
+                taxon_seen_in_training=int(original["taxon_key"] in training_taxa),
+                genus_seen_in_training=int(original["genus"] in training_genera), diagnostics_passed=1,
                 score_role="in_sample_posterior_predictive_diagnostic", cv_mode_complete="",
                 **fit["scores"][pid]))
     panel_scores = {}
     for (model, fid), fit in sorted(valid_claims.items()):
         frozen = support[fid]
         selected = []
+        training_taxa = {by_id[x]["taxon_key"] for x in fit["meta"]["train_pair_ids"]}
+        training_genera = {by_id[x]["genus"] for x in fit["meta"]["train_pair_ids"]}
         for pid in membership[fid]["test_pair_ids"]:
             original = by_id[pid]
             selected.append(fit["scores"][pid])
             rows_out.append(dict(kind="cv", model=model, fit_key=fit["meta"]["fit_key"],
                 fold_id=fid, mode=frozen["mode"], pair_id=pid,
                 landscape_id=original["landscape_id"], panel_id=original["panel_id"],
-                taxon_key=original["taxon_key"], diagnostics_passed=1,
+                taxon_key=original["taxon_key"], genus=original["genus"],
+                taxon_seen_in_training=int(original["taxon_key"] in training_taxa),
+                genus_seen_in_training=int(original["genus"] in training_genera), diagnostics_passed=1,
                 score_role="retrospective_held_landscape_prediction",
                 cv_mode_complete=int(mode_summaries[frozen["mode"]]["complete"]),
                 **fit["scores"][pid]))
         panel_scores[(model, fid)] = mean_metrics(selected)
     landscapes_out = []
     comparisons_out = []
+    stratified_out = []
     for mode, status in mode_summaries.items():
         if not status["complete"]:
             continue
+        stratified_out.extend(stratified_cv_diagnostics(mode, rows_out))
         expected = status["expected_supported_fold_ids"]
         forest_ids = sorted({support[fid]["held_landscape"] for fid in expected})
         forest_scores = {}
@@ -550,6 +616,14 @@ def main() -> None:
                       missing_or_invalid_models=[x for x in MODELS if x not in valid_full],
                       interpretation="in-sample posterior description only"),
         retrospective_cv=mode_summaries, fit_status_records=records,
+        predefined_seen_unseen_reporting=dict(
+            output="cv_seen_unseen_diagnostics.csv",
+            definitions={"taxon_seen_in_training": "exact archive taxon key appears in this fit's training rows",
+                         "genus_seen_in_training": "literal archive genus appears in this fit's training rows"},
+            release_gate="all M0-M4 passing on every supported canonical fold in the mode",
+            complete_modes=[mode for mode, value in mode_summaries.items() if value["complete"]],
+            diagnostic_records=len(stratified_out), primary_scores_changed=False,
+            warning="Each subgroup uses its own nonempty panels/landscapes; between-subgroup differences are not matched tests."),
         duplicate_claims=duplicate_claims, model_fitted_by_this_script=False,
         new_independent_holdouts=0, simulation_seed=SEED,
         score_definition="row log mean posterior beta-binomial PMF, including the observed-total binomial coefficient",
@@ -567,7 +641,11 @@ def main() -> None:
         ],
     )
     write_csv(result_dir / "row_predictions.csv", rows_out,
-              ["kind", "model", "fit_key", "fold_id", "mode", "pair_id", "landscape_id", "panel_id", "taxon_key"])
+              ["kind", "model", "fit_key", "fold_id", "mode", "pair_id", "landscape_id", "panel_id", "taxon_key",
+               "genus", "taxon_seen_in_training", "genus_seen_in_training"])
+    write_csv(result_dir / "cv_seen_unseen_diagnostics.csv", stratified_out,
+              ["mode", "model", "grouping", "subgroup", "status", "test_rows", "taxon_keys", "genera",
+               "panels", "landscapes", "landscape_ids", *METRICS])
     write_csv(result_dir / "parameter_summary.csv", parameter_out,
               ["model", "fit_key", "parameter", "diagnostics_passed", "mean", "median", "lower_95", "upper_95", "posterior_probability_positive"])
     write_csv(result_dir / "per_landscape_scores.csv", landscapes_out,
