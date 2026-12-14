@@ -6,6 +6,12 @@ v13 verifier supplies latent reconstruction, SciPy beta-binomial PMFs and ArviZ
 diagnostics. Scenario overlays, row weights and all new comparisons below are
 independent implementations. Frozen v13 baseline results are linked by hashes;
 their historical posterior draws are not fitted or replayed again here.
+
+Discrete signs are checked in two layers: every serialized forest delta must
+equal its serialized forest-mean subtraction exactly and independently agree
+numerically with raw posterior reconstruction under the original tolerance.
+Positive/negative/exact-zero counts must then match those serialized deltas
+exactly. Raw independent sign disagreements are retained, never rounded away.
 """
 from __future__ import annotations
 
@@ -30,6 +36,7 @@ SCENARIOS = {"ratio_1": (1, 1), "ratio_5_7": (5, 7)}
 NOMINAL = "nominal_6_7"
 FOCAL = "Guaribas_SEMA3"
 GROUPS = ("all_forests", "guaribas", "other_forests")
+SIGN_COUNTS = ("positive_landscapes", "negative_landscapes", "zero_landscapes")
 VERIFIER_PIN = "1d6566b2bab677dbe7531f96a393cd30602cc50138fb93d190831654fc236813"
 DESIGN_PIN = "a331469bcd60b6394fdb6b54be0a2f4f487e3b8aba55588927b0ecd4c9a52d92"
 PRODUCER_PIN = "b9f3b09f6b858c2c7c9dde79e7b842af17738f964dcf6b987b36d8e1df0b14f7"
@@ -222,19 +229,70 @@ def verify_aggregates(module, base, rows, nominal, out, summary):
     local_changes = keys(load_csv(out/"scenario_per_landscape_changes.csv"), ("scenario_id", "target_group", "mode", "change_kind", "model", "comparison", "landscape_id"))
     touched = collections.defaultdict(set)
     forest_scores, target_info = {}, {}
+    sign_audit = dict(
+        continuous_tolerance=1e-9,
+        continuous_tolerance_changed=False,
+        zero_definition="Exact serialized float equality to zero; no near-zero threshold or rounding",
+        count_source="Serialized local deltas, exactly rederived from serialized forest means and independently checked numerically",
+        exact_local_delta_values_checked=0,
+        exact_csv_sign_count_fields_checked=0,
+        exact_nested_sign_count_fields_checked=0,
+        raw_independent_count_field_disagreements=0,
+        raw_independent_sign_disagreements=[])
 
     def numeric(value, other, label, tolerance=1e-9):
         errors[label] = max(errors[label], module.near(value, other, label, tolerance))
 
-    def stats_check(values, prefix, label, row, category):
+    def exact_count(value, expected, label):
+        number = float(value)
+        require(math.isfinite(number) and number.is_integer() and number >= 0
+                and number == expected, "Exact integer sign count: " + label)
+
+    def checked_local_values(independent_values, serialized_values, derived_values, identity, forests, metric):
+        independent_values = np.asarray(independent_values, dtype=float)
+        serialized_values = np.asarray(serialized_values, dtype=float)
+        derived_values = np.asarray(derived_values, dtype=float)
+        require(independent_values.shape == serialized_values.shape == derived_values.shape == (len(forests),)
+                and np.isfinite(independent_values).all() and np.isfinite(serialized_values).all()
+                and np.isfinite(derived_values).all(), "Finite identical local delta rosters")
+        require(np.array_equal(serialized_values, derived_values),
+                "Serialized local delta differs from exact forest-mean subtraction: " + str(identity) + "/" + metric)
+        sign_audit["exact_local_delta_values_checked"] += len(forests)
+        # This is the same continuous tolerance used before the erratum. It is
+        # checked before any reported integer count is read or accepted.
+        numeric(independent_values, serialized_values, "independent_local_delta_readback")
+        mask = np.sign(independent_values) != np.sign(serialized_values)
+        if mask.any():
+            changes = [dict(landscape_id=forest, independent_delta=float(independent),
+                            serialized_delta=float(serialized), absolute_difference=float(abs(independent-serialized)),
+                            independent_sign=int(np.sign(independent)), serialized_sign=int(np.sign(serialized)))
+                       for forest, independent, serialized, changed in zip(
+                           forests, independent_values, serialized_values, mask) if changed]
+            sign_audit["raw_independent_sign_disagreements"].append(
+                dict(identity=identity, metric=metric, differences=changes,
+                     every_serialized_disagreement_is_exact_zero=all(x["serialized_delta"] == 0. for x in changes)))
+        return serialized_values
+
+    def stats_check(values, prefix, label, row, category, checked_serialized_values):
         statistics = module.bootstrap_stats(values, label)
+        counts = dict(positive_landscapes=int((checked_serialized_values > 0).sum()),
+                      negative_landscapes=int((checked_serialized_values < 0).sum()),
+                      zero_landscapes=int((checked_serialized_values == 0).sum()))
+        require(sum(counts.values()) == len(values), "Exhaustive exact sign categories")
+        confirmed = dict(statistics)
         for name, value in statistics.items():
             field = prefix+name
-            if value is None:
+            if name in SIGN_COUNTS:
+                exact_count(row[field], counts[name], field)
+                sign_audit["exact_csv_sign_count_fields_checked"] += 1
+                sign_audit["raw_independent_count_field_disagreements"] += int(value != counts[name])
+                confirmed[name] = counts[name]
+            elif value is None:
                 require(row[field] in ("", None), "Single forest has no resampling interval: " + field)
             else:
                 numeric(value, row[field], category)
-        return statistics
+        require(sum(float(row[prefix+name]) for name in SIGN_COUNTS) == len(values), "Reported sign counts sum to forest count")
+        return confirmed
 
     for scenario in versions:
         for mode in module.MODES:
@@ -285,12 +343,27 @@ def verify_aggregates(module, base, rows, nominal, out, summary):
                     error = [forest_scores[scenario, mode, previous, f]["absolute_fraction_error"]
                              - forest_scores[scenario, mode, added, f]["absolute_fraction_error"] for f in forests]
                     prefix = "v13:"+mode if group == "all_forests" else "v14:"+group+":"+mode
-                    ls = stats_check(log, "logscore_gain_", prefix+":"+name+":logscore", ref, "contrast_statistics")
-                    es = stats_check(error, "absolute_error_reduction_", prefix+":"+name+":absolute_error", ref, "contrast_statistics")
+                    identity_note = dict(scenario_id=scenario, target_group=group, mode=mode,
+                                         change_kind="within_scenario_contrast", comparison=name)
+                    serialized_log = checked_local_values(
+                        log, [float(local_contrasts[(*identity, f)]["logscore_gain"]) for f in forests],
+                        [float(forest_table[scenario, group, mode, added, f]["log_predictive_density"])
+                         - float(forest_table[scenario, group, mode, previous, f]["log_predictive_density"]) for f in forests],
+                        identity_note, forests, "logscore_gain")
+                    serialized_error = checked_local_values(
+                        error, [float(local_contrasts[(*identity, f)]["absolute_fraction_error_reduction"]) for f in forests],
+                        [float(forest_table[scenario, group, mode, previous, f]["absolute_fraction_error"])
+                         - float(forest_table[scenario, group, mode, added, f]["absolute_fraction_error"]) for f in forests],
+                        identity_note, forests, "absolute_fraction_error_reduction")
+                    ls = stats_check(log, "logscore_gain_", prefix+":"+name+":logscore", ref, "contrast_statistics", serialized_log)
+                    es = stats_check(error, "absolute_error_reduction_", prefix+":"+name+":absolute_error", ref, "contrast_statistics", serialized_error)
                     detail = next(c for c in nested["comparisons"] if c["name"] == name)
                     for own, field in ((ls, "logscore_gain"), (es, "absolute_fraction_error_reduction")):
                         for k, v in own.items():
-                            if v is None:
+                            if k in SIGN_COUNTS:
+                                exact_count(detail[field][k], v, "Nested " + field + "/" + k)
+                                sign_audit["exact_nested_sign_count_fields_checked"] += 1
+                            elif v is None:
                                 require(detail[field][k] is None, "Nested single-forest interval")
                             else:
                                 numeric(v, detail[field][k], "nested_contrast_statistics")
@@ -315,8 +388,20 @@ def verify_aggregates(module, base, rows, nominal, out, summary):
                     error = [forest_scores[NOMINAL, mode, model, f]["absolute_fraction_error"]
                              - forest_scores[scenario, mode, model, f]["absolute_fraction_error"] for f in forests]
                     prefix = "v14:"+group+":"+mode+":model_change:"+model
-                    stats_check(log, "logscore_gain_", prefix+":logscore", ref, "paired_model_statistics")
-                    stats_check(error, "absolute_error_reduction_", prefix+":absolute_error", ref, "paired_model_statistics")
+                    identity_note = dict(scenario_id=scenario, target_group=group, mode=mode,
+                                         change_kind="model", model=model)
+                    serialized_log = checked_local_values(
+                        log, [float(local_changes[scenario, group, mode, "model", model, "", f]["logscore_gain"]) for f in forests],
+                        [float(forest_table[scenario, group, mode, model, f]["log_predictive_density"])
+                         - float(forest_table[NOMINAL, group, mode, model, f]["log_predictive_density"]) for f in forests],
+                        identity_note, forests, "logscore_gain")
+                    serialized_error = checked_local_values(
+                        error, [float(local_changes[scenario, group, mode, "model", model, "", f]["absolute_fraction_error_reduction"]) for f in forests],
+                        [float(forest_table[NOMINAL, group, mode, model, f]["absolute_fraction_error"])
+                         - float(forest_table[scenario, group, mode, model, f]["absolute_fraction_error"]) for f in forests],
+                        identity_note, forests, "absolute_fraction_error_reduction")
+                    stats_check(log, "logscore_gain_", prefix+":logscore", ref, "paired_model_statistics", serialized_log)
+                    stats_check(error, "absolute_error_reduction_", prefix+":absolute_error", ref, "paired_model_statistics", serialized_error)
                     for f, lg, er in zip(forests, log, error):
                         identity_f = scenario, group, mode, "model", model, "", f
                         touched["local_changes"].add(identity_f)
@@ -338,8 +423,24 @@ def verify_aggregates(module, base, rows, nominal, out, summary):
                         error.append((new_previous["absolute_fraction_error"]-new_added["absolute_fraction_error"])
                                      -(old_previous["absolute_fraction_error"]-old_added["absolute_fraction_error"]))
                     prefix = "v14:"+group+":"+mode+":contrast_change:"+name
-                    stats_check(log, "logscore_gain_", prefix+":logscore", ref, "paired_contrast_statistics")
-                    stats_check(error, "absolute_error_reduction_", prefix+":absolute_error", ref, "paired_contrast_statistics")
+                    identity_note = dict(scenario_id=scenario, target_group=group, mode=mode,
+                                         change_kind="contrast", comparison=name)
+                    serialized_log = checked_local_values(
+                        log, [float(local_changes[scenario, group, mode, "contrast", "", name, f]["logscore_gain"]) for f in forests],
+                        [(float(forest_table[scenario, group, mode, added, f]["log_predictive_density"])
+                          - float(forest_table[scenario, group, mode, previous, f]["log_predictive_density"]))
+                         - (float(forest_table[NOMINAL, group, mode, added, f]["log_predictive_density"])
+                            - float(forest_table[NOMINAL, group, mode, previous, f]["log_predictive_density"])) for f in forests],
+                        identity_note, forests, "logscore_gain")
+                    serialized_error = checked_local_values(
+                        error, [float(local_changes[scenario, group, mode, "contrast", "", name, f]["absolute_fraction_error_reduction"]) for f in forests],
+                        [(float(forest_table[scenario, group, mode, previous, f]["absolute_fraction_error"])
+                          - float(forest_table[scenario, group, mode, added, f]["absolute_fraction_error"]))
+                         - (float(forest_table[NOMINAL, group, mode, previous, f]["absolute_fraction_error"])
+                            - float(forest_table[NOMINAL, group, mode, added, f]["absolute_fraction_error"])) for f in forests],
+                        identity_note, forests, "absolute_fraction_error_reduction")
+                    stats_check(log, "logscore_gain_", prefix+":logscore", ref, "paired_contrast_statistics", serialized_log)
+                    stats_check(error, "absolute_error_reduction_", prefix+":absolute_error", ref, "paired_contrast_statistics", serialized_error)
                     for f, lg, er in zip(forests, log, error):
                         identity_f = scenario, group, mode, "contrast", "", name, f
                         touched["local_changes"].add(identity_f)
@@ -351,7 +452,12 @@ def verify_aggregates(module, base, rows, nominal, out, summary):
                          ("local_changes", local_changes)):
         require(touched[label] == set(table), "Exact complete table roster: " + label)
     require(len(means) == len(contrasts) == 108 and len(changes) == len(contrast_changes) == 72, "All planned aggregate identities")
-    return dict(max_abs_errors=dict(errors), verified_table_rows={name: len(value) for name, value in (
+    sign_audit["vectors_with_raw_sign_disagreements"] = len(sign_audit["raw_independent_sign_disagreements"])
+    sign_audit["forest_sign_disagreements"] = sum(len(x["differences"]) for x in sign_audit["raw_independent_sign_disagreements"])
+    sign_audit["maximum_absolute_sign_disagreement_drift"] = max(
+        (d["absolute_difference"] for entry in sign_audit["raw_independent_sign_disagreements"] for d in entry["differences"]), default=0.)
+    return dict(max_abs_errors=dict(errors), discrete_sign_validation=sign_audit,
+                verified_table_rows={name: len(value) for name, value in (
         ("model_scores", means), ("model_comparison", contrasts), ("per_landscape_scores", forest_table),
         ("per_landscape_comparisons", local_contrasts), ("scenario_model_changes", changes),
         ("scenario_contrast_changes", contrast_changes), ("scenario_per_landscape_changes", local_changes))})
@@ -434,6 +540,7 @@ def run(args):
                   limitations=["Predictive count intervals are checked for support, inclusion and aggregate coverage; interval random draws are not independently regenerated.",
                                "Full in-sample posterior predictive replicate diagnostics are retained and hashed but not regenerated here.",
                                "Frozen v13 baseline scores are connected to their prior independent receipt by hashes; the v13 posterior is not recomputed.",
+                               "Discontinuous sign counts are checked exactly against serialized forest deltas, after exact subtraction and unchanged independent continuous checks; raw independent sign disagreements are retained in the audit.",
                                "Numerical agreement is distinct from independent ecological replication."])
     module.write_json(out/"numerical_readback.json", output)
     print(json.dumps(dict(status=output["status"], fits_verified=288, new_prediction_rows=2912,

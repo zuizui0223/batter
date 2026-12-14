@@ -1,0 +1,42 @@
+{"event": "independent_fit_readback", "scenario": "ratio_1", "completed": 12, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_1", "completed": 24, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_1", "completed": 36, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_1", "completed": 48, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_1", "completed": 60, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_1", "completed": 72, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_1", "completed": 84, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_1", "completed": 96, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_1", "completed": 108, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_1", "completed": 120, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_1", "completed": 132, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_1", "completed": 144, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_5_7", "completed": 12, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_5_7", "completed": 24, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_5_7", "completed": 36, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_5_7", "completed": 48, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_5_7", "completed": 60, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_5_7", "completed": 72, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_5_7", "completed": 84, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_5_7", "completed": 96, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_5_7", "completed": 108, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_5_7", "completed": 120, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_5_7", "completed": 132, "expected": 144}
+{"event": "independent_fit_readback", "scenario": "ratio_5_7", "completed": 144, "expected": 144}
+Traceback (most recent call last):
+  File "/workspace/scratch/4bf21a9e4c02/batter/prospective/bat_vertical_db/consolidation/v14/verify_effort_sensitivity.py", line 454, in <module>
+    run(parser.parse_args())
+  File "/workspace/scratch/4bf21a9e4c02/batter/prospective/bat_vertical_db/consolidation/v14/verify_effort_sensitivity.py", line 394, in run
+    aggregates = verify_aggregates(module, base, independent, nominal, out, summary)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4bf21a9e4c02/batter/prospective/bat_vertical_db/consolidation/v14/verify_effort_sensitivity.py", line 318, in verify_aggregates
+    stats_check(log, "logscore_gain_", prefix+":logscore", ref, "paired_model_statistics")
+  File "/workspace/scratch/4bf21a9e4c02/batter/prospective/bat_vertical_db/consolidation/v14/verify_effort_sensitivity.py", line 236, in stats_check
+    numeric(value, row[field], category)
+  File "/workspace/scratch/4bf21a9e4c02/batter/prospective/bat_vertical_db/consolidation/v14/verify_effort_sensitivity.py", line 227, in numeric
+    errors[label] = max(errors[label], module.near(value, other, label, tolerance))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4bf21a9e4c02/batter/prospective/bat_vertical_db/consolidation/v13/numerical_readback.py", line 92, in near
+    require(error <= tolerance, label + ': maximum absolute difference ' + str(error))
+  File "/workspace/scratch/4bf21a9e4c02/batter/prospective/bat_vertical_db/consolidation/v13/numerical_readback.py", line 52, in require
+    raise ValueError(message)
+ValueError: paired_model_statistics: maximum absolute difference 1.0

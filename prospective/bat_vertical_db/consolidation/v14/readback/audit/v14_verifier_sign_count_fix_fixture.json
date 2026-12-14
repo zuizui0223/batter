@@ -1,0 +1,730 @@
+{
+  "status": "PASS_VERIFIER_ONLY_SIGN_COUNT_FIX_FIXTURES",
+  "production_score_outputs_unchanged": true,
+  "primary_scorer_unchanged": true,
+  "models_refitted": false,
+  "full_288_final_verification_still_required": true,
+  "original_verifier_sha256": "4ad92dc7817130a439391910cfdd51cd4fd9caca7b6454d1a9ed2a01a63ab317",
+  "repaired_verifier_sha256": "d35b4960ac010be703d40a9142092283ee6425b4e7e9ed59467c1124c05dd756",
+  "diagnostic_replay_cache_sha256": "16331360b2ad60808bb46f366d437c35eabddd5c613a9772a436a0d0b7df94bd",
+  "fixture_script_sha256": "e4032a802af9b481baf1009df7078c462e2774b1d49332496fb8281d55ddc6ec",
+  "positive_aggregate_check": {
+    "max_abs_errors": {
+      "within_forest_weights": 1.1102230246251565e-16,
+      "model_means": 3.019806626980426e-14,
+      "nested_model_means": 3.019806626980426e-14,
+      "forest_means": 7.105427357601002e-14,
+      "independent_local_delta_readback": 7.194245199571014e-14,
+      "contrast_statistics": 2.192690473634684e-15,
+      "nested_contrast_statistics": 2.192690473634684e-15,
+      "local_contrast": 4.440892098500626e-15,
+      "paired_model_statistics": 3.1285737889241716e-14,
+      "paired_local_change": 7.194245199571014e-14,
+      "paired_contrast_statistics": 1.9871257417314325e-15
+    },
+    "discrete_sign_validation": {
+      "continuous_tolerance": 1e-09,
+      "continuous_tolerance_changed": false,
+      "zero_definition": "Exact serialized float equality to zero; no near-zero threshold or rounding",
+      "count_source": "Serialized local deltas, exactly rederived from serialized forest means and independently checked numerically",
+      "exact_local_delta_values_checked": 3920,
+      "exact_csv_sign_count_fields_checked": 1512,
+      "exact_nested_sign_count_fields_checked": 648,
+      "raw_independent_count_field_disagreements": 64,
+      "raw_independent_sign_disagreements": [
+        {
+          "identity": {
+            "scenario_id": "ratio_1",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "B"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 1.9539925233402755e-14,
+              "serialized_delta": 0.0,
+              "absolute_difference": 1.9539925233402755e-14,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_1",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "B"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": -2.7755575615628914e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 2.7755575615628914e-16,
+              "independent_sign": -1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_1",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "D"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 1.9984014443252818e-14,
+              "serialized_delta": 0.0,
+              "absolute_difference": 1.9984014443252818e-14,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_1",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "D"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 2.220446049250313e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 2.220446049250313e-16,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_1",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "contrast",
+            "comparison": "diet_without_traits"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 4.440892098500626e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 4.440892098500626e-16,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_1",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "contrast",
+            "comparison": "diet_without_traits"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 4.996003610813204e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 4.996003610813204e-16,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_1",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "B"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 1.9539925233402755e-14,
+              "serialized_delta": 0.0,
+              "absolute_difference": 1.9539925233402755e-14,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_1",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "B"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": -2.7755575615628914e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 2.7755575615628914e-16,
+              "independent_sign": -1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_1",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "D"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 1.9984014443252818e-14,
+              "serialized_delta": 0.0,
+              "absolute_difference": 1.9984014443252818e-14,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_1",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "D"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 2.220446049250313e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 2.220446049250313e-16,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_1",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "contrast",
+            "comparison": "diet_without_traits"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 4.440892098500626e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 4.440892098500626e-16,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_1",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "contrast",
+            "comparison": "diet_without_traits"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 4.996003610813204e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 4.996003610813204e-16,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "T"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 1.9984014443252818e-14,
+              "serialized_delta": 0.0,
+              "absolute_difference": 1.9984014443252818e-14,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "T"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": -5.551115123125783e-17,
+              "serialized_delta": 0.0,
+              "absolute_difference": 5.551115123125783e-17,
+              "independent_sign": -1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "D"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 1.9984014443252818e-14,
+              "serialized_delta": 0.0,
+              "absolute_difference": 1.9984014443252818e-14,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "D"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 2.220446049250313e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 2.220446049250313e-16,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "TD"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 1.9539925233402755e-14,
+              "serialized_delta": 0.0,
+              "absolute_difference": 1.9539925233402755e-14,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "TD"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": -2.498001805406602e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 2.498001805406602e-16,
+              "independent_sign": -1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "contrast",
+            "comparison": "diet_beyond_traits"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": -4.440892098500626e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 4.440892098500626e-16,
+              "independent_sign": -1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "contrast",
+            "comparison": "diet_beyond_traits"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": -1.942890293094024e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 1.942890293094024e-16,
+              "independent_sign": -1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "contrast",
+            "comparison": "traits_beyond_diet"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": -4.440892098500626e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 4.440892098500626e-16,
+              "independent_sign": -1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "all_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "contrast",
+            "comparison": "traits_beyond_diet"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": -4.718447854656915e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 4.718447854656915e-16,
+              "independent_sign": -1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "T"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 1.9984014443252818e-14,
+              "serialized_delta": 0.0,
+              "absolute_difference": 1.9984014443252818e-14,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "T"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": -5.551115123125783e-17,
+              "serialized_delta": 0.0,
+              "absolute_difference": 5.551115123125783e-17,
+              "independent_sign": -1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "D"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 1.9984014443252818e-14,
+              "serialized_delta": 0.0,
+              "absolute_difference": 1.9984014443252818e-14,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "D"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 2.220446049250313e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 2.220446049250313e-16,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "TD"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": 1.9539925233402755e-14,
+              "serialized_delta": 0.0,
+              "absolute_difference": 1.9539925233402755e-14,
+              "independent_sign": 1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "model",
+            "model": "TD"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": -2.498001805406602e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 2.498001805406602e-16,
+              "independent_sign": -1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "contrast",
+            "comparison": "diet_beyond_traits"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": -4.440892098500626e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 4.440892098500626e-16,
+              "independent_sign": -1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "contrast",
+            "comparison": "diet_beyond_traits"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": -1.942890293094024e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 1.942890293094024e-16,
+              "independent_sign": -1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "contrast",
+            "comparison": "traits_beyond_diet"
+          },
+          "metric": "logscore_gain",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": -4.440892098500626e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 4.440892098500626e-16,
+              "independent_sign": -1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        },
+        {
+          "identity": {
+            "scenario_id": "ratio_5_7",
+            "target_group": "other_forests",
+            "mode": "leave_landscape_and_panel_genera",
+            "change_kind": "contrast",
+            "comparison": "traits_beyond_diet"
+          },
+          "metric": "absolute_fraction_error_reduction",
+          "differences": [
+            {
+              "landscape_id": "RioDoce",
+              "independent_delta": -4.718447854656915e-16,
+              "serialized_delta": 0.0,
+              "absolute_difference": 4.718447854656915e-16,
+              "independent_sign": -1,
+              "serialized_sign": 0
+            }
+          ],
+          "every_serialized_disagreement_is_exact_zero": true
+        }
+      ],
+      "vectors_with_raw_sign_disagreements": 32,
+      "forest_sign_disagreements": 32,
+      "maximum_absolute_sign_disagreement_drift": 1.9984014443252818e-14
+    },
+    "verified_table_rows": {
+      "model_scores": 108,
+      "model_comparison": 108,
+      "per_landscape_scores": 840,
+      "per_landscape_comparisons": 840,
+      "scenario_model_changes": 72,
+      "scenario_contrast_changes": 72,
+      "scenario_per_landscape_changes": 1120
+    }
+  },
+  "negative_tests": {
+    "integer_count_plus_one": "Exact integer sign count: logscore_gain_zero_landscapes",
+    "fractional_count": "Exact integer sign count: logscore_gain_zero_landscapes",
+    "local_delta_below_continuous_tolerance": "Serialized local delta differs from exact forest-mean subtraction: {'scenario_id': 'ratio_1', 'target_group': 'all_forests', 'mode': 'leave_landscape_and_panel_genera', 'change_kind': 'model', 'model': 'B'}/logscore_gain",
+    "continuous_mean_changed": "paired_model_statistics: maximum absolute difference 0.009999999999986273"
+  },
+  "scoring_receipt_sha256": "a62b0b416a17f73886ce078a5325f9b4b8dfbb9eb46e185e59e1aea22c39ee0c",
+  "fixture_dir": "/workspace/scratch/4bf21a9e4c02/v14_sign_fix_fixture_z3h5zgt8"
+}
