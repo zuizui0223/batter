@@ -23,6 +23,7 @@ from scipy.special import betaln, expit, gammaln, logsumexp
 
 
 MODELS = ("M0", "M1", "M2", "M3", "M4")
+HERE = pathlib.Path(__file__).resolve().parent
 CORE = "capture_gedi_core_n5"
 TRAITS = ("log_FL", "log_LD3_FL", "log_LD5_FL", "log_AR", "log_PF")
 SEED = 20261214
@@ -292,7 +293,7 @@ def prepare_inputs(input_dir: pathlib.Path) -> tuple[dict, dict, dict, dict]:
 
 
 def read_fit(path: pathlib.Path, fits_dir: pathlib.Path, by_id: dict,
-             support: dict, membership: dict) -> dict:
+             support: dict, membership: dict, expected_pins: dict[str, str]) -> dict:
     meta = json.loads(path.read_text(encoding="utf-8"))
     require(isinstance(meta, dict), "fit metadata is not an object")
     record = dict(metadata_file=path.name, fit_key=meta.get("fit_key"), model=meta.get("model"),
@@ -301,6 +302,9 @@ def read_fit(path: pathlib.Path, fits_dir: pathlib.Path, by_id: dict,
     if meta.get("model") not in MODELS or meta.get("kind") not in {"full", "cv"}:
         return dict(record=record | {"score_state": "out_of_scope"})
     require(isinstance(meta.get("fit_key"), str) and bool(meta["fit_key"]), "missing fit_key")
+    for field, expected in expected_pins.items():
+        require(meta.get(field) == expected, "fit producer pin mismatch: " + field)
+        record[field] = expected
     if meta.get("state") != "completed":
         return dict(record=record | {"score_state": "not_completed"})
     if not isinstance(meta.get("diagnostics"), dict) or meta["diagnostics"].get("passed") is not True:
@@ -330,6 +334,9 @@ def read_fit(path: pathlib.Path, fits_dir: pathlib.Path, by_id: dict,
     posterior_path = (path.parent / posterior_name).resolve()
     require(posterior_path.parent == fits_dir.resolve(), "posterior NPZ must be in fits directory")
     require(posterior_path.is_file(), "posterior NPZ missing")
+    posterior_digest = digest(posterior_path)
+    require(meta.get("posterior_npz_sha256") == posterior_digest,
+            "posterior NPZ digest does not match producer metadata")
     with np.load(posterior_path, allow_pickle=False) as archive:
         arrays = {key: archive[key] for key in archive.files}
     require({"p", "eta", "rho", "test_pair_ids"}.issubset(arrays),
@@ -350,7 +357,8 @@ def read_fit(path: pathlib.Path, fits_dir: pathlib.Path, by_id: dict,
     scores = {pid: row for pid, row in zip(test, predictions)}
     parameters = parameter_rows(meta, arrays, p.shape[:2]) if meta["kind"] == "full" else []
     record.update(score_state="valid", posterior_file=posterior_path.name,
-                  metadata_sha256=digest(path), posterior_sha256=digest(posterior_path),
+                  metadata_sha256=digest(path), posterior_sha256=posterior_digest,
+                  producer_integrity_pins_verified=True,
                   chains=p.shape[0], draws_per_chain=p.shape[1], train_rows=len(train), test_rows=len(test))
     return dict(record=record, meta=meta, scores=scores, parameters=parameters, ppc=ppc)
 
@@ -389,12 +397,14 @@ def main() -> None:
     input_dir, result_dir = args.input_dir.resolve(), args.result_dir.resolve()
     result_dir.mkdir(parents=True, exist_ok=True)
     by_id, support, membership, input_hashes = prepare_inputs(input_dir)
+    expected_pins = {"contract_sha256": digest(HERE / "CONTRACT.json"),
+                     "source_code_sha256": digest(HERE / "run_models.py")}
     fits_dir = result_dir / "fits"
     fits = []
     records = []
     for path in sorted(fits_dir.glob("*.json")) if fits_dir.exists() else []:
         try:
-            fit = read_fit(path, fits_dir, by_id, support, membership)
+            fit = read_fit(path, fits_dir, by_id, support, membership, expected_pins)
             records.append(fit["record"])
             if fit["record"]["score_state"] == "valid":
                 fits.append(fit)
@@ -530,6 +540,12 @@ def main() -> None:
         core_cohort=CORE, roster_pairs=99, roster_taxon_keys=len({r["taxon_key"] for r in by_id.values()}),
         roster_landscapes=len({r["landscape_id"] for r in by_id.values()}),
         source_input_sha256=input_hashes, models=list(MODELS),
+        expected_fit_producer_pins=expected_pins,
+        integrity_amendment=dict(stage="pre_release_before_prediction_scoring", date_jst="2026-12-14",
+            checks=["Producer contract hash equals adjacent CONTRACT.json.",
+                    "Producer source hash equals adjacent run_models.py.",
+                    "Every scored posterior NPZ matches its producer-recorded SHA-256."],
+            mathematical_scoring_changed=False),
         full_fit=dict(complete=full_complete, diagnostic_passed_models=sorted(valid_full),
                       missing_or_invalid_models=[x for x in MODELS if x not in valid_full],
                       interpretation="in-sample posterior description only"),
