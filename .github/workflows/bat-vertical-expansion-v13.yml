@@ -37,33 +37,16 @@ jobs:
           cache-dependency-path: prospective/bat_vertical_db/consolidation/v10/requirements.txt
       - name: Install frozen numerical runtime
         run: python -m pip install -r "$V10_DIR/requirements.txt"
-      - name: Download exact v09 archived database input
-        uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: 49179304310
-          artifact-ids: '16703611786'
-          merge-multiple: true
-          path: v09_input
-      - name: Locate archived pair decisions
-        run: |
-          python - <<'PY'
-          import os
-          from pathlib import Path
-          files = list(Path('v09_input').rglob('pair_decisions_v09.csv'))
-          if len(files) != 1:
-              raise SystemExit('Expected one exact archived pair universe')
-          with open(os.environ['GITHUB_ENV'], 'a') as stream:
-              stream.write('EXPANSION_INPUT_DIR=' + str(files[0].parent.resolve()) + '\n')
-          PY
       - name: Deliver exact frozen design bytes
         run: python "$V13_DIR/materialize_frozen_design.py" --out-dir v13_prepared
+      - name: Deliver all exact frozen input bytes
+        run: python "$V13_DIR/materialize_frozen_inputs.py" --design-manifest v13_prepared/design_manifest.json --out-dir v09_input --receipt v13_prepared/input_delivery_receipt.json
       - name: Verify input and split semantics and fit assigned models
         shell: bash
         run: |
           set -o pipefail
           mkdir -p ci_output
-          python -u "$V13_DIR/run_expansion_models.py" --input-dir "$EXPANSION_INPUT_DIR" --design-manifest v13_prepared/design_manifest.json --result-dir ci_output --stage cv --models ${{ matrix.model }} --shard ${{ matrix.shard }} --shards 4 --full-prerequisite-dir "$V13_DIR/ci_prerequisites" 2>&1 | tee ci_output/execution.log
+          python -u "$V13_DIR/run_expansion_models.py" --input-dir v09_input --design-manifest v13_prepared/design_manifest.json --result-dir ci_output --stage cv --models ${{ matrix.model }} --shard ${{ matrix.shard }} --shards 4 --full-prerequisite-dir "$V13_DIR/ci_prerequisites" 2>&1 | tee ci_output/execution.log
       - name: Preserve every completed or failed numerical outcome
         if: always()
         uses: actions/upload-artifact@v4
@@ -75,3 +58,4 @@ jobs:
             ci_output/
             v13_prepared/design_manifest.json
             v13_prepared/materialization_receipt.json
+            v13_prepared/input_delivery_receipt.json

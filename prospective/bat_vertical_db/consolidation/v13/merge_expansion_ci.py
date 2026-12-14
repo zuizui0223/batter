@@ -77,6 +77,16 @@ def main():
                 and delivery['contract_sha256'] == pins['contract_sha256'], 'Canonical delivery provenance failed')
         require(sha(root.parent/'v13_prepared/design_manifest.json') == pins['design_manifest_sha256'],
                 'Canonical design bytes differ')
+        input_delivery = read(root.parent/'v13_prepared/input_delivery_receipt.json')
+        require(input_delivery['status'] == 'EXACT_FROZEN_INPUT_BYTES_DELIVERED'
+                and input_delivery['input_file_count'] == len(design['input_pins'])
+                and input_delivery['input_sha256'] == design['input_pins']
+                and input_delivery['design_manifest_sha256'] == pins['design_manifest_sha256']
+                and input_delivery['contract_sha256'] == pins['contract_sha256']
+                and input_delivery['materializer_sha256'] == sha(HERE/'materialize_frozen_inputs.py')
+                and input_delivery['payload_sha256'] == sha(HERE/'frozen_inputs.zip.b64')
+                and input_delivery['data_or_model_amended'] is False,
+                'Canonical input delivery provenance failed')
         source_runs[f'ci_{model}_shard{shard}'] = dict(run_id=a.run_id, head_sha=a.run_commit,
               artifact_id=transfer['artifact_id'], archive_sha256=transfer['zip_sha256'])
         receipts.append((f'ci_{model}_shard{shard}', root, receipt))
