@@ -1,0 +1,199 @@
+{
+  "status": "PASS_INDEPENDENT_SCORING_METHOD_REVIEW",
+  "reviewed_at_utc": "2026-12-14T23:57:20.672251+00:00",
+  "reviewer_role": "v15 independent scientific/design reviewer",
+  "review_type": "Source review plus deterministic source-input and artificial-data fixtures before new performance is available",
+  "reviewed_source_sha256": {
+    "summarize_trait_blocks.py": "07869324c12318edf27b311249e125173081437a6bd78442baf216985107446f",
+    "verify_trait_blocks.py": "8f953b75f2efe8a146a27ef6be5a277143e35946a64dd7765cea482a2f3e086c"
+  },
+  "design_manifest_sha256": "95ffc215fd2bd0465afc8e24fb92a2ce269e14c384e219e736e51c2461c7d148",
+  "contract_sha256_at_review": "b0c38c459ed8a7015b1108b2e8a6620371e5cc49481433188360ac0114145188",
+  "new_model_posterior_files_read": 0,
+  "new_model_prediction_files_read": 0,
+  "new_model_score_files_read": 0,
+  "actual_v15_models_fitted_by_reviewer": 0,
+  "new_performance_results_opened": false,
+  "checks": {
+    "fixed_reference_chain": {
+      "status": "PASS",
+      "new_posterior_arrays_read": 0,
+      "historical_reference_rows_read": 2184,
+      "historical_fits_with_independent_receipts": {
+        "v13": 144,
+        "v14": 288
+      },
+      "scorer_and_independent_verifier_proofs_equal": true,
+      "nominal_owner": "v13",
+      "alternative_owners": "v14",
+      "row_target_identities_unique_and_exact": true,
+      "proof": {
+        "v13": {
+          "reference_files": {
+            "row_predictions.csv": "b437ff478d93df9204140e05f08099a50a1b8ae6a73d69bbdfe66ab17bf8fb97",
+            "summary.json": "d5761d8d1ac8464d66760160a4f8459b0e7479ab439c0bd6b3184591b2452ba4",
+            "model_comparison.csv": "327cbd868f06b4c35d03987b465d6575fc6d0e09682e3b4ca31fecc6d6d4aa1b",
+            "per_landscape_scores.csv": "4a01d9341e857b4b38756910e30c8600ff0ba8f6b507148499dce093c8ca24c4",
+            "per_landscape_comparisons.csv": "19800743832617581eb9a04360b4057e73861f4f28a210a534ccacc473b5c595",
+            "execution_completeness.json": "f1f657e7048683582694522cd7bbb031e41bb8f98c20a47ec8d8a0f8e6510874",
+            "scoring_receipt.json": "5f8cdc2570c65e795822421c8e63918cf9fcbfba81aa1d005783bbdf4a6b4d64",
+            "numerical_readback.json": "e9dd2cdcd5e7c4249bbe5bd54d20723e0a4d1a7b7fcf11294858cb3bc520ec8c"
+          },
+          "scorer_sha256": "76eb9477aac2d10ba4165f197faafe8e9ade341b41da8aa1e85bd71642206f7c",
+          "verifier_sha256": "1d6566b2bab677dbe7531f96a393cd30602cc50138fb93d190831654fc236813",
+          "posterior_recomputed_in_v15": false,
+          "historical_fits_independently_verified": 144,
+          "reference_scope": "Frozen primary row scores linked to their prior independent numerical receipt"
+        },
+        "v14": {
+          "reference_files": {
+            "row_predictions.csv": "ca783b4c2d0b91e582c75227d073057eba8958060d68a8118aa9262e4f022337",
+            "summary.json": "fe84efe0a4553f7bbe5bc61e691afebadd6f680c8a3468b805cd0c63baff2e11",
+            "model_comparison.csv": "f9d6f9e81bce793adae9b2082bd24e2ee28bc6221925b05b06fc38e48c74b38a",
+            "per_landscape_scores.csv": "d9aed7360da7c1f4a9889183af9bbe380889750bdd8a4fc247fa533bc38da8a5",
+            "per_landscape_comparisons.csv": "b7bae84f7eabda4e30bdacf6e9a503c241665508ddf6ff81d67fe8b471748fdd",
+            "execution_completeness.json": "9355dada20c11e820ff5515f49392792a640d5624d499c24814355f01657f115",
+            "scoring_receipt.json": "a62b0b416a17f73886ce078a5325f9b4b8dfbb9eb46e185e59e1aea22c39ee0c",
+            "numerical_readback.json": "f9f68ce8e2566eb9375ceadd277462c73207d13a46074448d6d1b8a35d946d7a"
+          },
+          "scorer_sha256": "18de192be00e083f3b03d43f71ae37eea193206e23e9cf9ec59d09ca025c31d4",
+          "verifier_sha256": "d35b4960ac010be703d40a9142092283ee6425b4e7e9ed59467c1124c05dd756",
+          "posterior_recomputed_in_v15": false,
+          "historical_fits_independently_verified": 288,
+          "reference_scope": "Frozen primary row scores linked to their prior independent numerical receipt"
+        }
+      },
+      "negative_controls": [
+        "Frozen reference bytes: v13/row_predictions.csv",
+        "Fixed reference manifest: v14"
+      ]
+    },
+    "all_216_gate": {
+      "status": "PASS",
+      "missing_fit_fixture_count": 216,
+      "posterior_loader_calls": 0,
+      "performance_released": false,
+      "permitted_status_outputs": [
+        "diagnostics.csv",
+        "execution_completeness.json",
+        "scoring_receipt.json",
+        "summary.json"
+      ],
+      "static_control_flow": "run calls global metadata_preflight for all 3 scenarios before load_fit; all posterior integrity checks and complete row census precede aggregate and performance writes"
+    },
+    "hierarchical_weighting": {
+      "status": "PASS",
+      "fixture": "2 forests; 3 panels; 4 unequal-panel rows per model",
+      "rows_per_model": 4,
+      "weights": {
+        "r1": 0.125,
+        "r2": 0.125,
+        "r3": 0.25,
+        "r4": 0.5
+      },
+      "D_forest_equal_logscore": -4.25,
+      "D_flat_row_logscore_rejected_as_target": -6.0,
+      "D_forest_equal_MAE": 0.625,
+      "original_row_weight_values_ignored_and_recomputed": true,
+      "negative_controls": [
+        "Duplicate subgroup prediction",
+        "Different model targets in subgroup"
+      ]
+    },
+    "contrasts_and_bootstrap": {
+      "status": "PASS",
+      "contrasts": [
+        {
+          "name": "wing_beyond_acoustics_and_diet",
+          "logscore_gain": 0.2499999999999999,
+          "MAE_reduction": 0.095
+        },
+        {
+          "name": "acoustics_beyond_wing_and_diet",
+          "logscore_gain": 0.14999999999999958,
+          "MAE_reduction": 0.009999999999999981
+        },
+        {
+          "name": "wing_beyond_diet",
+          "logscore_gain": 0.2000000000000004,
+          "MAE_reduction": 0.1
+        },
+        {
+          "name": "acoustics_beyond_diet",
+          "logscore_gain": 0.10000000000000009,
+          "MAE_reduction": 0.014999999999999986
+        }
+      ],
+      "seed_labels": [
+        "v15:all_forests:leave_landscape_and_panel_genera:wing_beyond_acoustics_and_diet:logscore",
+        "v15:all_forests:leave_landscape_and_panel_genera:wing_beyond_acoustics_and_diet:absolute_error",
+        "v15:all_forests:leave_landscape_and_panel_genera:acoustics_beyond_wing_and_diet:logscore",
+        "v15:all_forests:leave_landscape_and_panel_genera:acoustics_beyond_wing_and_diet:absolute_error",
+        "v15:all_forests:leave_landscape_and_panel_genera:wing_beyond_diet:logscore",
+        "v15:all_forests:leave_landscape_and_panel_genera:wing_beyond_diet:absolute_error",
+        "v15:all_forests:leave_landscape_and_panel_genera:acoustics_beyond_diet:logscore",
+        "v15:all_forests:leave_landscape_and_panel_genera:acoustics_beyond_diet:absolute_error"
+      ],
+      "seed_base": 20261214,
+      "replicates": 10000,
+      "independent_index_resampling_matches": true,
+      "same_effort_common_labels": true,
+      "single_forest_interval": null,
+      "single_forest_replicates": 0,
+      "reference_policy_static": "Fixed TD-D uses v13:{mode} all-forest and v14:{group}:{mode} subgroup labels; 27 reference rows copied exactly"
+    },
+    "serialized_sign_counts": {
+      "status": "PASS",
+      "tested_real_verifier_nested_functions_via_AST": [
+        "checked_local_values",
+        "exact_count",
+        "numeric",
+        "stats_check"
+      ],
+      "independent_values": [
+        -2e-14,
+        0.3,
+        -0.2
+      ],
+      "serialized_values": [
+        0.0,
+        0.3,
+        -0.2
+      ],
+      "accepted_counts": {
+        "positive_landscapes": 1,
+        "negative_landscapes": 1,
+        "zero_landscapes": 1
+      },
+      "strict_tiny_positive_preserved": true,
+      "raw_roundoff_disagreement_audited": true,
+      "continuous_tolerance": 1e-09,
+      "new_zero_threshold_introduced": false,
+      "negative_controls": [
+        "Serialized local delta differs from exact forest-mean subtraction: {'kind': 'artificial_method_fixture'}/logscore_gain",
+        "Exact integer sign count: x_zero_landscapes",
+        "independent_local_delta_readback: maximum absolute difference 2e-08",
+        "Exact integer sign count: x_positive_landscapes"
+      ]
+    }
+  },
+  "unresolved_blockers": [],
+  "manual_method_findings": [
+    "Reference D/TD values are exact frozen copies; nominal belongs to v13 and alternatives to v14. Row values are linked to producer/scorer provenance and historical independent numerical receipts.",
+    "New scorer uses saved finite eta and posterior-mixture beta-binomial PMF, logsumexp over posterior draws minus log(draw count), with no point-estimate substitution.",
+    "Independent verifier reconstructs eta from latent draws, rechecks ArviZ diagnostics and uses SciPy beta-binomial PMF. It imports only the pinned old independent verifier, not the producer or scorer.",
+    "Only CV rows enter new model comparisons; full-fit rows and posterior parameter summaries remain descriptive.",
+    "Row membership is identical for all 4 models and 3 scenarios within each CV mode. Group-specific equal forest weights are recomputed rather than reusing all-forest weights.",
+    "New comparison scores are not written unless the complete 216-fit metadata/diagnostic and posterior integrity gates pass. The verifier independently visits all 216 fits and exact output rosters.",
+    "The corrected serialized sign rule checks exact local subtraction before signs, checks continuous independent values with unchanged 1e-9 tolerance, and reports raw sign mismatches.",
+    "Genus holdout logscore is prespecified primary; MAE and other holdout modes remain reported. Three effort assumptions are not pooled or selected.",
+    "Fixed TD-D is retained as context, with old interval labels and exact old table values, rather than reclassified as a fifth new contrast."
+  ],
+  "limitations": [
+    "This is a pre-fit method and software review, not validation of new model convergence or predictive performance.",
+    "Future real output still requires all 216 fits and independent numerical readback.",
+    "The verifier checks predictive interval support, inclusion and aggregate coverage; it does not independently regenerate the random predictive intervals or full-fit PPC draws.",
+    "Frozen D/TD posterior arrays are not recomputed during v15; their immutable primary outputs are linked to previous independent checks.",
+    "Artificial fixtures verify execution properties and do not supply ecological evidence."
+  ]
+}

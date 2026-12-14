@@ -1,0 +1,451 @@
+{
+  "status": "PASS_PREFIT_RUNTIME_AND_OWNERSHIP_FIXTURES",
+  "model_fitted": false,
+  "posterior_samples_generated": false,
+  "source_code_sha256": "7b414850778155e73105c2f2728495a1621636b54817d2ca1f32b2c4fbcd4130",
+  "fixture_code_sha256": "6eb542b109c4844b956b70dc33ddf51b8fef0ed7f92897b50327e9c7cbaeff7e",
+  "merger_sha256": "0db49a4706b539add60f150d6d55b300e4005571d758e5a61c1b06505247ca60",
+  "design_manifest_sha256": "95ffc215fd2bd0465afc8e24fb92a2ce269e14c384e219e736e51c2461c7d148",
+  "numerical_checks": {
+    "nominal_6_7": {
+      "passed": true,
+      "inherited_v13_checks": {
+        "passed": true,
+        "max_logpmf_error": 9.237055564881302e-14,
+        "heldout_count_and_total_logdensity_changes": {
+          "B": 0.0,
+          "T": 0.0,
+          "D": 0.0,
+          "TD": 0.0
+        },
+        "zero_added_effect_max_eta_difference": 0.0,
+        "effort_offset_orientation": true
+      },
+      "trait_block_checks": {
+        "DW": {
+          "beta_dimensions": 4,
+          "active_trait_columns": [
+            "log_FL",
+            "log_LD3_FL",
+            "log_LD5_FL",
+            "log_AR"
+          ],
+          "heldout_count_and_total_logdensity_change": 0.0,
+          "padded_td_max_eta_error": 0.0,
+          "zero_block_d_max_eta_error": 0.0,
+          "unused_trait_logdensity_change": 0.0,
+          "all_latent_effects_present": true
+        },
+        "DA": {
+          "beta_dimensions": 1,
+          "active_trait_columns": [
+            "log_PF"
+          ],
+          "heldout_count_and_total_logdensity_change": 0.0,
+          "padded_td_max_eta_error": 0.0,
+          "zero_block_d_max_eta_error": 0.0,
+          "unused_trait_logdensity_change": 0.0,
+          "all_latent_effects_present": true
+        }
+      },
+      "prior_predictive": {
+        "status": "PASSED_NUMERICAL_AND_BROAD_PRIOR_SUPPORT",
+        "models": [
+          {
+            "model": "DW",
+            "draws": 6000,
+            "active_trait_columns": [
+              "log_FL",
+              "log_LD3_FL",
+              "log_LD5_FL",
+              "log_AR"
+            ],
+            "probability_quantiles": [
+              4.101326306994534e-05,
+              0.0004433217791069842,
+              0.3301420339683815,
+              0.9979843593227493,
+              0.9998202672801944
+            ],
+            "probability_below_001": 0.04057339449541284,
+            "probability_above_999": 0.01588532110091743,
+            "all_lower_fraction": 0.3174174311926605,
+            "all_upper_fraction": 0.2001544342507645,
+            "finite": true
+          },
+          {
+            "model": "DA",
+            "draws": 6000,
+            "active_trait_columns": [
+              "log_PF"
+            ],
+            "probability_quantiles": [
+              0.0001395097167662385,
+              0.0010715236599896628,
+              0.3245150981742621,
+              0.9957782287913413,
+              0.9994910694058776
+            ],
+            "probability_below_001": 0.023776758409785933,
+            "probability_above_999": 0.008600917431192661,
+            "all_lower_fraction": 0.30046483180428135,
+            "all_upper_fraction": 0.17779510703363915,
+            "finite": true
+          }
+        ],
+        "implementation_checks": {
+          "passed": true,
+          "inherited_v13_checks": {
+            "passed": true,
+            "max_logpmf_error": 9.237055564881302e-14,
+            "heldout_count_and_total_logdensity_changes": {
+              "B": 0.0,
+              "T": 0.0,
+              "D": 0.0,
+              "TD": 0.0
+            },
+            "zero_added_effect_max_eta_difference": 0.0,
+            "effort_offset_orientation": true
+          },
+          "trait_block_checks": {
+            "DW": {
+              "beta_dimensions": 4,
+              "active_trait_columns": [
+                "log_FL",
+                "log_LD3_FL",
+                "log_LD5_FL",
+                "log_AR"
+              ],
+              "heldout_count_and_total_logdensity_change": 0.0,
+              "padded_td_max_eta_error": 0.0,
+              "zero_block_d_max_eta_error": 0.0,
+              "unused_trait_logdensity_change": 0.0,
+              "all_latent_effects_present": true
+            },
+            "DA": {
+              "beta_dimensions": 1,
+              "active_trait_columns": [
+                "log_PF"
+              ],
+              "heldout_count_and_total_logdensity_change": 0.0,
+              "padded_td_max_eta_error": 0.0,
+              "zero_block_d_max_eta_error": 0.0,
+              "unused_trait_logdensity_change": 0.0,
+              "all_latent_effects_present": true
+            }
+          }
+        },
+        "prior_amended": false,
+        "observed_upper_counts_used_for_prior_tuning": false,
+        "assessment": "Original priors retained for included coefficients; no outcome-based calibration.",
+        "seed": 20261215
+      }
+    },
+    "ratio_1": {
+      "passed": true,
+      "inherited_v13_checks": {
+        "passed": true,
+        "max_logpmf_error": 9.237055564881302e-14,
+        "heldout_count_and_total_logdensity_changes": {
+          "B": 0.0,
+          "T": 0.0,
+          "D": 0.0,
+          "TD": 0.0
+        },
+        "zero_added_effect_max_eta_difference": 0.0,
+        "effort_offset_orientation": true
+      },
+      "trait_block_checks": {
+        "DW": {
+          "beta_dimensions": 4,
+          "active_trait_columns": [
+            "log_FL",
+            "log_LD3_FL",
+            "log_LD5_FL",
+            "log_AR"
+          ],
+          "heldout_count_and_total_logdensity_change": 0.0,
+          "padded_td_max_eta_error": 0.0,
+          "zero_block_d_max_eta_error": 0.0,
+          "unused_trait_logdensity_change": 0.0,
+          "all_latent_effects_present": true
+        },
+        "DA": {
+          "beta_dimensions": 1,
+          "active_trait_columns": [
+            "log_PF"
+          ],
+          "heldout_count_and_total_logdensity_change": 0.0,
+          "padded_td_max_eta_error": 0.0,
+          "zero_block_d_max_eta_error": 0.0,
+          "unused_trait_logdensity_change": 0.0,
+          "all_latent_effects_present": true
+        }
+      },
+      "prior_predictive": {
+        "status": "PASSED_NUMERICAL_AND_BROAD_PRIOR_SUPPORT",
+        "models": [
+          {
+            "model": "DW",
+            "draws": 6000,
+            "active_trait_columns": [
+              "log_FL",
+              "log_LD3_FL",
+              "log_LD5_FL",
+              "log_AR"
+            ],
+            "probability_quantiles": [
+              4.117253111955885e-05,
+              0.0004457676691409932,
+              0.3326205827637121,
+              0.9980126545574822,
+              0.9998231774430877
+            ],
+            "probability_below_001": 0.040422018348623856,
+            "probability_above_999": 0.01601987767584098,
+            "all_lower_fraction": 0.3160336391437309,
+            "all_upper_fraction": 0.20136697247706423,
+            "finite": true
+          },
+          {
+            "model": "DA",
+            "draws": 6000,
+            "active_trait_columns": [
+              "log_PF"
+            ],
+            "probability_quantiles": [
+              0.00014032546912212703,
+              0.0010785618712482444,
+              0.3267037869721656,
+              0.9958359560060419,
+              0.9994976575232807
+            ],
+            "probability_below_001": 0.023678899082568806,
+            "probability_above_999": 0.008694189602446483,
+            "all_lower_fraction": 0.2996896024464832,
+            "all_upper_fraction": 0.17860397553516819,
+            "finite": true
+          }
+        ],
+        "implementation_checks": {
+          "passed": true,
+          "inherited_v13_checks": {
+            "passed": true,
+            "max_logpmf_error": 9.237055564881302e-14,
+            "heldout_count_and_total_logdensity_changes": {
+              "B": 0.0,
+              "T": 0.0,
+              "D": 0.0,
+              "TD": 0.0
+            },
+            "zero_added_effect_max_eta_difference": 0.0,
+            "effort_offset_orientation": true
+          },
+          "trait_block_checks": {
+            "DW": {
+              "beta_dimensions": 4,
+              "active_trait_columns": [
+                "log_FL",
+                "log_LD3_FL",
+                "log_LD5_FL",
+                "log_AR"
+              ],
+              "heldout_count_and_total_logdensity_change": 0.0,
+              "padded_td_max_eta_error": 0.0,
+              "zero_block_d_max_eta_error": 0.0,
+              "unused_trait_logdensity_change": 0.0,
+              "all_latent_effects_present": true
+            },
+            "DA": {
+              "beta_dimensions": 1,
+              "active_trait_columns": [
+                "log_PF"
+              ],
+              "heldout_count_and_total_logdensity_change": 0.0,
+              "padded_td_max_eta_error": 0.0,
+              "zero_block_d_max_eta_error": 0.0,
+              "unused_trait_logdensity_change": 0.0,
+              "all_latent_effects_present": true
+            }
+          }
+        },
+        "prior_amended": false,
+        "observed_upper_counts_used_for_prior_tuning": false,
+        "assessment": "Original priors retained for included coefficients; no outcome-based calibration.",
+        "seed": 20261215
+      }
+    },
+    "ratio_5_7": {
+      "passed": true,
+      "inherited_v13_checks": {
+        "passed": true,
+        "max_logpmf_error": 9.237055564881302e-14,
+        "heldout_count_and_total_logdensity_changes": {
+          "B": 0.0,
+          "T": 0.0,
+          "D": 0.0,
+          "TD": 0.0
+        },
+        "zero_added_effect_max_eta_difference": 0.0,
+        "effort_offset_orientation": true
+      },
+      "trait_block_checks": {
+        "DW": {
+          "beta_dimensions": 4,
+          "active_trait_columns": [
+            "log_FL",
+            "log_LD3_FL",
+            "log_LD5_FL",
+            "log_AR"
+          ],
+          "heldout_count_and_total_logdensity_change": 0.0,
+          "padded_td_max_eta_error": 0.0,
+          "zero_block_d_max_eta_error": 0.0,
+          "unused_trait_logdensity_change": 0.0,
+          "all_latent_effects_present": true
+        },
+        "DA": {
+          "beta_dimensions": 1,
+          "active_trait_columns": [
+            "log_PF"
+          ],
+          "heldout_count_and_total_logdensity_change": 0.0,
+          "padded_td_max_eta_error": 0.0,
+          "zero_block_d_max_eta_error": 0.0,
+          "unused_trait_logdensity_change": 0.0,
+          "all_latent_effects_present": true
+        }
+      },
+      "prior_predictive": {
+        "status": "PASSED_NUMERICAL_AND_BROAD_PRIOR_SUPPORT",
+        "models": [
+          {
+            "model": "DW",
+            "draws": 6000,
+            "active_trait_columns": [
+              "log_FL",
+              "log_LD3_FL",
+              "log_LD5_FL",
+              "log_AR"
+            ],
+            "probability_quantiles": [
+              4.075734223833688e-05,
+              0.0004397064886511245,
+              0.32692785266714386,
+              0.9979571285100356,
+              0.9998165178547503
+            ],
+            "probability_below_001": 0.040795107033639144,
+            "probability_above_999": 0.015735474006116208,
+            "all_lower_fraction": 0.31811926605504587,
+            "all_upper_fraction": 0.19956727828746176,
+            "finite": true
+          },
+          {
+            "model": "DA",
+            "draws": 6000,
+            "active_trait_columns": [
+              "log_PF"
+            ],
+            "probability_quantiles": [
+              0.0001386473437500249,
+              0.0010610810167387859,
+              0.32146920339567253,
+              0.9957146100293798,
+              0.9994836887690248
+            ],
+            "probability_below_001": 0.02392507645259939,
+            "probability_above_999": 0.008507645259938837,
+            "all_lower_fraction": 0.3024678899082569,
+            "all_upper_fraction": 0.17665443425076452,
+            "finite": true
+          }
+        ],
+        "implementation_checks": {
+          "passed": true,
+          "inherited_v13_checks": {
+            "passed": true,
+            "max_logpmf_error": 9.237055564881302e-14,
+            "heldout_count_and_total_logdensity_changes": {
+              "B": 0.0,
+              "T": 0.0,
+              "D": 0.0,
+              "TD": 0.0
+            },
+            "zero_added_effect_max_eta_difference": 0.0,
+            "effort_offset_orientation": true
+          },
+          "trait_block_checks": {
+            "DW": {
+              "beta_dimensions": 4,
+              "active_trait_columns": [
+                "log_FL",
+                "log_LD3_FL",
+                "log_LD5_FL",
+                "log_AR"
+              ],
+              "heldout_count_and_total_logdensity_change": 0.0,
+              "padded_td_max_eta_error": 0.0,
+              "zero_block_d_max_eta_error": 0.0,
+              "unused_trait_logdensity_change": 0.0,
+              "all_latent_effects_present": true
+            },
+            "DA": {
+              "beta_dimensions": 1,
+              "active_trait_columns": [
+                "log_PF"
+              ],
+              "heldout_count_and_total_logdensity_change": 0.0,
+              "padded_td_max_eta_error": 0.0,
+              "zero_block_d_max_eta_error": 0.0,
+              "unused_trait_logdensity_change": 0.0,
+              "all_latent_effects_present": true
+            }
+          }
+        },
+        "prior_amended": false,
+        "observed_upper_counts_used_for_prior_tuning": false,
+        "assessment": "Original priors retained for included coefficients; no outcome-based calibration.",
+        "seed": 20261215
+      }
+    }
+  },
+  "independent_seed_checks": {
+    "full_DW_all109|attempt0": 1699748159,
+    "full_DW_all109|attempt1": 2016149374,
+    "cv_DW_0f46e1c0cdbd3027|attempt0": 1067880521,
+    "cv_DW_0f46e1c0cdbd3027|attempt1": 480801080,
+    "full_DA_all109|attempt0": 1327773714,
+    "full_DA_all109|attempt1": 821661829,
+    "cv_DA_0f46e1c0cdbd3027|attempt0": 996443648,
+    "cv_DA_0f46e1c0cdbd3027|attempt1": 1991213395
+  },
+  "ownership_checks": {
+    "passed": true,
+    "synthetic_fixture_only": true,
+    "workers": 30,
+    "full": 6,
+    "cv": 210,
+    "fits": 216,
+    "discarded_temp_artifacts": true,
+    "merge_status": "COMPLETE_ALL216_DIAGNOSTICS_PASSED"
+  },
+  "negative_fixture_count": 15,
+  "negative_fixtures_rejected": {
+    "altered_block_membership": "Trait block membership changed",
+    "posterior_reuse_enabled": "Old posterior reuse or initialization is prohibited",
+    "nominal_falsely_marked_changed": "Frozen numerical effort overlay differs: nominal_6_7",
+    "wrong_full_seed": "Attempt schedule or seed differs",
+    "wrong_full_trait_block": "Full prerequisite trait block differs",
+    "wrong_full_scenario_offset": "Full prerequisite provenance differs",
+    "rhat_threshold": "Passing diagnostic flag contradicts thresholds",
+    "ess_threshold": "Passing diagnostic flag contradicts thresholds",
+    "divergence_threshold": "Passing diagnostic flag contradicts thresholds",
+    "bfmi_threshold": "Passing diagnostic flag contradicts thresholds",
+    "repair_after_passing_attempt": "Repair attempted after a passing initial fit",
+    "one_of_six_full_fits_missing": "Expected exactly all six full prerequisites",
+    "full_posterior_hash_mismatch": "Full prerequisite posterior missing or changed",
+    "missing_worker_artifact": "Expected all6full and24CV worker receipts, got 29",
+    "cv_started_without_six_full_owners": "CV began without all six full prerequisites"
+  }
+}
