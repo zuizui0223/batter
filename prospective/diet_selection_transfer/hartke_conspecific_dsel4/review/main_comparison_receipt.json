@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "scope": "Frozen primary protocol only; source reconstruction and main-output comparison. No additional fit, sensitivity, endpoint or scientific test.",
+  "tolerance": 1e-12,
+  "retrospective_reused_matrix": true,
+  "main_code_imported": false,
+  "checks": {
+    "WI6_335_category_seven_model_vectors": {
+      "rows": 2345,
+      "max_absolute_differences": {
+        "observed": 0.0,
+        "predicted": 0.0
+      },
+      "passed": true
+    },
+    "all_56_primary_scores": {
+      "rows": 56,
+      "max_absolute_differences": {
+        "H2": 0.0,
+        "TV": 0.0
+      },
+      "passed": true
+    },
+    "all_28_primary_colony_means": {
+      "rows": 28,
+      "max_absolute_differences": {
+        "H2": 0.0,
+        "TV": 0.0
+      },
+      "passed": true
+    },
+    "all_14_primary_species_means": {
+      "rows": 14,
+      "max_absolute_differences": {
+        "H2": 0.0,
+        "TV": 0.0
+      },
+      "passed": true
+    },
+    "all_seven_equal_colony_overall_means": {
+      "rows": 7,
+      "max_absolute_differences": {
+        "H2": 0.0,
+        "TV": 0.0
+      },
+      "passed": true
+    },
+    "main_context_to_equal_colony_reduction": {
+      "rows": 7,
+      "max_absolute_differences": {
+        "H2": 0.0,
+        "TV": 0.0
+      },
+      "passed": true
+    },
+    "all_56_donor_sets_and_history_windows": {
+      "rows": 56,
+      "passed": true
+    },
+    "all_primary_training_weights": {
+      "rows": 288,
+      "max_absolute_differences": {
+        "donor_weight": 0.0,
+        "round_weight": 0.0,
+        "combined_weight": 0.0
+      },
+      "passed": true
+    },
+    "all_primary_donor_sample_memberships": {
+      "donor_context_rows": 288,
+      "passed": true
+    },
+    "all_eight_target_sample_memberships": {
+      "target_contexts": 8,
+      "passed": true
+    },
+    "all_185_primary_EP_sample_ids": {
+      "sample_count": 185,
+      "passed": true
+    }
+  },
+  "main_input_output_sha256": {
+    "colony_scores.tsv": "81348673ef09b4270049404579b6b3e5ae937a956e5ff523feaf95ba34457ff0",
+    "fold_membership.tsv": "920ed747f720ca8bafb88aaed2b807a47c1a745e646180d796e3f0eaccf190a5",
+    "folds.tsv": "34b7cd31d9b3c95f7afc7975515a8a42ed396b32a98464ae946c8e5e08a137ee",
+    "model_donors.tsv": "7fdca26918e32258a70d5969bde02054af65d6037a3ee5ad60d0c1d4abba31c4",
+    "predictions.tsv": "91a78f96cfa5bc8414de0193215bb9100302215b7bd551dda2aa27d6a0bbce8a",
+    "sample_membership.tsv": "17715d4f0ef925babb782a67f49ed37143eb4d1eeaec7641f34cbff08ada0935",
+    "scores.tsv": "8c8f81ae4cefd53a5febd4a7e302456fdd10d4434b6ae2cf326e2633de09c0e7",
+    "species_scores.tsv": "6e24573ed0d8d34536baf205344eb50250efebd1c2075079c88bd1bcf1e31216",
+    "summary_scores.tsv": "29e80cbb1eaec3455abc1cb1db2c4e5ba954401a598e506a2bafc69734057617"
+  },
+  "comparison_code_sha256": "857f9ec904b52395fe7ab414540de6fcc377f938e7d95e5546c4c1c02d778468",
+  "interpretation_gate": "SELF vs SAME fails all-four-colony consistency at NP. Preserve this exception; SAME vs OTHER remains descriptive with two species-pairs."
+}

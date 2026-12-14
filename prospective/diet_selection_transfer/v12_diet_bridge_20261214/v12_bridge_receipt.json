@@ -1,0 +1,84 @@
+{
+  "source_repository": "zuizui0223/batter",
+  "source_run_id": 49179304310,
+  "source_artifact_id": 16703611786,
+  "artifact_bytes": 1036550,
+  "artifact_sha256": "dd13b23f5834f161d3ab9d598ca4a55b962f697708c710339d3639242c7b03db",
+  "github_expected_sha256": "dd13b23f5834f161d3ab9d598ca4a55b962f697708c710339d3639242c7b03db",
+  "members_crc_verified": true,
+  "manifest_commit": "a0d38f6a9b8d0a60e51cd7c26a801b8e49f9acdf",
+  "manifest_sha256": "5c1d4e880021c1b59ff3904c5f8b57c82aa380b4e6b9eecc96679fc3ae2d0933",
+  "v12_input_pins_match": [
+    "capture_gedi_diet_n5.csv",
+    "capture_gedi_core_n5.csv"
+  ],
+  "model_fit_executed": false,
+  "input_files": {
+    "capture_gedi_diet_n5.csv": {
+      "bytes": 72903,
+      "sha256": "ce587c60982cee4c0d3552979a00e0c2de28c1f89e1d3278b7826baf3da43720"
+    },
+    "capture_gedi_core_n5.csv": {
+      "bytes": 78827,
+      "sha256": "e448ce0dc2bcd09f0db34c19de875e7ce3136cdba9262da226bb9e5ced35b80d"
+    }
+  },
+  "cohort": {
+    "rows": 91,
+    "taxon_keys": 24,
+    "genera": 16,
+    "landscapes": 9,
+    "campaigns": 10,
+    "panels": 11,
+    "pair_id_unique": true,
+    "within_taxon_diet_variation_count": 0
+  },
+  "fields_missing_for_direct_diet_vertical_join": [
+    "individual_id",
+    "diet_sample_id",
+    "resource_sample_id",
+    "collection_date",
+    "capture_date",
+    "local_food_availability",
+    "observed_consumption",
+    "food_height_distribution"
+  ],
+  "pair_id_structure": "landscape_id|method|condition|taxon_key",
+  "panel_id_structure": "landscape_id|campaign_id|condition|method",
+  "coordinate_candidates": 14,
+  "coordinate_interpretation": "Source reference candidates, mainly coarse forest coordinates; not matched net or resource sample coordinates. SaltoMorato reference from another survey; target net plot unresolved.",
+  "outputs": {
+    "v12_coordinate_candidates.csv": {
+      "bytes": 1898,
+      "sha256": "c74ab87456b808b46751f24fbea1cfa0ed7e050d19503ababbae8276dbd942a1"
+    },
+    "v12_diet_source_metadata.csv": {
+      "bytes": 1250,
+      "sha256": "dc0becc103307fdc275b4fa9a5227329c06a2aa5517d131cc5776527998c854a"
+    },
+    "v12_pair_join_keys.csv": {
+      "bytes": 34890,
+      "sha256": "bf31503f1a8d5ff3f7751e4f2af4193760ba72a17a07cef5e089548553792bbc"
+    },
+    "v12_panel_source_keys.csv": {
+      "bytes": 2232,
+      "sha256": "264cbed479a30b872e048a2ee39647606e1145b91a86f64ff6ed8661085b58f8"
+    },
+    "v12_taxon_roster.csv": {
+      "bytes": 1752,
+      "sha256": "c6431624f93931668dfc5e10d0c3a7a175f995f3fc4a5a2c7986e65f3f888cba"
+    },
+    "dsel_v12_exact_species_join.csv": {
+      "bytes": 777,
+      "sha256": "70598cc8f927132fdfdfdda18602ea2581559cf30fda57a842b794de63b9c251"
+    }
+  },
+  "dsel_species_join": {
+    "dsel_taxon_keys": 5,
+    "v12_taxon_keys": 24,
+    "exact_species_intersection": [],
+    "shared_species_site_time_admitted": 0,
+    "dsel_roster_path": "/workspace/scratch/01c8ab6ba3f4/v12_bridge/dsel_species_roster.tsv",
+    "dsel_roster_sha256": "369c2afd98873a6b6a0ae36638a0e8a3a8c353b33519f05b779af454bca868c9"
+  }
+}

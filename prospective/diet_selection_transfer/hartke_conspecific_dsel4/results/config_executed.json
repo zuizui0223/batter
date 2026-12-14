@@ -1,0 +1,130 @@
+{
+  "stage": "DSEL4",
+  "analysis_date_jst": "2026-12-14",
+  "status_at_specification": "RETROSPECTIVE_NEW_COMPARATORS_NOT_YET_SCORED",
+  "prior_analysis_commit": "bdd8430ef08336d578f591958ca5f1b52b0deada",
+  "source_doi": "10.5281/zenodo.17831245",
+  "article_doi": "10.1002/ece3.73509",
+  "colonies": [
+    "BE",
+    "FL",
+    "NP",
+    "WI"
+  ],
+  "species": {
+    "BE": "Plecotus austriacus",
+    "FL": "Plecotus austriacus",
+    "NP": "Plecotus auritus",
+    "WI": "Plecotus auritus"
+  },
+  "conspecific_donor": {
+    "BE": "FL",
+    "FL": "BE",
+    "NP": "WI",
+    "WI": "NP"
+  },
+  "common_rounds": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "test_rounds": [
+    6,
+    7
+  ],
+  "minimum_shared_past_rounds": 3,
+  "minimum_positive_EP": 5,
+  "models": [
+    "SELF",
+    "SAME",
+    "OTHER",
+    "SPECIES_POOL",
+    "GLOBAL_POOL",
+    "LAST",
+    "U"
+  ],
+  "primary_contrasts": [
+    [
+      "SELF",
+      "SAME"
+    ],
+    [
+      "SAME",
+      "OTHER"
+    ]
+  ],
+  "input_sha256": {
+    "guano_MT_comm_matrix.csv": "df1c605019777cf57f5a874f9bf91351f294e880afa19bad9b22b670c1a6bad2",
+    "community_matrix_metadata.csv": "64cbab28d93aefdfd9b4652c18c549c1d2da19fa09cd1ddc907b8ab90ea831d0",
+    "taxonomy_crosswalk.tsv": "b369a737a5ef70f0be7baba5f49eefec9a026848b8d9590918e5b76007469050"
+  },
+  "primary": {
+    "taxonomic_level": "family",
+    "epsilon": 0.02,
+    "guano_types": [
+      "EP"
+    ],
+    "sample_aggregation": "mean_counts_then_close",
+    "split": "rolling",
+    "exclude_families": [],
+    "exclude_taxa": []
+  },
+  "sensitivities": [
+    {
+      "name": "epsilon_001",
+      "changes": {
+        "epsilon": 0.01
+      }
+    },
+    {
+      "name": "epsilon_005",
+      "changes": {
+        "epsilon": 0.05
+      }
+    },
+    {
+      "name": "order",
+      "changes": {
+        "taxonomic_level": "order"
+      }
+    },
+    {
+      "name": "EP_SP",
+      "changes": {
+        "guano_types": [
+          "EP",
+          "SP"
+        ]
+      }
+    },
+    {
+      "name": "equal_closed_samples",
+      "changes": {
+        "sample_aggregation": "close_then_average"
+      }
+    },
+    {
+      "name": "exclude_flagged_nonprey",
+      "changes": {
+        "exclude_families": [
+          "Ischnopsyllidae"
+        ],
+        "exclude_taxa": [
+          "Demodex folliculorum"
+        ]
+      }
+    },
+    {
+      "name": "fixed_early_late",
+      "changes": {
+        "split": "fixed_3_5"
+      }
+    }
+  ],
+  "primary_loss": "H2",
+  "secondary_loss": "TV",
+  "use_resource_measurements": false,
+  "claim_independent_confirmation": false
+}

@@ -1,0 +1,282 @@
+{
+  "stage": "DSEL4",
+  "status": "COMPLETED_RETROSPECTIVE_COMPARISON",
+  "analysis_date_jst": "2026-12-14",
+  "protocol_commit": "0e9e45c0e23088cf298ab9b3046ce1706d1953fa",
+  "executed_code_sha256": "070a0573a1ea52c613044d36a23b55d7dc072c87619d1a82a0b67d2961e740e6",
+  "input_sha256": {
+    "guano_MT_comm_matrix.csv": "df1c605019777cf57f5a874f9bf91351f294e880afa19bad9b22b670c1a6bad2",
+    "community_matrix_metadata.csv": "64cbab28d93aefdfd9b4652c18c549c1d2da19fa09cd1ddc907b8ab90ea831d0",
+    "taxonomy_crosswalk.tsv": "b369a737a5ef70f0be7baba5f49eefec9a026848b8d9590918e5b76007469050"
+  },
+  "primary_support": {
+    "setting": "primary",
+    "n_source_taxa_retained": 3623,
+    "n_categories": 335,
+    "n_common_contexts": 20,
+    "n_common_selected_samples": 185,
+    "n_common_positive_EP": 185,
+    "n_scored_contexts": 8,
+    "n_target_selected_samples": 76
+  },
+  "primary_summary": {
+    "GLOBAL_POOL": {
+      "H2": 0.32956496290969794,
+      "TV": 0.5465201653618659
+    },
+    "LAST": {
+      "H2": 0.3322729617828507,
+      "TV": 0.4904222239277695
+    },
+    "OTHER": {
+      "H2": 0.41347417656250474,
+      "TV": 0.6167749095124043
+    },
+    "SAME": {
+      "H2": 0.3445204006154622,
+      "TV": 0.5541372754473977
+    },
+    "SELF": {
+      "H2": 0.2978503180429767,
+      "TV": 0.4787949768791395
+    },
+    "SPECIES_POOL": {
+      "H2": 0.29665462310350244,
+      "TV": 0.5002000715242845
+    },
+    "U": {
+      "H2": 0.8063485343050776,
+      "TV": 0.9514925373134329
+    }
+  },
+  "primary_contrasts": [
+    {
+      "setting": "primary",
+      "model": "SELF",
+      "comparator": "SAME",
+      "is_primary_contrast": true,
+      "n_colonies": 4,
+      "n_test_contexts": 8,
+      "H2_model": 0.2978503180429767,
+      "H2_comparator": 0.3445204006154622,
+      "H2_gain": 0.046670082572485505,
+      "H2_error_reduction_percent": 13.546391589326086,
+      "H2_colony_wins": 3,
+      "H2_species_pair_wins": 2,
+      "H2_context_wins": 7,
+      "H2_minimum_colony_gain": -0.019415531149204135,
+      "H2_maximum_colony_gain": 0.11042821268702685,
+      "TV_model": 0.4787949768791395,
+      "TV_comparator": 0.5541372754473977,
+      "TV_gain": 0.07534229856825814,
+      "TV_error_reduction_percent": 13.596323854486869,
+      "TV_colony_wins": 4,
+      "TV_species_pair_wins": 2,
+      "TV_context_wins": 7,
+      "TV_minimum_colony_gain": 0.05028203615391752,
+      "TV_maximum_colony_gain": 0.0991043952462734
+    },
+    {
+      "setting": "primary",
+      "model": "SAME",
+      "comparator": "OTHER",
+      "is_primary_contrast": true,
+      "n_colonies": 4,
+      "n_test_contexts": 8,
+      "H2_model": 0.3445204006154622,
+      "H2_comparator": 0.41347417656250474,
+      "H2_gain": 0.06895377594704255,
+      "H2_error_reduction_percent": 16.676682573093856,
+      "H2_colony_wins": 4,
+      "H2_species_pair_wins": 2,
+      "H2_context_wins": 8,
+      "H2_minimum_colony_gain": 0.037084259893803206,
+      "H2_maximum_colony_gain": 0.11969858089941693,
+      "TV_model": 0.5541372754473977,
+      "TV_comparator": 0.6167749095124043,
+      "TV_gain": 0.06263763406500666,
+      "TV_error_reduction_percent": 10.155671558449951,
+      "TV_colony_wins": 3,
+      "TV_species_pair_wins": 2,
+      "TV_context_wins": 6,
+      "TV_minimum_colony_gain": -0.05191420401266972,
+      "TV_maximum_colony_gain": 0.12317435156304746
+    }
+  ],
+  "descriptive_gates": [
+    {
+      "setting": "primary",
+      "model": "SELF",
+      "comparator": "SAME",
+      "broad_descriptive_gate_passed": false,
+      "overall_H2_gain": 0.046670082572485505,
+      "colony_wins": 3,
+      "species_pair_wins": 2,
+      "retrospective_not_inferential": true
+    },
+    {
+      "setting": "primary",
+      "model": "SAME",
+      "comparator": "OTHER",
+      "broad_descriptive_gate_passed": true,
+      "overall_H2_gain": 0.06895377594704255,
+      "colony_wins": 4,
+      "species_pair_wins": 2,
+      "retrospective_not_inferential": true
+    },
+    {
+      "setting": "epsilon_001",
+      "model": "SELF",
+      "comparator": "SAME",
+      "broad_descriptive_gate_passed": false,
+      "overall_H2_gain": 0.04713473740744206,
+      "colony_wins": 3,
+      "species_pair_wins": 2,
+      "retrospective_not_inferential": true
+    },
+    {
+      "setting": "epsilon_001",
+      "model": "SAME",
+      "comparator": "OTHER",
+      "broad_descriptive_gate_passed": true,
+      "overall_H2_gain": 0.06901199369838146,
+      "colony_wins": 4,
+      "species_pair_wins": 2,
+      "retrospective_not_inferential": true
+    },
+    {
+      "setting": "epsilon_005",
+      "model": "SELF",
+      "comparator": "SAME",
+      "broad_descriptive_gate_passed": false,
+      "overall_H2_gain": 0.045487888298006096,
+      "colony_wins": 3,
+      "species_pair_wins": 2,
+      "retrospective_not_inferential": true
+    },
+    {
+      "setting": "epsilon_005",
+      "model": "SAME",
+      "comparator": "OTHER",
+      "broad_descriptive_gate_passed": true,
+      "overall_H2_gain": 0.06815864317248599,
+      "colony_wins": 4,
+      "species_pair_wins": 2,
+      "retrospective_not_inferential": true
+    },
+    {
+      "setting": "order",
+      "model": "SELF",
+      "comparator": "SAME",
+      "broad_descriptive_gate_passed": false,
+      "overall_H2_gain": 0.0019087986353285569,
+      "colony_wins": 2,
+      "species_pair_wins": 1,
+      "retrospective_not_inferential": true
+    },
+    {
+      "setting": "order",
+      "model": "SAME",
+      "comparator": "OTHER",
+      "broad_descriptive_gate_passed": true,
+      "overall_H2_gain": 0.05743138124089575,
+      "colony_wins": 4,
+      "species_pair_wins": 2,
+      "retrospective_not_inferential": true
+    },
+    {
+      "setting": "EP_SP",
+      "model": "SELF",
+      "comparator": "SAME",
+      "broad_descriptive_gate_passed": false,
+      "overall_H2_gain": 0.041983547025697066,
+      "colony_wins": 2,
+      "species_pair_wins": 2,
+      "retrospective_not_inferential": true
+    },
+    {
+      "setting": "EP_SP",
+      "model": "SAME",
+      "comparator": "OTHER",
+      "broad_descriptive_gate_passed": true,
+      "overall_H2_gain": 0.06878126584651811,
+      "colony_wins": 4,
+      "species_pair_wins": 2,
+      "retrospective_not_inferential": true
+    },
+    {
+      "setting": "equal_closed_samples",
+      "model": "SELF",
+      "comparator": "SAME",
+      "broad_descriptive_gate_passed": false,
+      "overall_H2_gain": 0.05627165678362306,
+      "colony_wins": 3,
+      "species_pair_wins": 2,
+      "retrospective_not_inferential": true
+    },
+    {
+      "setting": "equal_closed_samples",
+      "model": "SAME",
+      "comparator": "OTHER",
+      "broad_descriptive_gate_passed": false,
+      "overall_H2_gain": 0.046313353886165476,
+      "colony_wins": 3,
+      "species_pair_wins": 2,
+      "retrospective_not_inferential": true
+    },
+    {
+      "setting": "exclude_flagged_nonprey",
+      "model": "SELF",
+      "comparator": "SAME",
+      "broad_descriptive_gate_passed": false,
+      "overall_H2_gain": 0.041254156488451765,
+      "colony_wins": 3,
+      "species_pair_wins": 2,
+      "retrospective_not_inferential": true
+    },
+    {
+      "setting": "exclude_flagged_nonprey",
+      "model": "SAME",
+      "comparator": "OTHER",
+      "broad_descriptive_gate_passed": true,
+      "overall_H2_gain": 0.07028022171583959,
+      "colony_wins": 4,
+      "species_pair_wins": 2,
+      "retrospective_not_inferential": true
+    },
+    {
+      "setting": "fixed_early_late",
+      "model": "SELF",
+      "comparator": "SAME",
+      "broad_descriptive_gate_passed": false,
+      "overall_H2_gain": 0.04357674618213414,
+      "colony_wins": 3,
+      "species_pair_wins": 2,
+      "retrospective_not_inferential": true
+    },
+    {
+      "setting": "fixed_early_late",
+      "model": "SAME",
+      "comparator": "OTHER",
+      "broad_descriptive_gate_passed": true,
+      "overall_H2_gain": 0.062363375377478214,
+      "colony_wins": 4,
+      "species_pair_wins": 2,
+      "retrospective_not_inferential": true
+    }
+  ],
+  "n_settings": 8,
+  "n_scored_context_settings": 64,
+  "n_context_model_scores": 448,
+  "n_prediction_category_rows": 19016,
+  "n_training_memberships": 2264,
+  "n_skipped_folds": 0,
+  "interpretation_limits": [
+    "Retrospective new comparison after DSEL3 score exposure; not independent confirmation.",
+    "Four colonies, two species-pairs and two late rounds; shared seasonal history and donor reuse.",
+    "Guano pellets are not identified bats; detections are not biomass or necessarily direct ingestion.",
+    "Local history, species-associated transfer, geographic habitat and measurement differences remain observational.",
+    "WI has no resource measurements and none were fabricated; prior paired analyses are unchanged.",
+    "No direct join to BatVerticalDB v12 and no vertical mechanism test."
+  ]
+}

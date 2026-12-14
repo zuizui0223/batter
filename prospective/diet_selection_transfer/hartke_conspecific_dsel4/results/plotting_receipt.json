@@ -1,0 +1,124 @@
+{
+  "figure": "batter_dsel4_prediction_comparison",
+  "setting": "primary",
+  "script_sha256": "c1401c43112ff6ef5568fbfbaaa5ae297918a5a94746c1eccdcae1c7f14eb194",
+  "protocol_commit": "0e9e45c0e23088cf298ab9b3046ce1706d1953fa",
+  "analysis_code_sha256": "070a0573a1ea52c613044d36a23b55d7dc072c87619d1a82a0b67d2961e740e6",
+  "inputs": {
+    "colony_scores.tsv": {
+      "path": "/workspace/scratch/01c8ab6ba3f4/dsel4_results/colony_scores.tsv",
+      "sha256": "81348673ef09b4270049404579b6b3e5ae937a956e5ff523feaf95ba34457ff0"
+    },
+    "summary_scores.tsv": {
+      "path": "/workspace/scratch/01c8ab6ba3f4/dsel4_results/summary_scores.tsv",
+      "sha256": "29e80cbb1eaec3455abc1cb1db2c4e5ba954401a598e506a2bafc69734057617"
+    },
+    "result.json": {
+      "path": "/workspace/scratch/01c8ab6ba3f4/dsel4_results/result.json",
+      "sha256": "c6b9b54ee2dc2c9c08eb6559dd7b71c966334c525e34a93dbed2e72c28af3168"
+    }
+  },
+  "outputs": {
+    "batter_dsel4_prediction_comparison.png": {
+      "bytes": 592883,
+      "sha256": "e9f5379d9083a2e918f911e79f5b0ffeb9aa75ce589da1e7dba965cf826612c9"
+    },
+    "batter_dsel4_prediction_comparison.svg": {
+      "bytes": 54914,
+      "sha256": "90aa12602ac0225fa56836c58455c39875ff6f60946e11cd037ef351e89e743c"
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8"
+  },
+  "size_inches": [
+    16,
+    9.5
+  ],
+  "png_dpi": 240,
+  "panel_A_x_limits": [
+    0,
+    0.9
+  ],
+  "panel_B_x_limits": [
+    -0.043,
+    0.146
+  ],
+  "contrast_definition": "comparator H2 minus focal H2 in absolute loss units, not a percentage; positive favors focal",
+  "points": "two target losses averaged within colony; overall equals mean of four colonies",
+  "primary_support": {
+    "setting": "primary",
+    "n_source_taxa_retained": 3623,
+    "n_categories": 335,
+    "n_common_contexts": 20,
+    "n_common_selected_samples": 185,
+    "n_common_positive_EP": 185,
+    "n_scored_contexts": 8,
+    "n_target_selected_samples": 76
+  },
+  "plotted_contrasts": [
+    {
+      "colony": "BE",
+      "focal": "SELF",
+      "comparator": "SAME",
+      "H2_gain": 0.027911528582124256
+    },
+    {
+      "colony": "FL",
+      "focal": "SELF",
+      "comparator": "SAME",
+      "H2_gain": 0.06775612016999516
+    },
+    {
+      "colony": "NP",
+      "focal": "SELF",
+      "comparator": "SAME",
+      "H2_gain": -0.019415531149204135
+    },
+    {
+      "colony": "WI",
+      "focal": "SELF",
+      "comparator": "SAME",
+      "H2_gain": 0.11042821268702685
+    },
+    {
+      "colony": "Overall",
+      "focal": "SELF",
+      "comparator": "SAME",
+      "H2_gain": 0.046670082572485505
+    },
+    {
+      "colony": "BE",
+      "focal": "SAME",
+      "comparator": "OTHER",
+      "H2_gain": 0.040963816571670364
+    },
+    {
+      "colony": "FL",
+      "focal": "SAME",
+      "comparator": "OTHER",
+      "H2_gain": 0.037084259893803206
+    },
+    {
+      "colony": "NP",
+      "focal": "SAME",
+      "comparator": "OTHER",
+      "H2_gain": 0.11969858089941693
+    },
+    {
+      "colony": "WI",
+      "focal": "SAME",
+      "comparator": "OTHER",
+      "H2_gain": 0.07806844642327954
+    },
+    {
+      "colony": "Overall",
+      "focal": "SAME",
+      "comparator": "OTHER",
+      "H2_gain": 0.06895377594704255
+    }
+  ],
+  "new_fits_or_statistical_tests": false
+}
