@@ -1,13 +1,6 @@
 name: BatVerticalDB v12 diet and trait alternatives
 
 on:
-  push:
-    branches: [analysis/bat-vertical-db-consolidation-20261213]
-    paths:
-      - '.github/workflows/bat-vertical-diet-v12.yml'
-      - 'prospective/bat_vertical_db/consolidation/v12/CONTRACT.json'
-      - 'prospective/bat_vertical_db/consolidation/v12/prepare_diet.py'
-      - 'prospective/bat_vertical_db/consolidation/v12/run_diet_models.py'
   workflow_dispatch:
 
 permissions:
@@ -60,6 +53,8 @@ jobs:
           PY
       - name: Rebuild exact common rows and holdout design
         run: python "$V12_DIR/prepare_diet.py" --input-dir "$DIET_INPUT_DIR" --out-dir v12_prepared
+      - name: Verify regenerated semantics and use the exact frozen manifest
+        run: python "$V12_DIR/materialize_frozen_design.py" --design-dir v12_prepared
       - name: Fit assigned CV models with frozen priors and diagnostics
         shell: bash
         run: |
@@ -77,3 +72,6 @@ jobs:
             ci_output/
             v12_prepared/preparation_receipt.json
             v12_prepared/data_hash_pins.json
+            v12_prepared/design_manifest.json
+            v12_prepared/design_manifest_regenerated.json
+            v12_prepared/materialization_receipt.json
