@@ -469,7 +469,9 @@ def run(args):
                 subgroups_out.extend(subgroup_rows(cohort, mode, mode_rows, h))
 
             common = [fid for fid in expected if folds[fid]["core_fold_support_eligible"]]
-            matched_status = dict(complete=False, planned_counterpart_fold_ids=common,
+            matched_status = dict(complete=False,
+                status="INCOMPLETE_STATUS_ONLY" if common else "UNSUPPORTED_NO_COMMON_FOLDS",
+                planned_counterpart_fold_ids=common,
                 no_supported_v10_counterpart=[fid for fid in expected if fid not in common],
                 interpretation=MATCH_NOTE, blocked=[])
             baseline_panels = {m: {} for m in MODELS}
@@ -508,7 +510,8 @@ def run(args):
                                                                for f in forests]),
                                 cohort + ":" + mode + ":matched_increment_shift:" + metric)
                              for metric in ("logscore_gain", "absolute_error_reduction")}
-                    matched_status.update(complete=True, landscapes=forests, canonical_panel_folds=len(common),
+                    matched_status.update(complete=True, status="COMPLETE_MATCHED_EVALUATION_COMPARISON",
+                        landscapes=forests, canonical_panel_folds=len(common),
                         test_rows=sum(len(folds[f]["test_pair_ids"]) for f in common),
                         v10_restricted_increment=base_detail, v11_matched_increment=new_detail,
                         change_in_M2_minus_M1_increment=shift)
@@ -535,9 +538,17 @@ def run(args):
             modes_out.append(status)
     fit_records.extend(dict(fit["record"], owner="V10_REFERENCE") for _, fit in sorted(base_cache.items()))
     primary_complete = all(s["complete"] or not s["expected_supported_fold_ids"] for s in modes_out)
+    matched_complete = all(s["matched_v10_comparison"]["complete"]
+                           or not s["matched_v10_comparison"]["planned_counterpart_fold_ids"]
+                           for s in modes_out)
+    all_requested_complete = primary_complete and matched_complete
+    overall_status = ("COMPLETE_FOR_ALL_SUPPORTED_COMPARISONS" if all_requested_complete else
+                      "PRIMARY_COMPLETE_MATCHED_READBACK_INCOMPLETE" if primary_complete else
+                      "INCOMPLETE_STATUS_ONLY_FOR_UNFINISHED_COMPONENTS")
     summary = dict(schema_version="BatVerticalDB_v11_sensitivity_summary_v1",
-        status="COMPLETE_FOR_ALL_SUPPORTED_COMPARISONS" if primary_complete else "INCOMPLETE_STATUS_ONLY_FOR_UNFINISHED_COMPONENTS",
-        primary_complete=primary_complete, generated_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
+        status=overall_status, primary_complete=primary_complete, matched_complete=matched_complete,
+        all_requested_complete=all_requested_complete,
+        generated_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
         design_manifest_sha256=ctx["manifest_sha256"], scorer_sha256=sha(pathlib.Path(__file__).resolve()),
         numerical_scorer_sha256=BASE_SCORER_SHA, merge_integrity=gate,
         models=list(MODELS), cohort_count=len(ctx["cohorts"]), mode_count=len(modes_out),
@@ -570,10 +581,11 @@ def run(args):
     h.write_json(out / "sensitivity_scoring_receipt.json", dict(
         design_manifest_sha256=ctx["manifest_sha256"], scorer_sha256=summary["scorer_sha256"],
         source_files_unchanged=True, model_fitted=False, primary_complete=primary_complete,
+        matched_complete=matched_complete, all_requested_complete=all_requested_complete,
         output_sha256={name: sha(out / name) for name in ["sensitivity_summary.json", *[x[0] for x in outputs]]}))
     print(json.dumps(dict(status=summary["status"], complete_comparisons=summary["complete_comparisons"],
                           planned_comparisons=len(modes_out), output_dir=str(out)), allow_nan=False))
-    return 0 if primary_complete else 2
+    return 0 if all_requested_complete else 2
 
 
 def main():
@@ -590,7 +602,8 @@ def main():
         out = args.output_dir or args.result_dir
         out.mkdir(parents=True, exist_ok=True)
         failure = dict(status="BLOCKED_INPUT_OR_DESIGN_INTEGRITY", error=str(exc),
-                       primary_complete=False, generated_utc=dt.datetime.now(dt.timezone.utc).isoformat())
+                       primary_complete=False, matched_complete=False, all_requested_complete=False,
+                       generated_utc=dt.datetime.now(dt.timezone.utc).isoformat())
         (out / "sensitivity_summary.json").write_text(json.dumps(failure, indent=2) + "\n")
         print(json.dumps(failure), file=sys.stderr)
         return 2

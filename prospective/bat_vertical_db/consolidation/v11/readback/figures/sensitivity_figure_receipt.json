@@ -1,0 +1,722 @@
+{
+  "schema_version": "BatVerticalDB_v11_figure_receipt_v1",
+  "code_sha256": "3d5361cb64fb72935c0b9c27de8d4deff7bc0ad00fe0d683608e6c6317cd63ba",
+  "model_fitted": false,
+  "scores_recomputed": false,
+  "weights_recomputed": false,
+  "inputs": [
+    {
+      "path": "/workspace/scratch/75cd98a977ef/work/v11_results/sensitivity_summary.json",
+      "exists": true,
+      "sha256": "a1af489c01a8ae519b9abafd0fe468d1f7d5f7c44767cce9cf77e0ac4231cfea"
+    },
+    {
+      "path": "/workspace/scratch/75cd98a977ef/work/v11_results/sensitivity_scoring_receipt.json",
+      "exists": true,
+      "sha256": "6fe3320870f6dddab4f24cb4d994cc9e2a1af252772d708a81b51c375a0b8fde"
+    },
+    {
+      "path": "/workspace/scratch/75cd98a977ef/work/v10_results/summary.json",
+      "exists": true,
+      "sha256": "e4d76e983a4f92574bc08d6df018ebdb3ac5520fb9a87315f61682e04c377929"
+    },
+    {
+      "path": "/workspace/scratch/75cd98a977ef/work/v10_results/per_landscape_scores.csv",
+      "exists": true,
+      "sha256": "0fcc0f3b1a1f6470566e402804185f7e72d592afd9955b4d8db5b425b032a761"
+    }
+  ],
+  "figures": [
+    {
+      "mode": "leave_landscape_and_panel_genera",
+      "primary_display": true,
+      "stem": "bat_vertical_v11_sensitivity_leave_landscape_and_panel_genera",
+      "sensitivity_conditions": 8,
+      "complete_sensitivity_conditions": 8,
+      "plot_status": "COMPLETE_SENSITIVITY_COMPARISONS",
+      "scorer_overall_status": "COMPLETE_FOR_ALL_SUPPORTED_COMPARISONS",
+      "matched_readback_complete": true,
+      "displayed_rows": [
+        {
+          "cohort": "v10_core_reference",
+          "label": "v10 core cohort †",
+          "reference": true,
+          "complete": true,
+          "status": "COMPLETE_V10_REFERENCE_OWN_COVERAGE",
+          "label_status": "Complete reference",
+          "forests": 7,
+          "pairs": 59,
+          "unsupported_panel_folds": 2,
+          "panels": 9,
+          "logscore_gain": {
+            "mean": 0.15608792444906053,
+            "lower": 0.06640309725912237,
+            "upper": 0.2582750392648944
+          },
+          "absolute_error_reduction": {
+            "mean": 0.060741426450824886,
+            "lower": 0.028237780790611882,
+            "upper": 0.09259279346275523
+          }
+        },
+        {
+          "cohort": "capture_gedi_n10",
+          "label": "Total captures ≥ 10",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 7,
+          "pairs": 35,
+          "unsupported_panel_folds": 2,
+          "panels": 9,
+          "logscore_gain": {
+            "mean": 0.14701912436467987,
+            "lower": 0.026623259163669942,
+            "upper": 0.3003993195305511
+          },
+          "absolute_error_reduction": {
+            "mean": 0.04663468805554316,
+            "lower": -0.004969046671155242,
+            "upper": 0.09358330398381551
+          }
+        },
+        {
+          "cohort": "capture_gedi_vouchers2_n5",
+          "label": "Digit vouchers ≥ 2",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 7,
+          "pairs": 54,
+          "unsupported_panel_folds": 2,
+          "panels": 9,
+          "logscore_gain": {
+            "mean": 0.1640989830817234,
+            "lower": 0.06512714976866293,
+            "upper": 0.2681976067362847
+          },
+          "absolute_error_reduction": {
+            "mean": 0.054563010940488474,
+            "lower": 0.02195774277464545,
+            "upper": 0.085133853234259
+          }
+        },
+        {
+          "cohort": "capture_gedi_exact_spelling_n5",
+          "label": "Exact accepted spelling",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 7,
+          "pairs": 58,
+          "unsupported_panel_folds": 2,
+          "panels": 9,
+          "logscore_gain": {
+            "mean": 0.17332342595382558,
+            "lower": 0.07167201217581845,
+            "upper": 0.2873426346655317
+          },
+          "absolute_error_reduction": {
+            "mean": 0.06430495013240611,
+            "lower": 0.024618348179535225,
+            "upper": 0.10212931830656252
+          }
+        },
+        {
+          "cohort": "capture_gedi_exact_no_collision_n5",
+          "label": "Exact spelling; no name collisions",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 7,
+          "pairs": 58,
+          "unsupported_panel_folds": 2,
+          "panels": 9,
+          "logscore_gain": {
+            "mean": 0.19432138994236356,
+            "lower": 0.08785198664463786,
+            "upper": 0.30110354585232235
+          },
+          "absolute_error_reduction": {
+            "mean": 0.0660904714699781,
+            "lower": 0.025934527743780616,
+            "upper": 0.10331491983385607
+          }
+        },
+        {
+          "cohort": "capture_gedi_no_gap_placement_n5",
+          "label": "Exclude gap-placement records",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 5,
+          "pairs": 30,
+          "unsupported_panel_folds": 4,
+          "panels": 6,
+          "logscore_gain": {
+            "mean": 0.10524552173476227,
+            "lower": 0.04149212910829414,
+            "upper": 0.15833365652860348
+          },
+          "absolute_error_reduction": {
+            "mean": 0.05432957931644905,
+            "lower": 0.02273689005802368,
+            "upper": 0.08592226857487442
+          }
+        },
+        {
+          "cohort": "capture_gedi_without_madre2012_n5",
+          "label": "Exclude Madre Selva 2012",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 7,
+          "pairs": 42,
+          "unsupported_panel_folds": 2,
+          "panels": 7,
+          "logscore_gain": {
+            "mean": 0.13341682292538662,
+            "lower": 0.025761554722713274,
+            "upper": 0.23781792398238105
+          },
+          "absolute_error_reduction": {
+            "mean": 0.06110888192133227,
+            "lower": 0.030885395304453913,
+            "upper": 0.09096981094708124
+          }
+        },
+        {
+          "cohort": "capture_gedi_no_unverified_zero_n5",
+          "label": "Exclude unverified zero records*",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 5,
+          "pairs": 40,
+          "unsupported_panel_folds": 3,
+          "panels": 7,
+          "logscore_gain": {
+            "mean": 0.16466422030481312,
+            "lower": 0.11280647122806195,
+            "upper": 0.2259230237873191
+          },
+          "absolute_error_reduction": {
+            "mean": 0.06010047791937208,
+            "lower": 0.03568207138687607,
+            "upper": 0.08439679851752276
+          }
+        },
+        {
+          "cohort": "capture_gedi_no_nominal_amana_n5",
+          "label": "Exclude nominal-effort Amana",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 5,
+          "pairs": 30,
+          "unsupported_panel_folds": 4,
+          "panels": 6,
+          "logscore_gain": {
+            "mean": 0.1207410167339618,
+            "lower": 0.07328769991568747,
+            "upper": 0.15927934963814935
+          },
+          "absolute_error_reduction": {
+            "mean": 0.06052080373286885,
+            "lower": 0.02485129111382668,
+            "upper": 0.09619031635191101
+          }
+        }
+      ],
+      "missing_or_incomplete_cohorts": [],
+      "files": [
+        {
+          "path": "/workspace/scratch/75cd98a977ef/work/v11_results/figures/bat_vertical_v11_sensitivity_leave_landscape_and_panel_genera.png",
+          "bytes": 517333,
+          "sha256": "53d3becfe518585949a9ecc0b0f7a7d0b491aeac741f834f4b8a65432d22654c"
+        },
+        {
+          "path": "/workspace/scratch/75cd98a977ef/work/v11_results/figures/bat_vertical_v11_sensitivity_leave_landscape_and_panel_genera.pdf",
+          "bytes": 29432,
+          "sha256": "a4bf709f4471258feb91abc704781b9830dee6a596caf858377d43ea1d49dce4"
+        }
+      ]
+    },
+    {
+      "mode": "leave_landscape_and_panel_species",
+      "primary_display": false,
+      "stem": "bat_vertical_v11_sensitivity_leave_landscape_and_panel_species",
+      "sensitivity_conditions": 8,
+      "complete_sensitivity_conditions": 8,
+      "plot_status": "COMPLETE_SENSITIVITY_COMPARISONS",
+      "scorer_overall_status": "COMPLETE_FOR_ALL_SUPPORTED_COMPARISONS",
+      "matched_readback_complete": true,
+      "displayed_rows": [
+        {
+          "cohort": "v10_core_reference",
+          "label": "v10 core cohort †",
+          "reference": true,
+          "complete": true,
+          "status": "COMPLETE_V10_REFERENCE_OWN_COVERAGE",
+          "label_status": "Complete reference",
+          "forests": 8,
+          "pairs": 76,
+          "unsupported_panel_folds": 1,
+          "panels": 10,
+          "logscore_gain": {
+            "mean": 0.08417994652409277,
+            "lower": -0.0018669536218537959,
+            "upper": 0.1663760117490128
+          },
+          "absolute_error_reduction": {
+            "mean": 0.039536348928526005,
+            "lower": 0.016124553067126176,
+            "upper": 0.06183742312663182
+          }
+        },
+        {
+          "cohort": "capture_gedi_n10",
+          "label": "Total captures ≥ 10",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 7,
+          "pairs": 35,
+          "unsupported_panel_folds": 2,
+          "panels": 9,
+          "logscore_gain": {
+            "mean": 0.07792453313186616,
+            "lower": -0.03528361684312304,
+            "upper": 0.23778903383969377
+          },
+          "absolute_error_reduction": {
+            "mean": 0.02901397821508295,
+            "lower": -0.010146511859323784,
+            "upper": 0.06526833393638537
+          }
+        },
+        {
+          "cohort": "capture_gedi_vouchers2_n5",
+          "label": "Digit vouchers ≥ 2",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 8,
+          "pairs": 68,
+          "unsupported_panel_folds": 1,
+          "panels": 10,
+          "logscore_gain": {
+            "mean": 0.07996739234001254,
+            "lower": -0.0005279278281635099,
+            "upper": 0.1568911082472882
+          },
+          "absolute_error_reduction": {
+            "mean": 0.031611480537630826,
+            "lower": 0.009889619836096321,
+            "upper": 0.053183053993187734
+          }
+        },
+        {
+          "cohort": "capture_gedi_exact_spelling_n5",
+          "label": "Exact accepted spelling",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 8,
+          "pairs": 74,
+          "unsupported_panel_folds": 1,
+          "panels": 10,
+          "logscore_gain": {
+            "mean": 0.09800893267812105,
+            "lower": -0.0054922102962996515,
+            "upper": 0.19486661138633493
+          },
+          "absolute_error_reduction": {
+            "mean": 0.041508933638703616,
+            "lower": 0.01412728891492666,
+            "upper": 0.06681068013055691
+          }
+        },
+        {
+          "cohort": "capture_gedi_exact_no_collision_n5",
+          "label": "Exact spelling; no name collisions",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 8,
+          "pairs": 74,
+          "unsupported_panel_folds": 1,
+          "panels": 10,
+          "logscore_gain": {
+            "mean": 0.09206588012117273,
+            "lower": -0.0032200049622642113,
+            "upper": 0.18605829617524117
+          },
+          "absolute_error_reduction": {
+            "mean": 0.04269830789297308,
+            "lower": 0.01501092752079301,
+            "upper": 0.06853530825363383
+          }
+        },
+        {
+          "cohort": "capture_gedi_no_gap_placement_n5",
+          "label": "Exclude gap-placement records",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 7,
+          "pairs": 58,
+          "unsupported_panel_folds": 2,
+          "panels": 8,
+          "logscore_gain": {
+            "mean": 0.061559652289546296,
+            "lower": -0.017311195940558806,
+            "upper": 0.13827752729386672
+          },
+          "absolute_error_reduction": {
+            "mean": 0.03433802796502674,
+            "lower": 0.016028593239031157,
+            "upper": 0.055648802822326635
+          }
+        },
+        {
+          "cohort": "capture_gedi_without_madre2012_n5",
+          "label": "Exclude Madre Selva 2012",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 8,
+          "pairs": 59,
+          "unsupported_panel_folds": 1,
+          "panels": 8,
+          "logscore_gain": {
+            "mean": 0.07399341778351542,
+            "lower": -0.01370668376300449,
+            "upper": 0.1647837630092884
+          },
+          "absolute_error_reduction": {
+            "mean": 0.04280047728615258,
+            "lower": 0.017979659709683876,
+            "upper": 0.06677861271727552
+          }
+        },
+        {
+          "cohort": "capture_gedi_no_unverified_zero_n5",
+          "label": "Exclude unverified zero records*",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 8,
+          "pairs": 76,
+          "unsupported_panel_folds": 0,
+          "panels": 10,
+          "logscore_gain": {
+            "mean": 0.037699302058932904,
+            "lower": -0.03684035664748242,
+            "upper": 0.11304129219161037
+          },
+          "absolute_error_reduction": {
+            "mean": 0.03950715823387675,
+            "lower": 0.023986473901609993,
+            "upper": 0.05587754016341749
+          }
+        },
+        {
+          "cohort": "capture_gedi_no_nominal_amana_n5",
+          "label": "Exclude nominal-effort Amana",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 7,
+          "pairs": 49,
+          "unsupported_panel_folds": 2,
+          "panels": 8,
+          "logscore_gain": {
+            "mean": 0.10170928125742959,
+            "lower": 0.01600051710168073,
+            "upper": 0.1836458925378109
+          },
+          "absolute_error_reduction": {
+            "mean": 0.052777356732786385,
+            "lower": 0.03612783669762828,
+            "upper": 0.06784013632462631
+          }
+        }
+      ],
+      "missing_or_incomplete_cohorts": [],
+      "files": [
+        {
+          "path": "/workspace/scratch/75cd98a977ef/work/v11_results/figures/bat_vertical_v11_sensitivity_leave_landscape_and_panel_species.png",
+          "bytes": 520054,
+          "sha256": "ee61f59ca0dd0ef640fa7d8f0311f3c5042c2ece0d79258d12a1ec2b360b2e99"
+        },
+        {
+          "path": "/workspace/scratch/75cd98a977ef/work/v11_results/figures/bat_vertical_v11_sensitivity_leave_landscape_and_panel_species.pdf",
+          "bytes": 29698,
+          "sha256": "28f002c8f7680624ceda554fefb30c676c7767a6b6005d1f309b08a1bc27e88d"
+        }
+      ]
+    },
+    {
+      "mode": "leave_landscape",
+      "primary_display": false,
+      "stem": "bat_vertical_v11_sensitivity_leave_landscape",
+      "sensitivity_conditions": 8,
+      "complete_sensitivity_conditions": 8,
+      "plot_status": "COMPLETE_SENSITIVITY_COMPARISONS",
+      "scorer_overall_status": "COMPLETE_FOR_ALL_SUPPORTED_COMPARISONS",
+      "matched_readback_complete": true,
+      "displayed_rows": [
+        {
+          "cohort": "v10_core_reference",
+          "label": "v10 core cohort †",
+          "reference": true,
+          "complete": true,
+          "status": "COMPLETE_V10_REFERENCE_OWN_COVERAGE",
+          "label_status": "Complete reference",
+          "forests": 9,
+          "pairs": 99,
+          "unsupported_panel_folds": 0,
+          "panels": 11,
+          "logscore_gain": {
+            "mean": 0.0206620058910839,
+            "lower": -0.0006234847741576538,
+            "upper": 0.03980771764819492
+          },
+          "absolute_error_reduction": {
+            "mean": 0.010213826602976164,
+            "lower": 0.0029018286709308902,
+            "upper": 0.019766994390913003
+          }
+        },
+        {
+          "cohort": "capture_gedi_n10",
+          "label": "Total captures ≥ 10",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 9,
+          "pairs": 67,
+          "unsupported_panel_folds": 0,
+          "panels": 11,
+          "logscore_gain": {
+            "mean": 0.09223640125454792,
+            "lower": 0.012532438274516396,
+            "upper": 0.193112285433096
+          },
+          "absolute_error_reduction": {
+            "mean": 0.02170907799789651,
+            "lower": 0.0048692750684911,
+            "upper": 0.0388174108710011
+          }
+        },
+        {
+          "cohort": "capture_gedi_vouchers2_n5",
+          "label": "Digit vouchers ≥ 2",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 9,
+          "pairs": 87,
+          "unsupported_panel_folds": 0,
+          "panels": 11,
+          "logscore_gain": {
+            "mean": 0.02133015978277057,
+            "lower": -0.025188321749307938,
+            "upper": 0.0646502274620122
+          },
+          "absolute_error_reduction": {
+            "mean": 0.011384114059676825,
+            "lower": -0.0005778333372952571,
+            "upper": 0.027291182021928498
+          }
+        },
+        {
+          "cohort": "capture_gedi_exact_spelling_n5",
+          "label": "Exact accepted spelling",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 9,
+          "pairs": 96,
+          "unsupported_panel_folds": 0,
+          "panels": 11,
+          "logscore_gain": {
+            "mean": 0.01874125525088403,
+            "lower": -0.020435786598009525,
+            "upper": 0.05502503640291454
+          },
+          "absolute_error_reduction": {
+            "mean": 0.012853187395677177,
+            "lower": 0.0027792213812655206,
+            "upper": 0.026620235335127144
+          }
+        },
+        {
+          "cohort": "capture_gedi_exact_no_collision_n5",
+          "label": "Exact spelling; no name collisions",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 9,
+          "pairs": 95,
+          "unsupported_panel_folds": 0,
+          "panels": 11,
+          "logscore_gain": {
+            "mean": 0.01949870488167872,
+            "lower": -0.019482119090747853,
+            "upper": 0.053632758289806945
+          },
+          "absolute_error_reduction": {
+            "mean": 0.012189306162557706,
+            "lower": 0.002696834660833878,
+            "upper": 0.024986318713622578
+          }
+        },
+        {
+          "cohort": "capture_gedi_no_gap_placement_n5",
+          "label": "Exclude gap-placement records",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 8,
+          "pairs": 91,
+          "unsupported_panel_folds": 0,
+          "panels": 10,
+          "logscore_gain": {
+            "mean": 0.03893939775151961,
+            "lower": 0.0058882346894063575,
+            "upper": 0.06989961005623709
+          },
+          "absolute_error_reduction": {
+            "mean": 0.01383797731404001,
+            "lower": 0.004100066976550043,
+            "upper": 0.025566268725056466
+          }
+        },
+        {
+          "cohort": "capture_gedi_without_madre2012_n5",
+          "label": "Exclude Madre Selva 2012",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 9,
+          "pairs": 82,
+          "unsupported_panel_folds": 0,
+          "panels": 9,
+          "logscore_gain": {
+            "mean": 0.009728540792940313,
+            "lower": -0.01611467924621373,
+            "upper": 0.034569926779585175
+          },
+          "absolute_error_reduction": {
+            "mean": 0.008434837725869402,
+            "lower": -0.0025055271911371985,
+            "upper": 0.02033880977306431
+          }
+        },
+        {
+          "cohort": "capture_gedi_no_unverified_zero_n5",
+          "label": "Exclude unverified zero records*",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 8,
+          "pairs": 76,
+          "unsupported_panel_folds": 0,
+          "panels": 10,
+          "logscore_gain": {
+            "mean": 0.057526451650486476,
+            "lower": 0.017574938357884352,
+            "upper": 0.1187450478518936
+          },
+          "absolute_error_reduction": {
+            "mean": 0.015561295089541589,
+            "lower": -0.0027465667258169124,
+            "upper": 0.035281013677886025
+          }
+        },
+        {
+          "cohort": "capture_gedi_no_nominal_amana_n5",
+          "label": "Exclude nominal-effort Amana",
+          "reference": false,
+          "complete": true,
+          "status": "COMPLETE_SUPPORTED_COMPARISON",
+          "label_status": "Complete",
+          "forests": 8,
+          "pairs": 82,
+          "unsupported_panel_folds": 0,
+          "panels": 10,
+          "logscore_gain": {
+            "mean": 0.02847855351250861,
+            "lower": -0.0037286925734711764,
+            "upper": 0.06678322349958649
+          },
+          "absolute_error_reduction": {
+            "mean": 0.012992242167784263,
+            "lower": 0.007022445064655936,
+            "upper": 0.01978955306484588
+          }
+        }
+      ],
+      "missing_or_incomplete_cohorts": [],
+      "files": [
+        {
+          "path": "/workspace/scratch/75cd98a977ef/work/v11_results/figures/bat_vertical_v11_sensitivity_leave_landscape.png",
+          "bytes": 512557,
+          "sha256": "3d38f7e107e332a8470426148cf3a450bfa60bb3282e422e9f612e59d0933fca"
+        },
+        {
+          "path": "/workspace/scratch/75cd98a977ef/work/v11_results/figures/bat_vertical_v11_sensitivity_leave_landscape.pdf",
+          "bytes": 29392,
+          "sha256": "6db83cf7149697e95fd0c73d181f122c5277773d5f025e30b7a6933955b02404"
+        }
+      ]
+    }
+  ],
+  "fixed_cohort_order": [
+    "capture_gedi_n10",
+    "capture_gedi_vouchers2_n5",
+    "capture_gedi_exact_spelling_n5",
+    "capture_gedi_exact_no_collision_n5",
+    "capture_gedi_no_gap_placement_n5",
+    "capture_gedi_without_madre2012_n5",
+    "capture_gedi_no_unverified_zero_n5",
+    "capture_gedi_no_nominal_amana_n5"
+  ],
+  "reference_interpretation": "Optional v10 core row has its own coverage, not a matched sensitivity contrast.",
+  "artifact_rule": "Only files listed in this receipt describe the current invocation.",
+  "sensitivity_summary_sha256": "a1af489c01a8ae519b9abafd0fe468d1f7d5f7c44767cce9cf77e0ac4231cfea",
+  "status": "COMPLETE_REQUESTED_SENSITIVITY_FIGURES",
+  "output_sha256": {
+    "bat_vertical_v11_sensitivity_leave_landscape_and_panel_genera.png": "53d3becfe518585949a9ecc0b0f7a7d0b491aeac741f834f4b8a65432d22654c",
+    "bat_vertical_v11_sensitivity_leave_landscape_and_panel_genera.pdf": "a4bf709f4471258feb91abc704781b9830dee6a596caf858377d43ea1d49dce4",
+    "bat_vertical_v11_sensitivity_leave_landscape_and_panel_species.png": "ee61f59ca0dd0ef640fa7d8f0311f3c5042c2ece0d79258d12a1ec2b360b2e99",
+    "bat_vertical_v11_sensitivity_leave_landscape_and_panel_species.pdf": "28f002c8f7680624ceda554fefb30c676c7767a6b6005d1f309b08a1bc27e88d",
+    "bat_vertical_v11_sensitivity_leave_landscape.png": "3d38f7e107e332a8470426148cf3a450bfa60bb3282e422e9f612e59d0933fca",
+    "bat_vertical_v11_sensitivity_leave_landscape.pdf": "6db83cf7149697e95fd0c73d181f122c5277773d5f025e30b7a6933955b02404"
+  }
+}
