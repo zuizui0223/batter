@@ -1,0 +1,60 @@
+{
+  "status": "PASS_TARGETED_REVIEW_NO_NUMERICAL_OR_SPLIT_DEFECT_FOUND",
+  "result_freeze_sha": "b9f4bb208bae1d3b3a260d26595263f5749958b6",
+  "pipeline_was_imported_or_rerun": false,
+  "models_refitted_for_review": "One EPFU BAL primary leave-site-out fold only; independently implemented formulas",
+  "fold": {
+    "cohort": "treatment_only",
+    "species": "EPFU",
+    "held_site": "BAL",
+    "measurement": "reads",
+    "epsilon": 0.02,
+    "training_sites": [
+      "COO",
+      "HOR",
+      "SWA"
+    ],
+    "training_context_counts": {
+      "COO": 9,
+      "HOR": 14,
+      "SWA": 22
+    },
+    "equal_training_site_mass": 0.3333333333333333,
+    "test_contexts": 28,
+    "models": [
+      "U",
+      "A",
+      "D",
+      "H",
+      "C",
+      "M",
+      "S"
+    ],
+    "checked_forecasts": 196,
+    "max_prediction_abs_error": 8.881784197001252e-16,
+    "max_H2_abs_error": 1.6653345369377348e-15,
+    "max_TV_abs_error": 4.440892098500626e-16
+  },
+  "unique_fold_memberships_checked": 42,
+  "saved_fold_settings": 252,
+  "trap_contexts_checked_against_single_raw_trap": 216,
+  "same_species_trap_duplications": 0,
+  "cross_species_shared_traps": 4,
+  "sample_normalization_check": {
+    "context_id": "EPFU|BAL|2015|30",
+    "sample_ids": [
+      "VTE_070",
+      "VTE_156"
+    ],
+    "n_samples": 2,
+    "max_abs_error": 9.454242944073599e-17,
+    "trap_count_once": 4170.0
+  },
+  "summary_rows_checked": 336,
+  "summary_max_abs_error": 1.1102230246251565e-16,
+  "comparison_rows_checked": 480,
+  "comparison_max_abs_error": 2.220446049250313e-16,
+  "code_hash_matches_saved_result": true,
+  "protocol_hash_matches_saved_result": true,
+  "claim_boundary": "D outperforming A supports within-species historical recorded-diet prediction over traps. It does not establish species specificity versus pooled diet, which was not tested."
+}
