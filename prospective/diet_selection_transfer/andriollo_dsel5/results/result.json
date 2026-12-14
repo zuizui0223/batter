@@ -1,0 +1,250 @@
+{
+  "stage": "DSEL5",
+  "status": "COMPLETED_RETROSPECTIVE_EXTERNAL_STUDY_TRANSFER",
+  "protocol_commit": "4a6de53f85f5d2f16568b05a0e74e71de1185491",
+  "executed_code_sha256": "9a9e7386ce9f4bbbd2381ca31c4bf04a115333be143fbcc5b48f03fe871e5344",
+  "primary_support": {
+    "setting": "primary",
+    "n_categories": 352,
+    "source_dictionary_labels": 3623,
+    "target_dictionary_labels": 687,
+    "n_source_EP": 185,
+    "n_source_contexts": 20,
+    "n_target_samples": 75,
+    "n_target_contexts": 75,
+    "n_target_colonies": 7,
+    "n_target_species": 2,
+    "n_categories_seen_in_source_training": 91
+  },
+  "n_settings": 9,
+  "n_target_context_settings": 594,
+  "n_model_scores": 2376,
+  "primary_summary": [
+    {
+      "setting": "primary",
+      "model": "MATCHED",
+      "H2": 0.34037873118303574,
+      "TV": 0.4855068173181097,
+      "n_species": 2,
+      "n_colonies": 7,
+      "n_test_contexts": 75
+    },
+    {
+      "setting": "primary",
+      "model": "POOL",
+      "H2": 0.3186172036392752,
+      "TV": 0.46606080483415707,
+      "n_species": 2,
+      "n_colonies": 7,
+      "n_test_contexts": 75
+    },
+    {
+      "setting": "primary",
+      "model": "SWAPPED",
+      "H2": 0.36808548020630005,
+      "TV": 0.5370255687939585,
+      "n_species": 2,
+      "n_colonies": 7,
+      "n_test_contexts": 75
+    },
+    {
+      "setting": "primary",
+      "model": "U",
+      "H2": 0.873092879896181,
+      "TV": 0.9783373507805326,
+      "n_species": 2,
+      "n_colonies": 7,
+      "n_test_contexts": 75
+    }
+  ],
+  "primary_equal_colony_descriptive": [
+    {
+      "setting": "primary",
+      "model": "MATCHED",
+      "H2": 0.3704867739150289,
+      "TV": 0.5248824497315351,
+      "n_colonies": 7,
+      "n_test_contexts": 75
+    },
+    {
+      "setting": "primary",
+      "model": "POOL",
+      "H2": 0.31868598645799256,
+      "TV": 0.47105260468484406,
+      "n_colonies": 7,
+      "n_test_contexts": 75
+    },
+    {
+      "setting": "primary",
+      "model": "SWAPPED",
+      "H2": 0.33748424614904016,
+      "TV": 0.5044914212027779,
+      "n_colonies": 7,
+      "n_test_contexts": 75
+    },
+    {
+      "setting": "primary",
+      "model": "U",
+      "H2": 0.865023689432843,
+      "TV": 0.9756944444444445,
+      "n_colonies": 7,
+      "n_test_contexts": 75
+    }
+  ],
+  "primary_contrasts": [
+    {
+      "setting": "primary",
+      "model": "MATCHED",
+      "comparator": "POOL",
+      "n_colonies": 7,
+      "n_species": 2,
+      "n_test_contexts": 75,
+      "H2_model": 0.34037873118303574,
+      "H2_comparator": 0.3186172036392752,
+      "H2_gain": -0.02176152754376054,
+      "H2_error_reduction_percent": -6.829991380000314,
+      "H2_colony_wins": 2,
+      "H2_species_wins": 1,
+      "H2_context_wins": 21,
+      "H2_minimum_colony_gain": -0.11343582398433227,
+      "H2_maximum_colony_gain": 0.04859132502713126,
+      "TV_model": 0.4855068173181097,
+      "TV_comparator": 0.46606080483415707,
+      "TV_gain": -0.019446012483952613,
+      "TV_error_reduction_percent": -4.17241962470375,
+      "TV_colony_wins": 2,
+      "TV_species_wins": 1,
+      "TV_context_wins": 28,
+      "TV_minimum_colony_gain": -0.149239189233616,
+      "TV_maximum_colony_gain": 0.07705755157787464
+    },
+    {
+      "setting": "primary",
+      "model": "MATCHED",
+      "comparator": "SWAPPED",
+      "n_colonies": 7,
+      "n_species": 2,
+      "n_test_contexts": 75,
+      "H2_model": 0.34037873118303574,
+      "H2_comparator": 0.36808548020630005,
+      "H2_gain": 0.02770674902326431,
+      "H2_error_reduction_percent": 7.52725943107986,
+      "H2_colony_wins": 2,
+      "H2_species_wins": 1,
+      "H2_context_wins": 23,
+      "H2_minimum_colony_gain": -0.1524871941412072,
+      "H2_maximum_colony_gain": 0.1703385047107312,
+      "TV_model": 0.4855068173181097,
+      "TV_comparator": 0.5370255687939585,
+      "TV_gain": 0.05151875147584878,
+      "TV_error_reduction_percent": 9.593351689296394,
+      "TV_colony_wins": 2,
+      "TV_species_wins": 1,
+      "TV_context_wins": 35,
+      "TV_minimum_colony_gain": -0.19946112243048492,
+      "TV_maximum_colony_gain": 0.2605113225150467
+    }
+  ],
+  "primary_descriptive_gates": [
+    {
+      "model": "MATCHED",
+      "comparator": "POOL",
+      "broad_descriptive_gate_passed": false,
+      "overall_H2_gain": -0.02176152754376054,
+      "species_wins": 1,
+      "colony_wins": 2,
+      "not_an_inferential_test": true
+    },
+    {
+      "model": "MATCHED",
+      "comparator": "SWAPPED",
+      "broad_descriptive_gate_passed": false,
+      "overall_H2_gain": 0.02770674902326431,
+      "species_wins": 1,
+      "colony_wins": 2,
+      "not_an_inferential_test": true
+    }
+  ],
+  "aligned_benchmark_summary": [
+    {
+      "setting": "primary_pooled_aligned_readout",
+      "model": "MATCHED",
+      "H2": 0.3474366997033622,
+      "TV": 0.47863151468360116,
+      "n_species": 2,
+      "n_colonies": 2,
+      "n_test_contexts": 22
+    },
+    {
+      "setting": "primary_pooled_aligned_readout",
+      "model": "POOL",
+      "H2": 0.3222574464049236,
+      "TV": 0.4610978198953022,
+      "n_species": 2,
+      "n_colonies": 2,
+      "n_test_contexts": 22
+    },
+    {
+      "setting": "primary_pooled_aligned_readout",
+      "model": "SWAPPED",
+      "H2": 0.368317588880414,
+      "TV": 0.5405701914192454,
+      "n_species": 2,
+      "n_colonies": 2,
+      "n_test_contexts": 22
+    },
+    {
+      "setting": "primary_pooled_aligned_readout",
+      "model": "U",
+      "H2": 0.8759421569217872,
+      "TV": 0.9790805785123968,
+      "n_species": 2,
+      "n_colonies": 2,
+      "n_test_contexts": 22
+    },
+    {
+      "setting": "smaller_target_extracts",
+      "model": "MATCHED",
+      "H2": 0.29311375179644183,
+      "TV": 0.44586652919807657,
+      "n_species": 2,
+      "n_colonies": 2,
+      "n_test_contexts": 22
+    },
+    {
+      "setting": "smaller_target_extracts",
+      "model": "POOL",
+      "H2": 0.27118989930697107,
+      "TV": 0.41769914400916724,
+      "n_species": 2,
+      "n_colonies": 2,
+      "n_test_contexts": 22
+    },
+    {
+      "setting": "smaller_target_extracts",
+      "model": "SWAPPED",
+      "H2": 0.32342917917505276,
+      "TV": 0.4989936127467689,
+      "n_species": 2,
+      "n_colonies": 2,
+      "n_test_contexts": 22
+    },
+    {
+      "setting": "smaller_target_extracts",
+      "model": "U",
+      "H2": 0.8339900514517181,
+      "TV": 0.9551911157024793,
+      "n_species": 2,
+      "n_colonies": 2,
+      "n_test_contexts": 22
+    }
+  ],
+  "interpretation_limits": [
+    "Retrospective protocol after DSEL4 and source metadata/article exposure; no target-diet fitting.",
+    "Independent field study, but two shared bat species and one target region; repeated pools are not independent experiments.",
+    "2022 source to 2015 target is study transfer, not chronological forecasting.",
+    "Distinct source taxonomic labels are not guaranteed biological species, prey abundance or biomass.",
+    "Different primers, pooling, fragment lengths, geography, season and source taxonomy remain.",
+    "No resource control, causal species effect, individual memory or vertical-mechanism inference."
+  ]
+}
