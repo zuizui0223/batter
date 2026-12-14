@@ -38,6 +38,8 @@ SCORER_SHA = "fdb0c3e5c364d03d3f9dd73a6a2ffcfd9ce4877a40760f463c90a43574d11c43"
 K24_SHA = "f58daab461bc477e12b393dea92fc5a46669f2aab45610b35b447573e8bb1ac2"
 SCHEDULE = [{"warmup": 1500, "draws": 1000, "target_accept": 0.95},
             {"warmup": 2500, "draws": 2000, "target_accept": 0.99}]
+RUNTIME_SCALING_FIELDS = ("trait_mean", "trait_sd", "plant_fraction_mean", "plant_fraction_sd",
+                          "trait_scaling_keys", "forest_scaling_landscapes")
 OLD_COHORT = "capture_gedi_diet_n5"
 OLD_DESIGN_SHA = "5c1d4e880021c1b59ff3904c5f8b57c82aa380b4e6b9eecc96679fc3ae2d0933"
 OLD_REFERENCE_FILES = ("row_predictions.csv", "summary.json", "model_comparison.csv",
@@ -94,17 +96,20 @@ def independent_scaling(by_id, train):
     x = np.array([[float(taxa[k][t]) for t in TRAITS] for k in keys])
     p = np.array([float(taxa[k]["plant_diet_fraction"]) for k in keys])
     return dict(trait_mean=x.mean(0).tolist(), trait_sd=x.std(0).tolist(),
-                forest_mean=None, forest_sd=None,
+                forest_mean=None, forest_sd=None, forest_fixed_predictor_used=False,
                 trait_scaling_keys=keys, forest_scaling_landscapes=landscapes,
                 plant_fraction_mean=float(p.mean()), plant_fraction_sd=float(p.std()))
 
 
 def same_scaling(actual, expected, label):
     require(isinstance(actual, dict), label + ": missing scaling")
+    require(set(actual) == set(expected), label + ": unexpected or missing scaling fields")
     for key, value in expected.items():
         require(key in actual, label + ": missing scaling field " + key)
         if value is None:
             require(actual[key] is None, label + ": unused GEDI scaler must remain null")
+        elif key == "forest_fixed_predictor_used":
+            require(actual[key] is False and value is False, label + ": unused forest predictor flag must be false")
         elif key in ("trait_scaling_keys", "forest_scaling_landscapes"):
             require(actual[key] == value, label + ": training roster differs in " + key)
         else:
@@ -120,6 +125,8 @@ def load_context(args):
     design = read_json(path)
     require(design["cohort"] == COHORT and design["models"] == list(MODELS),
             "Wrong cohort or model comparison")
+    require(design["forest_fixed_predictor_in_any_v13_model"] is False,
+            "A forest fixed predictor is outside the frozen v13 models")
     contrasts = [(c["name"], c["previous_model"], c["added_model"], c["role"])
                  for c in design["contrasts"]]
     require(contrasts == list(CONTRASTS), "Prespecified contrast list changed")
@@ -373,11 +380,10 @@ def load_fit(key, ctx, fits_dir):
             require(meta[field] == value, "Producer pin mismatch: " + field)
         for field in ("train_pair_ids", "test_pair_ids", "fold_ids", "modes"):
             require(id_set(meta[field], key + ":" + field) == set(expected[field]), "Membership differs: " + field)
-        # Forest centroids are absent from all four v13 models. Their frozen
-        # preparation scalers remain audited above, but the numerical producer
-        # stores only the trait/diet scalers and latent-index rosters it uses.
-        runtime_scaling = {k: v for k, v in expected["scaling"].items()
-                           if k not in ("forest_mean", "forest_sd")}
+        # Preparation-only fields (two null GEDI scalers and the explicit false
+        # forest-use flag) are validated in load_context. The pinned producer
+        # writes exactly these six numerical-scaler and latent-index fields.
+        runtime_scaling = {k: expected["scaling"][k] for k in RUNTIME_SCALING_FIELDS}
         same_scaling(meta["scaling"], runtime_scaling, key)
         if meta.get("state") != "completed":
             record["score_state"] = "not_completed"
@@ -740,6 +746,8 @@ def preflight_fits(ctx, fits_dir):
                 require(meta[field] == value, "Producer pin mismatch: " + field)
             for field in ("train_pair_ids", "test_pair_ids", "fold_ids", "modes"):
                 require(id_set(meta[field], key + ":" + field) == set(expected[field]), "Membership differs: " + field)
+            runtime_scaling = {k: expected["scaling"][k] for k in RUNTIME_SCALING_FIELDS}
+            same_scaling(meta["scaling"], runtime_scaling, key)
             if meta.get("state") != "completed":
                 record["score_state"] = "not_completed"
             else:

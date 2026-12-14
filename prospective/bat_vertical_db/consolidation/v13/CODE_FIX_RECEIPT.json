@@ -1,0 +1,80 @@
+{
+  "status": "CORRECTED_AND_ALL144_METADATA_GATES_PASSED_AWAITING_RESCORING",
+  "generated_utc": "2026-12-14T10:38:51.296366+00:00",
+  "scope": "SCORER_METADATA_SCHEMA_ONLY",
+  "old_scorer_sha256": "2fb512f38eb56e1f9843fd6a4d44c1adb42cee35aab20c4347609e3107ab0a11",
+  "new_scorer_sha256": "76eb9477aac2d10ba4165f197faafe8e9ade341b41da8aa1e85bd71642206f7c",
+  "initial_failure": {
+    "cv_invalid": 140,
+    "full_valid": 4,
+    "released_prediction_rows": 0,
+    "error": "missing scaling field forest_fixed_predictor_used"
+  },
+  "cause": "Prepared CV scaling includes an unused-forest annotation; the frozen numerical producer stores six runtime scaler/roster fields only. The scorer incorrectly required the annotation in runtime metadata.",
+  "correction": [
+    "Require the top-level no-forest-fixed-predictor flag and every nonempty prepared scaling flag to be the boolean false.",
+    "Require exact prepared and runtime key sets; select the six documented runtime fields explicitly.",
+    "Keep numerical shape, finite-value, roster and allclose tolerances unchanged.",
+    "Check runtime scaling already in metadata preflight, before any posterior score evaluation."
+  ],
+  "preparation_only_fields": {
+    "forest_mean": null,
+    "forest_sd": null,
+    "forest_fixed_predictor_used": false
+  },
+  "runtime_fields": [
+    "trait_mean",
+    "trait_sd",
+    "plant_fraction_mean",
+    "plant_fraction_sd",
+    "trait_scaling_keys",
+    "forest_scaling_landscapes"
+  ],
+  "runtime_key_set_count": 144,
+  "metadata_gate": {
+    "expected_fits": 144,
+    "ready_unscored": 144,
+    "full_fits": 4,
+    "cv_fits": 140,
+    "repaired_fits": 30,
+    "all_producer_contract_design_and_posterior_hashes_passed": true,
+    "all_diagnostics_passed": true
+  },
+  "scaler_max_abs_numeric_differences": {
+    "trait_mean": 0.0,
+    "trait_sd": 0.0,
+    "plant_fraction_mean": 0.0,
+    "plant_fraction_sd": 0.0
+  },
+  "unchanged_numeric_tolerances": {
+    "rtol": 1e-11,
+    "atol": 1e-12
+  },
+  "rejected_mutation_probes": [
+    "false_annotation_changed_to_true",
+    "false_annotation_changed_to_numeric_zero",
+    "runtime_unexpected_annotation",
+    "runtime_missing_numerical_field",
+    "runtime_perturbed_numerical_value"
+  ],
+  "performance_evaluated_in_this_check": false,
+  "unchanged_source_pins": {
+    "producer_sha256": "b9f3b09f6b858c2c7c9dde79e7b842af17738f964dcf6b987b36d8e1df0b14f7",
+    "contract_sha256": "1855ccc631b058a26e5f1a4cd128c99e61a12cf2ff9258717613cb799079e0dd",
+    "design_manifest_sha256": "a331469bcd60b6394fdb6b54be0a2f4f487e3b8aba55588927b0ecd4c9a52d92"
+  },
+  "fit_metadata_inventory_sha256": "85ebd4493d5c326a4a892b705beef808b639117381bda344180c6766099456fe",
+  "archived_initial_failure_directory": "/workspace/scratch/4bf21a9e4c02/v13_results/execution/scoring_schema_stop",
+  "archived_initial_failure_files": {
+    "diagnostics.csv": "35d7ad49d600a420e07e443ca90ce8de15fd4be202fdf7425b1e6f10ba62122b",
+    "execution_completeness.json": "4b80bf219b83328b48cd8e9272d2e804cdad88ecfaf2e170eec185390e1c0eb6",
+    "fold_status.csv": "9efb7bb9e56a854f07df05617f016bc8a105bc1c0d17b93029abd33bce748b8c",
+    "scoring.log": "acdedcc72a9738a8e7a3a8f9b7952f8e75614a2149f97faad737a619e035aee3",
+    "scoring_receipt.json": "0ac08252371b0494e13bccf82c307ecccf4a4aed0f8e26c13a5c7d287d2e42cd",
+    "summarize_expansion_before_metadata_annotation_fix.py": "2fb512f38eb56e1f9843fd6a4d44c1adb42cee35aab20c4347609e3107ab0a11",
+    "summary.json": "88466693152817e3f176c02f26175418117238dd1d0f99e1be953b7dc3f39b36"
+  },
+  "input_posterior_or_fit_metadata_files_modified": false,
+  "model_prior_data_folds_diagnostic_or_scoring_definitions_changed": false,
+  "rescoring_owner": "root"
+}
