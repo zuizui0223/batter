@@ -1,0 +1,1254 @@
+{
+  "status": "COMPLETE_DEVELOPMENT_FIT_AND_RETROSPECTIVE_CV",
+  "generated_utc": "2026-12-14T07:30:24.565244+00:00",
+  "cohort": "capture_gedi_diet_n5",
+  "roster_pairs": 91,
+  "roster_taxon_keys": 24,
+  "roster_genera": 16,
+  "roster_landscapes": 9,
+  "models": [
+    "B",
+    "T",
+    "D",
+    "TD"
+  ],
+  "model_definitions": {
+    "B": {
+      "v10_correspondence": "M1",
+      "traits": false,
+      "diet": false
+    },
+    "T": {
+      "v10_correspondence": "M2",
+      "traits": true,
+      "diet": false
+    },
+    "D": {
+      "v10_correspondence": "M1 plus plant diet fraction",
+      "traits": false,
+      "diet": true
+    },
+    "TD": {
+      "v10_correspondence": "M2 plus plant diet fraction",
+      "traits": true,
+      "diet": true
+    }
+  },
+  "contrasts": [
+    {
+      "name": "diet_beyond_traits",
+      "added_model": "TD",
+      "previous_model": "T",
+      "role": "primary",
+      "origin": "v09_MODEL_SPEC_section6_planned_increment"
+    },
+    {
+      "name": "traits_beyond_diet",
+      "added_model": "TD",
+      "previous_model": "D",
+      "role": "primary",
+      "origin": "v12_explicit_extension_before_new_fits"
+    },
+    {
+      "name": "traits_without_diet",
+      "added_model": "T",
+      "previous_model": "B",
+      "role": "secondary",
+      "origin": "v12_common_diet_roster_baseline_comparison"
+    },
+    {
+      "name": "diet_without_traits",
+      "added_model": "D",
+      "previous_model": "B",
+      "role": "secondary",
+      "origin": "v12_explicit_extension_before_new_fits"
+    }
+  ],
+  "expected_fit_producer_pins": {
+    "source_code_sha256": "eebb0d4a9f4944488cfc2d62a4c93a20c59522728eed434e05450285059fb56d",
+    "contract_sha256": "d0d8a0b2a3e7e0607a1b9e07047ab742f6174d06282eb49be398076d4331313a",
+    "design_manifest_sha256": "5c1d4e880021c1b59ff3904c5f8b57c82aa380b4e6b9eecc96679fc3ae2d0933"
+  },
+  "numerical_scorer_sha256": "fdb0c3e5c364d03d3f9dd73a6a2ffcfd9ce4877a40760f463c90a43574d11c43",
+  "scorer_sha256": "ab55595c016cd40cef228504309fae34ddd1588c6a6019c60feaf54e266d937f",
+  "full_fit": {
+    "complete": true,
+    "diagnostic_passed_models": [
+      "B",
+      "T",
+      "D",
+      "TD"
+    ],
+    "interpretation": "in-sample posterior description only"
+  },
+  "retrospective_cv": {
+    "leave_landscape": {
+      "status": "COMPLETE_SUPPORTED_RETROSPECTIVE_CV",
+      "complete": true,
+      "aggregate_scores_released": true,
+      "expected_supported_panel_folds": 11,
+      "expected_supported_landscapes": 9,
+      "expected_supported_test_rows": 91,
+      "expected_supported_fold_ids": [
+        "capture_gedi_diet_n5|leave_landscape|Amana|capture_Amana|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|BDFFP|capture_BDFFP|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|Madre_Selva|Madre_Selva_2012|flooded2012|capture",
+        "capture_gedi_diet_n5|leave_landscape|Madre_Selva|Madre_Selva_2012|nonflooded2012|capture",
+        "capture_gedi_diet_n5|leave_landscape|Madre_Selva|capture_Madre_Selva|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|Mocoa|capture_Mocoa|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|Paracou|capture_Paracou|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|Paranapiacaba|capture_Paranapiacaba|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|RioDoce|capture_RioDoce|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|Rio_Itaya|capture_Rio_Itaya|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|SaltoMorato|capture_SaltoMorato|pooled|capture"
+      ],
+      "common_diagnostic_passed_fold_ids": [
+        "capture_gedi_diet_n5|leave_landscape|Amana|capture_Amana|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|BDFFP|capture_BDFFP|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|Madre_Selva|Madre_Selva_2012|flooded2012|capture",
+        "capture_gedi_diet_n5|leave_landscape|Madre_Selva|Madre_Selva_2012|nonflooded2012|capture",
+        "capture_gedi_diet_n5|leave_landscape|Madre_Selva|capture_Madre_Selva|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|Mocoa|capture_Mocoa|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|Paracou|capture_Paracou|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|Paranapiacaba|capture_Paranapiacaba|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|RioDoce|capture_RioDoce|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|Rio_Itaya|capture_Rio_Itaya|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape|SaltoMorato|capture_SaltoMorato|pooled|capture"
+      ],
+      "missing_or_invalid_by_model": {
+        "B": [],
+        "T": [],
+        "D": [],
+        "TD": []
+      },
+      "frozen_unsupported_folds": [],
+      "landscapes": [
+        "Amana",
+        "BDFFP",
+        "Madre_Selva",
+        "Mocoa",
+        "Paracou",
+        "Paranapiacaba",
+        "RioDoce",
+        "Rio_Itaya",
+        "SaltoMorato"
+      ],
+      "model_scores": {
+        "B": {
+          "log_predictive_density": -2.621062391521482,
+          "absolute_fraction_error": 0.18694386399674207,
+          "signed_fraction_error": 0.022780682092247557,
+          "observed_fraction": 0.29874352375762714,
+          "predicted_mean_fraction": 0.3215242058498747,
+          "covered_90": 0.9488756613756615,
+          "covered_95": 0.9722222222222222
+        },
+        "T": {
+          "log_predictive_density": -2.613689005468329,
+          "absolute_fraction_error": 0.1814778499060095,
+          "signed_fraction_error": 0.026838522377414825,
+          "observed_fraction": 0.29874352375762714,
+          "predicted_mean_fraction": 0.325582046135042,
+          "covered_90": 0.9308201058201059,
+          "covered_95": 0.9722222222222222
+        },
+        "D": {
+          "log_predictive_density": -2.620115950380058,
+          "absolute_fraction_error": 0.1861976980029345,
+          "signed_fraction_error": 0.022424334522308898,
+          "observed_fraction": 0.29874352375762714,
+          "predicted_mean_fraction": 0.32116785827993605,
+          "covered_90": 0.9488756613756615,
+          "covered_95": 0.9722222222222222
+        },
+        "TD": {
+          "log_predictive_density": -2.6075787587339287,
+          "absolute_fraction_error": 0.1799518428881074,
+          "signed_fraction_error": 0.02739992619941645,
+          "observed_fraction": 0.29874352375762714,
+          "predicted_mean_fraction": 0.3261434499570436,
+          "covered_90": 0.9416666666666667,
+          "covered_95": 0.9944444444444444
+        }
+      },
+      "comparisons": [
+        {
+          "name": "diet_beyond_traits",
+          "previous_model": "T",
+          "added_model": "TD",
+          "role": "primary",
+          "logscore_gain": {
+            "mean": 0.00611024673440028,
+            "positive_landscapes": 5,
+            "zero_landscapes": 0,
+            "negative_landscapes": 4,
+            "landscapes": 9,
+            "delete_one_landscape_mean_min": -0.004498873902347156,
+            "delete_one_landscape_mean_max": 0.020161885919580846,
+            "descriptive_paired_bootstrap_lower_95": -0.028692224692734816,
+            "descriptive_paired_bootstrap_upper_95": 0.036625888505671084,
+            "bootstrap_replicates": 10000
+          },
+          "absolute_fraction_error_reduction": {
+            "mean": 0.0015260070179021078,
+            "positive_landscapes": 5,
+            "zero_landscapes": 0,
+            "negative_landscapes": 4,
+            "landscapes": 9,
+            "delete_one_landscape_mean_min": -0.000828249689218595,
+            "delete_one_landscape_mean_max": 0.004688525989845621,
+            "descriptive_paired_bootstrap_lower_95": -0.0062251155342531094,
+            "descriptive_paired_bootstrap_upper_95": 0.008377600946909874,
+            "bootstrap_replicates": 10000
+          },
+          "per_landscape": [
+            {
+              "landscape_id": "Amana",
+              "logscore_gain": 0.02326272799620277,
+              "absolute_fraction_error_reduction": 0.005091637859284459
+            },
+            {
+              "landscape_id": "BDFFP",
+              "logscore_gain": 0.021050840732876885,
+              "absolute_fraction_error_reduction": 0.0035789470868665685
+            },
+            {
+              "landscape_id": "Madre_Selva",
+              "logscore_gain": 0.0053204248037235224,
+              "absolute_fraction_error_reduction": 0.001472228342934756
+            },
+            {
+              "landscape_id": "Mocoa",
+              "logscore_gain": 0.09098321182837976,
+              "absolute_fraction_error_reduction": 0.011503922136804678
+            },
+            {
+              "landscape_id": "Paracou",
+              "logscore_gain": -0.007155399670521145,
+              "absolute_fraction_error_reduction": -0.0014754178666963325
+            },
+            {
+              "landscape_id": "Paranapiacaba",
+              "logscore_gain": -0.10630286674704426,
+              "absolute_fraction_error_reduction": -0.023774144757646
+            },
+            {
+              "landscape_id": "RioDoce",
+              "logscore_gain": -0.0012041245516591914,
+              "absolute_fraction_error_reduction": -0.0012065968549283268
+            },
+            {
+              "landscape_id": "Rio_Itaya",
+              "logscore_gain": -0.01635467398512036,
+              "absolute_fraction_error_reduction": -0.0018165734603685646
+            },
+            {
+              "landscape_id": "SaltoMorato",
+              "logscore_gain": 0.04539208020276453,
+              "absolute_fraction_error_reduction": 0.02036006067486773
+            }
+          ]
+        },
+        {
+          "name": "traits_beyond_diet",
+          "previous_model": "D",
+          "added_model": "TD",
+          "role": "primary",
+          "logscore_gain": {
+            "mean": 0.012537191646129653,
+            "positive_landscapes": 6,
+            "zero_landscapes": 0,
+            "negative_landscapes": 3,
+            "landscapes": 9,
+            "delete_one_landscape_mean_min": -0.005246658128832571,
+            "delete_one_landscape_mean_max": 0.030715223728521146,
+            "descriptive_paired_bootstrap_lower_95": -0.04224154812668562,
+            "descriptive_paired_bootstrap_upper_95": 0.06818573083177387,
+            "bootstrap_replicates": 10000
+          },
+          "absolute_fraction_error_reduction": {
+            "mean": 0.006245855114827152,
+            "positive_landscapes": 7,
+            "zero_landscapes": 0,
+            "negative_landscapes": 2,
+            "landscapes": 9,
+            "delete_one_landscape_mean_min": 0.004366238980502306,
+            "delete_one_landscape_mean_max": 0.009483672138880059,
+            "descriptive_paired_bootstrap_lower_95": -0.0018905024170839068,
+            "descriptive_paired_bootstrap_upper_95": 0.013054948460750919,
+            "bootstrap_replicates": 10000
+          },
+          "per_landscape": [
+            {
+              "landscape_id": "Amana",
+              "logscore_gain": 0.008289711214191975,
+              "absolute_fraction_error_reduction": 0.011253871582569824
+            },
+            {
+              "landscape_id": "BDFFP",
+              "logscore_gain": 0.10499077398316681,
+              "absolute_fraction_error_reduction": 0.02128278418942592
+            },
+            {
+              "landscape_id": "Madre_Selva",
+              "logscore_gain": 0.026133455891997226,
+              "absolute_fraction_error_reduction": 0.0017102201739815914
+            },
+            {
+              "landscape_id": "Mocoa",
+              "logscore_gain": 0.15480798984582744,
+              "absolute_fraction_error_reduction": 0.01757205914923904
+            },
+            {
+              "landscape_id": "Paracou",
+              "logscore_gain": -0.07490082672186027,
+              "absolute_fraction_error_reduction": 0.009336613280084005
+            },
+            {
+              "landscape_id": "Paranapiacaba",
+              "logscore_gain": -0.1328870650130023,
+              "absolute_fraction_error_reduction": -0.019656681077596105
+            },
+            {
+              "landscape_id": "RioDoce",
+              "logscore_gain": 0.05995786658971802,
+              "absolute_fraction_error_reduction": 0.011631496861355756
+            },
+            {
+              "landscape_id": "Rio_Itaya",
+              "logscore_gain": 0.020615474327470018,
+              "absolute_fraction_error_reduction": 0.006084051182449618
+            },
+            {
+              "landscape_id": "SaltoMorato",
+              "logscore_gain": -0.054172655302342054,
+              "absolute_fraction_error_reduction": -0.0030017193080652815
+            }
+          ]
+        },
+        {
+          "name": "traits_without_diet",
+          "previous_model": "B",
+          "added_model": "T",
+          "role": "secondary",
+          "logscore_gain": {
+            "mean": 0.007373386053152803,
+            "positive_landscapes": 5,
+            "zero_landscapes": 0,
+            "negative_landscapes": 4,
+            "landscapes": 9,
+            "delete_one_landscape_mean_min": -0.0037467404305031593,
+            "delete_one_landscape_mean_max": 0.019752098936886342,
+            "descriptive_paired_bootstrap_lower_95": -0.033614912986471346,
+            "descriptive_paired_bootstrap_upper_95": 0.04640777750079786,
+            "bootstrap_replicates": 10000
+          },
+          "absolute_fraction_error_reduction": {
+            "mean": 0.005466014090732558,
+            "positive_landscapes": 8,
+            "zero_landscapes": 0,
+            "negative_landscapes": 1,
+            "landscapes": 9,
+            "delete_one_landscape_mean_min": 0.0038027321703307283,
+            "delete_one_landscape_mean_max": 0.008455439098757213,
+            "descriptive_paired_bootstrap_lower_95": -0.0016635544560387736,
+            "descriptive_paired_bootstrap_upper_95": 0.011336262039444543,
+            "bootstrap_replicates": 10000
+          },
+          "per_landscape": [
+            {
+              "landscape_id": "Amana",
+              "logscore_gain": -0.005930998145430522,
+              "absolute_fraction_error_reduction": 0.006153995276650975
+            },
+            {
+              "landscape_id": "BDFFP",
+              "logscore_gain": 0.0963343979224005,
+              "absolute_fraction_error_reduction": 0.018772269453947193
+            },
+            {
+              "landscape_id": "Madre_Selva",
+              "logscore_gain": 0.021632680761252576,
+              "absolute_fraction_error_reduction": 0.00016433823276790216
+            },
+            {
+              "landscape_id": "Mocoa",
+              "logscore_gain": 0.06168398049410273,
+              "absolute_fraction_error_reduction": 0.009386549363947116
+            },
+            {
+              "landscape_id": "Paracou",
+              "logscore_gain": -0.0916563170167155,
+              "absolute_fraction_error_reduction": 0.006079410438315169
+            },
+            {
+              "landscape_id": "Paranapiacaba",
+              "logscore_gain": -0.02696276685747634,
+              "absolute_fraction_error_reduction": 0.002499559762772774
+            },
+            {
+              "landscape_id": "RioDoce",
+              "logscore_gain": 0.05368640827336213,
+              "absolute_fraction_error_reduction": 0.015446300177380884
+            },
+            {
+              "landscape_id": "Rio_Itaya",
+              "logscore_gain": 0.0422204263173831,
+              "absolute_fraction_error_reduction": 0.009141090084275688
+            },
+            {
+              "landscape_id": "SaltoMorato",
+              "logscore_gain": -0.08464733727050344,
+              "absolute_fraction_error_reduction": -0.018449385973464683
+            }
+          ]
+        },
+        {
+          "name": "diet_without_traits",
+          "previous_model": "B",
+          "added_model": "D",
+          "role": "secondary",
+          "logscore_gain": {
+            "mean": 0.0009464411414234301,
+            "positive_landscapes": 5,
+            "zero_landscapes": 0,
+            "negative_landscapes": 4,
+            "landscapes": 9,
+            "delete_one_landscape_mean_min": -0.0007999284952240338,
+            "delete_one_landscape_mean_max": 0.0040536075297734064,
+            "descriptive_paired_bootstrap_lower_95": -0.0067492031713573195,
+            "descriptive_paired_bootstrap_upper_95": 0.007588276478799955,
+            "bootstrap_replicates": 10000
+          },
+          "absolute_fraction_error_reduction": {
+            "mean": 0.000746165993807514,
+            "positive_landscapes": 5,
+            "zero_landscapes": 0,
+            "negative_landscapes": 4,
+            "landscapes": 9,
+            "delete_one_landscape_mean_min": 0.000225387491849912,
+            "delete_one_landscape_mean_max": 0.0014310143315915992,
+            "descriptive_paired_bootstrap_lower_95": -0.0010753498238800542,
+            "descriptive_paired_bootstrap_upper_95": 0.002444744993002923,
+            "bootstrap_replicates": 10000
+          },
+          "per_landscape": [
+            {
+              "landscape_id": "Amana",
+              "logscore_gain": 0.009042018636580273,
+              "absolute_fraction_error_reduction": -8.238446634389884e-06
+            },
+            {
+              "landscape_id": "BDFFP",
+              "logscore_gain": 0.012394464672110583,
+              "absolute_fraction_error_reduction": 0.0010684323513878435
+            },
+            {
+              "landscape_id": "Madre_Selva",
+              "logscore_gain": 0.0008196496729788727,
+              "absolute_fraction_error_reduction": -7.365359827893325e-05
+            },
+            {
+              "landscape_id": "Mocoa",
+              "logscore_gain": -0.0021407975233449505,
+              "absolute_fraction_error_reduction": 0.003318412351512756
+            },
+            {
+              "landscape_id": "Paracou",
+              "logscore_gain": -0.02391088996537638,
+              "absolute_fraction_error_reduction": -0.004732620708465168
+            },
+            {
+              "landscape_id": "Paranapiacaba",
+              "logscore_gain": -0.00037856859151830236,
+              "absolute_fraction_error_reduction": -0.0016179039172771192
+            },
+            {
+              "landscape_id": "RioDoce",
+              "logscore_gain": -0.007475582868015085,
+              "absolute_fraction_error_reduction": 0.0026082064610968014
+            },
+            {
+              "landscape_id": "Rio_Itaya",
+              "logscore_gain": 0.005250278004792719,
+              "absolute_fraction_error_reduction": 0.0012404654414575056
+            },
+            {
+              "landscape_id": "SaltoMorato",
+              "logscore_gain": 0.01491739823460314,
+              "absolute_fraction_error_reduction": 0.004912394009468329
+            }
+          ]
+        }
+      ],
+      "aggregation": "mean rows within panel; mean panels within forest; mean forests"
+    },
+    "leave_landscape_and_panel_species": {
+      "status": "COMPLETE_SUPPORTED_RETROSPECTIVE_CV",
+      "complete": true,
+      "aggregate_scores_released": true,
+      "expected_supported_panel_folds": 9,
+      "expected_supported_landscapes": 7,
+      "expected_supported_test_rows": 55,
+      "expected_supported_fold_ids": [
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|BDFFP|capture_BDFFP|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|Madre_Selva|Madre_Selva_2012|flooded2012|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|Madre_Selva|Madre_Selva_2012|nonflooded2012|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|Madre_Selva|capture_Madre_Selva|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|Mocoa|capture_Mocoa|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|Paranapiacaba|capture_Paranapiacaba|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|RioDoce|capture_RioDoce|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|Rio_Itaya|capture_Rio_Itaya|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|SaltoMorato|capture_SaltoMorato|pooled|capture"
+      ],
+      "common_diagnostic_passed_fold_ids": [
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|BDFFP|capture_BDFFP|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|Madre_Selva|Madre_Selva_2012|flooded2012|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|Madre_Selva|Madre_Selva_2012|nonflooded2012|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|Madre_Selva|capture_Madre_Selva|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|Mocoa|capture_Mocoa|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|Paranapiacaba|capture_Paranapiacaba|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|RioDoce|capture_RioDoce|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|Rio_Itaya|capture_Rio_Itaya|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_species|SaltoMorato|capture_SaltoMorato|pooled|capture"
+      ],
+      "missing_or_invalid_by_model": {
+        "B": [],
+        "T": [],
+        "D": [],
+        "TD": []
+      },
+      "frozen_unsupported_folds": [
+        {
+          "fold_id": "capture_gedi_diet_n5|leave_landscape_and_panel_species|Amana|capture_Amana|pooled|capture",
+          "held_landscape": "Amana",
+          "failure_reasons": "train_landscapes_below_5"
+        },
+        {
+          "fold_id": "capture_gedi_diet_n5|leave_landscape_and_panel_species|Paracou|capture_Paracou|pooled|capture",
+          "held_landscape": "Paracou",
+          "failure_reasons": "train_landscapes_below_5;train_keys_below_8;train_genera_below_5"
+        }
+      ],
+      "landscapes": [
+        "BDFFP",
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "RioDoce",
+        "Rio_Itaya",
+        "SaltoMorato"
+      ],
+      "model_scores": {
+        "B": {
+          "log_predictive_density": -2.825765643564438,
+          "absolute_fraction_error": 0.2894007205651387,
+          "signed_fraction_error": 0.16507701337107733,
+          "observed_fraction": 0.30552248641937857,
+          "predicted_mean_fraction": 0.47059949979045596,
+          "covered_90": 0.9642857142857143,
+          "covered_95": 1.0
+        },
+        "T": {
+          "log_predictive_density": -2.7408078591639873,
+          "absolute_fraction_error": 0.2419357745013564,
+          "signed_fraction_error": 0.10427126914634595,
+          "observed_fraction": 0.30552248641937857,
+          "predicted_mean_fraction": 0.40979375556572456,
+          "covered_90": 0.9402872260015117,
+          "covered_95": 1.0
+        },
+        "D": {
+          "log_predictive_density": -2.830500570831081,
+          "absolute_fraction_error": 0.29832283000229115,
+          "signed_fraction_error": 0.17697639637798737,
+          "observed_fraction": 0.30552248641937857,
+          "predicted_mean_fraction": 0.4824988827973659,
+          "covered_90": 0.9642857142857143,
+          "covered_95": 1.0
+        },
+        "TD": {
+          "log_predictive_density": -2.770775565359297,
+          "absolute_fraction_error": 0.25383014339612314,
+          "signed_fraction_error": 0.13836396016732846,
+          "observed_fraction": 0.30552248641937857,
+          "predicted_mean_fraction": 0.44388644658670706,
+          "covered_90": 0.8756613756613757,
+          "covered_95": 0.9523809523809524
+        }
+      },
+      "comparisons": [
+        {
+          "name": "diet_beyond_traits",
+          "previous_model": "T",
+          "added_model": "TD",
+          "role": "primary",
+          "logscore_gain": {
+            "mean": -0.029967706195310497,
+            "positive_landscapes": 5,
+            "zero_landscapes": 0,
+            "negative_landscapes": 2,
+            "landscapes": 7,
+            "delete_one_landscape_mean_min": -0.0587410759519198,
+            "delete_one_landscape_mean_max": 0.054127940915981755,
+            "descriptive_paired_bootstrap_lower_95": -0.20648713489282253,
+            "descriptive_paired_bootstrap_upper_95": 0.0837474799103529,
+            "bootstrap_replicates": 10000
+          },
+          "absolute_fraction_error_reduction": {
+            "mean": -0.011894368894766735,
+            "positive_landscapes": 5,
+            "zero_landscapes": 0,
+            "negative_landscapes": 2,
+            "landscapes": 7,
+            "delete_one_landscape_mean_min": -0.01727626650509815,
+            "delete_one_landscape_mean_max": 0.0017990228402213922,
+            "descriptive_paired_bootstrap_lower_95": -0.04321723959523165,
+            "descriptive_paired_bootstrap_upper_95": 0.012409173923390106,
+            "bootstrap_replicates": 10000
+          },
+          "per_landscape": [
+            {
+              "landscape_id": "BDFFP",
+              "logscore_gain": 0.06895000910111548,
+              "absolute_fraction_error_reduction": 0.005643871472403528
+            },
+            {
+              "landscape_id": "Madre_Selva",
+              "logscore_gain": 0.08862398133474558,
+              "absolute_fraction_error_reduction": 0.013730370827816862
+            },
+            {
+              "landscape_id": "Mocoa",
+              "logscore_gain": 0.1426725123443453,
+              "absolute_fraction_error_reduction": 0.012956005389622272
+            },
+            {
+              "landscape_id": "Paranapiacaba",
+              "logscore_gain": -0.534541588863064,
+              "absolute_fraction_error_reduction": -0.0940547193046955
+            },
+            {
+              "landscape_id": "RioDoce",
+              "logscore_gain": 0.03198679941390825,
+              "absolute_fraction_error_reduction": 0.02039701676722175
+            },
+            {
+              "landscape_id": "Rio_Itaya",
+              "logscore_gain": -0.031345967510334916,
+              "absolute_fraction_error_reduction": -0.04271705826555837
+            },
+            {
+              "landscape_id": "SaltoMorato",
+              "logscore_gain": 0.02388031081211084,
+              "absolute_fraction_error_reduction": 0.0007839308498223119
+            }
+          ]
+        },
+        {
+          "name": "traits_beyond_diet",
+          "previous_model": "D",
+          "added_model": "TD",
+          "role": "primary",
+          "logscore_gain": {
+            "mean": 0.05972500547178334,
+            "positive_landscapes": 5,
+            "zero_landscapes": 0,
+            "negative_landscapes": 2,
+            "landscapes": 7,
+            "delete_one_landscape_mean_min": 0.015826935020837762,
+            "delete_one_landscape_mean_max": 0.16578907543647192,
+            "descriptive_paired_bootstrap_lower_95": -0.17694664306074578,
+            "descriptive_paired_bootstrap_upper_95": 0.23733830881205029,
+            "bootstrap_replicates": 10000
+          },
+          "absolute_fraction_error_reduction": {
+            "mean": 0.0444926866061681,
+            "positive_landscapes": 5,
+            "zero_landscapes": 0,
+            "negative_landscapes": 2,
+            "landscapes": 7,
+            "delete_one_landscape_mean_min": 0.032263572476324304,
+            "delete_one_landscape_mean_max": 0.05634792313611305,
+            "descriptive_paired_bootstrap_lower_95": 0.006788448482060311,
+            "descriptive_paired_bootstrap_upper_95": 0.08092030043275182,
+            "bootstrap_replicates": 10000
+          },
+          "per_landscape": [
+            {
+              "landscape_id": "BDFFP",
+              "logscore_gain": 0.2797321282348175,
+              "absolute_fraction_error_reduction": 0.06427870535468522
+            },
+            {
+              "landscape_id": "Madre_Selva",
+              "logscore_gain": -0.06688956848266159,
+              "absolute_fraction_error_reduction": -0.02636795869731498
+            },
+            {
+              "landscape_id": "Mocoa",
+              "logscore_gain": 0.18026928291755073,
+              "absolute_fraction_error_reduction": 0.07546067156389924
+            },
+            {
+              "landscape_id": "Paranapiacaba",
+              "logscore_gain": -0.5766594143163482,
+              "absolute_fraction_error_reduction": -0.026638732573501633
+            },
+            {
+              "landscape_id": "RioDoce",
+              "logscore_gain": 0.3231134281774568,
+              "absolute_fraction_error_reduction": 0.11786737138523085
+            },
+            {
+              "landscape_id": "Rio_Itaya",
+              "logscore_gain": 0.19456265424099595,
+              "absolute_fraction_error_reduction": 0.02497511120668497
+            },
+            {
+              "landscape_id": "SaltoMorato",
+              "logscore_gain": 0.08394652753067211,
+              "absolute_fraction_error_reduction": 0.08187363800349301
+            }
+          ]
+        },
+        {
+          "name": "traits_without_diet",
+          "previous_model": "B",
+          "added_model": "T",
+          "role": "secondary",
+          "logscore_gain": {
+            "mean": 0.08495778440045074,
+            "positive_landscapes": 5,
+            "zero_landscapes": 0,
+            "negative_landscapes": 2,
+            "landscapes": 7,
+            "delete_one_landscape_mean_min": 0.054658097562397444,
+            "delete_one_landscape_mean_max": 0.1269005205402459,
+            "descriptive_paired_bootstrap_lower_95": -0.0278018437912732,
+            "descriptive_paired_bootstrap_upper_95": 0.19500223582142193,
+            "bootstrap_replicates": 10000
+          },
+          "absolute_fraction_error_reduction": {
+            "mean": 0.047464946063782376,
+            "positive_landscapes": 6,
+            "zero_landscapes": 0,
+            "negative_landscapes": 1,
+            "landscapes": 7,
+            "delete_one_landscape_mean_min": 0.04145304772929551,
+            "delete_one_landscape_mean_max": 0.062434195555483483,
+            "descriptive_paired_bootstrap_lower_95": 0.015089024005058401,
+            "descriptive_paired_bootstrap_upper_95": 0.07132880432479773,
+            "bootstrap_replicates": 10000
+          },
+          "per_landscape": [
+            {
+              "landscape_id": "BDFFP",
+              "logscore_gain": 0.2667559054287705,
+              "absolute_fraction_error_reduction": 0.060436384897584905
+            },
+            {
+              "landscape_id": "Madre_Selva",
+              "logscore_gain": -0.16669863243832017,
+              "absolute_fraction_error_reduction": -0.04235055088642428
+            },
+            {
+              "landscape_id": "Mocoa",
+              "logscore_gain": 0.0757766835338991,
+              "absolute_fraction_error_reduction": 0.05989199066239187
+            },
+            {
+              "landscape_id": "Paranapiacaba",
+              "logscore_gain": -0.0958062276295979,
+              "absolute_fraction_error_reduction": 0.052454454472313006
+            },
+            {
+              "landscape_id": "RioDoce",
+              "logscore_gain": 0.2539031499394402,
+              "absolute_fraction_error_reduction": 0.08353633607070357
+            },
+            {
+              "landscape_id": "Rio_Itaya",
+              "logscore_gain": 0.1790177772014725,
+              "absolute_fraction_error_reduction": 0.0375604836911151
+            },
+            {
+              "landscape_id": "SaltoMorato",
+              "logscore_gain": 0.08175583476749093,
+              "absolute_fraction_error_reduction": 0.08072552353879248
+            }
+          ]
+        },
+        {
+          "name": "diet_without_traits",
+          "previous_model": "B",
+          "added_model": "D",
+          "role": "secondary",
+          "logscore_gain": {
+            "mean": -0.004734927266643104,
+            "positive_landscapes": 3,
+            "zero_landscapes": 0,
+            "negative_landscapes": 4,
+            "landscapes": 7,
+            "delete_one_landscape_mean_min": -0.014853046193595029,
+            "delete_one_landscape_mean_max": 0.003423985218302006,
+            "descriptive_paired_bootstrap_lower_95": -0.03352499921069877,
+            "descriptive_paired_bootstrap_upper_95": 0.025614831970790522,
+            "bootstrap_replicates": 10000
+          },
+          "absolute_fraction_error_reduction": {
+            "mean": -0.008922109437152452,
+            "positive_landscapes": 1,
+            "zero_landscapes": 0,
+            "negative_landscapes": 6,
+            "landscapes": 7,
+            "delete_one_landscape_mean_min": -0.010709386179228397,
+            "delete_one_landscape_mean_max": -0.005387180046489822,
+            "descriptive_paired_bootstrap_lower_95": -0.017292355584414696,
+            "descriptive_paired_bootstrap_upper_95": -0.001965492284207377,
+            "bootstrap_replicates": 10000
+          },
+          "per_landscape": [
+            {
+              "landscape_id": "BDFFP",
+              "logscore_gain": 0.05597378629506844,
+              "absolute_fraction_error_reduction": 0.0018015510153032155
+            },
+            {
+              "landscape_id": "Madre_Selva",
+              "logscore_gain": -0.011185082620913,
+              "absolute_fraction_error_reduction": -0.002252221361292439
+            },
+            {
+              "landscape_id": "Mocoa",
+              "logscore_gain": 0.038179912960693674,
+              "absolute_fraction_error_reduction": -0.0026126755118850986
+            },
+            {
+              "landscape_id": "Paranapiacaba",
+              "logscore_gain": -0.053688402176313765,
+              "absolute_fraction_error_reduction": -0.01496153225888086
+            },
+            {
+              "landscape_id": "RioDoce",
+              "logscore_gain": -0.03722347882410837,
+              "absolute_fraction_error_reduction": -0.013934018547305527
+            },
+            {
+              "landscape_id": "Rio_Itaya",
+              "logscore_gain": -0.04689084454985837,
+              "absolute_fraction_error_reduction": -0.030131685781128237
+            },
+            {
+              "landscape_id": "SaltoMorato",
+              "logscore_gain": 0.02168961804892966,
+              "absolute_fraction_error_reduction": -0.0003641836148782218
+            }
+          ]
+        }
+      ],
+      "aggregation": "mean rows within panel; mean panels within forest; mean forests"
+    },
+    "leave_landscape_and_panel_genera": {
+      "status": "COMPLETE_SUPPORTED_RETROSPECTIVE_CV",
+      "complete": true,
+      "aggregate_scores_released": true,
+      "expected_supported_panel_folds": 8,
+      "expected_supported_landscapes": 6,
+      "expected_supported_test_rows": 45,
+      "expected_supported_fold_ids": [
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|Madre_Selva|Madre_Selva_2012|flooded2012|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|Madre_Selva|Madre_Selva_2012|nonflooded2012|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|Madre_Selva|capture_Madre_Selva|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|Mocoa|capture_Mocoa|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|Paranapiacaba|capture_Paranapiacaba|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|RioDoce|capture_RioDoce|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|Rio_Itaya|capture_Rio_Itaya|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|SaltoMorato|capture_SaltoMorato|pooled|capture"
+      ],
+      "common_diagnostic_passed_fold_ids": [
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|Madre_Selva|Madre_Selva_2012|flooded2012|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|Madre_Selva|Madre_Selva_2012|nonflooded2012|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|Madre_Selva|capture_Madre_Selva|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|Mocoa|capture_Mocoa|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|Paranapiacaba|capture_Paranapiacaba|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|RioDoce|capture_RioDoce|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|Rio_Itaya|capture_Rio_Itaya|pooled|capture",
+        "capture_gedi_diet_n5|leave_landscape_and_panel_genera|SaltoMorato|capture_SaltoMorato|pooled|capture"
+      ],
+      "missing_or_invalid_by_model": {
+        "B": [],
+        "T": [],
+        "D": [],
+        "TD": []
+      },
+      "frozen_unsupported_folds": [
+        {
+          "fold_id": "capture_gedi_diet_n5|leave_landscape_and_panel_genera|Amana|capture_Amana|pooled|capture",
+          "held_landscape": "Amana",
+          "failure_reasons": "train_landscapes_below_5;train_keys_below_8"
+        },
+        {
+          "fold_id": "capture_gedi_diet_n5|leave_landscape_and_panel_genera|BDFFP|capture_BDFFP|pooled|capture",
+          "held_landscape": "BDFFP",
+          "failure_reasons": "train_landscapes_below_5"
+        },
+        {
+          "fold_id": "capture_gedi_diet_n5|leave_landscape_and_panel_genera|Paracou|capture_Paracou|pooled|capture",
+          "held_landscape": "Paracou",
+          "failure_reasons": "train_landscapes_below_5;train_keys_below_8;train_genera_below_5;empty_training_scale"
+        }
+      ],
+      "landscapes": [
+        "Madre_Selva",
+        "Mocoa",
+        "Paranapiacaba",
+        "RioDoce",
+        "Rio_Itaya",
+        "SaltoMorato"
+      ],
+      "model_scores": {
+        "B": {
+          "log_predictive_density": -2.909657809244963,
+          "absolute_fraction_error": 0.3030299740717307,
+          "signed_fraction_error": 0.16938407253185309,
+          "observed_fraction": 0.3036401746454414,
+          "predicted_mean_fraction": 0.4730242471772945,
+          "covered_90": 0.9583333333333334,
+          "covered_95": 1.0
+        },
+        "T": {
+          "log_predictive_density": -2.7198659867283497,
+          "absolute_fraction_error": 0.23050113890623472,
+          "signed_fraction_error": 0.08171917846198812,
+          "observed_fraction": 0.3036401746454414,
+          "predicted_mean_fraction": 0.3853593531074295,
+          "covered_90": 0.9365079365079366,
+          "covered_95": 1.0
+        },
+        "D": {
+          "log_predictive_density": -2.9522258244674995,
+          "absolute_fraction_error": 0.3212287036351225,
+          "signed_fraction_error": 0.19362693230819272,
+          "observed_fraction": 0.3036401746454414,
+          "predicted_mean_fraction": 0.49726710695363413,
+          "covered_90": 0.9444444444444445,
+          "covered_95": 1.0
+        },
+        "TD": {
+          "log_predictive_density": -2.795634836707945,
+          "absolute_fraction_error": 0.2469796643895068,
+          "signed_fraction_error": 0.13670971261149908,
+          "observed_fraction": 0.3036401746454414,
+          "predicted_mean_fraction": 0.4403498872569405,
+          "covered_90": 0.8611111111111112,
+          "covered_95": 0.9444444444444445
+        }
+      },
+      "comparisons": [
+        {
+          "name": "diet_beyond_traits",
+          "previous_model": "T",
+          "added_model": "TD",
+          "role": "primary",
+          "logscore_gain": {
+            "mean": -0.0757688499795941,
+            "positive_landscapes": 3,
+            "zero_landscapes": 0,
+            "negative_landscapes": 3,
+            "landscapes": 6,
+            "delete_one_landscape_mean_min": -0.12621542745194114,
+            "delete_one_landscape_mean_max": 0.04718737082310689,
+            "descriptive_paired_bootstrap_lower_95": -0.33525881204848923,
+            "descriptive_paired_bootstrap_upper_95": 0.09252858610299615,
+            "bootstrap_replicates": 10000
+          },
+          "absolute_fraction_error_reduction": {
+            "mean": -0.016478525483271996,
+            "positive_landscapes": 4,
+            "zero_landscapes": 0,
+            "negative_landscapes": 2,
+            "landscapes": 6,
+            "delete_one_landscape_mean_min": -0.023841202827022234,
+            "delete_one_landscape_mean_max": 0.003657673285958213,
+            "descriptive_paired_bootstrap_lower_95": -0.05978411356378538,
+            "descriptive_paired_bootstrap_upper_95": 0.014705230323274664,
+            "bootstrap_replicates": 10000
+          },
+          "per_landscape": [
+            {
+              "landscape_id": "Madre_Selva",
+              "logscore_gain": 0.08376028596520246,
+              "absolute_fraction_error_reduction": 0.0203348612354792
+            },
+            {
+              "landscape_id": "Mocoa",
+              "logscore_gain": 0.17646403738214111,
+              "absolute_fraction_error_reduction": 0.011761419205381818
+            },
+            {
+              "landscape_id": "Paranapiacaba",
+              "logscore_gain": -0.690549953993099,
+              "absolute_fraction_error_reduction": -0.11715951932942303
+            },
+            {
+              "landscape_id": "RioDoce",
+              "logscore_gain": 0.013201788713260942,
+              "absolute_fraction_error_reduction": 0.016167676467052583
+            },
+            {
+              "landscape_id": "Rio_Itaya",
+              "logscore_gain": -0.03686508499010177,
+              "absolute_fraction_error_reduction": -0.035155219066877574
+            },
+            {
+              "landscape_id": "SaltoMorato",
+              "logscore_gain": -0.000624172954968305,
+              "absolute_fraction_error_reduction": 0.005179628588755036
+            }
+          ]
+        },
+        {
+          "name": "traits_beyond_diet",
+          "previous_model": "D",
+          "added_model": "TD",
+          "role": "primary",
+          "logscore_gain": {
+            "mean": 0.15659098775955504,
+            "positive_landscapes": 4,
+            "zero_landscapes": 0,
+            "negative_landscapes": 2,
+            "landscapes": 6,
+            "delete_one_landscape_mean_min": 0.1013962045965969,
+            "delete_one_landscape_mean_max": 0.24589763935443312,
+            "descriptive_paired_bootstrap_lower_95": -0.05116653005356301,
+            "descriptive_paired_bootstrap_upper_95": 0.34220947565200444,
+            "bootstrap_replicates": 10000
+          },
+          "absolute_fraction_error_reduction": {
+            "mean": 0.07424903924561577,
+            "positive_landscapes": 5,
+            "zero_landscapes": 0,
+            "negative_landscapes": 1,
+            "landscapes": 6,
+            "delete_one_landscape_mean_min": 0.059521110713205275,
+            "delete_one_landscape_mean_max": 0.09044040951443526,
+            "descriptive_paired_bootstrap_lower_95": 0.026381516942924232,
+            "descriptive_paired_bootstrap_upper_95": 0.11849150350261284,
+            "bootstrap_replicates": 10000
+          },
+          "per_landscape": [
+            {
+              "landscape_id": "Madre_Selva",
+              "logscore_gain": -0.031235893058539688,
+              "absolute_fraction_error_reduction": -0.0067078120984817025
+            },
+            {
+              "landscape_id": "Mocoa",
+              "logscore_gain": 0.3847018707134513,
+              "absolute_fraction_error_reduction": 0.12167443990829152
+            },
+            {
+              "landscape_id": "Paranapiacaba",
+              "logscore_gain": -0.2899422702148353,
+              "absolute_fraction_error_reduction": 0.04169556186901391
+            },
+            {
+              "landscape_id": "RioDoce",
+              "logscore_gain": 0.43256490357434574,
+              "absolute_fraction_error_reduction": 0.14788868190766824
+            },
+            {
+              "landscape_id": "Rio_Itaya",
+              "logscore_gain": 0.20936165266821627,
+              "absolute_fraction_error_reduction": 0.015042536175685073
+            },
+            {
+              "landscape_id": "SaltoMorato",
+              "logscore_gain": 0.23409566287469197,
+              "absolute_fraction_error_reduction": 0.12590082771151756
+            }
+          ]
+        },
+        {
+          "name": "traits_without_diet",
+          "previous_model": "B",
+          "added_model": "T",
+          "role": "secondary",
+          "logscore_gain": {
+            "mean": 0.18979182251661286,
+            "positive_landscapes": 5,
+            "zero_landscapes": 0,
+            "negative_landscapes": 1,
+            "landscapes": 6,
+            "delete_one_landscape_mean_min": 0.14400092661582597,
+            "delete_one_landscape_mean_max": 0.2506880336341787,
+            "descriptive_paired_bootstrap_lower_95": 0.05336837480142028,
+            "descriptive_paired_bootstrap_upper_95": 0.3075343034607167,
+            "bootstrap_replicates": 10000
+          },
+          "absolute_fraction_error_reduction": {
+            "mean": 0.07252883516549595,
+            "positive_landscapes": 5,
+            "zero_landscapes": 0,
+            "negative_landscapes": 1,
+            "landscapes": 6,
+            "delete_one_landscape_mean_min": 0.06058686220669788,
+            "delete_one_landscape_mean_max": 0.09073026930596242,
+            "descriptive_paired_bootstrap_lower_95": 0.02555570436225399,
+            "descriptive_paired_bootstrap_upper_95": 0.11433712768986759,
+            "bootstrap_replicates": 10000
+          },
+          "per_landscape": [
+            {
+              "landscape_id": "Madre_Selva",
+              "logscore_gain": -0.11468923307121637,
+              "absolute_fraction_error_reduction": -0.018478335536836338
+            },
+            {
+              "landscape_id": "Mocoa",
+              "logscore_gain": 0.24437647468699453,
+              "absolute_fraction_error_reduction": 0.1001321233405893
+            },
+            {
+              "landscape_id": "Paranapiacaba",
+              "logscore_gain": 0.17041591812817547,
+              "absolute_fraction_error_reduction": 0.10090169526407894
+            },
+            {
+              "landscape_id": "RioDoce",
+              "logscore_gain": 0.4187463020205473,
+              "absolute_fraction_error_reduction": 0.13223869995948634
+            },
+            {
+              "landscape_id": "Rio_Itaya",
+              "logscore_gain": 0.16906544136748192,
+              "absolute_fraction_error_reduction": 0.006965842255875071
+            },
+            {
+              "landscape_id": "SaltoMorato",
+              "logscore_gain": 0.25083603196769433,
+              "absolute_fraction_error_reduction": 0.11341298570978248
+            }
+          ]
+        },
+        {
+          "name": "diet_without_traits",
+          "previous_model": "B",
+          "added_model": "D",
+          "role": "secondary",
+          "logscore_gain": {
+            "mean": -0.04256801522253628,
+            "positive_landscapes": 3,
+            "zero_landscapes": 0,
+            "negative_landscapes": 3,
+            "landscapes": 6,
+            "delete_one_landscape_mean_min": -0.05830934653818041,
+            "delete_one_landscape_mean_max": -0.005043265137025887,
+            "descriptive_paired_bootstrap_lower_95": -0.12258403349417213,
+            "descriptive_paired_bootstrap_upper_95": 0.017212674884393635,
+            "bootstrap_replicates": 10000
+          },
+          "absolute_fraction_error_reduction": {
+            "mean": -0.0181987295633918,
+            "positive_landscapes": 2,
+            "zero_landscapes": 0,
+            "negative_landscapes": 4,
+            "landscapes": 6,
+            "delete_one_landscape_mean_min": -0.02355134303549507,
+            "delete_one_landscape_mean_max": -0.010247798289198556,
+            "descriptive_paired_bootstrap_lower_95": -0.03772587893886855,
+            "descriptive_paired_bootstrap_upper_95": -0.00019616579104119367,
+            "bootstrap_replicates": 10000
+          },
+          "per_landscape": [
+            {
+              "landscape_id": "Madre_Selva",
+              "logscore_gain": 0.0003069459525257834,
+              "absolute_fraction_error_reduction": 0.008564337797124566
+            },
+            {
+              "landscape_id": "Mocoa",
+              "logscore_gain": 0.03613864135568434,
+              "absolute_fraction_error_reduction": -0.009780897362320407
+            },
+            {
+              "landscape_id": "Paranapiacaba",
+              "logscore_gain": -0.23019176565008825,
+              "absolute_fraction_error_reduction": -0.057953385934358004
+            },
+            {
+              "landscape_id": "RioDoce",
+              "logscore_gain": -0.0006168128405374951,
+              "absolute_fraction_error_reduction": 0.0005176945188706816
+            },
+            {
+              "landscape_id": "Rio_Itaya",
+              "logscore_gain": -0.07716129629083612,
+              "absolute_fraction_error_reduction": -0.043231912986687576
+            },
+            {
+              "landscape_id": "SaltoMorato",
+              "logscore_gain": 0.016116196138034056,
+              "absolute_fraction_error_reduction": -0.007308213412980047
+            }
+          ]
+        }
+      ],
+      "aggregation": "mean rows within panel; mean panels within forest; mean forests"
+    }
+  },
+  "execution_summary": {
+    "expected_fits": 104,
+    "diagnostic_passed_fits": 104,
+    "missing_fits": 0,
+    "failed_fits": 0,
+    "invalid_fits": 0,
+    "repaired_fits": 13
+  },
+  "model_fitted_by_this_script": false,
+  "new_independent_holdouts": 0,
+  "score_definition": "Log posterior mean beta-binomial PMF for observed upper counts conditional on recorded totals and effort ratio",
+  "improvement_direction": "Positive logscore gain and positive MAE reduction favor the added model",
+  "aggregation": "Equal rows within each panel, equal panels within each forest, equal forests",
+  "uncertainty_note": "10000 paired forest bootstrap replicates and delete-one-forest means are descriptive; few forests and overlapping training sets",
+  "predictor_collinearity": {
+    "rows_unique_taxa": 24,
+    "columns": 7,
+    "column_names": [
+      "intercept",
+      "log_FL",
+      "log_LD3_FL",
+      "log_LD5_FL",
+      "log_AR",
+      "log_PF",
+      "plant_diet_fraction"
+    ],
+    "rank": 7,
+    "condition_number": 6.499893996503282,
+    "condition_number_infinite": false,
+    "plant_trait_correlations": {
+      "log_FL": -0.2658379160486653,
+      "log_LD3_FL": 0.8091786937080321,
+      "log_LD5_FL": 0.7610790073974115,
+      "log_AR": -0.597302783734595,
+      "log_PF": 0.5480095863495033
+    },
+    "predictor_only": true,
+    "additional_support_gate": false,
+    "interpretation": "Descriptive collinearity check; not coefficient identifiability or a causal test"
+  },
+  "limitations": [
+    "Source-coded plant fraction does not measure local prey/fruit supply",
+    "Conditional prediction does not establish causation or mediation",
+    "Plant fraction and morphology can be phylogenetically correlated",
+    "Few landscapes and overlapping training sets; modes cover different populations",
+    "Recorded capture allocation is not detection-corrected use, continuous height, or 3D occupancy",
+    "Source admission and taxon concepts remain unchanged; original99-row v10/v11 results remain intact",
+    "Primary increments describe conditional predictive information, not independent causal effects or mediation.",
+    "The four models were refitted on one 91-row diet-complete cohort; the old 99-row M2 is not a comparator.",
+    "Holdout modes cover different taxa and forests and cannot identify the effect of taxonomic distance.",
+    "Missing/failed fits block their whole mode; valid raw row predictions can be retained but are marked incomplete.",
+    "Latent predictor reconstruction verifies numerical implementation; it is not new ecological replication."
+  ]
+}

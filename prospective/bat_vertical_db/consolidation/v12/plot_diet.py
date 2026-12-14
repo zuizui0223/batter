@@ -104,7 +104,7 @@ def main():
     style()
     fig, axes = plt.subplots(3, 2, figsize=(12.0, 10.7),
                              gridspec_kw={"width_ratios": [1.0, 1.17]})
-    fig.subplots_adjust(left=.075, right=.975, bottom=.145, top=.86, hspace=.62, wspace=.48)
+    fig.subplots_adjust(left=.075, right=.975, bottom=.145, top=.825, hspace=.67, wspace=.48)
     fig.suptitle("Trait and diet information in vertical capture prediction", x=.075, y=.974,
                  ha="left", fontsize=16, fontweight="bold")
     fig.text(.075, .935, "BatVerticalDB v12 | Same diet-complete cohort and folds for B, T, D and TD", fontsize=10.8)

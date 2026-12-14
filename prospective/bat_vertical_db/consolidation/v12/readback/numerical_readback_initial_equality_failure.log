@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/4bf21a9e4c02/batter/prospective/bat_vertical_db/consolidation/v12/numerical_readback.py", line 523, in <module>
+    main()
+  File "/workspace/scratch/4bf21a9e4c02/batter/prospective/bat_vertical_db/consolidation/v12/numerical_readback.py", line 484, in main
+    scores[key], params, receipt = replay_fit(key, ctx['specs'][key], ctx, args.result_dir)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4bf21a9e4c02/batter/prospective/bat_vertical_db/consolidation/v12/numerical_readback.py", line 304, in replay_fit
+    recomputed_diagnostics = diagnose(a, eta, meta['diagnostics'])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4bf21a9e4c02/batter/prospective/bat_vertical_db/consolidation/v12/numerical_readback.py", line 221, in diagnose
+    require(np.isfinite(a).all() and np.allclose(a, b, rtol=2e-7, atol=2e-7),
+  File "/workspace/scratch/4bf21a9e4c02/batter/prospective/bat_vertical_db/consolidation/v12/numerical_readback.py", line 44, in require
+    raise ValueError(message)
+ValueError: Recomputed diagnostic differs: predictive_max_rhat
