@@ -13,6 +13,7 @@ import csv
 import datetime as dt
 import gzip
 import hashlib
+import io
 import json
 import math
 from pathlib import Path, PurePosixPath
@@ -232,10 +233,19 @@ def readcsv(path):
 def verify_v12_reference(root, design):
     reference = design["v12_reference"]
     check_hash_map(root, reference["readback_pins"], V12_REFERENCE_FILES)
+    reference_audit = load(HERE / "VERIFIER_REFERENCE_PINS.json")
+    require(reference_audit["status"] == "PINNED_PRIOR_INDEPENDENT_VERIFICATION_REFERENCE",
+            "Prior independent verification reference was not pinned")
+    prior_pins = reference_audit["reference_files"]
+    require(sha(root / "numerical_readback.json") == prior_pins["readback/numerical_readback.json"]["sha256"]
+            and all(record["source_commit"] == reference["final_readback_commit"]
+                    and record["exact_bytes_equal_committed_reference"] is True for record in prior_pins.values()),
+            "Prior independent receipt differs from its immutable committed reference")
     prior = load(root / "numerical_readback.json")
     require(prior["status"] == "PASSED_INDEPENDENT_NUMERICAL_READBACK"
             and prior["fits"] == 104 and prior["released_prediction_rows"] == 1128
             and prior["source_pins"]["design_manifest_sha256"] == reference["design_manifest_sha256"]
+            and prior["verifier_sha256"] == prior_pins["numerical_readback.py"]["sha256"]
             and prior["diagnostics_recomputed_all_fits"] is True
             and prior["bootstrap_intervals_independently_recomputed"] is True,
             "Prior v12 independent evidence is incomplete or references another design")
@@ -245,6 +255,7 @@ def verify_v12_reference(root, design):
     canonical = gzip.decompress(base64.b64decode((V12 / "design_manifest.json.gz.b64").read_bytes()))
     require(hashlib.sha256(canonical).hexdigest() == reference["design_manifest_sha256"], "Old canonical design changed")
     return {"reference": reference, "numerical_readback_sha256": sha(root / "numerical_readback.json"),
+            "reference_pins_sha256": sha(HERE / "VERIFIER_REFERENCE_PINS.json"),
             "canonical_design_bytes": canonical}
 
 
@@ -298,9 +309,61 @@ def verify_source_and_delivery(inp, prepared, result, design, contract, pins, ga
                 and delivery["input_and_fold_semantics_checked_by_runner"] is True,
                 "Worker did not receive the exact frozen scientific design: " + str(path))
         require(sha(path.with_name("design_manifest.json")) == pins["design_manifest_sha256"], "Delivered worker design bytes changed")
+    input_payload = (HERE / "frozen_inputs.zip.b64").read_bytes()
+    input_archive = base64.b64decode(input_payload, validate=True)
+    input_delivery_pins = {
+        "zip_sha256": hashlib.sha256(input_archive).hexdigest(),
+        "payload_sha256": hashlib.sha256(input_payload).hexdigest(),
+        "materializer_sha256": sha(HERE / "materialize_frozen_inputs.py"),
+    }
+    with zipfile.ZipFile(io.BytesIO(input_archive)) as archive:
+        require(len(archive.namelist()) == len(design["input_pins"]) == 11
+                and set(archive.namelist()) == set(design["input_pins"])
+                and archive.testzip() is None, "Frozen input delivery container roster/CRC differs")
+        for name, digest in design["input_pins"].items():
+            require(hashlib.sha256(archive.read(name)).hexdigest() == digest == sha(inp / name),
+                    "Frozen delivery input bytes differ: " + name)
+    local_delivery = load(HERE / "INPUT_DELIVERY_LOCAL_CHECK.json")
+    require(local_delivery["status"] == "EXACT_INPUT_DELIVERY_AND_IDENTICAL_PRIOR_CHECK_PASSED"
+            and local_delivery["original_prior_receipt_identical"] is True
+            and local_delivery["all11_frozen_input_hashes_passed"] is True
+            and local_delivery["contract_model_design_or_numerical_data_changed"] is False
+            and local_delivery["identical_prior_receipt_sha256"] == sha(HERE / "prefit/prior_predictive.json"),
+            "Exact input delivery did not preserve the original pre-fit numerical check")
+    input_deliveries = sorted((result / "execution").glob("ci_*/source_preparation/input_delivery_receipt.json"))
+    gate("sixteen_exact_input_deliveries", len(input_deliveries) == 16,
+         [str(p.relative_to(result)) for p in input_deliveries])
+    require({p.parent for p in input_deliveries} == {p.parent for p in delivery_paths},
+            "Worker input-delivery and design-delivery owners differ")
+    for path in input_deliveries:
+        delivery = load(path)
+        require(delivery["status"] == "EXACT_FROZEN_INPUT_BYTES_DELIVERED"
+                and delivery["input_file_count"] == 11 and delivery["input_sha256"] == design["input_pins"]
+                and delivery["design_manifest_sha256"] == pins["design_manifest_sha256"]
+                and delivery["contract_sha256"] == pins["contract_sha256"]
+                and delivery["data_or_model_amended"] is False
+                and all(delivery[name] == digest for name, digest in input_delivery_pins.items())
+                and sha(path) == local_delivery["input_delivery_receipt_sha256"],
+                "Worker did not receive the exact11 original frozen inputs: " + str(path))
+    diagnosis = load(HERE / "INPUT_DELIVERY_DIAGNOSIS.json")
+    require(diagnosis["status"] == "PASS_SAME_LOGICAL_DATABASE_DIFFERENT_SQLITE_STORAGE_BYTES"
+            and diagnosis["logical_table_count"] == 29 and diagnosis["logical_total_rows"] == 24619
+            and diagnosis["sqlite_allocated_content_differences"] == 0
+            and diagnosis["source_files_modified"] is False and diagnosis["scientific_frozen_files_modified"] is False,
+            "SQLite input-delivery diagnosis does not establish unchanged logical data")
+    preflight = load(HERE / "PREFLIGHT_STOP_RECEIPT.json")
+    require(preflight["status"] == "ALL16_STOPPED_BEFORE_ANY_CV_FIT"
+            and preflight["posterior_fits_started"] == 0 and len(preflight["workers"]) == 16
+            and all(worker["fit_started"] is False for worker in preflight["workers"])
+            and preflight["model_data_contract_changed"] is False,
+            "Initial input-delivery stop was not verified as pre-fit")
     return source_files, {"primary_source_evidence_sha256": sha(evidence_path), "source_review_sha256": sha(review_path),
                           "source_count_cells_checked": 112, "source_count_cell_mismatches": 0,
                           "worker_exact_design_delivery_receipts": len(delivery_paths),
+                          "worker_exact_input_delivery_receipts": len(input_deliveries),
+                          "input_delivery_pins": input_delivery_pins,
+                          "sqlite_input_delivery_diagnosis_sha256": sha(HERE / "INPUT_DELIVERY_DIAGNOSIS.json"),
+                          "initial_preflight_stop_receipt_sha256": sha(HERE / "PREFLIGHT_STOP_RECEIPT.json"),
                           "local_evidence_pins": evidence["local_evidence_pins"]}
 
 
@@ -448,6 +511,7 @@ No new independent ecological data were added.
 - inputs/v13/: prepared 109-row cohort, K24 principal covariance, all 45 candidate folds and 35 training jobs.
 - code/v13/: current preparation, frozen producer/contract, scoring, plotting, verification and packaging code.
 - code/v13/SOURCE_PRIMARY_EVIDENCE.json and SOURCE_REVIEW_ja.md:112-cell source audit with URLs, locators and limitations.
+- code/v13/frozen_inputs.zip.b64: exact original11-file input bytes; the original pre-fit hashes remain unchanged.
 - code/v10/: the four retained numerical dependencies imported by v13.
 - references/v12/: frozen prior design, identical K24 and seven pinned score inputs plus the prior independent numerical receipt.
 - provenance/source_audit/: the original small audit documents referenced by the source-evidence receipt.
@@ -471,6 +535,7 @@ Use Python3.12.16 and the pinned dependencies. From the extracted archive root:
     python -m pip install -r code/v10/requirements.txt
     python code/v13/prepare_expansion.py --input-dir inputs/v09 --out-dir rebuilt_v13_inputs --v12-design-dir references/v12 --v12-readback-dir references/v12/readback
     python code/v13/materialize_frozen_design.py --out-dir delivered_frozen_design
+    python code/v13/materialize_frozen_inputs.py --design-manifest delivered_frozen_design/design_manifest.json --out-dir delivered_original_inputs --receipt delivered_frozen_design/input_delivery_receipt.json
     python code/v13/summarize_expansion.py --design-dir inputs/v13 --result-dir results --out-dir replay_readback --v12-readback-dir references/v12/readback
     python code/v13/numerical_readback.py --input-dir inputs/v09 --design-manifest inputs/v13/design_manifest.json --result-dir results --readback-dir replay_readback --v12-readback-dir references/v12/readback
     python code/v13/plot_expansion.py --readback-dir replay_readback
@@ -482,6 +547,13 @@ independently verifies source pins, indexed observations, support membership and
 Replay scoring uses the already delivered canonical inputs/v13 directory. Regenerated local diagnostic
 bytes are not substituted for that frozen design. Historical workflows, ownership and delivery records
 are retained without archive containers or duplicate posterior directories.
+
+The initial sixteen workers stopped at the input hash gate before fitting because their upstream
+SQLite file was physically different from the already pinned database. INPUT_DELIVERY_DIAGNOSIS.json
+establishes equality of all29 logical tables and locates every differing byte outside active data.
+The delivery repair distributes all eleven original pinned byte streams exactly, without normalizing
+SQLite, relaxing hashes or changing models. The failed preflight records and sixteen successful input
+delivery receipts are retained. The small encoded input payload is an intentional replay dependency.
 
 The preparation receipt's absolute source path is provenance metadata only and can differ after
 extraction. The numerical replay uses the delivered original prepared bytes in inputs/v13, compares
