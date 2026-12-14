@@ -1,0 +1,46 @@
+{
+  "version": "BatVerticalDB_v10_count_model_20261214",
+  "date_jst": "2026-12-14",
+  "source_design_commit": "07fbc9046fb986ecc427309b8c302aaeeb31d9a7",
+  "source_readback_commit": "7c0703e6bf6b15be8acd026a8edab43cebbe2a0f",
+  "source_actions_run": 49179304310,
+  "source_actions_artifact": 16703611786,
+  "primary_cohort": "capture_gedi_core_n5",
+  "primary_rows": 99,
+  "species_keys": 29,
+  "landscapes": 9,
+  "likelihood": "U|N ~ BetaBinomial(N,p*kappa,(1-p)*kappa)",
+  "offset": "log(E_upper/E_lower)",
+  "priors": {
+    "alpha": "Normal(0,2)",
+    "main_effects": "Normal(0,1)",
+    "interaction": "Normal(0,0.5)",
+    "random_effect_sd": "HalfNormal(1)",
+    "rho": "Beta(1,4)",
+    "kappa": "(1-rho)/rho"
+  },
+  "models": {
+    "M0": "alpha + landscape + offset",
+    "M1": "M0 + phylogenetic species + IID species",
+    "M2": "M1 + log_FL + log_LD3_FL + log_LD5_FL + log_AR + log_PF",
+    "M3": "M2 + foliage_centroid",
+    "M4": "M3 + log_LD5_FL * foliage_centroid"
+  },
+  "sampling_schedule": [
+    {"warmup": 1500, "draws": 1000, "target_accept": 0.95},
+    {"warmup": 2500, "draws": 2000, "target_accept": 0.99}
+  ],
+  "chains": 4,
+  "precision": "float64",
+  "diagnostic_gate": "rank Rhat<1.01; bulk and tail ESS>=400; divergences=0; BFMI>=0.3; record treedepth",
+  "adaptation": "fresh warmup each model and training set; at most one prespecified accuracy/length repair; retain failed attempts",
+  "scaling": "unique training taxon keys and landscapes only",
+  "validation": "exact supported v09 whole-landscape, whole-panel-species and whole-panel-genus folds; cardinality failures retained",
+  "unseen_effects": "joint all29 species prior and all9 landscape effects with TRAIN-only likelihood; shared held landscape draw",
+  "score": "row log posterior predictive mixture PMF; row->panel->landscape->equal forest mean",
+  "paired_comparison": "same rows and successful complete frozen folds for M0-M4; no success-only reranking",
+  "secondary_score": "absolute error in recorded upper fraction; predictive count interval coverage",
+  "interpretation": "retrospective developmental recorded-capture analysis; no new independent holdout or causal 3D occupancy inference",
+  "prior_predictive_seed": 20261214,
+  "no_outcome_based_feature_or_prior_selection": true
+}
