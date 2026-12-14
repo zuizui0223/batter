@@ -1,0 +1,28 @@
+{
+  "status": "PASS_STATIC_CI_INTERFACE_AND_OWNERSHIP_REVIEW",
+  "scope": "Workflow/runner/merger interfaces and artifact layout; not an execution claim for new model fits",
+  "workflow_sha256": "ef0ad67fa3a6eca45cd04acb820445db74e8667ff6fbf0c67a3b23fd744f1796",
+  "merger_sha256": "369b028b8ec1d858120cf4e06e87a9a5598b3f2681d9dbfc115da6814095cedc",
+  "runner_sha256": "cc27deef82ce8146d441af27c1981ff0ad6e1a90b8c3e727f3e91c021316ae34",
+  "contract_sha256": "73e16e286897e2321904bfe51524ef4c426b885d542ef369ab3d7c1c4b0aa3cf",
+  "expected_full_workers": 8,
+  "expected_cv_workers": 32,
+  "expected_total_fit_records": 288,
+  "checks": [
+    "8 full workers, 32 CV workers and 40 distinct artifact owners",
+    "Full worker arguments yield stage full, default shard 0/shards 1, and one model",
+    "All 8 full jobs gate every CV job through job-level needs",
+    "Same-scenario download retains 4 artifact-name subfolders for recursive prerequisite lookup",
+    "Uploaded ci_output, v13_prepared and v14_prepared subtrees match the merger paths",
+    "Runner, contract, scenario offset and original input delivery field names agree",
+    "Every fit starts fresh warmup; posterior reuse is prohibited",
+    "Model source SHA, paired-seed policy, metadata and attempt seed checks agree",
+    "Worker diagnostic aggregate and ordered failed-fit roster are checked against each fit",
+    "Missing, duplicate, reassigned and incomplete fit ownership is rejected before transfer"
+  ],
+  "blocking_issues": [],
+  "nonblocking_hardening_notes": [],
+  "scientific_files_modified": false,
+  "model_fitted_by_review": false,
+  "all_reported_interface_issues_resolved": true
+}

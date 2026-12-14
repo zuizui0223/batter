@@ -1,0 +1,65 @@
+{
+  "status": "PASS_IMPLEMENTATION_AND_OFFSET_FIXTURES_NO_MODEL_FITS",
+  "scenarios": [
+    {
+      "scenario": "ratio_1",
+      "changed_offsets": 8,
+      "unaffected_offsets": 101,
+      "source_rows_unchanged": true,
+      "offset_sha256": "1346f1a116fda2bb9ae1d6dfed41fb41ddaf56d09bed725aaa887697cf8f2bb6",
+      "implementation_checks": {
+        "passed": true,
+        "max_logpmf_error": 9.237055564881302e-14,
+        "heldout_count_and_total_logdensity_changes": {
+          "B": 0.0,
+          "T": 0.0,
+          "D": 0.0,
+          "TD": 0.0
+        },
+        "zero_added_effect_max_eta_difference": 0.0,
+        "effort_offset_orientation": true
+      }
+    },
+    {
+      "scenario": "ratio_5_7",
+      "changed_offsets": 8,
+      "unaffected_offsets": 101,
+      "source_rows_unchanged": true,
+      "offset_sha256": "6635ab4c72e9daf7caf20c29f2f231bf2ea3b3574ad283d28d0ba74b3d55e739",
+      "implementation_checks": {
+        "passed": true,
+        "max_logpmf_error": 9.237055564881302e-14,
+        "heldout_count_and_total_logdensity_changes": {
+          "B": 0.0,
+          "T": 0.0,
+          "D": 0.0,
+          "TD": 0.0
+        },
+        "zero_added_effect_max_eta_difference": 0.0,
+        "effort_offset_orientation": true
+      }
+    }
+  ],
+  "negative_probes": [
+    {
+      "probe": "extra_overlay_row",
+      "rejected": true,
+      "reason": "Effort overlay is not the exact eight source rows"
+    },
+    {
+      "probe": "wrong_ratio",
+      "rejected": true,
+      "reason": "Frozen numerical effort overlay differs: ratio_1"
+    },
+    {
+      "probe": "changed_training_roster",
+      "rejected": true,
+      "reason": "A preserved v13 design field changed: jobs"
+    }
+  ],
+  "original_v13_seeds_verified": 288,
+  "adapter_sha256": "cc27deef82ce8146d441af27c1981ff0ad6e1a90b8c3e727f3e91c021316ae34",
+  "builder_sha256": "c155c02bede085f4416a5c0c8dd6a9ecce1d45351842d80bbc348200a99a282f",
+  "materializer_sha256": "5a743f2b1e3cdd18b2da1493c0002664144de1e35f64ac9d3ddc61cc5387195c",
+  "model_fitted": false
+}

@@ -1,0 +1,124 @@
+{
+  "version": "BatVerticalDB_v14_Guaribas_effort_sensitivity_20261214",
+  "date_jst": "2026-12-14",
+  "cohort": "capture_jdf_diet_n5",
+  "rows": 109,
+  "taxon_keys": 24,
+  "forests": 13,
+  "source_head_before_v14": "b11d968a64e06b8f2f1efdb7c628fc1c2c9f6d07",
+  "source_code_sha256": "cc27deef82ce8146d441af27c1981ff0ad6e1a90b8c3e727f3e91c021316ae34",
+  "design_manifest_sha256": "f15aa47be0c7815151f3924af1ca8dcf0af4744ca4a0fd14e1615e71e3b99a60",
+  "prepare_code_sha256": "c155c02bede085f4416a5c0c8dd6a9ecce1d45351842d80bbc348200a99a282f",
+  "design_document_sha256": "c39e26f5d995ea833ccbb5a04523781e053a8d11c8367fc4ed14394e5cbbb3d4",
+  "v13_source_code_sha256": "b9f3b09f6b858c2c7c9dde79e7b842af17738f964dcf6b987b36d8e1df0b14f7",
+  "v13_contract_sha256": "1855ccc631b058a26e5f1a4cd128c99e61a12cf2ff9258717613cb799079e0dd",
+  "v13_design_manifest_sha256": "a331469bcd60b6394fdb6b54be0a2f4f487e3b8aba55588927b0ecd4c9a52d92",
+  "v13_scorer_sha256": "76eb9477aac2d10ba4165f197faafe8e9ade341b41da8aa1e85bd71642206f7c",
+  "v13_verifier_sha256": "1d6566b2bab677dbe7531f96a393cd30602cc50138fb93d190831654fc236813",
+  "v13_readback_pins": {
+    "row_predictions.csv": "b437ff478d93df9204140e05f08099a50a1b8ae6a73d69bbdfe66ab17bf8fb97",
+    "summary.json": "d5761d8d1ac8464d66760160a4f8459b0e7479ab439c0bd6b3184591b2452ba4",
+    "model_comparison.csv": "327cbd868f06b4c35d03987b465d6575fc6d0e09682e3b4ca31fecc6d6d4aa1b",
+    "per_landscape_scores.csv": "4a01d9341e857b4b38756910e30c8600ff0ba8f6b507148499dce093c8ca24c4",
+    "per_landscape_comparisons.csv": "19800743832617581eb9a04360b4057e73861f4f28a210a534ccacc473b5c595",
+    "execution_completeness.json": "f1f657e7048683582694522cd7bbb031e41bb8f98c20a47ec8d8a0f8e6510874",
+    "scoring_receipt.json": "5f8cdc2570c65e795822421c8e63918cf9fcbfba81aa1d005783bbdf4a6b4d64",
+    "numerical_readback.json": "e9dd2cdcd5e7c4249bbe5bd54d20723e0a4d1a7b7fcf11294858cb3bc520ec8c"
+  },
+  "v10_source_code_sha256": "8433726bee1ed4d4df641480243e8a381751636626c76c0d0815bba5e4b58b71",
+  "v10_contract_sha256": "ff412d9916c6a6bedcef3d251e8ecebf97c375bbbcdb8764d548d6c5a3dd3567",
+  "requirements_sha256": "23cbb4b0852cb28be4756995d308c73f3e6c23abfca6bcc954683baa9935644d",
+  "runtime_versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "jax": "0.6.2",
+    "numpyro": "0.19.0",
+    "arviz": "0.22.0",
+    "x64": true,
+    "python": "3.12.16"
+  },
+  "python_major_minor": "3.12",
+  "scenario_ids": [
+    "ratio_1",
+    "ratio_5_7"
+  ],
+  "scenario_ratios": {
+    "ratio_1": 1.0,
+    "ratio_5_7": 0.7142857142857143
+  },
+  "nominal_ratio": 0.8571428571428571,
+  "models": {
+    "B": "M1 refit on109: effort+landscape+phylo+IIDtaxon",
+    "T": "B+5JDFtraits",
+    "D": "B+plant_fraction",
+    "TD": "B+5JDFtraits+plant_fraction"
+  },
+  "primary_contrasts": [
+    "TD-T",
+    "TD-D"
+  ],
+  "secondary_contrasts": [
+    "T-B",
+    "D-B"
+  ],
+  "priors": {
+    "alpha": "Normal(0,2)",
+    "trait_beta": "independent Normal(0,1)",
+    "theta_diet": "Normal(0,1)",
+    "random_effect_sd": "HalfNormal(1)",
+    "rho": "Beta(1,4)",
+    "kappa": "(1-rho)/rho"
+  },
+  "sampling_schedule": [
+    {
+      "warmup": 1500,
+      "draws": 1000,
+      "target_accept": 0.95
+    },
+    {
+      "warmup": 2500,
+      "draws": 2000,
+      "target_accept": 0.99
+    }
+  ],
+  "chains": 4,
+  "precision": "float64",
+  "diagnostic_gate": "rank Rhat<1.01; bulk and tail ESS>=400; divergences=0; BFMI>=0.3; record treedepth",
+  "repair_policy": "one fixed longer/tighter attempt iff first diagnostics fail; no score-based selection",
+  "scaling": "unique training taxon keys only; same cardinality floors and no unused GEDI predictor check",
+  "phylogeny": "Named24-key principal submatrix of verified K29; no renormalization; all24latent species jointly predicted",
+  "unseen_effects": "All13landscape and24taxon effects, train-only likelihood; held landscape shared across its rows",
+  "observation": "Upper recorded captures conditional on total and effort; no detection correction",
+  "likelihood": "U|N ~ BetaBinomial(N,p*kappa,(1-p)*kappa)",
+  "offset": "log(E_upper/E_lower)",
+  "validation": "All45 frozen expanded panel/mode folds;41 supported; no relaxation of 5forests/8keys/5genera or2testkeys",
+  "primary_score": "row log posterior-mixture beta-binomial PMF; row -> panel -> forest; equal forest means",
+  "secondary_score": "MAE and signed bias of observed upper-capture fraction; predictive coverage",
+  "uncertainty": "10000 paired forest-bootstrap replicates; descriptive; delete-one-forest; few forests with overlapping training sets",
+  "release_gate": "All8 full fits pass before any CV; all288 scenario fits completed and passed before joint scenario aggregate release",
+  "expected_full_fits": 8,
+  "expected_cv_fits": 280,
+  "expected_total_fits": 288,
+  "fits_per_scenario": 144,
+  "expected_cv_jobs_per_scenario": 35,
+  "supported_folds_per_scenario": 41,
+  "candidate_folds_per_scenario": 45,
+  "expected_released_prediction_rows": 2912,
+  "shards_per_model": 4,
+  "fit_reuse": false,
+  "first_attempt_seeds": "SHA256 BatV13|fit_key|attempt0; attempt1 fixed repair",
+  "seed_policy": "same_v13_fit_key_attempt_seeds",
+  "all_latent_effects_saved": true,
+  "archived_source_rows_modified": false,
+  "cohort_membership_changed": false,
+  "changed_offset_rows_per_scenario": 8,
+  "affected_training_sets": 31,
+  "unaffected_training_sets": 4,
+  "new_independent_holdout": 0,
+  "prior_outcome_tuning": false,
+  "comparison_reference": "Same v13 targets109/73/73; per-model changes and all4 contrast changes; all forests, Guaribas alone, non-Guaribas forests",
+  "scenario_selection": "Report both source alternatives and nominal; no outcome-based choice or weighting",
+  "interpretation": "Retrospective source-effort sensitivity; observed capture allocation, not detection-corrected occupancy or causal flight mechanism",
+  "independent_prefit_review_code_sha256": "8aca3c4f3bf9b80555dfe823775b5c7fa53e02ac88a6e931c8cbe777ec746f0f",
+  "independent_prefit_review_receipt_sha256": "5c985425c4b2b656a3e4ec8f5ecb30b97a616b8ad780025f4638258675b18a8a"
+}
