@@ -1,0 +1,126 @@
+{
+  "status": "PASSED",
+  "scope": "Two CI fits / 12 held rows only; computational semantics check, no aggregate performance interpretation",
+  "selection": "First filename per strict mode within already available M3 chunk1; chosen without predictive scores",
+  "source_code_sha256": "8433726bee1ed4d4df641480243e8a381751636626c76c0d0815bba5e4b58b71",
+  "contract_sha256": "ff412d9916c6a6bedcef3d251e8ecebf97c375bbbcdb8764d548d6c5a3dd3567",
+  "input_hashes": {
+    "capture_gedi_core_n5.csv": "e448ce0dc2bcd09f0db34c19de875e7ce3136cdba9262da226bb9e5ced35b80d",
+    "fold_membership_and_train_scaling.json": "a3df3737feb1dd5f50dc29ba9cda763f1f89d83882e7d72f6303926d2bf9fc24",
+    "fold_support.csv": "02dd59cc63b8774820a24d22d8ac0fdba4f8c739a96fefd8d3f3df8f3c366b85",
+    "MODEL_SPEC.md": "2d5e99558d002a7af6da8c6bdf7819df3b9a49d5ffaf337880a18fb5a4bb6e13"
+  },
+  "verifier_sha256": "7d66c49932fe4f1730d556d438a71f3569f5e7c50c3285df1b93b922ba5f3abc",
+  "verifier_versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "method": "SciPy stats.betabinom.logpmf; stable beta shapes from saved eta/rho; logmeanexp over all chain draws",
+  "limitation": "CV archives retain eta but not all latent z effects; predictor provenance is checked from frozen code, membership and independent scaling, not a second reconstruction of latent eta",
+  "verifier_development_note": "First checker run omitted the frozen >=2 training keys per panel filter after taxon exclusion. Diagnosed against prepare.py and corrected only this independent checker; frozen fit membership already matched exactly. No model, input or scorer change.",
+  "fits": [
+    {
+      "fit_key": "cv_M3_92b18d1ec339bbc1",
+      "mode": "leave_landscape_and_panel_species",
+      "held_landscape": "RioDoce",
+      "train_pairs": 58,
+      "train_keys": 20,
+      "train_genera": 15,
+      "train_landscapes": 6,
+      "test_rows": 8,
+      "exclusion_unit": "taxon_key",
+      "excluded_taxa": [
+        "artibeus_planirostris",
+        "carollia_perspicillata",
+        "desmodus_rotundus",
+        "glossophaga_soricina",
+        "molossus_molossus",
+        "myotis_nigricans",
+        "sturnira_lilium",
+        "trachops_cirrhosus"
+      ],
+      "held_taxa_absent": true,
+      "held_landscape_absent": true,
+      "post_exclusion_singleton_panel_rows_removed": [
+        "SaltoMorato|capture|pooled|anoura_geoffroyi"
+      ],
+      "full_panel_membership_verified": true,
+      "exact_frozen_membership": true,
+      "scaler_max_abs_errors": {
+        "trait_mean": 0.0,
+        "trait_sd": 0.0,
+        "forest_mean": 0.0,
+        "forest_sd": 0.0
+      },
+      "saved_p_max_abs_error": 2.220446049250313e-16,
+      "ci_versions": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "jax": "0.6.2",
+        "numpyro": "0.19.0",
+        "arviz": "0.22.0",
+        "x64": true
+      },
+      "diagnostic_pass_reported": true,
+      "posterior_draws": 4000,
+      "npz_path": "/workspace/scratch/75cd98a977ef/work/v10_ci_artifacts/bat-vertical-v10-pending-M3-chunk1/payload/fits/cv_M3_92b18d1ec339bbc1.npz",
+      "npz_sha256": "1d367930f97360226738a143fe25f94d773430cf876b6b2a3365da0703b4fa77",
+      "metadata_sha256": "985409e22ef930479f5aa56b0f69def109d376888b01ac83b0ef1aed40147dd5"
+    },
+    {
+      "fit_key": "cv_M3_799f21cce4aceea9",
+      "mode": "leave_landscape_and_panel_genera",
+      "held_landscape": "SaltoMorato",
+      "train_pairs": 69,
+      "train_keys": 23,
+      "train_genera": 16,
+      "train_landscapes": 7,
+      "test_rows": 4,
+      "exclusion_unit": "genus",
+      "excluded_taxa": [
+        "anoura",
+        "carollia",
+        "sturnira",
+        "trachops"
+      ],
+      "held_taxa_absent": true,
+      "held_landscape_absent": true,
+      "post_exclusion_singleton_panel_rows_removed": [],
+      "full_panel_membership_verified": true,
+      "exact_frozen_membership": true,
+      "scaler_max_abs_errors": {
+        "trait_mean": 0.0,
+        "trait_sd": 0.0,
+        "forest_mean": 0.0,
+        "forest_sd": 0.0
+      },
+      "saved_p_max_abs_error": 2.220446049250313e-16,
+      "ci_versions": {
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "scipy": "1.17.0",
+        "jax": "0.6.2",
+        "numpyro": "0.19.0",
+        "arviz": "0.22.0",
+        "x64": true
+      },
+      "diagnostic_pass_reported": true,
+      "posterior_draws": 4000,
+      "npz_path": "/workspace/scratch/75cd98a977ef/work/v10_ci_artifacts/bat-vertical-v10-pending-M3-chunk1/payload/fits/cv_M3_799f21cce4aceea9.npz",
+      "npz_sha256": "aaae3e4fecb6f45a43a30de274d7b7ef4c0332225fd8dcc8db1967a22407710a",
+      "metadata_sha256": "eba1799cab9ba17cfbd1e9cf50d3d8fd42f5c0e9c3fe7f285d53884a0c6e746b"
+    }
+  ],
+  "final_score_comparison": {
+    "status": "PASSED",
+    "rows": 12,
+    "max_abs_differences": {
+      "log_predictive_density": 1.9184653865522705e-13,
+      "predicted_mean_fraction": 0.0,
+      "absolute_fraction_error": 0.0
+    },
+    "released_rows_sha256": "a2a3ea98ac77dfb914c9060041709307a93395016a263795fdd430c55eaa8730",
+    "released_summary_sha256": "e4d76e983a4f92574bc08d6df018ebdb3ac5520fb9a87315f61682e04c377929"
+  }
+}

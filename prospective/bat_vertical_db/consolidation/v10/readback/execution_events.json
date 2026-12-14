@@ -1,0 +1,87 @@
+{
+  "events": [
+    {
+      "time_utc": "2026-12-14T00:24:16Z",
+      "worker": "M0",
+      "session_id": 62218,
+      "observed_exit_code": 137,
+      "observed_shell_message": "Killed",
+      "completed_cv_fits_preserved": 25,
+      "completed_cv_diagnostic_failures": 0,
+      "cause": "External SIGKILL; reason not established by available telemetry",
+      "response": "Resume unchanged frozen model worker with all existing completed outputs verified; remaining3 fits only; preserve original log",
+      "recovery": {
+        "observed_exit_code": 0,
+        "completed_cv_fits": 28,
+        "passed_cv_fits": 28,
+        "frozen_settings_unchanged": true
+      }
+    },
+    {
+      "time_utc": "2026-12-14T00:40:00Z",
+      "time_kind": "approximate observation time; precise kill time not recorded",
+      "worker": "M4",
+      "session_id": 36137,
+      "observed_exit_code": 137,
+      "observed_shell_message": "Killed",
+      "completed_cv_fits_preserved": 10,
+      "completed_cv_diagnostic_failures": 0,
+      "unfinished_fit_key": "cv_M4_154ac4a25a88af80",
+      "unfinished_attempt": 2,
+      "cause": "External SIGKILL; no memory/limit telemetry available, cause not established",
+      "response": "Prepare bounded execution-only fresh-process chunks and process memory telemetry; preserve completed outputs and fixed numerical protocol"
+    },
+    {
+      "time_utc": "2026-12-14T00:55:38Z",
+      "event": "freeze_local_completion_and_move_pending_to_CI",
+      "worker_exits": {
+        "M1": 137,
+        "M2": 130,
+        "M3": 130,
+        "M4_supervisor": 130
+      },
+      "M1_cause": "External SIGKILL; cause unestablished",
+      "M2_M3_M4_action": "Coordinator stopped local processes to allocate remaining fits before CI outputs were observed",
+      "completed_cv_by_model": {
+        "M0": 28,
+        "M1": 19,
+        "M2": 20,
+        "M3": 17,
+        "M4": 12
+      },
+      "pending_cv_by_model": {
+        "M1": 9,
+        "M2": 8,
+        "M3": 11,
+        "M4": 16
+      },
+      "pending_manifest_sha256": "01f3bb58d0921e1c54dc08331d75ab1e8316c416b36005b5d1e568896c9fe1d8",
+      "statistical_model_changed": false,
+      "completed_fits_selected_by_diagnostics": false
+    },
+    {
+      "event": "pending_ci_started",
+      "github_run_id": 49188692889,
+      "github_commit": "b2de8415a2fcc8e06e92e111ae6f545bafb5a073",
+      "frozen_pending_count": 44,
+      "matrix_jobs": 8,
+      "pending_manifest_sha256": "01f3bb58d0921e1c54dc08331d75ab1e8316c416b36005b5d1e568896c9fe1d8",
+      "ownership_fixed_before_ci_outputs": true,
+      "statistical_model_changed": false,
+      "local_workers_stopped": true
+    },
+    {
+      "event": "pending_ci_finished_and_merged",
+      "recorded_utc": "2026-12-14T01:13:15.575886+00:00",
+      "github_run_id": 49188692889,
+      "ci_jobs_succeeded": 8,
+      "ci_completed_and_passed": 44,
+      "frozen_local_completed_and_passed": 96,
+      "full_completed_and_passed": 5,
+      "total_final_fits": 145,
+      "owner_merge_receipt": "final_owner_readback_receipt.json",
+      "statistical_model_changed": false,
+      "overwrites": 0
+    }
+  ]
+}

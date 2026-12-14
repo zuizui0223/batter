@@ -1,0 +1,469 @@
+{
+  "status": "COMPLETED_MONTE_CARLO_PRECISION_DIAGNOSTIC",
+  "generated_utc": "2026-12-14T00:45:21.932757+00:00",
+  "mode": "leave_landscape",
+  "fit_count": 45,
+  "landscapes": 9,
+  "method": {
+    "role": "First-order delta-method precision diagnostic of Monte Carlo computation only; not a statistical confidence interval, new fit gate, or rerun-selection rule.",
+    "likelihood": "SciPy beta-binomial logPMF from the saved joint eta/rho posterior draws.",
+    "logscore_influence": "For each row r, w_dr=Pr(U_r|N_r,p_dr,rho_d), mu_r=mean_d(w_dr). For each joint draw d, g_LPS(d)=sum_r a_r*(w_dr/mu_r-1). ArviZ mcse(method=mean) of g_LPS estimates MCSE of the panel-balanced forest log score.",
+    "mae_influence": "g_MAE(d)=sum_r a_r*sign(mean(p_r)-U_r/N_r)*(p_dr-mean(p_r)). ArviZ mcse(method=mean) is a first-order approximation; rows with abs(mean(p_r)-U_r/N_r)<3*MCSE(mean(p_r)) are explicitly flagged because the absolute-value derivative may be unstable.",
+    "weights": "a_r=1/(number_of_panels_in_forest * rows_in_its_panel). Joint chain/draw indices are retained across every row; row independence is never assumed within a fit.",
+    "between_fit_variance": "Sum Monte Carlo variances for two independently seeded model fits. For the equally weighted mean of9 forests, sum the9 paired variances and divide by9^2. This independence concerns conditional simulation errors, not biological sampling uncertainty.",
+    "seed_check": "All45 retained final attempts have distinct recorded RNG seeds.",
+    "near_zero_label": "A gain within3 MCSE of zero is a descriptive sensitivity flag for its displayed sign, not a hypothesis test.",
+    "primary_scores_modified": false,
+    "fit_files_modified": false,
+    "model_code_modified": false,
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "arviz": "0.22.0"
+  },
+  "primary_score_max_absolute_recomputation_difference": 5.1514348342607263e-14,
+  "model_mean_precision": [
+    {
+      "model": "M0",
+      "log_predictive_density": -2.879658568560309,
+      "log_predictive_density_mcse": 0.0018764955218611057,
+      "absolute_fraction_error": 0.2631822575359247,
+      "absolute_fraction_error_mcse_first_order": 0.0004116539246922693
+    },
+    {
+      "model": "M1",
+      "log_predictive_density": -2.600545286571089,
+      "log_predictive_density_mcse": 0.002316246419706179,
+      "absolute_fraction_error": 0.19443870570211488,
+      "absolute_fraction_error_mcse_first_order": 0.0002835224877166403
+    },
+    {
+      "model": "M2",
+      "log_predictive_density": -2.5798832806800047,
+      "log_predictive_density_mcse": 0.0017119379944959233,
+      "absolute_fraction_error": 0.18422487909913873,
+      "absolute_fraction_error_mcse_first_order": 0.00022851738013279877
+    },
+    {
+      "model": "M3",
+      "log_predictive_density": -2.613769145135386,
+      "log_predictive_density_mcse": 0.0024825226991046427,
+      "absolute_fraction_error": 0.19266405963038347,
+      "absolute_fraction_error_mcse_first_order": 0.000387131150453277
+    },
+    {
+      "model": "M4",
+      "log_predictive_density": -2.661909265500837,
+      "log_predictive_density_mcse": 0.002612885860074116,
+      "absolute_fraction_error": 0.20003255928610197,
+      "absolute_fraction_error_mcse_first_order": 0.00039941115690373037
+    }
+  ],
+  "increments": [
+    {
+      "scope": "equal_mean_of_9_landscapes",
+      "landscape_id": "",
+      "previous_model": "M0",
+      "added_model": "M1",
+      "logscore_gain": 0.2791132819892208,
+      "logscore_gain_mcse": 0.0029809785172601423,
+      "logscore_gain_over_mcse": 93.63143020760766,
+      "logscore_gain_within_3_mcse_of_zero": false,
+      "absolute_error_reduction": 0.06874355183380988,
+      "absolute_error_reduction_mcse_first_order": 0.0004998439303978603,
+      "absolute_error_reduction_over_mcse": 137.5300321824297,
+      "absolute_error_reduction_within_3_mcse_of_zero": false,
+      "mae_near_kink_rows_across_models": 4,
+      "point_positive_logscore_landscapes": 8,
+      "point_positive_mae_reduction_landscapes": 8,
+      "logscore_signs_near_zero_at_3_mcse": [],
+      "mae_signs_near_zero_at_3_mcse": [],
+      "positive_mae_signs_near_zero_at_3_mcse": []
+    },
+    {
+      "scope": "equal_mean_of_9_landscapes",
+      "landscape_id": "",
+      "previous_model": "M1",
+      "added_model": "M2",
+      "logscore_gain": 0.020662005891083704,
+      "logscore_gain_mcse": 0.002880230750096321,
+      "logscore_gain_over_mcse": 7.173732830396565,
+      "logscore_gain_within_3_mcse_of_zero": false,
+      "absolute_error_reduction": 0.010213826602976154,
+      "absolute_error_reduction_mcse_first_order": 0.00036414996095536045,
+      "absolute_error_reduction_over_mcse": 28.04840779381059,
+      "absolute_error_reduction_within_3_mcse_of_zero": false,
+      "mae_near_kink_rows_across_models": 2,
+      "point_positive_logscore_landscapes": 6,
+      "point_positive_mae_reduction_landscapes": 8,
+      "logscore_signs_near_zero_at_3_mcse": [
+        "Amana",
+        "Mocoa",
+        "Paracou"
+      ],
+      "mae_signs_near_zero_at_3_mcse": [
+        "Paranapiacaba"
+      ],
+      "positive_mae_signs_near_zero_at_3_mcse": [
+        "Paranapiacaba"
+      ]
+    },
+    {
+      "scope": "equal_mean_of_9_landscapes",
+      "landscape_id": "",
+      "previous_model": "M2",
+      "added_model": "M3",
+      "logscore_gain": -0.03388586445538132,
+      "logscore_gain_mcse": 0.0030155680474113866,
+      "logscore_gain_over_mcse": -11.236975562355326,
+      "logscore_gain_within_3_mcse_of_zero": false,
+      "absolute_error_reduction": -0.008439180531244737,
+      "absolute_error_reduction_mcse_first_order": 0.00044954501518094475,
+      "absolute_error_reduction_over_mcse": -18.77271518147724,
+      "absolute_error_reduction_within_3_mcse_of_zero": false,
+      "mae_near_kink_rows_across_models": 3,
+      "point_positive_logscore_landscapes": 3,
+      "point_positive_mae_reduction_landscapes": 1,
+      "logscore_signs_near_zero_at_3_mcse": [
+        "Amana",
+        "BDFFP",
+        "SaltoMorato"
+      ],
+      "mae_signs_near_zero_at_3_mcse": [
+        "Amana",
+        "Mocoa",
+        "Rio_Itaya",
+        "SaltoMorato"
+      ],
+      "positive_mae_signs_near_zero_at_3_mcse": [
+        "SaltoMorato"
+      ]
+    },
+    {
+      "scope": "equal_mean_of_9_landscapes",
+      "landscape_id": "",
+      "previous_model": "M3",
+      "added_model": "M4",
+      "logscore_gain": -0.04814012036545106,
+      "logscore_gain_mcse": 0.0036041769475630703,
+      "logscore_gain_over_mcse": -13.356758301781088,
+      "logscore_gain_within_3_mcse_of_zero": false,
+      "absolute_error_reduction": -0.007368499655718532,
+      "absolute_error_reduction_mcse_first_order": 0.0005562371795470472,
+      "absolute_error_reduction_over_mcse": -13.247046272093533,
+      "absolute_error_reduction_within_3_mcse_of_zero": false,
+      "mae_near_kink_rows_across_models": 3,
+      "point_positive_logscore_landscapes": 3,
+      "point_positive_mae_reduction_landscapes": 4,
+      "logscore_signs_near_zero_at_3_mcse": [
+        "Amana",
+        "Madre_Selva",
+        "Mocoa",
+        "Rio_Itaya",
+        "SaltoMorato"
+      ],
+      "mae_signs_near_zero_at_3_mcse": [
+        "Amana",
+        "BDFFP",
+        "Madre_Selva",
+        "Mocoa",
+        "Rio_Itaya",
+        "SaltoMorato"
+      ],
+      "positive_mae_signs_near_zero_at_3_mcse": [
+        "Amana",
+        "BDFFP",
+        "Rio_Itaya"
+      ]
+    }
+  ],
+  "mae_nondifferentiability_flag_count": 8,
+  "mae_nondifferentiability_flags": [
+    {
+      "fit_key": "cv_M0_2d16f1d499bc6f9f",
+      "landscape_id": "Amana",
+      "model": "M0",
+      "pair_id": "Amana|capture|pooled|carollia_perspicillata",
+      "observed_fraction": 0.2185430463576159,
+      "mean_probability": 0.21483831877731854,
+      "mean_probability_mcse": 0.0019162037653934862,
+      "absolute_margin": 0.0037047275802973567,
+      "margin_over_mcse": 1.933368281184127,
+      "forest_row_weight": 0.058823529411764705
+    },
+    {
+      "fit_key": "cv_M0_53037d238e0c7eaf",
+      "landscape_id": "Madre_Selva",
+      "model": "M0",
+      "pair_id": "Madre_Selva|capture|nonflooded2012|vampyressa_thyone",
+      "observed_fraction": 0.6,
+      "mean_probability": 0.5958064777827572,
+      "mean_probability_mcse": 0.0028977117405523554,
+      "absolute_margin": 0.004193522217242784,
+      "margin_over_mcse": 1.44718405166258,
+      "forest_row_weight": 0.03333333333333333
+    },
+    {
+      "fit_key": "cv_M3_53037d238e0c7eaf",
+      "landscape_id": "Madre_Selva",
+      "model": "M3",
+      "pair_id": "Madre_Selva|capture|nonflooded2012|phyllostomus_discolor",
+      "observed_fraction": 0.7,
+      "mean_probability": 0.7021722177885713,
+      "mean_probability_mcse": 0.0018744835786747007,
+      "absolute_margin": 0.002172217788571351,
+      "margin_over_mcse": 1.1588353257845847,
+      "forest_row_weight": 0.03333333333333333
+    },
+    {
+      "fit_key": "cv_M3_53037d238e0c7eaf",
+      "landscape_id": "Madre_Selva",
+      "model": "M3",
+      "pair_id": "Madre_Selva|capture|pooled|platyrrhinus_helleri",
+      "observed_fraction": 0.7333333333333333,
+      "mean_probability": 0.7354628491251788,
+      "mean_probability_mcse": 0.0017956027885327088,
+      "absolute_margin": 0.0021295157918455043,
+      "margin_over_mcse": 1.185961508550371,
+      "forest_row_weight": 0.047619047619047616
+    },
+    {
+      "fit_key": "cv_M4_53037d238e0c7eaf",
+      "landscape_id": "Madre_Selva",
+      "model": "M4",
+      "pair_id": "Madre_Selva|capture|pooled|platyrrhinus_helleri",
+      "observed_fraction": 0.7333333333333333,
+      "mean_probability": 0.7340196395164684,
+      "mean_probability_mcse": 0.0016181035327112942,
+      "absolute_margin": 0.0006863061831351436,
+      "margin_over_mcse": 0.4241423180043177,
+      "forest_row_weight": 0.047619047619047616
+    },
+    {
+      "fit_key": "cv_M2_585003246df9ccad",
+      "landscape_id": "RioDoce",
+      "model": "M2",
+      "pair_id": "RioDoce|capture|pooled|desmodus_rotundus",
+      "observed_fraction": 0.05405405405405406,
+      "mean_probability": 0.055861139448468315,
+      "mean_probability_mcse": 0.0007926566440675225,
+      "absolute_margin": 0.0018070853944142581,
+      "margin_over_mcse": 2.279783318463324,
+      "forest_row_weight": 0.125
+    },
+    {
+      "fit_key": "cv_M1_58f0eb4ced8728cc",
+      "landscape_id": "SaltoMorato",
+      "model": "M1",
+      "pair_id": "SaltoMorato|capture|pooled|sturnira_lilium",
+      "observed_fraction": 0.42105263157894735,
+      "mean_probability": 0.41553903373627493,
+      "mean_probability_mcse": 0.0019851830778130864,
+      "absolute_margin": 0.005513597842672413,
+      "margin_over_mcse": 2.7773749959355345,
+      "forest_row_weight": 0.25
+    },
+    {
+      "fit_key": "cv_M0_6a162e88818bb7e0",
+      "landscape_id": "BDFFP",
+      "model": "M0",
+      "pair_id": "BDFFP|capture|pooled|tonatia_saurophila",
+      "observed_fraction": 0.3,
+      "mean_probability": 0.30325717193772905,
+      "mean_probability_mcse": 0.0021835636902512536,
+      "absolute_margin": 0.003257171937729064,
+      "margin_over_mcse": 1.4916770929426266,
+      "forest_row_weight": 0.09090909090909091
+    }
+  ],
+  "source_code_sha256": "8433726bee1ed4d4df641480243e8a381751636626c76c0d0815bba5e4b58b71",
+  "contract_sha256": "ff412d9916c6a6bedcef3d251e8ecebf97c375bbbcdb8764d548d6c5a3dd3567",
+  "diagnostic_code_sha256": "69841409ed2ce7f81baaa80290dad7801403ae3eb3879109b5dee2f7c4138028",
+  "primary_score_csv_sha256": "ac1f09b1f29f410859471cb883b02c86a1ab4e823c23e51545963c7ba7726ca3",
+  "primary_comparison_csv_sha256": "c442ed57ef1856abc85d3eef7efdc51d7de5e8e7a60716a4be3813c08a52f4e4",
+  "verified_fit_hashes": {
+    "cv_M0_2d16f1d499bc6f9f": {
+      "metadata_sha256": "720bd997fcb193376d7dca639ed05a114c040c5c7bc1e16dc7d26315a8b2a3bf",
+      "posterior_sha256": "a44ab4ce755cc639bf40c6659a2f3364be0071275f083422ec61b810196331f3"
+    },
+    "cv_M1_2d16f1d499bc6f9f": {
+      "metadata_sha256": "c9b18352b5ec245b6a9d0258c44e281bc42098d3072776e2de0cbf232c196314",
+      "posterior_sha256": "b304e6c8e8c01eea269a26409b190c3307d73971812ae3ac5cb7988c239d7abd"
+    },
+    "cv_M2_2d16f1d499bc6f9f": {
+      "metadata_sha256": "f298bffb638581dec67dae87f0a980b6ff9dba5cc351f1c1aa904d5dd9a8ed4b",
+      "posterior_sha256": "506612b58f731a90eda435943504df8ecc2dca3b5223347ea6daa0b2a9a2be7b"
+    },
+    "cv_M3_2d16f1d499bc6f9f": {
+      "metadata_sha256": "ecb4c051ccc01ec7077451783641951d87893ac019bb268754b1f7eac9f927d1",
+      "posterior_sha256": "4e06f2dfe266b82d6ed7a80c862a0915e5e47a86b2b9cd2824759c2a3c40c324"
+    },
+    "cv_M4_2d16f1d499bc6f9f": {
+      "metadata_sha256": "25ee5ef1694288508743e8d739a49a71f7dec8e8a4af663a5dec7c192b81efb6",
+      "posterior_sha256": "8598ab8ded7803522d83f3801750196fedcc5da06a78f09b8752a00904d29ba8"
+    },
+    "cv_M0_53037d238e0c7eaf": {
+      "metadata_sha256": "59dac3c21c084d980e7ccc7f070b28a06742965ca2fc65ebbb7c09efde974248",
+      "posterior_sha256": "bfb26ba1a645d93a2b51c965b98f94ffbedb461cda5491e45c2aefd4ed265181"
+    },
+    "cv_M1_53037d238e0c7eaf": {
+      "metadata_sha256": "ace53336130c2eeee78be0c5f13bd7174baa12ad3f971d124aa98d71a80e901d",
+      "posterior_sha256": "6814697fc9510256cc931b21cd0588f40ae30e1f4806b9c6ab22444605fc3599"
+    },
+    "cv_M2_53037d238e0c7eaf": {
+      "metadata_sha256": "fdb12aea507820f0681aec7168b7c0d0de18a28a96a220c995c981eb3bd5421c",
+      "posterior_sha256": "2b63d48e83a83ce5a86c7831c18e220a92c97832ebdea2e6312599a2b260d5e7"
+    },
+    "cv_M3_53037d238e0c7eaf": {
+      "metadata_sha256": "d0959dbaecca540ff0e83cf8d49eec0c4e16a006629bd3eb8cba7ff58dbc8e31",
+      "posterior_sha256": "862a0cda513b7a26ea08aad40fd82b7ad5abd2f647dcbe62ed40c8ea282d2fbb"
+    },
+    "cv_M4_53037d238e0c7eaf": {
+      "metadata_sha256": "9384478cff693322cae411fcfa55f62f46d38b48c9b4644694d3a2c73e9bf840",
+      "posterior_sha256": "a49c8b177440223f7095c75ff054583c5917e79faad65a4486ecdbdbae6b5ec9"
+    },
+    "cv_M0_585003246df9ccad": {
+      "metadata_sha256": "54d76a050559ebe8f6a34ff36b1b26df41144591f53892ec1dacadda4702c084",
+      "posterior_sha256": "614e60d231497e386d33948c61528540fa2f00a0dff046317c536ab0f23fa4f7"
+    },
+    "cv_M1_585003246df9ccad": {
+      "metadata_sha256": "69ad30975f96a2f114d31338cb183db421d7e3bf864e6b497db338332a71315e",
+      "posterior_sha256": "1b93eb8e3b7093d82b4b8e2d3cd40ff09bd81fabe6fc8ec65eda4a4cc0241baa"
+    },
+    "cv_M2_585003246df9ccad": {
+      "metadata_sha256": "bc1f670984806caf955100b9779e45ee961dea354d709020bdaca96a869214ef",
+      "posterior_sha256": "1e675b12c7bfe577dd257a0f7b5085ff27abfa5b9e7cb4bc3850e197853acebd"
+    },
+    "cv_M3_585003246df9ccad": {
+      "metadata_sha256": "7fc7d29748963c8b0fd76d8c93bba1e3d2cf59abcd16defefae825519b8c910e",
+      "posterior_sha256": "8f75f263c61d9fd463f1dea94f31a7dd6200b3c25818e34286446ca9f64d1291"
+    },
+    "cv_M4_585003246df9ccad": {
+      "metadata_sha256": "9bf75473cc36cc28352e5c7d7e60b9fa05bab033a87306874999f9ecdaae4acf",
+      "posterior_sha256": "2376190ba3ddedb6987b3b18021b136e62568f39efaa4a4535a96278de1db509"
+    },
+    "cv_M0_58f0eb4ced8728cc": {
+      "metadata_sha256": "6642dc33dda518e7b6dfc343865782e917ebd45405a64f55f52878d0d2602f65",
+      "posterior_sha256": "eed8b5ccd69682f4c637a6c0ff9c5c42b46cf1e801fc912e144d40f109997b30"
+    },
+    "cv_M1_58f0eb4ced8728cc": {
+      "metadata_sha256": "27efc25ef466ae635c192bbd16da044c8f870b7a92035b9dc2539fa5495a9407",
+      "posterior_sha256": "602574bd7a7e9b84ecfb10010d3c04de4278dfcbc333184953a2a9dd38b5eb9f"
+    },
+    "cv_M2_58f0eb4ced8728cc": {
+      "metadata_sha256": "7afaca20ba10bace10a4bf38cb2fc4ce139d87525647b563946276b7f4909f3a",
+      "posterior_sha256": "edfd9d103bf9432df8945d87b3eab299e821044351daed96ccabde4484b9d1ac"
+    },
+    "cv_M3_58f0eb4ced8728cc": {
+      "metadata_sha256": "44a057216003114ca5bd3ee6e284c5fb763647f1a1c3844ea980ed85e919849c",
+      "posterior_sha256": "6ca1e0826d45b7545b95df0c4e64114b0348cb43b00f23bff87dcb9ad5d405ba"
+    },
+    "cv_M4_58f0eb4ced8728cc": {
+      "metadata_sha256": "a6bad8fa4f7155126f4da601608a0698bb601ce5d83c7621ec9b924ddf699611",
+      "posterior_sha256": "fbe8e2ad309b2cf21eeda90df21687f1667ebfe152f76d4e87035bb820d923f5"
+    },
+    "cv_M0_6a162e88818bb7e0": {
+      "metadata_sha256": "88521fd6730102835d27677021432d5567c8dd3cfe47bf10eee84b554be2aa0d",
+      "posterior_sha256": "ab228d5b0c53ac335cf6b4472f844b9347ceb3e6b3f940263946ed6cb681f812"
+    },
+    "cv_M1_6a162e88818bb7e0": {
+      "metadata_sha256": "7225cafa4d65b4cade9e98995984b9c8e5f26feeb38ad6c77d9d6cf645631cf8",
+      "posterior_sha256": "330bbcf162747157f629f1d23fa30b7c28fa6b027aa5f216701a40373294a358"
+    },
+    "cv_M2_6a162e88818bb7e0": {
+      "metadata_sha256": "717b16622cefb68544a7c275193eb71f8fa3f4eacb579f878c47b76eb2724750",
+      "posterior_sha256": "94aef37bc04f4d3ca44726ae38684cbaf634a388ef9a78b3f40935925bbed9e5"
+    },
+    "cv_M3_6a162e88818bb7e0": {
+      "metadata_sha256": "b48871b999b554ce10ccf7b7b334ff7c5352a064ea41fdc4dea020bcc6f6f285",
+      "posterior_sha256": "891882620ebfba92fac7fe4b23d0f40f3e715978315317565414c94bd5573542"
+    },
+    "cv_M4_6a162e88818bb7e0": {
+      "metadata_sha256": "7c0fc47a00fc91ee5757a2d56cd7f36f1daed61e3adebda7bd01fc0d3820533d",
+      "posterior_sha256": "37aafb37c0c4edaf00fe57d54c95d458aa18a47a3d605b5aee47ef9543d9a5ea"
+    },
+    "cv_M0_a30a048cbd7d6a75": {
+      "metadata_sha256": "8bf15e838467fc42639f39f5526b1b405eed88d71e7fc61194d2a941809dfaca",
+      "posterior_sha256": "7fb4aacfc9e87888dfbc4ea14b53cb991117f249849aa068ebf457b8b34777b3"
+    },
+    "cv_M1_a30a048cbd7d6a75": {
+      "metadata_sha256": "37d5902867cdba27ab42afda38f357bf493fc60309effa339a18d2edadc4e4d3",
+      "posterior_sha256": "d768c8da77b18cd4bae51ad843808549e139105f4183d3dc08791f64e23e465e"
+    },
+    "cv_M2_a30a048cbd7d6a75": {
+      "metadata_sha256": "f9344fd18c03f3526f327ac2543251941f660b28bc2ffb4e3025d6bb5e542333",
+      "posterior_sha256": "9dbe7b4fc94b94ea7d57cdf128cb5489c492f8a79c2975f42883b2a40dc724b8"
+    },
+    "cv_M3_a30a048cbd7d6a75": {
+      "metadata_sha256": "8846fac20bbd6b2a92e8b435f5465080bd9ca62f5f961906fb993af5af83fd79",
+      "posterior_sha256": "9565a45effc12dcd75fbfc04d3846c6e25af29c9b02e2bcfdb69c219bd0d707e"
+    },
+    "cv_M4_a30a048cbd7d6a75": {
+      "metadata_sha256": "7e0d06e121cbd1b3f2870c385d6c41b9630cdb9f6e2b8237a3fc8ad831377c02",
+      "posterior_sha256": "13841361a8f54d5fe90f4b4ea9edeae506038dbcf883cdf91bbeb070a9706ea9"
+    },
+    "cv_M0_a3f2947d3f97e2d7": {
+      "metadata_sha256": "40089c6157cb53665214cff25adc65f403c03b5be89151927e989b0543637ff3",
+      "posterior_sha256": "3a3a4ae7de81744d6f1ef993beb7839102484e0deed250b9b71313de6a0bfdb6"
+    },
+    "cv_M1_a3f2947d3f97e2d7": {
+      "metadata_sha256": "8c6ed45882515a05a4187ad011646118b5db46a4bb2335d846bcd23a05a61377",
+      "posterior_sha256": "f2fd4d04a987aea9adb68fe5ab7a35acfa7a784019647fc9db276bd533112f95"
+    },
+    "cv_M2_a3f2947d3f97e2d7": {
+      "metadata_sha256": "6052876fb8d83cf0800dc51b1f5d3474d09637e0cf39495b6a26ff19aceb44cb",
+      "posterior_sha256": "148c251bc8380452ad401b5c07cce26a0f77767760f7cd9c06a9c1629f59265c"
+    },
+    "cv_M3_a3f2947d3f97e2d7": {
+      "metadata_sha256": "24ac555eb8e26a845d12951df5a7136205f1d8133c78d4f464d75fa777d62371",
+      "posterior_sha256": "8cf67e5e1405c32087244c67ddcc87f3ef525512f9d99fbdf8a0f8936daf2696"
+    },
+    "cv_M4_a3f2947d3f97e2d7": {
+      "metadata_sha256": "0b00a0530f97b17375b3f1acce99e84fe24d9e885ca75d9514270bcba4638ba6",
+      "posterior_sha256": "d722003100fa5b052544201c9d658ce31f8e591645834532e226f7350b5bcad0"
+    },
+    "cv_M0_c9a01ddc0701c142": {
+      "metadata_sha256": "8db113384c2839194e3f83f335d3e510529dbd02c355280e9a0a97b870281d4c",
+      "posterior_sha256": "df043d57e582c59fa36d7dbaa5d5b02b79003b1eb10ae1a8989890061589ecdf"
+    },
+    "cv_M1_c9a01ddc0701c142": {
+      "metadata_sha256": "e5548d0be79fcbc93afd681aa672c9685d0868cac647b333ddfb70b33b59f8c8",
+      "posterior_sha256": "3bbf6eae913418ea32d086cae79c32a165496436197f172ba19a4b7950208293"
+    },
+    "cv_M2_c9a01ddc0701c142": {
+      "metadata_sha256": "aea08e048e1f63a13a8cad18db4ea47811cc6ae9846b70887c3445aa7979460e",
+      "posterior_sha256": "d05dd45f691cba42bb43128f67fd2f6209bab0d9cbcccf572fa1313e8cd07d4d"
+    },
+    "cv_M3_c9a01ddc0701c142": {
+      "metadata_sha256": "6f0cfcb188d63d1f716ec7d0548220ff87c6d139e9f22c19671809592f493df0",
+      "posterior_sha256": "dc7ded6be3ece6bead4d079290384d1d73924dc214e86de8adb60c0f52a11f9c"
+    },
+    "cv_M4_c9a01ddc0701c142": {
+      "metadata_sha256": "41b6a96e69e06fe0b22f947ba5fadc95b31504956200baca8849f1ff39665500",
+      "posterior_sha256": "21afb40f187ca8c21f79895ee9d11993a2484316901aaf97249491fe7c0ac9e1"
+    },
+    "cv_M0_e47b6a5694b695bb": {
+      "metadata_sha256": "19d89a01177d6c6aa0d849e8df66a321dff0f99e31a70e349b409dcf7857081c",
+      "posterior_sha256": "51a052dad8a966e43863c5db1c2f2a520a981b55602b79f9938df1f8023658b7"
+    },
+    "cv_M1_e47b6a5694b695bb": {
+      "metadata_sha256": "3b4ad5b8d00a81c74f8dd6c4a4e22a2c5f55e52dbc0af295b27fd633a6cc16b1",
+      "posterior_sha256": "c0811489324d726fdb5463637876b6bbef7c3ed00d5204990f9f3b634ec6f46e"
+    },
+    "cv_M2_e47b6a5694b695bb": {
+      "metadata_sha256": "6a3fba46cafca3165f8e2969b218ccc2d2ec5821cb73fac9e5f067c8cb4a7810",
+      "posterior_sha256": "710d58c2cd383844d19e0e9479d3074f1c8541ef106f0658c1cbf4a46c755ddc"
+    },
+    "cv_M3_e47b6a5694b695bb": {
+      "metadata_sha256": "90d8305914b85a302a7efdb7eff8bcefb9aa763e8300ca1734e8e1abfb3aea1b",
+      "posterior_sha256": "ed083ab28818644badce43c59092f116eefdcbcda286ee0d40bd21c06d6eb2c9"
+    },
+    "cv_M4_e47b6a5694b695bb": {
+      "metadata_sha256": "62e7b124c222e0bd98261e3a956094bcc2d474e44fa7ee9b0c7181324ea73629",
+      "posterior_sha256": "a79119dfe01fd04696bcbe0e3ecc3c93b8eed51b3b9e206a77982be57198bc35"
+    }
+  },
+  "output_csv_sha256": {
+    "mcse_forest_scores.csv": "3ddd625461c4736e11e8a1e0a695b81168342ccf7044fd7e2aa7c37c42c84e49",
+    "mcse_paired_increments.csv": "bd5e849a39750fc351ecf8831c03d6c0de6a43adbe32ae631da5557825b84919"
+  }
+}

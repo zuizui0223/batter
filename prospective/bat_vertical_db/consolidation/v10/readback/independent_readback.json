@@ -1,0 +1,360 @@
+{
+  "status": "PASSED_INDEPENDENT_NUMERICAL_READBACK",
+  "generated_utc": "2026-12-14T00:40:13.225891+00:00",
+  "scope": {
+    "mode": "leave_landscape",
+    "landscapes": [
+      "Madre_Selva",
+      "Paracou"
+    ],
+    "models": [
+      "M0",
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+    ],
+    "fit_count": 10,
+    "row_score_count": 235,
+    "panel_score_count": 20
+  },
+  "method": {
+    "scorer_imported": false,
+    "producer_imported": false,
+    "likelihood": "scipy.stats.betabinom.logpmf(U,N,exp(log_expit(eta)+log_kappa),exp(log_expit(-eta)+log_kappa))",
+    "posterior_mixture": "scipy.special.logsumexp(draw_logpmf,axis=0)-log(number_of_draws)",
+    "point_prediction": "mean(expit(eta))",
+    "row_error": "abs(point_prediction-U/N)",
+    "forest_aggregation": "Arithmetic mean of row scores within each panel, followed by arithmetic mean of panel means. No weighting by rows per panel or capture count.",
+    "numpy_version": "2.3.5",
+    "scipy_version": "1.17.0"
+  },
+  "agreement": {
+    "row_logscore_max_abs_difference": 4.121147867408581e-13,
+    "row_mae_max_abs_difference": 0.0,
+    "forest_logscore_max_abs_difference": 1.3766765505351941e-14,
+    "forest_mae_max_abs_difference": 0.0,
+    "train_scaling_max_abs_difference": 0.0,
+    "logscore_tolerance": 1e-09,
+    "mae_tolerance": 1e-12,
+    "max_gap_from_incorrect_mean_log_likelihood": 2.7788238576266115
+  },
+  "leakage_checks": {
+    "canonical_test_id_order_matches_posterior_and_metadata": true,
+    "train_test_ids_disjoint": true,
+    "entire_heldout_landscape_absent_from_training": true,
+    "training_only_scaling_recomputed_from_unique_training_keys_and_landscapes": true,
+    "frozen_producer_source_hash_verified": true,
+    "stored_fresh_warmup_and_zeroed_heldout_outcome_flags_verified": true,
+    "prior_numerical_heldout_outcome_perturbation_zero_verified": true,
+    "scope_limit": "Computational readback and within-fit data separation; this is not new independent biological validation. The frozen dataset/design remains outcome-exposed developmental analysis."
+  },
+  "results": [
+    {
+      "landscape_id": "Madre_Selva",
+      "model": "M0",
+      "fit_key": "cv_M0_53037d238e0c7eaf",
+      "pairs": 24,
+      "panels": 3,
+      "posterior_draws": 4000,
+      "log_predictive_density": -2.9162275439481893,
+      "absolute_fraction_error": 0.22068280182176156,
+      "panel_scores": [
+        {
+          "panel_id": "Madre_Selva|Madre_Selva_2012|flooded2012|capture",
+          "pairs": 7,
+          "log_predictive_density": -2.844652491287985,
+          "absolute_fraction_error": 0.29911147300466834
+        },
+        {
+          "panel_id": "Madre_Selva|Madre_Selva_2012|nonflooded2012|capture",
+          "pairs": 10,
+          "log_predictive_density": -2.993657912689006,
+          "absolute_fraction_error": 0.17648559392805815
+        },
+        {
+          "panel_id": "Madre_Selva|capture_Madre_Selva|pooled|capture",
+          "pairs": 7,
+          "log_predictive_density": -2.9103722278675774,
+          "absolute_fraction_error": 0.18645133853255808
+        }
+      ],
+      "incorrect_pair_weighted_logscore": -2.9259063400407914,
+      "incorrect_capture_count_weighted_logscore": -3.6264940366545546
+    },
+    {
+      "landscape_id": "Madre_Selva",
+      "model": "M1",
+      "fit_key": "cv_M1_53037d238e0c7eaf",
+      "pairs": 24,
+      "panels": 3,
+      "posterior_draws": 4000,
+      "log_predictive_density": -2.7290279263170394,
+      "absolute_fraction_error": 0.2036086148571754,
+      "panel_scores": [
+        {
+          "panel_id": "Madre_Selva|Madre_Selva_2012|flooded2012|capture",
+          "pairs": 7,
+          "log_predictive_density": -2.4791103317342165,
+          "absolute_fraction_error": 0.2184126964331465
+        },
+        {
+          "panel_id": "Madre_Selva|Madre_Selva_2012|nonflooded2012|capture",
+          "pairs": 10,
+          "log_predictive_density": -2.7641499717940055,
+          "absolute_fraction_error": 0.162037626704074
+        },
+        {
+          "panel_id": "Madre_Selva|capture_Madre_Selva|pooled|capture",
+          "pairs": 7,
+          "log_predictive_density": -2.943823475422896,
+          "absolute_fraction_error": 0.23037552143430567
+        }
+      ],
+      "incorrect_pair_weighted_logscore": -2.7334181820016603,
+      "incorrect_capture_count_weighted_logscore": -3.460057729068761
+    },
+    {
+      "landscape_id": "Madre_Selva",
+      "model": "M2",
+      "fit_key": "cv_M2_53037d238e0c7eaf",
+      "pairs": 24,
+      "panels": 3,
+      "posterior_draws": 8000,
+      "log_predictive_density": -2.6987472920587408,
+      "absolute_fraction_error": 0.199366452516859,
+      "panel_scores": [
+        {
+          "panel_id": "Madre_Selva|Madre_Selva_2012|flooded2012|capture",
+          "pairs": 7,
+          "log_predictive_density": -2.4385882393085745,
+          "absolute_fraction_error": 0.21752921121131655
+        },
+        {
+          "panel_id": "Madre_Selva|Madre_Selva_2012|nonflooded2012|capture",
+          "pairs": 10,
+          "log_predictive_density": -2.6954170897637737,
+          "absolute_fraction_error": 0.14022766852663981
+        },
+        {
+          "panel_id": "Madre_Selva|capture_Madre_Selva|pooled|capture",
+          "pairs": 7,
+          "log_predictive_density": -2.9622365471038736,
+          "absolute_fraction_error": 0.2403424778126206
+        }
+      ],
+      "incorrect_pair_weighted_logscore": -2.6983310167718693,
+      "incorrect_capture_count_weighted_logscore": -3.3909790384606135
+    },
+    {
+      "landscape_id": "Madre_Selva",
+      "model": "M3",
+      "fit_key": "cv_M3_53037d238e0c7eaf",
+      "pairs": 24,
+      "panels": 3,
+      "posterior_draws": 8000,
+      "log_predictive_density": -2.735766744222543,
+      "absolute_fraction_error": 0.2015362926952153,
+      "panel_scores": [
+        {
+          "panel_id": "Madre_Selva|Madre_Selva_2012|flooded2012|capture",
+          "pairs": 7,
+          "log_predictive_density": -2.510254626701914,
+          "absolute_fraction_error": 0.22920801216395276
+        },
+        {
+          "panel_id": "Madre_Selva|Madre_Selva_2012|nonflooded2012|capture",
+          "pairs": 10,
+          "log_predictive_density": -2.7679490319068103,
+          "absolute_fraction_error": 0.14994573694573662
+        },
+        {
+          "panel_id": "Madre_Selva|capture_Madre_Selva|pooled|capture",
+          "pairs": 7,
+          "log_predictive_density": -2.9290965740589052,
+          "absolute_fraction_error": 0.22545512897595651
+        }
+      ],
+      "incorrect_pair_weighted_logscore": -2.739789530183076,
+      "incorrect_capture_count_weighted_logscore": -3.446551116605142
+    },
+    {
+      "landscape_id": "Madre_Selva",
+      "model": "M4",
+      "fit_key": "cv_M4_53037d238e0c7eaf",
+      "pairs": 24,
+      "panels": 3,
+      "posterior_draws": 8000,
+      "log_predictive_density": -2.7411861728781974,
+      "absolute_fraction_error": 0.2018551200833739,
+      "panel_scores": [
+        {
+          "panel_id": "Madre_Selva|Madre_Selva_2012|flooded2012|capture",
+          "pairs": 7,
+          "log_predictive_density": -2.508079548605905,
+          "absolute_fraction_error": 0.22817412074470342
+        },
+        {
+          "panel_id": "Madre_Selva|Madre_Selva_2012|nonflooded2012|capture",
+          "pairs": 10,
+          "log_predictive_density": -2.776693987208894,
+          "absolute_fraction_error": 0.15058704193452124
+        },
+        {
+          "panel_id": "Madre_Selva|capture_Madre_Selva|pooled|capture",
+          "pairs": 7,
+          "log_predictive_density": -2.938784982819793,
+          "absolute_fraction_error": 0.22680419757089695
+        }
+      ],
+      "incorrect_pair_weighted_logscore": -2.745624649669535,
+      "incorrect_capture_count_weighted_logscore": -3.45422454053158
+    },
+    {
+      "landscape_id": "Paracou",
+      "model": "M0",
+      "fit_key": "cv_M0_e47b6a5694b695bb",
+      "pairs": 23,
+      "panels": 1,
+      "posterior_draws": 4000,
+      "log_predictive_density": -2.9486473702105243,
+      "absolute_fraction_error": 0.18012071488538633,
+      "panel_scores": [
+        {
+          "panel_id": "Paracou|capture_Paracou|pooled|capture",
+          "pairs": 23,
+          "log_predictive_density": -2.9486473702105243,
+          "absolute_fraction_error": 0.18012071488538633
+        }
+      ],
+      "incorrect_pair_weighted_logscore": -2.9486473702105243,
+      "incorrect_capture_count_weighted_logscore": -4.336827327180612
+    },
+    {
+      "landscape_id": "Paracou",
+      "model": "M1",
+      "fit_key": "cv_M1_e47b6a5694b695bb",
+      "pairs": 23,
+      "panels": 1,
+      "posterior_draws": 8000,
+      "log_predictive_density": -2.611134579502632,
+      "absolute_fraction_error": 0.13353158171920654,
+      "panel_scores": [
+        {
+          "panel_id": "Paracou|capture_Paracou|pooled|capture",
+          "pairs": 23,
+          "log_predictive_density": -2.611134579502632,
+          "absolute_fraction_error": 0.13353158171920654
+        }
+      ],
+      "incorrect_pair_weighted_logscore": -2.611134579502632,
+      "incorrect_capture_count_weighted_logscore": -4.011503814271502
+    },
+    {
+      "landscape_id": "Paracou",
+      "model": "M2",
+      "fit_key": "cv_M2_e47b6a5694b695bb",
+      "pairs": 23,
+      "panels": 1,
+      "posterior_draws": 8000,
+      "log_predictive_density": -2.618764242710839,
+      "absolute_fraction_error": 0.12438405683483093,
+      "panel_scores": [
+        {
+          "panel_id": "Paracou|capture_Paracou|pooled|capture",
+          "pairs": 23,
+          "log_predictive_density": -2.618764242710839,
+          "absolute_fraction_error": 0.12438405683483093
+        }
+      ],
+      "incorrect_pair_weighted_logscore": -2.618764242710839,
+      "incorrect_capture_count_weighted_logscore": -4.089919497669198
+    },
+    {
+      "landscape_id": "Paracou",
+      "model": "M3",
+      "fit_key": "cv_M3_e47b6a5694b695bb",
+      "pairs": 23,
+      "panels": 1,
+      "posterior_draws": 8000,
+      "log_predictive_density": -2.652285358781526,
+      "absolute_fraction_error": 0.13057573975295744,
+      "panel_scores": [
+        {
+          "panel_id": "Paracou|capture_Paracou|pooled|capture",
+          "pairs": 23,
+          "log_predictive_density": -2.652285358781526,
+          "absolute_fraction_error": 0.13057573975295744
+        }
+      ],
+      "incorrect_pair_weighted_logscore": -2.652285358781526,
+      "incorrect_capture_count_weighted_logscore": -4.138169311615824
+    },
+    {
+      "landscape_id": "Paracou",
+      "model": "M4",
+      "fit_key": "cv_M4_e47b6a5694b695bb",
+      "pairs": 23,
+      "panels": 1,
+      "posterior_draws": 8000,
+      "log_predictive_density": -2.664966381177638,
+      "absolute_fraction_error": 0.12379553273177236,
+      "panel_scores": [
+        {
+          "panel_id": "Paracou|capture_Paracou|pooled|capture",
+          "pairs": 23,
+          "log_predictive_density": -2.664966381177638,
+          "absolute_fraction_error": 0.12379553273177236
+        }
+      ],
+      "incorrect_pair_weighted_logscore": -2.664966381177638,
+      "incorrect_capture_count_weighted_logscore": -4.166901569227005
+    }
+  ],
+  "source_code_sha256": "8433726bee1ed4d4df641480243e8a381751636626c76c0d0815bba5e4b58b71",
+  "input_core_sha256": "e448ce0dc2bcd09f0db34c19de875e7ce3136cdba9262da226bb9e5ced35b80d",
+  "forest_score_csv_sha256": "ac1f09b1f29f410859471cb883b02c86a1ab4e823c23e51545963c7ba7726ca3",
+  "row_prediction_csv_sha256": "38306051246787b79185cdefe3042683e01426cae204ade52e3de2413b31022e",
+  "verified_fit_files": {
+    "cv_M0_53037d238e0c7eaf": {
+      "metadata_sha256": "59dac3c21c084d980e7ccc7f070b28a06742965ca2fc65ebbb7c09efde974248",
+      "posterior_sha256": "bfb26ba1a645d93a2b51c965b98f94ffbedb461cda5491e45c2aefd4ed265181"
+    },
+    "cv_M1_53037d238e0c7eaf": {
+      "metadata_sha256": "ace53336130c2eeee78be0c5f13bd7174baa12ad3f971d124aa98d71a80e901d",
+      "posterior_sha256": "6814697fc9510256cc931b21cd0588f40ae30e1f4806b9c6ab22444605fc3599"
+    },
+    "cv_M2_53037d238e0c7eaf": {
+      "metadata_sha256": "fdb12aea507820f0681aec7168b7c0d0de18a28a96a220c995c981eb3bd5421c",
+      "posterior_sha256": "2b63d48e83a83ce5a86c7831c18e220a92c97832ebdea2e6312599a2b260d5e7"
+    },
+    "cv_M3_53037d238e0c7eaf": {
+      "metadata_sha256": "d0959dbaecca540ff0e83cf8d49eec0c4e16a006629bd3eb8cba7ff58dbc8e31",
+      "posterior_sha256": "862a0cda513b7a26ea08aad40fd82b7ad5abd2f647dcbe62ed40c8ea282d2fbb"
+    },
+    "cv_M4_53037d238e0c7eaf": {
+      "metadata_sha256": "9384478cff693322cae411fcfa55f62f46d38b48c9b4644694d3a2c73e9bf840",
+      "posterior_sha256": "a49c8b177440223f7095c75ff054583c5917e79faad65a4486ecdbdbae6b5ec9"
+    },
+    "cv_M0_e47b6a5694b695bb": {
+      "metadata_sha256": "19d89a01177d6c6aa0d849e8df66a321dff0f99e31a70e349b409dcf7857081c",
+      "posterior_sha256": "51a052dad8a966e43863c5db1c2f2a520a981b55602b79f9938df1f8023658b7"
+    },
+    "cv_M1_e47b6a5694b695bb": {
+      "metadata_sha256": "3b4ad5b8d00a81c74f8dd6c4a4e22a2c5f55e52dbc0af295b27fd633a6cc16b1",
+      "posterior_sha256": "c0811489324d726fdb5463637876b6bbef7c3ed00d5204990f9f3b634ec6f46e"
+    },
+    "cv_M2_e47b6a5694b695bb": {
+      "metadata_sha256": "6a3fba46cafca3165f8e2969b218ccc2d2ec5821cb73fac9e5f067c8cb4a7810",
+      "posterior_sha256": "710d58c2cd383844d19e0e9479d3074f1c8541ef106f0658c1cbf4a46c755ddc"
+    },
+    "cv_M3_e47b6a5694b695bb": {
+      "metadata_sha256": "90d8305914b85a302a7efdb7eff8bcefb9aa763e8300ca1734e8e1abfb3aea1b",
+      "posterior_sha256": "ed083ab28818644badce43c59092f116eefdcbcda286ee0d40bd21c06d6eb2c9"
+    },
+    "cv_M4_e47b6a5694b695bb": {
+      "metadata_sha256": "62e7b124c222e0bd98261e3a956094bcc2d474e44fa7ee9b0c7181324ea73629",
+      "posterior_sha256": "a79119dfe01fd04696bcbe0e3ecc3c93b8eed51b3b9e206a77982be57198bc35"
+    }
+  }
+}
