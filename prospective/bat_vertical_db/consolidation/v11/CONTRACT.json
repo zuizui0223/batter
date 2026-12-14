@@ -1,0 +1,81 @@
+{
+  "version": "BatVerticalDB_v11_core_subset_sensitivity_20261214",
+  "status": "FROZEN_BEFORE_NEW_SENSITIVITY_FITS",
+  "date_jst": "2026-12-14",
+  "analysis_role": "Retrospective sensitivity follow-up to already observed v10; not a new independent validation or external preregistration",
+  "v10_result_commit": "1a4f2f7dac2d6556b884c1c1f836d7e0a9186073",
+  "v10_model_freeze_commit": "1b42f45b1b9b3abb39adfa1f899a22f2350eeff8",
+  "v09_design_run": 49179304310,
+  "v09_design_artifact": 16703611786,
+  "models": [
+    "M1",
+    "M2"
+  ],
+  "shards_per_model": 8,
+  "adapter_sha256": "6654957b1dbebcfb43235d8d943c27159be45280ed2fbe6582eda69e77a15303",
+  "design_manifest_sha256": "92eb16e8bbfba7bb6fb912123eff068dd79c0d71b43345a27453955e51178afa",
+  "requirements_sha256": "23cbb4b0852cb28be4756995d308c73f3e6c23abfca6bcc954683baa9935644d",
+  "v10_source_code_sha256": "8433726bee1ed4d4df641480243e8a381751636626c76c0d0815bba5e4b58b71",
+  "v10_contract_sha256": "ff412d9916c6a6bedcef3d251e8ecebf97c375bbbcdb8764d548d6c5a3dd3567",
+  "prior_predictive_sha256": "bc67e7fee10edda522fb35fe2936ef3016d36ba1c439c05be357d3f2210add25",
+  "runtime_sha256": "ea5ae9e2d722f9496814f6dff4fe8e8d8d84f6250c052be561674cd5263d6dae",
+  "prerequisite_metadata_sha256": {
+    "full_M1_all99.json": "f28202b636b673ac9567de84ccfe60807713c2dbd8b8746b817bc6f55dc4a5c3",
+    "full_M2_all99.json": "77e705cb17fdfd1cecae873da2e378b3edc84d06899e6dababed6532a6076492"
+  },
+  "planned_cohorts": [
+    "capture_gedi_n10",
+    "capture_gedi_vouchers2_n5",
+    "capture_gedi_exact_spelling_n5",
+    "capture_gedi_exact_no_collision_n5",
+    "capture_gedi_no_gap_placement_n5",
+    "capture_gedi_without_madre2012_n5",
+    "capture_gedi_no_unverified_zero_n5",
+    "capture_gedi_no_nominal_amana_n5"
+  ],
+  "cohort_definition_provenance": "First seven rosters are frozen in v09. Amana exclusion operationalizes the v09 planned nominal-effort source sensitivity using its pinned ledger, before v11 fits; it was not a separately materialized v09 roster.",
+  "focus_amendment": "The v10 full M0-M4 comparison remains complete and unchanged. This v11 batch tests only its fixed M1-to-M2 five-trait increment across source/threshold/taxonomy subsets; no v11 M0/M3/M4 or full-subset fits are claimed.",
+  "scope": "Only subsets of the unchanged99-row observational universe,29 keys and9 forest latent effects. Expanded n1 and Pinkaiti rosters and diet alternatives are separate unexecuted designs; first-capture-known data have no core overlap and insufficient landscape support.",
+  "model_change": false,
+  "priors_change": false,
+  "sampler_change": false,
+  "sampling_schedule": [
+    {
+      "warmup": 1500,
+      "draws": 1000,
+      "target_accept": 0.95
+    },
+    {
+      "warmup": 2500,
+      "draws": 2000,
+      "target_accept": 0.99
+    }
+  ],
+  "chains": 4,
+  "diagnostic_gate": "rank Rhat<1.01; bulk/tail ESS>=400; divergences=0; BFMI>=0.3; all99 predictive eta and all latent effects; one fixed repair only",
+  "seed_rule": "Unchanged v10 seed based on cv_M{model}_{training_ID_hash}|attempt{zero_based_attempt}",
+  "adaptation": "Fresh warmup per fit and attempt, original vectorized4-chain sampler; no posterior warmup reuse",
+  "prior_prerequisite": "Genuine completed v10 full99 metadata and original prior checks verify inherited numerical implementation; these are not claimed to be fits to a sensitivity cohort.",
+  "fold_modes": [
+    "leave_landscape",
+    "leave_landscape_and_panel_species",
+    "leave_landscape_and_panel_genera"
+  ],
+  "support_floors": {
+    "training_landscapes": 5,
+    "training_taxon_keys": 8,
+    "training_genera": 5,
+    "keys_per_training_panel_after_exclusion": 2,
+    "keys_per_test_panel": 2
+  },
+  "fold_policy": "Reapply whole focal-panel species/genus exclusion and within-panel floor for each cohort; shrinking the focal panel can restore training rows. Keep unsupported folds and all their reasons.",
+  "scaling": "Unique training keys/forests only; recorded and compared to frozen v09 scales when available",
+  "reuse_policy": "Before v11 fits, designate exact existing v10 M1/M2 fits only when both have identical training IDs and already saved predictions for every required test ID. Otherwise allocate both models to NEW_CI; no outcome/diagnostic-based owner choice.",
+  "scoring": "Unchanged posterior-mixture beta-binomial logPMF and fraction MAE. Row to panel to forest, then equal forest mean. Release each cohort/mode only after every supported fold has both planned models with passing diagnostics.",
+  "uncertainty": "Descriptive paired forest bootstrap,10000 replicates; retains all conditions, no best-condition selection and no independent confirmatory p-values.",
+  "matched_v10_reference": "On supported matching v10 folds, restrict both analyses to exactly the same evaluated rows/panels/forests; report lost unmatched coverage. Differences include refitting, altered whole-panel exclusion, training support and rescaling, not a pure causal data-quality effect.",
+  "zero_filter_interpretation": "No-unverified-zero selection changes the response distribution and is a diagnostic, not a replacement primary cohort; retain verified sampled zeros.",
+  "source_ledger_sha256": "b64a07f918859a4dba96ad0229e2d0d007b6cb0e80c947c59dbc6a741835a4aa",
+  "sensitivity_sources_internal_only": true,
+  "frozen_at_utc": "2026-12-14T02:17:58.150530+00:00"
+}
