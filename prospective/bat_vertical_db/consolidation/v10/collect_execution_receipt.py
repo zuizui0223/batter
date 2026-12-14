@@ -93,6 +93,41 @@ def log_evidence(path):
     return {'present': True, 'path': path.name, 'sha256': sha(path), 'event_counts': dict(counts), 'unfinished_fit_start_events': list(active.values()), 'keyboard_interrupt_text_observed': interrupted_text}
 
 
+
+def external_execution_events(path):
+    """Preserve coordinator-recorded process events independently of fit gates."""
+    base = {
+        'present': path.exists(),
+        'path': path.name,
+        'affects_statistical_diagnostic_failure_counts': False,
+        'provenance_scope': 'Coordinator-recorded execution events; preserved verbatim and file-hashed, without inferring an unmeasured exit cause.',
+    }
+    if not path.exists():
+        return dict(base, valid=True, event_count=0, events=[])
+    try:
+        def reject_constant(value):
+            raise ValueError('nonfinite JSON constant '+value)
+        payload = json.loads(path.read_text(), parse_constant=reject_constant)
+        if isinstance(payload, list):
+            events = payload
+        elif isinstance(payload, dict):
+            events = payload.get('events')
+        else:
+            raise ValueError('Expected event list or object containing an events list')
+        require(isinstance(events, list) and all(isinstance(e, dict) for e in events), 'Execution events must be a list of objects')
+        exit_codes = [e.get('observed_exit_code', e.get('exit_code')) for e in events]
+        observed_codes = [c for c in exit_codes if isinstance(c, int) and not isinstance(c, bool)]
+        return dict(base, valid=True, sha256=sha(path), event_count=len(events),
+                    nonzero_exit_event_count=sum(c != 0 for c in observed_codes),
+                    exit137_event_count=sum(c == 137 for c in observed_codes),
+                    exit130_event_count=sum(c == 130 for c in observed_codes),
+                    events=events, source_document=payload)
+    except (ValueError, TypeError, OSError) as error:
+        # A malformed optional execution log is visible as an audit-log error;
+        # it is never converted into a model's sampling diagnostic failure.
+        return dict(base, valid=False, sha256=sha(path), error=str(error), events=[])
+
+
 def collect(result_dir):
     out = Path(result_dir).resolve()
     manifest_path = out/'job_manifest.json'
@@ -229,6 +264,7 @@ def collect(result_dir):
         'prior_predictive_receipt': prior_receipt,
         'runtime_versions_observed': [json.loads(x) for x in runtime_versions],
         'initial_serial_log': log_evidence(out/'run_log.txt'),
+        'external_execution_events': external_execution_events(out/'execution_events.json'),
         'execution_history': {'initial_serial_session': 'Coordinator deliberately interrupted the initial serial run after all5 full fits and one completed M0 CV fit; exit130 was observed by the coordinator.', 'interrupted_fit_key': 'cv_M1_2d16f1d499bc6f9f', 'continuation': 'Five disjoint model workers call the unchanged frozen producer using its existing --models option. Completed fits are retained; no posterior adaptation is reused for another fit.', 'interpretation': 'An interrupted fit start without a completed output is not counted as a diagnostic failure or as a completed fit. Its deterministic fit may be completed subsequently by its model worker.'},
         'verified_fit_file_hashes': output_hashes,
     }
