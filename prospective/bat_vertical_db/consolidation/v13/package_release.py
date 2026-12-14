@@ -702,6 +702,17 @@ def main():
     state = next((p for p in (readback / "STATE_ja.md", HERE / "STATE_ja.md") if p.is_file()), None)
     gate("japanese_result_report", report is not None, "Final self-contained interpretation required")
     gate("current_state_document", state is not None, "Current completed/pending state required")
+    scoring_fix = load(HERE / "CODE_FIX_RECEIPT.json")
+    scoring_stop = result / "execution/scoring_schema_stop"
+    stopped_files = scoring_fix["archived_initial_failure_files"]
+    require(len(stopped_files) == 7 and scoring_fix["initial_failure"]["released_prediction_rows"] == 0,
+            "Initial scorer-stop evidence roster changed")
+    require(sha(HERE / "summarize_expansion.py") == scoring_fix["new_scorer_sha256"],
+            "Corrected scorer differs from metadata-fix receipt")
+    for name, digest in stopped_files.items():
+        require(Path(name).name == name and sha(scoring_stop / name) == digest,
+                "Scoring-stop evidence changed: " + name)
+    gate("all_seven_initial_scoring_stop_files", True, "Retain the initial scorer source and six diagnostic outputs")
     complete = all(g["passed"] for g in gates)
     failed_gates = [g for g in gates if not g["passed"]]
     require(complete or args.allow_incomplete, "Release is incomplete: " + json.dumps(failed_gates, ensure_ascii=False))
@@ -733,6 +744,8 @@ def main():
     for name, path in sorted(source_evidence_files.items()):
         add(path, "provenance/source_audit/" + name)
     def result_accept(rel):
+        if rel.as_posix() == "execution/scoring_schema_stop/summarize_expansion_before_metadata_annotation_fix.py":
+            return True
         if rel.parts[0] == "fits":
             return len(rel.parts) == 2 and rel.suffix in {".json", ".npz"}
         if rel.parts[0] == "attempts":
@@ -740,6 +753,9 @@ def main():
         return (rel.suffix.lower() in TEXT_SUFFIXES and "fits" not in rel.parts and "attempts" not in rel.parts
                 and rel.name not in {"SHA256SUMS.txt", "release_manifest.json"})
     walk(result, "results/", result_accept)
+    for name in stopped_files:
+        require("results/execution/scoring_schema_stop/" + name in files,
+                "Scoring-stop evidence missing from archive: " + name)
     for name, source in sorted(attempt_sources.items()):
         add(source, "results/attempts/" + name)
     walk(readback, "readback/", lambda rel: rel.suffix.lower() in TEXT_SUFFIXES | {".png", ".pdf", ".svg"})
