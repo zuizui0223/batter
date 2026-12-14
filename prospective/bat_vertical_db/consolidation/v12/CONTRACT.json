@@ -1,0 +1,85 @@
+{
+  "version": "BatVerticalDB_v12_diet_trait_alternatives_20261214",
+  "date_jst": "2026-12-14",
+  "source_head_before_v12": "bd561f209386ab7d3f8b81fb1cb4217bb8db8231",
+  "cohort": "capture_gedi_diet_n5",
+  "rows": 91,
+  "taxon_keys": 24,
+  "forests": 9,
+  "source_code_sha256": "eebb0d4a9f4944488cfc2d62a4c93a20c59522728eed434e05450285059fb56d",
+  "design_manifest_sha256": "5c1d4e880021c1b59ff3904c5f8b57c82aa380b4e6b9eecc96679fc3ae2d0933",
+  "v10_source_code_sha256": "8433726bee1ed4d4df641480243e8a381751636626c76c0d0815bba5e4b58b71",
+  "v10_contract_sha256": "ff412d9916c6a6bedcef3d251e8ecebf97c375bbbcdb8764d548d6c5a3dd3567",
+  "prepare_code_sha256": "c84ff25fea2e24aac92b93de382c75789785fc76d28580097deef58905ac274f",
+  "requirements_sha256": "23cbb4b0852cb28be4756995d308c73f3e6c23abfca6bcc954683baa9935644d",
+  "runtime_versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "jax": "0.6.2",
+    "numpyro": "0.19.0",
+    "arviz": "0.22.0",
+    "x64": true
+  },
+  "python_major_minor": "3.12",
+  "models": {
+    "B": "M1 refit on91: effort+landscape+phylo+IIDtaxon",
+    "T": "B+5JDFtraits",
+    "D": "B+plant_fraction",
+    "TD": "B+5JDFtraits+plant_fraction"
+  },
+  "primary_contrasts": [
+    "TD-T",
+    "TD-D"
+  ],
+  "secondary_contrasts": [
+    "T-B",
+    "D-B"
+  ],
+  "diet_definition": "(det_fruit+det_nect+det_seed+det_plantother)/100; unique training taxon scaling",
+  "priors": {
+    "alpha": "Normal(0,2)",
+    "trait_beta": "independent Normal(0,1)",
+    "theta_diet": "Normal(0,1)",
+    "random_effect_sd": "HalfNormal(1)",
+    "rho": "Beta(1,4)",
+    "kappa": "(1-rho)/rho"
+  },
+  "sampling_schedule": [
+    {
+      "warmup": 1500,
+      "draws": 1000,
+      "target_accept": 0.95
+    },
+    {
+      "warmup": 2500,
+      "draws": 2000,
+      "target_accept": 0.99
+    }
+  ],
+  "chains": 4,
+  "precision": "float64",
+  "diagnostic_gate": "rank Rhat<1.01; bulk and tail ESS>=400; divergences=0; BFMI>=0.3; record treedepth",
+  "repair_policy": "one fixed longer/tighter attempt iff first diagnostics fail; no score-based selection",
+  "scaling": "unique training taxon keys only; exact archived v09 support and scaling verified",
+  "phylogeny": "Named24-key principal submatrix of verified K29; no renormalization; all24latent species jointly predicted",
+  "unseen_effects": "All9landscape and24taxon effects, train-only likelihood; held landscape shared across its rows",
+  "observation": "Upper recorded captures conditional on total and effort; no detection correction",
+  "likelihood": "U|N ~ BetaBinomial(N,p*kappa,(1-p)*kappa)",
+  "offset": "log(E_upper/E_lower)",
+  "validation": "all exact supported v09 diet-cohort folds; no modification of support floors",
+  "primary_score": "row log posterior-mixture beta-binomial PMF; row -> panel -> forest; equal forest means",
+  "secondary_score": "MAE and signed bias of observed upper-capture fraction; predictive coverage",
+  "uncertainty": "10000 paired forest-bootstrap replicates; descriptive; delete-one-forest; few forests with overlapping training sets",
+  "release_gate": "all4full fits pass before CV; all4models every supported fold in a mode complete and pass before aggregate release",
+  "expected_cv_jobs": 25,
+  "expected_cv_fits": 100,
+  "expected_full_fits": 4,
+  "shards_per_model": 4,
+  "fit_reuse": false,
+  "all_latent_effects_saved": true,
+  "first_attempt_seeds": "SHA256 BatV12|fit_key|attempt0; attempt1 fixed repair",
+  "interpretation": "Retrospective development, shared versus incremental prediction; no causal mediation, local resource or operational3D inference",
+  "new_independent_holdout": 0,
+  "prior_outcome_tuning": false,
+  "amendment": "v09 planned TD-T; TD-D,T-B,D-B defined here before any v12 fit to separate incremental trait/diet information"
+}

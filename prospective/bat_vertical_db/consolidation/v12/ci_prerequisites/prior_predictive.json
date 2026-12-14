@@ -1,0 +1,88 @@
+{
+  "status": "PASSED_NUMERICAL_AND_BROAD_PRIOR_SUPPORT",
+  "models": [
+    {
+      "model": "B",
+      "draws": 6000,
+      "probability_quantiles": [
+        0.00024959669021799847,
+        0.0018356902864530922,
+        0.3195543157277556,
+        0.9915193290630706,
+        0.9987281442922731
+      ],
+      "probability_below_001": 0.01567216117216117,
+      "probability_above_999": 0.00406959706959707,
+      "all_lower_fraction": 0.28797802197802197,
+      "all_upper_fraction": 0.15537728937728937,
+      "finite": true
+    },
+    {
+      "model": "T",
+      "draws": 6000,
+      "probability_quantiles": [
+        3.6638074260133745e-05,
+        0.0004656126366821268,
+        0.32113134220444994,
+        0.9977967640491107,
+        0.9997869777633791
+      ],
+      "probability_below_001": 0.039051282051282055,
+      "probability_above_999": 0.014811355311355311,
+      "all_lower_fraction": 0.3186282051282051,
+      "all_upper_fraction": 0.19547619047619047,
+      "finite": true
+    },
+    {
+      "model": "D",
+      "draws": 6000,
+      "probability_quantiles": [
+        0.00016566717376636492,
+        0.0013389356317667928,
+        0.3174591141493666,
+        0.9940090785377788,
+        0.9991756241183096
+      ],
+      "probability_below_001": 0.02015750915750916,
+      "probability_above_999": 0.005880952380952381,
+      "all_lower_fraction": 0.29775641025641025,
+      "all_upper_fraction": 0.1671886446886447,
+      "finite": true
+    },
+    {
+      "model": "TD",
+      "draws": 6000,
+      "probability_quantiles": [
+        2.7887054647053107e-05,
+        0.00036418308591334395,
+        0.31953030458407095,
+        0.998306182067482,
+        0.9998490949630383
+      ],
+      "probability_below_001": 0.04463369963369963,
+      "probability_above_999": 0.018223443223443225,
+      "all_lower_fraction": 0.32415201465201465,
+      "all_upper_fraction": 0.20341758241758243,
+      "finite": true
+    }
+  ],
+  "implementation_checks": {
+    "passed": true,
+    "max_logpmf_error": 9.237055564881302e-14,
+    "heldout_count_and_total_logdensity_changes": {
+      "B": 0.0,
+      "T": 0.0,
+      "D": 0.0,
+      "TD": 0.0
+    },
+    "zero_added_effect_max_eta_difference": 0.0,
+    "effort_offset_orientation": true
+  },
+  "source_code_sha256": "eebb0d4a9f4944488cfc2d62a4c93a20c59522728eed434e05450285059fb56d",
+  "contract_sha256": "d0d8a0b2a3e7e0607a1b9e07047ab742f6174d06282eb49be398076d4331313a",
+  "design_manifest_sha256": "5c1d4e880021c1b59ff3904c5f8b57c82aa380b4e6b9eecc96679fc3ae2d0933",
+  "prior_amended": false,
+  "observed_upper_counts_used_for_prior_tuning": false,
+  "assessment": "Broad prior support retained from v10; not empirical calibration.",
+  "seed": 20261214
+}

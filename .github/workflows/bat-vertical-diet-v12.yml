@@ -1,0 +1,79 @@
+name: BatVerticalDB v12 diet and trait alternatives
+
+on:
+  push:
+    branches: [analysis/bat-vertical-db-consolidation-20261213]
+    paths:
+      - '.github/workflows/bat-vertical-diet-v12.yml'
+      - 'prospective/bat_vertical_db/consolidation/v12/CONTRACT.json'
+      - 'prospective/bat_vertical_db/consolidation/v12/prepare_diet.py'
+      - 'prospective/bat_vertical_db/consolidation/v12/run_diet_models.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  diet-cv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        model: [B, T, D, TD]
+        shard: [0, 1, 2, 3]
+    env:
+      V10_DIR: prospective/bat_vertical_db/consolidation/v10
+      V12_DIR: prospective/bat_vertical_db/consolidation/v12
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+          cache: pip
+          cache-dependency-path: prospective/bat_vertical_db/consolidation/v10/requirements.txt
+      - name: Install frozen numerical runtime
+        run: python -m pip install -r "$V10_DIR/requirements.txt"
+      - name: Download exact v09 design input
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49179304310
+          artifact-ids: '16703611786'
+          merge-multiple: true
+          path: v09_input
+      - name: Locate the frozen diet cohort
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          files = list(Path('v09_input').rglob('capture_gedi_diet_n5.csv'))
+          if len(files) != 1:
+              raise SystemExit('Expected one exact diet cohort input')
+          with open(os.environ['GITHUB_ENV'], 'a') as stream:
+              stream.write('DIET_INPUT_DIR=' + str(files[0].parent.resolve()) + '\n')
+          PY
+      - name: Rebuild exact common rows and holdout design
+        run: python "$V12_DIR/prepare_diet.py" --input-dir "$DIET_INPUT_DIR" --out-dir v12_prepared
+      - name: Fit assigned CV models with frozen priors and diagnostics
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p ci_output
+          python -u "$V12_DIR/run_diet_models.py" --input-dir "$DIET_INPUT_DIR" --design-manifest v12_prepared/design_manifest.json --result-dir ci_output --stage cv --models ${{ matrix.model }} --shard ${{ matrix.shard }} --shards 4 --full-prerequisite-dir "$V12_DIR/ci_prerequisites" 2>&1 | tee ci_output/execution.log
+      - name: Preserve every completed or failed numerical outcome
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bat-vertical-v12-diet-${{ matrix.model }}-shard${{ matrix.shard }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            ci_output/
+            v12_prepared/preparation_receipt.json
+            v12_prepared/data_hash_pins.json
