@@ -1,7 +1,7 @@
 {
-  "schema_version": "batverticaldb_v16_method_review_v2",
+  "schema_version": "batverticaldb_v16_method_review_v3",
   "status": "PASS",
-  "review_role": "Independent bounded method and source-code review, with a documented post-freeze input-parser correction",
+  "review_role": "Independent bounded method and source-code review, with documented post-freeze binary-format and legacy-source-schema corrections",
   "date_jst": "2026-12-15",
   "reviewer": "v16_design",
   "source_repo": "zuizui0223/batter",
@@ -9,20 +9,25 @@
   "base_commit": "393a3fc783c7c63e758aaa665128d22230eb5de2",
   "reviewed_contract_status": "FROZEN_METHODS_WITH_DOCUMENTED_VERIFIER_PARSER_CORRECTION",
   "reviewed_files_sha256": {
-    "CONTRACT.json": "8265abf963cec1e8f513983c128c112b650bacf089b357456d2ab642550dbca4",
+    "CONTRACT.json": "8df51e95fe8376707647a54ea3ec1450de6466f2cf84ad24055cd871fb507cd5",
     "DESIGN_ja.md": "403f1a16b7e72bb9ca7963966385ea188549d9555d308e27978fb7789a5f51a9",
     "OUTPUT_SCHEMA.json": "491d6b56e7657b3f23c44fe0f29a5ea578331169db88f3bde66966ac78273c0c",
     "run_transfer_diagnostics.py": "420a19124b7d618f0f5a1f7120f9fe98ef27da9b2f8875d9604d6a345b76a224",
-    "verify_transfer_diagnostics.py": "d2822cef16c221c707f91777b78c607d2263330c45971d185069ad3154195c49",
+    "verify_transfer_diagnostics.py": "73b73cda16c72ba30fe70cba3d00b091b4ddb837057d0bf6d0f9974371858089",
     "synthetic_fixtures.py": "3c9b15c5406959f73ae4c0155f6e1742e102f718b0fab8398886677d25a284ae",
     "pipeline_fixture.py": "89b536fbbf420d729a6113953f5b0296c8c7531a5e063f0bad2374e73b465784",
     "prefit/SYNTHETIC_FIXTURE_RECEIPT.json": "b71b9a16122a75db47906874ce5e94d8c8a0da93e6ba08751fc2980ecc3bc93d",
     "prefit/PIPELINE_FIXTURE_RECEIPT.json": "27d5118c4a8c09ee200294f95ff88c580a131f00051efafb258d421d93930ca3",
     "prefit/FEATURE_ONLY_VALIDATION.json": "0a4e9363624c9d062fe1664ee65ea994d89e153af97f737157d2ad8422a40de6",
-    "verifier_fixture_receipt.json": "240033bde02ba0bbfed4b7ea4c60163070a38a9b9d8fb24e21241decb5b528a8",
+    "verifier_fixture_receipt.json": "673642dc1d43691f6cea9a147cb4fa18f9b98b95ef51479549bb4cc5b3ee597c",
     "VERIFIER_PARSER_CORRECTION.json": "2cd7c46a473ed16a5ad343def71ffd67fe7e6b193c680dcb13ef4acd2ab62073",
+    "VERIFIER_SOURCE_SCHEMA_CORRECTION.json": "a3b7101ad47159fc850b5bc14c3d9649c08c57e76ef52103a32401099bf08dc0",
+    "SOURCE_METADATA_SCHEMA_DIAGNOSIS.json": "ef1a1176080727cb7b205102089e605302d37470359216f2c9f4f332c77e2eda",
+    "SOURCE_METADATA_PREFLIGHT.json": "eead33a1ec6ac628a10d1b94585dbd12fddc1c0f48c0e5316a42d437dffbc953",
     "history/CONTRACT_79ea2133.json": "3b93cc850a85bc9f9417b3272c319a99bb4d08d91009857fd34fbe8f8c9b9abb",
-    "history/DESIGN_REVIEW_79ea2133.json": "22db51e38c5a4fa95b387f9b4c626a83fc2bcedae845d3d94f0c3a1ecb70789e"
+    "history/DESIGN_REVIEW_79ea2133.json": "22db51e38c5a4fa95b387f9b4c626a83fc2bcedae845d3d94f0c3a1ecb70789e",
+    "history/CONTRACT_62cd771b.json": "8265abf963cec1e8f513983c128c112b650bacf089b357456d2ab642550dbca4",
+    "history/DESIGN_REVIEW_62cd771b.json": "04b35aac4f5001ff3cc577cf3a64ae4c20fc497f904a9ae616885715a35af8c1"
   },
   "input_pins": {
     "data": "ab016a178b06cc3d41632c4f4ee6e5b109562c288751ae8cb6489c279a7db2c8",
@@ -47,7 +52,8 @@
       "Producer and independent verifier source",
       "Output schema and exact source pins",
       "Synthetic and feature-only validation receipts",
-      "Narrow post-freeze binary-parser correction and ten targeted fixture cases"
+      "Narrow post-freeze binary-parser correction and ten targeted fixture cases",
+      "Source-generator-backed legacy metadata schema, complete metadata audit and bounded source preflight"
     ],
     "not_certified_at_this_stage": [
       "Actual v16 numerical outputs",
@@ -157,6 +163,11 @@
       "id": "post_freeze_parser_correction_only",
       "status": "PASS",
       "finding": "The only source changes are the Decimal import, exact finite binary-text parsing and four acceptance/six rejection fixture cases. Removing those exact additions from the corrected file reproduces the original verifier SHA256. Producer, scientific estimands, calculations, source data and selection rules are unchanged. All ten canonical CSV hashes must reproduce the first run before independent certification."
+    },
+    {
+      "id": "post_freeze_legacy_source_schema_only",
+      "status": "PASS",
+      "finding": "The second change admits paired structural metadata blanks only on the 510 nominal D/TD CV reference rows with v13 origin and three exact provenance pins. All other 2550 rows retain required supplied-flag validation. Expected flags come from scenario and training-roster reconstruction; blanks are never converted to False. Four inverse diff hunks reproduce the previous verifier SHA exactly. Scientific calculations and the producer are unchanged."
     }
   ],
   "expected_output_counts": {
@@ -212,7 +223,7 @@
     "The response is observed upper/lower capture allocation, not detection-corrected occupancy, continuous flight height or causal function.",
     "Predictive capture-count interval widths divided by N also reflect differing total capture counts; they are not credible intervals for latent upper-layer use probability."
   ],
-  "next_gate": "Publish the documented parser-correction execution gate; rerun the unchanged producer and verify that all ten CSV hashes equal the first execution; obtain the independent numerical PASS; then review result interpretation.",
+  "next_gate": "Publish the documented source-schema execution correction; rerun the unchanged producer and require all ten CSV hashes to match the original execution; obtain the complete independent numerical PASS before interpretation review.",
   "post_freeze_correction": {
     "original_method_freeze_commit": "79ea2133b3fb78d833c34f1f4d7d0916235a389a",
     "original_contract_sha256": "3b93cc850a85bc9f9417b3272c319a99bb4d08d91009857fd34fbe8f8c9b9abb",
@@ -230,6 +241,48 @@
     "scientific_producer_unchanged": true,
     "statistical_definitions_unchanged": true,
     "replay_identity_requirement": "All ten diagnostic CSV byte hashes must equal the first producer execution.",
-    "actual_corrected_replay_certified_by_this_review": false
+    "actual_corrected_replay_certified_by_this_review": false,
+    "execution_commit": "62cd771b4966a54c1b73f095fad7d86264d82dc8",
+    "historical_record_superseded_by_source_schema_correction": true
+  },
+  "post_freeze_source_schema_correction": {
+    "previous_execution_commit": "62cd771b4966a54c1b73f095fad7d86264d82dc8",
+    "previous_contract_sha256": "8265abf963cec1e8f513983c128c112b650bacf089b357456d2ab642550dbca4",
+    "previous_design_review_sha256": "04b35aac4f5001ff3cc577cf3a64ae4c20fc497f904a9ae616885715a35af8c1",
+    "previous_verifier_sha256": "d2822cef16c221c707f91777b78c607d2263330c45971d185069ad3154195c49",
+    "corrected_verifier_sha256": "73b73cda16c72ba30fe70cba3d00b091b4ddb837057d0bf6d0f9974371858089",
+    "correction_record_sha256": "a3b7101ad47159fc850b5bc14c3d9649c08c57e76ef52103a32401099bf08dc0",
+    "fixture_receipt_sha256": "673642dc1d43691f6cea9a147cb4fa18f9b98b95ef51479549bb4cc5b3ee597c",
+    "fixture_status": "PASS_INDEPENDENT_VERIFIER_SYNTHETIC_FIXTURES",
+    "fixture_groups": 8,
+    "fixture_checks": 116,
+    "independent_source_generation_review": "v13 does not generate either intervention flag; v15 copies v13 nominal D/TD records and unions their columns with v14 records. Source-generator code and metadata-only audit independently confirm this structural absence.",
+    "legacy_scope": {
+      "rows": 510,
+      "source": "v15_reference_row_predictions",
+      "scenario": "nominal_6_7",
+      "models": [
+        "D",
+        "TD"
+      ],
+      "origin": "v13",
+      "required_provenance_pins": 3,
+      "both_missing_fields_required": [
+        "test_offset_changed",
+        "training_contains_guaribas"
+      ]
+    },
+    "other_rows_supplied_flags_checked": 2550,
+    "blank_to_false_imputation": false,
+    "inverse_diff_recovers_previous_verifier_sha256": true,
+    "source_generators_sha256_verified": 3,
+    "complete_source_metadata_audit_checks": 108922,
+    "unexplained_source_metadata_errors": [],
+    "bounded_source_preflight_status": "PASS_BOUNDED_SOURCE_METADATA_PREFLIGHT",
+    "bounded_source_preflight_checks": 68652,
+    "scientific_producer_unchanged": true,
+    "statistical_definitions_unchanged": true,
+    "canonical_csv_identity_requirement": "All ten CSV byte hashes must equal the original 79ea2133 method-freeze execution.",
+    "full_independent_replay_certified_by_this_review": false
   }
 }

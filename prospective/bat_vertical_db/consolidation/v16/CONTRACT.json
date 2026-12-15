@@ -245,7 +245,7 @@
   ],
   "runtime_python": "3.12.16",
   "source_code_sha256": "420a19124b7d618f0f5a1f7120f9fe98ef27da9b2f8875d9604d6a345b76a224",
-  "independent_verifier_sha256": "d2822cef16c221c707f91777b78c607d2263330c45971d185069ad3154195c49",
+  "independent_verifier_sha256": "73b73cda16c72ba30fe70cba3d00b091b4ddb837057d0bf6d0f9974371858089",
   "output_schema_sha256": "491d6b56e7657b3f23c44fe0f29a5ea578331169db88f3bde66966ac78273c0c",
   "design_document_sha256": "403f1a16b7e72bb9ca7963966385ea188549d9555d308e27978fb7789a5f51a9",
   "preanalysis_validation_pins": {
@@ -258,14 +258,19 @@
   "original_method_freeze_commit": "79ea2133b3fb78d833c34f1f4d7d0916235a389a",
   "original_contract_sha256": "3b93cc850a85bc9f9417b3272c319a99bb4d08d91009857fd34fbe8f8c9b9abb",
   "post_freeze_validation_pins": {
-    "verifier_fixture_receipt.json": "240033bde02ba0bbfed4b7ea4c60163070a38a9b9d8fb24e21241decb5b528a8",
-    "VERIFIER_PARSER_CORRECTION.json": "2cd7c46a473ed16a5ad343def71ffd67fe7e6b193c680dcb13ef4acd2ab62073"
+    "verifier_fixture_receipt.json": "673642dc1d43691f6cea9a147cb4fa18f9b98b95ef51479549bb4cc5b3ee597c",
+    "VERIFIER_PARSER_CORRECTION.json": "2cd7c46a473ed16a5ad343def71ffd67fe7e6b193c680dcb13ef4acd2ab62073",
+    "VERIFIER_SOURCE_SCHEMA_CORRECTION.json": "a3b7101ad47159fc850b5bc14c3d9649c08c57e76ef52103a32401099bf08dc0",
+    "SOURCE_METADATA_SCHEMA_DIAGNOSIS.json": "ef1a1176080727cb7b205102089e605302d37470359216f2c9f4f332c77e2eda",
+    "SOURCE_METADATA_PREFLIGHT.json": "eead33a1ec6ac628a10d1b94585dbd12fddc1c0f48c0e5316a42d437dffbc953"
   },
   "execution_correction": {
-    "reason": "Initial verifier stopped on source CSV exact boolean numeric text 1.0; accept finite decimal values exactly zero or one without rounding",
+    "reason": "Two source-format corrections: exact finite numeric 0/1 CSV parsing; structurally absent effort metadata only in 510 pinned v13 nominal D/TD rows, with source provenance checks and independent reconstruction from scenario and frozen training roster.",
     "producer_scientific_source_unchanged": true,
     "scientific_definitions_unchanged": true,
     "first_diagnostic_outputs_already_computed": true,
-    "replay_requirement": "All ten diagnostic CSV byte hashes must equal original execution before any result is reported as independently verified"
+    "replay_requirement": "All ten diagnostic CSV byte hashes must equal original execution before any result is reported as independently verified",
+    "prior_parser_correction_commit": "62cd771b4966a54c1b73f095fad7d86264d82dc8",
+    "structural_metadata_missing_is_not_false_imputation": true
   }
 }

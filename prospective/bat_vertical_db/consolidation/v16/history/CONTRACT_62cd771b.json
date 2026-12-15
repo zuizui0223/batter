@@ -1,0 +1,271 @@
+{
+  "schema_version": "batverticaldb_v16_transfer_domain_diagnostics_v1",
+  "status": "FROZEN_METHODS_WITH_DOCUMENTED_VERIFIER_PARSER_CORRECTION",
+  "date_jst": "2026-12-15",
+  "analysis_role": "retrospective_diagnostic_of_previously_exposed_development_predictions",
+  "source_repo": "zuizui0223/batter",
+  "source_branch": "analysis/bat-vertical-db-consolidation-20261213",
+  "base_commit": "393a3fc783c7c63e758aaa665128d22230eb5de2",
+  "v15_result_commit": "05f8fa412e764f276a57653f6fc2610bfcc03dad",
+  "recovered_common_archive_sha256": "9dd17b551a1a31427e718d7b01c4a1f6a190cf9388e90a08361c64febfdacbde",
+  "input_pins": {
+    "data": "ab016a178b06cc3d41632c4f4ee6e5b109562c288751ae8cb6489c279a7db2c8",
+    "design_manifest": "95ffc215fd2bd0465afc8e24fb92a2ce269e14c384e219e736e51c2461c7d148",
+    "v15_row_predictions": "6ecc03dec0145b2416bd8f8d1ab143b149acffd1c138f95471ea37074ad5f274",
+    "v15_reference_row_predictions": "9f41a683ce23578b0551b45bc5fbf5e1d7eb67a519d55a00393dc4cafcade647",
+    "v15_scoring_receipt": "69f20dc2243463969a321aff7de42313db6f42bbf443dac0ed66dd920a5b705e",
+    "v15_numerical_readback": "9429de23bd899a3bcc4fd7f66f6ee34c73ce67998c5729b8690550c356473795",
+    "v15_model_scores": "d833ad08df3481b5bfe9ae5b3db40aa281c4d5c8f871e5b237af0bbec180b66d",
+    "v15_model_comparison": "724539e0b2c7851baa9c1ee5981e55f82c96ae0ac50d573781abc0562693b6bd",
+    "v15_reference_model_comparison": "2ca42a819c9504041efba0c9d874d58557a23d017157e72bb9820359bc989c51"
+  },
+  "input_filename_map": {
+    "data": "capture_jdf_diet_n5.csv",
+    "design_manifest": "design_manifest.json",
+    "v15_row_predictions": "row_predictions.csv",
+    "v15_reference_row_predictions": "reference_row_predictions.csv",
+    "v15_scoring_receipt": "scoring_receipt.json",
+    "v15_numerical_readback": "numerical_readback.json",
+    "v15_model_scores": "model_scores.csv",
+    "v15_model_comparison": "model_comparison.csv",
+    "v15_reference_model_comparison": "reference_model_comparison.csv"
+  },
+  "scenarios": [
+    "nominal_6_7",
+    "ratio_1",
+    "ratio_5_7"
+  ],
+  "models": [
+    "D",
+    "DW",
+    "DA",
+    "TD"
+  ],
+  "cv_modes": [
+    "leave_landscape",
+    "leave_landscape_and_panel_species",
+    "leave_landscape_and_panel_genera"
+  ],
+  "primary_cv_mode": "leave_landscape_and_panel_genera",
+  "primary_contrast": "traits_beyond_diet",
+  "primary_metric": "logscore_gain",
+  "primary_association": "Spearman of equal-weight forest mean six-feature nearest-neighbor distance and equal-weight forest mean TD-D log-score gain; all delete-one-forest estimates",
+  "contrasts": [
+    {
+      "comparison": "traits_beyond_diet",
+      "previous_model": "D",
+      "added_model": "TD",
+      "role": "primary_diagnostic_frozen_reference"
+    },
+    {
+      "comparison": "wing_beyond_acoustics_and_diet",
+      "previous_model": "DA",
+      "added_model": "TD",
+      "role": "secondary_diagnostic"
+    },
+    {
+      "comparison": "acoustics_beyond_wing_and_diet",
+      "previous_model": "DW",
+      "added_model": "TD",
+      "role": "secondary_diagnostic"
+    },
+    {
+      "comparison": "wing_beyond_diet",
+      "previous_model": "D",
+      "added_model": "DW",
+      "role": "secondary_diagnostic"
+    },
+    {
+      "comparison": "acoustics_beyond_diet",
+      "previous_model": "D",
+      "added_model": "DA",
+      "role": "secondary_diagnostic"
+    }
+  ],
+  "feature_columns": [
+    "log_FL",
+    "log_LD3_FL",
+    "log_LD5_FL",
+    "log_AR",
+    "log_PF",
+    "plant_diet_fraction"
+  ],
+  "novelty": {
+    "definition": "min_training_unique_taxon sqrt(mean((z_test-z_training_taxon)**2))",
+    "feature_count": 6,
+    "standardization": "Frozen fold-specific training-unique-taxon means and population SD, including diet",
+    "additional_blocks": {
+      "W4": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "PF1": [
+        4
+      ],
+      "diet1": [
+        5
+      ]
+    },
+    "nearest_label_absolute_tie_tolerance": 1e-12,
+    "nearest_label_order": "lexicographic; retain all keys within tolerance",
+    "distance_rounding": false,
+    "feature_range_rule": "Strict raw value < training minimum or > training maximum; bounds included",
+    "range_groups": [
+      "range_contained",
+      "range_outside"
+    ],
+    "no_covariance_whitening": true,
+    "same_taxon_feature_consistency_tolerance": 1e-12,
+    "scaler_reconstruction_tolerance": 1e-12
+  },
+  "evaluation_counts": {
+    "leave_landscape": {
+      "pairs": 109,
+      "forests": 13,
+      "panels": 15
+    },
+    "leave_landscape_and_panel_species": {
+      "pairs": 73,
+      "taxon_keys": 19,
+      "genera": 14,
+      "forests": 11,
+      "panels": 13
+    },
+    "leave_landscape_and_panel_genera": {
+      "pairs": 73,
+      "taxon_keys": 19,
+      "genera": 14,
+      "forests": 11,
+      "panels": 13
+    }
+  },
+  "expected_counts": {
+    "row_support": 255,
+    "cv_model_rows": 3060,
+    "row_contrasts": 3825,
+    "forest_contrasts": 525,
+    "model_calibration": 36,
+    "forest_calibration": 420,
+    "forest_associations": 90
+  },
+  "weighting": {
+    "definition": "Equal rows within panel, equal panels within forest, equal forests; retain and verify source final_row_weight",
+    "group_mass": "sum(w)",
+    "group_mean": "sum(w*metric)/sum(w)",
+    "group_global_contribution": "sum(w*metric)",
+    "group_partition_types": [
+      "range6",
+      "taxon",
+      "genus"
+    ],
+    "within_group_forest_reweighting": false,
+    "all_groups_retained": true
+  },
+  "calibration": {
+    "levels": [
+      90,
+      95
+    ],
+    "fraction_width": "(upper_count_quantile-lower_count_quantile)/total_count",
+    "coverage": "lower_count_quantile <= upper_observed_count <= upper_count_quantile",
+    "bias": "predicted_mean_fraction-observed_fraction",
+    "interval_score": "width + (2/alpha)*max(lower_quantile-observed_count,0)/N + (2/alpha)*max(observed_count-upper_quantile,0)/N",
+    "alpha_values": [
+      0.1,
+      0.05
+    ],
+    "components": [
+      "width",
+      "lower_penalty",
+      "upper_penalty"
+    ],
+    "quantiles": "Reuse saved 90/95% count quantiles without regenerating random draws",
+    "interpretation": "Secondary discrete-interval diagnostic; not a decomposition of log score or a mechanism test",
+    "method_reference": {
+      "authors": "Gneiting and Raftery",
+      "year": 2007,
+      "doi": "10.1198/016214506000001437",
+      "equation": 43,
+      "url": "https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf"
+    }
+  },
+  "discordance": {
+    "labels": [
+      "both_improve",
+      "mae_only_improves",
+      "log_only_improves",
+      "both_worsen",
+      "any_exact_tie"
+    ],
+    "zero_rule": "Exact floating equality of serialized row deltas; no epsilon or rounding",
+    "all_contrasts_modes_scenarios_retained": true
+  },
+  "association": {
+    "predictor": "forest mean novelty6",
+    "responses": [
+      "logscore_gain",
+      "absolute_error_reduction"
+    ],
+    "statistic": "Spearman average ranks with Pearson correlation of ranks",
+    "rank_source": "Exact serialized forest_contrasts float values after CSV roundtrip",
+    "rank_ties": "Exact serialized floating equality; no rounding or rank epsilon",
+    "constant_vectors": "Undefined correlation stored as null with explicit status",
+    "delete_one": "Retain every leave-one-forest result; range is sensitivity, not a confidence interval",
+    "direction_prespecified": null,
+    "p_values_used_or_reported": false,
+    "confidence_intervals": false,
+    "independent_raw_rank_audit": true,
+    "primary_raw_rho_difference_report_threshold": 1e-09
+  },
+  "verification": {
+    "numeric_absolute_tolerance": 1e-09,
+    "independent_source_imports_producer": false,
+    "raw_model_score_match": "All 36 all-forest model summaries must match fixed v15 model_scores",
+    "raw_contrast_match": "All 45 all-forest five-contrast summaries must match fixed v15 new/reference comparisons",
+    "sum_partition_contributions": "Every partition reproduces the original aggregate difference",
+    "source_receipts": "13 v15 score output SHA256 pins and independent PASS receipt bound to source inputs",
+    "fail_closed": true
+  },
+  "new_model_fits": 0,
+  "new_independent_ecological_holdouts": 0,
+  "outcome_adaptive_exclusions": false,
+  "parameter_tuning": false,
+  "scenario_pooling": false,
+  "limits": [
+    "All observations and v15 aggregate results are already exposed development data. Freezing new diagnostics does not make these data prospective.",
+    "Six-column distance gives four columns to wing/size and one each to PF and diet; it is not block importance or a Mahalanobis distance.",
+    "Range-contained means only coordinate-wise min/max containment, not convex-hull membership or biological interpolation.",
+    "Shared taxa, overlapping training sets and only 11 primary forests limit independence and generality.",
+    "Group contributions retain original evaluation weights; they are not prevalence-weighted ecology or new equal-forest subgroup estimands.",
+    "Prediction interval discreteness and finite posterior quantiles affect apparent coverage. Interval score is not log-score decomposition.",
+    "The response is observed upper/lower capture allocation, not detection-corrected occupancy, continuous flight height or causal function.",
+    "Predictive capture-count interval widths divided by N also reflect differing total capture counts; they are not credible intervals for latent upper-layer use probability."
+  ],
+  "runtime_python": "3.12.16",
+  "source_code_sha256": "420a19124b7d618f0f5a1f7120f9fe98ef27da9b2f8875d9604d6a345b76a224",
+  "independent_verifier_sha256": "d2822cef16c221c707f91777b78c607d2263330c45971d185069ad3154195c49",
+  "output_schema_sha256": "491d6b56e7657b3f23c44fe0f29a5ea578331169db88f3bde66966ac78273c0c",
+  "design_document_sha256": "403f1a16b7e72bb9ca7963966385ea188549d9555d308e27978fb7789a5f51a9",
+  "preanalysis_validation_pins": {
+    "synthetic_fixtures.py": "3c9b15c5406959f73ae4c0155f6e1742e102f718b0fab8398886677d25a284ae",
+    "pipeline_fixture.py": "89b536fbbf420d729a6113953f5b0296c8c7531a5e063f0bad2374e73b465784",
+    "prefit/SYNTHETIC_FIXTURE_RECEIPT.json": "b71b9a16122a75db47906874ce5e94d8c8a0da93e6ba08751fc2980ecc3bc93d",
+    "prefit/PIPELINE_FIXTURE_RECEIPT.json": "27d5118c4a8c09ee200294f95ff88c580a131f00051efafb258d421d93930ca3",
+    "prefit/FEATURE_ONLY_VALIDATION.json": "0a4e9363624c9d062fe1664ee65ea994d89e153af97f737157d2ad8422a40de6"
+  },
+  "original_method_freeze_commit": "79ea2133b3fb78d833c34f1f4d7d0916235a389a",
+  "original_contract_sha256": "3b93cc850a85bc9f9417b3272c319a99bb4d08d91009857fd34fbe8f8c9b9abb",
+  "post_freeze_validation_pins": {
+    "verifier_fixture_receipt.json": "240033bde02ba0bbfed4b7ea4c60163070a38a9b9d8fb24e21241decb5b528a8",
+    "VERIFIER_PARSER_CORRECTION.json": "2cd7c46a473ed16a5ad343def71ffd67fe7e6b193c680dcb13ef4acd2ab62073"
+  },
+  "execution_correction": {
+    "reason": "Initial verifier stopped on source CSV exact boolean numeric text 1.0; accept finite decimal values exactly zero or one without rounding",
+    "producer_scientific_source_unchanged": true,
+    "scientific_definitions_unchanged": true,
+    "first_diagnostic_outputs_already_computed": true,
+    "replay_requirement": "All ten diagnostic CSV byte hashes must equal original execution before any result is reported as independently verified"
+  }
+}

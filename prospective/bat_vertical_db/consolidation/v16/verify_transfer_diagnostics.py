@@ -515,8 +515,39 @@ def checked_sources(args, audit):
     return contract, paths
 
 
+def check_intervention_metadata(original, source_name, expected_flags, reference_pins, audit):
+    """Validate supplied flags, or the strictly pinned v13 structural absence."""
+    fields = ("test_offset_changed", "training_contains_guaribas")
+    require(all(field in original for field in fields), "Intervention metadata columns missing")
+    require(original["kind"] == "cv", "Intervention metadata check requires a CV row")
+    legacy = False
+    if source_name == "v15_reference_row_predictions":
+        require(original["model"] in ("D", "TD"), "Unexpected reference model for metadata")
+        version = "v13" if original["scenario_id"] == "nominal_6_7" else "v14"
+        audit.equal(original.get("reference_source_version"), version, "reference_metadata_source_version")
+        for field, filename in (("reference_row_predictions_sha256", "row_predictions.csv"),
+                                 ("reference_scoring_receipt_sha256", "scoring_receipt.json"),
+                                 ("reference_numerical_readback_sha256", "numerical_readback.json")):
+            audit.equal(original.get(field), reference_pins[version][filename], "reference_metadata_pin:" + field)
+        legacy = version == "v13"
+    else:
+        require(source_name == "v15_row_predictions" and original["model"] in ("DW", "DA"), "Unexpected new-model metadata source")
+    if legacy:
+        require(all(original[field] == "" for field in fields), "Legacy nominal reference requires BOTH structural blanks")
+        for field in fields:
+            audit.equal(original[field], "", "legacy_nominal_metadata_absence:" + field)
+    else:
+        require(all(original[field] != "" for field in fields), "Nonlegacy intervention metadata must be supplied")
+        for field in fields:
+            audit.equal(binary(original[field]), expected_flags[field], "provided_intervention_metadata:" + field)
+    return legacy
+
+
 def independent_predictions(paths, support, source_data, details, audit):
     result = []
+    prior_receipt = load_json(paths["v15_scoring_receipt"])
+    reference_pins = {version: prior_receipt[version + "_readback_pins"] for version in ("v13", "v14")}
+    legacy_metadata_rows = 0
     for name, allowed in (("v15_row_predictions", {"DW", "DA"}), ("v15_reference_row_predictions", {"D", "TD"})):
         original_rows = read_csv(paths[name])
         audit.equal(len(original_rows), 2184, "source_prediction_rows:" + name)
@@ -567,16 +598,18 @@ def independent_predictions(paths, support, source_data, details, audit):
             require(row["predictive_count_lower_95"] <= row["predictive_count_lower_90"]
                     and row["predictive_count_upper_90"] <= row["predictive_count_upper_95"], "Saved intervals not nested")
             focal = int(row["landscape_id"] == "Guaribas_SEMA3" and row["scenario_id"] != "nominal_6_7")
-            audit.equal(binary(original["test_offset_changed"]), focal, "test_effort_overlay")
             row["test_offset_changed"] = focal
             row["training_contains_guaribas"] = details[row["fold_id"]]["train_contains_guaribas"]
-            audit.equal(binary(original["training_contains_guaribas"]), row["training_contains_guaribas"], "training_effort_overlay")
+            expected_flags = {field: row[field] for field in ("test_offset_changed", "training_contains_guaribas")}
+            legacy_metadata_rows += int(check_intervention_metadata(original, name, expected_flags, reference_pins, audit))
             row["posterior_draws"] = integer(original["posterior_draws"])
             result.append(row)
     indexed = keyed(result, ("scenario_id", "model", "mode", "fold_id", "pair_id"))
     expected = {(scenario, model, *key) for scenario in SCENARIOS for model in MODELS for key in support}
     audit.equal(set(indexed), expected, "frozen_prediction_roster")
     audit.equal(len(result), 3060, "cv_model_rows")
+    audit.equal(legacy_metadata_rows, 510, "legacy_nominal_reference_metadata_rows")
+    audit.equal(len(result) - legacy_metadata_rows, 2550, "provided_intervention_metadata_rows")
     return result, indexed
 
 
@@ -979,6 +1012,41 @@ def self_tests():
         else:
             raise ValueError("Expected rejection fixture incorrectly passed")
     tests.append("population_scaler_and_csv_roster_numeric_undefined_fail_closed_checks")
+    fixture_pins = {version: {filename: version + "_" + filename for filename in
+                             ("row_predictions.csv", "scoring_receipt.json", "numerical_readback.json")} for version in ("v13", "v14")}
+    legacy = dict(kind="cv", scenario_id="nominal_6_7", model="D", reference_source_version="v13",
+                  reference_row_predictions_sha256=fixture_pins["v13"]["row_predictions.csv"],
+                  reference_scoring_receipt_sha256=fixture_pins["v13"]["scoring_receipt.json"],
+                  reference_numerical_readback_sha256=fixture_pins["v13"]["numerical_readback.json"],
+                  test_offset_changed="", training_contains_guaribas="")
+    derived = dict(test_offset_changed=0, training_contains_guaribas=1)
+    audit.equal(check_intervention_metadata(legacy, "v15_reference_row_predictions", derived, fixture_pins, audit),
+                True, "fixture_pinned_legacy_metadata_absent")
+    audit.equal((legacy["training_contains_guaribas"], derived["training_contains_guaribas"]), ("", 1), "fixture_no_blank_false_imputation")
+    modern = dict(legacy, scenario_id="ratio_1", reference_source_version="v14", test_offset_changed="0", training_contains_guaribas="1")
+    for field, filename in (("reference_row_predictions_sha256", "row_predictions.csv"),
+                             ("reference_scoring_receipt_sha256", "scoring_receipt.json"),
+                             ("reference_numerical_readback_sha256", "numerical_readback.json")):
+        modern[field] = fixture_pins["v14"][filename]
+    audit.equal(check_intervention_metadata(modern, "v15_reference_row_predictions", derived, fixture_pins, audit),
+                False, "fixture_v14_metadata_checked")
+    fresh = dict(kind="cv", scenario_id="nominal_6_7", model="DW", test_offset_changed="0", training_contains_guaribas="1")
+    audit.equal(check_intervention_metadata(fresh, "v15_row_predictions", derived, fixture_pins, audit),
+                False, "fixture_new_model_metadata_checked")
+    bad_cases = ((dict(legacy, scenario_id="ratio_1"), "v15_reference_row_predictions"),
+                 (dict(legacy, test_offset_changed="0"), "v15_reference_row_predictions"),
+                 (dict(legacy, reference_row_predictions_sha256="wrong_pin"), "v15_reference_row_predictions"),
+                 (dict(legacy, model="DW"), "v15_reference_row_predictions"),
+                 (dict(modern, training_contains_guaribas=""), "v15_reference_row_predictions"),
+                 (dict(fresh, test_offset_changed="", training_contains_guaribas=""), "v15_row_predictions"))
+    for wrong, source_name in bad_cases:
+        try:
+            check_intervention_metadata(wrong, source_name, derived, fixture_pins, Audit())
+        except ValueError:
+            audit.checked["fixture_legacy_metadata_negative_rejection"] += 1
+        else:
+            raise ValueError("Source-aware metadata fixture accepted the wrong scope, pin, or missingness pattern")
+    tests.append("pinned_legacy_reference_metadata_scope_paired_missingness_and_no_false_imputation")
     return dict(status="PASS_INDEPENDENT_VERIFIER_SYNTHETIC_FIXTURES", actual_outcomes_read=False,
                 model_fitted=False, tests=tests, check_count=sum(audit.checked.values()),
                 maximum_numeric_errors=dict(audit.max_errors), verifier_sha256=digest(__file__))
@@ -1058,6 +1126,10 @@ def main():
                   rank_raw_audit=raw_audit, primary_raw_rank_sensitivity_requires_report=raw_audit["report_sensitivity_required"],
                   implementation="Python standard library; math.fsum; direct standardized raw differences; manual exact average ranks and Pearson correlation",
                   producer_imported=False, model_fitted=False, new_independent_ecological_holdouts=0,
+                  legacy_reference_metadata=dict(rows=510, source="Pinned v13 nominal D/TD reference CV rows",
+                                                 structurally_absent_fields=["test_offset_changed", "training_contains_guaribas"],
+                                                 supplied_rows_per_field_checked=2550, blank_coercion_performed=False,
+                                                 expected_values_source="Scenario and exact manifest training roster"),
                   prior_v15_fits_verified=216, prior_v15_output_pins=receipt["v15_verified_score_outputs"],
                   inference="Retrospective descriptive diagnostics on already exposed development data; no p-values or new confidence intervals",
                   runtime=dict(python=platform.python_version(), platform=platform.platform()))

@@ -1,0 +1,397 @@
+{
+  "status": "SOURCE_SCHEMA_CORRECTION_READY_FOR_REVISED_FREEZE",
+  "original_freeze_commit": "79ea2133b3fb78d833c34f1f4d7d0916235a389a",
+  "previous_parser_execution_commit": "62cd771b4966a54c1b73f095fad7d86264d82dc8",
+  "previous_verifier_sha256": "d2822cef16c221c707f91777b78c607d2263330c45971d185069ad3154195c49",
+  "corrected_verifier_sha256": "73b73cda16c72ba30fe70cba3d00b091b4ddb837057d0bf6d0f9974371858089",
+  "previous_contract_sha256": "8265abf963cec1e8f513983c128c112b650bacf089b357456d2ab642550dbca4",
+  "unchanged_producer_sha256": "420a19124b7d618f0f5a1f7120f9fe98ef27da9b2f8875d9604d6a345b76a224",
+  "parser_correction_record_sha256": "2cd7c46a473ed16a5ad343def71ffd67fe7e6b193c680dcb13ef4acd2ab62073",
+  "reason": "Legacy v13 nominal D/TD source rows never contained test_offset_changed or training_contains_guaribas. v15 baseline_predictions copies dict(original) and merges with v14 rows; the common CSV therefore contains structural blanks only on 510 nominal reference CV rows.",
+  "bounded_behavior": "Require reference nominal D/TD CV scope, reference_source_version v13, three exact v13 provenance SHA pins from the already-pinned v15 scoring receipt, both blank fields, and exact 510-row census. Derive expected flags from scenario and fold roster without converting blanks to False. Require and verify every supplied flag on the other 2550 CV rows.",
+  "source_generation_files": [
+    {
+      "path": "prospective/bat_vertical_db/consolidation/v13/summarize_expansion.py",
+      "sha256": "76eb9477aac2d10ba4165f197faafe8e9ade341b41da8aa1e85bd71642206f7c"
+    },
+    {
+      "path": "prospective/bat_vertical_db/consolidation/v15/summarize_trait_blocks.py",
+      "sha256": "07869324c12318edf27b311249e125173081437a6bd78442baf216985107446f"
+    },
+    {
+      "path": "prospective/bat_vertical_db/consolidation/v15/verify_trait_blocks.py",
+      "sha256": "8f953b75f2efe8a146a27ef6be5a277143e35946a64dd7765cea482a2f3e086c"
+    }
+  ],
+  "source_generation_functions": [
+    "v13 summarize_expansion rows_out construction",
+    "v15 summarize_trait_blocks baseline_predictions",
+    "v15 verify_trait_blocks frozen reference copy verification"
+  ],
+  "authority_scoring_receipt": {
+    "path": "prospective/bat_vertical_db/consolidation/v15/readback/scoring_receipt.json",
+    "sha256": "69f20dc2243463969a321aff7de42313db6f42bbf443dac0ed66dd920a5b705e"
+  },
+  "reference_source_pins": {
+    "v13": {
+      "row_predictions.csv": "b437ff478d93df9204140e05f08099a50a1b8ae6a73d69bbdfe66ab17bf8fb97",
+      "scoring_receipt.json": "5f8cdc2570c65e795822421c8e63918cf9fcbfba81aa1d005783bbdf4a6b4d64",
+      "numerical_readback.json": "e9dd2cdcd5e7c4249bbe5bd54d20723e0a4d1a7b7fcf11294858cb3bc520ec8c"
+    },
+    "v14": {
+      "row_predictions.csv": "ca783b4c2d0b91e582c75227d073057eba8958060d68a8118aa9262e4f022337",
+      "scoring_receipt.json": "a62b0b416a17f73886ce078a5325f9b4b8dfbb9eb46e185e59e1aea22c39ee0c",
+      "numerical_readback.json": "f9f68ce8e2566eb9375ceadd277462c73207d13a46074448d6d1b8a35d946d7a"
+    }
+  },
+  "changed_functions": [
+    "independent_predictions",
+    "main",
+    "self_tests"
+  ],
+  "added_functions": [
+    "check_intervention_metadata"
+  ],
+  "numerical_functions_ast_unchanged": [
+    "mean",
+    "population_sd",
+    "weighted_mean",
+    "ranks",
+    "spearman",
+    "sign_category",
+    "geometry_for_one",
+    "independent_support",
+    "calibration_fields",
+    "independent_contrasts",
+    "independent_aggregates",
+    "contribution_row",
+    "independent_partitions",
+    "rank_audit_item",
+    "independent_associations",
+    "check_frozen_aggregate_anchors"
+  ],
+  "statistical_definitions_changed": false,
+  "numerical_method_changed": false,
+  "input_data_changed": false,
+  "producer_changed": false,
+  "blank_coercion_performed": false,
+  "actual_outcomes_already_computed": true,
+  "complete_independent_replay_not_yet_completed": true,
+  "first_failure_log": "independent_execution_initial_failure.log",
+  "second_failure_log": "independent_execution_parser_failure.log",
+  "second_failure_log_sha256": "f95b33943ca521a6a6305b61ea21beb7b10d3988f748cbeb14a2a9ef4e95ee1e",
+  "fixture_receipt": "verifier_fixture_receipt.json",
+  "fixture_receipt_sha256": "673642dc1d43691f6cea9a147cb4fa18f9b98b95ef51479549bb4cc5b3ee597c",
+  "synthetic_fixture_checks": 116,
+  "metadata_audit": {
+    "status": "COMPLETE_SOURCE_SCHEMA_DIAGNOSIS_NO_UNEXPLAINED_DIFFERENCES",
+    "verifier_sha256": "d2822cef16c221c707f91777b78c607d2263330c45971d185069ad3154195c49",
+    "source_schemas": {
+      "row_predictions.csv": {
+        "sha256": "6ecc03dec0145b2416bd8f8d1ab143b149acffd1c138f95471ea37074ad5f274",
+        "rows": 2184,
+        "cv_rows": 1530,
+        "missing_required_columns": [],
+        "cv_empty_counts": {
+          "scenario_id": 0,
+          "scenario_effort_ratio": 0,
+          "model": 0,
+          "kind": 0,
+          "mode": 0,
+          "fold_id": 0,
+          "pair_id": 0,
+          "landscape_id": 0,
+          "panel_id": 0,
+          "taxon_key": 0,
+          "genus": 0,
+          "fit_key": 0,
+          "score_role": 0,
+          "diagnostics_passed": 0,
+          "cv_mode_complete": 0,
+          "taxon_seen_in_training": 0,
+          "genus_seen_in_training": 0,
+          "final_row_weight": 0,
+          "upper_count": 0,
+          "lower_count": 0,
+          "total_count": 0,
+          "log_predictive_density": 0,
+          "absolute_fraction_error": 0,
+          "signed_fraction_error": 0,
+          "observed_fraction": 0,
+          "predicted_mean_fraction": 0,
+          "predictive_count_lower_90": 0,
+          "predictive_count_upper_90": 0,
+          "predictive_count_lower_95": 0,
+          "predictive_count_upper_95": 0,
+          "covered_90": 0,
+          "covered_95": 0,
+          "test_offset_changed": 0,
+          "training_contains_guaribas": 0,
+          "posterior_draws": 0
+        }
+      },
+      "reference_row_predictions.csv": {
+        "sha256": "9f41a683ce23578b0551b45bc5fbf5e1d7eb67a519d55a00393dc4cafcade647",
+        "rows": 2184,
+        "cv_rows": 1530,
+        "missing_required_columns": [],
+        "cv_empty_counts": {
+          "scenario_id": 0,
+          "scenario_effort_ratio": 0,
+          "model": 0,
+          "kind": 0,
+          "mode": 0,
+          "fold_id": 0,
+          "pair_id": 0,
+          "landscape_id": 0,
+          "panel_id": 0,
+          "taxon_key": 0,
+          "genus": 0,
+          "fit_key": 0,
+          "score_role": 0,
+          "diagnostics_passed": 0,
+          "cv_mode_complete": 0,
+          "taxon_seen_in_training": 0,
+          "genus_seen_in_training": 0,
+          "final_row_weight": 0,
+          "upper_count": 0,
+          "lower_count": 0,
+          "total_count": 0,
+          "log_predictive_density": 0,
+          "absolute_fraction_error": 0,
+          "signed_fraction_error": 0,
+          "observed_fraction": 0,
+          "predicted_mean_fraction": 0,
+          "predictive_count_lower_90": 0,
+          "predictive_count_upper_90": 0,
+          "predictive_count_lower_95": 0,
+          "predictive_count_upper_95": 0,
+          "covered_90": 0,
+          "covered_95": 0,
+          "test_offset_changed": 510,
+          "training_contains_guaribas": 510,
+          "posterior_draws": 0
+        }
+      }
+    },
+    "historical_source_headers": {
+      "v13": {
+        "sha256": "b437ff478d93df9204140e05f08099a50a1b8ae6a73d69bbdfe66ab17bf8fb97",
+        "intervention_fields_present": {
+          "test_offset_changed": false,
+          "training_contains_guaribas": false
+        }
+      },
+      "v14": {
+        "sha256": "ca783b4c2d0b91e582c75227d073057eba8958060d68a8118aa9262e4f022337",
+        "intervention_fields_present": {
+          "test_offset_changed": true,
+          "training_contains_guaribas": true
+        }
+      }
+    },
+    "legacy_missing_values": [
+      {
+        "source": "reference_row_predictions.csv",
+        "scenario": "nominal_6_7",
+        "model": "D",
+        "field": "test_offset_changed",
+        "rows": 255
+      },
+      {
+        "source": "reference_row_predictions.csv",
+        "scenario": "nominal_6_7",
+        "model": "D",
+        "field": "training_contains_guaribas",
+        "rows": 255
+      },
+      {
+        "source": "reference_row_predictions.csv",
+        "scenario": "nominal_6_7",
+        "model": "TD",
+        "field": "test_offset_changed",
+        "rows": 255
+      },
+      {
+        "source": "reference_row_predictions.csv",
+        "scenario": "nominal_6_7",
+        "model": "TD",
+        "field": "training_contains_guaribas",
+        "rows": 255
+      }
+    ],
+    "reference_provenance": [
+      {
+        "scenario": "nominal_6_7",
+        "model": "D",
+        "source_version": "v13",
+        "rows": 255
+      },
+      {
+        "scenario": "nominal_6_7",
+        "model": "TD",
+        "source_version": "v13",
+        "rows": 255
+      },
+      {
+        "scenario": "ratio_1",
+        "model": "D",
+        "source_version": "v14",
+        "rows": 255
+      },
+      {
+        "scenario": "ratio_1",
+        "model": "TD",
+        "source_version": "v14",
+        "rows": 255
+      },
+      {
+        "scenario": "ratio_5_7",
+        "model": "D",
+        "source_version": "v14",
+        "rows": 255
+      },
+      {
+        "scenario": "ratio_5_7",
+        "model": "TD",
+        "source_version": "v14",
+        "rows": 255
+      }
+    ],
+    "checks_by_category": {
+      "required_columns": 2,
+      "source_row_count": 2,
+      "source_model_kind": 4368,
+      "eligible_cv_key": 3060,
+      "scenario_identity": 3060,
+      "scenario_ratio": 3060,
+      "fit_ownership": 3060,
+      "score_role": 3060,
+      "source_identity_landscape_id": 3060,
+      "source_identity_panel_id": 3060,
+      "source_identity_taxon_key": 3060,
+      "source_identity_genus": 3060,
+      "gate_diagnostics_passed": 3060,
+      "gate_cv_mode_complete": 3060,
+      "training_seen_taxon_seen_in_training": 3060,
+      "training_seen_genus_seen_in_training": 3060,
+      "original_weight": 3060,
+      "source_capture_count_identity": 3060,
+      "capture_count_sum": 3060,
+      "finite_required_metric_log_predictive_density": 3060,
+      "finite_required_metric_absolute_fraction_error": 3060,
+      "finite_required_metric_signed_fraction_error": 3060,
+      "finite_required_metric_observed_fraction": 3060,
+      "finite_required_metric_predicted_mean_fraction": 3060,
+      "fraction_support": 3060,
+      "observed_fraction_identity": 3060,
+      "source_signed_error_identity": 3060,
+      "source_absolute_error_identity": 3060,
+      "count_quantile_90": 3060,
+      "source_coverage_90": 3060,
+      "count_quantile_95": 3060,
+      "source_coverage_95": 3060,
+      "interval_nesting": 3060,
+      "posterior_draws": 3060,
+      "paired_optional_metadata_schema": 3060,
+      "supplied_test_offset_changed": 2550,
+      "supplied_training_contains_guaribas": 2550,
+      "reference_source_version": 1530
+    },
+    "checks": 108922,
+    "unexplained_errors": [],
+    "scientific_associations_computed": false,
+    "producer_modified": false,
+    "verifier_modified": false,
+    "source_generation_evidence": {
+      "file": "v15/summarize_trait_blocks.py",
+      "function": "baseline_predictions",
+      "behavior": "Copies original v13 D/TD rows for nominal_6_7 and v14 D/TD for nonnominal scenarios; adds scenario/provenance fields without synthesizing the absent v13 intervention metadata."
+    },
+    "bounded_correction": "Only paired missing intervention flags on 510 pinned v13 nominal D/TD reference CV rows may be marked absent. Expected flags are independently derived from scenario/fold roster, not obtained by coercing blanks. All supplied 2550 flags per field remain exact-value checked; all other fields mandatory."
+  },
+  "bounded_source_preflight": {
+    "status": "PASS_BOUNDED_SOURCE_METADATA_PREFLIGHT",
+    "verifier_sha256": "73b73cda16c72ba30fe70cba3d00b091b4ddb837057d0bf6d0f9974371858089",
+    "input_pins": {
+      "data": "ab016a178b06cc3d41632c4f4ee6e5b109562c288751ae8cb6489c279a7db2c8",
+      "design_manifest": "95ffc215fd2bd0465afc8e24fb92a2ce269e14c384e219e736e51c2461c7d148",
+      "v15_row_predictions": "6ecc03dec0145b2416bd8f8d1ab143b149acffd1c138f95471ea37074ad5f274",
+      "v15_reference_row_predictions": "9f41a683ce23578b0551b45bc5fbf5e1d7eb67a519d55a00393dc4cafcade647",
+      "v15_scoring_receipt": "69f20dc2243463969a321aff7de42313db6f42bbf443dac0ed66dd920a5b705e",
+      "v15_numerical_readback": "9429de23bd899a3bcc4fd7f66f6ee34c73ce67998c5729b8690550c356473795",
+      "v15_model_scores": "d833ad08df3481b5bfe9ae5b3db40aa281c4d5c8f871e5b237af0bbec180b66d",
+      "v15_model_comparison": "724539e0b2c7851baa9c1ee5981e55f82c96ae0ac50d573781abc0562693b6bd",
+      "v15_reference_model_comparison": "2ca42a819c9504041efba0c9d874d58557a23d017157e72bb9820359bc989c51"
+    },
+    "cv_rows": 3060,
+    "legacy_reference_rows": 510,
+    "supplied_intervention_rows": 2550,
+    "checks_by_category": {
+      "feature_consistency": 510,
+      "input_rows": 1,
+      "input_taxa": 1,
+      "input_census": 1,
+      "feature_order": 1,
+      "candidate_fold_census": 1,
+      "training_job_census": 1,
+      "all_candidate_test_rosters": 45,
+      "all_candidate_train_rosters": 45,
+      "candidate_train_uniqueness": 45,
+      "candidate_test_uniqueness": 45,
+      "supported_folds": 1,
+      "job_train_roster": 41,
+      "fold_owner_census": 1,
+      "fold_target_roster": 41,
+      "training_scale_keys": 41,
+      "scaler_mean": 246,
+      "scaler_sd": 246,
+      "support_rows": 1,
+      "weight_total": 3,
+      "target_count": 3,
+      "target_census": 3,
+      "unique_mode_targets": 3,
+      "source_prediction_rows": 2,
+      "frozen_fit_ownership": 3060,
+      "scenario_ratio": 3060,
+      "prediction_identity": 12240,
+      "frozen_gate": 6120,
+      "frozen_training_seen": 6120,
+      "source_weight": 3060,
+      "source_count_identity": 3060,
+      "count_sum": 3060,
+      "observed_fraction": 3060,
+      "frozen_signed_error": 3060,
+      "frozen_absolute_error": 3060,
+      "frozen_coverage": 6120,
+      "provided_intervention_metadata": 5100,
+      "reference_metadata_source_version": 1530,
+      "reference_metadata_pin": 4590,
+      "legacy_nominal_metadata_absence": 1020,
+      "frozen_prediction_roster": 1,
+      "cv_model_rows": 1,
+      "legacy_nominal_reference_metadata_rows": 1,
+      "provided_intervention_metadata_rows": 1
+    },
+    "total_checks": 68652,
+    "max_errors": {
+      "feature_consistency": 0.0,
+      "scaler_mean": 8.881784197001252e-16,
+      "scaler_sd": 1.1102230246251565e-16,
+      "weight_total": 0.0,
+      "scenario_ratio": 0.0,
+      "source_weight": 0.0,
+      "observed_fraction": 0.0,
+      "frozen_signed_error": 0.0,
+      "frozen_absolute_error": 0.0
+    },
+    "actual_source_metadata_checked": true,
+    "statistical_associations_computed": false,
+    "diagnostic_aggregate_outputs_verified": false,
+    "final_independent_PASS_issued": false,
+    "model_fitted": false,
+    "remaining_gate": "Publish source-schema correction commit and regenerated producer receipts with identical ten CSV hashes before complete independent replay"
+  },
+  "unified_diff": "--- 62cd771b/verify_transfer_diagnostics.py\n+++ source_schema_correction/verify_transfer_diagnostics.py\n@@ -515,8 +515,39 @@\n     return contract, paths\n \n \n+def check_intervention_metadata(original, source_name, expected_flags, reference_pins, audit):\n+    \"\"\"Validate supplied flags, or the strictly pinned v13 structural absence.\"\"\"\n+    fields = (\"test_offset_changed\", \"training_contains_guaribas\")\n+    require(all(field in original for field in fields), \"Intervention metadata columns missing\")\n+    require(original[\"kind\"] == \"cv\", \"Intervention metadata check requires a CV row\")\n+    legacy = False\n+    if source_name == \"v15_reference_row_predictions\":\n+        require(original[\"model\"] in (\"D\", \"TD\"), \"Unexpected reference model for metadata\")\n+        version = \"v13\" if original[\"scenario_id\"] == \"nominal_6_7\" else \"v14\"\n+        audit.equal(original.get(\"reference_source_version\"), version, \"reference_metadata_source_version\")\n+        for field, filename in ((\"reference_row_predictions_sha256\", \"row_predictions.csv\"),\n+                                 (\"reference_scoring_receipt_sha256\", \"scoring_receipt.json\"),\n+                                 (\"reference_numerical_readback_sha256\", \"numerical_readback.json\")):\n+            audit.equal(original.get(field), reference_pins[version][filename], \"reference_metadata_pin:\" + field)\n+        legacy = version == \"v13\"\n+    else:\n+        require(source_name == \"v15_row_predictions\" and original[\"model\"] in (\"DW\", \"DA\"), \"Unexpected new-model metadata source\")\n+    if legacy:\n+        require(all(original[field] == \"\" for field in fields), \"Legacy nominal reference requires BOTH structural blanks\")\n+        for field in fields:\n+            audit.equal(original[field], \"\", \"legacy_nominal_metadata_absence:\" + field)\n+    else:\n+        require(all(original[field] != \"\" for field in fields), \"Nonlegacy intervention metadata must be supplied\")\n+        for field in fields:\n+            audit.equal(binary(original[field]), expected_flags[field], \"provided_intervention_metadata:\" + field)\n+    return legacy\n+\n+\n def independent_predictions(paths, support, source_data, details, audit):\n     result = []\n+    prior_receipt = load_json(paths[\"v15_scoring_receipt\"])\n+    reference_pins = {version: prior_receipt[version + \"_readback_pins\"] for version in (\"v13\", \"v14\")}\n+    legacy_metadata_rows = 0\n     for name, allowed in ((\"v15_row_predictions\", {\"DW\", \"DA\"}), (\"v15_reference_row_predictions\", {\"D\", \"TD\"})):\n         original_rows = read_csv(paths[name])\n         audit.equal(len(original_rows), 2184, \"source_prediction_rows:\" + name)\n@@ -567,16 +598,18 @@\n             require(row[\"predictive_count_lower_95\"] <= row[\"predictive_count_lower_90\"]\n                     and row[\"predictive_count_upper_90\"] <= row[\"predictive_count_upper_95\"], \"Saved intervals not nested\")\n             focal = int(row[\"landscape_id\"] == \"Guaribas_SEMA3\" and row[\"scenario_id\"] != \"nominal_6_7\")\n-            audit.equal(binary(original[\"test_offset_changed\"]), focal, \"test_effort_overlay\")\n             row[\"test_offset_changed\"] = focal\n             row[\"training_contains_guaribas\"] = details[row[\"fold_id\"]][\"train_contains_guaribas\"]\n-            audit.equal(binary(original[\"training_contains_guaribas\"]), row[\"training_contains_guaribas\"], \"training_effort_overlay\")\n+            expected_flags = {field: row[field] for field in (\"test_offset_changed\", \"training_contains_guaribas\")}\n+            legacy_metadata_rows += int(check_intervention_metadata(original, name, expected_flags, reference_pins, audit))\n             row[\"posterior_draws\"] = integer(original[\"posterior_draws\"])\n             result.append(row)\n     indexed = keyed(result, (\"scenario_id\", \"model\", \"mode\", \"fold_id\", \"pair_id\"))\n     expected = {(scenario, model, *key) for scenario in SCENARIOS for model in MODELS for key in support}\n     audit.equal(set(indexed), expected, \"frozen_prediction_roster\")\n     audit.equal(len(result), 3060, \"cv_model_rows\")\n+    audit.equal(legacy_metadata_rows, 510, \"legacy_nominal_reference_metadata_rows\")\n+    audit.equal(len(result) - legacy_metadata_rows, 2550, \"provided_intervention_metadata_rows\")\n     return result, indexed\n \n \n@@ -979,6 +1012,41 @@\n         else:\n             raise ValueError(\"Expected rejection fixture incorrectly passed\")\n     tests.append(\"population_scaler_and_csv_roster_numeric_undefined_fail_closed_checks\")\n+    fixture_pins = {version: {filename: version + \"_\" + filename for filename in\n+                             (\"row_predictions.csv\", \"scoring_receipt.json\", \"numerical_readback.json\")} for version in (\"v13\", \"v14\")}\n+    legacy = dict(kind=\"cv\", scenario_id=\"nominal_6_7\", model=\"D\", reference_source_version=\"v13\",\n+                  reference_row_predictions_sha256=fixture_pins[\"v13\"][\"row_predictions.csv\"],\n+                  reference_scoring_receipt_sha256=fixture_pins[\"v13\"][\"scoring_receipt.json\"],\n+                  reference_numerical_readback_sha256=fixture_pins[\"v13\"][\"numerical_readback.json\"],\n+                  test_offset_changed=\"\", training_contains_guaribas=\"\")\n+    derived = dict(test_offset_changed=0, training_contains_guaribas=1)\n+    audit.equal(check_intervention_metadata(legacy, \"v15_reference_row_predictions\", derived, fixture_pins, audit),\n+                True, \"fixture_pinned_legacy_metadata_absent\")\n+    audit.equal((legacy[\"training_contains_guaribas\"], derived[\"training_contains_guaribas\"]), (\"\", 1), \"fixture_no_blank_false_imputation\")\n+    modern = dict(legacy, scenario_id=\"ratio_1\", reference_source_version=\"v14\", test_offset_changed=\"0\", training_contains_guaribas=\"1\")\n+    for field, filename in ((\"reference_row_predictions_sha256\", \"row_predictions.csv\"),\n+                             (\"reference_scoring_receipt_sha256\", \"scoring_receipt.json\"),\n+                             (\"reference_numerical_readback_sha256\", \"numerical_readback.json\")):\n+        modern[field] = fixture_pins[\"v14\"][filename]\n+    audit.equal(check_intervention_metadata(modern, \"v15_reference_row_predictions\", derived, fixture_pins, audit),\n+                False, \"fixture_v14_metadata_checked\")\n+    fresh = dict(kind=\"cv\", scenario_id=\"nominal_6_7\", model=\"DW\", test_offset_changed=\"0\", training_contains_guaribas=\"1\")\n+    audit.equal(check_intervention_metadata(fresh, \"v15_row_predictions\", derived, fixture_pins, audit),\n+                False, \"fixture_new_model_metadata_checked\")\n+    bad_cases = ((dict(legacy, scenario_id=\"ratio_1\"), \"v15_reference_row_predictions\"),\n+                 (dict(legacy, test_offset_changed=\"0\"), \"v15_reference_row_predictions\"),\n+                 (dict(legacy, reference_row_predictions_sha256=\"wrong_pin\"), \"v15_reference_row_predictions\"),\n+                 (dict(legacy, model=\"DW\"), \"v15_reference_row_predictions\"),\n+                 (dict(modern, training_contains_guaribas=\"\"), \"v15_reference_row_predictions\"),\n+                 (dict(fresh, test_offset_changed=\"\", training_contains_guaribas=\"\"), \"v15_row_predictions\"))\n+    for wrong, source_name in bad_cases:\n+        try:\n+            check_intervention_metadata(wrong, source_name, derived, fixture_pins, Audit())\n+        except ValueError:\n+            audit.checked[\"fixture_legacy_metadata_negative_rejection\"] += 1\n+        else:\n+            raise ValueError(\"Source-aware metadata fixture accepted the wrong scope, pin, or missingness pattern\")\n+    tests.append(\"pinned_legacy_reference_metadata_scope_paired_missingness_and_no_false_imputation\")\n     return dict(status=\"PASS_INDEPENDENT_VERIFIER_SYNTHETIC_FIXTURES\", actual_outcomes_read=False,\n                 model_fitted=False, tests=tests, check_count=sum(audit.checked.values()),\n                 maximum_numeric_errors=dict(audit.max_errors), verifier_sha256=digest(__file__))\n@@ -1058,6 +1126,10 @@\n                   rank_raw_audit=raw_audit, primary_raw_rank_sensitivity_requires_report=raw_audit[\"report_sensitivity_required\"],\n                   implementation=\"Python standard library; math.fsum; direct standardized raw differences; manual exact average ranks and Pearson correlation\",\n                   producer_imported=False, model_fitted=False, new_independent_ecological_holdouts=0,\n+                  legacy_reference_metadata=dict(rows=510, source=\"Pinned v13 nominal D/TD reference CV rows\",\n+                                                 structurally_absent_fields=[\"test_offset_changed\", \"training_contains_guaribas\"],\n+                                                 supplied_rows_per_field_checked=2550, blank_coercion_performed=False,\n+                                                 expected_values_source=\"Scenario and exact manifest training roster\"),\n                   prior_v15_fits_verified=216, prior_v15_output_pins=receipt[\"v15_verified_score_outputs\"],\n                   inference=\"Retrospective descriptive diagnostics on already exposed development data; no p-values or new confidence intervals\",\n                   runtime=dict(python=platform.python_version(), platform=platform.platform()))\n",
+  "path_base": "zuizui0223/batter repository root"
+}
