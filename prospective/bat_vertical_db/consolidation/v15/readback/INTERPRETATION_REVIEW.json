@@ -1,0 +1,1003 @@
+{
+  "schema": "batverticaldb_v15_independent_interpretation_review_v1",
+  "status": "PASS_INTERPRETATION_AND_FINAL_REPORT_BOUND_TO_INDEPENDENT_NUMERICAL_READBACK",
+  "reviewer": "v15_design; independent design/method/interpretation reviewer",
+  "generated_utc": "2026-12-15T00:44:32.882154+00:00",
+  "review_timing": "Post-result scientific interpretation after the frozen comparisons were evaluated; finalized only after independent numerical PASS.",
+  "scope": "Read actual scored tables, source summary and final Japanese report; check claim boundaries and table consistency. No posterior fitting, no changes to frozen scientific code, no new statistical analyses or new hypotheses.",
+  "source_hashes_sha256": {
+    "readback/model_comparison.csv": "724539e0b2c7851baa9c1ee5981e55f82c96ae0ac50d573781abc0562693b6bd",
+    "readback/model_scores.csv": "d833ad08df3481b5bfe9ae5b3db40aa281c4d5c8f871e5b237af0bbec180b66d",
+    "readback/per_landscape_comparisons.csv": "8357906fc06864e61c2efcb4874c189de5c6c6ecb668fe1fcee075f7d71bf024",
+    "readback/per_landscape_scores.csv": "415d6cd8ad75e01f5d018ff6d5cfbf78b11643020127ee100af1b1cad6ff3069",
+    "readback/reference_model_comparison.csv": "2ca42a819c9504041efba0c9d874d58557a23d017157e72bb9820359bc989c51",
+    "readback/summary.json": "0c35b6e039e04e2a1df6e8bbe285c72bd7ecedc3273b165c61e4a4e9570d13bc",
+    "readback/scoring_receipt.json": "69f20dc2243463969a321aff7de42313db6f42bbf443dac0ed66dd920a5b705e",
+    "readback/execution_completeness.json": "b6fe8cd866eb7c8e108cc1dd91ffeb10896d3234566dbaa2e259331bffa53790",
+    "readback/numerical_readback.json": "9429de23bd899a3bcc4fd7f66f6ee34c73ce67998c5729b8690550c356473795",
+    "readback/RESULTS_JA.md": "3ff2cb44829580ad44d99a1486c79262c9fbc5ce0b1fddf2fff3578e20d3a7c9",
+    "make_report_ja.py": "ebf8677fc78767a1dd85dcce60e158d909741e1fcbcec98b9ca423769a008580",
+    "run_trait_blocks.py": "7b414850778155e73105c2f2728495a1621636b54817d2ca1f32b2c4fbcd4130",
+    "summarize_trait_blocks.py": "07869324c12318edf27b311249e125173081437a6bd78442baf216985107446f",
+    "verify_trait_blocks.py": "8f953b75f2efe8a146a27ef6be5a277143e35946a64dd7765cea482a2f3e086c",
+    "design_manifest.json": "95ffc215fd2bd0465afc8e24fb92a2ce269e14c384e219e736e51c2461c7d148",
+    "CONTRACT.json": "b0c38c459ed8a7015b1108b2e8a6620371e5cc49481433188360ac0114145188"
+  },
+  "numerical_release_gate": {
+    "status": "PASS_ALL_216_FITS_AND_PAIRED_TRAIT_BLOCK_SCORES",
+    "sha256": "9429de23bd899a3bcc4fd7f66f6ee34c73ce67998c5729b8690550c356473795",
+    "fits_verified": 216,
+    "new_prediction_rows_verified": 2184,
+    "frozen_reference_prediction_rows_verified": 2184,
+    "new_fit_diagnostics_passed": 216,
+    "new_full_fits": 6,
+    "new_cv_fits": 210,
+    "repaired_fits": 32,
+    "retained_fit_attempts": 248,
+    "verified_score_outputs_match_scoring_receipt": true,
+    "all_verified_score_output_bytes_match": true,
+    "maximum_row_log_predictive_density_absolute_error": 4.147793219999585e-13,
+    "old_D_TD_posterior_recomputed": false,
+    "new_independent_ecological_holdouts": 0
+  },
+  "table_consistency": {
+    "new_comparison_rows": 108,
+    "model_score_rows": 108,
+    "per_forest_comparison_rows": 840,
+    "frozen_context_comparison_rows": 27,
+    "all_four_comparison_directions_verified": true,
+    "comparison_vs_model_mean_max_absolute_error": 1.3322676295501878e-15,
+    "comparison_vs_equal_forest_local_mean_max_absolute_error": 1.3877787807814457e-17,
+    "exact_serialized_local_sign_count_fields_checked": 648,
+    "all_forests_new_logscore_intervals_including_zero": 36,
+    "all_forests_new_logscore_intervals_total": 36,
+    "all_forests_new_mae_intervals_strictly_above_zero": 6,
+    "mae_positive_interval_identity": "DW−D only: species and genus holdout, all three effort assumptions."
+  },
+  "primary_genus_result": {
+    "endpoint": "posterior-mixture beta-binomial log predictive density; positive added-model minus previous-model means improvement",
+    "aggregation": "Equal rows within panel, equal panels within forest, then equal forests. The 73 rows do not all have equal global weight.",
+    "population": {
+      "evaluation_forests": 11,
+      "evaluation_panels": 13,
+      "evaluation_rows": 73
+    },
+    "interval": "10,000 paired forest bootstrap resamples; descriptive 95% interval, not a confirmatory test.",
+    "findings": [
+      {
+        "scenario_id": "nominal_6_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_genera",
+        "comparison": "wing_beyond_acoustics_and_diet",
+        "previous_model": "DA",
+        "added_model": "TD",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.08149982512067523,
+          "descriptive_95_lower": -0.06875063890523939,
+          "descriptive_95_upper": 0.21580826465556038
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 2.426425497935436,
+          "descriptive_95_lower": -0.44833100756476807,
+          "descriptive_95_upper": 5.439912358066675
+        },
+        "logscore_positive_zero_negative_forests": [
+          8,
+          0,
+          3
+        ],
+        "mae_positive_zero_negative_forests": [
+          7,
+          0,
+          4
+        ]
+      },
+      {
+        "scenario_id": "ratio_1",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_genera",
+        "comparison": "wing_beyond_acoustics_and_diet",
+        "previous_model": "DA",
+        "added_model": "TD",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.07430089302960846,
+          "descriptive_95_lower": -0.07526646400409591,
+          "descriptive_95_upper": 0.20857972490873328
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 2.1689418407663514,
+          "descriptive_95_lower": -0.7790583875155002,
+          "descriptive_95_upper": 5.266861057878599
+        },
+        "logscore_positive_zero_negative_forests": [
+          8,
+          0,
+          3
+        ],
+        "mae_positive_zero_negative_forests": [
+          7,
+          0,
+          4
+        ]
+      },
+      {
+        "scenario_id": "ratio_5_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_genera",
+        "comparison": "wing_beyond_acoustics_and_diet",
+        "previous_model": "DA",
+        "added_model": "TD",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.07705557693130469,
+          "descriptive_95_lower": -0.06928022931558384,
+          "descriptive_95_upper": 0.20873114945681634
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 2.2149790748402802,
+          "descriptive_95_lower": -0.647730972675721,
+          "descriptive_95_upper": 5.2422031981534065
+        },
+        "logscore_positive_zero_negative_forests": [
+          8,
+          0,
+          3
+        ],
+        "mae_positive_zero_negative_forests": [
+          7,
+          0,
+          4
+        ]
+      },
+      {
+        "scenario_id": "nominal_6_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_genera",
+        "comparison": "acoustics_beyond_wing_and_diet",
+        "previous_model": "DW",
+        "added_model": "TD",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.059786716107572226,
+          "descriptive_95_lower": -0.04875192772146225,
+          "descriptive_95_upper": 0.18102940450134092
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 1.4019268256664457,
+          "descriptive_95_lower": -1.3024482509667308,
+          "descriptive_95_upper": 3.9102053417236555
+        },
+        "logscore_positive_zero_negative_forests": [
+          8,
+          0,
+          3
+        ],
+        "mae_positive_zero_negative_forests": [
+          7,
+          0,
+          4
+        ]
+      },
+      {
+        "scenario_id": "ratio_1",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_genera",
+        "comparison": "acoustics_beyond_wing_and_diet",
+        "previous_model": "DW",
+        "added_model": "TD",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.06038447121447594,
+          "descriptive_95_lower": -0.05614813620108625,
+          "descriptive_95_upper": 0.1931429633543918
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 1.3739600248906847,
+          "descriptive_95_lower": -1.4640381660838062,
+          "descriptive_95_upper": 4.034859628521273
+        },
+        "logscore_positive_zero_negative_forests": [
+          6,
+          0,
+          5
+        ],
+        "mae_positive_zero_negative_forests": [
+          7,
+          0,
+          4
+        ]
+      },
+      {
+        "scenario_id": "ratio_5_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_genera",
+        "comparison": "acoustics_beyond_wing_and_diet",
+        "previous_model": "DW",
+        "added_model": "TD",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.055417205629747765,
+          "descriptive_95_lower": -0.04971690917949239,
+          "descriptive_95_upper": 0.17444998972367437
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 1.3251521390573917,
+          "descriptive_95_lower": -1.4054357051142183,
+          "descriptive_95_upper": 3.885216583605507
+        },
+        "logscore_positive_zero_negative_forests": [
+          7,
+          0,
+          4
+        ],
+        "mae_positive_zero_negative_forests": [
+          7,
+          0,
+          4
+        ]
+      }
+    ],
+    "interpretation_ja": "属保留では、翼形態・サイズ4指標をPF＋食性に加える比較と、PFを翼形態・サイズ＋食性に加える比較の点推定はいずれも正だった。ただし、3努力量条件すべてで主要log scoreと副次MAEの区間が0を含む。各ブロックの条件付き追加利得を確かめたとはいえず、どちらが既存の全5形質の利得を担うかは分離しきれていない。"
+  },
+  "frozen_total_gain_context": {
+    "role": "Existing TD−D context preserved through v14; nominal D/TD chain originates in v13. This is not another newly validated ecological result.",
+    "findings": [
+      {
+        "scenario_id": "nominal_6_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_genera",
+        "comparison": "traits_beyond_diet",
+        "previous_model": "D",
+        "added_model": "TD",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.1620743510504158,
+          "descriptive_95_lower": 0.05517186242525012,
+          "descriptive_95_upper": 0.26394586171043466
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 6.377536239271703,
+          "descriptive_95_lower": 2.684503255925532,
+          "descriptive_95_upper": 9.786685964418389
+        },
+        "logscore_positive_zero_negative_forests": [
+          9,
+          0,
+          2
+        ],
+        "mae_positive_zero_negative_forests": [
+          10,
+          0,
+          1
+        ]
+      },
+      {
+        "scenario_id": "ratio_1",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_genera",
+        "comparison": "traits_beyond_diet",
+        "previous_model": "D",
+        "added_model": "TD",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.1573290932342498,
+          "descriptive_95_lower": 0.04426257468464335,
+          "descriptive_95_upper": 0.2640116066885254
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 6.249736566468933,
+          "descriptive_95_lower": 2.5006451323061674,
+          "descriptive_95_upper": 9.742950649337557
+        },
+        "logscore_positive_zero_negative_forests": [
+          9,
+          0,
+          2
+        ],
+        "mae_positive_zero_negative_forests": [
+          10,
+          0,
+          1
+        ]
+      },
+      {
+        "scenario_id": "ratio_5_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_genera",
+        "comparison": "traits_beyond_diet",
+        "previous_model": "D",
+        "added_model": "TD",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.1524159452269002,
+          "descriptive_95_lower": 0.04160567781834945,
+          "descriptive_95_upper": 0.25638456084751693
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 6.1274696456798905,
+          "descriptive_95_lower": 2.460790644719217,
+          "descriptive_95_upper": 9.583816058167224
+        },
+        "logscore_positive_zero_negative_forests": [
+          9,
+          0,
+          2
+        ],
+        "mae_positive_zero_negative_forests": [
+          10,
+          0,
+          1
+        ]
+      }
+    ],
+    "interpretation_ja": "全5形質TD−Dの属保留log score差は3条件とも記述的区間が正であり、既存の総利得は固定参照として残る。このことと個別条件付き比較の区間が0を含むことの差から、相乗作用、補完性、共通情報の量、統計的に異なる寄与を推定しない。"
+  },
+  "secondary_mae_result": {
+    "findings": [
+      {
+        "scenario_id": "nominal_6_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_species",
+        "comparison": "wing_beyond_diet",
+        "previous_model": "D",
+        "added_model": "DW",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.06859988748059913,
+          "descriptive_95_lower": -0.09686050464077157,
+          "descriptive_95_upper": 0.2084593144437604
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 4.612018999405685,
+          "descriptive_95_lower": 1.6040463289660318,
+          "descriptive_95_upper": 7.593590122314533
+        },
+        "logscore_positive_zero_negative_forests": [
+          8,
+          0,
+          3
+        ],
+        "mae_positive_zero_negative_forests": [
+          10,
+          0,
+          1
+        ]
+      },
+      {
+        "scenario_id": "nominal_6_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_genera",
+        "comparison": "wing_beyond_diet",
+        "previous_model": "D",
+        "added_model": "DW",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.10228763494284357,
+          "descriptive_95_lower": -0.05381518016398855,
+          "descriptive_95_upper": 0.24157889042280056
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 4.975609413605256,
+          "descriptive_95_lower": 2.4046707076940974,
+          "descriptive_95_upper": 7.885500574863196
+        },
+        "logscore_positive_zero_negative_forests": [
+          8,
+          0,
+          3
+        ],
+        "mae_positive_zero_negative_forests": [
+          9,
+          0,
+          2
+        ]
+      },
+      {
+        "scenario_id": "ratio_1",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_species",
+        "comparison": "wing_beyond_diet",
+        "previous_model": "D",
+        "added_model": "DW",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.0618523173861584,
+          "descriptive_95_lower": -0.11786796713959116,
+          "descriptive_95_upper": 0.21222230281628604
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 4.673698673179145,
+          "descriptive_95_lower": 1.6099608015552203,
+          "descriptive_95_upper": 7.727938310220332
+        },
+        "logscore_positive_zero_negative_forests": [
+          8,
+          0,
+          3
+        ],
+        "mae_positive_zero_negative_forests": [
+          10,
+          0,
+          1
+        ]
+      },
+      {
+        "scenario_id": "ratio_1",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_genera",
+        "comparison": "wing_beyond_diet",
+        "previous_model": "D",
+        "added_model": "DW",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.09694462201977384,
+          "descriptive_95_lower": -0.06578828408972788,
+          "descriptive_95_upper": 0.24202675917996477
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 4.875776541578247,
+          "descriptive_95_lower": 2.2412012783826394,
+          "descriptive_95_upper": 7.847132348568682
+        },
+        "logscore_positive_zero_negative_forests": [
+          8,
+          0,
+          3
+        ],
+        "mae_positive_zero_negative_forests": [
+          9,
+          0,
+          2
+        ]
+      },
+      {
+        "scenario_id": "ratio_5_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_species",
+        "comparison": "wing_beyond_diet",
+        "previous_model": "D",
+        "added_model": "DW",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.06026927133953198,
+          "descriptive_95_lower": -0.1123828697108595,
+          "descriptive_95_upper": 0.20368586135651043
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 4.514087707112523,
+          "descriptive_95_lower": 1.4772840938454426,
+          "descriptive_95_upper": 7.4959921198364174
+        },
+        "logscore_positive_zero_negative_forests": [
+          8,
+          0,
+          3
+        ],
+        "mae_positive_zero_negative_forests": [
+          10,
+          0,
+          1
+        ]
+      },
+      {
+        "scenario_id": "ratio_5_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_genera",
+        "comparison": "wing_beyond_diet",
+        "previous_model": "D",
+        "added_model": "DW",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.09699873959715243,
+          "descriptive_95_lower": -0.06288177093071325,
+          "descriptive_95_upper": 0.2406982244494939
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 4.8023175066225,
+          "descriptive_95_lower": 2.201277305260291,
+          "descriptive_95_upper": 7.749738130250947
+        },
+        "logscore_positive_zero_negative_forests": [
+          8,
+          0,
+          3
+        ],
+        "mae_positive_zero_negative_forests": [
+          9,
+          0,
+          2
+        ]
+      }
+    ],
+    "interpretation_ja": "食性に翼形態・サイズ4指標を加えるDW−Dでは、属保留のMAE減少は4.80〜4.98パーセントポイント、種保留は4.51〜4.67パーセントポイントで、各条件の記述的区間は正。同じ比較のlog score区間はすべて0を含むため、これは副次的な点予測誤差の改善であり、主要な分布予測の成功や翼のPFに対する優越の証明へ読み替えない。",
+    "acoustics_only_beyond_diet_genus": [
+      {
+        "scenario_id": "nominal_6_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_genera",
+        "comparison": "acoustics_beyond_diet",
+        "previous_model": "D",
+        "added_model": "DA",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.08057452592974057,
+          "descriptive_95_lower": -0.07553348100850231,
+          "descriptive_95_upper": 0.21739136536014964
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 3.951110741336266,
+          "descriptive_95_lower": -0.9949963338950907,
+          "descriptive_95_upper": 8.077478000481614
+        },
+        "logscore_positive_zero_negative_forests": [
+          9,
+          0,
+          2
+        ],
+        "mae_positive_zero_negative_forests": [
+          9,
+          0,
+          2
+        ]
+      },
+      {
+        "scenario_id": "ratio_1",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_genera",
+        "comparison": "acoustics_beyond_diet",
+        "previous_model": "D",
+        "added_model": "DA",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.08302820020464133,
+          "descriptive_95_lower": -0.07816254953020775,
+          "descriptive_95_upper": 0.2233298684898305
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 4.080794725702582,
+          "descriptive_95_lower": -0.967069936844201,
+          "descriptive_95_upper": 8.348833223110367
+        },
+        "logscore_positive_zero_negative_forests": [
+          9,
+          0,
+          2
+        ],
+        "mae_positive_zero_negative_forests": [
+          9,
+          0,
+          2
+        ]
+      },
+      {
+        "scenario_id": "ratio_5_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_genera",
+        "comparison": "acoustics_beyond_diet",
+        "previous_model": "D",
+        "added_model": "DA",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.0753603682955955,
+          "descriptive_95_lower": -0.07637676325112501,
+          "descriptive_95_upper": 0.20810550321379365
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 3.912490570839612,
+          "descriptive_95_lower": -0.9557413183529336,
+          "descriptive_95_upper": 8.026042467813127
+        },
+        "logscore_positive_zero_negative_forests": [
+          9,
+          0,
+          2
+        ],
+        "mae_positive_zero_negative_forests": [
+          8,
+          0,
+          3
+        ]
+      }
+    ]
+  },
+  "other_cv_and_endpoint_disagreements": {
+    "conditional_PF_species": [
+      {
+        "scenario_id": "nominal_6_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_species",
+        "comparison": "acoustics_beyond_wing_and_diet",
+        "previous_model": "DW",
+        "added_model": "TD",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.0016581811490609009,
+          "descriptive_95_lower": -0.1500445442773758,
+          "descriptive_95_upper": 0.14769443720997344
+        },
+        "mae_reduction_percentage_points": {
+          "mean": -0.07641861363825846,
+          "descriptive_95_lower": -3.6414410712510787,
+          "descriptive_95_upper": 3.0203368261135672
+        },
+        "logscore_positive_zero_negative_forests": [
+          5,
+          0,
+          6
+        ],
+        "mae_positive_zero_negative_forests": [
+          6,
+          0,
+          5
+        ]
+      },
+      {
+        "scenario_id": "ratio_1",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_species",
+        "comparison": "acoustics_beyond_wing_and_diet",
+        "previous_model": "DW",
+        "added_model": "TD",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.006421268269029284,
+          "descriptive_95_lower": -0.15537977570013548,
+          "descriptive_95_upper": 0.1624739016841055
+        },
+        "mae_reduction_percentage_points": {
+          "mean": -0.11082965668511101,
+          "descriptive_95_lower": -3.7660128606885146,
+          "descriptive_95_upper": 3.12404798958834
+        },
+        "logscore_positive_zero_negative_forests": [
+          5,
+          0,
+          6
+        ],
+        "mae_positive_zero_negative_forests": [
+          6,
+          0,
+          5
+        ]
+      },
+      {
+        "scenario_id": "ratio_5_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_species",
+        "comparison": "acoustics_beyond_wing_and_diet",
+        "previous_model": "DW",
+        "added_model": "TD",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": 0.004830629288644154,
+          "descriptive_95_lower": -0.14553722523536908,
+          "descriptive_95_upper": 0.14814766353565584
+        },
+        "mae_reduction_percentage_points": {
+          "mean": -0.06310377415203587,
+          "descriptive_95_lower": -3.600187311896233,
+          "descriptive_95_upper": 3.0590596947990627
+        },
+        "logscore_positive_zero_negative_forests": [
+          5,
+          0,
+          6
+        ],
+        "mae_positive_zero_negative_forests": [
+          6,
+          0,
+          5
+        ]
+      }
+    ],
+    "PF_beyond_diet_species": [
+      {
+        "scenario_id": "nominal_6_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_species",
+        "comparison": "acoustics_beyond_diet",
+        "previous_model": "D",
+        "added_model": "DA",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": -0.011610853430640338,
+          "descriptive_95_lower": -0.2253316384515876,
+          "descriptive_95_upper": 0.17340965071198736
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 2.2541429186323376,
+          "descriptive_95_lower": -3.165143511596543,
+          "descriptive_95_upper": 6.748839695177976
+        },
+        "logscore_positive_zero_negative_forests": [
+          6,
+          0,
+          5
+        ],
+        "mae_positive_zero_negative_forests": [
+          8,
+          0,
+          3
+        ]
+      },
+      {
+        "scenario_id": "ratio_1",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_species",
+        "comparison": "acoustics_beyond_diet",
+        "previous_model": "D",
+        "added_model": "DA",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": -0.005849646363720923,
+          "descriptive_95_lower": -0.22438413798967521,
+          "descriptive_95_upper": 0.18250627453407764
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 2.4854092844059092,
+          "descriptive_95_lower": -3.1311241384960207,
+          "descriptive_95_upper": 7.106743343805161
+        },
+        "logscore_positive_zero_negative_forests": [
+          6,
+          0,
+          5
+        ],
+        "mae_positive_zero_negative_forests": [
+          9,
+          0,
+          2
+        ]
+      },
+      {
+        "scenario_id": "ratio_5_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape_and_panel_species",
+        "comparison": "acoustics_beyond_diet",
+        "previous_model": "D",
+        "added_model": "DA",
+        "forests": 11,
+        "panels": 13,
+        "rows": 73,
+        "logscore_gain": {
+          "mean": -0.013420562829725924,
+          "descriptive_95_lower": -0.22402883592894235,
+          "descriptive_95_upper": 0.1700041290770468
+        },
+        "mae_reduction_percentage_points": {
+          "mean": 2.4386735681407536,
+          "descriptive_95_lower": -3.101982463421501,
+          "descriptive_95_upper": 6.955799765910356
+        },
+        "logscore_positive_zero_negative_forests": [
+          6,
+          0,
+          5
+        ],
+        "mae_positive_zero_negative_forests": [
+          9,
+          0,
+          2
+        ]
+      }
+    ],
+    "wing_beyond_diet_forest": [
+      {
+        "scenario_id": "nominal_6_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape",
+        "comparison": "wing_beyond_diet",
+        "previous_model": "D",
+        "added_model": "DW",
+        "forests": 13,
+        "panels": 15,
+        "rows": 109,
+        "logscore_gain": {
+          "mean": 0.00208474973978254,
+          "descriptive_95_lower": -0.02850880388286594,
+          "descriptive_95_upper": 0.03693927519827682
+        },
+        "mae_reduction_percentage_points": {
+          "mean": -0.0791933515876633,
+          "descriptive_95_lower": -0.7682155278419455,
+          "descriptive_95_upper": 0.6186951654853193
+        },
+        "logscore_positive_zero_negative_forests": [
+          6,
+          0,
+          7
+        ],
+        "mae_positive_zero_negative_forests": [
+          5,
+          0,
+          8
+        ]
+      },
+      {
+        "scenario_id": "ratio_1",
+        "target_group": "all_forests",
+        "mode": "leave_landscape",
+        "comparison": "wing_beyond_diet",
+        "previous_model": "D",
+        "added_model": "DW",
+        "forests": 13,
+        "panels": 15,
+        "rows": 109,
+        "logscore_gain": {
+          "mean": 0.0004970839923502582,
+          "descriptive_95_lower": -0.030995325171200506,
+          "descriptive_95_upper": 0.03580711117642384
+        },
+        "mae_reduction_percentage_points": {
+          "mean": -0.03607852797628798,
+          "descriptive_95_lower": -0.7291152719025991,
+          "descriptive_95_upper": 0.6506968520695157
+        },
+        "logscore_positive_zero_negative_forests": [
+          5,
+          0,
+          8
+        ],
+        "mae_positive_zero_negative_forests": [
+          5,
+          0,
+          8
+        ]
+      },
+      {
+        "scenario_id": "ratio_5_7",
+        "target_group": "all_forests",
+        "mode": "leave_landscape",
+        "comparison": "wing_beyond_diet",
+        "previous_model": "D",
+        "added_model": "DW",
+        "forests": 13,
+        "panels": 15,
+        "rows": 109,
+        "logscore_gain": {
+          "mean": 0.005103966848794234,
+          "descriptive_95_lower": -0.02907843699875924,
+          "descriptive_95_upper": 0.043804665843719476
+        },
+        "mae_reduction_percentage_points": {
+          "mean": -0.004223294680633307,
+          "descriptive_95_lower": -0.7629862304754655,
+          "descriptive_95_upper": 0.7395278145686426
+        },
+        "logscore_positive_zero_negative_forests": [
+          7,
+          0,
+          6
+        ],
+        "mae_positive_zero_negative_forests": [
+          5,
+          0,
+          8
+        ]
+      }
+    ],
+    "interpretation_ja": "種保留ではPFの条件付きlog score差はごく小さな正だがMAE減少は−0.06〜−0.11 ppとわずかな悪化の点推定で、双方の区間が0を含む。PFを食性だけに加える種保留ではlog score点推定が負、MAE点推定が改善方向で、やはり双方の区間が0を含む。森林保留では全比較の両指標の区間が0を含み、DW−DのMAE点推定はごく小さな負。MAEは割合の点予測誤差、log scoreは観測捕獲数に対する予測分布の確率を評価するため、方向差は計算上の矛盾ではない。森林保留と種・属保留では評価行も異なるので、単純な難易度順位や一般性の優劣にしない。"
+  },
+  "forest_heterogeneity": {
+    "selection": "Two nominal-effort genus-holdout forests illustrating opposite directional patterns. Descriptive examples selected after seeing results; not new primary tests.",
+    "examples": [
+      {
+        "landscape_id": "MorroSaoPedro",
+        "scenario_id": "nominal_6_7",
+        "mode": "leave_landscape_and_panel_genera",
+        "target_group": "all_forests",
+        "wing_beyond_acoustics_and_diet": {
+          "logscore_gain": -0.36846143931319153,
+          "mae_reduction_percentage_points": -2.855500070115263
+        },
+        "acoustics_beyond_wing_and_diet": {
+          "logscore_gain": 0.47112578554798556,
+          "mae_reduction_percentage_points": 7.365716397717048
+        }
+      },
+      {
+        "landscape_id": "Guacharacal",
+        "scenario_id": "nominal_6_7",
+        "mode": "leave_landscape_and_panel_genera",
+        "target_group": "all_forests",
+        "wing_beyond_acoustics_and_diet": {
+          "logscore_gain": 0.40465352712253067,
+          "mae_reduction_percentage_points": 9.88358580609937
+        },
+        "acoustics_beyond_wing_and_diet": {
+          "logscore_gain": -0.27878470678765277,
+          "mae_reduction_percentage_points": -8.79861849850903
+        }
+      }
+    ],
+    "interpretation_ja": "MorroSaoPedroでは翼条件付きlog score差が負、PF条件付き差が正。Guacharacalでは向きが逆である。平均利得の正だけでは森林間の不均一さを隠す。これらの例から局所資源、飛行性能、PF機能、相乗作用を特定しない。森林別の個別区間を新たに推定したわけではない。"
+  },
+  "claim_boundaries_ja": [
+    "Wは翼形態・サイズ4指標（log FL、log LD3/FL、log LD5/FL、log AR）をまとめたブロック。個々の形質が利得を担うと分解した解析ではない。PFは報告されたpeak frequencyの1指標であり、音響特性全体ではない。",
+    "Wは4係数、PFは1係数で、各係数のNormal(0,1)を維持している。モデル情報量とブロック全体の事前分散は一致しない。",
+    "共線性のあるブロックの条件付き予測比較である。2つの条件付き差を総利得TD−Dへの加法的な寄与率として足し合わせない。",
+    "区間が0を含むことは、効果が0、ブロックが不要、またはモデルが同等である証明ではない。改善森林数の多数やdelete-one平均の正も、区間の不確実性を打ち消さない。",
+    "片方の区間が0を含み別の比較の区間が0を含まないという違いだけで、ブロック間の効果差、共有情報、相乗作用、機能的補完性を結論しない。",
+    "3努力量条件は同じ観測に対する代替仮定であり、独立反復ではない。平均・pool・最良条件の選択をしない。",
+    "MAE差は割合尺度を100倍したパーセントポイントであり、相対パーセント減少ではない。副次MAE結果を主評価log scoreの成功に置き換えない。",
+    "正確な重みは行→パネル→森林の階層平均で、最終的に森林を等重みとする。73行を単純な独立・同重みの標本数と解釈しない。",
+    "Guaribas以外という集計は評価先の除外であり、学習側から同地を完全に削除した解析ではない。",
+    "目的変数は努力量・総捕獲数で条件づけた上層／下層の観測捕獲配分。検出確率補正済みの利用率、連続高度、3D占有、飛行エネルギー、探知機構、因果効果を表さない。",
+    "既存データを用いた事後的な開発解析であり、新たな独立の生態学的検証は0。新216推定と独立数値再計算は計算の再現性を高めるが、外部生態学的検証を追加しない。",
+    "記述的森林bootstrap区間は少数森林、CV学習集合の重なり、既存データでの分析選択、多重比較、MCMC run間変動をすべて解決する確証区間ではない。"
+  ],
+  "final_report_review": {
+    "status": "PASS_NO_BLOCKING_SCIENTIFIC_WORDING_ISSUE",
+    "report": "readback/RESULTS_JA.md",
+    "report_sha256": "3ff2cb44829580ad44d99a1486c79262c9fbc5ce0b1fddf2fff3578e20d3a7c9",
+    "generator": "make_report_ja.py",
+    "generator_sha256": "ebf8677fc78767a1dd85dcce60e158d909741e1fcbcec98b9ca423769a008580",
+    "manually_read_entire_actual_report": true,
+    "main_six_interval_display_values_match_verified_source_tables": true,
+    "numerical_readback_sha_in_report_matches": true,
+    "checked_content": [
+      "Primary genus log score and two conditional contrasts lead the report.",
+      "Frozen total TD−D is clearly separate from the new comparisons.",
+      "Secondary MAE gains are not promoted to primary endpoint success.",
+      "No synergy, functional complementarity, or shared-information amount is inferred from interval contrasts.",
+      "Correct row→panel→forest weights replace a globally equal-row description.",
+      "W includes size; PF denotes only one acoustic measurement.",
+      "Four versus one coefficients and collinearity limitations are disclosed.",
+      "Effort assumptions are dependent alternatives and are not pooled.",
+      "Guaribas subgroup does not imply complete removal from training.",
+      "The observed-capture estimand, descriptive intervals, no new ecological holdout, and fixed source/verification hashes are clear."
+    ],
+    "blocking_issues": [],
+    "frozen_scientific_code_modified_by_this_review": false,
+    "figures": "Figure visuals were reviewed by the parent; this reviewer confirms the final report wording and numeric evidence, not an additional independent visual inspection."
+  },
+  "recommended_japanese_summary": "全216推定と独立数値照合は完了した。属保留の主要log scoreでは、翼形態・サイズ4指標をPF＋食性に加える差は約+0.074〜+0.081、PFを翼形態・サイズ＋食性に加える差は約+0.055〜+0.060だったが、3努力量条件とも記述的95%区間が0を含んだ。既存の全5形質の予測利得は固定参照として残る一方、その利得をどちらのブロックが担うかは分離しきれていない。副次MAEではDW−Dに属保留4.80〜4.98 pp・種保留4.51〜4.67 ppの減少が残るが、同じ比較のlog score区間は0を含む。個別形質の寄与、相乗作用、因果機構、外部データへの一般化はこの解析から確定しない。"
+}

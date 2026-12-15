@@ -90,11 +90,27 @@ def main():
     require(len(idx)==108,'Duplicate comparison')
     nominal=[idx['nominal_6_7','all_forests',GENUS,name] for name,_,_ in CONTRASTS]
     get=lambda s,name,group='all_forests',mode=GENUS:idx[s,group,mode,name]
+    reference_idx={(r['scenario_id'],r['target_group'],r['mode']):r for r in reference}
+    require(len(reference_idx)==27,'Duplicate frozen reference comparison')
+    conditional=[get(s,name) for name,_,_ in CONTRASTS[:2] for s in SCENARIOS]
+    joint=[reference_idx[s,'all_forests',GENUS] for s in SCENARIOS]
+    conditional_unresolved=all(float(r['logscore_gain_descriptive_paired_bootstrap_lower_95'])<=0<=
+                               float(r['logscore_gain_descriptive_paired_bootstrap_upper_95']) for r in conditional)
+    joint_positive=all(float(r['logscore_gain_descriptive_paired_bootstrap_lower_95'])>0 for r in joint)
+    lead=('**全5形質をまとめた予測改善は固定参照として残るが、翼形態・サイズとPFそれぞれの条件付き追加利得は、主要指標では分離しきれなかった。**'
+          if conditional_unresolved and joint_positive else
+          '**翼形態・サイズとPFの条件付き追加利得を、事前固定した2比較と3努力量条件で評価した。**')
+    wing_genus=[get(s,'wing_beyond_diet') for s in SCENARIOS]
+    wing_species=[get(s,'wing_beyond_diet',mode='leave_landscape_and_panel_species') for s in SCENARIOS]
+    def gain_range(records,prefix,scale=1,digits=2):
+        values=[scale*float(r[prefix+'_mean']) for r in records]
+        return f'{min(values):.{digits}f}〜{max(values):.{digits}f}'
     sections=['# BatVerticalDB v15：翼形態・サイズとPFの条件付き予測情報','',
         '更新：2026-12-15 JST。自前DBの固定109組・24 taxon keys・16属・13森林・15パネルを使用。','',
+        lead,'',
         f'**新規216推定（6 full＋210 CV）がすべて診断を通過し、独立実装による予測値・集計の再計算も完了した。** 固定再試行は{execution["repaired_fits"]} fit、保存試行は{execution["retained_fit_attempts"]}件。','',
         '## 1. 主要な結果：属を保留した予測','',
-        '主要指標はposterior-mixture log score。MAEは副次指標である。全11評価森林・73行を同じ重みで比較した。差は両指標とも正が改善を表す。','',
+        '主要指標はposterior-mixture log score。MAEは副次指標である。対象は11評価森林・73行。行をパネル内で平均し、パネルを森林内で平均した後、各森林に等しい重みを与えて比較した。差は両指標とも正が改善を表す。','',
         '| 事前に固定した問い | 比較 | 3努力量条件を通じた主要指標の判定 |','|---|---|---|']
     for name,short,label in CONTRASTS:
         sections.append(f'| {label} | {short} | {all_scenario_statement([get(s,name) for s in SCENARIOS])} |')
@@ -105,6 +121,17 @@ def main():
             r=get(s,name)
             sections.append(f'| {short} | {SCENARIO_LABEL[s]} | {interval(r,"logscore_gain")} | {interval(r,"absolute_error_reduction",100,2)} | {r["logscore_gain_positive_landscapes"]}/{r["landscapes"]} |')
     sections += ['', '![属保留での4比較](figures/bat_vertical_v15_trait_blocks_genus.png)','',
+        '### 全5形質の改善との関係','',
+        '以下は既存v13/v14から保持したTD−Dの固定参照であり、今回新たに得た独立検証結果ではない。','',
+        '| 固定参照 | 努力量比 | log score改善［記述的95%区間］ | MAE減少（pp）［記述的95%区間］ |','|---|---|---:|---:|']
+    for s,r in zip(SCENARIOS,joint):
+        sections.append(f'| TD−D（全5形質を追加） | {SCENARIO_LABEL[s]} | {interval(r,"logscore_gain")} | {interval(r,"absolute_error_reduction",100,2)} |')
+    sections += ['',
+        '全5形質の比較で区間が0より上にあり、個別ブロックの比較で0を含むという違いだけから、相乗作用、機能的な補完性、共通情報の量を証明することはできない。今回の結果が区別できたのは、形質セット全体の予測情報と、各ブロックを追加したときの不確実性である。','',
+        '### 副次指標MAEで残った結果','',
+        f'翼形態・サイズを植物食モデルに加えたDW−Dでは、属保留のMAE減少は3努力量条件で{gain_range(wing_genus,"absolute_error_reduction",100)} pp、名目6/7で{interval(wing_genus[0],"absolute_error_reduction",100,2)} pp。種保留では{gain_range(wing_species,"absolute_error_reduction",100)} ppだった。',
+        f'属保留のMAEの判定は「{all_scenario_statement(wing_genus,"absolute_error_reduction")}」、種保留も「{all_scenario_statement(wing_species,"absolute_error_reduction")}」。ただし、同じ比較の主要log scoreは両保留方法とも区間が0を含むため、副次指標の改善を主要な分布予測の成功へ読み替えない。','',
+        'MAEは予測された捕獲割合の点予測が観測割合からどの程度離れるかを測る。log scoreは観測捕獲数に予測分布が与えた確率を評価するため、中心の近さに加えて分布の広がりも成績に関わる。両者の結論が一致しないことは、計算上の矛盾ではない。','',
         '## 2. 条件を変えたときの範囲','',
         '### 森林保留・種保留も含めた主要2比較','',
         '| 保留方法 | 比較 | 努力量比 | log score改善［記述的95%区間］ | MAE減少（pp）［記述的95%区間］ |','|---|---|---|---:|---:|']
@@ -134,7 +161,7 @@ def main():
         '## 3. 生態学的に読めることと、まだ決まらないこと','',
         'Wは前腕長FL、LD3/FL、LD5/FL、aspect ratioの4指標で、翼形態だけでなくサイズ情報も含む。PFは鳴き声のpeak frequencyの1指標であり、音響特性全体ではない。Dは植物食割合、DWはD＋W、DAはD＋PF、TDはD＋全5形質である。','',
         '主要比較が示すのは、植物食ともう一方のブロックを既に含む予測に、追加の説明変数を入れたときの保留データに対する改善である。WとPFが代替的な情報を共有すれば、それぞれをDへ加えた利得が残っても、TDへの条件付き追加利得は小さくなり得る。この場合も、物理的・行動的な役割が同じだと証明したことにはならない。','',
-        'Wは4列、PFは1列であり、各係数のNormal(0,1)事前分布を維持している。ブロック全体の自由度と事前分散は等しくない。区間が0を含む結果から不要性や同等性を結論しない。予測利得を、飛行エネルギー・探知機構・局所資源・原因効果へ直接読み替えない。','',
+        'Wは4列、PFは1列であり、各係数のNormal(0,1)事前分布を維持している。係数の数とブロック全体の事前分散は等しくない。区間が0を含む結果から不要性や同等性を結論しない。予測利得を、飛行エネルギー・探知機構・局所資源・原因効果へ直接読み替えない。','',
         '## 4. 何を実行し、どこまで検証したか','',
         f'- 新たに推定したのはDW/DAの3努力量条件、216 fit。初回診断通過は{216-execution["repaired_fits"]}、事前固定の長い再試行を行ったのは{execution["repaired_fits"]}。未解決の診断失敗は0。',
         '- 各fitは4 chains・float64。初回1500 warmup/1000 draws、診断不合格時だけ2500/2000・target_accept0.99。rank Rhat<1.01、bulk/tail ESS≥400、divergence0、BFMI≥0.3を維持。',
