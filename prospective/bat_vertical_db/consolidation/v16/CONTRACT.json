@@ -1,6 +1,6 @@
 {
   "schema_version": "batverticaldb_v16_transfer_domain_diagnostics_v1",
-  "status": "FROZEN_FOR_RETROSPECTIVE_DIAGNOSTICS",
+  "status": "FROZEN_METHODS_WITH_DOCUMENTED_VERIFIER_PARSER_CORRECTION",
   "date_jst": "2026-12-15",
   "analysis_role": "retrospective_diagnostic_of_previously_exposed_development_predictions",
   "source_repo": "zuizui0223/batter",
@@ -245,7 +245,7 @@
   ],
   "runtime_python": "3.12.16",
   "source_code_sha256": "420a19124b7d618f0f5a1f7120f9fe98ef27da9b2f8875d9604d6a345b76a224",
-  "independent_verifier_sha256": "61f431209519042182e0c1926225183ca26b6e0a09696faf6f85965a3ddb9142",
+  "independent_verifier_sha256": "d2822cef16c221c707f91777b78c607d2263330c45971d185069ad3154195c49",
   "output_schema_sha256": "491d6b56e7657b3f23c44fe0f29a5ea578331169db88f3bde66966ac78273c0c",
   "design_document_sha256": "403f1a16b7e72bb9ca7963966385ea188549d9555d308e27978fb7789a5f51a9",
   "preanalysis_validation_pins": {
@@ -253,7 +253,19 @@
     "pipeline_fixture.py": "89b536fbbf420d729a6113953f5b0296c8c7531a5e063f0bad2374e73b465784",
     "prefit/SYNTHETIC_FIXTURE_RECEIPT.json": "b71b9a16122a75db47906874ce5e94d8c8a0da93e6ba08751fc2980ecc3bc93d",
     "prefit/PIPELINE_FIXTURE_RECEIPT.json": "27d5118c4a8c09ee200294f95ff88c580a131f00051efafb258d421d93930ca3",
-    "prefit/FEATURE_ONLY_VALIDATION.json": "0a4e9363624c9d062fe1664ee65ea994d89e153af97f737157d2ad8422a40de6",
-    "verifier_fixture_receipt.json": "02016e9c64d333cfdde88f59dec1d1f40851779cf70b602196d2208ca864b76f"
+    "prefit/FEATURE_ONLY_VALIDATION.json": "0a4e9363624c9d062fe1664ee65ea994d89e153af97f737157d2ad8422a40de6"
+  },
+  "original_method_freeze_commit": "79ea2133b3fb78d833c34f1f4d7d0916235a389a",
+  "original_contract_sha256": "3b93cc850a85bc9f9417b3272c319a99bb4d08d91009857fd34fbe8f8c9b9abb",
+  "post_freeze_validation_pins": {
+    "verifier_fixture_receipt.json": "240033bde02ba0bbfed4b7ea4c60163070a38a9b9d8fb24e21241decb5b528a8",
+    "VERIFIER_PARSER_CORRECTION.json": "2cd7c46a473ed16a5ad343def71ffd67fe7e6b193c680dcb13ef4acd2ab62073"
+  },
+  "execution_correction": {
+    "reason": "Initial verifier stopped on source CSV exact boolean numeric text 1.0; accept finite decimal values exactly zero or one without rounding",
+    "producer_scientific_source_unchanged": true,
+    "scientific_definitions_unchanged": true,
+    "first_diagnostic_outputs_already_computed": true,
+    "replay_requirement": "All ten diagnostic CSV byte hashes must equal original execution before any result is reported as independently verified"
   }
 }

@@ -19,6 +19,7 @@ import math
 import platform
 import re
 from pathlib import Path
+from decimal import Decimal, InvalidOperation
 
 HERE = Path(__file__).resolve().parent
 SCENARIOS = {"nominal_6_7": 6 / 7, "ratio_1": 1.0, "ratio_5_7": 5 / 7}
@@ -81,6 +82,14 @@ def binary(value):
         return 1
     if value in (False, 0, "0", "False", "false"):
         return 0
+    # Frozen CSV coverage may be written as 0.0/1.0. Decimal preserves exact
+    # textual equality, including strings closer to one than float precision.
+    try:
+        number = Decimal(str(value))
+    except InvalidOperation:
+        number = None
+    if number is not None and number.is_finite() and number in (0, 1):
+        return int(number)
     raise ValueError("Invalid binary field: " + str(value))
 
 
@@ -953,11 +962,15 @@ def self_tests():
                   delete_one_max=None, defined_delete_one_count=0, undefined_delete_one_count=3, diagnostic_role="secondary")
     serialized = {k: "" if v is None else str(v) for k, v in sample.items()}
     compare_records([serialized], [sample], "forest_associations.csv", audit, expected_count=1)
+    for representation, expected in (("0.0", 0), ("1.0", 1), ("1e0", 1), ("-0.0", 0)):
+        audit.equal(binary(representation), expected, "fixture_exact_numeric_binary")
     rejection_cases = [lambda: keyed([{"id": "duplicate"}, {"id": "duplicate"}], ("id",)),
                        lambda: compare_cell("NaN", 0.5, "fixture_nonfinite_rejected", Audit(), True),
                        lambda: compare_cell("1.5", 1, "fixture_integer_rejected", Audit(), True),
                        lambda: compare_cell("0", None, "fixture_undefined_rejected", Audit(), True),
                        lambda: compare_cell("0.50000001", 0.5, "fixture_numeric_tamper_rejected", Audit(), True)]
+    rejection_cases.extend(lambda value=value: binary(value) for value in (
+        "NaN", "Infinity", "-Infinity", "0.5", "1.000000000000001", "1.000000000000000000001"))
     for reject in rejection_cases:
         try:
             reject()
