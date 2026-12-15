@@ -81,7 +81,7 @@ def forest_figure(forest,associations,out):
     fig,ax=plt.subplots(figsize=(11,7.9))
     fig.subplots_adjust(left=.11,right=.97,bottom=.26,top=.78)
     fig.text(.025,.97,'Trait distance and transfer gains',fontsize=20,fontweight='bold',va='top')
-    fig.text(.025,.915,'Held forests and genera · 73 capture pairs · 11 equally weighted forests',fontsize=12,va='top')
+    fig.text(.025,.915,'Forests and genera excluded from training · 73 capture pairs · 11 forests',fontsize=12,va='top')
     legend(fig,.54,.865)
     ax.axhline(0,color='#81909E',ls='--',lw=1)
     ax.grid(color='#E8ECF1',lw=.7);ax.set_axisbelow(True)
@@ -94,8 +94,12 @@ def forest_figure(forest,associations,out):
         label=r['landscape_id'].replace('_',' ')
         dx=-6 if i>=8 else 6
         dy=10 if i%2==0 else -16
+        overrides={'Dzibilchaltun':(-8,11),'Guaribas SEMA3':(-14,18),
+                   'Madre Selva':(-8,-24),'BDFFP':(8,12)}
+        dx,dy=overrides.get(label,(dx,dy))
         ax.annotate(label,(float(r['novelty_6']),float(r['logscore_gain'])),xytext=(dx,dy),
                     textcoords='offset points',ha='right' if dx<0 else 'left',fontsize=9,
+                    arrowprops={'arrowstyle':'-','color':'#B8C1CA','lw':.6} if label in overrides else None,
                     bbox={'boxstyle':'round,pad=0.15','fc':'white','ec':'none','alpha':.8})
     ax.margins(x=.14,y=.24)
     ax.set_xlabel('Mean distance to the closest training taxon\nRMS distance in six training-standardized predictors')
