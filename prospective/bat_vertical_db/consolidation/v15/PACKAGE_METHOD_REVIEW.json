@@ -1,0 +1,186 @@
+{
+  "status": "PASS_INDEPENDENT_PACKAGE_METHOD_REVIEW",
+  "reviewed_at_utc": "2026-12-15T00:11:22.964775+00:00",
+  "reviewer_role": "independent v15 scientific/design reviewer",
+  "packager_sha256": "c98f9549b118ccf0394b9a00792cf1a3c15c361fc2d35870874888866796aa59",
+  "contract_sha256": "b0c38c459ed8a7015b1108b2e8a6620371e5cc49481433188360ac0114145188",
+  "design_manifest_sha256": "95ffc215fd2bd0465afc8e24fb92a2ce269e14c384e219e736e51c2461c7d148",
+  "unchanged_scientific_source_sha256": {
+    "run_trait_blocks.py": "7b414850778155e73105c2f2728495a1621636b54817d2ca1f32b2c4fbcd4130",
+    "summarize_trait_blocks.py": "07869324c12318edf27b311249e125173081437a6bd78442baf216985107446f",
+    "verify_trait_blocks.py": "8f953b75f2efe8a146a27ef6be5a277143e35946a64dd7765cea482a2f3e086c"
+  },
+  "new_model_posterior_files_read": 0,
+  "new_model_score_files_read": 0,
+  "actual_model_fits_performed": 0,
+  "scientific_release_created": false,
+  "synthetic_fixture_only": true,
+  "checks": {
+    "valid_synthetic_fit_count": 216,
+    "valid_synthetic_owner_count": 30,
+    "all_attempt_count": 217,
+    "probes": {
+      "cv_stage_changed_to_full": {
+        "rejected": true,
+        "reason": "Worker stage/model/shard differs from its frozen identity"
+      },
+      "global_full_prerequisite_wrong_source_pin": {
+        "rejected": true,
+        "reason": "Global full-before-CV evidence changed"
+      },
+      "worker_wrong_scenario_offset_pin": {
+        "rejected": true,
+        "reason": "Worker source/scenario pins changed"
+      },
+      "worker_duplicate_selected_key": {
+        "rejected": true,
+        "reason": "Worker completion evidence differs"
+      },
+      "missing_attempt": {
+        "rejected": true,
+        "reason": "Attempt evidence is absent, duplicated, or assigned to another worker: nominal_6_7|cv_DA_e60ba2dc895ba90e"
+      },
+      "changed_attempt_content": {
+        "rejected": true,
+        "reason": "Retained attempt differs from fit metadata"
+      },
+      "report_bytes_changed": {
+        "rejected": true,
+        "reason": "Final report provenance changed"
+      },
+      "figure_bytes_changed": {
+        "rejected": true,
+        "reason": "Figure bytes changed"
+      },
+      "independent_fit_sha_changed": {
+        "rejected": true,
+        "reason": "Fit hash/history changed after verification: nominal_6_7|cv_DA_0065bc23b6b9eded"
+      },
+      "scored_csv_changed": {
+        "rejected": true,
+        "reason": "Pinned source bytes differ: /tmp/v15_independent_package_wrjv_u3k/synthetic_readback/model_comparison.csv"
+      },
+      "existing_archive_overwrite": {
+        "rejected": true,
+        "reason": "Refusing to replace an existing archive/partial archive: /tmp/v15_independent_package_wrjv_u3k/common_source_fixture.zip"
+      },
+      "unsafe_zip_member_'../escape'": {
+        "rejected": true,
+        "reason": "Unsafe archive member: ../escape"
+      },
+      "unsafe_zip_member_'/absolute'": {
+        "rejected": true,
+        "reason": "Unsafe archive member: /absolute"
+      },
+      "unsafe_zip_member_'a\\\\b'": {
+        "rejected": true,
+        "reason": "Unsafe archive member: a\\b"
+      },
+      "unsafe_zip_member_'a\\x00b'": {
+        "rejected": true,
+        "reason": "Unsafe archive member: a\u0000b"
+      },
+      "unsafe_zip_member_'C:/drive'": {
+        "rejected": true,
+        "reason": "Unsafe archive member: C:/drive"
+      },
+      "unsafe_zip_member_'a/../b'": {
+        "rejected": true,
+        "reason": "Unsafe archive member: a/../b"
+      },
+      "unsafe_zip_member_'a/./b'": {
+        "rejected": true,
+        "reason": "Unsafe archive member: a/./b"
+      },
+      "unsafe_zip_member_'a//b'": {
+        "rejected": true,
+        "reason": "Unsafe archive member: a//b"
+      },
+      "unsafe_zip_member_'line\\nbreak'": {
+        "rejected": true,
+        "reason": "Unsafe archive member: line\nbreak"
+      },
+      "unsafe_zip_member_'a\\tb'": {
+        "rejected": true,
+        "reason": "Unsafe archive member: a\tb"
+      },
+      "exclusive_archive_size_ceiling": {
+        "rejected": true,
+        "reason": "ZIP exceeds 512,000,000 bytes"
+      },
+      "source_changes_after_hash": {
+        "rejected": true,
+        "reason": "Source changed while packaging: BatVerticalDB_v15_trait_blocks/mutable"
+      }
+    },
+    "synthetic_readback_linkage": {
+      "status": "PASS",
+      "figures": 4,
+      "records_bound_to_fit_hashes": 216,
+      "independent_readback_and_report_and_figures_bound": true,
+      "artificial_only": true
+    },
+    "partition_and_archive": {
+      "status": "PASS",
+      "three_volume_fit_counts": {
+        "nominal_6_7_models_DW_DA": 72,
+        "ratio_1_models_DW_DA": 72,
+        "ratio_5_7_models_DW_DA": 72
+      },
+      "six_volume_fit_counts": {
+        "nominal_6_7_model_DW": 36,
+        "nominal_6_7_model_DA": 36,
+        "ratio_1_model_DW": 36,
+        "ratio_1_model_DA": 36,
+        "ratio_5_7_model_DW": 36,
+        "ratio_5_7_model_DA": 36
+      },
+      "identical_disjoint_total_payload_roster": true,
+      "all_217_attempt_records_included": true,
+      "historical_reference_union_counts": {
+        "v12": 13,
+        "v13": 24,
+        "v14": 19
+      },
+      "common_source_fixture_members": 158,
+      "independent_member_sha256_readback": true,
+      "archive_crc_readback": "passed",
+      "deterministic_same_runtime_zip_bytes": true,
+      "size_ceiling_bytes_exclusive": 512000000,
+      "size_partition_uses_source_bytes_only": true
+    },
+    "reproduce_cli": {
+      "status": "PASS",
+      "common_archive_extracted_and_used": true,
+      "exact_documented_scorer_arguments_reached_216_missing_gate": true,
+      "exact_documented_verifier_arguments_loaded_context_and_rejected_incomplete_results": true,
+      "plotter_argument_parser_loaded": true,
+      "installed_pinned_runtime_reused_for_fixture": true,
+      "pip_install_not_repeated": true,
+      "no_model_fitting": true,
+      "new_scientific_results_opened": false
+    }
+  },
+  "unresolved_blockers": [],
+  "issues_found_and_resolved": [
+    "CV worker stage could be changed to full and bypass retained prerequisite validation; now exact frozen worker assignment controls the gate.",
+    "Full prerequisite source pins and worker offset pins were not all checked; now every common, scenario and model/base source pin is checked.",
+    "Duplicate selected-fit keys were hidden by set conversion; now ordered exact worker key lists are required.",
+    "ZIP helper allowed NUL/drive syntax and writer did not validate names directly; now canonical path validation runs before opening output ZIP.",
+    "Reproduction README named a generic checksum file and omitted the size role in W; exact prefix checksum name and morphology/size wording are restored."
+  ],
+  "manual_review_findings": [
+    "Fit metadata, final posterior SHA, all diagnostic attempt files, worker execution/log/artifact provenance and independent readback are retained and bound.",
+    "Historical reference payload includes the union of anchor hashes, primary output maps, independent checked output maps and independent output maps.",
+    "Report and four figures are checked against their creator source hashes, score hashes, independent readback hash and complete fixed file rosters.",
+    "Archive partition changes only by stored source byte sizes. Final archive size is enforced after writing and must be strictly below 512,000,000 bytes.",
+    "Every payload is hashed before packaging, while writing, and after reading each ZIP member to EOF with ZIP CRC validation.",
+    "Archive outputs refuse overwrites; all verified partial archives are published only after every volume passes."
+  ],
+  "limitations": [
+    "This pre-release method review used explicitly synthetic metadata and non-posterior placeholder bytes; it is not a scientific readback or release.",
+    "The actual full release still requires all 216 real fits, all retained attempts, completed independent readback, report and figures.",
+    "If an individual model volume or common archive still exceeds the fixed size ceiling, packaging stops rather than discarding content or silently enlarging the limit.",
+    "The exact documented replay arguments were tested with the already installed pinned runtime; creating a fresh environment and downloading dependencies were not repeated."
+  ]
+}

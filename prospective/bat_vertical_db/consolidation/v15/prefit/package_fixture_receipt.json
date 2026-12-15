@@ -1,0 +1,71 @@
+{
+  "status": "PASS_ARCHIVAL_HELPER_FIXTURES_NO_SCIENTIFIC_RELEASE",
+  "model_fitted": false,
+  "scientific_release_created": false,
+  "synthetic_fixture_only": true,
+  "source_and_reference_hashes_checked": true,
+  "packager_sha256": "c98f9549b118ccf0394b9a00792cf1a3c15c361fc2d35870874888866796aa59",
+  "fixture_sha256": "1790cb77591a38c8dc44c1530be796192b4ef363f59bc2283eb502147607bacd",
+  "contract_sha256": "b0c38c459ed8a7015b1108b2e8a6620371e5cc49481433188360ac0114145188",
+  "design_manifest_sha256": "95ffc215fd2bd0465afc8e24fb92a2ce269e14c384e219e736e51c2461c7d148",
+  "historical_reference_manifest_union_counts": {
+    "v12": 13,
+    "v13": 24,
+    "v14": 19
+  },
+  "synthetic_execution_validation": {
+    "fits": 216,
+    "workers": 30,
+    "attempts": 217,
+    "repaired_fits": 1,
+    "passed": true
+  },
+  "three_posterior_archive_fit_counts": {
+    "nominal_6_7_models_DW_DA": 72,
+    "ratio_1_models_DW_DA": 72,
+    "ratio_5_7_models_DW_DA": 72
+  },
+  "six_posterior_archive_fit_counts": {
+    "nominal_6_7_model_DW": 36,
+    "nominal_6_7_model_DA": 36,
+    "ratio_1_model_DW": 36,
+    "ratio_1_model_DA": 36,
+    "ratio_5_7_model_DW": 36,
+    "ratio_5_7_model_DA": 36
+  },
+  "common_fixture_member_count": 158,
+  "common_fixture_crc_and_sha256_readback": "passed",
+  "posterior_fixture_crc_and_sha256_readback": "passed",
+  "negative_fixture_count": 29,
+  "negative_fixtures_rejected": {
+    "cv_worker_stage_changed_to_full": "Worker stage/model/shard differs from its frozen identity",
+    "cv_full_prerequisite_source_pin_changed": "Global full-before-CV evidence changed",
+    "worker_scenario_offset_pin_changed": "Worker source/scenario pins changed",
+    "worker_selected_fit_duplicated": "Worker completion evidence differs",
+    "worker_fit_order_changed": "Worker completion evidence differs",
+    "worker_shard_changed": "Worker stage/model/shard differs from its frozen identity",
+    "worker_base_model_pin_changed": "Worker source/scenario pins changed",
+    "full_prerequisite_scenario_ratio_changed": "Global full-before-CV evidence changed",
+    "merge_fit_owner_reassigned": "Merged workers differ from the frozen assignments",
+    "retained_attempt_changed": "Retained attempt differs from fit metadata",
+    "retained_attempt_missing": "Attempt evidence is absent, duplicated, or assigned to another worker: nominal_6_7|cv_DW_b6c64edd187a5c46",
+    "existing_archive_not_overwritten": "Refusing to replace an existing archive/partial archive: /tmp/batv15_package_fixture_q16azqra/posterior_fixture.zip",
+    "unsafe_member_'../escape'": "Unsafe archive member: ../escape",
+    "unsafe_zip_boundary_'../escape'": "Unsafe archive member: ../escape",
+    "unsafe_member_'/absolute'": "Unsafe archive member: /absolute",
+    "unsafe_zip_boundary_'/absolute'": "Unsafe archive member: /absolute",
+    "unsafe_member_'a\\\\b'": "Unsafe archive member: a\\b",
+    "unsafe_zip_boundary_'a\\\\b'": "Unsafe archive member: a\\b",
+    "unsafe_member_'line\\nbreak'": "Unsafe archive member: line\nbreak",
+    "unsafe_zip_boundary_'line\\nbreak'": "Unsafe archive member: line\nbreak",
+    "unsafe_member_'nul\\x00byte'": "Unsafe archive member: nul\u0000byte",
+    "unsafe_zip_boundary_'nul\\x00byte'": "Unsafe archive member: nul\u0000byte",
+    "unsafe_member_'C:/drive'": "Unsafe archive member: C:/drive",
+    "unsafe_zip_boundary_'C:/drive'": "Unsafe archive member: C:/drive",
+    "changed_stream_source": "Source changed while packaging: x",
+    "archive_exceeds_byte_ceiling": "ZIP exceeds 512,000,000 bytes",
+    "incomplete_execution_release": "Merged execution is incomplete or failed",
+    "incomplete_scientific_readback_release": "Complete scores have not been released",
+    "altered_historical_reference": "Pinned source bytes differ: /workspace/scratch/4bf21a9e4c02/batter/prospective/bat_vertical_db/consolidation/v13/readback/row_predictions.csv"
+  }
+}
