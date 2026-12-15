@@ -1,0 +1,485 @@
+{
+  "schema_version": "batverticaldb_v16_diagnostic_outputs_v1",
+  "numeric_csv_policy": "17 significant digits, round-trip parsing; empty numeric field represents undefined, never NaN/Infinity JSON",
+  "join_key": [
+    "mode",
+    "fold_id",
+    "pair_id"
+  ],
+  "scope_key": [
+    "scenario_id",
+    "mode",
+    "comparison"
+  ],
+  "models": [
+    "D",
+    "DW",
+    "DA",
+    "TD"
+  ],
+  "features": [
+    "log_FL",
+    "log_LD3_FL",
+    "log_LD5_FL",
+    "log_AR",
+    "log_PF",
+    "plant_diet_fraction"
+  ],
+  "novelty_columns": [
+    "novelty_6",
+    "novelty_w4",
+    "novelty_pf",
+    "novelty_diet"
+  ],
+  "range_columns": [
+    "range6_outside",
+    "range_w4_outside",
+    "range_pf_outside",
+    "range_diet_outside"
+  ],
+  "nearest_taxon_keys": "JSON list of lexically sorted training taxon keys with absolute distance difference <=1e-12 from true numeric minimum; tolerance affects labels only",
+  "range_definition": "Raw feature strictly below training minimum or above training maximum; boundaries included; range_outside_columns is a JSON list of feature names",
+  "comparisons": [
+    {
+      "comparison": "traits_beyond_diet",
+      "previous_model": "D",
+      "added_model": "TD"
+    },
+    {
+      "comparison": "wing_beyond_acoustics_and_diet",
+      "previous_model": "DA",
+      "added_model": "TD"
+    },
+    {
+      "comparison": "acoustics_beyond_wing_and_diet",
+      "previous_model": "DW",
+      "added_model": "TD"
+    },
+    {
+      "comparison": "wing_beyond_diet",
+      "previous_model": "D",
+      "added_model": "DW"
+    },
+    {
+      "comparison": "acoustics_beyond_diet",
+      "previous_model": "D",
+      "added_model": "DA"
+    }
+  ],
+  "discordance_categories": [
+    "both_improve",
+    "mae_only_improves",
+    "log_only_improves",
+    "both_worsen",
+    "any_exact_tie"
+  ],
+  "association_statuses": [
+    "defined",
+    "constant_predictor",
+    "constant_endpoint",
+    "too_few_forests"
+  ],
+  "association_endpoint_columns": [
+    "logscore_gain",
+    "absolute_error_reduction"
+  ],
+  "files": {
+    "row_support.csv": {
+      "rows": 255,
+      "keys": [
+        "mode",
+        "fold_id",
+        "pair_id"
+      ],
+      "content": "Identifiers, training_tag and training census, seen flags, final_row_weight and forest_row_weight, raw six features, four novelty distances, nearest_taxon_keys, four range flags, range_outside_columns, outside_<feature>, train_min_<feature>, train_max_<feature>",
+      "fields": [
+        "mode",
+        "fold_id",
+        "pair_id",
+        "landscape_id",
+        "panel_id",
+        "taxon_key",
+        "genus",
+        "training_tag",
+        "train_pairs",
+        "train_taxa",
+        "train_genera",
+        "train_forests",
+        "taxon_seen_in_training",
+        "genus_seen_in_training",
+        "final_row_weight",
+        "forest_row_weight",
+        "log_FL",
+        "log_LD3_FL",
+        "log_LD5_FL",
+        "log_AR",
+        "log_PF",
+        "plant_diet_fraction",
+        "novelty_6",
+        "novelty_w4",
+        "novelty_pf",
+        "novelty_diet",
+        "nearest_taxon_keys",
+        "range6_outside",
+        "range_w4_outside",
+        "range_pf_outside",
+        "range_diet_outside",
+        "range_outside_columns",
+        "outside_log_FL",
+        "outside_log_LD3_FL",
+        "outside_log_LD5_FL",
+        "outside_log_AR",
+        "outside_log_PF",
+        "outside_plant_diet_fraction",
+        "train_min_log_FL",
+        "train_min_log_LD3_FL",
+        "train_min_log_LD5_FL",
+        "train_min_log_AR",
+        "train_min_log_PF",
+        "train_min_plant_diet_fraction",
+        "train_max_log_FL",
+        "train_max_log_LD3_FL",
+        "train_max_log_LD5_FL",
+        "train_max_log_AR",
+        "train_max_log_PF",
+        "train_max_plant_diet_fraction"
+      ]
+    },
+    "cv_predictions.csv": {
+      "rows": 3060,
+      "keys": [
+        "scenario_id",
+        "model",
+        "mode",
+        "fold_id",
+        "pair_id"
+      ],
+      "content": "Frozen CV scores and counts with original global and normalized forest weights, novelty/range fields; interval90/95 width, coverage, missbelow/missabove, lower/upper penalties and intervalscore",
+      "fields": [
+        "scenario_id",
+        "scenario_effort_ratio",
+        "model",
+        "mode",
+        "fold_id",
+        "pair_id",
+        "landscape_id",
+        "panel_id",
+        "taxon_key",
+        "genus",
+        "fit_key",
+        "source_table",
+        "final_row_weight",
+        "forest_row_weight",
+        "upper_count",
+        "lower_count",
+        "total_count",
+        "log_predictive_density",
+        "absolute_fraction_error",
+        "signed_fraction_error",
+        "observed_fraction",
+        "predicted_mean_fraction",
+        "predictive_count_lower_90",
+        "predictive_count_upper_90",
+        "predictive_count_lower_95",
+        "predictive_count_upper_95",
+        "interval_width_90",
+        "covered_90",
+        "miss_below_90",
+        "miss_above_90",
+        "interval_lower_penalty_90",
+        "interval_upper_penalty_90",
+        "interval_score_90",
+        "interval_width_95",
+        "covered_95",
+        "miss_below_95",
+        "miss_above_95",
+        "interval_lower_penalty_95",
+        "interval_upper_penalty_95",
+        "interval_score_95",
+        "novelty_6",
+        "novelty_w4",
+        "novelty_pf",
+        "novelty_diet",
+        "range6_outside",
+        "range_w4_outside",
+        "range_pf_outside",
+        "range_diet_outside"
+      ]
+    },
+    "row_contrasts.csv": {
+      "rows": 3825,
+      "keys": [
+        "scenario_id",
+        "mode",
+        "comparison",
+        "fold_id",
+        "pair_id"
+      ],
+      "content": "Identifiers, previous_model/added_model, weights, novelty/range, logscore_gain, absolute_error_reduction, signed_error_change, interval_score_reduction_90/95, discordance_category",
+      "fields": [
+        "scenario_id",
+        "mode",
+        "fold_id",
+        "pair_id",
+        "landscape_id",
+        "panel_id",
+        "taxon_key",
+        "genus",
+        "comparison",
+        "previous_model",
+        "added_model",
+        "final_row_weight",
+        "forest_row_weight",
+        "novelty_6",
+        "novelty_w4",
+        "novelty_pf",
+        "novelty_diet",
+        "range6_outside",
+        "range_w4_outside",
+        "range_pf_outside",
+        "range_diet_outside",
+        "logscore_gain",
+        "absolute_error_reduction",
+        "signed_error_change",
+        "interval_score_reduction_90",
+        "interval_score_reduction_95",
+        "discordance_category"
+      ]
+    },
+    "forest_contrasts.csv": {
+      "rows": 525,
+      "keys": [
+        "scenario_id",
+        "mode",
+        "comparison",
+        "landscape_id"
+      ],
+      "content": "Forest row/panel/taxon/genus counts, original forest mass; normalized forest means of all novelty/range and contrast metric columns",
+      "fields": [
+        "scenario_id",
+        "mode",
+        "comparison",
+        "previous_model",
+        "added_model",
+        "landscape_id",
+        "rows",
+        "forests",
+        "panels",
+        "taxa",
+        "genera",
+        "weight_mass",
+        "novelty_6",
+        "novelty_w4",
+        "novelty_pf",
+        "novelty_diet",
+        "range6_outside",
+        "range_w4_outside",
+        "range_pf_outside",
+        "range_diet_outside",
+        "logscore_gain",
+        "absolute_error_reduction",
+        "signed_error_change",
+        "interval_score_reduction_90",
+        "interval_score_reduction_95"
+      ]
+    },
+    "model_calibration.csv": {
+      "rows": 36,
+      "keys": [
+        "scenario_id",
+        "mode",
+        "model"
+      ],
+      "content": "Original equal-forest weighted means of frozen logscore/MAE/bias/observed/predicted, interval90/95 width/coverage/missbelow/missabove/lowerpenalty/upperpenalty/intervalscore and novelty6; counts",
+      "fields": [
+        "scenario_id",
+        "mode",
+        "model",
+        "rows",
+        "forests",
+        "panels",
+        "taxa",
+        "genera",
+        "weight_mass",
+        "log_predictive_density",
+        "absolute_fraction_error",
+        "signed_fraction_error",
+        "observed_fraction",
+        "predicted_mean_fraction",
+        "interval_width_90",
+        "covered_90",
+        "miss_below_90",
+        "miss_above_90",
+        "interval_lower_penalty_90",
+        "interval_upper_penalty_90",
+        "interval_score_90",
+        "interval_width_95",
+        "covered_95",
+        "miss_below_95",
+        "miss_above_95",
+        "interval_lower_penalty_95",
+        "interval_upper_penalty_95",
+        "interval_score_95",
+        "novelty_6"
+      ]
+    },
+    "forest_calibration.csv": {
+      "rows": 420,
+      "keys": [
+        "scenario_id",
+        "mode",
+        "model",
+        "landscape_id"
+      ],
+      "content": "Same metrics as model_calibration with normalized weights inside each forest; counts",
+      "fields": [
+        "scenario_id",
+        "mode",
+        "model",
+        "landscape_id",
+        "rows",
+        "forests",
+        "panels",
+        "taxa",
+        "genera",
+        "weight_mass",
+        "log_predictive_density",
+        "absolute_fraction_error",
+        "signed_fraction_error",
+        "observed_fraction",
+        "predicted_mean_fraction",
+        "interval_width_90",
+        "covered_90",
+        "miss_below_90",
+        "miss_above_90",
+        "interval_lower_penalty_90",
+        "interval_upper_penalty_90",
+        "interval_score_90",
+        "interval_width_95",
+        "covered_95",
+        "miss_below_95",
+        "miss_above_95",
+        "interval_lower_penalty_95",
+        "interval_upper_penalty_95",
+        "interval_score_95",
+        "novelty_6"
+      ]
+    },
+    "forest_associations.csv": {
+      "rows": 90,
+      "keys": [
+        "scenario_id",
+        "mode",
+        "comparison",
+        "endpoint"
+      ],
+      "content": "predictor=novelty_6, forests, rho, status, delete_one_min/max, defined/undefined_delete_one_count, diagnostic_role main/secondary",
+      "fields": [
+        "scenario_id",
+        "mode",
+        "comparison",
+        "endpoint",
+        "predictor",
+        "forests",
+        "rho",
+        "status",
+        "delete_one_min",
+        "delete_one_max",
+        "defined_delete_one_count",
+        "undefined_delete_one_count",
+        "diagnostic_role"
+      ]
+    },
+    "delete_one_forest_associations.csv": {
+      "rows": 1050,
+      "keys": [
+        "scenario_id",
+        "mode",
+        "comparison",
+        "endpoint",
+        "omitted_landscape_id"
+      ],
+      "content": "predictor=novelty_6, forests_retained, rho, status; every omission retained",
+      "fields": [
+        "scenario_id",
+        "mode",
+        "comparison",
+        "endpoint",
+        "predictor",
+        "omitted_landscape_id",
+        "forests_retained",
+        "rho",
+        "status"
+      ]
+    },
+    "group_contributions.csv": {
+      "keys": [
+        "scenario_id",
+        "mode",
+        "comparison",
+        "grouping",
+        "group_id"
+      ],
+      "grouping": [
+        "range6",
+        "taxon",
+        "genus"
+      ],
+      "range_group_ids": [
+        "range_contained",
+        "range_outside"
+      ],
+      "content": "rows/forests/panels/taxa/genera, weight_mass, novelty_6_mean, logscore_gain_mean, logscore_gain_global_contribution, absolute_error_reduction_mean, absolute_error_reduction_global_contribution; all groups retained; empty range group has mass/contribution0 and undefined means",
+      "fields": [
+        "scenario_id",
+        "mode",
+        "comparison",
+        "grouping",
+        "group_id",
+        "rows",
+        "forests",
+        "panels",
+        "taxa",
+        "genera",
+        "weight_mass",
+        "novelty_6_mean",
+        "logscore_gain_mean",
+        "logscore_gain_global_contribution",
+        "absolute_error_reduction_mean",
+        "absolute_error_reduction_global_contribution"
+      ]
+    },
+    "score_discordance.csv": {
+      "rows": 225,
+      "keys": [
+        "scenario_id",
+        "mode",
+        "comparison",
+        "discordance_category"
+      ],
+      "content": "rows/forests/panels/taxa/genera, weight_mass, logscore_gain_mean/contribution, absolute_error_reduction_mean/contribution; all five categories including empty",
+      "fields": [
+        "scenario_id",
+        "mode",
+        "comparison",
+        "discordance_category",
+        "rows",
+        "forests",
+        "panels",
+        "taxa",
+        "genera",
+        "weight_mass",
+        "logscore_gain_mean",
+        "logscore_gain_global_contribution",
+        "absolute_error_reduction_mean",
+        "absolute_error_reduction_global_contribution"
+      ]
+    },
+    "summary.json": {
+      "content": "Scope, primary diagnostic, exact counts, weight and source score reconstruction audits, input/source hashes, versions, all association rows, all model calibration rows, limitations; no pvalues or new confidence intervals"
+    },
+    "diagnostics_receipt.json": {
+      "content": "Source/contract/input pins, frozen v15 numerical/scoring link, counts, all output SHA256, no model fitting or new ecological data"
+    }
+  }
+}
