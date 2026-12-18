@@ -46,7 +46,7 @@ def catalogue():
             for j in range(0,len(data),8000):print(f'PAGE{i}_{j} '+data[j:j+8000])
         except Exception as e:print('failed',i,str(e)[:100])
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
-        list(pool.map(page,[503,504,513,573,575,585,583,566,562]))
+        list(pool.map(page,[505,507,508,509,510,511]))
 if __name__=='__main__':
     import sys
     if '--crane' in sys.argv:crane()
