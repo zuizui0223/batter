@@ -19,7 +19,7 @@ v27のclean、v42の第3指長／第5指長を使用。各種5捕獲以上。同
 
 ## 入力
 
-profiles.csv は BatVertical_layers_v1.zip 内 results/profiles.csv（GEDI 2019–2023年、12 km景観セル。既存used列は別目的なので使わない）。food.csv は BatVertical_resources_v2.zip の results.csv から n>=3 かつscoreあり。既存解析に使った対象5植物属で上層側の餌の記録割合を研究別に計算し研究間で等重み平均。nは適格な捕獲パネル数。種ごとの固定値。順に元ZIPのSHA256は
+profiles.csv は BatVertical_layers_v1.zip 内 results/profiles.csv（GEDI 2019–2023年、12 km景観セル。既存used列は別目的なので使わない）。food.csv は BatVertical_resources_v2.zip の results.csv から n>=3 かつscoreあり。既存解析に使った対象5植物属で上層側の餌の記録割合を研究別に計算し研究間で等重み平均。nは元の食性解析での種別の森林数。種ごとの固定値。順に元ZIPのSHA256は
 ```
 a5344c28cfdb4beb15322487d694afb50561cc9a486e58b0cee75836b575c5fb
 d2f1dc4d8b41471b66d19edc7fd3559374149944cecf5e77defc2fd8c50a59e9
