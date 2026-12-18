@@ -10,15 +10,13 @@ def output(n,t):
 try:
     b=get('https://repository.naturalis.nl/pub/317869/ZV1962058001.pdf')
     d=pdf.open(stream=b,filetype='pdf')
-    for i,p in enumerate(d):
-        s=p.get_text()
-        if re.search('fifth digit|third digit|metacarpal|phal[a-z]+x',s,re.I):
-            print('TABLE',i+1,len(s))
-            lines=s.splitlines()
-            output(i+1,s.encode())
+    for i in [42,54,103,119,151,169,174,179,221,242,261]:
+        pg=d[i-1]
+        img=pg.get_pixmap(matrix=pdf.Matrix(2,2),colorspace=pdf.csGRAY)
+        output(i,img.tobytes('jpeg',jpg_quality=78))
 except Exception as e:print(str(e)[:130])
 url='https://archive.org/download/catalogueofchiro01brit/'
 t=get(url+'catalogueofchiro01brit_djvu.txt').decode('utf8','replace')
 for i,s in enumerate(t.splitlines()):
-    if re.search(r'jagori|luzonien|spelaea|spelaea|spele?a|brachyotis|leucopterus|macroglossus minim|amplexicaudatus|eonycteris',s,re.I) and i>7000:
-        print('IDX',i,s[:120])
+    if any(a<i<b for a,b in [(11000,13000),(73000,76000),(82100,83000),(83900,86000),(42000,44000)]) and re.search('measurements|external meas|pp\\. ',s,re.I):
+        print('IDX',i,s[:100])
