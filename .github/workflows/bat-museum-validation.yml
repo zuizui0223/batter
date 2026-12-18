@@ -1,0 +1,25 @@
+name: Museum digit validation
+on:
+  push:
+    branches: [analysis/bat-vertical-community-v20-20261216]
+    paths: ['v42/**','.github/workflows/bat-museum-validation.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            v42
+            v38
+            v27
+            prospective/bat_vertical_db/consolidation/v13
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl requests
+      - run: OPENBLAS_NUM_THREADS=1 python v42/wood.py
