@@ -2,7 +2,8 @@
 import io,requests,re,zipfile,hashlib,openpyxl
 def show(rows):
     for i,row in enumerate(rows):
-        line='|'.join(str(v or '') for v in row) if not isinstance(row,str) else row
+        if i>50000: break
+        line='|'.join(str(v if v is not None else '') for v in row) if not isinstance(row,str) else row
         if i<2 or re.search('epomops|hypsignathus|myonycteris|nanonycteris|scotonycteris|casinycteris',line,re.I):
             print('ROW',i+1,line[:650])
 def parse(name,b):
@@ -20,7 +21,7 @@ def parse(name,b):
                 parse(x.filename,z.read(x))
             else:print('SKIP',x.filename)
 def get(url):
-    r=requests.get(url,timeout=35)
+    r=requests.get(url,timeout=12)
     print('URL',url,r.status_code)
     r.raise_for_status()
     return r
@@ -36,11 +37,15 @@ def catalogue():
     for doc in r['response']['docs'][:3]:
         i=doc['identifier']
         try:
-            t=get('https://archive.org/download/'+i+'/'+i+'_djvu.txt').text
+            t=get('https://archive.org/download/'+i+'/'+i+'_djvu.txt').content.decode('utf8','replace')
             print('BOOK',i,len(t))
             for m in list(re.finditer(r'(?im)^.{0,12}(?:Epomops b|Hypsignathus m|Nanonycteris v|Scotonycteris [oz]|Myonycteris [tl])',t))[:35]:
                 print('INDEX',m.start(),repr(t[m.start():m.start()+66]))
         except Exception as e:print(str(e)[:100])
+import signal
+def deadline(*args):raise TimeoutError('source timeout')
+signal.signal(signal.SIGALRM,deadline)
 for fn in [crane,catalogue]:
+    signal.alarm(45)
     try:fn()
     except Exception as e:print(str(e)[:160])
