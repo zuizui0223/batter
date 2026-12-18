@@ -1,0 +1,37 @@
+name: Forest structure and rank reversals
+on:
+  push:
+    branches: [analysis/bat-vertical-community-v20-20261216]
+    paths: ['reversal48/**','.github/workflows/bat-reversal-context.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            reversal48
+            v45
+            v43
+            v42
+            v41
+            v38
+            v27
+            prospective/bat_vertical_db/consolidation/v13
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas scipy
+      - run: OPENBLAS_NUM_THREADS=1 python reversal48/run.py
+      - name: Compare regenerated summaries to the committed results
+        run: |
+          python - <<'PY'
+          import io,subprocess,pandas as pd
+          for path in ["reversal48/"+k+".csv" for k in ("tests","omit","checks","contrasts")]:
+              expected=pd.read_csv(io.BytesIO(subprocess.check_output(['git','show','HEAD:'+path])))
+              pd.testing.assert_frame_equal(expected,pd.read_csv(path),atol=1e-8,rtol=1e-8)
+          PY
