@@ -21,7 +21,7 @@ def parse(name,b):
                 parse(x.filename,z.read(x))
             else:print('SKIP',x.filename)
 def get(url):
-    r=requests.get(url,timeout=12)
+    r=requests.get(url,timeout=35)
     print('URL',url,r.status_code)
     r.raise_for_status()
     return r
@@ -32,20 +32,22 @@ def crane():
         print('NAME',f['key'],f['links'])
         parse(f['key'],get(f['links']['self']).content)
 def catalogue():
-    r=get('https://archive.org/advancedsearch.php?q=title%3A%28catalogue+chiroptera%29+AND+year%3A1912&fl%5B%5D=identifier&rows=12&output=json').json()
-    print('BOOKS',r['response']['docs'])
-    for doc in r['response']['docs'][:3]:
-        i=doc['identifier']
+    import base64,concurrent.futures
+    from PIL import Image
+    doc='catalogueofchiro01brit'
+    def page(i):
         try:
-            t=get('https://archive.org/download/'+i+'/'+i+'_djvu.txt').content.decode('utf8','replace')
-            print('BOOK',i,len(t))
-            for m in list(re.finditer(r'(?im)^.{0,12}(?:Epomops b|Hypsignathus m|Nanonycteris v|Scotonycteris [oz]|Myonycteris [tl])',t))[:35]:
-                print('INDEX',m.start(),repr(t[m.start():m.start()+66]))
-        except Exception as e:print(str(e)[:100])
-import signal
-def deadline(*args):raise TimeoutError('source timeout')
-signal.signal(signal.SIGALRM,deadline)
-for fn in [crane,catalogue]:
-    signal.alarm(45)
-    try:fn()
-    except Exception as e:print(str(e)[:160])
+            b=get(f'https://archive.org/download/{doc}/page/{i}/mode/1up.jpg').content
+            im=Image.open(io.BytesIO(b)).convert('L')
+            im.thumbnail((1320,1960))
+            buf=io.BytesIO()
+            im.save(buf,'JPEG',quality=65)
+            data=base64.b64encode(buf.getvalue()).decode()
+            for j in range(0,len(data),8000):print(f'PAGE{i}_{j} '+data[j:j+8000])
+        except Exception as e:print('failed',i,str(e)[:100])
+    with concurrent.futures.ThreadPoolExecutor(3) as pool:
+        list(pool.map(page,[503,504,513,573,575,585,583,566,562]))
+if __name__=='__main__':
+    import sys
+    if '--crane' in sys.argv:crane()
+    else:catalogue()
