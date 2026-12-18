@@ -24,14 +24,23 @@ def get(url):
     print('URL',url,r.status_code)
     r.raise_for_status()
     return r
-for url in ['https://datadryad.org/downloads/file_stream/561736','https://datadryad.org/api/v2/files/561736/download','https://zenodo.org/api/records/4309198','https://zenodo.org/records/4309198/export/json']:
-    try:
-        r=get(url)
-        if 'dryad' in url:
-            parse('conenna.csv',r.content)
-        else:
-            files=r.json()['files']
-            for n in (files['entries'] if isinstance(files,dict) else [f['key'] for f in files]):
-                print('NAME',n)
-                if n.lower().endswith(('.csv','.zip','.xlsx','.txt')):parse(n,get('https://zenodo.org/records/4309198/files/'+n+'?download=1').content)
+def crane():
+    r=get('https://zenodo.org/api/records/4309198').json()
+    print('RECORD',r['id'],r['metadata']['title'],r.get('links',{}).get('latest'))
+    for f in r['files']:
+        print('NAME',f['key'],f['links'])
+        parse(f['key'],get(f['links']['self']).content)
+def catalogue():
+    r=get('https://archive.org/advancedsearch.php?q=title%3A%28catalogue+chiroptera%29+AND+year%3A1912&fl%5B%5D=identifier&rows=12&output=json').json()
+    print('BOOKS',r['response']['docs'])
+    for doc in r['response']['docs'][:3]:
+        i=doc['identifier']
+        try:
+            t=get('https://archive.org/download/'+i+'/'+i+'_djvu.txt').text
+            print('BOOK',i,len(t))
+            for m in list(re.finditer(r'(?im)^.{0,12}(?:Epomops b|Hypsignathus m|Nanonycteris v|Scotonycteris [oz]|Myonycteris [tl])',t))[:35]:
+                print('INDEX',m.start(),repr(t[m.start():m.start()+66]))
+        except Exception as e:print(str(e)[:100])
+for fn in [crane,catalogue]:
+    try:fn()
     except Exception as e:print(str(e)[:160])
