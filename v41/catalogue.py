@@ -1,12 +1,12 @@
-import pymupdf as pdf,requests,re,hashlib,base64,zlib
+import pymupdf as pdf,requests,re,hashlib
+from pathlib import Path
 def get(url):
     r=requests.get(url,timeout=65)
     print(url,r.status_code,len(r.content),hashlib.sha256(r.content).hexdigest())
     r.raise_for_status()
     return r.content
 def output(n,t):
-    s=base64.b64encode(zlib.compress(t)).decode()
-    for j in range(0,len(s),8000): print(f'BIN{n}_{j} '+s[j:j+8000])
+    Path(f"scan{n}.jpg").write_bytes(t)
 try:
     b=get('https://repository.naturalis.nl/pub/317869/ZV1962058001.pdf')
     d=pdf.open(stream=b,filetype='pdf')

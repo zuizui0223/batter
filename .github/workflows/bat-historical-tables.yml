@@ -2,7 +2,7 @@ name: Historical wing table audit
 on:
   push:
     branches: [analysis/bat-vertical-community-v20-20261216]
-    paths: ['v41/catalogue.py','.github/workflows/bat-historical-tables.yml']
+    paths: ['v41/**','.github/workflows/bat-historical-tables.yml']
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: v41
+          sparse-checkout: |
+            v41
+            v38
+            v27
+            prospective/bat_vertical_db/consolidation/v13
           persist-credentials: false
-      - run: pip install pymupdf requests pillow
-      - run: python -u v41/catalogue.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas scipy
+      - run: OPENBLAS_NUM_THREADS=1 python v41/check.py
