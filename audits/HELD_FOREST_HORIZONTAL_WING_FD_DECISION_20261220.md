@@ -1,0 +1,13 @@
+# Decision — fixed H × wing/history vertical functional transfer (2026-12-20 JST)
+Actions run https://github.com/zuizui0223/batter/actions/runs/50605968370, immutable analysis commit 39109694ba09605c39653f9b457edbdb356686a4, job 156151235808, success. Artifact 17358231611, registry SHA256 8bab410f46fb7b7fe1e338c4c292deb678747b5953473d56496ae53eae770e17 (registry digest, not independently downloaded). Capture, frozen decision and forest-H input SHA checks and oracle identity passed. Local independent execution of same implementation compared against logged primary metrics (matches to shown precision); not independent biological replication or second implementation.
+Primary composition: 6 forests/8 panels/78 matched rows/2673 captures. Wing functional axis: 6 forests/8 panels/61 rows/2187 captures. AR/PF: 5 forests/7 panels/50 rows/1798 captures. Seven forests initially join H; Paranapiacaba 2 taxa does not satisfy >=3. All matched rows had other-forest history. H is fixed not independently spatially validated; all scores conditional on observed roster and H coverage. No claim of calibrated abundance, true heights, 3D density or full community occupancy.
+| Metric | H-common | H-history | H-wing | H-blend | uniform-blend |
+|---|---:|---:|---:|---:|---:|
+| Composition TV |.43223|.42141|.42141|.41828|.40634|
+| Wing F error |.21414|.18456|.19840|.17777|.17532|
+| Wing centroid gap error |.26505|.21276|.17062|.17735|.17404|
+| AR F error |.09461|.10022|.09105|.10069|.10164|
+| AR gap error |.21086|.28530|.16806|.24785|.24614|
+| PF F error |.13440|.10855|.13099|.11931|.12000|
+| PF gap error |.33901|.32518|.29710|.32531|.32261|
+Against history, blend reduces wing centroid-gap error .03541 (5/6 wins; single-forest deletion min .02298; descriptive forest bootstrap .00659 to .06703) and AR gap .03745 (5/5; deletion min .03285). Wing F gain .00678 fails deletion robustness; PF F worsens .01076. H-blend TV worse than uniform-blend .01195 (4/6 worse); no promotion of H as local mixture weight. Strict min10 and verified-zero retain positive wing gap gain but some endpoint results weaken; AR gap strict min10 .0061 with deletion min negative. Fixed wing-only model outperforms blend on wing and AR centroid gaps in main; no claim blend optimal. Primary broad >=10 forests and strong weight/vertical comparator gates fail. Outcomes are mixed; next distinct test needs independently sourced standardized repeated forest captures and cold-fit horizontal weighting, or explicit conditional-on-roster mapping without implying actual local composition. No retuning based on this outcome, no manuscript/main/atlas edits.
