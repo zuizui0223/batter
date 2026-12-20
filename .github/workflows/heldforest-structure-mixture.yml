@@ -1,0 +1,50 @@
+name: Held forest structure mixture
+on:
+  push:
+    branches: [analysis/heldforest-structure-mixture-20261220]
+    paths:
+      - 'prospective/heldforest_structure_mixture/**'
+      - '.github/workflows/heldforest-structure-mixture.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r v42/requirements.txt
+      - name: Verify frozen inputs
+        run: |
+          mkdir -p v42/data
+          python v42/prepare.py
+          echo 'c763dce892007eba1d33fab75d8339c3b82d636635928adb50475f3c65897552  v42/data/capture.csv' | sha256sum -c -
+          echo '35cdcd64fad85c7210da2eb05773922d238ac83b79518e622a37123899a5a96d  v42/data/pair_decisions_v09.csv' | sha256sum -c -
+          echo 'ac8d01b8d848a38b402baa7be198ca9dcff4aae652b2cb629f4aee24a536a2b1  prospective/heldforest_structure_mixture/environment.csv' | sha256sum -c -
+      - name: Rebuild fixed vertical forecasts
+        run: |
+          python prospective/heldforest_horizontal_wing_fd/run.py --capture v42/data/capture.csv --decisions v42/data/pair_decisions_v09.csv --coverage v43/wing_distance/inputs/coverage.csv --H prospective/heldforest_horizontal_wing_fd/forest_H.csv --out heldforest-results
+      - name: Fit and score GEDI and guild mixture
+        run: |
+          mkdir -p structure-results
+          python prospective/heldforest_structure_mixture/validate.py --capture v42/data/capture.csv --decisions v42/data/pair_decisions_v09.csv --pred heldforest-results/predictions.csv --coverage v43/wing_distance/inputs/coverage.csv --env prospective/heldforest_structure_mixture/environment.csv --frozen prospective/bat_vertical_db/consolidation/v13/frozen_inputs.zip.b64 --out structure-results | tee structure-results/replay.log
+      - name: Verify history-only baseline
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          s=pd.read_csv('structure-results/summary.csv').query("scenario=='main' and agg=='shot' and penalty==.25 and model=='history_cal'").set_index('axis')
+          for axis,key,value in [('composition','layerTV',.391908),('wing','F_error',.170720),('wing','gap_error',.162115)]:
+              assert abs(s.loc[axis,key]-value)<1e-6,(axis,key,s.loc[axis,key])
+          print('PASS prior baseline reproduction')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: heldforest-structure-mixture
+          path: structure-results/
