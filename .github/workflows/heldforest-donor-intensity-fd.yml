@@ -1,0 +1,41 @@
+name: Held forest donor intensity FD
+on:
+  push:
+    branches: [analysis/heldforest-donor-intensity-fd-20261220]
+    paths:
+      - 'prospective/heldforest_donor_intensity_fd/**'
+      - '.github/workflows/heldforest-donor-intensity-fd.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r v42/requirements.txt
+      - name: Rebuild fixed archive
+        run: |
+          mkdir -p v42/data
+          python v42/prepare.py
+          echo '553f600a15527c637eba4790096e748099c6d457a705d59e7383a4f12ffdc9f5  v43/wing_distance/inputs/coverage.csv' | sha256sum -c -
+          echo 'c763dce892007eba1d33fab75d8339c3b82d636635928adb50475f3c65897552  v42/data/capture.csv' | sha256sum -c -
+          echo '35cdcd64fad85c7210da2eb05773922d238ac83b79518e622a37123899a5a96d  v42/data/pair_decisions_v09.csv' | sha256sum -c -
+          echo '6b14a8eb78d068d2628aa9ed7522b6c1f187fc0bbfb63b0e38522f2ced7ed380  prospective/heldforest_horizontal_wing_fd/forest_H.csv' | sha256sum -c -
+      - name: Run forest-held-out validation
+        run: |
+          set -o pipefail
+          mkdir -p heldforest-results
+          python prospective/heldforest_donor_intensity_fd/run.py --capture v42/data/capture.csv --decisions v42/data/pair_decisions_v09.csv --coverage v43/wing_distance/inputs/coverage.csv --H prospective/heldforest_horizontal_wing_fd/forest_H.csv --out heldforest-results | tee heldforest-results/replay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: heldforest-donor-intensity-fd
+          path: heldforest-results/
