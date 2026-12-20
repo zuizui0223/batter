@@ -17,6 +17,9 @@ tai=import_csv('tai2004_counts.csv','v4_tai_source_counts',{k:'INTEGER' for k in
 duco=import_csv('duco2023_species_totals.csv','v4_duco_species_margins',{k:'INTEGER' for k in ['luzon_fragment','luzon_reforestation','mindanao_fragment','mindanao_reforestation']})
 layers=import_csv('duco2023_layer_margins.csv','v4_duco_layer_margins',{'count':'INTEGER','effort_m2h':'REAL','richness':'INTEGER'})
 tr=import_csv('trinidad2005_effort.csv','v4_trinidad_effort_margins',{k:'INTEGER' for k in ['ground_count','upper_count','harp_count','ground_net_h','upper_net_h']})
+traits=import_csv('tai2004_traits.csv','v4_tai_traits',{'forearm_mm':'REAL','forearm_sd_mm':'REAL','forearm_n':'INTEGER'})
+site=import_csv('tai2004_site.csv','v4_tai_site',{'lat':'REAL','lon':'REAL','canopy_m':'REAL','emergent_min_m':'REAL','emergent_max_m':'REAL'})
+assert {r['taxon_original'] for r in traits}=={r['taxon_original'] for r in tai[:8]}
 audit=import_csv('candidate_audit.csv','v4_candidate_audit',{'attachment_row':'INTEGER'})
 assert [sum(int(r[k]) for r in tai[:8]) for k in ['lower_1996','upper_1996','lower_1997','upper_1997']]==[76,103,62,291]
 assert sum(sum(int(r[k]) for k in ['lower_1996','upper_1996','lower_1997','upper_1997']) for r in tai)==534
@@ -45,9 +48,19 @@ new=c.execute('select count(*), count(distinct pair_id),count(distinct landscape
 assert old==(1458,729,28) and new==(1474,737,29),(old,new)
 assert c.execute('select sum(count) from v4_tai_binary').fetchone()[0]==532
 assert c.execute('select count(*) from v4_tai_native').fetchone()[0]==36
+old_tai=c.execute('select year,layer,taxon_original,count,effort_net_hours from exp_tai_layer_counts').fetchall()
+assert len(old_tai)==24 and sum(x[3] for x in old_tai)==499
+for x in old_tai:
+    assert c.execute('select count,effort_net_h from v4_tai_native where year=? and layer=? and taxon_original=?',x[:3]).fetchone()==x[3:],x
+# This is a descriptive capture-rate-weighted CWM, not a model fit.
+cwms={}
+for layer in ('lower','upper'):
+    v=c.execute('select b.count/b.effort_m2h,t.forearm_mm from v4_tai_binary b join v4_tai_traits t using(taxon_original) where b.layer=?',(layer,)).fetchall()
+    cwms[layer]=sum(rate*val for rate,val in v)/sum(rate for rate,val in v)
+
 assert c.execute('select count(*) from v4_tai_binary where independent_holdout_eligible!="false"').fetchone()[0]==0
 assert c.execute('select count(*) from v4_retrospective_binary where pair_id is null').fetchone()[0]==0
 c.commit()
 assert c.execute('pragma integrity_check').fetchone()[0]=='ok'
-result={'base_binary_cells':old[0],'base_pairs':old[1],'base_landscapes':old[2],'retrospective_cells':new[0],'retrospective_pairs':new[1],'retrospective_landscapes':new[2],'new_independent_holdouts':0,'tai_source_captures':534,'tai_analytic_captures':532,'tai_new_vs_previously_selected':33,'tai_source_taxa':9,'tai_analytic_taxa':8,'tai_native_rows':36,'tai_effort_m2h':{'lower':54331.25,'upper':72018.75},'duco_marginal_captures':15332,'trinidad_marginal_captures':2037,'candidate_audit_rows':len(audit),'integrity':'ok'}
+result={'base_binary_cells':old[0],'base_pairs':old[1],'base_landscapes':old[2],'retrospective_cells':new[0],'retrospective_pairs':new[1],'retrospective_landscapes':new[2],'new_independent_holdouts':0,'tai_source_captures':534,'tai_analytic_captures':532,'tai_new_vs_previously_selected':33,'tai_source_taxa':9,'tai_analytic_taxa':8,'tai_native_rows':36,'tai_effort_m2h':{'lower':54331.25,'upper':72018.75},'duco_marginal_captures':15332,'trinidad_marginal_captures':2037,'candidate_audit_rows':len(audit),'tai_forearm_source_coverage':8,'tai_capture_rate_weighted_forearm_mm':cwms,'tai_legacy_native_cells_match':24,'tai_exact_labels_in_frozen_trait_coverage':c.execute('select count(distinct taxon_key) from species_feature_coverage where taxon_key in (select taxon_key from v4_tai_binary)').fetchone()[0],'integrity':'ok'}
 print(json.dumps(result,indent=2))
