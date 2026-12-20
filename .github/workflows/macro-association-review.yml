@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [analysis/macro-association-db-synthesis-20261220]
-    paths: ['association_review/**', '.github/workflows/macro-association-review.yml']
+    paths: ['association_review/**', 'resource_synthesis/**', '.github/workflows/macro-association-review.yml']
 permissions:
   contents: read
 jobs:
@@ -17,7 +17,15 @@ jobs:
       - run: pip install numpy pandas scipy
       - run: OPENBLAS_NUM_THREADS=1 python association_review/review.py
       - run: OPENBLAS_NUM_THREADS=2 python association_review/diet_gap.py
+      - run: OPENBLAS_NUM_THREADS=1 python association_review/matched_traits.py
+      - run: python association_review/registry.py && python association_review/integrate_sources.py
+      - run: python resource_synthesis/intake.py
+      - run: OPENBLAS_NUM_THREADS=2 python resource_synthesis/resource_gap.py
+      - run: python resource_synthesis/cistrone_associations.py
       - uses: actions/upload-artifact@v4
         with:
           name: macro-association-audit
-          path: association_review/*associations.csv
+          path: |
+            association_review/*.csv
+            resource_synthesis/*.csv
+            resource_synthesis/*.tsv
