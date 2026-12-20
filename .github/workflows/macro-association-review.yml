@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [analysis/macro-association-db-synthesis-20261220]
-    paths: ['association_review/**', 'resource_synthesis/**', '.github/workflows/macro-association-review.yml']
+    paths: ['association_review/**', 'resource_synthesis/**', 'vertical_context/**', '.github/workflows/macro-association-review.yml']
 permissions:
   contents: read
 jobs:
@@ -22,6 +22,7 @@ jobs:
       - run: python resource_synthesis/intake.py
       - run: OPENBLAS_NUM_THREADS=2 python resource_synthesis/resource_gap.py
       - run: python resource_synthesis/cistrone_associations.py
+      - run: OPENBLAS_NUM_THREADS=1 python vertical_context/run.py
       - uses: actions/upload-artifact@v4
         with:
           name: macro-association-audit
@@ -29,3 +30,4 @@ jobs:
             association_review/*.csv
             resource_synthesis/*.csv
             resource_synthesis/*.tsv
+            vertical_context/*.csv
