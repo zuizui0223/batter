@@ -35,7 +35,13 @@ jobs:
         run: |
           mkdir -p mixture-results
           python prospective/heldforest_local_mixture/run.py --capture v42/data/capture.csv --decisions v42/data/pair_decisions_v09.csv --pred heldforest-results/predictions.csv --out mixture-results | tee mixture-results/replay.log
+      - name: Score species-relative suitability diagnostic
+        run: |
+          mkdir -p centered-results
+          python prospective/heldforest_local_mixture/centered.py --capture v42/data/capture.csv --decisions v42/data/pair_decisions_v09.csv --pred heldforest-results/predictions.csv --H prospective/heldforest_horizontal_wing_fd/forest_H.csv --out centered-results | tee centered-results/replay.log
       - uses: actions/upload-artifact@v4
         with:
           name: heldforest-local-mixture
-          path: mixture-results/
+          path: |
+            mixture-results/
+            centered-results/
