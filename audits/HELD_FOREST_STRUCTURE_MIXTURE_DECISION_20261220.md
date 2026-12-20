@@ -1,0 +1,20 @@
+# Held forest structure mixture decision — 2026-12-20
+Frozen protocol b148b5524894ac1e2440924d06f0a9de004b23ea; environment extraction 18d6053eb4b6ba99745a65b07f82ad10a0bb7060; environment CSV c8e0f33be7b163e6a27f51ab35e33d87a0f95125; model 17b3b91fb6805f6c7a0a4354a015de8865810c0f; workflow 2a4347a835410906e87513431947b97c0dfd6c33. Local run passed oracle, optimizer, forest holdout and frozen archive identity. CI run [50627233797](https://github.com/zuizui0223/batter/actions/runs/50627233797) submitted; check run receipt separately.
+## Source audit
+Dec 18 footprint archive (BatVertical_footprints_v1.zip) SHA256 5bafa0a044a72de271d1a52a9633111002f244bc3df88cfc44fcd5bdd9886093; 18,453 qualifying shots across 10 forest landscape proxies, 7,522 across 6 primary forests. Mean RH99, shot-level trough proxy, mean PAI; equal 500m blocks sensitivity. Source table derived with extract.py; GitHub checks frozen aggregate hash, not raw footprint re-extraction. No net-scale measurement or actual flight corridor measured; temporal mismatch possible. Diet groups known 75/78 rows, actual archived functional guild only 4/78; no invented guilds. Expanded 149/200 diet and 18/200 native guild known.
+Primary: six forests, 8 panels, 78 rows, 2,673 summed records (overlapping pooled/subpanels, not independent animals). Expanded H-free: nine forests, 11 panels, 200 rows, 6,843 summed records. Same fixed out-of-forest vertical allocation algorithm; no target response in weights training. Forest-level predictor standardization train only. Conditional observed roster and effort-corrected capture share, not abundance.
+## Main results (lower is better, ridge .25, shot means)
+| weights | composition TV | layer TV | digit F error | digit centroid gap error |
+|---|---:|---:|---:|---:|
+| history cal | .324605 | .391908 | .170720 | .162115 |
+| both guild types | .327083 | .395293 | .170149 | .171110 |
+| both + canopy | .303874 | .375758 | .176288 | .154803 |
+| both + gap | .337070 | .397470 | .166422 | .132063 |
+| both + density | .317671 | .385044 | .177669 | .172463 |
+| full | .314864 | .382521 | .177418 | .148097 |
+
+## Evidence delta (append-only candidate entries)
+- STRUCTURE-MIXTURE-01, narrow support: canopy×guild improves primary layer TV .391908→.375758, paired mean gain .01615, forest bootstrap 95% interval [.00035,.03597], 4/6 wins, deletion minimum .00726. Digit F worsens; not comprehensive reconstruction.
+- STRUCTURE-MIXTURE-02, conditional support: gap×guild primary digit F .170720→.166422, 5/6 wins, CI [-.00188,.01147], centroid gap .162115→.132063, CI [-.00386,.06952]. In the predeclared >=10-capture subset both digit endpoints improve 5/5 forests: F .14449→.13905, gain .00544 [.00160,.01027], deletion min .00334; centroid gap .14469→.13767, gain .00701 [.00143,.01260], deletion min .00487. Full model also improves strict-subset digit F .14449→.13694, gain .00755 [.00040,.01797], 5/5; primary all-row F worsens. Multiple secondary comparisons, small forest counts, overlapping samples: hypothesis-generating only, not independent confirmations.
+- STRUCTURE-MIXTURE-03, unsupported general transfer: full primary layer TV .391908→.382521 (gain .00939 [-.00955,.03284], 3/6); digit gap .162115→.148097 (gain .01402 [-.02614,.07194], 2/6); digit F worsens .170720→.177418, AR and PF errors also worsen. Relative to both guild-only layerTV improves .01277 [-.00891,.03781]. Full expanded nine-forest layer TV .400561→.419858; digit F .077963→.086854; centroid gap .199086→.232249. Primary positive results do not transport across wider observed roster; expanded analysis overlaps original forests. Strong primary decision criterion not met. True source-native foraging guild too sparse for strong interpretation; diet-derived proxy predominates.
+No claim of causal competition, observed flying volume, independently verified global prediction or full 3D volume/abundance. No frozen ledger, main or atlas edits.
