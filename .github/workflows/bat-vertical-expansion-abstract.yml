@@ -1,0 +1,25 @@
+name: BatVerticalDB 660 candidate abstract screen
+on:
+  push:
+    branches: ['analysis/vertical-db-expansion-census-20261221']
+    paths: ['prospective/vertical_db_expansion/intake_v1/abstract_screen.py', '.github/workflows/bat-vertical-expansion-abstract.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover public metadata and screen
+        run: python prospective/vertical_db_expansion/intake_v1/abstract_screen.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batvertical-660-abstract-screen
+          path: abstract_screen_result/
+          retention-days: 30
