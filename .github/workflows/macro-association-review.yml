@@ -1,0 +1,23 @@
+name: Macro association audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [analysis/macro-association-db-synthesis-20261220]
+    paths: ['association_review/**', '.github/workflows/macro-association-review.yml']
+permissions:
+  contents: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy
+      - run: OPENBLAS_NUM_THREADS=1 python association_review/review.py
+      - run: OPENBLAS_NUM_THREADS=2 python association_review/diet_gap.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macro-association-audit
+          path: association_review/*associations.csv
