@@ -1,0 +1,44 @@
+name: Vertical DB v19 full merge and public community sources
+on:
+  push:
+    branches: ['analysis/vertical-db-integrated-20261221']
+    paths:
+      - 'prospective/vertical_db_integrated/v19/**'
+      - '.github/workflows/vertical-db-v19.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-vertical-db-v17-combined
+          run-id: 50771166780
+          github-token: ${{ github.token }}
+          path: base
+      - run: pip install pandas openpyxl xlrd
+      - run: |
+          python prospective/vertical_db_integrated/v18/build_v18.py base/integrated_v17.sqlite out/integrated_v19.sqlite
+          python prospective/vertical_db_integrated/v19/verify_v19.py base/integrated_v17.sqlite out/integrated_v19.sqlite
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v19-merged
+          path: out/
+      - run: |
+          mkdir -p extended
+          cp out/integrated_v19.sqlite extended/integrated_v19_community.sqlite
+          python prospective/vertical_db_integrated/v19/acquire_community.py extended/integrated_v19_community.sqlite extended/source
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-vertical-db-v19-community-intake
+          path: extended/
+          if-no-files-found: warn
