@@ -1,0 +1,32 @@
+name: Integrated vertical DB guild v7 replay
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - analysis/vertical-db-integrated-20261221
+    paths:
+      - 'prospective/vertical_db_integrated/guild_v7/**'
+      - '.github/workflows/vertical-db-guild-v7-replay.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pandas numpy scipy
+      - run: bash prospective/vertical_db_integrated/guild_v7/replay_v7.sh "$GITHUB_WORKSPACE" "$RUNNER_TEMP/vertical-db-v7"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v7
+          path: |
+            ${{ runner.temp }}/vertical-db-v7/integrated_v7.sqlite
+            ${{ runner.temp }}/vertical-db-v7/guild_v7/*.csv
+            ${{ runner.temp }}/vertical-db-v7/guild_v7/result.json
+          if-no-files-found: error
