@@ -1,0 +1,31 @@
+name: Integrated vertical DB v11 taxonomy and time series replay
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - analysis/vertical-db-integrated-20261221
+    paths:
+      - 'prospective/vertical_db_integrated/v11/**'
+      - '.github/workflows/vertical-db-v11-bulk.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pandas numpy scipy openpyxl
+      - run: bash prospective/vertical_db_integrated/v11/replay_v11.sh "$GITHUB_WORKSPACE" "$RUNNER_TEMP/vertical-db-v11"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v11
+          path: |
+            ${{ runner.temp }}/vertical-db-v11/integrated_v11.sqlite
+            ${{ runner.temp }}/vertical-db-v11/result_v11.json
+          if-no-files-found: error
