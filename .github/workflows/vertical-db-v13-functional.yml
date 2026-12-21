@@ -1,0 +1,80 @@
+name: Integrated vertical DB v13 global functional registry
+on:
+  workflow_dispatch:
+    inputs:
+      v12_run_id:
+        description: Regional GBIF snapshot workflow run ID
+        required: false
+        default: '50755035851'
+        type: string
+  push:
+    branches:
+      - analysis/vertical-db-integrated-20261221
+    paths:
+      - 'prospective/vertical_db_integrated/v13/**'
+      - '.github/workflows/vertical-db-v13-functional.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  global-traits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pandas numpy scipy openpyxl
+      - run: bash prospective/vertical_db_integrated/v11/replay_v11.sh "$GITHUB_WORKSPACE" "$RUNNER_TEMP/vertical-db-v13"
+      - run: python prospective/vertical_db_integrated/v13/build_v13.py "$RUNNER_TEMP/vertical-db-v13/integrated_v11.sqlite" "$RUNNER_TEMP/vertical-db-v13/integrated_v13_traits.sqlite" "$RUNNER_TEMP/synurbat"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v13-traits
+          path: |
+            ${{ runner.temp }}/vertical-db-v13/integrated_v13_traits.sqlite
+            ${{ runner.temp }}/vertical-db-v13/result_v13.json
+            ${{ runner.temp }}/vertical-db-v13/country_functional_coverage_v13.csv
+          if-no-files-found: error
+  merge-regional:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pandas numpy
+      - name: Wait for canonical regional snapshot result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V12_RUN_ID: ${{ inputs.v12_run_id || '50755035851' }}
+        run: |
+          python - <<'PY'
+          import urllib.request,json,os,time,re
+          rid=os.environ['V12_RUN_ID']; assert re.fullmatch(r'\d+',rid)
+          url=f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{rid}"
+          for _ in range(150):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(req,timeout=30) as r:j=json.load(r)
+              print(j['status'],j.get('conclusion'),flush=True)
+              if j['status']=='completed':
+                  assert j['conclusion']=='success','v12 failed; trait-only artifact remains separate'
+                  break
+              time.sleep(30)
+          else:raise SystemExit('v12 still running; rerun with completed run ID')
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-vertical-db-v12-public-api
+          path: ${{ runner.temp }}/v12-artifact
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.v12_run_id || '50755035851' }}
+      - run: mkdir -p "$RUNNER_TEMP/v13-merged"; python prospective/vertical_db_integrated/v13/build_v13.py "$RUNNER_TEMP/v12-artifact/integrated_v12_api.sqlite" "$RUNNER_TEMP/v13-merged/integrated_v13.sqlite" "$RUNNER_TEMP/synurbat"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v13-combined
+          path: ${{ runner.temp }}/v13-merged
+          if-no-files-found: error
