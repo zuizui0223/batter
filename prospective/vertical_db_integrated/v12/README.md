@@ -18,3 +18,7 @@ The local test used the reduced v11 fixture, which does not have the canonical v
 The strict candidate view excludes known GBIF-ID overlaps with v10/v11, possible African duplicates (name, rounded 0.01 degree lat/lon, year), non-exact or flagged taxa, unreported or >10 km uncertainty, missing license/country, and non-species ranks. This is conservative, not a proof of independence. Records retained in the raw source table. No claimed changes to paired forest count, no vertical-layer measurements and no promotion of occurrences into captures. No sampling effort or SDM evaluation is implied.
 
 GBIF API docs: https://techdocs.gbif.org/en/data-use/api-downloads ; cite the resulting download DOI for full-archive use.
+
+## Public API fallback (separate, no DOI)
+
+The initial official-download job could not see username/password secrets. The fallback queries all pages for the 16 selected countries (initial total 142,121 records), using four bounded workers, page hashes, count checks and uniqueness checks. It saves per-country checkpoints during acquisition and requires the canonical v11 replay before producing a separate API snapshot database. It cannot substitute for the DOI-bearing entire-continent archive; do not count it in addition to an eventual official archive. The full official download workflow is now manually triggered when credentials are available.

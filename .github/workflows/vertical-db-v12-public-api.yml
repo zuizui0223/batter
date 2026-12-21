@@ -1,0 +1,40 @@
+name: Integrated vertical DB v12 public API regional fallback
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - analysis/vertical-db-integrated-20261221
+    paths:
+      - '.github/workflows/vertical-db-v12-public-api.yml'
+permissions:
+  contents: read
+jobs:
+  regional-intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pandas numpy scipy openpyxl
+      - name: Retrieve 16 country snapshots via public GBIF API
+        run: python prospective/vertical_db_integrated/v12/gbif_api_snapshot.py "$RUNNER_TEMP/gbif-v12-public"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gbif-v12-public-api-source
+          path: ${{ runner.temp }}/gbif-v12-public
+          if-no-files-found: warn
+      - run: bash prospective/vertical_db_integrated/v11/replay_v11.sh "$GITHUB_WORKSPACE" "$RUNNER_TEMP/vertical-db-v12-public"
+      - run: python prospective/vertical_db_integrated/v12/build_v12.py "$RUNNER_TEMP/vertical-db-v12-public/integrated_v11.sqlite" "$RUNNER_TEMP/vertical-db-v12-public/integrated_v12_api.sqlite" "$RUNNER_TEMP/gbif-v12-public" --api-snapshot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v12-public-api
+          path: |
+            ${{ runner.temp }}/vertical-db-v12-public/integrated_v12_api.sqlite
+            ${{ runner.temp }}/vertical-db-v12-public/result_v12.json
+            ${{ runner.temp }}/vertical-db-v12-public/gbif_country_coverage_v12.csv
+          if-no-files-found: error

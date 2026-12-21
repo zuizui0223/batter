@@ -1,10 +1,10 @@
 """Add GBIF regional occurrence archive; never promote it to paired vertical observations."""
 import argparse,hashlib,json,pathlib,re,shutil,sqlite3,zipfile
 import pandas as pd
-p=argparse.ArgumentParser();p.add_argument('base');p.add_argument('output');p.add_argument('raw');p.add_argument('--sample',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('base');p.add_argument('output');p.add_argument('raw');p.add_argument('--sample',action='store_true');p.add_argument('--api-snapshot',action='store_true');a=p.parse_args()
 base,out,raw=map(pathlib.Path,(a.base,a.output,a.raw));assert base.resolve()!=out.resolve()
 receipt=json.loads((raw/'receipt.json').read_text())
-assert (receipt['status']=='API_SAMPLE' if a.sample else receipt['status']=='SUCCEEDED' and receipt['doi'])
+assert (receipt['status']=='API_SAMPLE' if a.sample else receipt['status']=='API_SNAPSHOT' if a.api_snapshot else receipt['status']=='SUCCEEDED' and receipt['doi'])
 z=raw/'occurrence.zip'
 with zipfile.ZipFile(z) as f:
     files=[x for x in f.namelist() if x.endswith('.csv') and '/' not in x];assert len(files)==1,files
@@ -69,7 +69,7 @@ else:
 if not a.sample:assert new_frame==(3491,50) and c.execute("select count(distinct landscape_id) from "+frame+" where tier='A'").fetchone()[0]==31
 assert c.execute('pragma integrity_check').fetchone()[0]=='ok'
 c.commit()
-result=dict(sample=a.sample,doi=receipt.get('doi'),download_key=receipt.get('key'),archive_sha256=digest,rows=len(d),datasets=d.datasetKey.nunique(),countries=d.countryCode.nunique(),exact_mdd_species=d.mdd_id.nunique(),exact_mdd_rows=int(d.mdd_id.notna().sum()),existing_gbif_duplicates=int(d.duplicate_existing_gbif_id.sum()),possible_africa_duplicates=int(d.africa_possible_duplicate.sum()),strict_candidate_rows=int(d.candidate_strict.sum()),strict_candidate_species=d.loc[d.candidate_strict.eq(1),'mdd_id'].nunique(),precision=d.precision_status.value_counts().to_dict(),vertical_frame_rows=new_frame[0],vertical_landscapes=new_frame[1],new_paired_forests=0)
+result=dict(sample=a.sample,api_snapshot=a.api_snapshot,doi=receipt.get('doi'),download_key=receipt.get('key'),archive_sha256=digest,rows=len(d),datasets=d.datasetKey.nunique(),countries=d.countryCode.nunique(),exact_mdd_species=d.mdd_id.nunique(),exact_mdd_rows=int(d.mdd_id.notna().sum()),existing_gbif_duplicates=int(d.duplicate_existing_gbif_id.sum()),possible_africa_duplicates=int(d.africa_possible_duplicate.sum()),strict_candidate_rows=int(d.candidate_strict.sum()),strict_candidate_species=d.loc[d.candidate_strict.eq(1),'mdd_id'].nunique(),precision=d.precision_status.value_counts().to_dict(),vertical_frame_rows=new_frame[0],vertical_landscapes=new_frame[1],new_paired_forests=0)
 (out.parent/'result_v12.json').write_text(json.dumps(result,indent=2)+'\n')
 coverage.to_csv(out.parent/'gbif_country_coverage_v12.csv',index=False)
 print(json.dumps(result,indent=2))
