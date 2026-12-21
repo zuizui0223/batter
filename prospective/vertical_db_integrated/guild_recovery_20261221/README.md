@@ -1,0 +1,20 @@
+# Integrated vertical DB — guild recovery and regional intake
+
+Additive overlay evaluated locally on v3 (aae8b0aa7e39ca4e1bba2c76a78bac3d1c9a17cf). Concurrent repo-wide v4 (d75fb27aad7d425d30afad1037cdac9ff8c3708e) remains untouched; this directory is deliberately separate. Local results refer to the v3 base; full replay on repo-wide v4 has not yet been performed. Unit is the unchanged v3 concept key, not a deduplicated current species checklist.
+
+## Replay
+Run `python build_v4.py /path/to/v3.sqlite /path/to/v4.sqlite` (Python 3, pandas). This uses the two targeted source snapshots in this folder. To regenerate them, acquire the three pinned raw files in source_manifest.json, check SHA256, unzip AfroBaT, then run `python extract_traits.py v3.sqlite "AfroBaT pre-imputation dataset" mammal_elton_file MDD_synonyms.csv`. No SQLite file is committed. Replay creates five tables and exports the concept and forest summaries; checks all 99 existing table schemas and ordered rows against v3, plus SQLite integrity. No validation claims are reclassified and no held-out model is refit.
+
+## Evidence tiers
+- AfroBaT pre-imputation raw strategy flags retain all typical modes; incomplete strategy fields and mixed modes are not collapsed to exclusive categories. Flycatching is a separate mode, not silently assigned to the legacy aerial category. No flutter inference. Only a complete strategy record with a single typical hawking, gleaning or trawling mode and typical insectivory is mapped to the legacy behavioral class. Plant-only typical food is mapped to the fruit/nectar trophic class, not locomotor mode.
+- EltonTraits percentages retain the published certainty; dominant food requires strictly >50% and all ten components sum to 100. ABC may include expert analogue evidence, so is not termed direct field observation. D1/D2 estimates are retained only for sensitivity. No EltonTraits foraging strata used (avoid target leakage).
+- The v3 conflict for Myotis albescens stays unresolved in the comparable guild even when diet is available; prior genus consensus remains explicitly separate. No unknown insectivore is made an aerial hawker.
+- Earlier concept keys remain unchanged, including historical duplicate labels and unresolved taxon identifications. Two published historical combinations are explicitly documented; geographic splits still require caution.
+
+## Results
+134 unresolved/conflicting keys screened; 124 have added diet information, of which 116 have non-D source coding. 40 have explicit new behavioral evidence (including multiple modes and partial records). 43 new comparable legacy guild assignments (22 single-mode AfroBaT, 9 AfroBaT trophic, 12 EltonTraits ABC trophic). Total comparable guild coverage 221/312 including 31 prior genus consensus; without those 190/312. 91 remain unknown/conflict in the legacy comparable axis, including 10 with neither new diet nor behavioral evidence. These are not 124 validated modes.
+
+47 observed landscapes, 312 keys, 7,263 layer observations; 31 tier-A landscapes with 204 keys. The number of tier-A landscapes gaining a non-genus comparable guild is 2. 27/31 have >=2 such guilds, a descriptive coverage criterion, not an independent-validation qualification. Existing acoustic/capture evidence remains separated in raw data and eligibility decisions.
+
+## Regional intake
+11 candidate entries reviewed (9 in Africa/Asia; one Nowak study covers three candidate locations). No additional tier-A landscape admitted: paired species-by-stratum quantities, method separation and/or stratum effort unavailable, or campaign already in DB. Particularly promising: 2010 Gola/Odzala/IFO field sessions; obtain the capture sheet with net height, net-hours, species, site and date. Dinagat and Philippines karst records remain candidate sources, not synthetic joint counts. Bamia Guyana full-text target outside priority regions. Candidate ledger does not change observation counts; a candidate entry does not imply a unique landscape or independently validated forest.
