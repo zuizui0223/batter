@@ -27,6 +27,7 @@ jobs:
       - run: pip install pandas openpyxl xlrd
       - run: |
           python prospective/vertical_db_integrated/v18/build_v18.py base/integrated_v17.sqlite out/integrated_v19.sqlite
+          python prospective/vertical_db_integrated/v19/append_laos.py out/integrated_v19.sqlite
           python prospective/vertical_db_integrated/v19/verify_v19.py base/integrated_v17.sqlite out/integrated_v19.sqlite
       - uses: actions/upload-artifact@v4
         with:

@@ -28,11 +28,14 @@ with sqlite3.connect(db) as c:
             (folder/'record.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2))
             for f in meta.get('files',[]):
                 name=f['key']; entry={'name':name,'size':f.get('size'),'checksum':f.get('checksum')};rec['files'].append(entry)
+                if rid=='4020697' and name.lower().endswith(('.tif','.tiff','.zip')):
+                    entry['status']='large_raster_deferred_metadata_only';continue
                 if f.get('size',MAX_BYTES+1)>MAX_BYTES:
                     entry['status']='oversize_not_downloaded';continue
                 if pathlib.Path(name).name!=name:
                     entry['status']='unsafe_path';continue
                 try:
+                    c.execute('savepoint file_parse')
                     raw=download(f['links']['self'])
                     assert len(raw)==f['size']
                     alg,expected=f['checksum'].split(':',1);assert hashlib.new(alg,raw).hexdigest()==expected
@@ -51,7 +54,9 @@ with sqlite3.connect(db) as c:
                     status='parsed_raw_rows' if tables else 'verified_file_unparsed'
                     c.execute('insert into int_community_source_files_v19 values (?,?,?,?,?,?,?,?,?)',(rid,doi,name,len(raw),sha,f['checksum'],lic,scope,status))
                     entry.update(status=status,sha256=sha,rows=n)
+                    c.execute('release file_parse')
                 except Exception as e:
+                    c.execute('rollback to file_parse');c.execute('release file_parse')
                     entry.update(status='file_error',error=repr(e))
         except Exception as e:rec.update(status='record_error',error=repr(e))
         receipts.append(rec)
