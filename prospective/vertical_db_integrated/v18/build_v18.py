@@ -1,12 +1,13 @@
 """Append original Kenyan/Malagasy Miniopterus adult wing bones, separate metacarpal proxy."""
-import sys,pathlib,sqlite3,shutil,hashlib,json
+import sys,pathlib,sqlite3,shutil,hashlib,json,base64,io
 import pandas as pd
 base,out=map(pathlib.Path,sys.argv[1:3]);assert base.resolve()!=out.resolve();out.parent.mkdir(parents=True,exist_ok=True)
 root=pathlib.Path(__file__).parent;raw=root/'v3catno_tibia_wings_new_analysis_2025.csv'
 manifest=json.loads((root/'miniopterus_source_manifest.json').read_text())
-sha=hashlib.sha256(raw.read_bytes()).hexdigest()
+source_bytes=base64.b64decode((root/(raw.name+'.b64')).read_text().strip(),validate=True)
+sha=hashlib.sha256(source_bytes).hexdigest()
 assert sha==next(x['sha256'] for x in manifest['files'] if x['name']==raw.name)
-d=pd.read_csv(raw);assert len(d)==206 and d.catno.is_unique and d.taxon.nunique()==21
+d=pd.read_csv(io.BytesIO(source_bytes));assert len(d)==206 and d.catno.is_unique and d.taxon.nunique()==21
 assert d[['tib','d2m','d3m','d3p1','d3p2','d4m','d5m']].gt(0).all().all()
 d['country_original']=d.country;d['country']=d.country.replace({'Madagasc':'Madagascar'})
 assert set(d.country)=={'Kenya','Madagascar'}
