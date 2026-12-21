@@ -1,0 +1,75 @@
+name: Integrated vertical DB v16 Kilimanjaro African source expansion
+on:
+  workflow_dispatch:
+    inputs:
+      v15_run_id:
+        description: v15 workflow run ID
+        default: '50764752758'
+        type: string
+  push:
+    branches: [analysis/vertical-db-integrated-20261221]
+    paths:
+      - 'prospective/vertical_db_integrated/v16/**'
+      - '.github/workflows/vertical-db-v16-kilimanjaro.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  traits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pandas numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-vertical-db-v15-traits
+          path: ${{ runner.temp }}/v15
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.v15_run_id || '50764752758' }}
+      - run: python prospective/vertical_db_integrated/v16/build_v16.py "$RUNNER_TEMP/v15/integrated_v15_traits.sqlite" "$RUNNER_TEMP/v16/integrated_v16_traits.sqlite"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v16-traits
+          path: ${{ runner.temp }}/v16/
+          if-no-files-found: error
+  combined:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pandas numpy
+      - name: Wait for v15 combined artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RID: ${{ inputs.v15_run_id || '50764752758' }}
+        run: |
+          python - <<'PY'
+          import json,os,re,time,urllib.request
+          rid=os.environ['RID'];assert re.fullmatch(r'\d+',rid)
+          url=f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{rid}/artifacts"
+          for _ in range(175):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(req,timeout=30) as f:j=json.load(f)
+              if any(x['name']=='integrated-vertical-db-v15-combined' and not x['expired'] for x in j['artifacts']):break
+              time.sleep(30)
+          else:raise SystemExit('v15 merged artifact unavailable')
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-vertical-db-v15-combined
+          path: ${{ runner.temp }}/v15
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.v15_run_id || '50764752758' }}
+      - run: python prospective/vertical_db_integrated/v16/build_v16.py "$RUNNER_TEMP/v15/integrated_v15.sqlite" "$RUNNER_TEMP/v16/integrated_v16.sqlite"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v16-combined
+          path: ${{ runner.temp }}/v16/
+          if-no-files-found: error
