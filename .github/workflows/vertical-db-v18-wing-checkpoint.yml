@@ -1,0 +1,61 @@
+name: Integrated vertical DB v18 African wing bone registry plus regional checkpoint
+on:
+  workflow_dispatch:
+  push:
+    branches: [analysis/vertical-db-integrated-20261221]
+    paths:
+      - 'prospective/vertical_db_integrated/v18/**'
+      - '.github/workflows/vertical-db-v18-wing-checkpoint.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  traits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install pandas numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-vertical-db-v16-traits
+          path: ${{ runner.temp }}/v16
+          github-token: ${{ github.token }}
+          run-id: '50765077019'
+      - run: python prospective/vertical_db_integrated/v18/build_v18.py "$RUNNER_TEMP/v16/integrated_v16_traits.sqlite" "$RUNNER_TEMP/v18/integrated_v18_traits.sqlite"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v18-traits
+          path: ${{ runner.temp }}/v18/
+          if-no-files-found: error
+  regional-checkpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install pandas numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gbif-v17-country-*
+          path: ${{ runner.temp }}/snapshots
+          github-token: ${{ github.token }}
+          run-id: '50771166780'
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-vertical-db-v16-traits
+          path: ${{ runner.temp }}/v16
+          github-token: ${{ github.token }}
+          run-id: '50765077019'
+      - run: |
+          mkdir -p "$RUNNER_TEMP/v18"
+          python prospective/vertical_db_integrated/v17/country_snapshot.py merge "$RUNNER_TEMP/snapshots" "$RUNNER_TEMP/raw"
+          python prospective/vertical_db_integrated/v12/build_v12.py "$RUNNER_TEMP/v16/integrated_v16_traits.sqlite" "$RUNNER_TEMP/v18/partial.sqlite" "$RUNNER_TEMP/raw" --api-snapshot
+          python prospective/vertical_db_integrated/v17/regional_coverage.py "$RUNNER_TEMP/v18/partial.sqlite"
+          python prospective/vertical_db_integrated/v18/build_v18.py "$RUNNER_TEMP/v18/partial.sqlite" "$RUNNER_TEMP/v18/integrated_v18.sqlite"
+          rm "$RUNNER_TEMP/v18/partial.sqlite"
+          cp "$RUNNER_TEMP/raw/receipt.json" "$RUNNER_TEMP/v18/regional_receipt_v18.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v18-regional-checkpoint
+          path: ${{ runner.temp }}/v18/
+          if-no-files-found: error
