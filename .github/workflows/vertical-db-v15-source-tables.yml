@@ -1,0 +1,89 @@
+name: Integrated vertical DB v15 source table expansion
+on:
+  workflow_dispatch:
+    inputs:
+      v14_run_id:
+        description: v14 workflow run ID
+        default: '50762434253'
+        type: string
+  push:
+    branches: [analysis/vertical-db-integrated-20261221]
+    paths:
+      - 'prospective/vertical_db_integrated/v15/**'
+      - '.github/workflows/vertical-db-v15-source-tables.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  traits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pandas numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-vertical-db-v14-traits
+          path: ${{ runner.temp }}/v14
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.v14_run_id || '50762434253' }}
+      - run: python prospective/vertical_db_integrated/v15/build_v15.py "$RUNNER_TEMP/v14/integrated_v14_traits.sqlite" "$RUNNER_TEMP/v15/integrated_v15_traits.sqlite"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v15-traits
+          path: ${{ runner.temp }}/v15/
+          if-no-files-found: error
+  kilimanjaro-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python prospective/vertical_db_integrated/v15/recover_kilimanjaro.py "$RUNNER_TEMP/kilimanjaro"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kilimanjaro-original-source-v15
+          path: ${{ runner.temp }}/kilimanjaro/
+          if-no-files-found: error
+  combined:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pandas numpy
+      - name: Wait for v14 combined artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RID: ${{ inputs.v14_run_id || '50762434253' }}
+        run: |
+          python - <<'PY'
+          import json,os,re,time,urllib.request
+          rid=os.environ['RID'];assert re.fullmatch(r'\d+',rid)
+          url=f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{rid}/artifacts"
+          for _ in range(175):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(req,timeout=30) as f:j=json.load(f)
+              if any(x['name']=='integrated-vertical-db-v14-combined' and not x['expired'] for x in j['artifacts']):break
+              time.sleep(30)
+          else:raise SystemExit('v14 merged artifact unavailable')
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-vertical-db-v14-combined
+          path: ${{ runner.temp }}/v14
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.v14_run_id || '50762434253' }}
+      - run: python prospective/vertical_db_integrated/v15/build_v15.py "$RUNNER_TEMP/v14/integrated_v14.sqlite" "$RUNNER_TEMP/v15/integrated_v15.sqlite"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v15-combined
+          path: ${{ runner.temp }}/v15/
+          if-no-files-found: error
