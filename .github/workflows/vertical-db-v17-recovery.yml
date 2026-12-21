@@ -1,0 +1,68 @@
+name: Integrated vertical DB v17 regional recovery and African wing-data acquisition
+on:
+  workflow_dispatch:
+  push:
+    branches: [analysis/vertical-db-integrated-20261221]
+    paths:
+      - 'prospective/vertical_db_integrated/v17/**'
+      - '.github/workflows/vertical-db-v17-recovery.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  miniopterus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python prospective/vertical_db_integrated/v17/recover_miniopterus.py "$RUNNER_TEMP/miniopterus"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: miniopterus-v17-original
+          path: ${{ runner.temp }}/miniopterus/
+          if-no-files-found: error
+  country:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        country: [ID, MY, PH, TH, VN, CN, IN, JP, ZA, KE, CM, GH, NG, UG, TZ, MG]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python prospective/vertical_db_integrated/v17/country_snapshot.py "${{ matrix.country }}" "$RUNNER_TEMP/snapshot"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gbif-v17-country-${{ matrix.country }}
+          path: ${{ runner.temp }}/snapshot/
+          if-no-files-found: error
+  combined:
+    needs: country
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install pandas numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: gbif-v17-country-*
+          path: ${{ runner.temp }}/snapshots
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-vertical-db-v16-traits
+          path: ${{ runner.temp }}/v16
+          github-token: ${{ github.token }}
+          run-id: '50765077019'
+      - run: |
+          python prospective/vertical_db_integrated/v17/country_snapshot.py merge "$RUNNER_TEMP/snapshots" "$RUNNER_TEMP/raw"
+          mkdir -p "$RUNNER_TEMP/v17"
+          python prospective/vertical_db_integrated/v12/build_v12.py "$RUNNER_TEMP/v16/integrated_v16_traits.sqlite" "$RUNNER_TEMP/v17/integrated_v17.sqlite" "$RUNNER_TEMP/raw" --api-snapshot
+          python prospective/vertical_db_integrated/v17/regional_coverage.py "$RUNNER_TEMP/v17/integrated_v17.sqlite"
+          cp "$RUNNER_TEMP/raw/receipt.json" "$RUNNER_TEMP/v17/regional_receipt_v17.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v17-combined
+          path: ${{ runner.temp }}/v17/
+          if-no-files-found: error
