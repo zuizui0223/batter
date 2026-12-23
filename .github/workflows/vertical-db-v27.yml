@@ -1,0 +1,32 @@
+name: Vertical DB v27 hierarchical 217 locations
+on:
+  push:
+    branches: ['analysis/vertical-db-integrated-20261221']
+    paths:
+      - 'prospective/vertical_db_integrated/v27/**'
+      - '.github/workflows/vertical-db-v27.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-vertical-db-v26
+          run-id: 51289097064
+          github-token: ${{ github.token }}
+          path: base
+      - run: python prospective/vertical_db_integrated/v27/build_v27.py base/integrated_v26.sqlite out/integrated_v27.sqlite
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v27
+          path: out/
