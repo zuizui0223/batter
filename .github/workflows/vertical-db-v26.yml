@@ -1,0 +1,40 @@
+name: Vertical DB v26 Cevennes source integration
+on:
+  push:
+    branches: ['analysis/vertical-db-integrated-20261221']
+    paths:
+      - 'prospective/vertical_db_integrated/v26/**'
+      - '.github/workflows/vertical-db-v26.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-vertical-db-v25
+          run-id: 51288620333
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: vertical-db-v25-original-archives
+          run-id: 51287851718
+          github-token: ${{ github.token }}
+          path: raw
+      - run: |
+          python prospective/vertical_db_integrated/v26/build_v26.py base/integrated_v25.sqlite out/integrated_v26.sqlite raw
+          cp prospective/vertical_db_integrated/v26/result_v26.json out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v26
+          path: out/
