@@ -1,0 +1,40 @@
+name: Vertical DB v23 multi-forest integration
+on:
+  push:
+    branches: ['analysis/vertical-db-integrated-20261221']
+    paths:
+      - 'prospective/vertical_db_integrated/v23/build_v23.py'
+      - '.github/workflows/vertical-db-v23-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-vertical-db-v22
+          run-id: 51257492501
+          github-token: ${{ github.token }}
+          path: base
+      - uses: actions/download-artifact@v4
+        with:
+          name: vertical-db-v23-source-audit
+          run-id: 51258235733
+          github-token: ${{ github.token }}
+          path: raw
+      - run: |
+          mkdir out
+          python prospective/vertical_db_integrated/v23/build_v23.py base/integrated_v22.sqlite out/integrated_v23.sqlite raw
+          cp prospective/vertical_db_integrated/v23/result_v23.json out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v23
+          path: out/
