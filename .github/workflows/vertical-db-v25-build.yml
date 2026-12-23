@@ -1,0 +1,33 @@
+name: Vertical DB v25 integrate multi-site data
+on:
+  push:
+    branches: ['analysis/vertical-db-integrated-20261221']
+    paths:
+      - 'prospective/vertical_db_integrated/v25/build_v25.py'
+      - '.github/workflows/vertical-db-v25-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-vertical-db-v24
+          run-id: 51260102084
+          github-token: ${{ github.token }}
+          path: base
+      - run: |
+          python prospective/vertical_db_integrated/v25/build_v25.py base/integrated_v24.sqlite out/integrated_v25.sqlite
+          cp prospective/vertical_db_integrated/v25/result_v25.json out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v25
+          path: out/
