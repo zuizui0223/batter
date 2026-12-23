@@ -1,0 +1,33 @@
+name: Vertical DB v22 rank and forest intake
+on:
+  push:
+    branches: ['analysis/vertical-db-integrated-20261221']
+    paths:
+      - 'prospective/vertical_db_integrated/v22/**'
+      - '.github/workflows/vertical-db-v22.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-vertical-db-v21
+          run-id: 51244529282
+          github-token: ${{ github.token }}
+          path: base
+      - run: |
+          python prospective/vertical_db_integrated/v22/build_v22.py base/integrated_v21.sqlite out/integrated_v22.sqlite
+          python prospective/vertical_db_integrated/v22/verify_v22.py base/integrated_v21.sqlite out/integrated_v22.sqlite
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v22
+          path: out/
