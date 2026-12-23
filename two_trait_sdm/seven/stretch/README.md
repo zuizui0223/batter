@@ -1,0 +1,34 @@
+# Common shifts and stretching in forest bat assemblages
+
+Extension of [the seven-layer analysis](../README.md) at 027803c43ccf47cf9b7a4e774c1374d9d6e2fe2d. Retrospective. Existing spatial products remain unchanged.
+
+## Manuscript addition
+
+A community may move along a vertical gradient without expanding or contracting the distances between species. To distinguish these patterns, we examined whether changes in absolute differences in effort-adjusted upper capture shares agreed in direction for pairs sharing no species. We required four species common to two forests. We averaged across disjoint pairings within a panel comparison, then panel comparisons within forest pairs, then forest pairs. We separately restricted the comparison to cases where both dyads retained their observed order.
+
+Among the 10 forests in the trait and GEDI analysis, seven shared enough taxa for 14 forest comparisons. Changes agreed in direction 56.0% of the time, or 54.0% when both orders persisted (13 comparisons with defined directions). Expanding to all eligible v24 captures irrespective of trait coverage gave 54.1% across 77 forest pairs in 20 forests and 53.5% across 70 pairs retaining order. In the latter analysis an additive species and survey model with binomial counting error gave a median of 51.2% and a central simulation range of 44.7–57.8%. Raising the minimum count from five to ten reduced observed agreement to 47.4% (35 forest pairs). The expanded sample includes the original data.
+
+We next asked whether the remaining species in a forest could improve predictions for two withheld species. An intercept correction shifts the log odds of upper use equally for all species. A positive slope also allows their log-odds differences to contract or expand while preserving order. Both corrections used only non-focal species in the test panel. Across 21 forests, starting from other-forest species histories, the intercept reduced mean absolute error of upper share from 21.44 to 19.34 percentage points (15 forests improved, mean gain 2.11, descriptive paired forest bootstrap interval 0.66 to 3.83). Error in separation changed little (19.81 to 19.75 points). Adding a slope increased separation error to 20.25 points, with improvement in six forests. With the seven-layer trait and vegetation forecast as the initial prediction in seven eligible forests, separation errors were 21.84, 22.08 and 22.61 points, respectively. The corresponding upper share errors were 23.83, 20.84 and 21.11 points. The intercept gain here was less certain (−0.47 to 8.09 points).
+
+These results support limited local calibration of relative upper capture rates. The common offset could reflect shared habitat responses, net placement or residual effort differences. An intercept on the logit scale can itself change probability-scale spacing. We found no consistent predictive advantage for a shared multiplier of log-odds distances. The unexplained changes cannot be assigned to individual plasticity or species-specific behaviour from these records.
+
+## Diagnostics and interpretation
+
+- [Coherence](summary.csv) and [simulations](null.csv). All three disjoint pairings of each quadruplet are included. Zero changes are omitted for sign agreement and tied orders are excluded from stable comparisons. The contrasts column counts candidate combinations before filtering, never independent replicates. The expanded, unrestricted mean product of signed changes exceeded the binomial reference (upper tail 0.0165) but weakened at rho 0.10 (0.127) and after requiring stable order (0.227 at rho zero). This exploratory magnitude signal is not robust. A draw simulates every panel-species count once and reuses it across all comparisons. The logistic null has species and panel intercepts, log effort offset and ridge 0.16. Totals are fixed. Each of three assumed beta-binomial correlations has 2,000 draws. Intervals are plug-in predictive diagnostics.
+- [Calibration](transfer.csv) and [paired differences](bootstrap.csv). Seven-layer templates come from previously held-out forests. History averages other-forest shares equally after panel averaging. Taxa lacking external history are excluded in that comparison. Minimum two calibration species. Clip prior shares to 0.025–0.975. Minimize unweighted sum of squared share residuals plus 0.1 times squared intercept and squared slope deviation from one (0.5 sensitivity), slope 0.01–6. The focal pair is excluded from all local calibration. Average pair scores within panels then forests equally. Resample forests 10,000 times without refitting. Species recur across forests. Neither intervals nor overlapping data constitute prospective replication. The 21-forest calibration requires four taxa with histories somewhere else, whereas the disjoint comparison requires four in the same second forest.
+- [Components](variance.csv). Gaussian REML on continuity-corrected log odds minus log effort ratio, absorbing taxon means. Random terms are panel intercept, forest slope of a standardized trait axis and taxon-by-forest residual. Diagonal count error is (1/(U+0.5)+1/(L+0.5)) times (1+(n−1)rho). The joint axis uses the previous full fit and is descriptive. This variance diagnostic allows signed deviations. Only the calibration test imposes positive slopes. At rho .02 joint-axis slope SD was 1.49 and residual SD 0.38, with both estimated at zero at .10. The slope also hits zero in forest deletion checks. LR columns are twice log likelihood differences, not calibrated significance tests.
+- [Band influence](band_influence.csv) and [local axis check](axes.csv). The bandwidth random slope showed stronger in-sample variation at rho .02, but at .10 it vanished when Saccopteryx bilineata was removed. Separate locally fitted logit corrections along bandwidth or digit ratio gave separation errors of 22.48 and 22.47 points against 22.08 for an intercept alone. All are post hoc comparisons.
+
+## Reproduction
+
+Run from this directory. Inputs are the parent folder's input.csv, held.csv, parameters.json and expanded.csv in this folder. Expanded capture counts are derived by prepare.py from the same v24 SQLite archive with the pooled Madre Selva panel, duplicate concepts removed, complete paired effort and at least five records. Species keys in this broader analysis are archived concepts. Python 3.12, NumPy, pandas and SciPy.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python coherence.py
+python transfer.py
+python influence.py
+python axes.py
+```
+
+influence.py runs decompose.py on import. Optional python prepare.py PATH_TO_V24_SQLITE regenerates expanded.csv. The large per-pair local predictions are regenerated by transfer.py.
