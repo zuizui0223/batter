@@ -1,0 +1,35 @@
+name: Vertical DB v20 normalize public community and Cameroon evidence
+on:
+  push:
+    branches: ['analysis/vertical-db-integrated-20261221']
+    paths:
+      - 'prospective/vertical_db_integrated/v20/**'
+      - '.github/workflows/vertical-db-v20.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-vertical-db-v19-community-intake
+          run-id: 50834855937
+          github-token: ${{ github.token }}
+          path: base
+      - run: pip install pandas numpy
+      - run: |
+          python prospective/vertical_db_integrated/v20/build_v20.py base/integrated_v19_community.sqlite base/source out/integrated_v20.sqlite
+          python prospective/vertical_db_integrated/v20/append_cameroon.py out/integrated_v20.sqlite
+          python prospective/vertical_db_integrated/v20/verify_v20.py base/integrated_v19_community.sqlite out/integrated_v20.sqlite
+      - uses: actions/upload-artifact@v4
+        with:
+          name: integrated-vertical-db-v20
+          path: out/
