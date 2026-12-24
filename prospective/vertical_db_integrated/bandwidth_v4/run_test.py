@@ -39,6 +39,13 @@ fam = T.family
 
 rows = []
 for sid, g in N.groupby('source_id'):
+    if 'canopy_pct' in g and g.canopy_pct.notna().any():
+        # DEVIATIONS.md, deviation 1-3: printed effort-standardised canopy share and printed n
+        g = g[g.n_total >= 3]
+        s = np.log(((g.canopy_pct + .5) / 101) / (1 - (g.canopy_pct + .5) / 101))
+        s.index = g.key
+        rows.append(pd.DataFrame({'source_id': sid, 'landscape_id': g.landscape_id.iloc[0], 'key': s.index, 'score': s.values}))
+        continue
     tot = g.groupby('key')['count'].sum(); keep = tot[tot >= 3].index; g = g[g.key.isin(keep)]
     if g.n_strata.max() == 2:
         p = g.pivot_table(index='key', columns='stratum_rank', values='count', aggfunc='sum').fillna(0)
