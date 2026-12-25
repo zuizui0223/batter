@@ -5,7 +5,7 @@ from common import *
 def src(path):
  p=HERE/path
  return p if p.exists() else H/p.name
-dz=pd.read_csv(src(pathlib.Path('../bandwidth_v2/inputs/dietz2004_digits.csv')))
+dz=pd.read_csv(HERE.parents[1]/'legacy/bandwidth_v2/inputs/dietz2004_digits.csv')
 dz['k']=dz.taxon.str.lower().str.replace(' ','_').map(old)
 dz['r']=(dz.d3_lo+dz.d3_hi)/(dz.d5_lo+dz.d5_hi)
 digits=np.log(dz.dropna(subset=['r']).drop_duplicates('k').set_index('k').r)
