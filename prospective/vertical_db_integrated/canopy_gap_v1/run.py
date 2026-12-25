@@ -2,7 +2,7 @@
 import pathlib,sys,json,numpy as np,pandas as pd
 from scipy.stats import spearmanr,rankdata
 H=pathlib.Path(__file__).resolve().parent; V=H.parent/'voice_bone_v1'; sys.path.insert(0,str(V)); import common as cm
-rng=np.random.default_rng(20261225); C=pd.read_csv(H/'inputs/cells.csv'); SP=cm.SP; N=9999
+rng=np.random.default_rng(20261225); C=pd.read_csv(H/'inputs/cells.csv'); SP=cm.SP; SP['pfn']=-SP.lp; N=9999
 def share(c,minrec,height='low'):
     d=c[(c.height==height)]; r=d.groupby(['forest','taxon_key','structure']).agg(n=('count','sum'),e=('nights','sum')).unstack('structure'); n=r['n']; rate=n/r['e']
     o=pd.DataFrame(dict(gap_n=n['gap'],closed_n=n['closed'],G=rate['gap']/(rate['gap']+rate['closed']))).reset_index(); return o[(o.gap_n+o.closed_n)>=minrec]
