@@ -1,11 +1,12 @@
-import struct,pathlib,numpy as np,pandas as pd
+import sys,struct,pathlib,numpy as np,pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.collections import PolyCollection
 from matplotlib.colors import Normalize
 H=pathlib.Path(__file__).resolve().parent
-d=pd.read_csv(H/'map7.csv.gz')
+OUT=H/'dedup' if '--dedup' in sys.argv else H
+d=pd.read_csv(OUT/'map7.csv.gz')
 lines=[]
 with open(H.parents[1]/'fd_map_v1/inputs/ne_110m_countries.shp','rb') as f:
  f.seek(100)
@@ -21,7 +22,7 @@ fig=plt.figure(figsize=(16,10),facecolor='#f9faf7')
 ink='#163647'
 def label(x,y,s,size=12,**kw):fig.text(x,y,s,fontsize=size,color=ink,**kw)
 label(.034,.935,'Functional diversity across seven height bands',25,weight='bold')
-label(.035,.893,'Reference projection   /   Neotropical forest cells   /   DB v1.1 capture traits and survey histories',14)
+label(.035,.893,'Reference projection   /   Neotropical forest cells   /   DB v1.2 capture traits and survey histories',14)
 for j in range(7):label(.226+j*.115,.838,f'{5*j}–{5*j+5} m',13,ha='center',weight='bold')
 for i,(key,name) in enumerate(zip(['flight','sound','diet','fruit'],['Flight morphology','Echolocation','Diet composition','Tree-fruit use'])):
  h=d[d.axis==key]; y=.655-i*.185
@@ -40,7 +41,7 @@ for i,(key,name) in enumerate(zip(['flight','sound','diet','fruit'],['Flight mor
  cb.outline.set_visible(False);cb.ax.tick_params(length=0,labelsize=10)
 label(.035,.055,'Rao’s Q   •   Each row has its own scale. At least five matched species per cell. Grey indicates no estimate.',12)
 label(.035,.026,'Local vegetation held at reference conditions. The seven bands are modelled. Field validation covers upper versus lower use only.',11)
-fig.savefig(H/'map7.png',dpi=155)
+fig.savefig(OUT/'map7.png',dpi=155)
 from PIL import Image
-with Image.open(H/'map7.png') as im:
- im.convert('RGB').quantize(256,dither=Image.Dither.NONE).save(H/'map7.png',optimize=True)
+with Image.open(OUT/'map7.png') as im:
+ im.convert('RGB').quantize(256,dither=Image.Dither.NONE).save(OUT/'map7.png',optimize=True)

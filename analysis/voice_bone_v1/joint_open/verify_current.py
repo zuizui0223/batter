@@ -1,7 +1,9 @@
+import sys
 from pathlib import Path
 import numpy as np,pandas as pd
 H=Path(__file__).resolve().parent
-r=lambda n:pd.read_csv(H/n)
+OUT=H/'dedup' if '--dedup' in sys.argv else H
+r=lambda n:pd.read_csv((OUT if n not in ['current.csv','comparison.csv'] else H)/n)
 m=r('map7.csv.gz')
 assert not m.duplicated(['axis','id']).any() and (m.n>=5).all()
 assert m.filter(regex='^layer').shape[1]==7

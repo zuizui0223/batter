@@ -5,7 +5,7 @@
 | フォルダ | 中身 |
 |---|---|
 | [database](database/README.md) | **コウモリの上下利用データベース v1.2**。54地点・329種の層別の記録に、形質、食べ物、森の構造、出現地点、録音、全結果の一覧をつないだ。29表、約91万行 |
-| [analysis](analysis/README.md) | いま使っている統合解析。最新の値は [complete_v1](analysis/complete_v1/RESULT.md) |
+| [analysis](analysis/README.md) | いま使っている統合解析。主解析は [complete_v1](analysis/complete_v1/RESULT.md)、追加資料は [new_sources_v1](analysis/new_sources_v1/RESULT.md)、同時モデルと地図は [CURRENT](analysis/voice_bone_v1/joint_open/CURRENT.md) |
 | [legacy](legacy/README.md) | 今は使わないもの。消さずに置いてある |
 
 ## わかっていること

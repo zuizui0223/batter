@@ -1,4 +1,4 @@
-"""DB v1.1, keeping the original REML specification."""
+"""DB v1.2, keeping the original REML specification."""
 from joint import *
 def read(name):
  return pd.read_csv(HERE.parents[1]/'database/tables'/(name+'.csv.gz'))
