@@ -1,0 +1,24 @@
+name: keep-stored-files
+on:
+  push:
+    branches: [maintenance/keep-stored-files]
+    paths: ['tools/**', '.github/workflows/keep-stored-files.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency: keep-stored-files
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/keep_stored_files.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add legacy/KEPT_FILES.csv legacy/KEPT_FILES_CONTENTS.csv
+          git commit -m "List of the stored files now kept in the draft release"
+          git push
