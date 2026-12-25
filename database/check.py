@@ -1,0 +1,13 @@
+"""python3 check.py [BatVerticalDB.sqlite] : the main results, computed from the database alone"""
+import sys,sqlite3,numpy as np,pandas as pd
+from scipy.stats import spearmanr
+d=sqlite3.connect(sys.argv[1] if len(sys.argv)>1 else 'BatVerticalDB.sqlite'); q=lambda s:pd.read_sql_query(s,d)
+f=q('select * from forest_species'); t=q('select * from traits').set_index('accepted_key'); b=q("select * from trait_basis where trait='digit3_over_digit5'").set_index('accepted_key').basis; fam=q('select accepted_key,family from species').set_index('accepted_key').family; f=f[f.landscape_id!='Greensboro'].copy(); f['family']=f.accepted_key.map(fam); f['unit']=f.landscape_id+' '+f.method
+def pool(x,c):
+    R={}
+    for (u,p),h in x.dropna(subset=[c]).groupby(['unit','panel']):
+        if len(h)>=4 and h.upper_share.nunique()>1 and h[c].nunique()>1: R.setdefault(u,[]).append((np.arctanh(np.clip(spearmanr(h[c],h.upper_share)[0],-.97,.97)),max(len(h)-3,1)))
+    z=np.array([sum(a*w for a,w in v)/sum(w for _,w in v) for v in R.values()]); w=np.array([np.mean([w for _,w in v]) for v in R.values()]); return f'{np.tanh((z*w).sum()/w.sum()):.3f}  units {len(z)}, positive {(z>0).sum()}'
+f['r3']=f.accepted_key.map(t.digit3_over_digit5.where(b.reindex(t.index)=='used in the synthesis')); f['r4']=f.accepted_key.map(t.digit3_over_digit5.where(b.reindex(t.index).isin(['used in the synthesis','used only in the wider synthesis (level 4)']))); f['band']=-f.accepted_key.map(t.call_bandwidth_khz); f['tree']=f.accepted_key.map(t.tree_fruit_share.where((t.tree_fruit_records>=5)&(t.foraging_group=='fruit'))); f['inv']=f.accepted_key.map(t.diet_invertebrate_pct)
+print('finger ratio, all families        ',pool(f,'r3'),'(expected .498, 36, 33)'); print('finger ratio, no Phyllostomidae   ',pool(f[f.family!='Phyllostomidae'],'r4'),'(expected .390, 20, 17)'); print('tree fruit, fruit-eaters          ',pool(f[(f.method=='capture')&(f.family=='Phyllostomidae')],'tree'),'(expected .593, 23, 20)'); hd=['Rhinolophidae','Hipposideridae']; print('narrow band, recorded insect-eaters',pool(f[(f.method=='acoustic')&(f.inv.fillna(100)>=90)&~f.family.isin(hd)&~f.accepted_key.isin(['pteronotus_parnellii','pteronotus_alitonus','pteronotus_rubiginosus'])],'band'),'(expected .459, 10, 9)')
+h=q("select accepted_key,share_high from heights where kind like 'share of flights%'"); bw=q("select accepted_key,value from trait_values where trait='call_bandwidth_khz' and source like 'Roemer%'").groupby('accepted_key').value.mean(); h['b']=-h.accepted_key.map(bw); print('narrow band and high flight, masts ',round(spearmanr(h.b,h.share_high)[0],3),len(h),'(expected .796, 16)')
