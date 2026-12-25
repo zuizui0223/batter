@@ -8,6 +8,7 @@
 | `old_tables/` | 以前のデータベースの表のうち、整理版に入れなかった177表。途中の点検表、前の版の分類、重複する集計など。理由は `database` の `table_map` にある |
 | `bandwidth_v1/`〜`bandwidth_v4/` | 声の帯域の以前の解析。いまの値は `analysis/complete_v1` |
 | `BRANCHES.csv` | 448本のブランチの一覧と扱い |
+| `KEPT_FILES.csv`、`KEPT_FILES_CONTENTS.csv` | 下書き Release `stored-files-20261225` に移した387個の一覧と、その中身 |
 | `STORED_FILES.csv` | GitHub に一時保存されているファイル4,252個の名前、大きさ、期限、リンク。期限が来ると自動で消える |
 
 ## ブランチの扱い

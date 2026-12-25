@@ -256,5 +256,7 @@ chk=Q('int_guadeloupe_detection_v23'); assert len(chk)==len(lay[lay.landscape_id
 LC=Q('int_meta_bat_plots_v22'); ms=Q('int_meta_bat_sites_v22'); LC.columns=[c_.lower() for c_ in LC.columns]; used('int_meta_bat_plots_v22','layer_community')
 cl=Q('int_mdd_country_species_pool_v11')[['mdd_key','country']].rename(columns=dict(mdd_key='accepted_key')); used('int_mdd_country_species_pool_v11','country_list')
 si=X('sisters'); si=si[['a','b','family','sister_trees','age_ma','age05_ma','age95_ma','shared','jaccard']].rename(columns=dict(shared='shared_cells')); si['a_accepted']=A(si.a); si['b_accepted']=A(si.b); used('extra:sisters','sister_species')
-pickle_=dict(lay=lay,fs=fs,h=h,p=p,H=H,T=T,G=G,D=D_,R=R_,E=E,C=C,K=K,cl=cl,si=si,LC=LC,EV=EV); import pickle; pickle.dump((pickle_,RES,MAP),open(OUT/'stage1.pkl','wb'))
+KS=pd.DataFrame(); KEPT=[]
+if len(sys.argv)>6: KD=pathlib.Path(sys.argv[6]); exec(compile((pathlib.Path(__file__).parent/'kept.py').read_text(),'kept.py','exec'))
+pickle_=dict(lay=lay,fs=fs,h=h,p=p,H=H,T=T,G=G,D=D_,R=R_,E=E,C=C,K=K,cl=cl,si=si,LC=LC,EV=EV,KS=KS,KEPT=pd.DataFrame(KEPT,columns=['file','table'])); import pickle; pickle.dump((pickle_,RES,MAP),open(OUT/'stage1.pkl','wb'))
 for k,v in pickle_.items(): print(f'{k:4s} rows {len(v):7d}  species {v.accepted_key.nunique() if "accepted_key" in v else 0:5d}  unresolved names {v[v.accepted_key.isna()].name_original.nunique() if "accepted_key" in v and "name_original" in v else 0}')

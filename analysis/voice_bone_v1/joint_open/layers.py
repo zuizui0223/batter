@@ -1,6 +1,9 @@
 """Refit rank7 with v1.1 traits. Separate withheld forests from reference projections."""
 import os
 from current import *
+from v12_sensitivity import b
+OUT=H / "dedup" if "--dedup" in sys.argv else H
+OUT.mkdir(exist_ok=True)
 cwd=os.getcwd()
 os.chdir(HERE/'rank7')
 sys.path.insert(0,os.getcwd())
@@ -14,6 +17,12 @@ x=r.d[~r.d.p.str.contains('A[+]:erasmy|A:Madre_Selva_2012')].copy()
 x['s']=keys.reindex(pd.MultiIndex.from_arrays([x.p,x.s])).values
 assert x.s.notna().all() and not x.duplicated(['p','s']).any()
 for k in ['lr','lb']:x[k]=x.s.map(t[k])
+if '--dedup' in sys.argv:
+ j=(x.f=='BDFFP')&(x.method=='acoustic')
+ assert set(x.loc[j,'s'])<=set(b.index)
+ for col,q in [('lower',b.lower),('upper',b.upper),('u',b.upper),('n',b.sum(1)),('q',b.upper/b.sum(1))]:
+  x.loc[j,col]=x.loc[j,'s'].map(q)
+ assert (x.loc[j,'r']==1).all()
 x['both']=x.lr.notna()&x.lb.notna()
 cols7=['layer'+str(i) for i in range(7)]
 out=[]
@@ -24,13 +33,13 @@ for f in sorted(x.f.unique()):
   out.append(v.assign(model=m))
 o=pd.concat(out,ignore_index=True)
 assert np.allclose(o[cols7].sum(axis=1),1)
-o.to_csv(H/'held7.csv.gz',compression={'method':'gzip','mtime':0},index=False,float_format='%.9g')
+o.to_csv(OUT/'held7.csv.gz',compression={'method':'gzip','mtime':0},index=False,float_format='%.9g')
 # Full fit at neutral structural settings, no local observations or panel intercept.
 ref=x[x.method=='capture'].drop_duplicates('s').copy()
 ref['f']='reference';ref['p']='reference'
 ref,_=r.fit(x,ref,'joint')
 ref=ref.set_index('s')[cols7]
-ref.to_csv(H/'reference7.csv',float_format='%.9g')
+ref.to_csv(OUT/'reference7.csv',float_format='%.9g')
 t['log_wl']=np.log(t.wing_loading_N_m2)
 t['log_peak']=np.log(t.peak_frequency_khz)
 t['log_dur']=np.log(t.call_duration_ms)
@@ -66,11 +75,11 @@ for axis,variables in axes.items():
  for j in cols7:v[j]=rao(M[mask]*ref.loc[k,j].values,dist.loc[k,k].values)
  print(axis,len(k),len(v))
  maps.append(v)
-pd.concat(maps).to_csv(H/'map7.csv.gz',compression={'method':'gzip','mtime':0},float_format='%.8g')
+pd.concat(maps).to_csv(OUT/'map7.csv.gz',compression={'method':'gzip','mtime':0},float_format='%.8g')
 u=pd.DataFrame(tests,columns=['axis','model','forest','panel','method','n','observed','predicted']+cols7)
-u.to_csv(H/'fd7.csv',index=False)
+u.to_csv(OUT/'fd7.csv',index=False)
 summary=[]
 for key,h in u.groupby(['axis','method','model']):
  b=h.groupby('forest')[['observed','predicted']].mean()
  summary.append([*key,len(b),int((b.observed*b.predicted>0).sum()),b.observed.corr(b.predicted,method='spearman'),(b.observed-b.predicted).abs().mean(),b.observed.abs().mean()])
-pd.DataFrame(summary,columns=['axis','method','model','forests','sign_match','rho','mae','zero_mae']).to_csv(H/'validation.csv',index=False)
+pd.DataFrame(summary,columns=['axis','method','model','forests','sign_match','rho','mae','zero_mae']).to_csv(OUT/'validation.csv',index=False)
