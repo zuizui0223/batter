@@ -15,7 +15,7 @@ layers=['d'+str(j) for j in range(0,35,5)]
 assert g.n.sum()==18453
 forests=sorted(g.index)
 folds=[(f,) for f in sorted(d.f.unique())]+list(it.combinations(forests,2))
-def fit(tr,te,name,rho=.02,check=False):
+def fit(tr,te,name,rho=.02,check=False,scale_metric='d30'):
  assert not set(tr.f)&set(te.f)
  h=pd.concat([tr,te],ignore_index=True);n=len(tr)
  A=h.ac.to_numpy()
@@ -31,7 +31,13 @@ def fit(tr,te,name,rho=.02,check=False):
  J=9+S+P
  sd=np.r_[2.,2.,1.,1.,.65,.65,.35,.35,.4,np.full(S,1.25),np.full(P,.9)]
  # Scale and profile data are available only on matched forests.
- metric='gap7' if name=='gap' else 'd30'
+ metric='gap7' if name=='gap' else scale_metric
+ C2=np.zeros(len(h))
+ if metric=='treeTemp':
+  assert name=='joint'
+  metric='tree'
+  t2=g.loc[g.index.isin(tr.f),'temperature']
+  C2=((h.f.map(g.temperature)-t2.mean())/t2.std()).fillna(0).clip(-2.5,2.5).to_numpy()
  t=g.loc[g.index.isin(tr.f),metric]
  C=((h.f.map(g[metric])-t.mean())/t.std()).fillna(0).clip(-2.5,2.5).to_numpy()
  if name not in ['upper','gap','joint','shared','trait','density_shift']:C*=0
@@ -44,7 +50,7 @@ def fit(tr,te,name,rho=.02,check=False):
  off=np.log(tr.r.values);k=1/rho-1
  def forward(v,m):
   r=X[:m]@v[2:6]+v[9+ids[:m]]*(name!='trait')
-  scale=np.exp(v[6]*C[:m]) if name!='density_shift' else np.ones(m)
+  scale=np.exp(v[6]*C[:m]+v[7]*C2[:m]) if name!='density_shift' else np.ones(m)
   tilt=v[A[:m]]+v[9+S+pan[:m]]+r*scale
   if name=='density_shift':tilt+=v[7]*C[:m]
   u=tilt[:,None]*z+v[8]*B[:m]
@@ -64,12 +70,12 @@ def fit(tr,te,name,rho=.02,check=False):
   e[:,:cut]/=-lo[:,None];e[:,cut:]/=hi[:,None]
   w=grad*(e@z);ws=w*scale
   G=np.r_[np.bincount(A[:n],w,minlength=2),X[:n].T@ws,
-      ws@(r*C[:n])*(name!='density_shift'),w@C[:n]*(name=='density_shift'),
+      ws@(r*C[:n])*(name!='density_shift'),w@C[:n]*(name=='density_shift')+ws@(r*C2[:n]),
       grad@np.sum(e*B[:n],axis=1),np.bincount(ids[:n],ws,minlength=S)*(name!='trait'),
       np.bincount(pan[:n],w,minlength=P)]
   return .5*np.sum((v/sd)**2)-ll,v/sd**2-G
  init=np.zeros(J)
- opt=minimize(fn,init,jac=True,method='L-BFGS-B',bounds=[(None,None)]*6+[(-.9,.9)]+[(None,None)]*(J-7),options={'ftol':1e-11,'maxiter':600})
+ opt=minimize(fn,init,jac=True,method='L-BFGS-B',bounds=[(None,None)]*6+[(-.9,.9)]+[(-.9,.9) if scale_metric=='treeTemp' else (None,None)]+[(None,None)]*(J-8),options={'ftol':1e-11,'maxiter':600})
  assert opt.success,opt.message
  v=opt.x
  r,sc,e,lo,hi,eta=forward(v,len(h))
