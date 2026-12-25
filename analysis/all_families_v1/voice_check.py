@@ -1,0 +1,4 @@
+"""python3 voice_check.py : voice and height again after adding the three bandwidths found on other branches (regional_calls.csv, sisters.csv)."""
+import os; H=os.path.dirname(os.path.abspath(__file__)); os.chdir(H+'/../meta_v1'); exec(open('analyse.py').read().split("B=synth(PH,'bone')")[0]); os.chdir(H); rng=np.random.default_rng(5)
+X=REC.copy(); add=dict(lasiurus_cinereus=26.0-19.7,nycticeius_humeralis=63.0-36.1,pteronotus_gymnonotus=13.03); X['voice']=X.voice.fillna(X.taxon_key.map({k:-np.log(v) for k,v in add.items()}))
+for n,d in(('as in meta_v1',REC),('three more species',X)): r=synth(d,'voice',n=4999); print(n,r['k'],r['species'],r['positive'],round(r['rho'],3),round(r['lo'],2),round(r['hi'],2),r['p_shuffle'],r['p_tree'],d[d.voice.notna()].groupby('family').taxon_key.nunique().to_dict())
