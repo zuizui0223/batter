@@ -1,7 +1,7 @@
 """python3 pilot.py : exploratory. Measured finger ratio placed on the archived species lists of 619 Neotropical cells. Does the span of the trait grow with richness, or are species packed closer?"""
 import numpy as np,pandas as pd
 from scipy.stats import spearmanr
-rng=np.random.default_rng(1); C=pd.read_csv('neotropical_cells.csv.gz',usecols=['cell','lat','lon','canopy','roster']); T=pd.read_csv('../bandwidth_v1/inputs/species_traits.csv'); D=pd.read_csv('../meta_v1/inputs/surveys.csv')
+rng=np.random.default_rng(1); C=pd.read_csv('neotropical_cells.csv.gz',usecols=['cell','lat','lon','canopy','roster']); T=pd.read_csv('../../legacy/bandwidth_v1/inputs/species_traits.csv'); D=pd.read_csv('../meta_v1/inputs/surveys.csv')
 b=D.dropna(subset=['bone']).drop_duplicates('taxon_key').set_index('taxon_key').bone; fam=D.dropna(subset=['family']).drop_duplicates('taxon_key').set_index('taxon_key').family
 al={'mimon_crenulatum':'gardnerycteris_crenulatum','tonatia_saurophila':'tonatia_maresi'}; S=sorted({s for r in C.roster for s in r.split(';')}); f=T.set_index('current_key').family.str.title()
 key=lambda s:s if s in b.index else al.get(s,s); P=[s for s in S if (fam.get(key(s)) or f.get(key(s)) or f.get(s))=='Phyllostomidae']; H=[s for s in P if key(s) in b.index]; print('species in lists',len(S),'phyllostomids',len(P),'with bone',len(H),'missing',[s for s in P if s not in H])

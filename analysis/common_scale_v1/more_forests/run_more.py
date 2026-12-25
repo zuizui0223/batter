@@ -1,7 +1,7 @@
 """python3 run_more.py <v9 sqlite>. Rules in PLAN.md. Uses effect(), repeat() from ../run.py."""
 import sys,sqlite3
 src=open('../run.py').read().replace("H=pathlib.Path(__file__).resolve().parent","H=pathlib.Path('..').resolve()"); exec(src.split("R=[]; add=")[0]); exec("def repeat"+src.split("def repeat")[1].split("R.append(repeat")[0])
-db=sqlite3.connect(f'file:{sys.argv[1]}?mode=ro',uri=True); W=pd.read_csv('../../bandwidth_v1/inputs/species_traits.csv').set_index('current_key')
+db=sqlite3.connect(f'file:{sys.argv[1]}?mode=ro',uri=True); W=pd.read_csv('../../../legacy/bandwidth_v1/inputs/species_traits.csv').set_index('current_key')
 lr=np.log(W.ratio); lb=-np.log(W.band); chk=pd.concat([SP.lr,lr],axis=1,keys=['a','b']).dropna(); print('trait table against frame: species',len(chk),'max diff',(chk.a-chk.b).abs().max())
 o=pd.read_sql("select landscape_id,panel_id,layer_native,concept_key k,sum(count) n,avg(proportion) p from int_layer_obs where concept_key is not null and source_id in('B:bonaccorso_bci','B:iwokrama','B:pakitza','B:san_rafael_4','A:Garcia_Herrera_Tolima','B:yurubi','B:andreozzi') group by 1,2,3,4",db)
 iw=pd.read_sql('select sp k,total79,lower_pct46 lo,upper_pct46 up from exp_iwokrama',db); iw=iw.apply(lambda c:pd.to_numeric(c,errors='coerce') if c.name!='k' else c)

@@ -1,6 +1,6 @@
 """python3 voice.py : part A of PLAN.md"""
 import os,numpy as np,pandas as pd; from scipy.stats import rankdata
-H=os.path.dirname(os.path.abspath(__file__)); rng=np.random.default_rng(1740); W=pd.read_csv('../bandwidth_v1/inputs/species_traits.csv').set_index('current_key'); D=pd.read_csv('../meta_v1/inputs/surveys.csv').drop_duplicates('taxon_key').set_index('taxon_key'); sys_path='../voice_bone_v1'
+H=os.path.dirname(os.path.abspath(__file__)); rng=np.random.default_rng(1740); W=pd.read_csv('../../legacy/bandwidth_v1/inputs/species_traits.csv').set_index('current_key'); D=pd.read_csv('../meta_v1/inputs/surveys.csv').drop_duplicates('taxon_key').set_index('taxon_key'); sys_path='../voice_bone_v1'
 import sys; sys.path.insert(0,sys_path); import common as cm; SP=cm.SP
 def tr(k,c):
     a={'v':('voice','lb',lambda r:-np.log(r.band)),'b':('bone','lr',lambda r:np.log(r.ratio))}[c]
