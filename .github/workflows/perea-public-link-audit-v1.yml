@@ -1,0 +1,31 @@
+name: Perea public download and code audit v1
+on:
+  workflow_dispatch:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths:
+      - .github/workflows/perea-public-link-audit-v1.yml
+      - prospective/macro_community_fd/wing_call_transfer/perea_public_link_audit_v1.py
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 openpyxl==3.1.5
+      - run: python -m py_compile prospective/macro_community_fd/wing_call_transfer/perea_public_link_audit_v1.py
+      - run: python prospective/macro_community_fd/wing_call_transfer/perea_public_link_audit_v1.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perea-public-link-audit-v1
+          path: perea_public_link_audit/report.json
+          if-no-files-found: error
+          retention-days: 90

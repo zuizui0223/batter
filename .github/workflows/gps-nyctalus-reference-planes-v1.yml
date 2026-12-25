@@ -1,0 +1,31 @@
+name: GPS Nyctalus reference-plane extension
+on:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths:
+      - '.github/workflows/gps-nyctalus-reference-planes-v1.yml'
+      - 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/gps_reference_planes/nyctalus_extension.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extension:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy requests rasterio pyproj pylerc
+      - run: python 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/gps_reference_planes/nyctalus_extension.py' --out nyctalus_result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gps-nyctalus-reference-planes-v1
+          path: nyctalus_result.json
+          if-no-files-found: error

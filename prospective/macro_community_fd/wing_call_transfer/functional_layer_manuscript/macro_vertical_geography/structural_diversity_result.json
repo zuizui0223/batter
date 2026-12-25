@@ -1,0 +1,701 @@
+{
+  "design": "0bb520f91af8eb087b53fa905c4a721412cab705",
+  "code": "df90d4661bbbb135448c19281537eef6d58617c9",
+  "run": 47033696552,
+  "job": 144004527361,
+  "artifact": {
+    "id": 15684871279,
+    "sha256": "d923d5257c2c27ecc1ad7f2c465d7e41a3de12cf9df55b1fff94749366f4d07e",
+    "result_sha256": "7f17785f4198795c9b31c701f9320b7afb887fdeb73f3b98cb6658da89a0206e",
+    "matched_cells_sha256": "47cd997dd475fbec79ead9e3606aea01bb3c166575b31df9e8cf6477aad409b4",
+    "zip_crc_verified": true
+  },
+  "primary_unique_cells": 1563,
+  "primary_cell_method_rows": 2531,
+  "status": "COMPLETE",
+  "environment_cells": 2487,
+  "environment_regions": {
+    "Africa": 538,
+    "East_Asia": 608,
+    "North_America": 453,
+    "South_America": 888
+  },
+  "environment_blocks": 232,
+  "sources": {
+    "full_cell_terrain.csv": "29c348caf09d6e92ca942cbcee39427685fc635435ae4a2713b331f1cac69a17",
+    "full_cell_climate.csv": "b9fc2b6e64e0af884bb3e49a0c7e0c26111baaa0c59dddbde5e474b635189d95"
+  },
+  "results": [
+    {
+      "method": "acoustic",
+      "profile_species": 44,
+      "audit": {
+        "profile_error": 8.881784197001252e-16,
+        "cell_error": 8.881784197001252e-16,
+        "cholesky_error": 8.881784197001252e-16
+      },
+      "settings": [
+        {
+          "minimum_richness": 3,
+          "support": [
+            {
+              "region": "Africa",
+              "cells": 0,
+              "blocks": 0,
+              "species": 0,
+              "admit": false
+            },
+            {
+              "region": "East_Asia",
+              "cells": 83,
+              "blocks": 18,
+              "species": 8,
+              "admit": true
+            },
+            {
+              "region": "North_America",
+              "cells": 448,
+              "blocks": 52,
+              "species": 20,
+              "admit": true
+            },
+            {
+              "region": "South_America",
+              "cells": 876,
+              "blocks": 63,
+              "species": 22,
+              "admit": true
+            }
+          ],
+          "admitted_regions": [
+            "East_Asia",
+            "North_America",
+            "South_America"
+          ],
+          "admitted_cells": 1407,
+          "admitted_species": 34,
+          "status": "EVALUATED",
+          "primary": {
+            "cells": 1407,
+            "blocks": 133,
+            "regions": 3,
+            "rank": 33,
+            "eta_residual_sd": 0.4582089064972465,
+            "condition_nonzero": 125.60494425193669,
+            "status": "EVALUATED",
+            "beta": 0.04426696689506659,
+            "null_mean": 0.005666297235363407,
+            "null_interval": [
+              -0.05373110841190726,
+              0.07467146728708762
+            ],
+            "p_upper": 0.1104,
+            "matrix_replay_error": 2.0816681711721685e-17,
+            "null_draws": 4999
+          },
+          "regional": {
+            "East_Asia": {
+              "cells": 83,
+              "blocks": 18,
+              "regions": 1,
+              "rank": 27,
+              "eta_residual_sd": 0.30884187597388246,
+              "condition_nonzero": 121.98643041846587,
+              "status": "MODEL_SUPPORT_STOP"
+            },
+            "North_America": {
+              "cells": 448,
+              "blocks": 52,
+              "regions": 1,
+              "rank": 27,
+              "eta_residual_sd": 0.47033414210408214,
+              "condition_nonzero": 99.98824240254014,
+              "status": "EVALUATED",
+              "beta": 0.0031111178274501536,
+              "null_mean": 0.0011330060716968095,
+              "null_interval": [
+                -0.07406123812077538,
+                0.07389988949239439
+              ],
+              "p_upper": 0.4788,
+              "matrix_replay_error": 2.7755575615628914e-17,
+              "null_draws": 4999
+            },
+            "South_America": {
+              "cells": 876,
+              "blocks": 63,
+              "regions": 1,
+              "rank": 27,
+              "eta_residual_sd": 0.454456770973603,
+              "condition_nonzero": 88.68281118670026,
+              "status": "EVALUATED",
+              "beta": 0.012274020875054446,
+              "null_mean": 0.003245059098941522,
+              "null_interval": [
+                -0.03588842422460154,
+                0.038260479252381185
+              ],
+              "p_upper": 0.3024,
+              "matrix_replay_error": 1.3877787807814457e-17,
+              "null_draws": 4999
+            }
+          },
+          "omission": {
+            "East_Asia": {
+              "cells": 1324,
+              "blocks": 115,
+              "regions": 2,
+              "rank": 30,
+              "eta_residual_sd": 0.5086163592151337,
+              "condition_nonzero": 102.63518378067873,
+              "status": "EVALUATED",
+              "beta": 0.022391166630686715,
+              "null_mean": -0.003341636040063874,
+              "null_interval": [
+                -0.05371707692401138,
+                0.049707734436574454
+              ],
+              "p_upper": 0.1496,
+              "matrix_replay_error": 2.7755575615628914e-17,
+              "null_draws": 4999
+            },
+            "North_America": {
+              "cells": 959,
+              "blocks": 81,
+              "regions": 2,
+              "rank": 30,
+              "eta_residual_sd": 0.41851953224983274,
+              "condition_nonzero": 156.27282748546722,
+              "status": "EVALUATED",
+              "beta": 0.04803916170209472,
+              "null_mean": 0.008954036035458138,
+              "null_interval": [
+                -0.06728858594810903,
+                0.1163515788754213
+              ],
+              "p_upper": 0.1488,
+              "matrix_replay_error": 6.245004513516506e-17,
+              "null_draws": 4999
+            },
+            "South_America": {
+              "cells": 531,
+              "blocks": 70,
+              "regions": 2,
+              "rank": 30,
+              "eta_residual_sd": 0.4102836936948131,
+              "condition_nonzero": 116.90766918991888,
+              "status": "EVALUATED",
+              "beta": 0.02431719394407878,
+              "null_mean": 0.005930327989846857,
+              "null_interval": [
+                -0.05688005101781216,
+                0.07650368856933767
+              ],
+              "p_upper": 0.253,
+              "matrix_replay_error": 1.0408340855860843e-17,
+              "null_draws": 4999
+            }
+          },
+          "spatial_prediction": {
+            "coverage": 1,
+            "held_cells": 1407,
+            "stopped_blocks": 0,
+            "status": "EVALUATED",
+            "mse_baseline": 0.059830040047987997,
+            "mse_eta": 0.05754269861824743,
+            "gain": 0.0022873414297405656,
+            "positive_blocks": 73,
+            "blocks": 133,
+            "regional_gains": {
+              "East_Asia": 0.00496706234200775,
+              "North_America": 0.001348871265708968,
+              "South_America": 0.0005460906815049786
+            },
+            "region_omission_range": [
+              0.0009474809736069734,
+              0.003157966803858359
+            ],
+            "held_blocks_by_region": {
+              "East_Asia": 18,
+              "North_America": 52,
+              "South_America": 63
+            },
+            "pass": false
+          },
+          "p_holm": 0.2208,
+          "association_pass": false
+        },
+        {
+          "minimum_richness": 5,
+          "support": [
+            {
+              "region": "Africa",
+              "cells": 0,
+              "blocks": 0,
+              "species": 0,
+              "admit": false
+            },
+            {
+              "region": "East_Asia",
+              "cells": 0,
+              "blocks": 0,
+              "species": 0,
+              "admit": false
+            },
+            {
+              "region": "North_America",
+              "cells": 299,
+              "blocks": 32,
+              "species": 20,
+              "admit": true
+            },
+            {
+              "region": "South_America",
+              "cells": 876,
+              "blocks": 63,
+              "species": 22,
+              "admit": true
+            }
+          ],
+          "admitted_regions": [
+            "North_America",
+            "South_America"
+          ],
+          "admitted_cells": 1175,
+          "admitted_species": 26,
+          "status": "EVALUATED",
+          "primary": {
+            "cells": 1175,
+            "blocks": 95,
+            "regions": 2,
+            "rank": 30,
+            "eta_residual_sd": 0.48727954036014115,
+            "condition_nonzero": 115.01112412555622,
+            "status": "EVALUATED",
+            "beta": 0.01651367140456853,
+            "null_mean": -0.004130448750581917,
+            "null_interval": [
+              -0.0418254125689027,
+              0.03533202327587766
+            ],
+            "p_upper": 0.14,
+            "matrix_replay_error": 2.0816681711721685e-17,
+            "null_draws": 4999
+          },
+          "regional": {
+            "North_America": {
+              "cells": 299,
+              "blocks": 32,
+              "regions": 1,
+              "rank": 27,
+              "eta_residual_sd": 0.39846153870452355,
+              "condition_nonzero": 150.51258630191606,
+              "status": "EVALUATED",
+              "beta": 0.0022887184592233108,
+              "null_mean": -0.010826553246118158,
+              "null_interval": [
+                -0.07133276146201956,
+                0.04237167844999307
+              ],
+              "p_upper": 0.3326,
+              "matrix_replay_error": 1.3010426069826053e-18,
+              "null_draws": 4999
+            },
+            "South_America": {
+              "cells": 876,
+              "blocks": 63,
+              "regions": 1,
+              "rank": 27,
+              "eta_residual_sd": 0.454456770973603,
+              "condition_nonzero": 88.68281118670026,
+              "status": "EVALUATED",
+              "beta": 0.012274020875054446,
+              "null_mean": 0.003245059098941522,
+              "null_interval": [
+                -0.03588842422460154,
+                0.038260479252381185
+              ],
+              "p_upper": 0.3024,
+              "matrix_replay_error": 1.3877787807814457e-17,
+              "null_draws": 4999
+            }
+          },
+          "omission": {
+            "North_America": {
+              "cells": 876,
+              "blocks": 63,
+              "regions": 1,
+              "rank": 27,
+              "eta_residual_sd": 0.454456770973603,
+              "condition_nonzero": 88.68281118670026,
+              "status": "EVALUATED",
+              "beta": 0.012274020875054446,
+              "null_mean": 0.003245059098941522,
+              "null_interval": [
+                -0.03588842422460154,
+                0.038260479252381185
+              ],
+              "p_upper": 0.3024,
+              "matrix_replay_error": 1.3877787807814457e-17,
+              "null_draws": 4999
+            },
+            "South_America": {
+              "cells": 299,
+              "blocks": 32,
+              "regions": 1,
+              "rank": 27,
+              "eta_residual_sd": 0.39846153870452355,
+              "condition_nonzero": 150.51258630191606,
+              "status": "EVALUATED",
+              "beta": 0.0022887184592233108,
+              "null_mean": -0.010826553246118158,
+              "null_interval": [
+                -0.07133276146201956,
+                0.04237167844999307
+              ],
+              "p_upper": 0.3326,
+              "matrix_replay_error": 1.3010426069826053e-18,
+              "null_draws": 4999
+            }
+          }
+        }
+      ]
+    },
+    {
+      "method": "capture",
+      "profile_species": 51,
+      "audit": {
+        "profile_error": 4.440892098500626e-16,
+        "cell_error": 2.6645352591003757e-15,
+        "cholesky_error": 1.7763568394002505e-15
+      },
+      "settings": [
+        {
+          "minimum_richness": 3,
+          "support": [
+            {
+              "region": "Africa",
+              "cells": 0,
+              "blocks": 0,
+              "species": 0,
+              "admit": false
+            },
+            {
+              "region": "East_Asia",
+              "cells": 154,
+              "blocks": 17,
+              "species": 13,
+              "admit": true
+            },
+            {
+              "region": "North_America",
+              "cells": 94,
+              "blocks": 15,
+              "species": 25,
+              "admit": true
+            },
+            {
+              "region": "South_America",
+              "cells": 876,
+              "blocks": 63,
+              "species": 37,
+              "admit": true
+            }
+          ],
+          "admitted_regions": [
+            "East_Asia",
+            "North_America",
+            "South_America"
+          ],
+          "admitted_cells": 1124,
+          "admitted_species": 51,
+          "status": "EVALUATED",
+          "primary": {
+            "cells": 1124,
+            "blocks": 95,
+            "regions": 3,
+            "rank": 33,
+            "eta_residual_sd": 0.4788759405279352,
+            "condition_nonzero": 185.22015464985742,
+            "status": "EVALUATED",
+            "beta": 0.03403281078527509,
+            "null_mean": 0.013799339167912613,
+            "null_interval": [
+              -0.08191600431127438,
+              0.11034445800019309
+            ],
+            "p_upper": 0.3048,
+            "matrix_replay_error": 1.457167719820518e-16,
+            "null_draws": 4999
+          },
+          "regional": {
+            "East_Asia": {
+              "cells": 154,
+              "blocks": 17,
+              "regions": 1,
+              "rank": 27,
+              "eta_residual_sd": 0.4833132294807614,
+              "condition_nonzero": 101.53140778441076,
+              "status": "MODEL_SUPPORT_STOP"
+            },
+            "North_America": {
+              "cells": 94,
+              "blocks": 15,
+              "regions": 1,
+              "rank": 27,
+              "eta_residual_sd": 0.28705824985216627,
+              "condition_nonzero": 109.2236052230618,
+              "status": "MODEL_SUPPORT_STOP"
+            },
+            "South_America": {
+              "cells": 876,
+              "blocks": 63,
+              "regions": 1,
+              "rank": 27,
+              "eta_residual_sd": 0.4525713437982784,
+              "condition_nonzero": 89.33275124615322,
+              "status": "EVALUATED",
+              "beta": -0.002304762033099511,
+              "null_mean": 0.0017686028616732098,
+              "null_interval": [
+                -0.031077754231593587,
+                0.0307630503322769
+              ],
+              "p_upper": 0.6352,
+              "matrix_replay_error": 7.806255641895632e-18,
+              "null_draws": 4999
+            }
+          },
+          "omission": {
+            "East_Asia": {
+              "cells": 970,
+              "blocks": 78,
+              "regions": 2,
+              "rank": 30,
+              "eta_residual_sd": 0.4692144967624264,
+              "condition_nonzero": 143.45950448370417,
+              "status": "EVALUATED",
+              "beta": 0.04378099680892166,
+              "null_mean": 0.01694820834755093,
+              "null_interval": [
+                -0.07574962885580766,
+                0.10784927907375572
+              ],
+              "p_upper": 0.2398,
+              "matrix_replay_error": 1.457167719820518e-16,
+              "null_draws": 4999
+            },
+            "North_America": {
+              "cells": 1030,
+              "blocks": 80,
+              "regions": 2,
+              "rank": 30,
+              "eta_residual_sd": 0.44664357784146835,
+              "condition_nonzero": 205.17871179679048,
+              "status": "EVALUATED",
+              "beta": -0.01039282278152775,
+              "null_mean": 0.004402397361150279,
+              "null_interval": [
+                -0.05127095711498022,
+                0.060079241510999755
+              ],
+              "p_upper": 0.7302,
+              "matrix_replay_error": 1.3877787807814457e-17,
+              "null_draws": 4999
+            },
+            "South_America": {
+              "cells": 248,
+              "blocks": 32,
+              "regions": 2,
+              "rank": 30,
+              "eta_residual_sd": 0.37687810530425947,
+              "condition_nonzero": 193.46604441071858,
+              "status": "EVALUATED",
+              "beta": 0.1536412346517032,
+              "null_mean": 0.008799332629916766,
+              "null_interval": [
+                -0.16841817584927313,
+                0.23418545007980826
+              ],
+              "p_upper": 0.072,
+              "matrix_replay_error": 0,
+              "null_draws": 4999
+            }
+          },
+          "spatial_prediction": {
+            "coverage": 1,
+            "held_cells": 1124,
+            "stopped_blocks": 0,
+            "status": "EVALUATED",
+            "mse_baseline": 0.11616877525526124,
+            "mse_eta": 0.11806656177013565,
+            "gain": -0.0018977865148744359,
+            "positive_blocks": 45,
+            "blocks": 95,
+            "regional_gains": {
+              "East_Asia": 0.000006501464906494689,
+              "North_America": -0.004796814191426206,
+              "South_America": -0.0009030468181035954
+            },
+            "region_omission_range": [
+              -0.002849930504764901,
+              -0.00044827267659855035
+            ],
+            "held_blocks_by_region": {
+              "East_Asia": 17,
+              "North_America": 15,
+              "South_America": 63
+            },
+            "pass": false
+          },
+          "p_holm": 0.3048,
+          "association_pass": false
+        },
+        {
+          "minimum_richness": 5,
+          "support": [
+            {
+              "region": "Africa",
+              "cells": 0,
+              "blocks": 0,
+              "species": 0,
+              "admit": false
+            },
+            {
+              "region": "East_Asia",
+              "cells": 47,
+              "blocks": 9,
+              "species": 13,
+              "admit": true
+            },
+            {
+              "region": "North_America",
+              "cells": 83,
+              "blocks": 13,
+              "species": 24,
+              "admit": true
+            },
+            {
+              "region": "South_America",
+              "cells": 876,
+              "blocks": 63,
+              "species": 37,
+              "admit": true
+            }
+          ],
+          "admitted_regions": [
+            "East_Asia",
+            "North_America",
+            "South_America"
+          ],
+          "admitted_cells": 1006,
+          "admitted_species": 50,
+          "status": "EVALUATED",
+          "primary": {
+            "cells": 1006,
+            "blocks": 85,
+            "regions": 3,
+            "rank": 33,
+            "eta_residual_sd": 0.4378011626324712,
+            "condition_nonzero": 247.19043290451944,
+            "status": "EVALUATED",
+            "beta": -0.0015013395997180005,
+            "null_mean": -0.001328386436031363,
+            "null_interval": [
+              -0.046309641425937575,
+              0.04011523372856969
+            ],
+            "p_upper": 0.5152,
+            "matrix_replay_error": 4.87890977618477e-17,
+            "null_draws": 4999
+          },
+          "regional": {
+            "East_Asia": {
+              "cells": 47,
+              "blocks": 9,
+              "regions": 1,
+              "rank": 27,
+              "eta_residual_sd": 0.30889069325915364,
+              "condition_nonzero": 91.25559818962456,
+              "status": "MODEL_SUPPORT_STOP"
+            },
+            "North_America": {
+              "cells": 83,
+              "blocks": 13,
+              "regions": 1,
+              "rank": 27,
+              "eta_residual_sd": 0.2411511084565647,
+              "condition_nonzero": 137.2683937871794,
+              "status": "MODEL_SUPPORT_STOP"
+            },
+            "South_America": {
+              "cells": 876,
+              "blocks": 63,
+              "regions": 1,
+              "rank": 27,
+              "eta_residual_sd": 0.4525713437982784,
+              "condition_nonzero": 89.33275124615322,
+              "status": "EVALUATED",
+              "beta": -0.002304762033099511,
+              "null_mean": 0.0017686028616732098,
+              "null_interval": [
+                -0.031077754231593587,
+                0.0307630503322769
+              ],
+              "p_upper": 0.6352,
+              "matrix_replay_error": 7.806255641895632e-18,
+              "null_draws": 4999
+            }
+          },
+          "omission": {
+            "East_Asia": {
+              "cells": 959,
+              "blocks": 76,
+              "regions": 2,
+              "rank": 30,
+              "eta_residual_sd": 0.4334407111950262,
+              "condition_nonzero": 159.4081600696229,
+              "status": "EVALUATED",
+              "beta": -0.005715361866634163,
+              "null_mean": 0.0012571109139565332,
+              "null_interval": [
+                -0.04066594523391569,
+                0.039659204710968766
+              ],
+              "p_upper": 0.6552,
+              "matrix_replay_error": 1.5612511283791264e-17,
+              "null_draws": 4999
+            },
+            "North_America": {
+              "cells": 923,
+              "blocks": 72,
+              "regions": 2,
+              "rank": 30,
+              "eta_residual_sd": 0.44476260541871576,
+              "condition_nonzero": 258.95688079712335,
+              "status": "EVALUATED",
+              "beta": -0.0008101732978136463,
+              "null_mean": -0.00005257073309065565,
+              "null_interval": [
+                -0.03686710336228955,
+                0.03377005810490072
+              ],
+              "p_upper": 0.5286,
+              "matrix_replay_error": 2.8514517136368767e-17,
+              "null_draws": 4999
+            },
+            "South_America": {
+              "cells": 130,
+              "blocks": 22,
+              "regions": 2,
+              "rank": 30,
+              "eta_residual_sd": 0.3416764420521413,
+              "condition_nonzero": 348.96056308009787,
+              "status": "MODEL_SUPPORT_STOP"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

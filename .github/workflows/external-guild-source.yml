@@ -1,0 +1,33 @@
+name: Independent guild source admission
+on:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths: ['.github/workflows/external-guild-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install requests
+        run: |
+          python -m pip install requests==2.32.5
+      - name: Exact collection and public supplementary file
+        run: |
+          python -m py_compile prospective/macro_community_fd/wing_call_transfer/outputs/external_guild_validation/source_admission.py
+          python prospective/macro_community_fd/wing_call_transfer/outputs/external_guild_validation/source_admission.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: external-guild-source-receipt
+          path: |
+            guild_source_receipt.json
+            guild_original/
+          retention-days: 30
+          if-no-files-found: error

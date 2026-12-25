@@ -1,0 +1,249 @@
+{
+  "inputs": {
+    "v55b_global/macro_fd_v55b_predictions.csv": "f6b1aaace52dcbc1b50b3397b0019c6079f657698bd74fef91f7df83d98f4aaf",
+    "v55b_global/macro_fd_v55b_phylo.npz": "d969cb8a3230db2abe8cf9ba700bbd89f5da3000870c35472e5787848d05be69",
+    "v51b_pair_overlap/macro_fd_v51b_membership.npz": "8629f10bcdb15537eeb4324a43668c369bba0ff5a80e4316afd2c0a812ec534e",
+    "v51b_pair_overlap/macro_fd_v51b_availability.npz": "885beff27e076a3be6725fc03229b244b5f5784d0be30c2ca2802ac79c7ea72f",
+    "phylacine_release.zip": "6f37526e6b5871d1a24fac5aa868835735359af902e1f555d1d7dfd1c8075e01",
+    "guild_s2_original": "55fed8f42f9c7a5bb0985973b14eddbf2ce98482abf914abc239975d023adbae",
+    "eurobatrait_macro/06_foraging_habitat.csv": "ab7b4c67d7e4328e5ae4bf9ce2421b153fdd2894d5508dff9041aff4b32c3a61"
+  },
+  "code": {
+    "adaptation_figure.py": "b0f068b4d38a7d1b53e9dcda5aa3aa7c1a257ad0c5e769cc0893f2826b356d98",
+    "adaptation_program.py": "40f30cd357a794a2c8d67f2b1682115ebe2db33e21f95025b79ddda8b3e61127",
+    "analyze.py": "79d09997a803ec3eb539f8f9f82a863ad8a5ef90947f4d822fab0de04b1b7fa6",
+    "ancestral_bounds.py": "851e22c875fc9943af383448efbe4925b5662dd5421b55533d04e4b8398da946",
+    "forest_guild_transfer.py": "8eedc3a0018d50da628304f663511442f1bf3853f4152f847ba98c84ea3377d1",
+    "guild_transfer_scores.py": "7bbfb0e1d04643e67cb530f951e2558103e6a558280ec1119fac98dd6a34aee8",
+    "habitat_transfer.py": "70ac21f5521a2617654366890fed45463d4a561750e30dff0edab91002dc5299",
+    "independent_paths.py": "b563b1d72e95857b6c16daca3f0cad24133a025def83661d3569e0107b99e421",
+    "observed_vertical_transfer.py": "937c100df3dd1e5dbcf22f3ee30bbc30c4647d4a5d0e8bd00f9f637a759dfe33",
+    "overlap_divergence.py": "d6f8ba841ea41b97c481f8608e8564d8b02c1701fed64ea23c946cb09d22798e",
+    "phylo_null.py": "7ef0c20ac2301c54c5cef2119edc97ae85c591e99d215f4d2d057a6bf8211c41",
+    "predictive_phylo_null.py": "84f5806f23f517ceac9b7e2d5ca485eac328bc28739d54e4b5dd61c391d4aade",
+    "regional_guild_support.py": "1bb31cbe6d266159d8ecfb608031997531b4a6067d234538d0da61071f2519f0",
+    "vertical_cluster_check.py": "aaa8caea58f53a827b7865fe228a66664caaae201ffb867a65699975142d74f8",
+    "vertical_response_figure.py": "343daeeba554ac2e31f87d5f0b0c3e6f27cad88eaca551d6a01916a30ea4dbc3"
+  },
+  "trees": [
+    "5f24daaa41d847adc1d4f15533c55b2f375bd70f",
+    "954712daf66579741ffc27b59f5c1e3da216a761",
+    "92c2da43a2769980af4dfd2bb3fc7843fe259b9a"
+  ],
+  "commands": [
+    "analyze.py",
+    "independent_paths.py",
+    "adaptation_program.py",
+    "adaptation_program.py --support shared",
+    "adaptation_program.py --support substantial",
+    "adaptation_program.py --family-deletions",
+    "phylo_null.py",
+    "overlap_divergence.py",
+    "forest_guild_transfer.py",
+    "forest_guild_transfer.py --holdout family",
+    "regional_guild_support.py",
+    "predictive_phylo_null.py",
+    "habitat_transfer.py",
+    "observed_vertical_transfer.py",
+    "vertical_cluster_check.py",
+    "adaptation_figure.py",
+    "vertical_response_figure.py"
+  ],
+  "results": {
+    "adaptation_ancestral_bounds.csv": {
+      "rebuilt": "74b28da3c2af3e604333a75ee90657152fbfc8f21ec163ad749d7dfada2e4eec",
+      "previous": "74b28da3c2af3e604333a75ee90657152fbfc8f21ec163ad749d7dfada2e4eec",
+      "status": "byte-identical"
+    },
+    "adaptation_forest_regions.csv": {
+      "rebuilt": "d74fbdeea1e364d1143415a17d1824c3dd7aa44a56b91843cbaacc2c8103d12a",
+      "previous": "d74fbdeea1e364d1143415a17d1824c3dd7aa44a56b91843cbaacc2c8103d12a",
+      "status": "byte-identical"
+    },
+    "adaptation_forest_regions_family_deletions.csv": {
+      "rebuilt": "806864d1a47bfdee221118de2b83fe1c93bcc89897f7940ad9c7cf5a826ad42b",
+      "previous": "806864d1a47bfdee221118de2b83fe1c93bcc89897f7940ad9c7cf5a826ad42b",
+      "status": "byte-identical"
+    },
+    "adaptation_forest_regions_shared.csv": {
+      "rebuilt": "188f3c22893dadc66bb08bdbbae7d3438a60af3e150b0c1667b9fefc00ba4d53",
+      "previous": "188f3c22893dadc66bb08bdbbae7d3438a60af3e150b0c1667b9fefc00ba4d53",
+      "status": "byte-identical"
+    },
+    "adaptation_forest_regions_substantial.csv": {
+      "rebuilt": "0c50224bc786d49c0a08be5dfc96329dc245b26034f8b9fb57962eb01b666c3e",
+      "previous": "0c50224bc786d49c0a08be5dfc96329dc245b26034f8b9fb57962eb01b666c3e",
+      "status": "byte-identical"
+    },
+    "adaptation_matched_pairs.csv": {
+      "rebuilt": "0710256aa0a1f95896aa8160cfff7b5597fddd36e252ad125a24b1961144f13e",
+      "previous": "0710256aa0a1f95896aa8160cfff7b5597fddd36e252ad125a24b1961144f13e",
+      "status": "byte-identical"
+    },
+    "adaptation_matched_pairs_family_deletions.csv": {
+      "rebuilt": "ee298fe0b48ce1c53ea8350fd57d17eb2642c5d9a4cdcffe0a6e72c694b6a1ed",
+      "previous": "ee298fe0b48ce1c53ea8350fd57d17eb2642c5d9a4cdcffe0a6e72c694b6a1ed",
+      "status": "byte-identical"
+    },
+    "adaptation_matched_pairs_shared.csv": {
+      "rebuilt": "c48d622dea575b1c3b4abb00d3642331a452fc6f981125b52afdb5974f2e24d4",
+      "previous": "c48d622dea575b1c3b4abb00d3642331a452fc6f981125b52afdb5974f2e24d4",
+      "status": "byte-identical"
+    },
+    "adaptation_matched_pairs_substantial.csv": {
+      "rebuilt": "0d976b69ee710961bcfd88504e0e2f9704aa4238324591ca1f990457c34bafbb",
+      "previous": "0d976b69ee710961bcfd88504e0e2f9704aa4238324591ca1f990457c34bafbb",
+      "status": "byte-identical"
+    },
+    "adaptation_rosters.csv": {
+      "rebuilt": "d78237861bfdc3586558643c76007a37f71a07b0af23ed83090424e6a7e82422",
+      "previous": "d78237861bfdc3586558643c76007a37f71a07b0af23ed83090424e6a7e82422",
+      "status": "byte-identical"
+    },
+    "adaptation_trait_null.csv": {
+      "rebuilt": "24dde14be3ba4b5547fedae676e44ba8f0b1feb2c455cbe1218e561d2595cbc6",
+      "previous": "24dde14be3ba4b5547fedae676e44ba8f0b1feb2c455cbe1218e561d2595cbc6",
+      "status": "byte-identical"
+    },
+    "adaptation_trait_null_family_deletions.csv": {
+      "rebuilt": "7422de425ad292dd0cda1a7de73f8e4fd6f891f27b531d5fda130c2fbf9d37d9",
+      "previous": "7422de425ad292dd0cda1a7de73f8e4fd6f891f27b531d5fda130c2fbf9d37d9",
+      "status": "byte-identical"
+    },
+    "adaptation_trait_null_shared.csv": {
+      "rebuilt": "f9852e67d6f9076171bcd9544f4aa9cb510c2a8b8fed0fe6ec350e794f26c369",
+      "previous": "f9852e67d6f9076171bcd9544f4aa9cb510c2a8b8fed0fe6ec350e794f26c369",
+      "status": "byte-identical"
+    },
+    "adaptation_trait_null_substantial.csv": {
+      "rebuilt": "d4a603234330e0b194d973baeb8041f0337236a5fc47e9eada62ce3309d0d8d8",
+      "previous": "d4a603234330e0b194d973baeb8041f0337236a5fc47e9eada62ce3309d0d8d8",
+      "status": "byte-identical"
+    },
+    "adaptation_transfer.png": {
+      "rebuilt": "604f51f4d4371b3b22f4d4b60cac0f7ed8fc62d5da393c3842ec534c39445eb6",
+      "previous": "604f51f4d4371b3b22f4d4b60cac0f7ed8fc62d5da393c3842ec534c39445eb6",
+      "status": "byte-identical"
+    },
+    "forest_guild_predictions.csv": {
+      "rebuilt": "026f9353954a82e470b716eae267c28955ff0bfd4708c84e4d4ddfffdb676f78",
+      "previous": "026f9353954a82e470b716eae267c28955ff0bfd4708c84e4d4ddfffdb676f78",
+      "status": "byte-identical"
+    },
+    "forest_guild_predictions_family.csv": {
+      "rebuilt": "1c0fd9cbcf4a98ebd2ba6ae3786ee956535d147989b2d15c19d948ae882f1fb0",
+      "previous": "1c0fd9cbcf4a98ebd2ba6ae3786ee956535d147989b2d15c19d948ae882f1fb0",
+      "status": "byte-identical"
+    },
+    "forest_guild_scores.csv": {
+      "rebuilt": "76d7fb78125474f1d2edfddc137330e5c22af3b0faca13c88f87616242a8b5cb",
+      "previous": "76d7fb78125474f1d2edfddc137330e5c22af3b0faca13c88f87616242a8b5cb",
+      "status": "byte-identical"
+    },
+    "forest_guild_scores_family.csv": {
+      "rebuilt": "b71756eea2b0719b1428c6abffbe417a17b83590ad675ad8721b0bd7119d17fb",
+      "previous": "b71756eea2b0719b1428c6abffbe417a17b83590ad675ad8721b0bd7119d17fb",
+      "status": "byte-identical"
+    },
+    "habitat_transfer_results.csv": {
+      "rebuilt": "a998ee426b3228ad6bfb21d9d744dfe2a269babdd6204f152f1b8bfafddcfdf0",
+      "previous": "a998ee426b3228ad6bfb21d9d744dfe2a269babdd6204f152f1b8bfafddcfdf0",
+      "status": "byte-identical"
+    },
+    "habitat_transfer_species.csv": {
+      "rebuilt": "ec4fae81769be2910d4ce6d4ea48fa3c8f172fb2767862956c5108e96cf5032f",
+      "previous": "ec4fae81769be2910d4ce6d4ea48fa3c8f172fb2767862956c5108e96cf5032f",
+      "status": "byte-identical"
+    },
+    "independent_paths_results.csv": {
+      "rebuilt": "d1efe1dd650449d45733a3bb4becf41678a01a2f46e9fdec0f971da310867d8c",
+      "previous": "d1efe1dd650449d45733a3bb4becf41678a01a2f46e9fdec0f971da310867d8c",
+      "status": "byte-identical"
+    },
+    "observed_vertical_results.csv": {
+      "rebuilt": "279b22549841e7e81e5d8844e03ca1d2e3c048c4ee38b2fea003665ed14dfa7e",
+      "previous": "279b22549841e7e81e5d8844e03ca1d2e3c048c4ee38b2fea003665ed14dfa7e",
+      "status": "byte-identical"
+    },
+    "observed_vertical_species.csv": {
+      "rebuilt": "cd145c4a0923e57b7bcfcc3341e8e3dea7e27318a52ee671ac0c3b45d81dd6c2",
+      "previous": "cd145c4a0923e57b7bcfcc3341e8e3dea7e27318a52ee671ac0c3b45d81dd6c2",
+      "status": "byte-identical"
+    },
+    "overlap_divergence.csv": {
+      "rebuilt": "cbc77eddc3ffe9b1de7d0ffdebe2296909f821060bb314d8a3d30345be2c4e9a",
+      "previous": "cbc77eddc3ffe9b1de7d0ffdebe2296909f821060bb314d8a3d30345be2c4e9a",
+      "status": "byte-identical"
+    },
+    "pairs.csv": {
+      "rebuilt": "40c1bdaa4da4e4fe106f50f04e7da54aa55830706c00733491643916b8362930",
+      "previous": "40c1bdaa4da4e4fe106f50f04e7da54aa55830706c00733491643916b8362930",
+      "status": "byte-identical"
+    },
+    "phylo_null_results.csv": {
+      "rebuilt": "5ba077c485d01dfc3c2cc19304cd7a3458dc89e50ae3b026d971a873e7448adb",
+      "previous": "5ba077c485d01dfc3c2cc19304cd7a3458dc89e50ae3b026d971a873e7448adb",
+      "status": "byte-identical"
+    },
+    "predictive_null_draws_common_external.csv": {
+      "rebuilt": "a293698a87772fae0a362a11b769a87d329b60bfe7c2502239fe61841a66cf8b",
+      "previous": "a293698a87772fae0a362a11b769a87d329b60bfe7c2502239fe61841a66cf8b",
+      "status": "byte-identical"
+    },
+    "predictive_null_draws_original.csv": {
+      "rebuilt": "cbbcd525cdbd944837c5a9219383db0a1ed01d680a495e8a5194faff9cef4fca",
+      "previous": "cbbcd525cdbd944837c5a9219383db0a1ed01d680a495e8a5194faff9cef4fca",
+      "status": "byte-identical"
+    },
+    "predictive_phylo_null.csv": {
+      "rebuilt": "5332641cec28ac652d3c7d8355f2d3d14f4e6f1dfba606e17cee7b1e202d5a21",
+      "previous": "5332641cec28ac652d3c7d8355f2d3d14f4e6f1dfba606e17cee7b1e202d5a21",
+      "status": "byte-identical"
+    },
+    "regional_na_guild_contrasts.csv": {
+      "rebuilt": "355836b5f0556cda4e0fc00a634e5ac82861326e4939ec4873c6d0b325c9552b",
+      "previous": "355836b5f0556cda4e0fc00a634e5ac82861326e4939ec4873c6d0b325c9552b",
+      "status": "byte-identical"
+    },
+    "regional_na_guild_coverage.csv": {
+      "rebuilt": "1ec75bc8297f7819c64b243421e4ff6e1bc92e826c2118dc4ebb143e881ab721",
+      "previous": "1ec75bc8297f7819c64b243421e4ff6e1bc92e826c2118dc4ebb143e881ab721",
+      "status": "byte-identical"
+    },
+    "regional_r50_guild_contrasts.csv": {
+      "rebuilt": "ee0178449a30bfd476b2b133d7a1e2dff4b2f64a9cbafa1ac2d32d0c1f8818df",
+      "previous": "ee0178449a30bfd476b2b133d7a1e2dff4b2f64a9cbafa1ac2d32d0c1f8818df",
+      "status": "byte-identical"
+    },
+    "regional_r50_guild_coverage.csv": {
+      "rebuilt": "29d54c5ec7e0047dc56129b24be3e010442125a6b89372911339951525ab9b81",
+      "previous": "29d54c5ec7e0047dc56129b24be3e010442125a6b89372911339951525ab9b81",
+      "status": "byte-identical"
+    },
+    "scores.csv": {
+      "rebuilt": "574cc63d902d4f3b80292292290547df90803c48c521e0e374c965d0921673f1",
+      "previous": "574cc63d902d4f3b80292292290547df90803c48c521e0e374c965d0921673f1",
+      "status": "byte-identical"
+    },
+    "vertical_cluster_intervals.csv": {
+      "rebuilt": "5dbb934a6a2e11f6ff9a6e67f5120b47cfaae0c08613fda2b78160408ccfb38f",
+      "previous": "5dbb934a6a2e11f6ff9a6e67f5120b47cfaae0c08613fda2b78160408ccfb38f",
+      "status": "byte-identical"
+    },
+    "vertical_response_transfer.png": {
+      "rebuilt": "3e8b9cd67dae587a8fb1afe0146e967c65defdd0579524e48a91e1c2dd124743",
+      "previous": "3e8b9cd67dae587a8fb1afe0146e967c65defdd0579524e48a91e1c2dd124743",
+      "status": "byte-identical"
+    }
+  },
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.8",
+    "biopython": "1.88",
+    "python-docx": "1.2.0"
+  },
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "input_mode": "downloaded"
+}

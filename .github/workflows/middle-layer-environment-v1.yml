@@ -1,0 +1,30 @@
+name: Middle-layer environment diagnostic v1
+on:
+  workflow_dispatch:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths:
+      - .github/workflows/middle-layer-environment-v1.yml
+      - prospective/macro_community_fd/wing_call_transfer/multicontinent_strata_profiles/middle_layer_environment_v1.py
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independently replay fixed counts and inspect source manifests
+        run: python prospective/macro_community_fd/wing_call_transfer/multicontinent_strata_profiles/middle_layer_environment_v1.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: middle-layer-environment-v1
+          path: middle_layer_environment_v1/report.json
+          if-no-files-found: warn
+          retention-days: 90

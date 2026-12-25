@@ -1,0 +1,124 @@
+name: AfroBaT pre-imputation source and taxonomic support audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths:
+      - .github/workflows/afrobat-family-support-source-v1.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pandas==3.0.0
+      - name: Inspect only original non-imputed feeding tables
+        run: |
+          python - <<'PY'
+          import hashlib,io,json,pathlib,re,zipfile
+          import pandas as pd,requests
+          out=pathlib.Path("afrobat_source");out.mkdir(exist_ok=True)
+          report={"status":"START","protocol_commit":"bb679c234fde982d03cf75f94b282422e65b0e2a","collection_doi":"10.6084/m9.figshare.c.6272838.v1","ecological_fit":False,"behavioral_independence_established":False,"tables":[]}
+          def save():
+              (out/"report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+"\n",encoding="utf-8")
+          def get(url):
+              r=requests.get(url,timeout=(15,60));r.raise_for_status();return r
+          def require(ok,msg):
+              if not ok:raise ValueError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def relevant(name):
+              n=name.lower()
+              return bool(re.search(r"feeding.?space|feeding.?strategy|foraging.?habitat|trophic.?guild|read.?me",n)) and n.endswith((".csv",".txt",".md"))
+          def inspect(name,b):
+              entry={"name":name,"bytes":len(b),"sha256":sha(b)}
+              if name.lower().endswith((".txt",".md")):
+                  # README documentation only; do not output data records.
+                  entry["documentation"]=b.decode("utf-8-sig",errors="replace")[:12000]
+              else:
+                  try:
+                      decoded=b.decode("utf-8-sig",errors="strict");encoding="utf-8-sig"
+                  except UnicodeDecodeError:
+                      decoded=b.decode("cp1252",errors="strict");encoding="cp1252"
+                  entry["encoding"]=encoding
+                  d=pd.read_csv(io.StringIO(decoded),sep=None,engine="python",dtype=str)
+                  require(len(d.columns)>=2 and len(d)<=10000,"unexpected trait table shape")
+                  entry["rows"]=len(d)
+                  entry["columns"]=[]
+                  for c in d:
+                      v=d[c].dropna();e={"name":str(c),"missing":int(d[c].isna().sum()),"distinct":int(v.nunique())}
+                      if v.nunique()<=12 and not re.search(r"species|taxon|reference|source|author|citation|genus",str(c),re.I):
+                          e["levels"]={str(k):int(n) for k,n in v.value_counts().items()}
+                      entry["columns"].append(e)
+                  # Exact-name overlap only, never infer class or look at trait-outcome association.
+                  lookup=[]
+                  for c in d:
+                      if re.fullmatch(r"species|scientific.?name|binomial|species.?name",str(c),re.I):
+                          s=set(d[c].dropna().str.lower().str.strip().str.replace(r"\s+","_",regex=True))
+                          lookup.append({"field":str(c),"matched_africa_species":len(s&africa),"matched_families":int(roster[roster.species.isin(s)].family.nunique())})
+                  entry["exact_name_overlap"]=lookup
+              report["tables"].append(entry)
+          save()
+          try:
+              p=pathlib.Path("prospective/macro_community_fd/wing_call_transfer/work/v55b_global/macro_fd_v55b_predictions.csv")
+              require(sha(p.read_bytes())=="f6b1aaace52dcbc1b50b3397b0019c6079f657698bd74fef91f7df83d98f4aaf","V55B input mismatch")
+              roster=pd.read_csv(p).query("design=='primary24' and cohort=='full' and region=='Africa'")[["species","family"]].drop_duplicates()
+              africa=set(roster.species);report["fixed_africa_roster"]={"species":len(africa),"families":int(roster.family.nunique())}
+              # Public versioned collection; use current listing only if same published collection v1.
+              root="https://api.figshare.com/v2"
+              coll=get(root+"/collections/6272838").json()
+              report["collection_metadata"]={k:coll.get(k) for k in ("id","title","doi","version","url_public_html")}
+              require(coll.get("version")==1 or str(coll.get("doi","")).endswith(".v1"),"collection version not pinned")
+              articles=get(root+"/collections/6272838/articles?page_size=100").json()
+              report["article_inventory"]=[{k:a.get(k) for k in ("id","title","doi","version")} for a in articles]
+              candidates=[a for a in articles if re.search(r"pre[-_ ]?imputation|before.?imputation",str(a.get("title","")),re.I)]
+              require(len(candidates)==1,"pre-imputation article not uniquely identified")
+              a=candidates[0]
+              ver=a.get("version") or 1
+              meta=get(root+f"/articles/{a['id']}/versions/{ver}").json()
+              report["original_article"]={k:meta.get(k) for k in ("id","title","doi","version","license")}
+              require(re.search(r"pre[-_ ]?imputation|before.?imputation",str(meta.get("title","")),re.I),"incorrect original data article")
+              files=meta.get("files",[]);report["file_inventory"]=[{k:f.get(k) for k in ("id","name","size","computed_md5","supplied_md5")} for f in files]
+              chosen=[f for f in files if relevant(f["name"]) or (f["name"].lower().endswith(".zip") and not re.search(r"final|post.?imput|sdm",f["name"],re.I))]
+              require(bool(chosen),"no original feeding resources")
+              for f in chosen:
+                  require(int(f["size"])<=30_000_000,"resource exceeds bounded source audit")
+                  require(f["id"]==41975886 and f["name"]=="AfroBaT pre-imputation dataset.zip","unexpected public file ID/name")
+                  require(int(f["size"])==97758 and f["computed_md5"]=="6e9870a4801695a53f4eb1fb130d8ee0","public file metadata changed")
+                  url=f.get("downloadUrl") or f.get("download_url") or "https://figshare.com/ndownloader/files/41975886"
+                  report["download_url"]=url
+                  b=get(url).content
+                  require(len(b)==int(f["size"]),"byte size mismatch")
+                  require(sha(b)=="1635591523c08c3560bf5f2f81d0f7184c8ae7dcb54552601bbc709ae820e7d1","retrieved source SHA256 changed")
+                  md5=f.get("computed_md5") or f.get("supplied_md5")
+                  require(bool(md5) and hashlib.md5(b).hexdigest()==md5,"source checksum mismatch")
+                  report.setdefault("downloads",[]).append({"id":f["id"],"name":f["name"],"sha256":sha(b),"md5":md5})
+                  if f["name"].lower().endswith(".zip"):
+                      with zipfile.ZipFile(io.BytesIO(b)) as z:
+                          report.setdefault("zip_members",[]).extend(z.namelist())
+                          for m in z.infolist():
+                              if relevant(m.filename):
+                                  require(m.file_size<=10_000_000,"member too large")
+                                  inspect(m.filename,z.read(m))
+                  else:inspect(f["name"],b)
+              require(any(t["name"].lower().endswith(".csv") for t in report["tables"]),"no relevant CSV parsed")
+              report["status"]="SOURCE_REVIEW_REQUIRED"
+              report["note"]="No open/narrow assignment or ecological fit; review exact ontology and row-level references before admission."
+          except Exception as e:
+              report.update(status="SOURCE_STOP",error=type(e).__name__+": "+str(e)[:500])
+          save()
+          print("AFROBAT_SOURCE_REPORT="+json.dumps(report,ensure_ascii=False,allow_nan=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: afrobat-source-audit
+          path: afrobat_source/report.json
+          if-no-files-found: error
+          retention-days: 90

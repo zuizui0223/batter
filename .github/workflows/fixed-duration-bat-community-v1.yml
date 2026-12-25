@@ -1,0 +1,42 @@
+name: Fixed-duration bat community support
+on:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths:
+      - '.github/workflows/fixed-duration-bat-community-v1.yml'
+      - 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/fixed_duration_community/deployment_audit.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  deployment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MegaPast2Future/PHYLACINE_1.2
+          ref: db6f0a5584ef5b0d899770d231476c6589cb16b8
+          path: phylacine
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /Data/Ranges/Spatial_metadata.csv
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 numpy==2.2.6 pyproj==3.7.1 requests==2.32.5
+      - name: Retrieve verified old receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15691238550/zip > prior.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15688944514/zip > expanded.zip
+      - run: python 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/fixed_duration_community/deployment_audit.py' --prior prior.zip --metadata phylacine/Data/Ranges/Spatial_metadata.csv --environment expanded.zip --out deployment_receipt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fixed-duration-bat-community-v1
+          path: deployment_receipt/
+          if-no-files-found: error

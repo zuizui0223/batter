@@ -1,0 +1,505 @@
+{
+  "design": "fdcaab181fa785738f7635a40a84598ed7f6164a",
+  "code": "4bca80d56d47db401b808c573224629e5db1df6e",
+  "workflow": "f64910a5eaf4b67ded36f4eb9a35c6ccce59c8c4",
+  "run": 47042548197,
+  "job": 144034241420,
+  "artifact_id": 15689536093,
+  "independent_audit": {
+    "archive_sha256": "be470945a821953bf677c1f58feb0fc26299bab19d16a96bb80b17c11aad4e8f",
+    "archive_bytes": 735066,
+    "crc": "PASS",
+    "members": {
+      "edges.csv": "0701bc08ca907c27c84a0ff204c0e46a47efa5a460c0c0969b13010fdef4f254",
+      "regional_null_draws.csv": "ce92f77f52ce479b1c9b39822f67ac2467247d04c24ca326a5decd3504e99ffe",
+      "result.json": "922a597d841ec09b4339b9900208d5068cc75744eb96ece68ab2ed2a5894a11c"
+    },
+    "checks": 66,
+    "max_arithmetic_error": 1.4654943925052066e-13,
+    "scope": "Independent CSV arithmetic, contrast WLS, predictions, prior null and split discrepancy; not new independent source/tree or permutation-generation execution."
+  },
+  "status": "COMPLETE",
+  "range_audit": {
+    "positive_maps": 1141,
+    "zero_maps": 21,
+    "occupied_cells": 15206,
+    "range_count_sum": 335117
+  },
+  "tree_count": 20,
+  "ensemble_clades": 8616,
+  "edges": 3984,
+  "zero_edges": 454,
+  "support": [
+    {
+      "region": "Africa",
+      "eligible_cells": 538,
+      "edges": 843,
+      "zero_species_edges": 48,
+      "blockpairs": 101,
+      "species": 190,
+      "admit": true
+    },
+    {
+      "region": "East_Asia",
+      "eligible_cells": 608,
+      "edges": 949,
+      "zero_species_edges": 67,
+      "blockpairs": 128,
+      "species": 211,
+      "admit": true
+    },
+    {
+      "region": "North_America",
+      "eligible_cells": 453,
+      "edges": 664,
+      "zero_species_edges": 268,
+      "blockpairs": 103,
+      "species": 162,
+      "admit": true
+    },
+    {
+      "region": "South_America",
+      "eligible_cells": 888,
+      "edges": 1528,
+      "zero_species_edges": 71,
+      "blockpairs": 144,
+      "species": 273,
+      "admit": true
+    }
+  ],
+  "strata": {
+    "global_area": {
+      "strata": 4,
+      "movable_species": 1141,
+      "min_size": 281,
+      "max_size": 290
+    },
+    "regional_pool": {
+      "strata": 28,
+      "movable_species": 1137,
+      "min_size": 1,
+      "max_size": 103
+    },
+    "regional_occupancy": {
+      "strata": 24,
+      "movable_species": 1141,
+      "min_size": 2,
+      "max_size": 197
+    },
+    "regional_species_pool_sizes": {
+      "Africa": 192,
+      "East_Asia": 215,
+      "North_America": 175,
+      "South_America": 273
+    }
+  },
+  "prior_edge_replay": 8.881784197001252e-16,
+  "prior_dated_replay": 1.7763568394002505e-15,
+  "prior_null_replay": 1.1657883859650386e-16,
+  "observed_S": {
+    "pooled": 0.004056705225556777,
+    "Africa": 0.0002964378999222514,
+    "East_Asia": 0.006599882342518319,
+    "North_America": -0.0011410850503083439,
+    "South_America": -0.0019556582010096454
+  },
+  "observed_mean_Y": 0.05537655096332077,
+  "schemes": {
+    "global_area": {
+      "expected_S": {
+        "pooled": 0.00038636236252708264,
+        "Africa": 0.0005277191365753378,
+        "East_Asia": -0.0003689379350044391,
+        "North_America": -0.000807674295837081,
+        "South_America": -0.0004019395063912902
+      },
+      "null_95": {
+        "pooled": [
+          -0.001996605691334596,
+          0.0028083654943571244
+        ],
+        "Africa": [
+          -0.0052227907426636334,
+          0.006247852359256679
+        ],
+        "East_Asia": [
+          -0.007162127790707029,
+          0.006577627621957783
+        ],
+        "North_America": [
+          -0.0037674975336711657,
+          0.0021753734500636343
+        ],
+        "South_America": [
+          -0.002078518102290718,
+          0.0012919377332802852
+        ]
+      },
+      "regional_residual_S": {
+        "Africa": -0.0002312812366530864,
+        "East_Asia": 0.006968820277522758,
+        "North_America": -0.00033341075447126283,
+        "South_America": -0.0015537186946183552
+      },
+      "regional_S_MSE": 0.000012785787896010952,
+      "regional_sign_matches": 3,
+      "joint_regional_discrepancy": {
+        "statistic": 1.904470067254402,
+        "p": 0.20359281437125748,
+        "calibration_mean": [
+          0.0006190063311562586,
+          -0.00045232797919676044,
+          -0.0008109448813563404,
+          -0.00042806755190735794
+        ],
+        "calibration_sd": [
+          0.002836750650737628,
+          0.003702977769496776,
+          0.0015335092385966693,
+          0.0008656590812428105
+        ],
+        "test_null_interval": [
+          0.5104831107412464,
+          2.672495664392304
+        ]
+      },
+      "centered_regional_discrepancy": {
+        "statistic": 2.0191986645917686,
+        "p": 0.1217564870259481,
+        "calibration_mean": [
+          0.0008870898514823092,
+          -0.0001842444588707103,
+          -0.0005428613610302903,
+          -0.00015998403158130743
+        ],
+        "calibration_sd": [
+          0.0023090148070933113,
+          0.0028893801565523128,
+          0.0016462237458889919,
+          0.0014057736027498124
+        ],
+        "test_null_interval": [
+          0.3370145764549385,
+          2.6764852482937935
+        ]
+      }
+    },
+    "regional_pool": {
+      "expected_S": {
+        "pooled": 0.0013826962926589345,
+        "Africa": 0.00008024583818817425,
+        "East_Asia": 0.0005416297783195042,
+        "North_America": 0.0005369830582678444,
+        "South_America": -0.0002567190351032008
+      },
+      "null_95": {
+        "pooled": [
+          -0.0009028078773376433,
+          0.0035907828365983534
+        ],
+        "Africa": [
+          -0.005339330608775196,
+          0.005511895292390847
+        ],
+        "East_Asia": [
+          -0.007124402840020238,
+          0.008070483404231027
+        ],
+        "North_America": [
+          -0.0025848288311560125,
+          0.0033845967775912446
+        ],
+        "South_America": [
+          -0.0018557475011939885,
+          0.0014046494342097784
+        ]
+      },
+      "regional_residual_S": {
+        "Africa": 0.00021619206173407714,
+        "East_Asia": 0.0060582525641988145,
+        "North_America": -0.0016780681085761884,
+        "South_America": -0.0016989391659064446
+      },
+      "regional_S_MSE": 0.000010612867501412423,
+      "regional_sign_matches": 3,
+      "joint_regional_discrepancy": {
+        "statistic": 2.057407757263674,
+        "p": 0.16966067864271456,
+        "calibration_mean": [
+          -0.000021240372133608044,
+          0.0006526203367375851,
+          0.00046131789463483766,
+          -0.0002931021404737715
+        ],
+        "calibration_sd": [
+          0.0026902719649836283,
+          0.0038028364033515136,
+          0.0014866105646682566,
+          0.0008080829163136102
+        ],
+        "test_null_interval": [
+          0.5426886505903343,
+          2.793991247034086
+        ]
+      },
+      "centered_regional_discrepancy": {
+        "statistic": 1.7561478391559295,
+        "p": 0.2215568862275449,
+        "calibration_mean": [
+          -0.00022113930182486892,
+          0.0004527214070463241,
+          0.00026141896494357683,
+          -0.000493001070165032
+        ],
+        "calibration_sd": [
+          0.0022492771073282392,
+          0.002959469910112665,
+          0.0016861383949063659,
+          0.0013850901555528066
+        ],
+        "test_null_interval": [
+          0.405088188092372,
+          2.824559470680126
+        ]
+      }
+    },
+    "regional_occupancy": {
+      "expected_S": {
+        "pooled": 0.0018007671589267615,
+        "Africa": 0.00024389356133530516,
+        "East_Asia": 0.0003520247016225125,
+        "North_America": 0.0014880725703616587,
+        "South_America": 0.00009844945931275929
+      },
+      "null_95": {
+        "pooled": [
+          -0.000373603656567091,
+          0.00396045635284591
+        ],
+        "Africa": [
+          -0.005107717421842032,
+          0.005733420764337151
+        ],
+        "East_Asia": [
+          -0.007477175239878809,
+          0.007467943204675096
+        ],
+        "North_America": [
+          -0.001137238623711774,
+          0.0038683638270695987
+        ],
+        "South_America": [
+          -0.0015388316867497298,
+          0.0017656093851220812
+        ]
+      },
+      "regional_residual_S": {
+        "Africa": 0.00005254433858694623,
+        "East_Asia": 0.006247857640895806,
+        "North_America": -0.0026291576206700024,
+        "South_America": -0.0020541076603224047
+      },
+      "regional_S_MSE": 0.000012542578520734996,
+      "regional_sign_matches": 2,
+      "joint_regional_discrepancy": {
+        "statistic": 2.4041963149516583,
+        "p": 0.07784431137724551,
+        "calibration_mean": [
+          0.00039914800752429216,
+          0.00047167763976792336,
+          0.0015516307582254406,
+          0.00008391888438896959
+        ],
+        "calibration_sd": [
+          0.0026955833426834082,
+          0.003761651829818952,
+          0.0012652429843756315,
+          0.0008483404922944595
+        ],
+        "test_null_interval": [
+          0.572635556173997,
+          2.8185378309325606
+        ]
+      },
+      "centered_regional_discrepancy": {
+        "statistic": 2.0229856882011363,
+        "p": 0.17165668662674652,
+        "calibration_mean": [
+          -0.00022744581495236438,
+          -0.00015491618270873319,
+          0.0009250369357487835,
+          -0.0005426749380876868
+        ],
+        "calibration_sd": [
+          0.0022776867004520676,
+          0.002927463467307303,
+          0.001490873737480393,
+          0.001326585465797728
+        ],
+        "test_null_interval": [
+          0.3985214344957803,
+          2.8723995836235914
+        ]
+      }
+    }
+  },
+  "prediction_comparison": {
+    "B_vs_A": {
+      "MSE_A": 0.0010769329732066414,
+      "MSE_B": 0.0005549309776180176,
+      "gain": 0.0005220019955886238,
+      "relative_gain": 0.48471168454832175,
+      "positive_blocks": 351,
+      "blockpairs": 476,
+      "regional_gain": {
+        "Africa": 0.00007368795724740324,
+        "East_Asia": 0.0005477801998898731,
+        "North_America": 0.0014038775968001223,
+        "South_America": 0.0000626622284170968
+      },
+      "regional_MSE": {
+        "Africa": {
+          "A": 0.0002988468316435487,
+          "B": 0.00022515887439614546
+        },
+        "East_Asia": {
+          "A": 0.002074790802935077,
+          "B": 0.001527010603045204
+        },
+        "North_America": {
+          "A": 0.0017959606527832416,
+          "B": 0.00039208305598311945
+        },
+        "South_America": {
+          "A": 0.00013813360546469848,
+          "B": 0.00007547137704760169
+        }
+      },
+      "omit_region_gain_range": [
+        0.0002280434618514577,
+        0.0006751152513124662
+      ],
+      "conditional_blockpair_bootstrap_95": [
+        0.0004155724454320936,
+        0.0006432929606520588
+      ],
+      "weight_replay_error": 1.0842021724855044e-19
+    },
+    "C_vs_A": {
+      "MSE_A": 0.0010769329732066414,
+      "MSE_B": 0.0005881541282473985,
+      "gain": 0.000488778844959243,
+      "relative_gain": 0.4538618995979579,
+      "positive_blocks": 347,
+      "blockpairs": 476,
+      "regional_gain": {
+        "Africa": 0.0000671971946895099,
+        "East_Asia": 0.0005840757883110921,
+        "North_America": 0.0012421057675917242,
+        "South_America": 0.00006173662924464611
+      },
+      "regional_MSE": {
+        "Africa": {
+          "A": 0.0002988468316435487,
+          "B": 0.0002316496369540388
+        },
+        "East_Asia": {
+          "A": 0.002074790802935077,
+          "B": 0.001490715014623985
+        },
+        "North_America": {
+          "A": 0.0017959606527832416,
+          "B": 0.0005538548851915176
+        },
+        "South_America": {
+          "A": 0.00013813360546469848,
+          "B": 0.00007639697622005236
+        }
+      },
+      "omit_region_gain_range": [
+        0.00023766987074841603,
+        0.0006311262501974421
+      ],
+      "conditional_blockpair_bootstrap_95": [
+        0.0003896026442705617,
+        0.0005982163417595998
+      ],
+      "weight_replay_error": 0
+    },
+    "B_vs_A_half1": {
+      "MSE_A": 0.0010757220766637297,
+      "MSE_B": 0.0005510463353001099,
+      "gain": 0.00052467574136362,
+      "relative_gain": 0.4877428405958367,
+      "positive_blocks": 350,
+      "blockpairs": 476,
+      "regional_gain": {
+        "Africa": 0.00006989704385104215,
+        "East_Asia": 0.0005498584988637164,
+        "North_America": 0.0014168976215999931,
+        "South_America": 0.00006204980113972799
+      },
+      "regional_MSE": {
+        "Africa": {
+          "A": 0.0002978350521865457,
+          "B": 0.00022793800833550355
+        },
+        "East_Asia": {
+          "A": 0.0020626197260028858,
+          "B": 0.0015127612271391693
+        },
+        "North_America": {
+          "A": 0.0018037990552788395,
+          "B": 0.00038690143367884624
+        },
+        "South_America": {
+          "A": 0.00013863447318664848,
+          "B": 0.00007658467204692047
+        }
+      },
+      "omit_region_gain_range": [
+        0.0002272684479514955,
+        0.0006788843881049173
+      ],
+      "weight_replay_error": 1.0842021724855044e-19
+    },
+    "B_vs_A_half2": {
+      "MSE_A": 0.0010785868375792747,
+      "MSE_B": 0.0005594358472785703,
+      "gain": 0.0005191509903007044,
+      "relative_gain": 0.48132516753668203,
+      "positive_blocks": 350,
+      "blockpairs": 476,
+      "regional_gain": {
+        "Africa": 0.00007741577803593282,
+        "East_Asia": 0.0005451007519703685,
+        "North_America": 0.0013908383587099456,
+        "South_America": 0.00006324907248657046
+      },
+      "regional_MSE": {
+        "Africa": {
+          "A": 0.000300277958130269,
+          "B": 0.0002228621800943362
+        },
+        "East_Asia": {
+          "A": 0.002087945424318058,
+          "B": 0.0015428446723476897
+        },
+        "North_America": {
+          "A": 0.0017884101523508644,
+          "B": 0.0003975717936409189
+        },
+        "South_America": {
+          "A": 0.00013771381551790673,
+          "B": 0.00007446474303133626
+        }
+      },
+      "omit_region_gain_range": [
+        0.00022858853416429063,
+        0.000671118296238749
+      ],
+      "weight_replay_error": 0
+    }
+  },
+  "primary_gate": false
+}
