@@ -5,7 +5,7 @@
 | フォルダ | 中身 |
 |---|---|
 | [database](database/README.md) | **コウモリの上下利用データベース v1.2**。54地点・329種の層別の記録に、形質、食べ物、森の構造、出現地点、録音、全結果の一覧をつないだ。29表、約91万行 |
-| [analysis](analysis/README.md) | いま使っている統合解析。主解析は [complete_v1](analysis/complete_v1/RESULT.md)、追加資料は [new_sources_v1](analysis/new_sources_v1/RESULT.md)、同時モデルと地図は [CURRENT](analysis/voice_bone_v1/joint_open/CURRENT.md) |
+| [analysis](analysis/README.md) | いま使っている統合解析。**全結果のまとめは [integrated_v1](analysis/integrated_v1/RESULT.md)**。主解析は [complete_v1](analysis/complete_v1/RESULT.md)、追加資料は [new_sources_v1](analysis/new_sources_v1/RESULT.md)、同時モデルと地図は [CURRENT](analysis/voice_bone_v1/joint_open/CURRENT.md) |
 | [legacy](legacy/README.md) | 今は使わないもの。消さずに置いてある |
 
 ## わかっていること
@@ -16,7 +16,7 @@
 | 第3指が第5指より長い種ほど上 | .50（34森林103種8科）。ヘラコウモリ科を除くと .39（20森林68種） | 全体は強い、除くと中 |
 | 果実食の中では、木の実を多く食べる種ほど上 | .59（23森林24種） | 中 |
 | 狭い帯域で鳴く虫食いの種ほど上 | .46（10森林40種）。値を補うと .41（42種）。欧州の鉄塔48基の高空では .68〜.80 | 弱い〜中 |
-| 遠くを探る声（長く、低く、狭い）の虫食いの種ほど、森の高い所と林冠の上を使う | 録音機を使わない網と目視だけで .71（5地域29種） | 中〜強い（後から選んだ組。系統を入れても P=.0045） |
+| 声が低い虫食いの種ほど、森の高い所と林冠の上を使う。体重では説明できない | 録音機を使わない網と目視だけで .82（5地域29種）。体重をそろえて .70 | 強いが、後から選んだ組 |
 
 「強い」は、28の検定で補正しても残ったもの。「中」は、単独の検定では支持されるもの。「弱い〜中」は、種や値の選び方で基準の前後を動くもの。森の高さ、被覆率、気温がこの関係を変えるという証拠はない。
 
