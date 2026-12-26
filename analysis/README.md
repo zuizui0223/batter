@@ -32,3 +32,5 @@
 
 ## 再計算
 `meta_v1/analyse.py` → 各フォルダの `run.py` など（順は各 `RESULT.md`、`fd_map_v1` は `fd.py`→`check_rule.py`→`map_full.py`→`draw.py`）。必要な抜き出しは同梱。いまのデータベースは [database](../database/README.md)。前の版（DB v9）の本体が要るのは `meta_v1/build_inputs.py` と `common_scale_v1/more_forests/` だけ（環境変数 `BATTER_DB`）。Python、NumPy、pandas、SciPy、図は matplotlib と pyshp。
+
+- [形質と保留森林・同属除外の予測検証](trait_transfer_v1/RESULT.md)：音響と翼指比を同一種集合で体重と比較（2026-12-26）。
