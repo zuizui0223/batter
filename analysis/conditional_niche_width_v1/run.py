@@ -19,7 +19,7 @@ for layer,n in [('um',0),('sc',2)]:
 new=raw.loc[m,old.columns].copy()
 patch=old.merge(new,on=['record_id','source_id','name_original','layer'],suffixes=('_old','_new'))
 patch=patch[(patch.layer_rank_old!=patch.layer_rank_new)|(patch['count_old']!=patch['count_new'])]
-patch.to_csv(O/'bdffp_patch.csv',index=False)
+if len(patch): patch.to_csv(O/'bdffp_patch.csv',index=False)
 assert raw.loc[m].groupby('source_id')['count'].sum().tolist()==[1308,1769]
 assert raw.loc[m].groupby(['source_id','layer_rank'])['count'].sum().tolist()==[1045,92,110,61,1316,170,238,45]
 # Build count/effort arrays from raw native complete-stratum records, using earlier eligibility and traits.
