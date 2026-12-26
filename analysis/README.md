@@ -6,6 +6,7 @@
 
 | フォルダ | 問い | 結論 |
 |---|---|---|
+| [niche_three_traits_v1](niche_three_traits_v1/RESULT.md) | 翼指比・ピーク周波数・帯域幅の独立寄与とGEDI応答 | BDFFP修正を正式に反映。捕獲中心は翼指比 .227 [.061,.393]、幅・可塑性は未確立。旧 vertical_niche_v1 / gedi_multilayer_expansion_v1 は修正前の履歴 |
 | [integrated_v1](integrated_v1/RESULT.md) | 全結果を同じ物差しに置くと何が言えるか | **まとめはここ**。並びは繰り返し、ヘラコウモリ科では指の骨（.53）、虫食いでは声の低さ（.82）に沿う。体重では説明できない |
 | [species_share_v1](species_share_v1/RESULT.md) | 高さの違いの何割が種で決まるか | **捕獲で約62%（.44〜.78）**。ヘラコウモリ科ではその41%が指の骨と重なり、体重は0% |
 | [niche_center_width_v1](niche_center_width_v1/RESULT.md) | 種が持ち運ぶのは中心か、幅か | 中心は保たれる（6森林、P=.015）。幅は決められない。ヘラコウモリ科の種の違いの41%（13〜68）が指の骨と重なる |
