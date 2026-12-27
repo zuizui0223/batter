@@ -1,0 +1,21 @@
+# Food-space niche complementarity: source-matched tests
+## Central ecological finding
+No clear evidence that documented food overlap is compensated by larger vertical separation, nor that food overlap amplifies morphological separation. This is not evidence that competition is absent, that niche axes are equivalent, or that food use was measured at the same time and forest as the vertical surveys. The previous positive skeletal association within plant-sharing Phyllostomidae remains after correcting diet name/count representation.
+
+## Fruit-eating bats (primary)
+Same study + same locality diet context, same family/guild within vertical survey panels, all three traits plus body mass complete: 20 forests, 12 taxa, 49 unique pairs, 183 pair-panel rows. Multiple diet contexts averaged per pair; plant binomial name sets, at least three documented foods per species/context. Absolute upper-share difference is the outcome (two strata), not 3D volume or independent width.
+- Food Jaccard coefficient +.413 [-.516,1.341], approximate p=.349, Holm=.697.
+- Interaction Jaccard x absolute digit ratio difference -1.032 [-6.167,4.103], p=.667, Holm=.697. No support for enhanced spatial separation with food overlap.
+- Digit ratio distance in main model +.732 [-.070,1.533], p=.070; peak and band distances included; this is unsigned separation, not the signed effect from PR129.
+- Marginal bone+mass sample 22 forests/21 species/75 pairs: food overlap -.222 [-1.214,.769], interaction -1.112 [-4.408,2.185].
+- Correcting for chance overlap conditional on the observed food-label pool (hypergeometric standardized excess, not ecological resource availability) gives -.019 [-.150,.112]; excess x ratio interaction -.177 [-.614,.259]. Pooled and study-only sensitivities likewise not clear. All results incl. equal-pair and congeneric sensitivity in effects/coverage.
+- Food lists are observational records; missing labels not demonstrably avoided. Diet overlaps at known locality still need not involve the focal vertical survey forest. Dependence among dyads and repeated taxa approximated by max forest/species delete uncertainty; not a causal competition test. Trait differences expressed in frozen DB log SD units, upper-share gap dimensionless. No forecast analysis.
+
+## Insectivorous bats
+Parser audit revealed all BatPest prey names contain order suffix; first pass missed them. After stripping the known order suffix, 2,102/2,246 DNA pest rows have usable binomial names. 12 vertical-survey species pairs have comparable study-level pest diets (8 studies, 17 pair-study rows), but only 11 pairs (13 rows, 3 forests, 10 taxa) survive the joint within-panel fit. All inferential intervals unavailable because deletion fits lose rank; point estimates not reliable. BatPest records pest subset only, and identical pooled lists in some studies may not resolve individual species diets. Fort Drum full arthropod DNA table is family-level, kept separate; 707 valid family labels in 744 rows, only one matched pair and no fit. No supported relationship between acoustic differentiation and prey divergence. No taxonomic-rank pooling or implied local match.
+
+## Audit of previous shared-food association
+276 plant rows have explicit nonpositive counts; 684 raw plant labels contain underscores. Exclude nonpositive, normalize underscores (still exclude unresolved sp/morphospecies), retain missing counts only as documented occurrence links. Shared-food complete-case signed capture analysis after cleanup: 24 forests/18 species/93 pairs/312 pair-panel rows; wing digit +.7651 [.0885,1.4418], unadjusted p=.0289. Original PR129 cohort 92 pairs/310 rows +.7648 [.0890,1.4406], p=.0288. No material change, exploratory, from the same DB. Positive signed slope does not establish food-space tradeoff or a within-genus effect. Prior claim not promoted to confirmatory evidence.
+
+## Reproduce
+Run OPENBLAS_NUM_THREADS=1 python analysis/diet_space_complementarity_v1/run.py (reads parent compressed pair data + canonical food_links). Parser correction recorded in AMENDMENT. diet_contexts.csv.gz is compressed derived output. Coverage includes fits with unavailable deletion uncertainty (fit_gate checks point-estimate rank and sample size, not finite CI). No new external data, no canonical DB change. Primary plan committed before fitting. 
