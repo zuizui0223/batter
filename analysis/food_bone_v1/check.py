@@ -1,0 +1,6 @@
+"""python3 check.py : the main value by plain weighted least squares from results/pairs.csv, and simple group means"""
+import csv,math; import numpy as np; from data import bone,cm,back
+d=list(csv.DictReader(open('results/pairs.csv'))); P=sorted({r['panel'] for r in d}); sp=sorted({r['a'] for r in d}|{r['b'] for r in d}); G=cm.cov_of(np.array([back.get(k,k) for k in sp]))
+X=np.array([[float(r['panel']==p) for p in P]+[float(r['lo']),float(r['hi']),G[sp.index(r['a']),sp.index(r['b'])]] for r in d]); w=np.sqrt([float(r['w']) for r in d]); x=np.array([abs(bone[r['a']]-bone[r['b']]) for r in d]); y=np.array([float(r['jac']) for r in d])
+e=lambda v:v*w-X*w[:,None]@np.linalg.lstsq(X*w[:,None],v*w,rcond=None)[0]; print('partial r',round(np.corrcoef(e(x),e(y))[0,1],4),'uncentred',round(e(x)@e(y)/math.sqrt((e(x)@e(x))*(e(y)@e(y))),4))
+q=np.quantile(x,[1/3,2/3]); print('mean Jaccard by finger difference: most alike',y[x<=q[0]].mean().round(3),'middle',y[(x>q[0])&(x<=q[1])].mean().round(3),'least alike',y[x>q[1]].mean().round(3)); t=x<.02; print('pairs within 2% of each other',t.sum(),'mean Jaccard',y[t].mean().round(3),'sharing a plant',np.mean([int(r['shared'])>0 for r,u in zip(d,t) if u]).round(3))

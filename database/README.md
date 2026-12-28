@@ -88,3 +88,6 @@ CSV のまま `tables/*.csv.gz` を開いてもよい。種の名前は `accepte
 
 ## 作り方
 `build/build.py` と `build/finish.py`。元は `analysis/vertical-db-integrated-20261221` ブランチの v27（SHA-256 `593fe69f…1376` の zip）と、下書き Release の zip（`build/kept.py` が読む）。大きい入力（v27 本体と全文書の本文）は入れていない。整理版に入れなかった177表は `legacy/old_tables/` に残した。
+
+## 修正の記録
+- 2026-12-26：BDFFP（`A2:bdffp_2020_cf`、`A2:bdffp_2020_f`）の中間2層 `lm`（3–9 m）と `um`（9–15 m）の順番が逆だった184行と、*Micronycteris sanborni* の2件の層を直した。元の値は `analysis/conditional_niche_width_v1/bdffp_patch.csv`。`forest_species` と主な結果は別の2層の資料を使うため変わらない。
