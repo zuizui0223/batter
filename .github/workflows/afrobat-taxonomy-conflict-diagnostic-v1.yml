@@ -1,0 +1,138 @@
+name: AfroBaT taxonomy conflict and concordant family census
+on:
+  workflow_dispatch:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths:
+      - .github/workflows/afrobat-taxonomy-conflict-diagnostic-v1.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pandas==3.0.0 numpy==2.5.5
+      - name: Retrieve and verify exact physical wing archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p afrobat_inputs
+          curl --fail --silent --show-error --location --retry 2 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15069663941/zip" -o afrobat_inputs/physical.zip
+          printf '%s  %s\n' fa45d435204439bd4600143540bc6960e0b814405cec938c3275c19ebbd2fb09 afrobat_inputs/physical.zip | sha256sum -c --strict
+          unzip -tq afrobat_inputs/physical.zip
+          unzip -oq afrobat_inputs/physical.zip -d afrobat_inputs/physical
+      - name: Exact source support only, no effect sizes
+        run: |
+          python - <<'PY'
+          import hashlib,io,json,pathlib,re,zipfile
+          import numpy as np,pandas as pd,requests
+          out=pathlib.Path("afrobat_taxonomy_conflict");out.mkdir(exist_ok=True)
+          report={"status":"START","protocol_commit":"6f37571276527e4e0b2de20e36b18a89b37ec1b2","independent_behavior_gate":"STOP_NO_ROW_PROVENANCE","ecological_fit":False,"full_census":"SOURCE_STOP_UNCHANGED","census":{}}
+          def save():
+              (out/"report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False)+"\n",encoding="utf-8")
+          def req(ok,msg):
+              if not bool(ok):raise ValueError(msg)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          def key(s):
+              return s.astype("string").str.strip().str.lower().str.replace(r"[\s_]+","_",regex=True)
+          def table(z,name,pin):
+              paths=[p for p in z.namelist() if pathlib.PurePosixPath(p).name==name]
+              req(len(paths)==1,"table not unique: "+name)
+              b=z.read(paths[0]);req(sha(b)==pin,"member hash mismatch: "+name)
+              d=pd.read_csv(io.StringIO(b.decode("cp1252")),sep=None,engine="python",dtype=str)
+              req(len(d)==320 and d.Code.nunique()==320,"source code support: "+name)
+              g=key(d.Genus);s=key(d.Species);ep=key(d.SpeciesEpithet)
+              d["key"]=g+"_"+s;d["family_key"]=key(d.Family);d["genus_key"]=g
+              d["ep_key"]=ep
+              valid=g.str.fullmatch(r"[a-z][a-z-]*").fillna(False)&s.str.fullmatch(r"[a-z][a-z-]*").fillna(False)&d.family_key.str.fullmatch(r"[a-z][a-z-]*").fillna(False)
+              is_binomial=ep.str.fullmatch(r"[a-z][a-z-]*_[a-z][a-z-]*").fillna(False)
+              conflict=is_binomial&ep.ne(d.key).fillna(True)
+              duplicate=d.key.duplicated(keep=False)
+              d["bad_taxonomy"]=~valid|conflict|duplicate
+              bad=d.loc[d.bad_taxonomy,["Code","Genus","Species","SpeciesEpithet","Family"]].fillna("").to_dict("records")
+              formats=d.loc[~is_binomial,"SpeciesEpithet"].fillna("").astype(str)
+              report.setdefault("taxonomic_checks",[]).append({"table":name,"source_binomial_crosschecks":int(is_binomial.sum()),"nonbinomial_epithet_count":int((~is_binomial).sum()),"nonbinomial_examples":formats.head(5).tolist(),"reconstructed_unique":int(d.key.nunique()),"internal_conflicts":int(conflict.sum()),"invalid_key_rows":int((~valid).sum()),"duplicate_key_rows":int(duplicate.sum()),"quarantined_rows":bad})
+              return d
+          def counts(d):
+              rows={}
+              for fam,part in d.groupby("family_key",sort=True):
+                  rows[fam]={"matched_species":len(part),"matched_genera":int(part.genus_key.nunique())}
+                  for mode in ("strict","secondary"):
+                      a=part[part[mode]=="open"];b=part[part[mode]=="clutter"]
+                      rows[fam][mode]={"open":len(a),"clutter":len(b),"open_genera":int(a.genus_key.nunique()),"clutter_genera":int(b.genus_key.nunique()),"eligible":len(a)>=2 and len(b)>=2}
+              return {"matched_species":len(d),"families":int(d.family_key.nunique()),"insectivorous_typical":int((d.Insectivorous=="2").sum()),
+                  "insectivorous_typical_with_all_habitat_values":int(((d.Insectivorous=="2")&d[["Open","Clutter","Clutter_Edge"]].notna().all(axis=1)).sum()),
+                  "classification_counts":{m:{str(k):int(v) for k,v in d[m].value_counts().items()} for m in ("strict","secondary")},
+                  "eligible_families":{m:[f for f,r in rows.items() if r[m]["eligible"]] for m in ("strict","secondary")},"by_family":rows}
+          save()
+          try:
+              r=requests.get("https://ndownloader.figshare.com/files/41975886",timeout=(15,60));r.raise_for_status();b=r.content
+              req(len(b)==97758 and hashlib.md5(b).hexdigest()=="6e9870a4801695a53f4eb1fb130d8ee0" and sha(b)=="1635591523c08c3560bf5f2f81d0f7184c8ae7dcb54552601bbc709ae820e7d1","source archive identity")
+              with zipfile.ZipFile(io.BytesIO(b)) as z:
+                  h=table(z,"AfroBaT_foraging_habitat.csv","5401c6be1f8206bf2f19f858082ea65a8905c838ddb070da7da9ed92736a98c5")
+                  t=table(z,"AfroBaT_trophic_guild.csv","106f2f28d4b5fc63b977e28af169b1e627bde2cd200c6933c7918b65da2a7b52")
+              req(set(h.Code)==set(t.Code),"source codes differ between tables")
+              cols=["key","family_key","genus_key","ep_key"]
+              cross=h[["Code","bad_taxonomy"]+cols].merge(t[["Code","bad_taxonomy"]+cols],on="Code",suffixes=("_h","_t"),validate="one_to_one")
+              diff=pd.Series(False,index=cross.index)
+              for col in cols:
+                  diff|=cross[col+"_h"].fillna("<NA>").ne(cross[col+"_t"].fillna("<NA>"))
+              excluded=cross.bad_taxonomy_h|cross.bad_taxonomy_t|diff
+              codes=set(cross.loc[excluded,"Code"])
+              report["taxonomy_quarantine"]={"original_rows":320,"excluded_count":len(codes),"excluded_codes":sorted(codes),"cross_table_conflicts":cross.loc[diff,["Code"]+[x+s for x in cols for s in ("_h","_t")]].fillna("").to_dict("records"),"retained_rows":320-len(codes)}
+              h=h[~h.Code.isin(codes)];t=t[~t.Code.isin(codes)]
+              req(h.key.is_unique and t.key.is_unique,"remaining keys not unique")
+              join=["Code","key","family_key","genus_key"]
+              d=h[join+["Open","Clutter","Clutter_Edge"]].merge(t[join+["Insectivorous"]],on=join,validate="one_to_one")
+              req(len(d)==320-len(codes),"concordant join disagreement")
+              for c in ["Open","Clutter","Clutter_Edge","Insectivorous"]:
+                  req(set(d[c].dropna())<=set("012"),"invalid trait code "+c)
+              for mode,edges in [("strict",["0"]),("secondary",["0","1"])]:
+                  q=d.Insectivorous.eq("2")&d.Clutter_Edge.isin(edges)
+                  d[mode]="unclassified"
+                  d.loc[q&d.Open.eq("2")&d.Clutter.eq("0"),mode]="open"
+                  d.loc[q&d.Clutter.eq("2")&d.Open.eq("0"),mode]="clutter"
+              report["census"]["concordant_afrobat_only"]=counts(d)
+              p=pathlib.Path("prospective/macro_community_fd/wing_call_transfer/work/v55b_global/macro_fd_v55b_predictions.csv")
+              req(sha(p.read_bytes())=="f6b1aaace52dcbc1b50b3397b0019c6079f657698bd74fef91f7df83d98f4aaf","V55B table identity")
+              v=pd.read_csv(p).query("design=='primary24' and cohort=='full' and region=='Africa'")[["species","family"]].drop_duplicates()
+              req(len(v)==28 and v.species.nunique()==28 and v.family.nunique()==9,"V55B cohort")
+              v["key"]=key(v.species);v["v_family"]=key(v.family)
+              vj=d.merge(v[["key","v_family"]],on="key",validate="one_to_one")
+              bad=vj.family_key.ne(vj.v_family)
+              report["v55b_join"]={"input":28,"matched":len(vj),"family_conflicts":int(bad.sum()),"unmatched":28-len(vj)}
+              report["census"]["v55b_africa_agreed_family"]=counts(vj[~bad])
+              paths=list(pathlib.Path("afrobat_inputs/physical").rglob("primary_LSA_physical.csv"));req(len(paths)==1,"physical table not unique")
+              wpath=paths[0];req(sha(wpath.read_bytes())=="99a19c169e18a0bafa4a518b7f844b56d2fe846cac13d5c035f4eae562a74c7b","physical table identity")
+              w=pd.read_csv(wpath)
+              w["key"]=key(w["scientificName.iucn"])
+              req(len(w)==280 and w.key.nunique()==280,"physical cohort")
+              ok=np.isfinite(w[["AR","WL_N_m2","mass_g_physical"]]).all(axis=1)&w[["AR","WL_N_m2","mass_g_physical"]].gt(0).all(axis=1)
+              j=d.merge(w.loc[ok,["key"]],on="key",validate="one_to_one")
+              report["physical_join"]={"input":280,"complete_positive_wing_values":int(ok.sum()),"matched_afrobat":len(j)}
+              report["census"]["expanded_physical_wing"]=counts(j)
+              report.update(status="CONCORDANT_SUPPORT_DIAGNOSTIC_COMPLETE",note="Original full census remains SOURCE_STOP; concordant-only compilation diagnostic, independent behavior gate remains STOP. No ecological scores computed.")
+          except Exception as e:
+              report.update(status="SOURCE_STOP",error=type(e).__name__+": "+str(e)[:500])
+          save()
+          print("AFROBAT_TAXONOMY_DIAGNOSTIC="+json.dumps(report,ensure_ascii=False,allow_nan=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: afrobat-taxonomy-conflict
+          path: afrobat_taxonomy_conflict/report.json
+          if-no-files-found: error
+          retention-days: 90

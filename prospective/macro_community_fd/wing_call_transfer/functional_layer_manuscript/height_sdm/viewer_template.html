@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>森林性コウモリの立体分布</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#19302e;font:15px/1.55 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:24px}header{border-bottom:1px solid #adbbb1;padding-bottom:14px}h1{font-size:clamp(23px,3.6vw,40px);margin:0;font-weight:650}h2{font-size:17px;margin:0}p{margin:4px 0}label{font-size:13px;font-weight:650}select{font:inherit;max-width:100%;padding:6px 9px;color:inherit;background:white;border:1px solid #8da49b;border-radius:3px}.controls{display:flex;align-items:end;gap:15px;flex-wrap:wrap;margin:15px 0}.controls label{display:grid;gap:3px}input{accent-color:#257669}.charts{display:grid;grid-template-columns:1fr 1fr;gap:15px}section{background:#fff;border:1px solid #cad5cc;border-radius:6px;padding:13px;min-width:0}canvas{display:block;width:100%;touch-action:pan-y}.map{height:335px}.iso{height:335px;cursor:grab;touch-action:none}.bar{height:125px}.name{font-style:italic}.legend{font-size:12px;display:flex;align-items:center;gap:6px;margin:10px 0}.gradient{width:145px;height:9px;background:linear-gradient(90deg,#48265e,#365c8b,#258786,#6bbd75,#f7dc54)}.note,small{color:#46615a;font-size:13px}.profile{margin-top:15px}.flex{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}#status{font-size:14px}footer{margin-top:10px} @media(max-width:750px){main{padding:14px}.charts{grid-template-columns:1fr}.map,.iso{height:290px}}
+</style>
+<main><header><h1>森林性コウモリの立体分布</h1><p>欧州・南米　／　地上2–24 m　／　水平約96 km</p></header>
+<div class="controls">
+<label>種<select id="species"></select></label><label>高さ方向のモデル<select id="model"></select></label>
+<label>表示する高さ <output id="heightLabel"></output><input id="layer" type="range" min="0" max="10" value="5" aria-label="表示する高さ"></label>
+</div>
+<div class="flex"><div id="status"></div><div class="legend">相対適性 0 <span class="gradient"></span> <span id="scale"></span></div></div>
+<div class="charts"><section><h2>選んだ高さの分布</h2><p class="note">セルを選択すると、その場所の高さ別予測が下に表示されます。</p><canvas class="map" id="map" aria-label="高さ別地図"></canvas></section>
+<section><h2>立体表示</h2><p class="note">ドラッグで回転。高さは強調表示しています。</p><canvas class="iso" id="iso" aria-label="回転できる立体分布"></canvas></section></div>
+<section class="profile"><div class="flex"><h2>選択セルの高さ別予測</h2><span id="location" class="note"></span></div><canvas class="bar" id="profile" aria-label="地上高別の相対適性"></canvas></section>
+<footer><p class="note">色は種・モデルごとの最大値を基準にし、同じ種・モデル内の全高度で共通です。地図の空白は予測対象外です。相対適性は気候の適性スコアに、森林内の音響活動の推定割合を掛けた値です。</p></footer></main>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+'use strict';
+const dataset=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id), sp=$('species'), mdl=$('model'), slider=$('layer');
+const models={relative_suitability:'高さ＋樹冠高',height_only_suitability:'高さのみ',uniform_height_suitability:'等配分',phylogeny_suitability:'系統・9種比較',wing_call_phylogeny_suitability:'系統＋翼＋声・9種比較'};
+const pretty=s=>s[0].toUpperCase()+s.slice(1).replaceAll('_',' ');
+Object.keys(dataset.species).forEach(s=>sp.add(new Option(pretty(s),s)));
+sp.value='pipistrellus_pipistrellus';
+let active=0, angle=-.56, hits=[], maxValue=0, dragging=null;
+const colors=[[72,38,94],[54,92,139],[37,135,134],[107,189,117],[247,220,84]];
+function color(val){const t=Math.min(1,Math.max(0,val/Math.max(1,maxValue)))*4;const j=Math.min(3,Math.floor(t));return 'rgb('+colors[j].map((a,k)=>Math.round(a+(t-j)*(colors[j+1][k]-a))).join(',')+')'}
+function context(id){const c=$(id), w=c.clientWidth,h=c.clientHeight,dpr=Math.max(1,window.devicePixelRatio||1);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const g=c.getContext('2d');g.scale(dpr,dpr);g.font='12px system-ui';g.fillStyle='#45635e';return {g,w,h}}
+function setSpecies(){const prior=mdl.value;mdl.replaceChildren();Object.keys(dataset.species[sp.value].models).forEach(m=>mdl.add(new Option(models[m],m)));if([...mdl.options].some(o=>o.value===prior))mdl.value=prior;active=0;const d=dataset.species[sp.value];active=d.bounds.reduce((best,b,i)=>d.models[mdl.value][i][+slider.value]>d.models[mdl.value][best][+slider.value]?i:best,0);draw()}
+function draw(){
+ const d=dataset.species[sp.value],vals=d.models[mdl.value],B=d.bounds,k=+slider.value,lo=2+2*k,hi=lo+2;
+ maxValue=vals.reduce((m,row)=>Math.max(m,...row),0);$('scale').textContent=(maxValue/100000).toFixed(3);
+ $('heightLabel').textContent=lo+'–'+hi+' m';$('status').textContent=(d.region==='Europe'?'欧州':'南米')+'　'+d.cells+' 地理セル ／ '+d.voxels.toLocaleString()+' 高さ別予測 ／ 表示層 '+vals.filter(v=>v[k]>=0).length+' セル';
+ const bounds=[Math.min(...B.map(b=>b[0]))-2,Math.min(...B.map(b=>b[1]))-2,Math.max(...B.map(b=>b[2]))+2,Math.max(...B.map(b=>b[3]))+2];
+ const cx=(bounds[0]+bounds[2])/2,cy=(bounds[1]+bounds[3])/2,cos=Math.cos(cy*Math.PI/180);
+ const coast=dataset.coast[d.region];
+ {
+  const {g,w,h}=context('map'),scale=Math.min((w-55)/((bounds[2]-bounds[0])*cos),(h-45)/(bounds[3]-bounds[1]));
+  const xx=v=>w/2+(v-cx)*cos*scale, yy=v=>h/2-(v-cy)*scale;
+  g.fillStyle='#f0f4f3';g.fillRect(0,0,w,h);g.lineWidth=.75;g.strokeStyle='#aabcb6';
+  g.save();g.beginPath();g.rect(xx(bounds[0]),yy(bounds[3]),xx(bounds[2])-xx(bounds[0]),yy(bounds[1])-yy(bounds[3]));g.clip();
+  coast.forEach(line=>{g.beginPath();line.forEach(([x,y],i)=>i?g.lineTo(xx(x),yy(y)):g.moveTo(xx(x),yy(y)));g.stroke()});
+  hits=[];
+  B.forEach(([l,b,r,t],i)=>{const x=xx(l),y=yy(t),u=xx(r)-x,v=yy(b)-y;if(vals[i][k]>=0){g.fillStyle=color(vals[i][k]);g.fillRect(x,y,u+.15,v+.15)}hits.push([x,y,u,v])});
+  const [x,y,u,v]=hits[active];g.lineWidth=2;g.strokeStyle='#d64722';g.strokeRect(x-1,y-1,u+2,v+2);g.restore();
+  g.fillStyle='#47605b';g.fillText(bounds[0].toFixed(1)+'°',xx(bounds[0]),h-4);g.textAlign='right';g.fillText(bounds[2].toFixed(1)+'° 経度',xx(bounds[2]),h-4);g.textAlign='left';g.fillText(bounds[3].toFixed(1)+'° 緯度',6,14);
+ }
+ {
+  const {g,w,h}=context('iso');const span=Math.hypot((bounds[2]-bounds[0])*cos,bounds[3]-bounds[1]);const scale=Math.min(w*.82/span,h*.9/span),rise=h*.42/24;
+  const proj=(x,y,z)=>{const dx=(x-cx)*cos,dy=y-cy;const a=dx*Math.cos(angle)-dy*Math.sin(angle),depth=dx*Math.sin(angle)+dy*Math.cos(angle);return [w*.5+a*scale,h*.67-depth*scale*.48-z*rise,depth]};
+  g.strokeStyle='#c6d5ce';g.lineWidth=.6;
+  const corners=[[bounds[0],bounds[1]],[bounds[2],bounds[1]],[bounds[2],bounds[3]],[bounds[0],bounds[3]]];
+  g.beginPath();corners.forEach(([a,b],j)=>{const [x,y]=proj(a,b,0);j?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();g.stroke();
+  const points=[]; B.forEach(([l,b,r,t],i)=>vals[i].forEach((v,j)=>{if(v>=0){const [x,y,depth]=proj((l+r)/2,(b+t)/2,3+2*j);points.push({x,y,depth,v,j,i})}}));
+  points.sort((a,b)=>b.depth-a.depth||a.j-b.j);for(const p of points){g.globalAlpha=p.j===k?.95:.26;g.fillStyle=color(p.v);const size=p.j===k?4.8:3.2;g.fillRect(p.x-size/2,p.y-size/2,size,size)}
+  g.globalAlpha=1;const [l,b,r,t]=B[active];const a=proj((l+r)/2,(b+t)/2,0),z=proj((l+r)/2,(b+t)/2,hi-1);
+  g.strokeStyle='#b94422';g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(z[0],z[1]);g.stroke();
+  g.fillStyle='#47605b';g.fillText('地上高',7,18);g.fillText('24 m',7,36);g.fillRect(15,42,1,24*rise);g.fillText('0 m',7,58+24*rise);
+ }
+ {
+  const {g,w,h}=context('profile'),[l,b,r,t]=B[active],data=vals[active],cw=(w-30)/11;
+  $('location').textContent='中心 '+((l+r)/2).toFixed(2)+'° 経度 ／ '+((b+t)/2).toFixed(2)+'° 緯度';
+  data.forEach((v,j)=>{const x=16+j*cw,bh=(h-45)*Math.max(v,0)/Math.max(1,maxValue);if(v>=0){g.fillStyle=color(v);g.fillRect(x+2,h-24-bh,cw-6,bh)}
+   g.fillStyle=j===k?'#b74023':'#47605b';g.textAlign='center';g.fillText((2+2*j)+'–'+(4+2*j),x+cw/2,h-7);if(v>=0 && (j===k||cw>55))g.fillText((v/100000).toFixed(3),x+cw/2,h-28-bh);if(v<0)g.fillText('—',x+cw/2,h-30)});
+ }
+}
+$('map').onclick=e=>{const r=$('map').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const i=hits.findIndex(([l,t,w,h])=>x>=l&&x<=l+w&&y>=t&&y<=t+h);if(i>=0){active=i;draw()}};
+$('iso').onpointerdown=e=>{dragging=e.clientX;$('iso').setPointerCapture(e.pointerId)};
+$('iso').onpointermove=e=>{if(dragging!==null){angle+=(e.clientX-dragging)*.012;dragging=e.clientX;draw()}};
+$('iso').onpointerup=$('iso').onpointercancel=()=>{dragging=null};
+sp.onchange=setSpecies;mdl.onchange=draw;slider.oninput=draw;window.addEventListener('resize',draw);setSpecies();
+</script></html>

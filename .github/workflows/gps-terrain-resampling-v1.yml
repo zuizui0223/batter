@@ -1,0 +1,35 @@
+name: GPS common-anchor observation interval resampling
+on:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths:
+      - '.github/workflows/gps-terrain-resampling-v1.yml'
+      - 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/gps_reference_planes/terrain_resampling.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        panel: [phyllostomus_2016, pteropus_poliocephalus]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy requests rasterio pyproj pylerc
+      - run: python 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/gps_reference_planes/terrain_resampling.py' --panel "${{ matrix.panel }}" --out resampling_result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gps-terrain-resampling-${{ matrix.panel }}-v1
+          path: resampling_result.json
+          if-no-files-found: error

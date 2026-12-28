@@ -1,0 +1,31 @@
+name: Independent contemporary bat survey source census
+on:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths:
+      - '.github/workflows/independent-bat-survey-source-census-v1.yml'
+      - 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/fixed_duration_community/additional_sources.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [england, polesia, hedgerows]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 numpy==2.2.6 requests==2.32.5 pyreadr
+      - run: python 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/fixed_duration_community/additional_sources.py' --source ${{ matrix.source }} --out source_receipt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-bat-survey-${{ matrix.source }}-v1
+          path: source_receipt/
+          if-no-files-found: error

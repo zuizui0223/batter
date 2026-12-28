@@ -1,0 +1,67 @@
+name: Amana three-layer site and effort schema
+on:
+  workflow_dispatch:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths:
+      - .github/workflows/amana-three-layer-schema-v1.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 openpyxl==3.1.5
+      - name: Audit original site-layer keys without fitting
+        run: |
+          python - <<'PY'
+          import collections,hashlib,io,json,pathlib
+          import requests,openpyxl
+          out=pathlib.Path("amana_site_schema");out.mkdir(exist_ok=True)
+          report={"status":"START","source_doi":"10.6084/m9.figshare.1466945.v1","source_sha256":"a5ada47665050bf01eb8a915f23169c93d9d90a8ebf584d02140d8427f8c0a4a","ecological_fit":False,"sheets":[]}
+          def save():
+              (out/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+          save()
+          try:
+              r=requests.get("https://ndownloader.figshare.com/files/2153892",timeout=(15,40))
+              r.raise_for_status();b=r.content
+              assert len(b)==14070 and hashlib.md5(b).hexdigest()=="aaa617cb69ed98dbbd437ed852ef9807" and hashlib.sha256(b).hexdigest()==report["source_sha256"]
+              wb=openpyxl.load_workbook(io.BytesIO(b),data_only=True,read_only=True)
+              assert wb.sheetnames==["forest","riverbank"]
+              for w in wb.worksheets:
+                  rows=list(w.iter_rows(values_only=True));assert len(rows)==32
+                  entry={"sheet":w.title,"header_rows":[[str(x) if x is not None else None for x in row] for row in rows[:2]],"data_rows":30}
+                  body=rows[2:]
+                  entry["first_four_column_metadata"]=[]
+                  for j in range(4):
+                      col=[row[j] for row in body]
+                      e={"column":j+1,"header":str(rows[1][j]),"nonmissing":sum(x is not None for x in col),"distinct":len(set(col)),"types":sorted({type(x).__name__ for x in col})}
+                      if all(isinstance(x,(int,float)) for x in col):
+                          e.update(min=min(col),max=max(col),sum=sum(col))
+                      if len(set(col))<=5:
+                          e["category_counts"]={str(k):v for k,v in collections.Counter(col).items()}
+                      entry["first_four_column_metadata"].append(e)
+                  entry["first_column_group_sizes"]=sorted(collections.Counter(row[0] for row in body).values())
+                  entry["numeric_counts"]={"cells":sum(len(row[4:]) for row in body),"invalid":sum(not(isinstance(x,(int,float)) and x>=0 and float(x).is_integer()) for row in body for x in row[4:])}
+                  entry["key_uniqueness_by_first_three_cols"]={str(j+1):len({(row[0],row[j]) for row in body}) for j in (1,2)}
+                  report["sheets"].append(entry)
+              wb.close()
+              report["status"]="SCHEMA_REVIEW_REQUIRED"
+          except Exception as e:
+              report.update(status="SOURCE_STOP",error=type(e).__name__+": "+str(e)[:400])
+          save()
+          print("AMANA_SITE_SCHEMA="+json.dumps(report,ensure_ascii=False,allow_nan=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amana-three-layer-schema-v1
+          path: amana_site_schema/report.json
+          if-no-files-found: warn

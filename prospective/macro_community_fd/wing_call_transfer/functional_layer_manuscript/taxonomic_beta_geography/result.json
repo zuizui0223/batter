@@ -1,0 +1,1971 @@
+{
+  "design": "98ea1920e6b94b1eff5303227c1b65cc303e6400",
+  "code": "db10ea986482c5cea88267a0f64c9a03771473e2",
+  "workflow": "2946ae1a724182277b4178cb7dd484f7b564f3a8",
+  "run": 47039768332,
+  "job": 144024867070,
+  "artifact_id": 15688351062,
+  "artifact_size": 486639,
+  "independent_audit": {
+    "archive_sha256": "91be929c44d1944e99bc06f77e8be95c7316bcf096412c0aced0515d26f3fe7a",
+    "members": {
+      "edges.csv": "f02b7524dab378d825b97f4ae0dbbd63426aa54934aafef724f9ebec5d856fc3",
+      "null_draws.csv": "21dc848b3087cf8ae364f851217ee39df0904feadfeb944d2d5bf24aef6e28f7",
+      "result.json": "85ecf4c76f8e6bdd477c95cf5a93210dafdd9f06e48e725ed1efc233c374a5cb"
+    },
+    "crc": "PASS",
+    "edge_rows": 3984,
+    "zero_edges": 454,
+    "unique_endpoint_cells": 2451,
+    "max_arithmetic_error": 6.938893903907228e-16,
+    "checks": 43,
+    "note": "Independent local CSV-level WLS via pseudoinverse, mean/partition, permutation-tail replay. No independent raster extraction, CV refit, or null-generation replay."
+  },
+  "status": "COMPLETE",
+  "range_audit": {
+    "positive_maps": 1141,
+    "zero_maps": 21,
+    "occupied_cells": 15206,
+    "range_count_sum": 335117
+  },
+  "families": 20,
+  "genera": 209,
+  "environment_cells": 2487,
+  "environment_blocks": 232,
+  "null_support": {
+    "strata": 28,
+    "movable_species": 1137,
+    "movable_label_species": 1137,
+    "min_stratum": 1,
+    "max_stratum": 103
+  },
+  "settings": [
+    {
+      "setting": "rook",
+      "support": [
+        {
+          "region": "Africa",
+          "eligible_cells": 538,
+          "edges": 843,
+          "zero_species_edges": 48,
+          "blockpairs": 101,
+          "species": 190,
+          "admit": true
+        },
+        {
+          "region": "East_Asia",
+          "eligible_cells": 608,
+          "edges": 949,
+          "zero_species_edges": 67,
+          "blockpairs": 128,
+          "species": 211,
+          "admit": true
+        },
+        {
+          "region": "North_America",
+          "eligible_cells": 453,
+          "edges": 664,
+          "zero_species_edges": 268,
+          "blockpairs": 103,
+          "species": 162,
+          "admit": true
+        },
+        {
+          "region": "South_America",
+          "eligible_cells": 888,
+          "edges": 1528,
+          "zero_species_edges": 71,
+          "blockpairs": 144,
+          "species": 273,
+          "admit": true
+        }
+      ],
+      "edges": 3984,
+      "unique_cells": 2451,
+      "species": 730,
+      "closed_form_replay": 2.220446049250313e-16,
+      "status": "EVALUATED",
+      "pooled": {
+        "means": {
+          "species_T": 0.09665388504311423,
+          "family_T": 0.035830703493694965,
+          "extra_genus": 0.03964706457988448,
+          "extra_species": 0.021176116969534784
+        },
+        "shares": {
+          "family_T": 0.37071146677355005,
+          "extra_genus": 0.4101962850453366,
+          "extra_species": 0.21909224818111336
+        }
+      },
+      "regional": {
+        "Africa": {
+          "summary": {
+            "means": {
+              "species_T": 0.1120006436789041,
+              "family_T": 0.058387653093974715,
+              "extra_genus": 0.031099460772089044,
+              "extra_species": 0.022513529812840313
+            },
+            "shares": {
+              "family_T": 0.5213153351275992,
+              "extra_genus": 0.27767216107479203,
+              "extra_species": 0.20101250379760857
+            }
+          },
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 11,
+            "blockpairs": 101,
+            "climate_residual_sd": 0.6515950253951229,
+            "vertical_residual_sd": 0.7208293419660639,
+            "effects": {
+              "climate": {
+                "species_T": 0.014427646259551948,
+                "family_T": 0.00523975379181648,
+                "extra_genus": 0.006053171373573068,
+                "extra_species": 0.003134721094162406
+              },
+              "vertical": {
+                "species_T": -0.0009522586473757685,
+                "family_T": -0.0023989614493568133,
+                "extra_genus": -0.00036832612584914055,
+                "extra_species": 0.0018150289278301957
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.015379904906927717,
+              "family_T": -0.007638715241173294,
+              "extra_genus": -0.006421497499422208,
+              "extra_species": -0.0013196921663322105
+            },
+            "regression_replay_error": 7.28583859910259e-17
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 12,
+            "blockpairs": 101,
+            "climate_residual_sd": 0.6289692578927102,
+            "vertical_residual_sd": 0.7206886564323539,
+            "effects": {
+              "climate": {
+                "family_T": -0.0005157448108933822,
+                "genus_T": 0.001194784852377501
+              },
+              "vertical": {
+                "family_T": -0.0020190849805418807,
+                "genus_T": -0.0021007865214312756
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.0015033401696484985,
+              "genus_T": -0.0032955713738087766
+            },
+            "regression_replay_error": 6.765421556309548e-17
+          }
+        },
+        "East_Asia": {
+          "summary": {
+            "means": {
+              "species_T": 0.15493859929002315,
+              "family_T": 0.05260739085542867,
+              "extra_genus": 0.05920728907939585,
+              "extra_species": 0.04312391935519857
+            },
+            "shares": {
+              "family_T": 0.33953702367577926,
+              "extra_genus": 0.3821338862665731,
+              "extra_species": 0.2783290900576472
+            }
+          },
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 11,
+            "blockpairs": 128,
+            "climate_residual_sd": 0.7174526759793333,
+            "vertical_residual_sd": 0.4847854282487509,
+            "effects": {
+              "climate": {
+                "species_T": -0.0009121124234275314,
+                "family_T": 0.0030460911181062976,
+                "extra_genus": 0.0007281838535161986,
+                "extra_species": -0.004686387395050031
+              },
+              "vertical": {
+                "species_T": -0.006559045897876459,
+                "family_T": -0.008060155714179357,
+                "extra_genus": 0.0005507280165933958,
+                "extra_species": 0.0009503817997095058
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.005646933474448928,
+              "family_T": -0.011106246832285655,
+              "extra_genus": -0.00017745583692280274,
+              "extra_species": 0.005636769194759536
+            },
+            "regression_replay_error": 4.414871246360974e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 12,
+            "blockpairs": 128,
+            "climate_residual_sd": 0.7173993991074906,
+            "vertical_residual_sd": 0.4839376150913404,
+            "effects": {
+              "climate": {
+                "family_T": 0.0034576031770068797,
+                "genus_T": 0.004453415002374358
+              },
+              "vertical": {
+                "family_T": -0.005100951988266192,
+                "genus_T": -0.0026256978871229807
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.008558555165273072,
+              "genus_T": -0.007079112889497339
+            },
+            "regression_replay_error": 1.1362438767648086e-16
+          }
+        },
+        "North_America": {
+          "summary": {
+            "means": {
+              "species_T": 0.07100420994877718,
+              "family_T": 0.012489226900206603,
+              "extra_genus": 0.04417352328910153,
+              "extra_species": 0.014341459759469054
+            },
+            "shares": {
+              "family_T": 0.17589417457382314,
+              "extra_genus": 0.6221254108871649,
+              "extra_species": 0.201980414539012
+            }
+          },
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 11,
+            "blockpairs": 103,
+            "climate_residual_sd": 0.6442197487247331,
+            "vertical_residual_sd": 0.7194673332586965,
+            "effects": {
+              "climate": {
+                "species_T": 0.0004775924348201853,
+                "family_T": -0.0023376863381999414,
+                "extra_genus": 0.004117676823777318,
+                "extra_species": -0.0013023980507571916
+              },
+              "vertical": {
+                "species_T": -0.001120719002574164,
+                "family_T": -0.0017866650266952005,
+                "extra_genus": -0.0008196909600225169,
+                "extra_species": 0.0014856369841435542
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.0015983114373943493,
+              "family_T": 0.0005510213115047409,
+              "extra_genus": -0.004937367783799835,
+              "extra_species": 0.002788035034900746
+            },
+            "regression_replay_error": 4.434386885465713e-17
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 12,
+            "blockpairs": 103,
+            "climate_residual_sd": 0.6441693530363987,
+            "vertical_residual_sd": 0.7190810514933776,
+            "effects": {
+              "climate": {
+                "family_T": -0.0024016267824407233,
+                "genus_T": 0.0013766106793269973
+              },
+              "vertical": {
+                "family_T": -0.0016366223005773225,
+                "genus_T": -0.0016597844308058295
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": 0.0007650044818634009,
+              "genus_T": -0.003036395110132827
+            },
+            "regression_replay_error": 4.618701254788249e-17
+          }
+        },
+        "South_America": {
+          "summary": {
+            "means": {
+              "species_T": 0.048672087254752514,
+              "family_T": 0.019838543125169868,
+              "extra_genus": 0.02410798517895143,
+              "extra_species": 0.00472555895063121
+            },
+            "shares": {
+              "family_T": 0.4075958982678057,
+              "extra_genus": 0.4953143893905524,
+              "extra_species": 0.09708971234164178
+            }
+          },
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 11,
+            "blockpairs": 144,
+            "climate_residual_sd": 0.5485593438019378,
+            "vertical_residual_sd": 0.6567073714258219,
+            "effects": {
+              "climate": {
+                "species_T": 0.005224137918736526,
+                "family_T": -0.0002253363654064831,
+                "extra_genus": 0.0040339991075642265,
+                "extra_species": 0.001415475176578774
+              },
+              "vertical": {
+                "species_T": 0.001120061307550778,
+                "family_T": 0.001419679026828377,
+                "extra_genus": -0.00011551226822396486,
+                "extra_species": -0.00018410545105363303
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.004104076611185749,
+              "family_T": 0.0016450153922348601,
+              "extra_genus": -0.004149511375788191,
+              "extra_species": -0.001599580627632407
+            },
+            "regression_replay_error": 4.597017211338539e-17
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 12,
+            "blockpairs": 144,
+            "climate_residual_sd": 0.5415243938573179,
+            "vertical_residual_sd": 0.6561424124954047,
+            "effects": {
+              "climate": {
+                "family_T": -0.002173643749320658,
+                "genus_T": -0.0006421514428871359
+              },
+              "vertical": {
+                "family_T": 0.0010019596346754467,
+                "genus_T": 0.0003499069681254367
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": 0.003175603383996105,
+              "genus_T": 0.0009920584110125726
+            },
+            "regression_replay_error": 5.128276275856436e-17
+          }
+        }
+      },
+      "omission": {
+        "Africa": {
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 13,
+            "blockpairs": 375,
+            "climate_residual_sd": 0.672473383090737,
+            "vertical_residual_sd": 0.6519304913313656,
+            "effects": {
+              "climate": {
+                "species_T": -0.000688959931545571,
+                "family_T": 0.001028236682112179,
+                "extra_genus": 0.0007855171921542776,
+                "extra_species": -0.00250271380581203
+              },
+              "vertical": {
+                "species_T": -0.00014236526317235217,
+                "family_T": -0.0008654855057809259,
+                "extra_genus": 0.00010615381773496058,
+                "extra_species": 0.0006169664248736126
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": 0.0005465946683732188,
+              "family_T": -0.001893722187893105,
+              "extra_genus": -0.000679363374419317,
+              "extra_species": 0.0031196802306856426
+            },
+            "regression_replay_error": 1.3444106938820255e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 14,
+            "blockpairs": 375,
+            "climate_residual_sd": 0.6703093645917988,
+            "vertical_residual_sd": 0.6519191378337239,
+            "effects": {
+              "climate": {
+                "family_T": -0.00040075208750340284,
+                "genus_T": -0.0013564740709599101
+              },
+              "vertical": {
+                "family_T": -0.0009736611294344265,
+                "genus_T": -0.000999320547574148
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.0005729090419310237,
+              "genus_T": 0.00035715352338576206
+            },
+            "regression_replay_error": 7.003946034256359e-17
+          }
+        },
+        "East_Asia": {
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 13,
+            "blockpairs": 348,
+            "climate_residual_sd": 0.6559818309447009,
+            "vertical_residual_sd": 0.7341005727779175,
+            "effects": {
+              "climate": {
+                "species_T": 0.0061194987271126315,
+                "family_T": 0.0031927537195120754,
+                "extra_genus": 0.003083176309938626,
+                "extra_species": -0.00015643130233806914
+              },
+              "vertical": {
+                "species_T": 0.0015283369841321177,
+                "family_T": 0.0006830229374991811,
+                "extra_genus": -0.00010681485282300904,
+                "extra_species": 0.0009521288994559388
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.004591161742980514,
+              "family_T": -0.0025097307820128945,
+              "extra_genus": -0.003189991162761635,
+              "extra_species": 0.001108560201794008
+            },
+            "regression_replay_error": 2.1510571102112408e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 14,
+            "blockpairs": 348,
+            "climate_residual_sd": 0.644865330177151,
+            "vertical_residual_sd": 0.7340269805386952,
+            "effects": {
+              "climate": {
+                "family_T": 0.000716420262104901,
+                "genus_T": 0.00021341128201819931
+              },
+              "vertical": {
+                "family_T": 0.0005149866438310996,
+                "genus_T": 0.00016482440063933165
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.0002014336182738014,
+              "genus_T": -0.00004858688137886766
+            },
+            "regression_replay_error": 2.165693839539795e-17
+          }
+        },
+        "North_America": {
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 13,
+            "blockpairs": 373,
+            "climate_residual_sd": 0.6743359644559782,
+            "vertical_residual_sd": 0.6677012197614628,
+            "effects": {
+              "climate": {
+                "species_T": 0.0034406763795989293,
+                "family_T": 0.0037612911859152085,
+                "extra_genus": 0.0015536014595920794,
+                "extra_species": -0.001874216265908355
+              },
+              "vertical": {
+                "species_T": -0.00032678386192967236,
+                "family_T": -0.0015321313594405068,
+                "extra_genus": 0.00045455761786951864,
+                "extra_species": 0.0007507898796413148
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.0037674602415286016,
+              "family_T": -0.005293422545355715,
+              "extra_genus": -0.0010990438417225606,
+              "extra_species": 0.0026250061455496696
+            },
+            "regression_replay_error": 8.075137780672037e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 14,
+            "blockpairs": 373,
+            "climate_residual_sd": 0.6674847748911792,
+            "vertical_residual_sd": 0.6676471024894973,
+            "effects": {
+              "climate": {
+                "family_T": 0.0006046951303801274,
+                "genus_T": -0.0004833227527669629
+              },
+              "vertical": {
+                "family_T": -0.0012495506271144711,
+                "genus_T": -0.0005585133598806054
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.0018542457574945985,
+              "genus_T": -0.0000751906071136425
+            },
+            "regression_replay_error": 3.8055496254241206e-16
+          }
+        },
+        "South_America": {
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 13,
+            "blockpairs": 332,
+            "climate_residual_sd": 0.7037650798780607,
+            "vertical_residual_sd": 0.6953386761902978,
+            "effects": {
+              "climate": {
+                "species_T": 0.005681625646809466,
+                "family_T": 0.005194449708323478,
+                "extra_genus": 0.0020404148371696235,
+                "extra_species": -0.0015532388986836294
+              },
+              "vertical": {
+                "species_T": -0.000726239690798049,
+                "family_T": -0.0022034790617534304,
+                "extra_genus": 0.00044520299357613327,
+                "extra_species": 0.0010320363773792477
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.006407865337607515,
+              "family_T": -0.007397928770076908,
+              "extra_genus": -0.0015952118435934902,
+              "extra_species": 0.002585275276062877
+            },
+            "regression_replay_error": 1.1167282376600696e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 14,
+            "blockpairs": 332,
+            "climate_residual_sd": 0.6993010626651286,
+            "vertical_residual_sd": 0.6953365684852927,
+            "effects": {
+              "climate": {
+                "family_T": 0.0027409428075311874,
+                "genus_T": 0.0023956732884829676
+              },
+              "vertical": {
+                "family_T": -0.0021494529761854754,
+                "genus_T": -0.0016517173457027557
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.004890395783716663,
+              "genus_T": -0.004047390634185724
+            },
+            "regression_replay_error": 1.6479873021779667e-16
+          }
+        }
+      },
+      "raw_effects": {
+        "status": "EVALUATED",
+        "rank": 14,
+        "blockpairs": 476,
+        "climate_residual_sd": 0.6807805416460061,
+        "vertical_residual_sd": 0.6923892909521184,
+        "effects": {
+          "climate": {
+            "species_T": 0.003419253264802602,
+            "family_T": 0.0034652476918888373,
+            "extra_genus": 0.0016674179153552192,
+            "extra_species": -0.001713412342441457
+          },
+          "vertical": {
+            "species_T": 0.0003816211893772547,
+            "family_T": -0.0007764353264578202,
+            "extra_genus": 0.000341182055788898,
+            "extra_species": 0.0008168744600461867
+          }
+        },
+        "vertical_minus_climate": {
+          "species_T": -0.003037632075425347,
+          "family_T": -0.004241683018346657,
+          "extra_genus": -0.0013262358595663212,
+          "extra_species": 0.0025302868024876437
+        },
+        "regression_replay_error": 1.5612511283791264e-17
+      },
+      "conditional": {
+        "status": "EVALUATED",
+        "rank": 15,
+        "blockpairs": 476,
+        "climate_residual_sd": 0.6748680530937978,
+        "vertical_residual_sd": 0.692387118302364,
+        "effects": {
+          "climate": {
+            "family_T": 0.000985087926470978,
+            "genus_T": -0.000019050734491741356
+          },
+          "vertical": {
+            "family_T": -0.0008224856099934752,
+            "genus_T": -0.0005309075916284558
+          }
+        },
+        "vertical_minus_climate": {
+          "family_T": -0.0018075735364644532,
+          "genus_T": -0.0005118568571367145
+        },
+        "regression_replay_error": 5.778797579347739e-17
+      },
+      "null": [
+        {
+          "endpoint": "family_T",
+          "observed": -0.0018075735364644532,
+          "null_mean": 0.0016627949227643291,
+          "null_interval": [
+            -0.0013558582951253774,
+            0.004536509269987151
+          ],
+          "p": 0.032,
+          "p_holm": 0.036,
+          "admission_pass": false
+        },
+        {
+          "endpoint": "genus_T",
+          "observed": -0.0005118568571367145,
+          "null_mean": 0.002254241019530864,
+          "null_interval": [
+            -0.00009635778927608801,
+            0.00457082365357932
+          ],
+          "p": 0.018,
+          "p_holm": 0.036,
+          "admission_pass": false
+        }
+      ],
+      "prediction_total": {
+        "status": "EVALUATED",
+        "coverage": 1,
+        "stops": 0,
+        "held_blocks": 216,
+        "blocks_by_region": {
+          "Africa": 47,
+          "East_Asia": 59,
+          "North_America": 49,
+          "South_America": 61
+        },
+        "mse": [
+          [
+            0.0014010574931880861
+          ],
+          [
+            0.0013817450476733765
+          ],
+          [
+            0.0014028567211842543
+          ],
+          [
+            0.0013833132850588623
+          ]
+        ],
+        "increments": {
+          "climate_given_vertical": [
+            {
+              "gain": 0.000019543436125392025,
+              "positive_blocks": 119,
+              "regions": {
+                "Africa": 0.00007075213640189485,
+                "East_Asia": -0.00003590106147107576,
+                "North_America": -1.629323943752051e-8,
+                "South_America": 0.000043338962810186535
+              },
+              "omission_range": [
+                0.0000024738693665577506,
+                0.000038024935324214625
+              ],
+              "pass": false
+            }
+          ],
+          "vertical_given_climate": [
+            {
+              "gain": -0.0000015682373854856348,
+              "positive_blocks": 105,
+              "regions": {
+                "Africa": -0.0000029484545527976036,
+                "East_Asia": -7.47855453495506e-7,
+                "North_America": -0.00000203975676831229,
+                "South_America": -5.368827673371401e-7
+              },
+              "omission_range": [
+                -0.0000019120222582018,
+                -0.0000011081649963816452
+              ],
+              "pass": false
+            }
+          ]
+        }
+      },
+      "prediction_hierarchy": {
+        "status": "EVALUATED",
+        "coverage": 1,
+        "stops": 0,
+        "held_blocks": 216,
+        "blocks_by_region": {
+          "Africa": 47,
+          "East_Asia": 59,
+          "North_America": 49,
+          "South_America": 61
+        },
+        "mse": [
+          [
+            0.0006536102263044174,
+            0.00047721868934634624
+          ],
+          [
+            0.0006556865605764862,
+            0.000474530371727811
+          ],
+          [
+            0.0006548893816991682,
+            0.0004781843166012582
+          ],
+          [
+            0.0006571534158007717,
+            0.000475295312098956
+          ]
+        ],
+        "increments": {
+          "climate_given_vertical": [
+            {
+              "gain": -0.0000022640341016035294,
+              "positive_blocks": 107,
+              "regions": {
+                "Africa": -0.0000014945172943836294,
+                "East_Asia": -0.0000016469347995843841,
+                "North_America": -0.0000015156194515697765,
+                "South_America": -0.0000043990648608763275
+              },
+              "omission_range": [
+                -0.0000025205397040101626,
+                -0.00000155235718184593
+              ],
+              "pass": false
+            },
+            {
+              "gain": 0.000002889004502302203,
+              "positive_blocks": 112,
+              "regions": {
+                "Africa": 0.00000609244884751303,
+                "East_Asia": 0.000007971118681064217,
+                "North_America": 8.601820382182295e-7,
+                "South_America": -0.0000033677315575866656
+              },
+              "omission_range": [
+                0.0000011949664427148647,
+                0.000004974583188931826
+              ],
+              "pass": false
+            }
+          ],
+          "vertical_given_climate": [
+            {
+              "gain": -0.0000014668552242853869,
+              "positive_blocks": 103,
+              "regions": {
+                "Africa": -3.6279616067875914e-8,
+                "East_Asia": 0.0000033479261650632324,
+                "North_America": -0.0000024920679602364713,
+                "South_America": -0.000006686999485900433
+              },
+              "omission_range": [
+                -0.00000307178235406826,
+                2.731928629196284e-7
+              ],
+              "pass": false
+            },
+            {
+              "gain": -7.649403711450725e-7,
+              "positive_blocks": 108,
+              "regions": {
+                "Africa": -9.076864823902003e-7,
+                "East_Asia": 2.2286126625101386e-7,
+                "North_America": -5.264435718735598e-7,
+                "South_America": -0.0000018484926965675436
+              },
+              "omission_range": [
+                -0.0000010942075836104345,
+                -4.0375626267091537e-7
+              ],
+              "pass": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "setting": "queen",
+      "support": [
+        {
+          "region": "Africa",
+          "eligible_cells": 538,
+          "edges": 1631,
+          "zero_species_edges": 56,
+          "blockpairs": 133,
+          "species": 190,
+          "admit": true
+        },
+        {
+          "region": "East_Asia",
+          "eligible_cells": 608,
+          "edges": 1802,
+          "zero_species_edges": 97,
+          "blockpairs": 165,
+          "species": 211,
+          "admit": true
+        },
+        {
+          "region": "North_America",
+          "eligible_cells": 453,
+          "edges": 1258,
+          "zero_species_edges": 434,
+          "blockpairs": 128,
+          "species": 162,
+          "admit": true
+        },
+        {
+          "region": "South_America",
+          "eligible_cells": 888,
+          "edges": 2993,
+          "zero_species_edges": 94,
+          "blockpairs": 199,
+          "species": 273,
+          "admit": true
+        }
+      ],
+      "edges": 7684,
+      "unique_cells": 2466,
+      "species": 730,
+      "closed_form_replay": 2.220446049250313e-16,
+      "status": "EVALUATED",
+      "pooled": {
+        "means": {
+          "species_T": 0.11735826155414747,
+          "family_T": 0.04099553960610554,
+          "extra_genus": 0.04793089067495618,
+          "extra_species": 0.0284318312730858
+        },
+        "shares": {
+          "family_T": 0.3493195882693846,
+          "extra_genus": 0.4084151387402883,
+          "extra_species": 0.24226527299032757
+        }
+      },
+      "regional": {
+        "Africa": {
+          "summary": {
+            "means": {
+              "species_T": 0.13509578359546084,
+              "family_T": 0.06647604952247586,
+              "extra_genus": 0.03766547056376893,
+              "extra_species": 0.030954263509216127
+            },
+            "shares": {
+              "family_T": 0.4920660567877962,
+              "extra_genus": 0.2788056707717595,
+              "extra_species": 0.2291282724404448
+            }
+          },
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 12,
+            "blockpairs": 133,
+            "climate_residual_sd": 0.6081862111446537,
+            "vertical_residual_sd": 0.7995509376754174,
+            "effects": {
+              "climate": {
+                "species_T": 0.019267524825304996,
+                "family_T": 0.008461272252516139,
+                "extra_genus": 0.007455685120641318,
+                "extra_species": 0.003350567452147535
+              },
+              "vertical": {
+                "species_T": 0.0005823286245317527,
+                "family_T": -0.0025164270881229394,
+                "extra_genus": 0.0010610735182432296,
+                "extra_species": 0.002037682194411458
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.018685196200773243,
+              "family_T": -0.010977699340639078,
+              "extra_genus": -0.006394611602398089,
+              "extra_species": -0.001312885257736077
+            },
+            "regression_replay_error": 1.8648277366750676e-17
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 13,
+            "blockpairs": 133,
+            "climate_residual_sd": 0.5849201516776978,
+            "vertical_residual_sd": 0.799499735689311,
+            "effects": {
+              "climate": {
+                "family_T": 0.0019297045925372397,
+                "genus_T": 0.0043171484978255705
+              },
+              "vertical": {
+                "family_T": -0.0027138327666393963,
+                "genus_T": -0.0018059383392493927
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.004643537359176636,
+              "genus_T": -0.006123086837074963
+            },
+            "regression_replay_error": 1.0842021724855044e-16
+          }
+        },
+        "East_Asia": {
+          "summary": {
+            "means": {
+              "species_T": 0.1862130703414667,
+              "family_T": 0.06054282438948661,
+              "extra_genus": 0.06960312182050647,
+              "extra_species": 0.056067124131473696
+            },
+            "shares": {
+              "family_T": 0.325126610492307,
+              "extra_genus": 0.3737821501620285,
+              "extra_species": 0.30109123934566495
+            }
+          },
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 12,
+            "blockpairs": 165,
+            "climate_residual_sd": 0.7160795352477691,
+            "vertical_residual_sd": 0.5160717124600631,
+            "effects": {
+              "climate": {
+                "species_T": -0.004891999089143934,
+                "family_T": -0.0027223534734296456,
+                "extra_genus": 0.005206429335929692,
+                "extra_species": -0.007376074951643965
+              },
+              "vertical": {
+                "species_T": -0.005456325217601704,
+                "family_T": -0.0066588176601661084,
+                "extra_genus": 0.002393507304231822,
+                "extra_species": -0.0011910148616674334
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.00056432612845777,
+              "family_T": -0.003936464186736463,
+              "extra_genus": -0.0028129220316978703,
+              "extra_species": 0.0061850600899765315
+            },
+            "regression_replay_error": 3.5561831257524545e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 13,
+            "blockpairs": 165,
+            "climate_residual_sd": 0.7148325622306336,
+            "vertical_residual_sd": 0.515490503081568,
+            "effects": {
+              "climate": {
+                "family_T": -0.000937865897244273,
+                "genus_T": 0.005847213548375653
+              },
+              "vertical": {
+                "family_T": -0.004668477027428841,
+                "genus_T": -0.0005142113407216528
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.003730611130184568,
+              "genus_T": -0.006361424889097305
+            },
+            "regression_replay_error": 1.43982048506075e-16
+          }
+        },
+        "North_America": {
+          "summary": {
+            "means": {
+              "species_T": 0.08828666589609743,
+              "family_T": 0.01356888659076078,
+              "extra_genus": 0.05487192852752,
+              "extra_species": 0.01984585077781665
+            },
+            "shares": {
+              "family_T": 0.15369123358593803,
+              "extra_genus": 0.6215199993178757,
+              "extra_species": 0.2247887670961862
+            }
+          },
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 12,
+            "blockpairs": 128,
+            "climate_residual_sd": 0.6722682974867127,
+            "vertical_residual_sd": 0.6978420657699671,
+            "effects": {
+              "climate": {
+                "species_T": 0.004364678274685605,
+                "family_T": -0.00042042721821198984,
+                "extra_genus": 0.004909834845634617,
+                "extra_species": -0.00012472935273702304
+              },
+              "vertical": {
+                "species_T": -0.0015640675149236555,
+                "family_T": -0.002941968819760318,
+                "extra_genus": 0.00044660184418979785,
+                "extra_species": 0.0009312994606468634
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.005928745789609261,
+              "family_T": -0.002521541601548328,
+              "extra_genus": -0.00446323300144482,
+              "extra_species": 0.0010560288133838864
+            },
+            "regression_replay_error": 6.548581121812447e-17
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 13,
+            "blockpairs": 128,
+            "climate_residual_sd": 0.6690300380892904,
+            "vertical_residual_sd": 0.6973740382375222,
+            "effects": {
+              "climate": {
+                "family_T": -0.000825073587981763,
+                "genus_T": 0.001352667821898688
+              },
+              "vertical": {
+                "family_T": -0.002796965178676551,
+                "genus_T": -0.001371327006567041
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.001971891590694788,
+              "genus_T": -0.002723994828465729
+            },
+            "regression_replay_error": 9.128982292327947e-17
+          }
+        },
+        "South_America": {
+          "summary": {
+            "means": {
+              "species_T": 0.05983752638356494,
+              "family_T": 0.023394397921698926,
+              "extra_genus": 0.02958304178802931,
+              "extra_species": 0.006860086673836689
+            },
+            "shares": {
+              "family_T": 0.3909653245312705,
+              "extra_genus": 0.4943894504996555,
+              "extra_species": 0.11464522496907377
+            }
+          },
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 12,
+            "blockpairs": 199,
+            "climate_residual_sd": 0.5536035541574252,
+            "vertical_residual_sd": 0.6846159158970055,
+            "effects": {
+              "climate": {
+                "species_T": 0.008508754395220967,
+                "family_T": 0.0004508563720603876,
+                "extra_genus": 0.005142650010375411,
+                "extra_species": 0.0029152480127851775
+              },
+              "vertical": {
+                "species_T": 0.0013770009797516795,
+                "family_T": 0.0017688012532476455,
+                "extra_genus": 0.00009521471262998165,
+                "extra_species": -0.00048701498612595034
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.007131753415469288,
+              "family_T": 0.0013179448811872579,
+              "extra_genus": -0.005047435297745429,
+              "extra_species": -0.003402262998911128
+            },
+            "regression_replay_error": 2.2898349882893854e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 13,
+            "blockpairs": 199,
+            "climate_residual_sd": 0.5413829424319243,
+            "vertical_residual_sd": 0.6839908191898548,
+            "effects": {
+              "climate": {
+                "family_T": -0.0025509887145667666,
+                "genus_T": -0.0016046511000445754
+              },
+              "vertical": {
+                "family_T": 0.0012830023415209154,
+                "genus_T": 0.0006991133907898466
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": 0.003833991056087682,
+              "genus_T": 0.002303764490834422
+            },
+            "regression_replay_error": 5.659535340374333e-17
+          }
+        }
+      },
+      "omission": {
+        "Africa": {
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 15,
+            "blockpairs": 492,
+            "climate_residual_sd": 0.6915218616302238,
+            "vertical_residual_sd": 0.6710662303964664,
+            "effects": {
+              "climate": {
+                "species_T": 0.0026678113448603672,
+                "family_T": 0.0018137363649719717,
+                "extra_genus": 0.002415744864143303,
+                "extra_species": -0.001561669884254897
+              },
+              "vertical": {
+                "species_T": -0.0023194462888294636,
+                "family_T": -0.0005700304414027967,
+                "extra_genus": -0.0005894519583039227,
+                "extra_species": -0.001159963889122751
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.004987257633689831,
+              "family_T": -0.0023837668063747684,
+              "extra_genus": -0.0030051968224472257,
+              "extra_species": 0.000401705995132146
+            },
+            "regression_replay_error": 6.366435156834882e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 16,
+            "blockpairs": 492,
+            "climate_residual_sd": 0.6869112890371091,
+            "vertical_residual_sd": 0.6710573014208953,
+            "effects": {
+              "climate": {
+                "family_T": -0.00016708848651080454,
+                "genus_T": -0.0005540774570984026
+              },
+              "vertical": {
+                "family_T": -0.0006607611765340605,
+                "genus_T": -0.0013785910179264999
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.000493672690023256,
+              "genus_T": -0.0008245135608280973
+            },
+            "regression_replay_error": 2.6964108029714495e-16
+          }
+        },
+        "East_Asia": {
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 15,
+            "blockpairs": 460,
+            "climate_residual_sd": 0.6597481854262706,
+            "vertical_residual_sd": 0.7601765732833304,
+            "effects": {
+              "climate": {
+                "species_T": 0.009616687050672599,
+                "family_T": 0.006220354997068798,
+                "extra_genus": 0.002896562676400869,
+                "extra_species": 0.0004997693772029346
+              },
+              "vertical": {
+                "species_T": -0.000022871534899012065,
+                "family_T": 0.0005377120447720124,
+                "extra_genus": -0.0007247474193957924,
+                "extra_species": 0.00016416383972476742
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.009639558585571611,
+              "family_T": -0.005682642952296786,
+              "extra_genus": -0.0036213100957966614,
+              "extra_species": -0.0003356055374781672
+            },
+            "regression_replay_error": 2.439454888092385e-17
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 16,
+            "blockpairs": 460,
+            "climate_residual_sd": 0.644230805993032,
+            "vertical_residual_sd": 0.7601557507730612,
+            "effects": {
+              "climate": {
+                "family_T": 0.003115820114271091,
+                "genus_T": 0.0013054786947016006
+              },
+              "vertical": {
+                "family_T": 0.0004473906803512977,
+                "genus_T": -0.0004142964147753578
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.0026684294339197933,
+              "genus_T": -0.0017197751094769585
+            },
+            "regression_replay_error": 2.1141942363467336e-17
+          }
+        },
+        "North_America": {
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 15,
+            "blockpairs": 497,
+            "climate_residual_sd": 0.6629446855418256,
+            "vertical_residual_sd": 0.7085216272071414,
+            "effects": {
+              "climate": {
+                "species_T": 0.004800681898453201,
+                "family_T": 0.003328815053882907,
+                "extra_genus": 0.003976082886068392,
+                "extra_species": -0.002504216041498107
+              },
+              "vertical": {
+                "species_T": -0.003046934104029963,
+                "family_T": -0.002418507100565177,
+                "extra_genus": 0.0003452722625985077,
+                "extra_species": -0.000973699266063297
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.007847616002483165,
+              "family_T": -0.005747322154448084,
+              "extra_genus": -0.003630810623469884,
+              "extra_species": 0.00153051677543481
+            },
+            "regression_replay_error": 1.0972125985553305e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 16,
+            "blockpairs": 497,
+            "climate_residual_sd": 0.6558765568034973,
+            "vertical_residual_sd": 0.708466684038101,
+            "effects": {
+              "climate": {
+                "family_T": 0.00007925868899420784,
+                "genus_T": 0.0009493790748767135
+              },
+              "vertical": {
+                "family_T": -0.002161262820716244,
+                "genus_T": -0.001570113583884843
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.0022405215097104515,
+              "genus_T": -0.0025194926587615565
+            },
+            "regression_replay_error": 2.1521413123837263e-16
+          }
+        },
+        "South_America": {
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 15,
+            "blockpairs": 426,
+            "climate_residual_sd": 0.7069165098092746,
+            "vertical_residual_sd": 0.7164033032305961,
+            "effects": {
+              "climate": {
+                "species_T": 0.008393991873450243,
+                "family_T": 0.006499306656279898,
+                "extra_genus": 0.00356412213648781,
+                "extra_species": -0.0016694369193174647
+              },
+              "vertical": {
+                "species_T": -0.00021062776959051926,
+                "family_T": -0.002557004716557053,
+                "extra_genus": 0.0010961785445621208,
+                "extra_species": 0.0012501984024044096
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.008604619643040762,
+              "family_T": -0.009056311372836951,
+              "extra_genus": -0.0024679435919256892,
+              "extra_species": 0.0029196353217218743
+            },
+            "regression_replay_error": 8.847089727481716e-17
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 16,
+            "blockpairs": 426,
+            "climate_residual_sd": 0.7009998471028879,
+            "vertical_residual_sd": 0.7163973955194526,
+            "effects": {
+              "climate": {
+                "family_T": 0.003811097808827193,
+                "genus_T": 0.004335568885979404
+              },
+              "vertical": {
+                "family_T": -0.002639744267839157,
+                "genus_T": -0.0016371222060413623
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.00645084207666635,
+              "genus_T": -0.0059726910920207665
+            },
+            "regression_replay_error": 2.8796409701215e-16
+          }
+        }
+      },
+      "raw_effects": {
+        "status": "EVALUATED",
+        "rank": 16,
+        "blockpairs": 625,
+        "climate_residual_sd": 0.6849684121610956,
+        "vertical_residual_sd": 0.7187582663290873,
+        "effects": {
+          "climate": {
+            "species_T": 0.006331394064274567,
+            "family_T": 0.004780684447398356,
+            "extra_genus": 0.0030009833268564295,
+            "extra_species": -0.001450273709980211
+          },
+          "vertical": {
+            "species_T": -0.0013274824007916144,
+            "family_T": -0.0010713470483446114,
+            "extra_genus": -0.000014334494626230126,
+            "extra_species": -0.00024180085782077104
+          }
+        },
+        "vertical_minus_climate": {
+          "species_T": -0.007658876465066182,
+          "family_T": -0.005852031495742967,
+          "extra_genus": -0.0030153178214826597,
+          "extra_species": 0.0012084728521594402
+        },
+        "regression_replay_error": 3.7730235602495554e-17
+      },
+      "conditional": {
+        "status": "EVALUATED",
+        "rank": 17,
+        "blockpairs": 625,
+        "climate_residual_sd": 0.6768763270971646,
+        "vertical_residual_sd": 0.7187571358727577,
+        "effects": {
+          "climate": {
+            "family_T": 0.0019138874416447134,
+            "genus_T": 0.0014278943594037584
+          },
+          "vertical": {
+            "family_T": -0.0011025899181960866,
+            "genus_T": -0.0011549261094565679
+          }
+        },
+        "vertical_minus_climate": {
+          "family_T": -0.0030164773598408,
+          "genus_T": -0.002582820468860326
+        },
+        "regression_replay_error": 6.353424730765056e-17
+      }
+    },
+    {
+      "setting": "richer",
+      "support": [
+        {
+          "region": "Africa",
+          "eligible_cells": 536,
+          "edges": 841,
+          "zero_species_edges": 48,
+          "blockpairs": 101,
+          "species": 190,
+          "admit": true
+        },
+        {
+          "region": "East_Asia",
+          "eligible_cells": 495,
+          "edges": 788,
+          "zero_species_edges": 26,
+          "blockpairs": 105,
+          "species": 211,
+          "admit": true
+        },
+        {
+          "region": "North_America",
+          "eligible_cells": 316,
+          "edges": 457,
+          "zero_species_edges": 135,
+          "blockpairs": 72,
+          "species": 162,
+          "admit": true
+        },
+        {
+          "region": "South_America",
+          "eligible_cells": 876,
+          "edges": 1516,
+          "zero_species_edges": 70,
+          "blockpairs": 141,
+          "species": 269,
+          "admit": true
+        }
+      ],
+      "edges": 3602,
+      "unique_cells": 2193,
+      "species": 726,
+      "closed_form_replay": 2.220446049250313e-16,
+      "status": "EVALUATED",
+      "pooled": {
+        "means": {
+          "species_T": 0.09460681081105358,
+          "family_T": 0.03719617233360008,
+          "extra_genus": 0.03694040212958425,
+          "extra_species": 0.020470236347869233
+        },
+        "shares": {
+          "family_T": 0.3931659043859682,
+          "extra_genus": 0.3904623970821796,
+          "extra_species": 0.2163716985318519
+        }
+      },
+      "regional": {
+        "Africa": {
+          "summary": {
+            "means": {
+              "species_T": 0.11186309036904164,
+              "family_T": 0.05815225758090281,
+              "extra_genus": 0.031162067025399618,
+              "extra_species": 0.022548765762739155
+            },
+            "shares": {
+              "family_T": 0.5198520565546307,
+              "extra_genus": 0.2785732713318976,
+              "extra_species": 0.2015746721134711
+            }
+          },
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 11,
+            "blockpairs": 101,
+            "climate_residual_sd": 0.6507531738396126,
+            "vertical_residual_sd": 0.7208281957699226,
+            "effects": {
+              "climate": {
+                "species_T": 0.014108094952093045,
+                "family_T": 0.0048926614963114455,
+                "extra_genus": 0.00604643341792939,
+                "extra_species": 0.0031690000378522057
+              },
+              "vertical": {
+                "species_T": -0.0008925813693858951,
+                "family_T": -0.002230191398980953,
+                "extra_genus": -0.0004380779086171002,
+                "extra_species": 0.0017756879382121614
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.01500067632147894,
+              "family_T": -0.007122852895292398,
+              "extra_genus": -0.0064845113265464905,
+              "extra_species": -0.0013933120996400443
+            },
+            "regression_replay_error": 1.0928757898653885e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 12,
+            "blockpairs": 101,
+            "climate_residual_sd": 0.6286791607076296,
+            "vertical_residual_sd": 0.7207017460708315,
+            "effects": {
+              "climate": {
+                "family_T": -0.00046543720364747906,
+                "genus_T": 0.0011939371013111565
+              },
+              "vertical": {
+                "family_T": -0.0018911988495861527,
+                "genus_T": -0.0020517192818799747
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.0014257616459386736,
+              "genus_T": -0.003245656383191131
+            },
+            "regression_replay_error": 2.181414771040835e-16
+          }
+        },
+        "East_Asia": {
+          "summary": {
+            "means": {
+              "species_T": 0.14180978469749383,
+              "family_T": 0.0531764831998436,
+              "extra_genus": 0.04962478410274272,
+              "extra_species": 0.03900851739490756
+            },
+            "shares": {
+              "family_T": 0.3749845845494988,
+              "extra_genus": 0.3499390694979296,
+              "extra_species": 0.27507634595257197
+            }
+          },
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 11,
+            "blockpairs": 105,
+            "climate_residual_sd": 0.7196103175397501,
+            "vertical_residual_sd": 0.48559792783491496,
+            "effects": {
+              "climate": {
+                "species_T": -0.0025343040480957334,
+                "family_T": 0.0018642215838431597,
+                "extra_genus": 0.0027820618283998693,
+                "extra_species": -0.0071805874603387485
+              },
+              "vertical": {
+                "species_T": -0.0012756720789416022,
+                "family_T": -0.0052825276619476915,
+                "extra_genus": 0.004137013448633367,
+                "extra_species": -0.00013015786562728133
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": 0.0012586319691541312,
+              "family_T": -0.007146749245790851,
+              "extra_genus": 0.0013549516202334974,
+              "extra_species": 0.007050429594711467
+            },
+            "regression_replay_error": 1.6393136847980827e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 12,
+            "blockpairs": 105,
+            "climate_residual_sd": 0.7191202415925798,
+            "vertical_residual_sd": 0.48555973736737473,
+            "effects": {
+              "climate": {
+                "family_T": 0.0030410007139673747,
+                "genus_T": 0.006453110371040677
+              },
+              "vertical": {
+                "family_T": -0.004690181893290412,
+                "genus_T": -0.0002360263779660754
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.007731182607257787,
+              "genus_T": -0.0066891367490067525
+            },
+            "regression_replay_error": 7.998701527511809e-17
+          }
+        },
+        "North_America": {
+          "summary": {
+            "means": {
+              "species_T": 0.0777316083470906,
+              "family_T": 0.017904528624402356,
+              "extra_genus": 0.043898922475926166,
+              "extra_species": 0.01592815724676208
+            },
+            "shares": {
+              "family_T": 0.2303378124437393,
+              "extra_genus": 0.5647499570561665,
+              "extra_species": 0.20491223050009427
+            }
+          },
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 11,
+            "blockpairs": 72,
+            "climate_residual_sd": 0.6540682771812115,
+            "vertical_residual_sd": 0.752814345141072,
+            "effects": {
+              "climate": {
+                "species_T": 0.000025396846260925497,
+                "family_T": -0.002908468691032418,
+                "extra_genus": 0.0021087923366635572,
+                "extra_species": 0.0008250732006297853
+              },
+              "vertical": {
+                "species_T": -0.0015644891509628755,
+                "family_T": -0.0021340825124918014,
+                "extra_genus": -0.0007166667264966861,
+                "extra_species": 0.0012862600880256102
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.001589885997223801,
+              "family_T": 0.0007743861785406165,
+              "extra_genus": -0.0028254590631602433,
+              "extra_species": 0.00046118688739582494
+            },
+            "regression_replay_error": 4.0478010483388505e-17
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 12,
+            "blockpairs": 72,
+            "climate_residual_sd": 0.6540681802522549,
+            "vertical_residual_sd": 0.7522541380713255,
+            "effects": {
+              "climate": {
+                "family_T": -0.0029116440355502283,
+                "genus_T": -0.0008210709593572665
+              },
+              "vertical": {
+                "family_T": -0.0019384758612716914,
+                "genus_T": -0.001532804993094941
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": 0.0009731681742785369,
+              "genus_T": -0.0007117340337376744
+            },
+            "regression_replay_error": 3.903127820947816e-17
+          }
+        },
+        "South_America": {
+          "summary": {
+            "means": {
+              "species_T": 0.0470227598305882,
+              "family_T": 0.019551419929251503,
+              "extra_genus": 0.023075834914268525,
+              "extra_species": 0.004395504987068145
+            },
+            "shares": {
+              "family_T": 0.41578631283426604,
+              "extra_genus": 0.4907375704319623,
+              "extra_species": 0.0934761167337711
+            }
+          },
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 11,
+            "blockpairs": 141,
+            "climate_residual_sd": 0.5476172551887644,
+            "vertical_residual_sd": 0.6579101061761288,
+            "effects": {
+              "climate": {
+                "species_T": 0.004130941538282007,
+                "family_T": -0.00033600019161732225,
+                "extra_genus": 0.0031682063509372816,
+                "extra_species": 0.00129873537896205
+              },
+              "vertical": {
+                "species_T": 0.0009574666166971826,
+                "family_T": 0.0006956967600383272,
+                "extra_genus": 0.0002489962904423668,
+                "extra_species": 0.000012773566216487997
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.003173474921584824,
+              "family_T": 0.0010316969516556494,
+              "extra_genus": -0.002919210060494915,
+              "extra_species": -0.001285961812745562
+            },
+            "regression_replay_error": 1.0148132334464322e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 12,
+            "blockpairs": 141,
+            "climate_residual_sd": 0.5425970911950849,
+            "vertical_residual_sd": 0.6574364422794264,
+            "effects": {
+              "climate": {
+                "family_T": -0.001956304544013735,
+                "genus_T": -0.0006161651721084225
+              },
+              "vertical": {
+                "family_T": 0.0003201437990651974,
+                "genus_T": 0.0001454320584717405
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": 0.0022764483430789324,
+              "genus_T": 0.000761597230580163
+            },
+            "regression_replay_error": 8.326672684688674e-17
+          }
+        }
+      },
+      "omission": {
+        "Africa": {
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 13,
+            "blockpairs": 318,
+            "climate_residual_sd": 0.6776415812875758,
+            "vertical_residual_sd": 0.6604560630086056,
+            "effects": {
+              "climate": {
+                "species_T": 0.0017414260309058047,
+                "family_T": 0.0015755579317825795,
+                "extra_genus": 0.002158798438374883,
+                "extra_species": -0.0019929303392516593
+              },
+              "vertical": {
+                "species_T": -0.0006710234412425737,
+                "family_T": -0.0010160677209668293,
+                "extra_genus": 0.0002674271837819547,
+                "extra_species": 0.00007761709594229543
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.0024124494721483782,
+              "family_T": -0.0025916256527494085,
+              "extra_genus": -0.001891371254592928,
+              "extra_species": 0.0020705474351939545
+            },
+            "regression_replay_error": 1.0885389811754465e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 14,
+            "blockpairs": 318,
+            "climate_residual_sd": 0.6757238529128232,
+            "vertical_residual_sd": 0.6604445186806784,
+            "effects": {
+              "climate": {
+                "family_T": 0.00019291755776426112,
+                "genus_T": 0.000738828344311606
+              },
+              "vertical": {
+                "family_T": -0.0009048134823779175,
+                "genus_T": -0.0005076051993271524
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.0010977310401421787,
+              "genus_T": -0.0012464335436387585
+            },
+            "regression_replay_error": 8.630249292984615e-17
+          }
+        },
+        "East_Asia": {
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 13,
+            "blockpairs": 314,
+            "climate_residual_sd": 0.6553290611102875,
+            "vertical_residual_sd": 0.7429146222723223,
+            "effects": {
+              "climate": {
+                "species_T": 0.0048901348562887074,
+                "family_T": 0.0020959046655563305,
+                "extra_genus": 0.0024047050394635085,
+                "extra_species": 0.0003895251512688665
+              },
+              "vertical": {
+                "species_T": 0.0012800710242521036,
+                "family_T": -0.00021281583134354597,
+                "extra_genus": 0.00035882805951034744,
+                "extra_species": 0.001134058796085305
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.003610063832036604,
+              "family_T": -0.0023087204968998765,
+              "extra_genus": -0.002045876979953161,
+              "extra_species": 0.0007445336448164384
+            },
+            "regression_replay_error": 1.0842021724855044e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 14,
+            "blockpairs": 314,
+            "climate_residual_sd": 0.6487373603252615,
+            "vertical_residual_sd": 0.7429129248666411,
+            "effects": {
+              "climate": {
+                "family_T": 0.0003267287967449606,
+                "genus_T": -0.0003805297293246652
+              },
+              "vertical": {
+                "family_T": -0.0002361585240761618,
+                "genus_T": 0.0000816099604162685
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.0005628873208211225,
+              "genus_T": 0.0004621396897409337
+            },
+            "regression_replay_error": 5.908901840045999e-17
+          }
+        },
+        "North_America": {
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 13,
+            "blockpairs": 347,
+            "climate_residual_sd": 0.6726512304267919,
+            "vertical_residual_sd": 0.6670091048476134,
+            "effects": {
+              "climate": {
+                "species_T": 0.005509400826811411,
+                "family_T": 0.003599043151119988,
+                "extra_genus": 0.0037705373011750806,
+                "extra_species": -0.0018601796254836597
+              },
+              "vertical": {
+                "species_T": 0.00016904867124096362,
+                "family_T": -0.0006276269768000792,
+                "extra_genus": 0.0004507688006165541,
+                "extra_species": 0.0003459068474244984
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.005340352155570448,
+              "family_T": -0.004226670127920067,
+              "extra_genus": -0.0033197685005585263,
+              "extra_species": 0.0022060864729081583
+            },
+            "regression_replay_error": 1.0928757898653885e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 14,
+            "blockpairs": 347,
+            "climate_residual_sd": 0.6651890111565071,
+            "vertical_residual_sd": 0.6670084073426714,
+            "effects": {
+              "climate": {
+                "family_T": 0.000310063730407038,
+                "genus_T": 0.0016268172690694005
+              },
+              "vertical": {
+                "family_T": -0.0005956931200991032,
+                "genus_T": -0.00012109967085331599
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.0009057568505061412,
+              "genus_T": -0.0017479169399227164
+            },
+            "regression_replay_error": 5.399326818977812e-17
+          }
+        },
+        "South_America": {
+          "raw": {
+            "status": "EVALUATED",
+            "rank": 13,
+            "blockpairs": 278,
+            "climate_residual_sd": 0.7059845682844315,
+            "vertical_residual_sd": 0.7037640200979635,
+            "effects": {
+              "climate": {
+                "species_T": 0.005855814004768222,
+                "family_T": 0.0046605186686171345,
+                "extra_genus": 0.002886290122456926,
+                "extra_species": -0.0016909947863058398
+              },
+              "vertical": {
+                "species_T": -0.0001448782912289075,
+                "family_T": -0.0016679716002544168,
+                "extra_genus": 0.0005221836229100467,
+                "extra_species": 0.0010009096861154588
+              }
+            },
+            "vertical_minus_climate": {
+              "species_T": -0.00600069229599713,
+              "family_T": -0.006328490268871551,
+              "extra_genus": -0.002364106499546879,
+              "extra_species": 0.0026919044724212984
+            },
+            "regression_replay_error": 3.3585872798169714e-16
+          },
+          "conditional": {
+            "status": "EVALUATED",
+            "rank": 14,
+            "blockpairs": 278,
+            "climate_residual_sd": 0.7026343647122382,
+            "vertical_residual_sd": 0.7037638180378136,
+            "effects": {
+              "climate": {
+                "family_T": 0.002569715065870208,
+                "genus_T": 0.003339172125485436
+              },
+              "vertical": {
+                "family_T": -0.0016517153523913511,
+                "genus_T": -0.0011130730994554387
+              }
+            },
+            "vertical_minus_climate": {
+              "family_T": -0.004221430418261559,
+              "genus_T": -0.004452245224940875
+            },
+            "regression_replay_error": 8.521829075736065e-17
+          }
+        }
+      },
+      "raw_effects": {
+        "status": "EVALUATED",
+        "rank": 14,
+        "blockpairs": 419,
+        "climate_residual_sd": 0.6813512612964157,
+        "vertical_residual_sd": 0.6983736995511848,
+        "effects": {
+          "climate": {
+            "species_T": 0.004493921566295639,
+            "family_T": 0.0031890110813024286,
+            "extra_genus": 0.002711006919909893,
+            "extra_species": -0.0014060964349166716
+          },
+          "vertical": {
+            "species_T": 0.00031439471789095584,
+            "family_T": -0.0007203185238643872,
+            "extra_genus": 0.0004180376224306516,
+            "extra_species": 0.0006166756193246925
+          }
+        },
+        "vertical_minus_climate": {
+          "species_T": -0.0041795268484046836,
+          "family_T": -0.0039093296051668155,
+          "extra_genus": -0.002292969297479241,
+          "extra_species": 0.002022772054241364
+        },
+        "regression_replay_error": 4.3855977877038654e-17
+      },
+      "conditional": {
+        "status": "EVALUATED",
+        "rank": 15,
+        "blockpairs": 419,
+        "climate_residual_sd": 0.6766172208396951,
+        "vertical_residual_sd": 0.6983732813249709,
+        "effects": {
+          "climate": {
+            "family_T": 0.0009774600775308115,
+            "genus_T": 0.0012841504186859014
+          },
+          "vertical": {
+            "family_T": -0.0007003916465093459,
+            "genus_T": -0.00026069025891756886
+          }
+        },
+        "vertical_minus_climate": {
+          "family_T": -0.0016778517240401574,
+          "genus_T": -0.0015448406776034703
+        },
+        "regression_replay_error": 2.0383000842727483e-17
+      }
+    }
+  ]
+}

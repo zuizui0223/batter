@@ -1,0 +1,37 @@
+name: Macro lineage residual spatial alignment
+on:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths:
+      - '.github/workflows/macro-lineage-residual-spatial-v1.yml'
+      - 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/lineage_residual_spatial/spatial_residual.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  spatial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3
+      - name: Retrieve pinned previous macro outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/zuizui0223/batter/actions/artifacts/15689536093/zip > pool.zip
+          gh api repos/zuizui0223/batter/actions/artifacts/15687184920/zip > dated.zip
+      - run: python 'prospective/macro_community_fd/wing_call_transfer/functional_layer_manuscript/lineage_residual_spatial/spatial_residual.py' --pool pool.zip --dated dated.zip --out spatial_residual_output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macro-lineage-residual-spatial-v1
+          path: spatial_residual_output/
+          if-no-files-found: error

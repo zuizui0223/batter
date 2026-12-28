@@ -1,0 +1,41 @@
+name: Axis restricted three strata model v1
+on:
+  workflow_dispatch:
+  push:
+    branches: [analysis/wing-call-forest-transfer-20261201]
+    paths:
+      - .github/workflows/axis-restricted-strata-v1.yml
+      - prospective/macro_community_fd/wing_call_transfer/multicontinent_strata_profiles/axis_restricted_v1.py
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.5.5 pandas==3.0.0 scipy==1.18.1
+      - name: Verify frozen input files
+        run: |
+          p=prospective/macro_community_fd/wing_call_transfer
+          git diff --exit-code 6dfa0c63266ce077daab7dd2a95930fab649222c -- "$p/multicontinent_strata_profiles/score.py" "$p/multicontinent_strata_profiles/belarus.py" "$p/multicontinent_strata_profiles/profiles.csv" "$p/multicontinent_strata_profiles/traits.csv" "$p/multicontinent_strata_profiles/phylogeny.npz" "$p/multicontinent_strata_profiles/regional_aspect.csv" "$p/multicontinent_strata_profiles/scores.csv" "$p/multicontinent_strata_profiles/predictions.csv" "$p/multicontinent_strata_profiles/regional_scores.csv" "$p/multicontinent_strata_profiles/regional_predictions.csv" "$p/multicontinent_strata_profiles/belarus_scores.csv" "$p/multicontinent_strata_profiles/belarus_predictions.csv" "$p/multicontinent_strata_profiles/belarus_matched_nights.csv" "$p/structure_height_transfer/analyze.py" "$p/structure_height_transfer/traits.csv" "$p/structure_height_transfer/phylogeny.npz" "$p/structure_height_transfer/swiss.csv" "$p/structure_height_transfer/swiss_vertical.csv"
+          python -m py_compile "$p/multicontinent_strata_profiles/axis_restricted_v1.py"
+          python "$p/multicontinent_strata_profiles/axis_restricted_v1.py" --self-test
+      - name: Evaluate fixed panels
+        run: python prospective/macro_community_fd/wing_call_transfer/multicontinent_strata_profiles/axis_restricted_v1.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axis-restricted-v1
+          path: axis_restricted_v1/report.json
+          if-no-files-found: warn
+          retention-days: 90
