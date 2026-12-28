@@ -2,6 +2,8 @@
 import sys,re,json,gzip,io,pickle,sqlite3,pathlib,collections,os,numpy as np,pandas as pd,warnings; warnings.simplefilter('ignore')
 base,EX,CO,OUT,BR,DOCS,CM=map(pathlib.Path,sys.argv[1:8]); d=sqlite3.connect(f'file:{base}?mode=ro',uri=True); Q=lambda t:pd.read_sql_query(f'select * from "{t}"',d)
 D,RES,MAP=pickle.load(open(OUT/'stage1.pkl','rb')); T=D['T']; G=D['G']; num=lambda s:pd.to_numeric(s,errors='coerce')
+from patch_bdffp import apply_bdffp
+D['lay']=apply_bdffp(D['lay'])
 mdd=Q('int_mdd_chiroptera_species_v11'); CT=pd.read_csv(CO/'inputs/traits.csv'); CT['a']=[RES.get(k,(None,))[0] or k for k in CT.taxon_key]
 for x in('int_mdd_chiroptera_species_v11','int_mdd_chiroptera_synonyms_v11','int_bulk_taxon_resolution_v11','int_taxonomy_alerts_v8','int_species_current','int_taxon'): MAP.append((x,'species, species_names',''))
 # best traits
@@ -100,3 +102,4 @@ for n_,x in R.items():
 for n_ in('layer_records','trait_values','foraging','food_links','community','occurrences','heights','forest_species'): c.execute(f'create index ix_{n_} on {n_}(accepted_key)')
 c.execute('create view upper_lower as select landscape_id,panel,method,accepted_key,records,upper_share,value_kind from forest_species'); c.commit(); c.execute('vacuum'); assert c.execute('pragma integrity_check').fetchone()[0]=='ok'; c.close()
 pd.DataFrame(st,columns=['table','rows','columns']).to_csv(OUT/'table_sizes.csv',index=False); print(pd.DataFrame(st).to_string()); print('total rows',sum(x[1] for x in st)); print(branches.status.value_counts().to_dict()); print(tm.now_in.value_counts().to_dict()); print(B.notna().sum().to_dict()); print(SRC.digit3_over_digit5.value_counts().to_dict())
+

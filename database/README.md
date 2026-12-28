@@ -91,3 +91,4 @@ CSV のまま `tables/*.csv.gz` を開いてもよい。種の名前は `accepte
 
 ## 修正の記録
 - 2026-12-26：BDFFP（`A2:bdffp_2020_cf`、`A2:bdffp_2020_f`）の中間2層 `lm`（3–9 m）と `um`（9–15 m）の順番が逆だった184行と、*Micronycteris sanborni* の2件の層を直した。元の値は `analysis/conditional_niche_width_v1/bdffp_patch.csv`。`forest_species` と主な結果は別の2層の資料を使うため変わらない。
+- PR122 follow-up: `build/finish.py` applies the audited BDFFP patch through `build/patch_bdffp.py` before writing CSV and SQLite. The archived two-layer `forest_species` is unchanged.
