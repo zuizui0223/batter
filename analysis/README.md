@@ -9,6 +9,7 @@
 | [niche_three_traits_v1](niche_three_traits_v1/RESULT.md) | 翼指比・ピーク周波数・帯域幅の独立寄与とGEDI応答 | BDFFP修正を正式に反映。捕獲中心は翼指比 .227 [.061,.393]、幅・可塑性は未確立。旧 vertical_niche_v1 / gedi_multilayer_expansion_v1 は修正前の履歴 |
 | [integrated_v1](integrated_v1/RESULT.md) | 全結果を同じ物差しに置くと何が言えるか | **まとめはここ**。並びは繰り返し、ヘラコウモリ科では指の骨（.53）、虫食いでは声の低さ（.82）に沿う。体重では説明できない |
 | [species_share_v1](species_share_v1/RESULT.md) | 高さの違いの何割が種で決まるか | **捕獲で約62%（.44〜.78）**。ヘラコウモリ科ではその41%が指の骨と重なり、体重は0% |
+| [shared_plant_bone_v1](shared_plant_bone_v1/RESULT.md) | 同じ植物を食べる果実食の種の間でも骨で高さが違うか | 骨の比は手がかり（系統 P=.057）。指を分けると、第3指が長いほど上、第5指が長いほど下（系統込み P=.0002、.0013） |
 | [niche_center_width_v1](niche_center_width_v1/RESULT.md) | 種が持ち運ぶのは中心か、幅か | 中心は保たれる（6森林、P=.015）。幅は決められない。ヘラコウモリ科の種の違いの41%（13〜68）が指の骨と重なる |
 | [food_bone_v1](food_bone_v1/RESULT.md) | 骨が似た果実食の種ほど食べる植物が違うか | 支持されない。向きはむしろ逆（−.23、P=.048／系統 .10） |
 | [spacing_v1](spacing_v1/RESULT.md) | 同じ森や重なる分布の種は、骨や声が離れているか | 離れている証拠はない。骨の値の粗さを除いても主な結果は残る |
