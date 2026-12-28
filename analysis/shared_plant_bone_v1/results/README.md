@@ -1,0 +1,3 @@
+# Historical output — not the current evidence table
+
+The original outputs are preserved for provenance. In `tests.csv`, rows 6a–6d and 4b have invalid or unvalidated conditional null tests; do not cite their P values. In `fingers.txt`, the individual-digit significance, leave-one-out P values and tree-fruit-adjusted significance are superseded. The permutation null for the three primary ratio tests is also anticonservative in a simulation. Refer to [RESULT.md](../RESULT.md) for the corrected interpretation, and to [the corrected results](../../finger_roles_v1/results/partial.csv) for the exploratory partial correlations.
