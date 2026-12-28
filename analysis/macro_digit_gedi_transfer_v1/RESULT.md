@@ -1,0 +1,26 @@
+# Landscape-scale digit × vegetation transfer — 2026-12-28
+Parent #156, frozen plan f56992c. New GEDI only, no new bat observations or imputed traits. All 11 eligible missing landscape requests recovered; 38,517 distinct raw shot IDs within the bounding boxes, 16,751 valid shots within 5 km; augmented 18→29 unique landscape profiles (79,755 summed quality-filtered shots across landscapes). All 29 lower-bin PAVD exceeds upper-bin PAVD; upper-minus-lower gradient −0.14175 to −0.00960 (m²/m³). Landscape support is not net-level clearance. 559 capture profiles (148 spp, 22 forests) and 90 acoustic profiles (45 spp, 8 forests) prior to complete-case filtering. Primary matched sample: capture 305 rows/21 forests/72 spp/10,350 captures; nonfruit 134/17/43/2,185; full trait set 190/18/34 and nonfruit 75/13/21. Acoustic 58/6/30 and 44/6/22 with full traits. Capture and acoustic fitted separately.
+
+## Main result: joint digit predictor transfer without vegetation interactions
+Nested held-forest CV on family × guild × source × panel centered effort-adjusted upper share, fixed matched rows and forests, equal forest weighting. MSE lower is better; pair accuracy is mean forest within-block ordering accuracy. No formal inferential p-value for CV differences.
+
+| Capture cohort | forest/spp | mass MSE | mass + DIII + DV MSE | % lower |
+|---|---:|---:|---:|---:|
+| all | 21/72 | 0.08814 | 0.07702 | 12.6 |
+| nonfruit | 17/43 | 0.14052 | 0.09876 | 29.7 |
+| fruit | 20/29 | 0.07815 | 0.07178 | 8.2 |
+| gleaning animalivores | 7/11 | 0.13877 | 0.15726 | −13.3 |
+| aerial | 8/19 | 0.15463 | 0.15807 | −2.2 |
+
+Nonfruit ordering accuracy 0.6733→0.7556. Simultaneously excluded held-forest genera (all 17 held forests fit): MSE 0.14846→0.10713 (27.8% lower); ordering accuracy 0.7053→0.6761, so MSE improvement is not uniform across metrics. Inner tuning remains leave-forest-out within already genus-filtered training. HighQ −29.7% MSE, 2 km −22.8%, no_Palanan −30.7%, no_approx −32.8%, prior-only −2.5%. Strict >=10 catches gives 6 forests and **49.7% higher** MSE, not robust to rare-profile exclusion. Fruit and nonfruit are not demonstrated equivalent; separate animalivores/aerial capture do not improve, nectar only 8 species (no fit). This comparison identifies joint **incremental** digit prediction over mass, not separate DIII/DV effects nor direct prey choice.
+
+## Does vegetation gradient add transferable information?
+Primary size sample all: trait-only MSE 0.07702; adding gradient interactions (0.07964), mean density interactions (0.07877), both (0.08356), or Pgap (0.07918) does not improve; conditional gradient gain mean-vs-both −0.00479, 7/21 forests positive. Nonfruit size 0.09876→0.10460 (gradient only), 0.10470→0.10753 (mean vs both; −0.00283 conditional gain, 9/17 positive); genus-exclusion conditional gain −0.02159. Full nonfruit on common 75 rows: full trait-only 0.19513, both 0.14230 (mass-only 0.14347); mean-vs-both 0.18845→0.14230, conditional gain +0.04615 across 13 forests. However Amana single held score gain +0.66599; excluding its held score (not retraining) reverses mean conditional gain to −0.00550, highQ −0.00727, 2km +0.00251. Genus exclusion 11/13 fit, +0.00745 conditional gain, worse than mass alone; pair accuracy falls 0.5907→0.4565 overall. No robust incremental gradient effect; full-trait model comparison is not digit-specific (includes peak, bandwidth, AR/WL).
+
+Acoustic aerial size sample 45 rows/6 forests/24 spp: trait-only MSE 0.08017→0.07197 gradient only, mean-vs-both 0.08488→0.07280 (4/6 positive), but mass-only 0.07561 and full sample 0.05212→0.05360 gradient only, so limited exploratory signal, not cross-method support. No direct matching to local prey or flight clearance.
+
+## Repeated species × vegetation
+FE within exact guild/family/source/panel/forest blocks and species; equal forest weights; delete forest/species/genus jackknife envelope (not a formal simultaneous CI). Nonfruit size 32 repeatedly observed spp/17 forests, standardized gradient×DIII +0.2144 [−0.7196,1.1483], gradient×DV −0.2606 [−1.4386,0.9174]. All size 56 spp/21 forests +0.0759 [−0.4368,0.5886], −0.1922 [−0.7358,0.3514]. Full nonfruit directions reverse and very wide (condition number 131.9). Animalivore and aerial point slopes directionally oppose but deletion uncertainty is unavailable; acoustic full no FE fit. Thus the data do not resolve independent response to gradient versus mean density. The result is a promising pooled nonfruit digit association with conditional upper allocation, not universal functional differentiation or a causal prey/airspace mechanism.
+
+## Validation
+52 coverage scenarios, 3,408 model-folds, 32,868 held-out centered predictions, 325 FE rows. Replayed MSE, identical matched targets, forest separation, source hashes, raw per-site receipts, exact effort-adjusted targets, and conditional gains. The base data still reflect mist-net selectivity or call detectability, heterogeneous sampling periods, coarse 2-layer definitions, and imperfect site coordinates. All inferences refer to relative allocation, not absolute height, niche volume, or observed feeding events. To test the mechanism, need paired same-layer openings and count/effort observations or resource vertical profiles rather than more proxy-only forests.
