@@ -6,6 +6,7 @@
 
 | フォルダ | 問い | 結論 |
 |---|---|---|
+| [artibeus_width_recheck_v1](artibeus_width_recheck_v1/RESULT.md) | A. obscurus / A. fimbriatus 実測形質原典監査と努力量補正済み多層幅 | **欠損全長・探索音は未回収**。果実食の音響2形質と体重・系統（3森林10種16行）で幅の追加説明率11.8%、Holm=1、森林保留で平均改善なし。部分指比は別指標 |
 | [trait_block_synthesis_v1](trait_block_synthesis_v1/RESULT.md) | #134までの統合：同ギルド・系統・体重・翼指比／音響ブロックの独自寄与 | **3形質の一般的独立効果は未確立**。録音空中採餌17種・9森林で音響2形質の独自説明分19.49%（P=.127、Holm=1）、共通音響軸は候補。捕獲同属の翼指比は特定種依存。幅は努力量付きデータ不足 |
 | [niche_three_traits_v1](niche_three_traits_v1/RESULT.md) | 翼指比・ピーク周波数・帯域幅の独立寄与とGEDI応答 | BDFFP修正を正式に反映。捕獲中心は翼指比 .227 [.061,.393]、幅・可塑性は未確立。旧 vertical_niche_v1 / gedi_multilayer_expansion_v1 は修正前の履歴 |
 | [integrated_v1](integrated_v1/RESULT.md) | 全結果を同じ物差しに置くと何が言えるか | **まとめはここ**。並びは繰り返し、ヘラコウモリ科では指の骨（.53）、虫食いでは声の低さ（.82）に沿う。体重では説明できない |
