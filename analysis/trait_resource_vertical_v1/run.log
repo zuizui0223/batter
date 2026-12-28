@@ -1,0 +1,71 @@
+ neobat_valid_rows  label_unique  conflicting_labels  consistent_labels  other_exact_rows  fruit_eligible_neobat  fruit_eligible_other  matched_species  matched_mae  matched_r
+              1235           250                   0                250              1903                     25                    23               18     0.140023   0.785371
+  stage     spec     subset  rows  species  forests  genera
+   diet    morph      genus    16       16      NaN       9
+   diet    morph        key    16       16      NaN       9
+   diet acoustic      genus    17       17      NaN       8
+   diet acoustic        key    17       17      NaN       8
+   diet    joint      genus    13       13      NaN       7
+   diet    joint        key    13       13      NaN       7
+capture    morph         n5    87       13     18.0       8
+capture    morph         n1   113       14     18.0       8
+capture    morph    n5_GEDI    66       12     11.0       8
+capture    morph n5_climate    15       10      2.0       7
+capture acoustic         n5   110       15     18.0       8
+capture acoustic         n1   141       16     18.0       8
+capture acoustic    n5_GEDI    86       15     11.0       8
+capture acoustic n5_climate    20       13      2.0       7
+capture    joint         n5    85       11     18.0       7
+capture    joint         n1   107       12     18.0       7
+capture    joint    n5_GEDI    65       11     11.0       7
+capture    joint n5_climate    15       10      2.0       7
+    spec split     model  species  genera      mse         r  other_n  other_mse
+acoustic genus intercept       17       8 0.119535 -0.913343       14   0.085746
+acoustic genus      mass       17       8 0.255955 -0.646827       14   0.183710
+acoustic genus    traits       17       8 0.233703 -0.602664       14   0.173650
+acoustic   key intercept       17       8 0.095165 -1.000000       14   0.065794
+acoustic   key      mass       17       8 0.101269 -0.602979       14   0.067818
+acoustic   key    traits       17       8 0.111159 -0.147888       14   0.085534
+   joint genus intercept       13       7 0.130521 -0.905563       11   0.082094
+   joint genus      mass       13       7 0.320930 -0.679682       11   0.238548
+   joint genus    traits       13       7 0.322874 -0.551566       11   0.241661
+   joint   key intercept       13       7 0.104089 -1.000000       11   0.058847
+   joint   key      mass       13       7 0.113627 -0.667860       11   0.062552
+   joint   key    traits       13       7 0.100891  0.155872       11   0.059262
+   morph genus intercept       16       9 0.109393 -0.911821       14   0.071064
+   morph genus      mass       16       9 0.231132 -0.537754       14   0.165410
+   morph genus    traits       16       9 0.229331 -0.569538       14   0.159534
+   morph   key intercept       16       9 0.092045 -1.000000       14   0.055555
+   morph   key      mass       16       9 0.100445 -0.904116       14   0.057607
+   morph   key    traits       16       9 0.103816 -0.808500       14   0.059009
+    spec subset  split             baseline                added  forests  gain_mean  positive_forests  gain_min  gain_max
+acoustic     n5 forest                 mass               traits       18  -0.007947                 5 -0.027324  0.004340
+   joint     n5 forest                 mass               traits       18  -0.007291                 8 -0.059296  0.014784
+   morph     n5 forest                 mass               traits       18   0.000268                13 -0.015199  0.006966
+acoustic     n5 forest               traits      traits_measured       18   0.052006                14 -0.053350  0.142540
+   joint     n5 forest               traits      traits_measured       18   0.041430                14 -0.059806  0.120316
+   morph     n5 forest               traits      traits_measured       18   0.039946                12 -0.071169  0.143437
+acoustic     n5 forest               traits     traits_predicted       18   0.024630                15 -0.044187  0.078031
+   joint     n5 forest               traits     traits_predicted       18   0.020738                13 -0.035616  0.066398
+   morph     n5 forest               traits     traits_predicted       18   0.018076                13 -0.041162  0.076038
+acoustic     n5 forest                 mass        mass_measured       18   0.038815                14 -0.065364  0.126663
+   joint     n5 forest                 mass        mass_measured       18   0.034330                13 -0.075840  0.107953
+   morph     n5 forest                 mass        mass_measured       18   0.040564                13 -0.082084  0.143425
+acoustic     n5 forest                 mass       mass_predicted       18   0.023105                14 -0.046439  0.067667
+   joint     n5 forest                 mass       mass_predicted       18   0.018610                14 -0.049315  0.063328
+   morph     n5 forest                 mass       mass_predicted       18   0.017175                14 -0.055918  0.070487
+acoustic     n5 forest               traits traits_crossfit_mean       18   0.042132                15 -0.057092  0.121202
+   joint     n5 forest               traits traits_crossfit_mean       18   0.040219                13 -0.046687  0.113337
+   morph     n5 forest               traits traits_crossfit_mean       18   0.042926                14 -0.058652  0.128705
+acoustic     n5 forest traits_crossfit_mean     traits_predicted       18  -0.017502                 3 -0.058817  0.041144
+   joint     n5 forest traits_crossfit_mean     traits_predicted       18  -0.019481                 4 -0.058205  0.011071
+   morph     n5 forest traits_crossfit_mean     traits_predicted       18  -0.024849                 3 -0.072810  0.021948
+acoustic     n5 forest            intercept     traits_predicted       18   0.015342                12 -0.098689  0.080062
+   joint     n5 forest            intercept     traits_predicted       18   0.014449                11 -0.118200  0.090557
+   morph     n5 forest            intercept     traits_predicted       18   0.017806                13 -0.102921  0.083937
+acoustic     n5 forest            intercept      traits_measured       18   0.042718                13 -0.098976  0.160190
+   joint     n5 forest            intercept      traits_measured       18   0.035142                13 -0.142390  0.136751
+   morph     n5 forest            intercept      traits_measured       18   0.039676                14 -0.132928  0.151336
+acoustic     n5 forest            intercept    measured_resource       18   0.037617                13 -0.112185  0.137931
+   joint     n5 forest            intercept    measured_resource       18   0.037595                14 -0.127747  0.124503
+   morph     n5 forest            intercept    measured_resource       18   0.040876                15 -0.131356  0.148964
