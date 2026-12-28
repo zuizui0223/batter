@@ -1,0 +1,52 @@
+binary capture family center_gap
+binary capture genus center_gap
+binary acoustic family center_gap
+binary acoustic genus center_gap
+native_effort capture family center_gap
+native_effort capture family width_gap
+native_effort capture family hellinger
+native_effort capture genus center_gap
+native_effort capture genus width_gap
+native_effort capture genus hellinger
+native_effort acoustic family center_gap
+native_effort acoustic family width_gap
+native_effort acoustic family hellinger
+native_effort acoustic genus center_gap
+native_effort acoustic genus width_gap
+native_effort acoustic genus hellinger
+native_all capture family center_gap
+native_all capture family width_gap
+native_all capture family hellinger
+native_all capture genus center_gap
+native_all capture genus width_gap
+native_all capture genus hellinger
+native_all acoustic family center_gap
+native_all acoustic family width_gap
+native_all acoustic family hellinger
+native_all acoustic genus center_gap
+native_all acoustic genus width_gap
+native_all acoustic genus hellinger
+PCA 79 {'aerial': 32, 'fruit': 19, 'animal_glean': 14, 'omnivore': 5, 'nectar': 4, 'flutter': 2, 'trawl': 2, 'blood': 1}
+Unnamed: 0   finger      peak      band  explained_variance
+       PC1 0.673741 -0.526387 -0.518642            0.627004
+       PC2 0.737049  0.428143  0.522926            0.206228
+       PC3 0.053208  0.734582 -0.676431            0.166768
+sample   method  scope  guild    outcome           spec weight  primary  rows  forests  species  pairs  groups   fit  complete_deletions
+binary  capture family pooled center_gap joint_distance forest     True   391       20       25    133      27  True                True
+binary  capture  genus pooled center_gap joint_distance forest     True    37       10       14     13      12  True                True
+binary acoustic family pooled center_gap joint_distance forest     True    43        7       19     33       9  True                True
+binary acoustic  genus pooled center_gap joint_distance forest     True    16        1        9     16       2 False               False
+  method  scope       guild             spec  forests  species  pairs      beta        lo       hi        p  p_holm
+ capture family      pooled   joint_distance       20       25    133 -0.100502 -0.355897 0.154892 0.420361     1.0
+ capture family      pooled joint_equal_pair       20       25    133 -0.041130 -0.303127 0.220868 0.746071     NaN
+ capture family      pooled  mean20_distance       20       23    122 -0.104316 -0.372535 0.163904 0.425720     NaN
+ capture family       fruit   joint_distance       20       18    124 -0.096326 -0.349671 0.157020 0.433518     NaN
+ capture family shared_food   joint_distance       20       16     91 -0.062703 -0.315818 0.190411 0.605212     NaN
+ capture  genus      pooled   joint_distance       10       14     13  0.322582 -1.813513 2.458676 0.740479     1.0
+ capture  genus      pooled joint_equal_pair       10       14     13  0.398356 -1.414268 2.210979 0.631003     NaN
+ capture  genus      pooled  mean20_distance       10       14     13  0.322274 -1.795709 2.440256 0.738593     NaN
+ capture  genus       fruit   joint_distance       10       11     10 -0.174328 -1.468283 1.119628 0.767473     NaN
+acoustic family      pooled   joint_distance        7       19     33  0.199536 -0.658791 1.057863 0.590109     1.0
+acoustic family      pooled joint_equal_pair        7       19     33  0.299320 -0.454183 1.052823 0.368586     NaN
+acoustic family      pooled  mean20_distance        7       19     33  0.201881 -0.649695 1.053457 0.582971     NaN
+acoustic family      aerial   joint_distance        7       14     23  0.186872 -0.756384 1.130128 0.645030     NaN
