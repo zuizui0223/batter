@@ -1,0 +1,29 @@
+# Guild-specific trait expression along GEDI forest structure
+## Ecological result (not a forecast)
+Peak frequency is a candidate context-dependent acoustic correlate even within fruit-eating bats: at fixed species identity and local survey panel, higher-peak taxa tend to have lower relative upper-layer occurrence in landscapes with denser upper canopies. This suggests an environmental association not reducible solely to insect-vs-fruit trophic guild differences. **The primary joint test does not reach significance; guild differences cannot be established.** No causal ultrasonic flight mechanism or individual behavioral plasticity claim.
+
+## Coverage and all-DB associations
+Screened the whole canonical paired-observation DB, retained quantitative eligible panels and reviewed guilds, no trait imputation. The GEDI PR126 dataset contains 14 eligible landscapes (38,594 primary shots). Within-guild binary all-DB joint: fruit capture 24 forests/18 taxa (129 rows), aerial acoustic 9 forests/17 taxa (44 rows). Fruit finger ratio +.583 [-.117,1.284], aerial acoustic peak -.226 [-.549,.096], band -.103 [-.265,.059]. Available-case aerial band+mass (9 forests,26 species) -.150 [-.289,-.012], unadjusted exploratory; peak+mass -.247 [-.535,.042]. Neither establishes independent effects or contrasts between methods. 
+GEDI fruit capture joint: 13 forests, 16 taxa/74 profiles static; 13 forests, 13 repeated taxa/71 profiles within-species. Aerial acoustic joint 3 forests/9 spp static and 2 forests/5 spp repeated, below gates. Marginal aerial acoustic point fits 3 forests (13–18 spp) but delete-forest rank fails; no intervals. No guild-pair contrast met common-forest and species coverage gates (even marginal). Other guilds similarly sparse. Do not generalize fruit results to insectivores, nectarivores or gleaners.
+
+## Primary within-species fruit capture, all three traits jointly plus mass
+Interaction per one frozen log-trait SD x one full GEDI-landscape SD (upper30=30–35 m PAVD), centered relative upper-use response.
+| Trait | Beta | Approx 95% interval | Holm p |
+|---|---:|---|---:|
+| Finger | +.100 | [-.358,.558] | 1 |
+| Peak | -.172 | [-.418,.074] | .462 |
+| Band | +.006 | [-.537,.549] | 1 |
+
+Peak remains negative in every single forest deletion (-.232 to -.123) and species deletion (-.224 to -.105), n>=20 (-.283), without BDFFP (-.123), without Pakitza/PedrasGrandes (-.215); none of those one-metric joint intervals excludes zero. This is a directionally consistent candidate, not established. Finger and band moderation unresolved.
+Static community slopes at low (-1 SD) / high (+1 SD) upper density: finger +.725 / +.191; peak +.213 / -.103; band -.101 / -.035. All intervals overlap zero. These contrasts are model-implied descriptions, not holdout prediction or proof of a switch. Distinguish between-species sorting and within-species response.
+
+## Structural discrimination (secondary, same FRUIT guild)
+Joint repeated-species upper30 peak effect -.184 [-.349,-.019] (raw p=.0314) when **lower-layer PAVD also included**; lower peak effect +.092 [-.251,.434]. Every forest/species deletion retains negative upper30 coefficient. This unadjusted sensitivity is stronger than primary, not confirmatory. With upper30 + trough both included, peak upper30 -.172 [-.782,.438], trough -.007 [-1.046,1.033]; cannot disentangle density from local PAVD trough proxy. Single-metric marginal peak+mass: upper30 -.174 [-.342,-.007]; pgap +.263 [.016,.511]; trough -.217 [-.420,-.014]; heterogeneity +.323 [.057,.589]; no multiple correction. Variables are correlated and marginal models do not control both other functional traits. No measured geometric clearance. Upper30/lower etc inherit PR126 scales and snapshots, not reselected. No independent basis to select one proxy as causal.
+
+## Pair spacing and multilayer shape
+Repeated fruit same-guild pairs: 12 forests/13 taxa/47 unique dyads/150 dyad-panel records. Joint interaction of abs trait differences x upper30 for absolute two-bin gap: finger +.264 [-.412,.940], peak +.049 [-.242,.341], band +.010 [-.640,.661]. No clear support for trait-mediated expansion/compression of species spacing. Binary gap equals 1 minus binary overlap; not independent endpoint for shape.
+True native >=3 strata: joint fruit static 6 forests/12 taxa (39 center/width,38 spread); all upper30 interactions in center, width and center-conditional spread imprecise. Repeated center only 7 taxa; strict effort native profiles 3 forests/8 taxa static, 3 taxa repeated; below gates. No 7-layer observed distribution claim.
+
+## Limits and reproduction
+No new forest/raw data, no canonical DB update. Capture/recording methods and taxa confounded across guilds, canopy PAVD matched at landscape scales not necessarily local contemporaneous vegetation. Reviewed guild is coarse. Repeated-species FE controls time-invariant species attributes, not site covariates, detection, sampling selectivity or phylogenetic residual dependency. Conditional slopes are associations. Forest/species delete maximum SE and approximate t intervals not full hierarchical/dyadic or phylogenetic covariance. Sparse guilds not merged into residual category. The primary Holm computation originally used a pandas method-name attribute; corrected to explicit column lookup and replayed without changing fitted coefficients. No selection on outcomes. FULL coverage/effects and gate tables retained.
+Run OPENBLAS_NUM_THREADS=1 python analysis/guild_gedi_functional_niche_v1/run.py. Input canonical forest_species/traits/species/trait_basis, exact parent direct overlay, PR123 corrected native profiles, PR126 eligible landscape summaries. Output coverage.csv/effects.csv (compressed copies bundled in PR), guild_contrast_gate.csv. No additional model transfer or accuracy exercise.
