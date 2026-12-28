@@ -1,0 +1,28 @@
+B species ['anoura_geoffroyi', 'chrotopterus_auritus', 'desmodus_rotundus', 'gardnerycteris_crenulata', 'glossophaga_soricina', 'hsunycteris_thomasi', 'lophostoma_brasiliense', 'micronycteris_hirsuta', 'micronycteris_megalotis', 'phyllostomus_discolor', 'phyllostomus_elongatus', 'phyllostomus_hastatus', 'trachops_cirrhosus', 'vampyrum_spectrum']
+false positive rate B {'pair_shuffle': [0.19, 0.02], 'pair_tree': [0.13, 0.005], 'rest_tree': [0.095, 0.025]}
+false positive rate all Phyllostomidae {'pair_shuffle': [0.185, 0.045], 'pair_tree': [0.07, 0.0], 'rest_tree': [0.065, 0.0]}
+B leave one species out: third 0.25 to 0.61 largest P (np.float64(0.536), 'desmodus_rotundus') | fifth -0.85 to -0.67 largest P (np.float64(0.001), 'phyllostomus_discolor')
+B leave one genus out: third 0.25 to 0.61 largest P (np.float64(0.536), 'desmodus') | fifth -0.85 to -0.66 largest P (np.float64(0.0385), 'phyllostomus')
+B leave one forest out: third 0.48 to 0.6 largest P (np.float64(0.0865), 'PedrasGrandes') | fifth -0.82 to -0.75 largest P (np.float64(0.0005), 'SaltoMorato')
+all Phyllostomidae leave one species out: third 0.43 to 0.51 largest P (np.float64(0.013), 'trachops_cirrhosus') | fifth -0.52 to -0.42 largest P (np.float64(0.034), 'phyllostomus_hastatus')
+all Phyllostomidae leave one genus out: third 0.43 to 0.51 largest P (np.float64(0.028), 'phyllostomus') | fifth -0.52 to -0.38 largest P (np.float64(0.1005), 'phyllostomus')
+all Phyllostomidae leave one forest out: third 0.46 to 0.5 largest P (np.float64(0.007), 'SaltoMorato') | fifth -0.5 to -0.46 largest P (np.float64(0.007), 'Iwokrama')
+test                B, mass held  all Phyllostomidae, mass held
+species                   14.000                         39.000
+forests                   16.000                         26.000
+third                      0.480                          0.476
+third_pair_shuffle         0.166                          0.001
+third_pair_tree            0.138                          0.007
+third_rest_shuffle         0.052                          0.001
+third_rest_tree            0.067                          0.025
+fifth                     -0.798                         -0.453
+fifth_pair_shuffle         0.000                          0.002
+fifth_pair_tree            0.000                          0.012
+fifth_rest_shuffle         0.000                          0.002
+fifth_rest_tree            0.000                          0.007
+one-trait false positive rate {'slope shuffle': np.float64(0.1175), 'slope tree': np.float64(0.005), 'correlation shuffle': np.float64(0.18), 'correlation tree': np.float64(0.0575)}
+ratio, different genera sharing a plant: {'slope shuffle': np.float64(0.013), 'slope tree': np.float64(0.145), 'correlation shuffle': np.float64(0.006), 'correlation tree': np.float64(0.055)}
+
+real	1m13.981s
+user	1m13.725s
+sys	0m0.232s
