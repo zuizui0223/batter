@@ -32,4 +32,14 @@ q=p[(p.cohort=='capture_phyllo')&(p.environment=='static')].iloc[0]
 assert len(x)>0 and x.rows.eq(q.rows).all() and x.species.eq(q.species).all() and x.forests.eq(q.forests).all()
 for (cohort,fold),g in h[h.model.ne('not_estimable')].groupby(['cohort','fold']):
     assert g.groupby('model').forest.nunique().nunique()==1 and not g[['forest','model']].duplicated().any()
+# Same-row post-fit position/environment decomposition; exact primary context losses.
+if (O/'matched_position_response.csv').exists():
+    m=read('matched_position_response')
+    assert len(m)==45 and m.rows.eq(74).all() and m.species.eq(15).all() and m.forests.eq(13).all()
+    assert not m[['model','environment','drop']].duplicated().any()
+    for e0 in ['upper30','lower']:
+        rr=m[(m.model=='full')&(m.environment==e0)].set_index('drop').conditional_partial_R2
+        nn=n[(n.primary)&(n.cohort=='capture_phyllo')&(n.environment==e0)].set_index('drop').conditional_partial_R2
+        assert np.allclose(rr,nn.reindex(rr.index))
+    print('PASS: exact matched position/context support and unchanged primary context loss fractions')
 print('PASS: input hashes; complete triplets; missing traits; gates; primary multiplicity; exact ratio rotation; matched losses and support; common holdout folds')

@@ -35,17 +35,28 @@ Joint partial R² (digits/audio/AR+WL) 2.61%/3.46%/1.63% upper; 4.72%/3.01%/11.5
 - Full static within-guild Phyllostomidae VIF max 95.19 (body size redundancy); upper 145.30, lower 532.29; acoustic static 200.12. In matched capture with one size control, VIF approx 9–15 for static/lower and <=8 for upper. Explicit post-fit diagnoses in effects/diagnostics; primary coefficients unchanged (compared pre- and post-diagnostic exact primary output). Wing loading/mass interpretation conditional; no aerodynamic performance inferred.
 - All 16 estimable primary individual-effect p values Holm=1 (24 planned; 8 unavailable aerial context); all primary intervals include zero. Within-guild/full center estimate does not identify separate biomechanical roles.
 
+### Exact matched position–response follow-up (post-fit)
+After the primary results, compare the static model and both context models on the **identical 74 profiles, 13 forests, 15 species**. Different fixed-effect projections and fitted covariances mean these are descriptive conditional residual R² fractions, not a formal test of differences in predictive or biological effect.
+| Same full rows | D3 alone | D5 alone | D3+D5 | peak+band | AR+WL |
+|---|---:|---:|---:|---:|---:|
+| Static position (full) | 4.72% | 0.81% | 5.16% | 0.15% | 1.05% |
+| Upper30 response (full) | 2.33% | 0.23% | 2.61% | 3.46% | 1.63% |
+| Lower PAVD response (full) | 3.96% | 0.71% | 4.72% | 3.01% | 11.53% |
+
+Descriptive pattern persists through either one-size-variable model: acoustic block static 2.81–3.97% versus upper response 6.80–12.31%; geometry static 1.12–1.15% versus lower response 11.69–11.81%; digit block static 7.09–9.02% versus upper 2.92–3.78% / lower 3.43–3.64%. But relative D3 versus D5 unique contributions to static position change with size adjustment (full 4.72% vs .81%; FA-only 4.03% vs 7.48%; mass-only 3.30% vs 6.49%). This is not evidence that D3 and D5 carry separate ecological functions. Instead, an exploratory **block-level** division emerges: skeleton relates more to baseline position, audio to upper-density response, whole-wing geometry to lower-density response. All corresponding full intervals cross zero. No confirmatory test of the block contrasts, no individual-level response, no independence from #143's ratio-based analysis on overlapping data. This exact matched diagnostic removes trait-missingness sample shifts but not uncertainty from distinct estimands. See matched_position_response.csv, matched_position_effects.csv and matched_position_diagnostics.csv.
+
 ## 4. Transfer and multilayer
 Matched 22-species capture Phyllostomidae fixed-effect within-panel contrast forest holdout (24 common folds): size-only MSE .04530, size+both digits .03246 (28.34% smaller; improved 18/24 folds), all controls+both digits .03653, same full controls without digits .05152. Full size/geometry/audio adjustment does not improve over parsimonious skeleton. In 17 forest+genus common assessable folds, size .05344, size+both digits .05124, full .33118; complex model unstable; ratio plus full controls .15157. Aerial full worse than no-digits on 8 forest folds (.07103 vs .02655); double holdout only two folds. No prospective external replication or independent height prediction.
 Native effort-known captures: full static Phyllostomidae 3 forests/6 species/11 profiles; repeated context 3 forests/3 species/8 profiles. Aerial static 2 forests/10 species/27 profiles. All full and reduced native fits fail coverage; no width conclusion.
 
 ## 5. Interpretation and next public-data direction
-The defensible biological result is a **relative allocation of wing skeleton to D3 vs D5 associated with vertical position in leaf-nosed bats**, not a universal aerodynamic mechanism. The strongest candidate is negative D5 in the broad family and nonfruit guild mixture. D3 reaches a positive broad coefficient in the full model but is less stable with specimen support and guild conditioning. Distinct structure-related response is not supported; upper and lower PAVD do not isolate individual maneuverability. Public-data enrichment should prioritize *repeated measured species with effort-known strata within the same guild* rather than two Artibeus missing values alone; independently documented flight context will be necessary for mechanism. Public-only constraint respected.
+The defensible biological result is a **relative allocation of wing skeleton to D3 vs D5 associated with vertical position in leaf-nosed bats**, not a universal aerodynamic mechanism. The strongest candidate is negative D5 in the broad family and nonfruit guild mixture. D3 reaches a positive broad coefficient in the full model but is less stable with specimen support and guild conditioning. Distinct structure-related response is not supported; upper and lower PAVD do not isolate individual maneuverability. The matched exploratory block-level allocation (digit length / upper audio / lower geometry) is a candidate for later verification, not established independent functions. Public-data enrichment should prioritize *repeated measured species with effort-known strata within the same guild* rather than two Artibeus missing values alone; independently documented flight context will be necessary for mechanism. Public-only constraint respected.
 
 ## Reproduction
 Run from repo root:
 ```
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python analysis/digit_functional_roles_v2/run.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python analysis/digit_functional_roles_v2/matched_position_response.py
 python analysis/digit_functional_roles_v2/validate.py
 python analysis/digit_functional_roles_v2/pack.py
 (cd analysis/digit_functional_roles_v2 && sha256sum -c SHA256SUMS)
