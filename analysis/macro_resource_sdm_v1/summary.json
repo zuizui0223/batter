@@ -1,0 +1,186 @@
+{
+  "cells": 138,
+  "blocks": 18,
+  "bat_records": 219715,
+  "candidate_prey": 143,
+  "documented_prey": 143,
+  "prey_occurrence_cell_count_sum": 10984553,
+  "prey_presence_cell_pairs": 14532,
+  "trait_candidates": {
+    "size_center": 143,
+    "forest_center": 143,
+    "dispersal_center": 60
+  },
+  "models": [
+    {
+      "panel": "exact",
+      "model": "climate",
+      "n_species": 17,
+      "n_rows": 2346,
+      "logloss": 0.49614398057709025,
+      "brier": 0.14649194190355846,
+      "auc": 0.7890763277521098
+    },
+    {
+      "panel": "exact",
+      "model": "exact",
+      "n_species": 17,
+      "n_rows": 2346,
+      "logloss": 0.49594196742185753,
+      "brier": 0.1447122278716526,
+      "auc": 0.8050817503842782
+    },
+    {
+      "panel": "exact",
+      "model": "orders",
+      "n_species": 17,
+      "n_rows": 2346,
+      "logloss": 0.5030996028881679,
+      "brier": 0.14596374827793324,
+      "auc": 0.8030660973022893
+    },
+    {
+      "panel": "exact",
+      "model": "reporting",
+      "n_species": 17,
+      "n_rows": 2346,
+      "logloss": 0.5034558583722891,
+      "brier": 0.14641681444252447,
+      "auc": 0.8011670448071031
+    },
+    {
+      "panel": "trait",
+      "model": "joint",
+      "n_species": 16,
+      "n_rows": 2208,
+      "logloss": 0.5019534836696641,
+      "brier": 0.1459322039061057,
+      "auc": 0.8014038558474491
+    },
+    {
+      "panel": "trait",
+      "model": "mean",
+      "n_species": 16,
+      "n_rows": 2208,
+      "logloss": 0.5006971529024489,
+      "brier": 0.1457138369235857,
+      "auc": 0.8019679622668915
+    },
+    {
+      "panel": "trait",
+      "model": "oracle",
+      "n_species": 16,
+      "n_rows": 2208,
+      "logloss": 0.5026036569191947,
+      "brier": 0.14603813319001147,
+      "auc": 0.8020678569151023
+    },
+    {
+      "panel": "trait",
+      "model": "reporting",
+      "n_species": 16,
+      "n_rows": 2208,
+      "logloss": 0.497626236082705,
+      "brier": 0.1466835903405416,
+      "auc": 0.7978604602206691
+    }
+  ],
+  "comparisons": [
+    {
+      "panel": "exact",
+      "base": "climate",
+      "added": "reporting",
+      "n_species": 17,
+      "positive_species": 7,
+      "delta_logloss": -0.007311877795198838,
+      "block_boot_lwr": -0.04916010946504864,
+      "block_boot_upr": 0.01879766004297008,
+      "delta_auc": 0.01209071705499331,
+      "delta_brier": 7.512746103402141e-05
+    },
+    {
+      "panel": "exact",
+      "base": "reporting",
+      "added": "orders",
+      "n_species": 17,
+      "positive_species": 10,
+      "delta_logloss": 0.0003562554841211139,
+      "block_boot_lwr": -0.0057304559864531195,
+      "block_boot_upr": 0.005132442416830386,
+      "delta_auc": 0.0018990524951862473,
+      "delta_brier": 0.0004530661645912323
+    },
+    {
+      "panel": "exact",
+      "base": "orders",
+      "added": "exact",
+      "n_species": 17,
+      "positive_species": 10,
+      "delta_logloss": 0.007157635466310479,
+      "block_boot_lwr": -0.0011518333331784702,
+      "block_boot_upr": 0.019969696199478238,
+      "delta_auc": 0.00201565308198885,
+      "delta_brier": 0.0012515204062806206
+    },
+    {
+      "panel": "exact",
+      "base": "climate",
+      "added": "exact",
+      "n_species": 17,
+      "positive_species": 10,
+      "delta_logloss": 0.00020201315523275565,
+      "block_boot_lwr": -0.0469364927328401,
+      "block_boot_upr": 0.03055917390207858,
+      "delta_auc": 0.016005422632168406,
+      "delta_brier": 0.0017797140319058742
+    },
+    {
+      "panel": "trait",
+      "base": "reporting",
+      "added": "mean",
+      "n_species": 16,
+      "positive_species": 9,
+      "delta_logloss": -0.0030709168197438977,
+      "block_boot_lwr": -0.015036696497679757,
+      "block_boot_upr": 0.00518838219155209,
+      "delta_auc": 0.00410750204622231,
+      "delta_brier": 0.0009697534169559102
+    },
+    {
+      "panel": "trait",
+      "base": "mean",
+      "added": "joint",
+      "n_species": 16,
+      "positive_species": 7,
+      "delta_logloss": -0.0012563307672151455,
+      "block_boot_lwr": -0.002231646444570761,
+      "block_boot_upr": -0.0004797213528621738,
+      "delta_auc": -0.0005641064194424408,
+      "delta_brier": -0.00021836698252000568
+    },
+    {
+      "panel": "trait",
+      "base": "reporting",
+      "added": "joint",
+      "n_species": 16,
+      "positive_species": 7,
+      "delta_logloss": -0.004327247586959043,
+      "block_boot_lwr": -0.017949982951426736,
+      "block_boot_upr": 0.004446196850617898,
+      "delta_auc": 0.003543395626779869,
+      "delta_brier": 0.0007513864344359045
+    },
+    {
+      "panel": "trait",
+      "base": "mean",
+      "added": "oracle",
+      "n_species": 16,
+      "positive_species": 12,
+      "delta_logloss": -0.0019065040167458303,
+      "block_boot_lwr": -0.005639108153552277,
+      "block_boot_upr": 0.000844552517243753,
+      "delta_auc": 9.989464821083538e-05,
+      "delta_brier": -0.000324296266425792
+    }
+  ]
+}
