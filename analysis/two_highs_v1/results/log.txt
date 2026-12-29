@@ -1,0 +1,70 @@
+{'A': (21, 69), 'B': (9, 47), 'C': (5, 32), 'D': (6, 31)}
+species in both B and C 19 ['barbastella_barbastellus', 'cnephaeus_nilssonii', 'cnephaeus_serotinus', 'eptesicus_fuscus', 'lasiurus_borealis', 'lasiurus_cinereus', 'myotis_bechsteinii', 'myotis_daubentonii', 'myotis_myotis', 'nyctalus_leisleri', 'nyctalus_noctula', 'nycticeius_humeralis', 'perimyotis_subflavus', 'pipistrellus_kuhlii', 'pipistrellus_nathusii', 'pipistrellus_pipistrellus', 'pipistrellus_pygmaeus', 'tadarida_teniotis', 'vespertilio_murinus']
+== one place at a time
+place       A     B     C     D
+trait                          
+finger   0.48  0.33  0.70  0.37
+aspect   0.13  0.15  0.55  0.30
+loading  0.07  0.23  0.64  0.22
+mass    -0.02  0.03  0.67 -0.15
+voice    0.03  0.30  0.80  0.42
+place         A       B       C       D
+trait                                  
+finger   0.0067  0.0906  0.0062  0.2407
+aspect   0.5941  0.4640  0.0434  0.3827
+loading  0.7828  0.2135  0.0112  0.5446
+mass     0.9561  0.9166  0.0058  0.6511
+voice    0.9109  0.1050  0.0004  0.1377
+place     A   B   C   D
+trait                  
+finger   58  39  21  28
+aspect   57  41  27  29
+loading  52  40  28  30
+mass     68  47  30  31
+voice    49  46  30  30
+place     A  B  C  D
+trait               
+finger   20  9  4  6
+aspect   20  9  5  5
+loading  20  9  5  6
+mass     20  9  5  6
+voice    18  9  5  6
+== C - B, same group
+     trait      C      B  diff_z     lo     hi  P_shuffle  P_tree      P
+0   finger  0.704  0.331   0.532 -0.123  1.187      0.062   0.083  0.083
+1   aspect  0.551  0.150   0.468 -0.038  0.975      0.082   0.097  0.097
+2  loading  0.638  0.228   0.523 -0.012  1.059      0.051   0.051  0.051
+3     mass  0.673  0.026   0.790  0.248  1.331      0.002   0.004  0.004
+4    voice  0.803  0.299   0.798  0.235  1.361      0.003   0.004  0.004
+MAIN loading C-B P 0.0514, finger B-C P 0.0830; Holm 0.1028 0.1028
+                    sample    trait      C  C_species      B  B_species  diff_z     lo     hi      P
+5          complete traits   finger  0.719         20  0.246         35   0.655 -0.006  1.315  0.032
+6          complete traits   aspect  0.566         20  0.116         35   0.525 -0.030  1.081  0.082
+7          complete traits  loading  0.699         20  0.251         35   0.609  0.012  1.207  0.041
+8          complete traits     mass  0.624         20 -0.049         35   0.780  0.193  1.367  0.010
+9          complete traits    voice  0.758         20  0.202         35   0.786  0.227  1.345  0.010
+10         species in both   finger  0.794         18  0.234         18   0.843  0.185  1.501  0.004
+11         species in both   aspect  0.541         19 -0.035         19   0.641 -0.000  1.282  0.029
+12         species in both  loading  0.674         19  0.159         19   0.658 -0.074  1.391  0.026
+13         species in both     mass  0.582         19 -0.132         19   0.798  0.036  1.561  0.006
+14         species in both    voice  0.711         19  0.139         19   0.750 -0.059  1.558  0.012
+15              voice held   finger  0.503         21  0.269         39   0.279 -0.542  1.100  0.452
+16              voice held   aspect  0.530         27  0.189         41   0.398 -0.170  0.967  0.272
+17              voice held  loading  0.198         28  0.193         40   0.006 -0.576  0.588  0.992
+18              voice held     mass -0.146         30 -0.330         47   0.196 -0.334  0.726  0.520
+19               mass held   finger  0.468         21  0.305         39   0.193 -0.750  1.135  0.594
+20               mass held   aspect  0.458         27  0.323         41   0.160 -0.408  0.729  0.658
+21               mass held  loading  0.295         28  0.451         40  -0.182 -0.746  0.383  0.551
+22               mass held    voice  0.591         30  0.420         46   0.232 -0.368  0.832  0.438
+23  C minus A (leaf-nosed)   finger  0.704         21  0.483         58   0.349 -0.258  0.956  0.376
+24  C minus A (leaf-nosed)   aspect  0.551         27  0.133         57   0.486  0.038  0.933  0.201
+25  C minus A (leaf-nosed)  loading  0.638         28  0.069         52   0.686  0.241  1.131  0.051
+26  C minus A (leaf-nosed)     mass  0.673         30 -0.015         68   0.831  0.348  1.313  0.017
+27  C minus A (leaf-nosed)    voice  0.803         30  0.029         49   1.077  0.615  1.539  0.004
+finger by region C [('Bavaria', 0.92, 7), ('Germany, 104 m', 0.89, 7), ('South Carolina', 0.4, 4), ('Towers, Europe', 0.43, 14)] B [('Aargau', 0.16, 11), ('Amana', 0.54, 13), ('Apennines', -0.35, 6), ('BDFFP', 0.21, 7), ('Bavarian', 0.54, 6), ('Belarus', 0.43, 10), ('Greensboro', -0.1, 5), ('Nouragues', 0.77, 6), ('Thayatal', 0.2, 12)]
+aspect by region C [('Bavaria', 0.61, 7), ('Germany, 104 m', 0.64, 7), ('Kimberley', 0.6, 6), ('South Carolina', 0.2, 5), ('Towers, Europe', 0.53, 13)] B [('Aargau', -0.1, 11), ('Amana', 0.44, 14), ('Apennines', -0.82, 5), ('BDFFP', 0.33, 8), ('Bavarian', 0.2, 6), ('Belarus', 0.39, 10), ('Greensboro', -0.04, 7), ('Nouragues', 0.09, 6), ('Thayatal', 0.03, 11)]
+loading by region C [('Bavaria', 0.81, 7), ('Germany, 104 m', 0.71, 7), ('Kimberley', 0.66, 6), ('South Carolina', 0.3, 5), ('Towers, Europe', 0.56, 14)] B [('Aargau', 0.29, 11), ('Amana', 0.06, 13), ('Apennines', -0.1, 5), ('BDFFP', 0.14, 7), ('Bavarian', 0.6, 6), ('Belarus', 0.81, 10), ('Greensboro', -0.36, 7), ('Nouragues', -0.8, 5), ('Thayatal', 0.19, 11)]
+mass by region C [('Bavaria', 0.88, 7), ('Germany, 104 m', 0.09, 7), ('Kimberley', 0.88, 8), ('South Carolina', 0.3, 5), ('Towers, Europe', 0.61, 14)] B [('Aargau', -0.36, 11), ('Amana', 0.28, 17), ('Apennines', -0.06, 6), ('BDFFP', 0.23, 9), ('Bavarian', 0.6, 6), ('Belarus', 0.53, 10), ('Greensboro', -0.46, 7), ('Nouragues', -0.54, 6), ('Thayatal', -0.34, 12)]
+voice by region C [('Bavaria', 0.88, 7), ('Germany, 104 m', 0.68, 7), ('Kimberley', 0.95, 8), ('South Carolina', 0.3, 5), ('Towers, Europe', 0.72, 14)] B [('Aargau', 0.09, 11), ('Amana', 0.5, 16), ('Apennines', -0.06, 6), ('BDFFP', 0.72, 9), ('Bavarian', 0.89, 6), ('Belarus', 0.55, 10), ('Greensboro', -0.64, 7), ('Nouragues', 0.26, 6), ('Thayatal', -0.23, 12)]
+inside-forest rank against above-canopy rank, same species: rho 0.12 P 0.622 n 19
+   European forests only: rho 0.47 P 0.088 n 14

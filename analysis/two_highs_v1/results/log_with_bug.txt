@@ -1,0 +1,65 @@
+{'A': (21, 69), 'B': (9, 47), 'C': (5, 32), 'D': (6, 31)}
+species in both B and C 19 ['barbastella_barbastellus', 'cnephaeus_nilssonii', 'cnephaeus_serotinus', 'eptesicus_fuscus', 'lasiurus_borealis', 'lasiurus_cinereus', 'myotis_bechsteinii', 'myotis_daubentonii', 'myotis_myotis', 'nyctalus_leisleri', 'nyctalus_noctula', 'nycticeius_humeralis', 'perimyotis_subflavus', 'pipistrellus_kuhlii', 'pipistrellus_nathusii', 'pipistrellus_pipistrellus', 'pipistrellus_pygmaeus', 'tadarida_teniotis', 'vespertilio_murinus']
+== one place at a time
+place       A     B     C     D
+trait                          
+finger   0.38  0.29  0.55  0.35
+aspect   0.05  0.13  0.59  0.33
+loading  0.14  0.11  0.58  0.22
+mass    -0.01  0.03  0.74 -0.15
+voice   -0.05  0.32  0.84  0.40
+place         A       B       C       D
+trait                                  
+finger   0.0321  0.0905  0.0075  0.2166
+aspect   0.8237  0.4969  0.0121  0.3586
+loading  0.4703  0.4913  0.0124  0.5366
+mass     0.9762  0.9166  0.0015  0.6511
+voice    0.7986  0.0701  0.0002  0.1538
+place     A   B   C   D
+trait                  
+finger   58  39  21  28
+aspect   57  41  27  29
+loading  52  40  28  30
+mass     68  47  30  31
+voice    49  46  30  30
+place     A  B  C  D
+trait               
+finger   20  9  5  6
+aspect   20  9  5  6
+loading  20  9  5  6
+mass     20  9  5  6
+voice    20  9  5  6
+== C - B, same group
+     trait      C      B  diff_z     lo     hi  P_shuffle  P_tree      P
+0   finger  0.549  0.290   0.319 -0.322  0.960      0.167   0.194  0.194
+1   aspect  0.587  0.131   0.541  0.075  1.006      0.018   0.026  0.026
+2  loading  0.580  0.114   0.549  0.002  1.096      0.017   0.021  0.021
+3     mass  0.735  0.026   0.914  0.278  1.549      0.000   0.001  0.001
+4    voice  0.840  0.320   0.889  0.231  1.547      0.000   0.001  0.001
+MAIN loading C-B P 0.0210, finger B-C P 0.1938; Holm 0.0420 0.1938
+                    sample    trait      C  C_species      B  B_species  diff_z     lo     hi      P
+5          complete traits   finger  0.719         20  0.246         35   0.655 -0.006  1.315  0.032
+6          complete traits   aspect  0.566         20  0.116         35   0.525 -0.030  1.081  0.082
+7          complete traits  loading  0.699         20  0.251         35   0.609  0.012  1.207  0.041
+8          complete traits     mass  0.624         20 -0.049         35   0.780  0.193  1.367  0.010
+9          complete traits    voice  0.758         20  0.202         35   0.786  0.227  1.345  0.010
+10         species in both   finger  0.765         18  0.206         18   0.800  0.100  1.500  0.008
+11         species in both   aspect  0.541         19 -0.035         19   0.641 -0.000  1.282  0.029
+12         species in both  loading  0.674         19  0.159         19   0.658 -0.074  1.391  0.026
+13         species in both     mass  0.582         19 -0.132         19   0.798  0.036  1.561  0.006
+14         species in both    voice  0.711         19  0.139         19   0.750 -0.059  1.558  0.012
+15              voice held   finger  0.396         21  0.286         39   0.125 -0.476  0.725  0.707
+16              voice held   aspect  0.525         27  0.092         41   0.491 -0.038  1.021  0.109
+17              voice held  loading  0.174         28  0.047         40   0.129 -0.461  0.718  0.662
+18              voice held     mass -0.146         30 -0.330         47   0.196 -0.334  0.726  0.520
+19               mass held   finger  0.366         21  0.253         39   0.125 -0.532  0.783  0.685
+20               mass held   aspect  0.472         27  0.147         41   0.365 -0.163  0.893  0.233
+21               mass held  loading  0.280         28  0.134         40   0.153 -0.436  0.742  0.630
+22               mass held    voice  0.591         30  0.432         46   0.217 -0.382  0.817  0.440
+23  C minus A (leaf-nosed)   finger  0.549         21  0.458         58   0.123 -0.477  0.723  0.667
+24  C minus A (leaf-nosed)   aspect  0.587         27  0.193         57   0.477  0.069  0.885  0.162
+25  C minus A (leaf-nosed)  loading  0.580         28  0.041         52   0.622  0.214  1.030  0.040
+26  C minus A (leaf-nosed)     mass  0.735         30 -0.014         68   0.954  0.367  1.540  0.008
+27  C minus A (leaf-nosed)    voice  0.840         30  0.179         49   1.040  0.460  1.619  0.004
+loading by region C [('Bavaria', 0.81, 7), ('Germany, 104 m', 0.71, 7), ('Kimberley', 0.38, 10), ('South Carolina', 0.3, 5), ('Towers, Europe', 0.56, 14)] B [('Aargau', 0.29, 11), ('Amana', 0.02, 17), ('Apennines', -0.03, 6), ('BDFFP', -0.4, 9), ('Bavarian', 0.6, 6), ('Belarus', 0.81, 10), ('Greensboro', -0.36, 7), ('Nouragues', -0.89, 6), ('Thayatal', 0.25, 12)]
+finger by region C [('Bavaria', 0.92, 7), ('Germany, 104 m', 0.89, 7), ('Kimberley', 0.0, 10), ('South Carolina', 0.1, 5), ('Towers, Europe', 0.43, 14)] B [('Aargau', 0.16, 11), ('Amana', 0.34, 17), ('Apennines', -0.35, 6), ('BDFFP', 0.36, 9), ('Bavarian', 0.54, 6), ('Belarus', 0.43, 10), ('Greensboro', -0.09, 7), ('Nouragues', 0.77, 6), ('Thayatal', 0.2, 12)]
