@@ -1,0 +1,2 @@
+# Primary goal
+Extend observed region-specific congener evidence, then separate context and species signal; no implied global coverage. New public samples first, not literature-only audit. Source-specific gates: taxonomic identities, exact region/time, independent samples, measured digit/call descriptors, vertical sampling pair frame. Report context and species partial variance on same cohort. Trait models require independent contrasts and full measured coverage; do not fit deficient rank. Preserve new data separate from parent global species means. 
