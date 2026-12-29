@@ -1,5 +1,7 @@
 # Forest31: linking the climate niche to a vertical resource niche
 
+> **Post-review correction (2026-12-29, v2):** See [diet-informed 3D niche v2](../forest31_diet3d_v2/README.md). The genus-held trait-only negative slopes are ordinary under full-vector trait shuffling; do not infer a biological inverse relationship. Actual complete fruit-guild training pool was 11 taxa/8 genera. The broader 19-species documented external-diet stature cohort has materialized 3D columns and stronger within-forest support, with absolute placement and relative species separation explicitly distinguished. Original computations below are retained as historical outputs.
+
 **Executed 2026-12-29, based on PR190 (`bf9a227ffd24a5ee5baf8dad0093f499b368764d`).** Fixed comparison frame: 31 forests, 30 eligible forest records, 360 species × forest × method observations, 141 species. This is a materialized, forest-column 3D SDM prototype, not a contiguous global occupancy raster. Missing coordinates, prey or traits remain missing. No unobserved focal species are treated as absences.
 
 ## Construction
