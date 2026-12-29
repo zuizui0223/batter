@@ -1,0 +1,24 @@
+# Same-row climate versus diet comparison on the integrated database
+Parent PR182, which includes PR177 and PR179 exact matrix data. No new species-name reconciliation or source acquisition. This connects the previously assembled database to the manuscript comparison, rather than treating earlier overlapping branches as replications.
+
+## Design
+1,476-key species matrix, 635 paired, effort-normalized capture/acoustic profiles. Exact unit = landscape/source/panel/station/period/method. Within unit, same guild, >=5 observations/taxon, exact primary climate, ABC diet, mass, complete food predictor. Separate methods. All models for each comparison use the same rows, same upper-share response, and the same forest-equal (then equal-unit, then equal-taxon) weights. No local climate or contemporaneous local diet/availability assumption. Climate is species range-derived climate. Food is documented species-level resource incidence, not biomass. 
+Adjusted gain is heuristic rank-penalized reduction in residual SS relative to centered mass-only baseline. Effective rank = rank of within-unit species-indicator contrasts, not number of observations. This limits pseudo-replication for descriptive parameter penalty, not formal inferential degrees of freedom. No p-values; not validated prediction. Full block and 1D sensitivity: climate PC1 (four standardized means; cohort-specific distinct species), food first PC or 1D measured resource. Deletion re-estimates PC1 and coefficients; exact same cohort shared within each comparison. No formal phylogenetic test, no claim of generic independent effect. 
+96 planned configurations, 25 fit, 64 insufficient coverage, 7 rank failure. 
+## Results, common one-dimensional comparison, count >=5
+| source | method | species | forests | rows | climate adj gain | food adj gain | food minus climate | forest-deletion difference range | genus-deletion range |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fricke tree/palm | capture |20|19|111|-.0454|.0890|.1344|.099–.171|.093–.180|
+| NeoBat tree/palm | capture |14|18|97|-.0716|.1017|.1733|.137–.247|.076–.282|
+| Fricke plant family PC1 |capture|25|21|127|-.0249|.1684|.1934|.166–.229|.109–.247|
+| Arthropod order PC1 |acoustic|20|7|35|.0409|.1630|.1221|.040–.261|.076–.261|
+| Fricke fruit diameter |capture|22|19|119|-.0300|-.0017|.0282|approximately 0–.081 (one slight negative)|-.077–.246|
+| Arthropod family PC1 |acoustic|12|6|25|-.0514|-.0470|.0045|-.036–.021 (5/6 valid)|-.074–.147 (7/8 valid)|
+
+The four directional contrasts in the table survive all forest and genus deletions (all valid), and the >=10-count primary sensitivity remains positive, but each diet source/cohort has different membership and some underlying studies overlap. No independent replication or cross-guild effect-size comparison. Food and climate explanatory predictors describe different ecological domains with different measurement error; equal dimensions is not equal resource coverage or environmental sampling.
+
+Full blocks: Fricke tree food partial R2 given mass+climate .110; NeoBat .251; Fricke plant family .279; arthropod order .533. Fricke fruit size .047; coverage-specific and not confirmed superiority. For tree/palm conditional slope (full climate, standardized resource trait) +.084 and +.187 upper share per SD, consistent with parent PR177/179. This is a same-row re-expression of parent data, not new independent evidence. Full-block fresh comparison is descriptive and sensitive to predictor dimensionality. The 1D arthropod order contrast becomes effectively equal (.0811 food, .0790 climate) when restricted to the 17-species wing+acoustic complete cohort (7 forests, 32 rows); at >=10 it reverses (-.035 difference; 14 taxa, 5 forests). The full-block 17-species trait-augmented effect has severe collinearity (condition 25.9) and no valid genus-deleted fit. No fruit complete wing+peak cohort passes the gate. Arthropod family PC1 and fruit diameter do not show robust contrasts. 
+## Manuscript use
+Core conclusion: within observed forest panels, finer documented trophic resource identity/architecture can be more strongly aligned with relative upper use than range-average climatic affinity, even after body mass and equal-dimension matching. This is not proof that prey rather than microclimate determines vertical niches, nor a trait-mediated three-dimensional niche demonstration. A stricter joint trait interpretation remains incomplete. The unified database is the common source and scale; the several sidecars are extensions/associations, not independent projects to be concatenated.
+## Reproduce
+Run analyze.py using the exact parent files in the checkout; local artifact fallback validates git blob hashes. OPENBLAS_NUM_THREADS=1 for deterministic numeric replay. All matched configuration membership and deletion rows provided.
