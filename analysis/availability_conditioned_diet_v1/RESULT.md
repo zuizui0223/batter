@@ -1,0 +1,18 @@
+# Regional resource availability-conditioned diet prediction (v1)
+
+## Data and primary evaluation
+9 country GBIF queries, 143 candidate prey, 5,981,682 georeferenced records (2010–2019), exact faceted reconciliation. After explicit country, complete predator traits, multiple eligible prey and non-singleton order filtering: 525 unique diet links, 132 observed prey, 66 bat × study × country cases, 21 predator species, 9 genera, 8 countries. Country labels without a single country excluded. UK alone has 4,996,184 records; cross-country abundance cannot be inferred. Within-order likelihood estimates documented diet links, not abundance or consumed proportions. Candidate set already selected from known prey; evaluation is conditional on this set. Missing prey traits are neutral standardized values.
+
+Held-country+genus intersection (32 folds, all cases, train excludes BOTH held genus and held country; ridge 0.2):
+- generic prior + prey traits 4.152238 nats; learned country recording availability 3.951718, gain +0.200520, 17/21 bats; equal genus +0.222335, equal country +0.253780 (7/8 countries).
+- Trait interactions with availability 4.046714, gain vs generic availability −0.094996, 8/21. Country or genus alone similarly negative.
+- Mass only 3.952023; mass + III 3.948737; mass + V 3.938279. V gain vs mass +0.013744, equal genus +0.012183; tiny exploratory effect, country heterogeneity, no proof of independent digit contribution (III and V not included simultaneously in reduced models; joint full includes acoustic).
+- Learned availability coefficient range 0.223–0.338, median 0.292; fixed unit coefficient less transferable. Thus use an estimated recording proxy, not a literal abundance offset.
+- Availability gains also positive held genus +0.133930 (14/21) and held country +0.202199 (17/21).
+No causal selectivity, absence, local prey abundance, vertical profile or unseen prey prediction is established.
+
+## Secondary post-primary macro bridge (exploratory)
+16 fixed bat species, 280 1-degree cells, spatial-block holdout. The same held-genus selection model generates prey preference weights without the availability term; training-only prior supplies order mixture. Apply local record proxy only once as expm1(beta * log1p(count)), using the generic learned beta across arms to isolate weights. Compare raw weighted sum and within-order relative composition at fine/coarse grains. Climate+reporting baseline controls as parent bridge. Generic resource score worsens logloss by 0.003880–0.008361 across all four panels (fine raw −0.004286); joint traits vs generic score gain +0.000998 on fine raw, −0.000111 fine relative, +0.000652 coarse raw, −0.000961 coarse relative. V alone marginally positive vs generic in four panels (0.000070–0.000675), not sufficient to recover baseline overall. These are reporting models not occupancy truth. Prior positive raw bridge was based on a distinct incidence transformation; this sensitivity does not reproduce that benefit.
+
+## Reproduction
+Run acquire.py only to refresh live country queries (frozen country_counts.csv and receipt supplied); run fit.py then bridge.py then audit.py with Python/numpy/pandas/scipy/sklearn. fit.py regenerates models.json (compressed copy provided); bridge.py regenerates bulky macro_predictions.csv.gz and macro_surfaces.csv.gz (not committed; exact SHA256 in GENERATED_SHA256SUMS). Case-level diet predictions, optimizer audit, country counts, group gains and macro species-level summaries provided. Direct synchronized diet/trap data remain inaccessible in this environment; next gate is multi-site actual available prey, then vertical resource data, not more inference from national recording counts.
