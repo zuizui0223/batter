@@ -1,0 +1,60 @@
+table,rows,role,grain,note
+species_master,1476,primary species backbone,MDD species,"PR177 + PR179; ext__ fields preserve source, no imputation"
+species_field_reconciliation,12,audit,field,Comparable same-named source columns; not overwritten
+src_regional_acoustic_local_molossus_individual,9,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_regional_acoustic_local_molossus_species,2,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_regional_diet_local_congeneric_pairs,134,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_regional_diet_region_season_profiles,751,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_regional_diet_same_species_region_turnover,14,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_regional_diet_sample_incidence,1979,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_regional_diet_variation_partition,4,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_regional_montana_sample_gate,234,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_regional_plecotus_replicated_diet_wing,4,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_regional_regional_evidence_matrix,30,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_regional_vertical_nouragues_hour_alignment,936,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_regional_vertical_nouragues_matched_pairs,41,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_regional_vertical_nouragues_tower_date,204,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_regional_wing_local_carollia,116,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_regional_wing_local_nyctalus,96,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_regional_wing_local_plecotus,2,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_plant_study_179,484,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_insect_study_179,273,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_native_three_layer_177,101,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_na_digits_184,7,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_na_metacarpals_184,170,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_na_nightly_184,10728,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_na_illinois_184,4,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_na_indiana_184,9,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_na_species_184,9,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_fruit_links_178,3579,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_fruit_profiles_178,3165,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_prey_profiles_174,1056,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_bird_bat_profiles_180,17360,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_species_177,1476,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_vertical_177,635,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_resource_matrix_179,1476,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_canonical_species,1485,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_canonical_traits,1296,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_canonical_layer_records,13452,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_canonical_food_links,15066,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_canonical_resources,7507,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_canonical_sites,1047,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_canonical_sources,1366,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_model_membership_183,1847,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_resource_height_165,3086,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_apennines_passes,340,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_apennines_resource,40,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_swiss_plot_year,264,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+src_italy_features,60,source snapshot,original row,May overlap other source snapshots; do not pool counts across representations
+taxon_crosswalk,7274,audit,source table × original taxon,Exact name key only; birds are not matched to bat species
+vertical_binary,635,analysis observation,source panel/station/period × species × method,Effort-corrected upper share; captures/acoustics not pooled
+vertical_native_three_layer,101,alternative observation,source panel/period × species × method,Native 3-layer distribution; not additional independent survey
+trophic_profiles,22338,analysis profiles,source study/unit × consumer × endpoint × gate/version,"Overlapping profiles; keep dataset/endpoint/gate separate; stature is not fruit height, links not consumption"
+apennines_bat,340,paired evidence,plot × reported species,Detected passes; period not explicitly resolved in source table; no nightly matching
+apennines_resource,40,paired evidence,plot × layer,"Measured trap count; same plot, no consumed prey"
+swiss_resource,66,paired evidence,plot × year,Prey masks overlap; not independent taxonomic abundances. Source collection round matched; not nightly.
+swiss_bat,264,paired evidence,plot × year × acoustic group,"Ppipi only species; LRE/MRE/SRE are guilds. Activity bins, not passes."
+context_registry,912,reference,source-native context,No locality-name crosswalk implies co-observation
+species_coverage,1476,audit,MDD species,"Species-level intersection, NOT co-located data"
+input_catalog,45,provenance,source table/member,Git blob SHA and original ref verified
+table_catalog,58,provenance,table,Table grain and role
