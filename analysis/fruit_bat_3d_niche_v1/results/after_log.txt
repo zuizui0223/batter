@@ -1,0 +1,22 @@
+species equal leave a genus out {np.str_('artibeus'): 0.52, np.str_('carollia'): 0.38, np.str_('chiroderma'): 0.5, np.str_('dermanura'): 0.41, np.str_('platyrrhinus'): 0.4, np.str_('rhinophylla'): 0.42, np.str_('sturnira'): 0.48, np.str_('uroderma'): 0.46, np.str_('vampyressa'): 0.49}
+weighted by captures leave a genus out {np.str_('artibeus'): 0.53, np.str_('carollia'): 0.59, np.str_('chiroderma'): 0.58, np.str_('dermanura'): 0.57, np.str_('platyrrhinus'): 0.57, np.str_('rhinophylla'): 0.58, np.str_('sturnira'): 0.44, np.str_('uroderma'): 0.59, np.str_('vampyressa'): 0.58}
+                                                                test    rho  p_shuffle  p_tree
+0         survey temperature vs mean tree-fruit share, species equal  0.451      0.232   0.255
+1  survey temperature vs mean tree-fruit share, weighted by captures  0.583      0.087   0.063
+own height in other forests: error removed 0.368 better 19 of 24
+        predictor  species  species_variance_removed  forest_removed forest_better  forest_genus_removed forest_genus_better
+0            food       21                      0.39            0.20         17/24                 -0.05               13/24
+1       temp+rain       21                     -0.00            0.01         13/24                 -0.18                3/24
+2            temp       21                      0.04            0.03         11/24                 -0.16                3/24
+3            rain       21                     -0.04            0.00         13/24                 -0.21                2/24
+4  food+temp+rain       21                      0.54            0.25         18/24                 -0.00               14/24
+                          a                     b  jaccard  diff
+146       carollia_castanea    dermanura_phaeotis     0.60  0.29
+124     carollia_brevicauda   chiroderma_villosum     0.67  0.28
+224     chiroderma_villosum       sturnira_lilium     0.68  0.26
+130     carollia_brevicauda  platyrrhinus_helleri     0.68  0.25
+125     carollia_brevicauda      dermanura_gnomus     0.83  0.25
+53       artibeus_lituratus   carollia_brevicauda     0.74  0.25
+163  carollia_perspicillata   chiroderma_villosum     0.76  0.23
+226     chiroderma_villosum       sturnira_tildae     0.63  0.23
+cells 10+ species 1390 upper 6.56 lower 5.97 mean height range [0.497, 0.526, 0.541]

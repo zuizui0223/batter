@@ -1,0 +1,20 @@
+1 vertical: 175 rows, 24 species, 26 forests; log-odds per +.1 tree share 0.164 [0.052,0.275]; P shuffle 0.0200 tree 0.0600; species variance 0.56 -> 0.36
+   upper share at food .1/.5/.9: [0.31 0.46 0.62]
+                                                           sample   predictor  species  forests  better  error_removed  median_rho  rho_positive
+0                                                     all species        food       23       24      12          -0.06        0.37            19
+1                                                     all species       mass_       23       24      13           0.01        0.01            12
+2                                       species with finger bones        food       20       24      12          -0.06        0.36            19
+3                                       species with finger bones       bone_       20       24      13          -0.00        0.39            20
+4                                       species with finger bones       mass_       20       24      13          -0.01        0.04            13
+5                                       species with finger bones  food+bone_       20       24      14          -0.04        0.39            17
+6  all species, only the forest left out (added after the result)        food       23       24      17           0.18        0.64            20
+2 horizontal: AUC median 0.81 range 0.48 0.94 >.8 in 16 of 27
+                                             test  species  value  null_shuffle  lo_shuffle  hi_shuffle  lo_tree  hi_tree    q95  p_shuffle  p_tree      p   holm
+0              a climate niche -> tree fruit (R2)       27  0.121         0.076       0.002       0.255    0.003    0.262  0.221      0.212   0.230  0.230  0.689
+1               b temperature vs community height       27  0.273        -0.006      -0.474       0.491   -0.460    0.488  0.442      0.362   0.388  0.388  0.776
+2  c overlap in height, weighted by range overlap       27  0.867         0.868       0.859       0.877    0.860    0.879  0.878      0.870   0.601  0.870  0.870
+3                                  a, 10+ records       22  0.170         0.096       0.004       0.288    0.007    0.379  0.330      0.158   0.306  0.306    NaN
+4                                  b, 10+ records       22  0.234        -0.002      -0.387       0.397   -0.361    0.379  0.328      0.276   0.274  0.276    NaN
+5                                 b with rainfall       27  0.372        -0.005      -0.491       0.512   -0.495    0.517  0.461      0.192   0.231  0.231    NaN
+6                                  c, 10+ records       22  0.861         0.859       0.852       0.866    0.852    0.867  0.865      0.504   0.594  0.594    NaN
+b in surveys: forests 22 ('food', np.float64(0.45), np.float64(0.035)) ('food_w', np.float64(0.58), np.float64(0.004)) ('upper', np.float64(0.32), np.float64(0.149))
