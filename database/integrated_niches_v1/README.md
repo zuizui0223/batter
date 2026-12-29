@@ -1,6 +1,6 @@
 # Integrated bat niche database v1 — 2026-12-29
 
-This is a cross-branch **database release**, not a new significance test. The existing `database/tables` is unchanged. PR183 is the parent; immutable source blobs from PR166 (including PR165), PR180 (including PR174/178), and PR184 are copied under `inputs/`. All 30 receipt files are checked against their original Git blob SHA before any build. The PR183 sources remain at their existing paths.
+This is a cross-branch **database release**, not a new significance test. The existing `database/tables` is unchanged. PR183 is the parent; immutable source blobs from PR166 (including PR165), PR172 (including PR170), PR180 (including PR174/178), and PR184 are copied under `inputs/`. All 59 receipt files are checked against their original Git blob SHA before any build. The PR183 sources remain at their existing paths.
 
 ## Rebuild
 
@@ -10,7 +10,7 @@ From repository root, with Python 3 / pandas installed:
 python database/integrated_niches_v1/build.py
 ```
 
-Produces `database/integrated_niches_v1/generated/BatNicheDB_Integrated_v1.sqlite` and CSV exports. A complete successful local build took 59 tables, 4 SQL views and passed SQLite integrity_check. The selected materialized CSVs and coverage reports are checked in under `snapshot/`; the SQLite is a reproducible generated file, not a separately maintained binary.
+Produces `database/integrated_niches_v1/generated/BatNicheDB_Integrated_v1.sqlite` and CSV exports. A complete successful local build took 88 tables, 4 SQL views and passed SQLite integrity_check. The selected materialized CSVs and coverage reports are checked in under `snapshot/`; the SQLite is a reproducible generated file, not a separately maintained binary.
 
 ## Key tables and admissible comparisons
 
@@ -20,6 +20,7 @@ Produces `database/integrated_niches_v1/generated/BatNicheDB_Integrated_v1.sqlit
 - `src_canonical_*`: exact snapshots of the existing DB (15,066 food links, 7,507 resource rows, 13,452 layer records, 1,047 site records including nested/metadata units, 1,366 source records). `src_resource_height_165`: 3,086 measured resource-height taxon/protocol rows across source surveys; rank and protocol must be kept separate, no addition to overlapping canonical resource records.
 - `apennines_bat`, `apennines_resource`, `swiss_bat`, `swiss_resource`: matched 20 Italian plots (resolved at plot only) and 33 Swiss plots at 66 plot-years (insect collection round matched to acoustic monitoring). 53 plots in **two study landscapes**, not 53 forests. Four Swiss prey masks overlap, and three groups are acoustic guilds, not species. The Swiss resource table is deduplicated across the four guild rows. No consumed prey observations in either paired study.
 - Regional PR182: 252 diet sample units across Montana/Geneva, plus local Carollia/Nyctalus/Plecotus wing measurements, Molossus acoustic summaries, Nouragues height records. Source-native local and inherited traits retained separately. No row has all four local evidence types. PR184: 170 historical metacarpal records, 7 provisional full-digit candidates (none primary eligible), 10,728 Humboldt species-night-appendix rows plus Illinois and Indiana derived summaries. None of nine linkage species qualifies as a complete primary local bundle.
+- Earlier analysis evidence: PR170 (27 fruit-bat species, 2,662 mapped grid cells, 351 species pairs, 24 forest CV results per predictor, survey temperature comparisons), PR172 (1,115 species rows, three niche-axis comparisons, contrasts), PR173 (5,563 congeneric pair rows and source-deduplicated documented food dyads), PR177 (2,464 derived within-panel pair rows), PR179 (AfroBat cohort membership and prey-order profiles). Original inputs and model results are retained as source-native snapshots, not treated as additional independent samples. PR170/172 metrics and proxies are not overwritten by the newer common-support definitions.
 - `context_registry`: 912 source-specific contexts. No join based only on a similar locality label. `taxon_crosswalk`: exact normalized accepted key, unresolved names remain unresolved. `input_catalog`, `table_catalog`, `species_field_reconciliation`: provenance, grain, coverage and conflicting classifications.
 
 ## SQL example

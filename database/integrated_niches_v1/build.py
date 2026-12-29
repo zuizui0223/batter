@@ -65,6 +65,7 @@ for name,d in data.items():
     d=d.copy()
     d.insert(0,'source_row',range(1,len(d)+1))
     field=next((c for c in ['accepted_key','bat','species','key','animal'] if c in d and not pd.api.types.is_numeric_dtype(d[c])),None)
+    if name in ['three172_species','fruit170_observed_height']:field='Unnamed: 0'
     if field:
         raw=d[field]
         d['bat_key']=raw.map(mapbat)
@@ -72,7 +73,12 @@ for name,d in data.items():
             d.loc[d.guild!='bat','bat_key']=None
         valid=d.guild.eq('bat') if name=='bird_bat_profiles_180' else raw.notna()
         for x,n in raw[valid].value_counts().items():crosswalk.append(dict(source_table=name,source_name=x,bat_key=mapbat(x),rows=n,status='exact_MDD' if mapbat(x) else ('canonical_not_MDD' if norm(x) in canon else 'unresolved')))
-    save('src_'+name,d,'source snapshot','original row','May overlap other source snapshots; do not pool counts across representations')
+    pair_fields={'fruit170_pairs':('a','b'),'atlas173_congeneric_pairs':('key_a','key_b'),'atlas173_diet_pairs_dedup':('key_a','key_b'),'vertical177_dyads':('bat1','bat2')}
+    if name in pair_fields:
+        for pos,col in zip(('a','b'),pair_fields[name]):
+            d['bat_key_'+pos]=d[col].map(mapbat)
+    is_prior=name.startswith(('fruit170_','three172_','coupling170','chain170','variance170'))
+    save('src_'+name,d,'prior analysis input/result' if is_prior else 'source snapshot','source-native row (see original columns)','May overlap other source snapshots; do not pool counts across representations; old metrics not harmonized to current endpoints')
     db.execute(f'CREATE UNIQUE INDEX "ix_{name}_row" ON "src_{name}"(source_row)')
     if field:db.execute(f'CREATE INDEX "ix_{name}_bat" ON "src_{name}"(bat_key)')
 save('taxon_crosswalk',pd.DataFrame(crosswalk),'audit','source table × original taxon','Exact name key only; birds are not matched to bat species')
@@ -191,6 +197,9 @@ summary={'input_files':len(receipts),'source_tables':len(data),'total_tables':le
  'regional_local_all_four':int(data['regional_regional_evidence_matrix'].local_all_four.sum()),
  'na_joint_primary_ready':int(data['na_species_184'].joint_primary_ready.sum()),
  'apennines_plots':ar.Plot.nunique(),'swiss_plots':sw['plot'].nunique(),'swiss_plot_years':len(swr),
- 'measured_resource_height_rows':len(data['resource_height_165']),'contexts':len(ctx),'integrity':'ok'}
+ 'measured_resource_height_rows':len(data['resource_height_165']),'contexts':len(ctx),
+ 'pr170_grid_cells':len(data['fruit170_cells']),'pr170_species':len(data['fruit170_species']),'pr172_species_rows':len(data['three172_species']),
+ 'atlas173_congeneric_pair_rows':len(data['atlas173_congeneric_pairs']),'vertical177_dyad_rows':len(data['vertical177_dyads']),
+ 'integrity':'ok'}
 (args.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
 print(json.dumps(summary,indent=2))
