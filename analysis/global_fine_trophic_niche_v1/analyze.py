@@ -18,7 +18,7 @@ def classify(path):
  return None,None,None
 d[['domain','order','prey_family']]=pd.DataFrame([classify(x) for x in d.target_taxon_path],index=d.index)
 def sourcetype(x):
- for s,p in [('batbase','Bat Eco-Interactions'),('pest','Tuneu-Corral'),('frugivore','Fricke,'),('neobat','NeoBat Interactions')]:
+ for s,p in [('batbase','Bat Eco-Interactions'),('pest','Tuneu-Corral'),('neobat','NeoBat Interactions')]:
   if p in x:return s
  return 'excluded'
 d['dataset']=d.source_short.map(sourcetype)
