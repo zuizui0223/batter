@@ -20,9 +20,24 @@
 - 食べる植物の高さを別の集計（植物リンクの平均）にすると +.49（32種）と +.32（11種）で、旧世界は弱まる。
 - **2つの科を混ぜると見えない。** オオコウモリ科は比が小さいのに高い植物を食べるため。森の解析の22種（両科）では +.03 だった。
 
+## 旧世界の指の値を足した（2026-12-30、`added.py`、`inputs/pteropodid_digits_added.csv`）
+公開論文から3種を追加（*Cynopterus minutus* は C. cf. minutus としての20頭、*Latidens salimalii* 10頭、*Nyctimene robinsoni* は1912年の目録の2頭）。オオコウモリ科は18種→**21種**。
+
+| | オオコウモリ科 | P | 両科 |
+|---|---|---|---|
+| 前の18種 | +.76 | .0003 | +.62 |
+| 3種を追加 | +.72（21種） | .0004 | +.61 |
+| 食い違う2種を新しい実測に寄せる | **+.63**（21種） | **.003** | +.57（P=.0003） |
+| そのうち植物2種以上 | +.59（14種） | .034 | +.45（P=.015） |
+| 亜成体のCT 6種を外す | +.43（15種） | **.11** | +.52（P=.003） |
+
+- 図は3行目（一番控えめな値）。*Eonycteris spelaea* は目録の範囲の中点で1.459、新しい表（10頭）で1.343。同属の *E. robusta* のCTは1.470で目録に近く、新しい表は列の並びが一部崩れているので、どちらが正しいか決められない。
+- 測り方の照合：*Balionycteris maculata* は骨の合計で1.347、CTで1.345。
+- **残る32種のうち16種は *Pteropus*。** 1912年の目録（著作権切れ）に計測があるはずだが、この作業環境からは本文を開けなかった。
+
 ## 言えないこと
 - 指の比は、**大陸の間の差（下の節）を説明しない**。比を入れると科の差はむしろ広がる（−.40→−.90）。
-- 指の骨が原因とは言えない。オオコウモリ科は18種で、うち6種は植物1種だけの記録。
+- 指の骨が原因とは言えない。オオコウモリ科は21種で、うち7種は植物1種だけの記録。
 
 ---
 
@@ -60,4 +75,4 @@ Muscarella & Fleming (2007) は、ヘラコウモリ科は遷移初期の低木�
 - 旧世界の鳥は14研究だけで、アフリカは3研究、うち1つが84種中64種を占める。
 - 「0種」は値のある53種の話。蜜や花粉の記録の少ない小型種（*Macroglossus sobrinus* は植物1種で10.0 m）は境目にいる。
 - 食べる植物の高さの対数を二重に取る誤りがあり、直した（`results/log_double_log.txt` が直す前）。
-再実行：`python3 run.py; python3 birds.py; python3 check.py; python3 region.py; python3 draw.py; python3 bats_only.py; python3 bones.py; python3 bones2.py; python3 draw_bones.py`。
+再実行：`python3 run.py; python3 birds.py; python3 check.py; python3 region.py; python3 draw.py; python3 bats_only.py; python3 bones.py; python3 bones2.py; python3 added.py; python3 draw_bones.py`。
