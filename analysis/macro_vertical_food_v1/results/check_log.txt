@@ -1,0 +1,42 @@
+plants and studies behind each species value
+             plants 25%  plants 50%  plants 75%  studies 50%  studies mean
+group world                                                               
+bat   New           2.0         7.0        18.0          3.0           6.8
+      Old           2.0         6.0        21.0          2.0           4.2
+bird  New           2.0         5.0        17.0          2.0           4.7
+      Old           1.0         3.0         6.0          1.0           1.1
+
+1. rows with a single known plant (no averaging): share of rows under 10 m, one vote per species
+             size   mean
+group world             
+bat   New      38  0.194
+      Old      32  0.027
+bird  New     242  0.177
+      Old      60  0.200
+   bats minus birds 0.190 [0.028, 0.393] P 0.0232
+
+2. between-species spread after removing sampling noise (variance component, study rows as replicates)
+   all {'bat New': 0.37, 'bat Old': 0.03, 'bird New': 0.5, 'bird Old': 0.47} log ratio, bats minus birds 2.39 [0.54, 2.80] P 0.0020
+   2+ plants per row {'bat New': 0.45, 'bat Old': 0.17, 'bird New': 0.46, 'bird Old': 0.47} log ratio, bats minus birds 1.01 [0.36, 1.51] P 0.0013
+
+3. same number of plants: 3-10 plants known per species
+             size    sd   low    q10
+group world                         
+bat   New      16  0.63  0.25   6.64
+      Old      16  0.27  0.00  13.00
+bird  New     137  0.54  0.31   6.37
+      Old      92  0.50  0.15   8.16
+
+4. leave one study out, share under 10 m, Old World bats and birds
+[('bat', np.float64(0.0), np.float64(0.019)), ('bird', np.float64(0.128), np.float64(0.24))]
+
+5. New World low-plant bats: [['sturnira_oporaphilum', 4.2, 3.0], ['chiroderma_trinitatum', 6.3, 2.0], ['sturnira_tildae', 6.4, 9.0], ['pygoderma_bilabiatum', 6.9, 5.0], ['rhinophylla_fischerae', 7.5, 2.0], ['platyrrhinus_masu', 7.7, 7.0], ['sturnira_ludovici', 7.9, 32.0], ['platyrrhinus_matapalensis', 8.0, 1.0], ['carollia_brevicauda', 8.1, 61.0], ['carollia_perspicillata', 9.0, 243.0], ['sturnira_lilium', 9.3, 172.0], ['carollia_sowelli', 9.5, 78.0]]
+   lowest Old World bats: [['macroglossus_sobrinus', 10.0, 1.0], ['eidolon_dupreanum', 10.5, 30.0], ['pteropus_pelagicus', 11.4, 3.0], ['dobsonia_minor', 12.2, 3.0], ['rousettus_amplexicaudatus', 13.9, 8.0], ['nanonycteris_veldkampii', 15.0, 1.0], ['myonycteris_torquata', 15.0, 1.0], ['epomophorus_pusillus', 15.0, 1.0]]
+
+6. Old World birds by region
+             sp  studies   low    sd
+region                              
+Afrotropic   84        3  0.14  0.69
+Australasia  30        6  0.23  0.64
+Indomalayan  70        3  0.01  0.35
+Oceania      17        2  0.88  0.66
