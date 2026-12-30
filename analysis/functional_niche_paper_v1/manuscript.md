@@ -1,10 +1,10 @@
 # Bat echolocation tracks ecoregional climate while handwing proportions covary with forest stratum use
 
-*Research article | Working draft 2 | Exploratory comparative study*
+*Research article | Working draft 3 | Exploratory comparative study*
 
 ## Abstract
 
-Does the ecological information carried by a functional trait depend on the spatial scale at which niches are measured? We linked echolocation calls from 369 bat species to range climates across 754 ecoregions and compared acoustic and flight traits within overlapping species sets. Lower peak frequencies characterized species occupying relatively dry ecoregions within biomes. Among 260 species with wing measurements, frequency and duration jointly explained 5.8% of residual variation in this precipitation component after accounting for wing shape and other controls. The association persisted outside the matched forest sample. Among 46 species with skeletal measurements and forest surveys, digit proportions explained 32.6% of residual variation in relative upper-stratum use. Species with longer third digits relative to fifth digits tended to use higher strata. Relative allocation to phalanges also tracked plant consumption. However, the contrast between acoustic and skeletal contributions shifted by 32.5 percentage points from ecoregional precipitation to stratum use with a 95% bootstrap interval spanning zero (−11.3 to 66.9). We identify complementary associations across niche dimensions. Whether spatial scale itself governs their relative strength remains unresolved.
+Does the ecological information carried by a functional trait depend on the spatial scale at which niches are measured? We linked echolocation calls from 369 bat species to range climates across 754 ecoregions and compared acoustic and flight traits within overlapping species sets. Lower peak frequencies characterized species occupying relatively dry ecoregions within biomes. Among 260 species with wing measurements, frequency and duration jointly explained 5.8% of residual variation in this precipitation component after accounting for wing shape and other controls. The association persisted outside the matched forest sample. Among 46 species with skeletal measurements and forest surveys, digit proportions explained 32.6% of residual variation in relative upper-stratum use. Species with longer third digits relative to fifth digits tended to use higher strata. Relative allocation to phalanges also tracked plant consumption. However, the contrast between acoustic and skeletal contributions shifted by 32.5 percentage points from ecoregional precipitation to stratum use with a 95% bootstrap interval spanning zero (−11.3 to 66.9). In a separate comparison of 62 fruit bats, species with relatively longer third digits consumed fruit from taller plant species within each family. Across Neotropical forests, stratum use estimated elsewhere helped predict which layer contained greater trait diversity given the local species list. We identify complementary associations across niche dimensions. Whether spatial scale itself governs their relative strength remains unresolved.
 
 ## Introduction
 
@@ -14,7 +14,7 @@ Bats provide a way to examine this question because both their search signals an
 
 Global work has linked humidity to bat call frequency through potential indirect pathways [7]. The same range mean can arise from occupation of dry biomes, relatively dry ecoregions within biomes, or dry portions of individual ecoregions. These possibilities imply different geographic patterns. We separate them before comparing sensory and flight traits. We also distinguish a difference between two estimated contributions from evidence that their difference changes across responses.
 
-We ask three questions. Where along the geographic hierarchy is peak frequency associated with climate? Does acoustic information persist conditional on whole-wing morphology? Within species with forest observations, does the balance of acoustic and morphological contributions change between regional climate and stratum use? We use diet to examine how individual skeletal components relate to resource use.
+We ask three questions. Where along the geographic hierarchy is peak frequency associated with climate? Does acoustic information persist conditional on whole-wing morphology? Within species with forest observations, does the balance of acoustic and morphological contributions change between regional climate and stratum use? We use diet to examine how individual skeletal components relate to resource use. We then ask whether digit proportions track the stature of food plants and whether species’ vertical affinities help predict how functional diversity is distributed between forest layers.
 
 ## Methods
 
@@ -51,6 +51,14 @@ For the complementary 48-species analysis we standardized variables and used gen
 For each predictor block we tested its contribution after all other additive blocks. The omnibus statistic was mean partial R² across the four responses. We whitened the data, projected onto the orthogonal complement of the reduced design and permuted those coordinates jointly across responses 4,999 times. This assumes exchangeable transformed coordinates, as under a matrix-normal model with the specified covariance. We applied Benjamini–Hochberg adjustment separately to four omnibus tests, 16 axis-specific block tests and 24 slope tests. Axis tests used nested F statistics and individual slopes used conditional t tests. Direct standardized diet-minus-upper slope contrasts formed a further exploratory six-test family. These analyses followed prior exploration of overlapping samples.
 
 For additional outcomes we used the 68-species total-digit panel to identify 22 species with insect diet indices and 21 with within-region ranks of above-canopy activity. We compared models with and without both call variables, controlling mass, forearm and digit ratio. We profiled lambda under each full model on each of 20 trees and retained that covariance for its reduced model. We summarize median conditional F-test probabilities with adjustment across four outcomes. These tests use different species and covariance estimation from the primary analysis.
+
+### Food-plant stature and vertical diversity
+
+We extended the comparison to two ecological levels using separate exploratory datasets. For bats with at least 50% fruit in their diet, we summarized the log maximum heights of recorded food plants by bat species. We correlated this index with the digit III/V length ratio within families using Spearman ranks and combined Fisher-transformed correlations with weights of n − 3. We retained the larger two-sided P from 9,999 species permutations and phylogenetic null replicates. We distinguish the original 59-species test from an expanded sensitivity analysis adding three pteropodids and revisiting two disputed measurements ([data and measurement decisions](../macro_vertical_food_v1/RESULT.md)).
+
+For Neotropical phyllostomids, we estimated the proportion of captures in upper nets at equal effort using a mixed model with forest, species and species-by-forest effects. We weighted species by that proportion for upper layers and its complement for lower layers. Within each layer we calculated Rao’s quadratic entropy using standardized distances in call frequency and duration jointly or the digit ratio alone. We intersected species ranges with approximately 96-km forest cells, requiring data for at least eight species and half the local family pool.
+
+We tested the lower-minus-upper diversity contrast in two ways. First, we compared the map-wide mean contrast with null expectations. Second, for each surveyed forest we retained its recorded species list, estimated species affinities from other forests using shared variance components and correlated predicted and observed contrasts across forests. We used the larger P from species and phylogenetic nulls (1,999 replicates), with Holm correction across two traits and two tests. The forest comparison evaluates layer weights conditional on community composition.
 
 ## Results
 
@@ -102,6 +110,24 @@ Calls accounted for 47.8% of remaining variation in the beetle diet index (q = 0
 
 *Figure 4. Conditional explanatory contribution of peak frequency and duration. Grey points show single-species deletions. Family and diet restrictions alter the comparison. All species in the canopy subset had zero plant share.*
 
+### Fruit bats with relatively longer third digits consumed fruit from taller plants
+
+Within-family correlations combined to ρ = 0.62 in the original 59 species (Holm-adjusted P = 0.0003 across three primary traits). In the expanded sample, the correlation was 0.55 in Phyllostomidae (41 species) and 0.63 in Pteropodidae (21 species), giving a combined ρ of 0.57 (nominal P = 0.0003). Excluding six pteropodids measured from subadult scans weakened the estimate for that family (ρ = 0.43, P = 0.109), while the combined association persisted (ρ = 0.52, P = 0.0028).
+
+![Digit ratio and food-plant stature by family](../macro_vertical_food_v1/results/figure_bones.png)
+
+*Figure 5. Digit III/V and the stature of food plants in the expanded sample. The two panels show within-family comparisons. Plant stature describes potential vertical resource distribution. Actual fruit collection heights were unavailable.*
+
+### Vertical affinities predict differences among forests in the distribution of diversity
+
+The [two-layer maps](../fd_3d_v1/results/map.csv.gz) placed higher mean acoustic diversity in the upper layer (0.735 versus 0.674 across 1,042 cells, 48 species) and higher mean digit-ratio diversity in the lower layer (0.735 versus 0.609 across 1,077 cells, 56 species). Neither regional contrast cleared the null tests (adjusted P = 0.212 and 0.329, respectively).
+
+Forests nevertheless differed predictably in their layer contrasts. Predicted and observed contrasts correlated at ρ = 0.87 for calls (15 forests, adjusted P = 0.012) and ρ = 0.91 for digit ratios (17 forests, adjusted P = 0.002). Predictions identified the more diverse layer in 13 of 15 and 15 of 17 forests, respectively.
+
+![Two-layer functional diversity in Neotropical leaf-nosed bats](../fd_3d_v1/results/figure.png)
+
+*Figure 6. Functional diversity of calls and digit proportions in upper and lower forest layers. Layers represent relative capture positions. Map cells use range-derived species lists, whereas the [forest evaluation](../fd_3d_v1/RESULT.md) uses surveyed species lists. See [acoustic](../fd_3d_v1/results/forests_voice.csv) and [digit](../fd_3d_v1/results/forests_finger.csv) contrasts.*
+
 ## Discussion
 
 The geographic result locates a climate association within biomes. The anatomical result identifies relative digit length as a correlate of how bats divide vertical space in forests. A single species may thus differ from its neighbours in stratum use even where range climate distinguishes it poorly. The direct contrasts leave room for substantially smaller differences, including no change. Scale, ecological axis and observation process vary together. Testing scale alone would require measurements of the same exposure across regional and forest strata.
@@ -113,6 +139,10 @@ A total length can conceal opposing changes in its components. Among bats with s
 Body dimensions also matter. The positive dietary association with mass relative to forearm cautions against interpreting adjustment for size as removal of an ecologically uninteresting nuisance. Flight costs, load carrying and ancestry could all contribute. Measurements of body condition and energetic demand would be needed to discriminate these explanations.
 
 We found limited evidence that acoustic and wing traits interact. Plant percentage is constant across many insect-eating species, and a detector above the canopy can sample a different volume for different calls. The beetle result illustrates how a broad comparison can weaken within a more homogeneous feeding group. Neither insect preference nor capture performance can be inferred without measurements of available prey.
+
+The fruit-bat comparison links handwing proportions to a property of resources that broad dietary categories conceal. Two fruit specialists may use plants of very different stature. A tall plant can also bear low fruit, and bats may carry fruit elsewhere. The available joint observations did not establish that food-plant stature mediates the association between digit proportions and flight height.
+
+At the assemblage level, the same vertical affinities can yield different diversity contrasts as the local species pool changes. A forest containing species with distinctive calls concentrated in its upper layer may show greater acoustic diversity there even when another forest shows the opposite pattern. This helps explain how forest-specific contrasts can be predictable without a consistent regional ordering. The maps assume constant species affinities across space and have yet to be evaluated with independently predicted local species lists.
 
 The matched forest species are concentrated in the Americas. They do not span the global precipitation gradient in the earlier project analyses. Species ranges, dietary summaries and survey strata describe different spatial and temporal scales. Integrating these measurements into a three-dimensional distribution model would require independent tests of conditional vertical use across forests. The present analysis identifies candidate traits for such a model and provides no estimate of occupancy or fitness.
 
