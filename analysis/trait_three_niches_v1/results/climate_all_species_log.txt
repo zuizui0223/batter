@@ -1,0 +1,25 @@
+all: rows 385 species 95 forests 24 {'Phyllostomidae': 69, 'Molossidae': 10, 'Vespertilionidae': 7, 'Emballonuridae': 6, 'Mormoopidae': 2, 'Noctilionidae': 1}
+ALL Americas rows 385 species 95 forests 24 species share 0.64
+             predictor  k  species_var_removed  held_forest_error_removed better
+0  climate (temp,rain)  2                0.072                      0.029  18/24
+1                 temp  1                0.023                      0.018  11/24
+2                 rain  1               -0.019                     -0.007   8/24
+3      climate+breadth  3                0.070                      0.030  17/24
+complete traits rows 309 species 62 forests 24 species share 0.65
+                       predictor  k  species_var_removed  held_forest_error_removed better
+0                        climate  2                0.004                      0.005  15/23
+1                           mass  1               -0.018                     -0.073   5/23
+2                         finger  1                0.335                      0.117  19/23
+3                 foraging group  1                0.170                     -0.011  10/23
+4  diet % (fruit, invertebrates)  2                0.006                     -0.047   9/23
+5                finger+foraging  2                0.361                      0.085  16/23
+6        all food/body + climate  4                0.374                      0.086  17/23
+Phyllostomidae rows 266 species 46 forests 24 species share 0.65
+                       predictor  k  species_var_removed  held_forest_error_removed better
+0                        climate  2               -0.048                     -0.013   8/23
+1                           mass  1               -0.031                     -0.025   4/23
+2                         finger  1                0.412                      0.187  20/23
+3                 foraging group  1                0.250                      0.046  11/23
+4  diet % (fruit, invertebrates)  2                0.111                     -0.035  11/23
+5                finger+foraging  2                0.436                      0.181  18/23
+6        all food/body + climate  4                0.417                      0.161  17/23
