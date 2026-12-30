@@ -1,0 +1,70 @@
+1. what traits add to knowing the relatives (genus hidden)
+{'axis': 'rain', 'n': 125, 'relatives': 0.334, 'both': 0.425, 'added': 0.091, 'P_shuffle': 0.005, 'P_tree': 0.01}
+{'axis': 'cold_winter', 'n': 125, 'relatives': 0.477, 'both': 0.518, 'added': 0.041, 'P_shuffle': 0.015, 'P_tree': 0.01}
+{'axis': 'season', 'n': 125, 'relatives': 0.483, 'both': 0.515, 'added': 0.033, 'P_shuffle': 0.015, 'P_tree': 0.015}
+{'axis': 'few_trees', 'n': 114, 'relatives': 0.351, 'both': 0.401, 'added': 0.05, 'P_shuffle': 0.025, 'P_tree': 0.045}
+{'axis': 'plant_share', 'n': 125, 'relatives': 0.821, 'both': 0.821, 'added': 0.0, 'P_shuffle': 0.995, 'P_tree': 0.97}
+{'axis': 'flies', 'n': 41, 'relatives': 0.002, 'both': 0.124, 'added': 0.123, 'P_shuffle': 0.04, 'P_tree': 0.045}
+{'axis': 'in_forest', 'n': 48, 'relatives': 0.318, 'both': 0.425, 'added': 0.107, 'P_shuffle': 0.015, 'P_tree': 0.02}
+{'axis': 'above_canopy', 'n': 25, 'relatives': -0.069, 'both': 0.129, 'added': 0.198, 'P_shuffle': 0.05, 'P_tree': 0.05}
+
+2. inside a family: family mean known, one trait, genus hidden
+   (species, families, R2 beyond the family mean, P shuffle, P tree)
+   finger -> food_height (62, 2, np.float64(0.284), np.float64(0.0005), np.float64(0.001))
+   finger -> in_forest (71, 2, np.float64(0.201), np.float64(0.0005), np.float64(0.008))
+   voice_low -> in_forest (49, 1, np.float64(-0.041), np.float64(0.729), np.float64(0.7185))
+   voice_low -> rain (386, 5, np.float64(0.161), np.float64(0.0005), np.float64(0.0005))
+   finger -> rain (226, 6, np.float64(-0.005), np.float64(0.3945), np.float64(0.3555))
+   voice_low -> few_trees (354, 5, np.float64(0.136), np.float64(0.0005), np.float64(0.0005))
+   voice_low -> cold_winter (386, 5, np.float64(0.07), np.float64(0.0005), np.float64(0.001))
+   voice_low -> season (386, 5, np.float64(0.102), np.float64(0.0005), np.float64(0.0005))
+   mass -> flies (76, 2, np.float64(0.12), np.float64(0.002), np.float64(0.002))
+   finger -> plant_share (230, 6, np.float64(0.025), np.float64(0.006), np.float64(0.077))
+
+3. basis of the call values ['accepted_key', 'trait', 'basis']
+basis
+median of measured sources     387
+value used in the synthesis    126
+species with measured peak frequency 387
+   rain, calls, measured only (270, 5, np.float64(0.188), np.float64(0.001), np.float64(0.001))
+
+4. food-plant height, 62 species: relatives, and relatives + finger ratio (finger centred on the family mean)
+   relatives 0.141 both 0.360 added 0.219 P shuffle 0.005 tree 0.005
+
+5. every trait against every niche, inside families, genus hidden
+trait        mass  finger  aspect  loading  voice_low  voice_long
+axis                                                             
+beetles      0.03   -0.13   -0.02    -0.03      -0.08       -0.02
+cold_winter  0.00   -0.01    0.01     0.03       0.07       -0.00
+few_trees    0.02    0.00    0.04     0.04       0.14        0.02
+flies        0.12   -0.04   -0.06     0.11       0.05       -0.03
+food_height -0.03    0.28   -0.03    -0.04      -0.01       -0.21
+in_forest   -0.02    0.20    0.02    -0.03      -0.04        0.03
+moths        0.03   -0.11   -0.03    -0.01      -0.06       -0.14
+plant_share -0.00    0.02   -0.00    -0.00      -0.00       -0.01
+rain         0.01   -0.00    0.02     0.04       0.16        0.03
+season      -0.00    0.00    0.02     0.03       0.10        0.00
+trait         mass  finger  aspect  loading  voice_low  voice_long
+axis                                                              
+beetles      0.073   0.916   0.595    0.671      0.941       0.550
+cold_winter  0.125   0.978   0.040    0.010      0.001       0.700
+few_trees    0.004   0.165   0.002    0.003      0.001       0.030
+flies        0.004   0.626   0.925    0.014      0.059       0.568
+food_height  0.909   0.001   0.571    0.667      0.280       0.968
+in_forest    0.730   0.005   0.294    0.739      0.738       0.274
+moths        0.126   0.880   0.617    0.380      0.871       0.997
+plant_share  0.997   0.071   0.864    0.682      0.312       0.948
+rain         0.058   0.401   0.013    0.002      0.001       0.008
+season       0.983   0.125   0.022    0.008      0.001       0.158
+trait        mass  finger  aspect  loading  voice_low  voice_long
+axis                                                             
+beetles        76      36      68       70         61          60
+cold_winter   960     226     433      417        386         394
+few_trees     801     211     393      384        354         360
+flies          76      36      68       70         61          60
+food_height   104      62      50       48         24          25
+in_forest     102      71      68       63         49          59
+moths          76      36      68       70         61          60
+plant_share  1102     230     440      424        391         398
+rain          960     226     433      417        386         394
+season        960     226     433      417        386         394
