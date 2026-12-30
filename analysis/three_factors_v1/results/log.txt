@@ -1,0 +1,82 @@
+insect orders: log upper/lower, projects
+order  Blattodea  Coleoptera  Collembola  Diptera  Hemiptera  Hymenoptera  Lepidoptera  Neuroptera  Orthoptera  Psocodea  Thysanoptera  Trichoptera
+mean         0.2       -0.42       -4.49    -1.69       0.34         0.16         0.32       -0.19       -0.34     -1.45         -0.78         -1.0
+size         1.0        4.00        1.00     2.00       3.00         4.00         4.00        2.00        1.00      2.00          1.00          2.0
+prey-height index: species 132 range {'min': -1.16, '50%': -0.3, 'max': 0.26}
+
+fruit: rows 109 species 22 places 21; all blocks R2 0.325; shares capture 0.188, resource 0.137
+      block     after   added  null_mean  null95  P_shuffle  P_tree       P
+0   capture            0.2942     0.1558  0.3247     0.0152  0.0974  0.0974
+1   capture  resource  0.0810     0.0850  0.1777     0.2346  0.4992  0.4992
+2  resource            0.2441     0.0855  0.2596     0.0130  0.0640  0.0640
+3  resource   capture  0.0309     0.0392  0.1194     0.3356  0.4596  0.4596
+
+insect: rows 115 species 43 places 12; all blocks R2 0.171; shares detect 0.071, capture 0.101
+     block    after   added  null_mean  null95  P_shuffle  P_tree       P
+0   detect           0.0820     0.0609  0.1540     0.1204  0.2808  0.2808
+1   detect  capture  0.0591     0.0427  0.1122     0.1776  0.2614  0.2614
+2  capture           0.1123     0.0609  0.1540     0.0538  0.1462  0.1462
+3  capture   detect  0.0894     0.0457  0.1214     0.0782  0.1296  0.1296
+MAIN A, Holm: fruit capture|resource 0.919, fruit resource|capture 0.919, insect detect|capture 0.784, insect capture|detect 0.518
+
+fruit, resource only: rows 110 species 23 places 21; all blocks R2 0.239; shares resource 0.239
+      block after   added  null_mean  null95  P_shuffle  P_tree       P
+0  resource        0.2394     0.0863  0.2594     0.0112  0.0716  0.0716
+1  resource        0.2394     0.0863  0.2594     0.0112  0.0716  0.0716
+
+fruit + voice: rows 86 species 12 places 18; all blocks R2 0.426; shares detect 0.044, capture 0.260, resource 0.122
+      block             after   added  null_mean  null95  P_shuffle  P_tree       P
+0    detect                    0.0242     0.2108  0.4038     0.8920  0.9515  0.9515
+1    detect  capture+resource  0.0552     0.0873  0.1563     0.6050  0.7230  0.7230
+2   capture                    0.3697     0.2108  0.4038     0.0150  0.0985  0.0985
+3   capture   detect+resource  0.1425     0.1136  0.2140     0.1250  0.3595  0.3595
+4  resource                    0.2342     0.1130  0.3180     0.0645  0.1635  0.1635
+5  resource    detect+capture  0.0018     0.0315  0.0904     0.8405  0.8695  0.8695
+
+insect + prey height: rows 85 species 28 places 10; all blocks R2 0.203; shares detect 0.103, capture 0.072, resource 0.028
+      block             after   added  null_mean  null95  P_shuffle  P_tree       P
+0    detect                    0.1270     0.0940  0.2213     0.1090  0.2840  0.2840
+1    detect  capture+resource  0.0727     0.0643  0.1599     0.2540  0.3670  0.3670
+2   capture                    0.1012     0.0940  0.2213     0.1920  0.4075  0.4075
+3   capture   detect+resource  0.0371     0.0569  0.1462     0.5045  0.5725  0.5725
+4  resource                    0.0232     0.0504  0.1642     0.3880  0.5670  0.5670
+5  resource    detect+capture  0.0266     0.0265  0.0961     0.3385  0.3315  0.3385
+
+insect inside forest: rows 77 species 37 places 7; all blocks R2 0.164; shares detect 0.072, capture 0.092
+     block    after   added  null_mean  null95  P_shuffle  P_tree       P
+0   detect           0.0903     0.0704  0.1771     0.1620  0.3075  0.3075
+1   detect  capture  0.0538     0.0517  0.1393     0.3160  0.3835  0.3835
+2  capture           0.1105     0.0704  0.1771     0.1015  0.2080  0.2080
+3  capture   detect  0.0740     0.0542  0.1431     0.2040  0.2695  0.2695
+
+insect above canopy: rows 38 species 27 places 5; all blocks R2 0.199; shares detect 0.075, capture 0.123
+     block    after   added  null_mean  null95  P_shuffle  P_tree       P
+0   detect           0.0682     0.0837  0.2217     0.3435  0.4775  0.4775
+1   detect  capture  0.0823     0.0798  0.2088     0.2895  0.3955  0.3955
+2  capture           0.1164     0.0837  0.2217     0.1800  0.2665  0.2665
+3  capture   detect  0.1305     0.0827  0.2183     0.1655  0.2285  0.2285
+
+insect, prey height only: rows 88 species 31 places 11; all blocks R2 0.024; shares resource 0.024
+      block after   added  null_mean  null95  P_shuffle  P_tree       P
+0  resource        0.0236     0.0474  0.1534     0.3595  0.5495  0.5495
+1  resource        0.0236     0.0474  0.1534     0.3595  0.5495  0.5495
+
+== B same species across forests
+forests with values {'rh99': 27, 'pgap': 27, 'upper_pavd_share': 27, 'res15': 27, 'res5': 23}
+         sample         predictor                   held  rows  species  forests  slope  loo_min  loo_max     R2  null95      P
+0   fruit, nets             res15                          113       21       21  0.356    0.285    0.396  0.085   0.107  0.093
+1   fruit, nets             res15  rh99+upper_pavd_share   113       21       21  0.580    0.474    0.828  0.138   0.112  0.009
+2   fruit, nets              res5                           80       17       17  0.028   -0.069    0.163  0.001   0.146  0.921
+3   fruit, nets              res5  rh99+upper_pavd_share    80       17       17 -0.164   -0.299    0.192  0.006   0.171  0.613
+4   fruit, nets              rh99                          124       22       22 -0.157   -0.252   -0.056  0.012   0.098  0.468
+5   fruit, nets              pgap                          124       22       22  0.165    0.082    0.232  0.014   0.098  0.429
+6   fruit, nets  upper_pavd_share                          124       22       22 -0.111   -0.227    0.046  0.007   0.099  0.606
+7   fruit, nets      pgap x ratio                          121       21       22  0.189    0.060    0.242  0.011   0.050  0.224
+8   fruit, nets      rh99 x ratio                          121       21       22 -0.362   -0.451   -0.231  0.038   0.050  0.013
+9   fruit, nets       pgap x peak                           99       14       18 -0.269   -0.440   -0.191  0.032   0.064  0.094
+10  fruit, nets       rh99 x peak                           99       14       18  0.197    0.084    0.377  0.018   0.065  0.227
+11  fruit, nets       pgap x mass                          124       22       22  0.047    0.003    0.123  0.002   0.038  0.643
+12  fruit, nets       rh99 x mass                          124       22       22 -0.161   -0.285   -0.106  0.018   0.038  0.106
+MAIN B Holm: res15 0.093, res15 with structure 0.019
+fruit, nets rows 142 variance: forest 0.73 species 0.83 species x forest 0.55; species share of within-forest difference 0.60
+insect, recordings inside rows 52 variance: forest 2.48 species 0.81 species x forest 1.12; species share of within-forest difference 0.42

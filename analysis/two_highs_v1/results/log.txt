@@ -1,0 +1,81 @@
+{'A': (21, 69), 'B': (7, 43), 'C': (6, 38), 'D': (6, 31), 'E': (8, 55)}
+species in both B and C 21 ['barbastella_barbastellus', 'cnephaeus_nilssonii', 'cnephaeus_serotinus', 'cormura_brevirostris', 'hypsugo_savii', 'myotis_bechsteinii', 'myotis_daubentonii', 'myotis_myotis', 'myotis_riparius', 'nyctalus_lasiopterus', 'nyctalus_leisleri', 'nyctalus_noctula', 'peropteryx_kappleri', 'peropteryx_macrotis', 'pipistrellus_kuhlii', 'pipistrellus_nathusii', 'pipistrellus_pipistrellus', 'pipistrellus_pygmaeus', 'saccopteryx_bilineata', 'saccopteryx_leptura', 'tadarida_teniotis']
+== one place at a time
+place       A     B     C     D
+trait                          
+finger   0.48  0.35  0.71  0.37
+aspect   0.13  0.26  0.51  0.30
+loading  0.07  0.31  0.55  0.22
+mass    -0.02  0.02  0.58 -0.15
+voice    0.03  0.30  0.77  0.42
+place         A       B       C       D
+trait                                  
+finger   0.0067  0.0878  0.0019  0.2407
+aspect   0.5941  0.2686  0.0431  0.3827
+loading  0.7828  0.1520  0.0233  0.5446
+mass     0.9561  0.9321  0.0126  0.6511
+voice    0.9109  0.1467  0.0003  0.1377
+place     A   B   C   D
+trait                  
+finger   58  37  27  28
+aspect   57  36  33  29
+loading  52  36  33  30
+mass     68  43  36  31
+voice    49  42  36  30
+place     A  B  C  D
+trait               
+finger   20  7  5  6
+aspect   20  7  6  5
+loading  20  7  6  6
+mass     20  7  6  6
+voice    18  7  6  6
+== C - B, same group
+     trait      C      B  diff_z     lo     hi  P_shuffle  P_tree      P
+0   finger  0.714  0.352   0.528 -0.020  1.076      0.032   0.042  0.042
+1   aspect  0.507  0.258   0.295 -0.200  0.789      0.212   0.235  0.235
+2  loading  0.546  0.308   0.294 -0.253  0.841      0.222   0.262  0.262
+3     mass  0.584  0.023   0.645  0.044  1.247      0.004   0.009  0.009
+4    voice  0.770  0.298   0.712  0.203  1.221      0.001   0.004  0.004
+MAIN loading C-B P 0.2616, finger B-C P 0.0424; Holm 0.2616 0.0848
+Holm over the five differences {'finger': np.float64(0.127), 'aspect': np.float64(0.47), 'loading': np.float64(0.47), 'mass': np.float64(0.037), 'voice': np.float64(0.02)}
+                    sample    trait      C  C_species      B  B_species  diff_z     lo     hi      P
+5          complete traits   finger  0.709         25  0.295         32   0.581  0.017  1.146  0.034
+6          complete traits   aspect  0.493         25  0.253         32   0.281 -0.258  0.821  0.318
+7          complete traits  loading  0.590         25  0.342         32   0.322 -0.331  0.976  0.243
+8          complete traits     mass  0.506         25 -0.013         32   0.570 -0.150  1.291  0.038
+9          complete traits    voice  0.700         25  0.195         32   0.670  0.143  1.196  0.018
+10         species in both   finger  0.763         21  0.440         21   0.531 -0.057  1.119  0.040
+11         species in both   aspect  0.551         20  0.438         20   0.150 -0.568  0.868  0.609
+12         species in both  loading  0.530         20  0.204         20   0.384 -0.394  1.162  0.175
+13         species in both     mass  0.418         21 -0.112         21   0.558 -0.178  1.294  0.028
+14         species in both    voice  0.654         21  0.267         21   0.508 -0.080  1.096  0.050
+15              voice held   finger  0.538         27  0.297         37   0.295 -0.372  0.963  0.304
+16              voice held   aspect  0.477         33  0.237         36   0.278 -0.261  0.817  0.306
+17              voice held  loading  0.086         33  0.233         36  -0.151 -0.692  0.389  0.560
+18              voice held     mass -0.306         36 -0.329         43   0.026 -0.642  0.693  0.930
+19               mass held   finger  0.508         27  0.331         37   0.217 -0.544  0.977  0.396
+20               mass held   aspect  0.454         33  0.368         36   0.104 -0.462  0.671  0.686
+21               mass held  loading  0.281         33  0.476         36  -0.229 -0.769  0.312  0.360
+22               mass held    voice  0.665         36  0.412         42   0.363 -0.232  0.959  0.114
+23          B with Redwood   finger  0.714         27  0.367         42   0.510 -0.035  1.056  0.044
+24          B with Redwood   aspect  0.507         33  0.329         48   0.216 -0.275  0.707  0.396
+25          B with Redwood  loading  0.546         33  0.370         48   0.224 -0.314  0.761  0.390
+26          B with Redwood     mass  0.584         36  0.102         55   0.566 -0.042  1.173  0.022
+27          B with Redwood    voice  0.770         36  0.319         54   0.689  0.196  1.182  0.005
+28  C minus A (leaf-nosed)   finger  0.714         27  0.483         58   0.368 -0.133  0.869  0.291
+29  C minus A (leaf-nosed)   aspect  0.507         33  0.133         57   0.424 -0.000  0.848  0.229
+30  C minus A (leaf-nosed)  loading  0.546         33  0.069         52   0.544  0.043  1.045  0.120
+31  C minus A (leaf-nosed)     mass  0.584         36 -0.015         68   0.683  0.120  1.247  0.051
+32  C minus A (leaf-nosed)    voice  0.770         36  0.029         49   0.990  0.530  1.450  0.008
+finger by region C [('Bavaria', 0.92, 7), ('Germany, 104 m', 0.89, 7), ('Nouragues', 0.77, 6), ('South Carolina', 0.4, 4), ('Towers, Europe', 0.43, 14)] B [('Aargau', 0.16, 11), ('Amana', 0.54, 13), ('Apennines', -0.35, 6), ('BDFFP', 0.21, 7), ('Belarus', 0.43, 10), ('Limousin', 0.51, 18), ('Thayatal', 0.2, 12)]
+aspect by region C [('Bavaria', 0.61, 7), ('Germany, 104 m', 0.64, 7), ('Kimberley', 0.6, 6), ('Nouragues', 0.09, 6), ('South Carolina', 0.2, 5), ('Towers, Europe', 0.53, 13)] B [('Aargau', -0.1, 11), ('Amana', 0.44, 14), ('Apennines', -0.82, 5), ('BDFFP', 0.33, 8), ('Belarus', 0.39, 10), ('Limousin', 0.51, 16), ('Thayatal', 0.03, 11)]
+loading by region C [('Bavaria', 0.81, 7), ('Germany, 104 m', 0.71, 7), ('Kimberley', 0.66, 6), ('Nouragues', -0.8, 5), ('South Carolina', 0.3, 5), ('Towers, Europe', 0.56, 14)] B [('Aargau', 0.29, 11), ('Amana', 0.06, 13), ('Apennines', -0.1, 5), ('BDFFP', 0.14, 7), ('Belarus', 0.81, 10), ('Limousin', 0.29, 17), ('Thayatal', 0.19, 11)]
+mass by region C [('Bavaria', 0.88, 7), ('Germany, 104 m', 0.09, 7), ('Kimberley', 0.88, 8), ('Nouragues', -0.54, 6), ('South Carolina', 0.3, 5), ('Towers, Europe', 0.61, 14)] B [('Aargau', -0.36, 11), ('Amana', 0.28, 17), ('Apennines', -0.06, 6), ('BDFFP', 0.23, 9), ('Belarus', 0.53, 10), ('Limousin', -0.12, 18), ('Thayatal', -0.34, 12)]
+voice by region C [('Bavaria', 0.88, 7), ('Germany, 104 m', 0.68, 7), ('Kimberley', 0.95, 8), ('Nouragues', 0.26, 6), ('South Carolina', 0.3, 5), ('Towers, Europe', 0.72, 14)] B [('Aargau', 0.09, 11), ('Amana', 0.5, 16), ('Apennines', -0.06, 6), ('BDFFP', 0.72, 9), ('Belarus', 0.55, 10), ('Limousin', 0.22, 18), ('Thayatal', -0.23, 12)]
+inside-forest rank against above-canopy rank, same species: rho 0.58 P 0.006 n 21
+   European forests only: rho 0.51 P 0.054 n 15
+== leave one region out (C-B, z)
+mass [('Aargau', np.float64(0.59), np.float64(0.016)), ('Amana', np.float64(0.72), np.float64(0.009)), ('Apennines', np.float64(0.64), np.float64(0.009)), ('BDFFP', np.float64(0.67), np.float64(0.012)), ('Belarus', np.float64(0.72), np.float64(0.005)), ('Thayatal', np.float64(0.58), np.float64(0.021)), ('Limousin', np.float64(0.6), np.float64(0.032)), ('Kimberley', np.float64(0.49), np.float64(0.045)), ('Bavaria', np.float64(0.53), np.float64(0.038)), ('South Carolina', np.float64(0.67), np.float64(0.004)), ('Towers, Europe', np.float64(0.63), np.float64(0.048)), ('Germany, 104 m', np.float64(0.74), np.float64(0.008)), ('Nouragues', np.float64(0.79), np.float64(0.006))]
+voice [('Aargau', np.float64(0.68), np.float64(0.005)), ('Amana', np.float64(0.78), np.float64(0.005)), ('Apennines', np.float64(0.69), np.float64(0.006)), ('BDFFP', np.float64(0.78), np.float64(0.002)), ('Belarus', np.float64(0.75), np.float64(0.006)), ('Thayatal', np.float64(0.62), np.float64(0.013)), ('Limousin', np.float64(0.69), np.float64(0.008)), ('Kimberley', np.float64(0.54), np.float64(0.034)), ('Bavaria', np.float64(0.65), np.float64(0.009)), ('South Carolina', np.float64(0.76), np.float64(0.002)), ('Towers, Europe', np.float64(0.78), np.float64(0.011)), ('Germany, 104 m', np.float64(0.74), np.float64(0.006)), ('Nouragues', np.float64(0.8), np.float64(0.004))]
+finger [('Aargau', np.float64(0.49), np.float64(0.037)), ('Amana', np.float64(0.58), np.float64(0.032)), ('Apennines', np.float64(0.49), np.float64(0.062)), ('BDFFP', np.float64(0.52), np.float64(0.038)), ('Belarus', np.float64(0.54), np.float64(0.05)), ('Thayatal', np.float64(0.5), np.float64(0.05)), ('Limousin', np.float64(0.6), np.float64(0.033)), ('Kimberley', np.float64(0.53), np.float64(0.031)), ('Bavaria', np.float64(0.38), np.float64(0.137)), ('South Carolina', np.float64(0.55), np.float64(0.041)), ('Towers, Europe', np.float64(0.93), np.float64(0.004)), ('Germany, 104 m', np.float64(0.41), np.float64(0.128)), ('Nouragues', np.float64(0.51), np.float64(0.069))]
+loading [('Aargau', np.float64(0.29), np.float64(0.219)), ('Amana', np.float64(0.23), np.float64(0.39)), ('Apennines', np.float64(0.28), np.float64(0.267)), ('BDFFP', np.float64(0.28), np.float64(0.269)), ('Belarus', np.float64(0.41), np.float64(0.152)), ('Thayatal', np.float64(0.27), np.float64(0.263)), ('Limousin', np.float64(0.29), np.float64(0.297)), ('Kimberley', np.float64(0.27), np.float64(0.326)), ('Bavaria', np.float64(0.2), np.float64(0.468)), ('South Carolina', np.float64(0.32), np.float64(0.211)), ('Towers, Europe', np.float64(0.27), np.float64(0.384)), ('Germany, 104 m', np.float64(0.24), np.float64(0.384)), ('Nouragues', np.float64(0.44), np.float64(0.097))]

@@ -1,0 +1,37 @@
+species.csv columns ['Unnamed: 0', 'family', 'realm', 'stature', 'units', 'finger', 'fr', 'cells'] key Unnamed: 0
+realm
+Asia-Pacific    33
+Africa          14
+NaN              6
+              n   low    q10  median    sd
+region                                    
+Afrotropic   84  0.14   5.53   15.97  0.69
+Australasia  30  0.23   8.72   14.02  0.64
+Indomalayan  70  0.01  11.02   19.87  0.35
+Oceania      17  0.88   2.00    5.60  0.66
+
+region of the bat rows from the country of the study
+             rows  species  studies
+reg                                
+Afrotropic     49       14       39
+Australasia    28       11       23
+Indomalayan   130       26       85
+Oceania        21        4       17
+                 species   low    sd    q10
+region      bat                            
+Afrotropic  0         84  0.14  0.69   5.53
+            1         14  0.00  0.32  15.00
+Australasia 0         30  0.23  0.64   8.72
+            1         11  0.00  0.29  12.16
+Indomalayan 0         70  0.01  0.35  11.02
+            1         26  0.00  0.32  15.94
+Oceania     0         17  0.88  0.66   2.00
+            1          4  0.00  0.34  13.31
+all four regions | bats under 10 m seen, expected at the bird share, one-sided P: (0, np.float64(8.47), np.float64(0.0))
+without Oceania | bats under 10 m seen, expected at the bird share, one-sided P: (0, np.float64(4.94), np.float64(0.0093))
+Africa + Australasia only | bats under 10 m seen, expected at the bird share, one-sided P: (0, np.float64(4.57), np.float64(0.0131))
+Indomalayan only | bats under 10 m seen, expected at the bird share, one-sided P: (0, np.float64(0.37), np.float64(0.7308))
+  left without the largest: {'Afrotropic': {'size': 22, 'mean': 0.05}, 'Australasia': {'size': 21, 'mean': 0.33}, 'Indomalayan': {'size': 20, 'mean': 0.1}, 'Oceania': {'size': 4, 'mean': 1.0}}
+without the largest bird study in each region | bats under 10 m seen, expected at the bird share, one-sided P: (0, np.float64(10.9), np.float64(0.0001))
+New World share under 10 m: bats 0.24 birds 0.23
+New World low-plant bats, genera: {'sturnira': 4, 'carollia': 3, 'platyrrhinus': 2, 'chiroderma': 1, 'pygoderma': 1, 'rhinophylla': 1}

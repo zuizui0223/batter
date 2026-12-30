@@ -1,0 +1,29 @@
+== 1. relatives or body
+                            sample  species      axis  relatives   body  P_body   lam  lam_lo  lam_hi       LR
+0        finger+voice+mass species       55      food      0.447  0.169   0.272  0.96    0.93    0.96  177.089
+1        finger+voice+mass species       55  vertical      0.373  0.397   0.004  0.87    0.54    0.99   19.158
+2        finger+voice+mass species       55   climate      0.078 -0.150   0.891  0.45    0.12    0.72    6.505
+3  all species with diet and range      107      food      0.449    NaN     NaN  0.99    0.99    0.99  456.913
+4  all species with diet and range      107  vertical      0.380    NaN     NaN  0.78    0.51    0.90   36.687
+5  all species with diet and range      107   climate      0.086    NaN     NaN  0.30    0.15    0.45   18.478
+== 2. which part of the body
+               sample  species  families              trait     R2      P
+0   all five measured       49         4                 wl -0.085  0.930
+1   all five measured       49         4                 ar  0.291  0.012
+2   all five measured       49         4               mass -0.019  0.500
+3   all five measured       49         4             finger  0.401  0.002
+4   all five measured       49         4               peak  0.240  0.024
+5   all five measured       49         4         wl+ar+mass  0.207  0.107
+6   all five measured       49         4  wl+ar+mass+finger  0.336  0.014
+7       without voice       68         7                 wl -0.028  0.721
+8       without voice       68         7                 ar  0.188  0.068
+9       without voice       68         7               mass -0.026  0.709
+10      without voice       68         7             finger  0.201  0.058
+11      without voice       68         7         wl+ar+mass  0.116  0.367
+12      without voice       68         7  wl+ar+mass+finger  0.152  0.314
+== 3. do neighbours move a species
+{'sample': 'all neighbours', 'rows': 268, 'species': 56, 'forests': 24, 'coef': -0.793, 'lo': -2.293, 'hi': 0.706, 'P': 0.436, 'null_mean': -0.472, 'null_sd': 0.406, 'sd_push': 0.217, 'within_sd': 0.418}
+strong push (90%) 0.314 shift in points -6.2 [np.float64(-17.3), np.float64(5.5)] ; species variance 1.59 species x forest 0.61 forest 0.69
+detectable with 80% power 2.01 = 15.3 points
+{'sample': 'same diet only', 'rows': 261, 'species': 55, 'forests': 24, 'coef': -0.117, 'lo': -0.948, 'hi': 0.714, 'P': 0.732, 'null_mean': -0.221, 'null_sd': 0.298, 'sd_push': 0.342, 'within_sd': 0.272}
+{'sample': '10+ records', 'rows': 176, 'species': 40, 'forests': 23, 'coef': -0.307, 'lo': -1.451, 'hi': 0.836, 'P': 0.664, 'null_mean': -0.49, 'null_sd': 0.404, 'sd_push': 0.279, 'within_sd': 0.395}
