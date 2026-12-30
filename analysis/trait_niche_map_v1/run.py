@@ -6,6 +6,7 @@ with contextlib.redirect_stdout(buf):
     HM=os.path.join(HERE9,'../macro_vertical_food_v1'); HH=os.path.join(HERE9,'../trait_three_niches_v1'); os.chdir(HH); exec(open('data.py').read().replace('os.path.dirname(os.path.abspath(__file__))','HH'))
 os.chdir(HERE9); pd.set_option('display.width',260); from scipy.stats import rankdata
 print({k:(v.region.nunique(),v.key.nunique()) for k,v in PLX.items()}); print('columns',list(PLX['A'].columns))
+t.loc['lampronycteris_brachyotis','call_duration_ms']=np.nan  # 0.11 ms in the database, about a tenth of its family: treated as an error (2026-12-30)
 U=pd.DataFrame(index=t.index); U['family']=fam.reindex(U.index); cf=U.family.isin(HD)|U.index.isin(HDS); lg=lambda c_:np.log(t[c_].where(t[c_]>0))
 U['voice_low']=-lg('peak_frequency_khz').where(~cf); U['voice_long']=lg('call_duration_ms').where(~cf); U['finger']=lg('digit3_over_digit5'); U['aspect']=lg('aspect_ratio'); U['loading']=lg('wing_loading_N_m2'); U['mass']=lg('mass_g'); TRN=['voice_low','voice_long','finger','aspect','loading','mass']
 br_=lambda f:pd.Series({k:f(c.loc[v]) for k,v in R.items() if len(v)>=5}); cells=br_(len)
