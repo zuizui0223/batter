@@ -1,0 +1,93 @@
+
+ Pteropodidae
+                            ratio     m  plants      g
+consumer                                              
+macroglossus_minimus        1.296  17.3     2.0   16.0
+rousettus_amplexicaudatus   1.304  13.9     8.0   88.0
+epomophorus_pusillus        1.329  15.0     1.0   25.0
+myonycteris_torquata        1.338  15.0     1.0   42.0
+ptenochirus_jagorii         1.339  20.6    10.0   77.0
+balionycteris_maculata      1.345  23.9    13.0   13.0
+cynopterus_sphinx           1.351  16.4   169.0   44.0
+cynopterus_brachyotis       1.356  20.7   122.0   28.0
+nanonycteris_veldkampii     1.367  15.0     1.0   22.0
+megaerops_ecaudatus         1.371  18.8     4.0   23.0
+syconycteris_australis      1.373  19.4     2.0   17.0
+haplonycteris_fischeri      1.376  32.4     2.0   20.0
+penthetor_lucasii           1.402  45.0     1.0   37.0
+harpyionycteris_whiteheadi  1.411  32.4     2.0  123.0
+pteropus_niger              1.416  22.7    15.0  461.0
+pteropus_pumilus            1.421  25.0     1.0  184.0
+epomophorus_wahlbergi       1.437  26.4    13.0   92.0
+eonycteris_spelaea          1.459  30.0     1.0   45.0
+
+ Phyllostomidae
+                        ratio     m  plants     g
+consumer                                         
+ametrida_centurio       1.343  10.0     1.0  11.0
+sturnira_tildae         1.366   6.4     9.0  24.0
+artibeus_obscurus       1.398  12.8    18.0  35.0
+carollia_perspicillata  1.401   9.0   243.0  18.0
+sturnira_luisi          1.402  13.5     6.0  21.0
+carollia_sowelli        1.404   9.5    78.0  16.0
+carollia_brevicauda     1.412   8.1    61.0  15.0
+mesophylla_macconnelli  1.412  23.0     8.0   7.0
+carollia_castanea       1.414  11.0    40.0  13.0
+artibeus_fimbriatus     1.425  15.6    30.0  64.0
+sturnira_oporaphilum    1.428   4.2     3.0  22.0
+enchisthenes_hartii     1.432  11.2     7.0  17.0
+artibeus_concolor       1.433  10.0     1.0  20.0
+artibeus_planirostris   1.436  17.5    53.0  47.0
+sturnira_ludovici       1.438   7.9    32.0  21.0
+sturnira_bogotensis     1.440  10.0     2.0  21.0
+chiroderma_doriae       1.441  14.7     2.0  20.0
+vampyriscus_nymphaeus   1.443  24.7    11.0  14.0
+sturnira_erythromos     1.444  12.7    18.0  16.0
+sturnira_lilium         1.445   9.3   172.0  20.0
+artibeus_fraterculus    1.446  22.1     8.0  39.0
+artibeus_jamaicensis    1.451  15.7   106.0  44.0
+uroderma_magnirostrum   1.456  27.4     2.0  17.0
+sturnira_bidens         1.456  18.0     1.0  18.0
+uroderma_bilobatum      1.462  15.1    30.0  16.0
+vampyressa_pusilla      1.462  31.1     4.0   9.0
+platyrrhinus_recifinus  1.463  19.0     7.0  18.0
+vampyressa_thyone       1.463  13.7    10.0   8.0
+pygoderma_bilabiatum    1.467   6.9     5.0  18.0
+rhinophylla_pumilio     1.470  18.6    14.0  10.0
+rhinophylla_fischerae   1.478   7.5     2.0  10.0
+artibeus_lituratus      1.478  16.4   205.0  61.0
+chiroderma_trinitatum   1.481   6.3     2.0  14.0
+sturnira_aratathomasi   1.483  22.0     1.0  50.0
+platyrrhinus_lineatus   1.484  18.0    30.0  24.0
+platyrrhinus_helleri    1.489  17.7    15.0  14.0
+platyrrhinus_umbratus   1.497  35.0     1.0  25.0
+platyrrhinus_vittatus   1.501  40.0     1.0  37.0
+platyrrhinus_dorsalis   1.506  24.4     5.0  26.0
+platyrrhinus_infuscus   1.525  30.0     1.0  50.0
+chiroderma_villosum     1.532  28.1    10.0  23.0
+
+1. planned value again {'trait': 'finger', 'rho': 0.616, 'P_shuffle': np.float64(0.0001), 'P_tree': np.float64(0.0001), 'P': np.float64(0.0001), 'by_family': {'Phyllostomidae': (np.float64(0.55), 41), 'Pteropodidae': (np.float64(0.76), 18)}}
+2. leave one genus out
+   Pteropodidae min ('epomophorus', 0.72) max ('balionycteris', 0.79)
+   Phyllostomidae min ('platyrrhinus', 0.34) max ('pygoderma', 0.6)
+3. genus means
+{'Phyllostomidae': (0.36, 13), 'Pteropodidae': (0.72, 15)}
+4. inside genera (both centred on the genus mean, genera with 2+ species)
+   r 0.47 P 0.0182, 42 species 11 genera
+5. partial correlations
+   ['mass'] {'Phyllostomidae': (np.float64(0.53), 41), 'Pteropodidae': (np.float64(0.76), 18)}
+   ['plants'] {'Phyllostomidae': (np.float64(0.51), 41), 'Pteropodidae': (np.float64(0.76), 18)}
+   ['mass', 'plants'] {'Phyllostomidae': (np.float64(0.49), 41), 'Pteropodidae': (np.float64(0.76), 18)}
+   ['mass', 'loading', 'aspect'] {'Phyllostomidae': (np.float64(0.3), 26)}
+6. slope, ln m per 10%% of the ratio, family centred:
+   Phyllostomidae x2.67 per +10%
+   Pteropodidae x1.92 per +10%
+7. trait columns ['digit3_over_digit5']
+                digit3_over_digit5
+family                            
+Phyllostomidae                  40
+Pteropodidae                    18
+                  0.0    0.5    1.0
+family                             
+Phyllostomidae  1.343  1.446  1.532
+Pteropodidae    1.296  1.369  1.459
