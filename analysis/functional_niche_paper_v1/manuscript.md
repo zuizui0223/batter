@@ -1,10 +1,10 @@
-# Body dimensions and handwing proportions distinguish dietary and vertical niches in forest bats
+# Bat echolocation tracks ecoregional climate while handwing proportions covary with forest stratum use
 
-*Research article | Working draft 1 | Exploratory comparative study*
+*Research article | Working draft 2 | Exploratory comparative study*
 
 ## Abstract
 
-A bat can have a long third digit because its metacarpal is long, because its phalanges are long, or both. Do these proportions carry different ecological information once body dimensions and echolocation are considered? We linked species traits to forest surveys and range summaries for 48 bat species from 21 forests. We compared three equally sized predictor sets across precipitation, tree cover, plant contribution to diet and relative upper-stratum use. Their additive model accounted for a mean 31.3% of residual variation across axes. Body dimensions and handwing proportions each contributed across the four responses, whereas peak frequency and call duration added little in this sample. We found no clear improvement from adding sensory–wing interactions. At a given total digit ratio, greater phalangeal allocation to digit III relative to V was associated with greater plant consumption. Total digit ratio was positively associated with upper use, with weaker support after multiple testing. An apparent association between calls and beetle consumption weakened markedly when two species with some plant consumption were excluded. These results identify a dietary association concealed by total digit length and delimit what acoustic traits can explain in a geographically restricted sample.
+Does the ecological information carried by a functional trait depend on the spatial scale at which niches are measured? We linked echolocation calls from 369 bat species to range climates across 754 ecoregions and compared acoustic and flight traits within overlapping species sets. Lower peak frequencies characterized species occupying relatively dry ecoregions within biomes. Among 260 species with wing measurements, frequency and duration jointly explained 5.8% of residual variation in this precipitation component after accounting for wing shape and other controls. The association persisted outside the matched forest sample. Among 46 species with skeletal measurements and forest surveys, digit proportions explained 32.6% of residual variation in relative upper-stratum use. Species with longer third digits relative to fifth digits tended to use higher strata. Relative allocation to phalanges also tracked plant consumption. However, the contrast between acoustic and skeletal contributions shifted by 32.5 percentage points from ecoregional precipitation to stratum use with a 95% bootstrap interval spanning zero (−11.3 to 66.9). We identify complementary associations across niche dimensions. Whether spatial scale itself governs their relative strength remains unresolved.
 
 ## Introduction
 
@@ -12,9 +12,23 @@ Species that occupy the same forest encounter a shared vegetation structure, yet
 
 Bats provide a way to examine this question because both their search signals and their flight apparatus can be measured across species. Earlier comparative work examined correlated evolution of calls and wing shape [1]. Skeletal studies have also quantified integration among limb elements [2] and variation in individual handwing bones [3]. Here we ask how the ecological associations of these traits change when we distinguish total digit lengths from the proportions of their component bones.
 
-We compared body dimensions, call design and handwing structure in one species set. We asked whether acoustic and morphological associations were additive or whether the effect of call design varied with handwing structure. We then examined two more specific questions. Does the distribution of length between metacarpals and phalanges distinguish diets among species with similar digit ratios? Do associations with echolocation emerge for insect groups and activity above the canopy that a broad dietary classification might miss?
+Global work has linked humidity to bat call frequency through potential indirect pathways [7]. The same range mean can arise from occupation of dry biomes, relatively dry ecoregions within biomes, or dry portions of individual ecoregions. These possibilities imply different geographic patterns. We separate them before comparing sensory and flight traits. We also distinguish a difference between two estimated contributions from evidence that their difference changes across responses.
+
+We ask three questions. Where along the geographic hierarchy is peak frequency associated with climate? Does acoustic information persist conditional on whole-wing morphology? Within species with forest observations, does the balance of acoustic and morphological contributions change between regional climate and stratum use? We use diet to examine how individual skeletal components relate to resource use.
 
 ## Methods
+
+### Global ranges and climate
+
+We intersected 369 species ranges with 754 terrestrial ecoregions [8]. Of 14,470 approximately 96-km equal-area cells, 14,049 had assigned terrestrial points. Each cell had 25 sampling points sharing one cell weight among assigned regions. Across the sampled landscape we decomposed negative square-root annual precipitation into the biome mean, ecoregion deviation from its biome and cell deviation from its ecoregion. We averaged each component over a species range before standardizing. Positive values indicate drier conditions. The underlying three-degree precipitation grid limits inference within ecoregions. We repeated the decomposition for negative relative humidity using ERA5 samples near solar midnight on the 15th of each month in 2015, 2020 and 2024, weighted by eligible observations at or above 10 °C in darkness. These are regional climate exposures. The within-region component is still a range summary.
+
+We regressed negative log peak frequency on each climate decomposition jointly, controlling for log mass, family and biogeographic realm combination. We profiled Pagel’s lambda on a 0.05 grid by maximum likelihood per tree. We report medians of standardized coefficients and nominal conditional two-sided t probabilities over 20 trees. We compared the two deviation slopes in the same units by rescaling both to one SD of total dryness. We also summarized an existing propagation scenario comparing 25 and 50 kHz at a 50 dB acoustic budget under identical weather for each frequency [9].
+
+### Comparing traits on the same species
+
+For a common comparison we treated niche axes as responses. We fitted two acoustic predictors and two morphological predictors simultaneously using the fixed phylogenetic covariance below. The global comparison used log aspect ratio and log wing loading in 260 species. We retained family, realm and mass controls. The forest comparisons also controlled for forearm, source and survey method composition. We used whole-wing measures in 58 species and digit measures in 46. In the intersection of 41 we fitted all three blocks. Species with missing values were excluded within each comparison. We verified agreement of call and mass values at the join.
+
+Unique contribution is the reduction in squared error from adding a block last divided by the controls-only squared error. We used nested F tests with Benjamini–Hochberg correction within each panel across all tested blocks and responses. We calculated the acoustic contribution minus the morphological contribution for each response and subtracted these gaps across responses. Positive contrasts indicate a larger relative acoustic contribution for the first response. We simulated 4,000 sets of jointly Gaussian responses from the full whitened model at fixed design, preserving estimated residual covariance across responses. We report unadjusted percentile intervals conditional on the fitted covariance. All contrasts are exploratory. They include different ecological variables as well as different scales.
 
 ### Species and ecological measurements
 
@@ -32,7 +46,7 @@ Let M and P denote metacarpal and summed phalangeal lengths in each digit. We us
 
 ### Comparative models
 
-We standardized variables and used generalized least squares. For a common covariance across responses we averaged 20 normalized PHYLACINE tree covariances [6] and mixed this average equally with the identity. Controls were skeletal source, range realm combination and the acoustic fraction of contributing methods. We varied the phylogenetic weight from zero to 0.95 and added family indicators in separate analyses. We distinguished the joint additive model from an extension with all four products of standardized call and wing variables.
+For the complementary 48-species analysis we standardized variables and used generalized least squares. For a common covariance across responses we averaged 20 normalized PHYLACINE tree covariances [6] and mixed this average equally with the identity. Here family was a sensitivity analysis. Controls were skeletal source, range realm combination and the acoustic fraction of contributing methods. We varied the phylogenetic weight from zero to 0.95 and added family indicators in separate analyses. We distinguished the joint additive model from an extension with all four products of standardized call and wing variables.
 
 For each predictor block we tested its contribution after all other additive blocks. The omnibus statistic was mean partial R² across the four responses. We whitened the data, projected onto the orthogonal complement of the reduced design and permuted those coordinates jointly across responses 4,999 times. This assumes exchangeable transformed coordinates, as under a matrix-normal model with the specified covariance. We applied Benjamini–Hochberg adjustment separately to four omnibus tests, 16 axis-specific block tests and 24 slope tests. Axis tests used nested F statistics and individual slopes used conditional t tests. Direct standardized diet-minus-upper slope contrasts formed a further exploratory six-test family. These analyses followed prior exploration of overlapping samples.
 
@@ -40,13 +54,33 @@ For additional outcomes we used the 68-species total-digit panel to identify 22 
 
 ## Results
 
-### Body dimensions and handwing structure contributed across niche axes
+### The climate association was clearest among ecoregions within biomes
+
+Mean peak frequency rose from 38.3 to 67.5 kHz across the driest and wettest range quartiles. The adjusted association between range dryness and lower frequency was modest (β = 0.105, nominal P = 0.028). The ecoregion deviation yielded β = 0.083 (tree range 0.075–0.094, P = 0.017), compared with 0.045 for biome means and −0.010 for within-region deviations. The common-unit contrast between the two deviations was uncertain (P = 0.418). Regional relative humidity gave a similar result when coded toward dryness (β = 0.082, P = 0.013). The precipitation association weakened among 238 primarily insectivorous species (regional β = 0.045, P = 0.279). Adding tree cover, height and leaf area weakened support for total dryness (P = 0.116).
+
+### Acoustic and skeletal associations across matched samples
+
+Among 260 species, calls contributed 5.84% to ecoregional precipitation deviations (q = 0.011) and whole-wing morphology 0.95% (q = 0.638). Lower frequency carried the acoustic association (β = 0.348), with little contribution from duration (β = 0.018). Excluding the 58 matched forest species left 202 species and an acoustic contribution of 6.28% (q = 0.039). The contrast in the acoustic–wing gap between regional and within-region deviations was 4.8 percentage points in all 260 species (95% interval −1.6 to 11.6).
+
+In the 46-species comparison digit proportions contributed 32.56% to upper use (q = 0.028), compared with 3.54% for calls. The conditional slope for digit III/V was positive (β = 1.097, nominal P = 0.00050). This standardized partial slope depends on covariance among traits and controls. Omitting one species at a time yielded digit contributions of 22.9–39.5%. Removing family indicators reduced the estimate to 13.1% (P = 0.069). Capture-only data gave 29.1% (38 species, q = 0.065). In the 41-species joint model, digits contributed 28.2% after calls and whole-wing morphology (P = 0.0068, q = 0.143 across 21 tests).
+
+For the same 46 species the acoustic minus skeletal gap was +3.5 points for regional precipitation and −29.0 for upper use. The difference of 32.5 points remained uncertain (−11.3 to 66.9). Using regional humidity instead gave 44.1 points (−4.3 to 81.4). Whole-wing morphology in 58 species gave a regional precipitation versus upper-use contrast of 16.5 points (−14.9 to 44.3).
+
+![Comparison of niche axes](Scale.svg)
+
+*Figure 1. Contributions conditional on the other trait block. A and B use different horizontal scales. Regional denotes deviations among ecoregions within biomes. RH deficit denotes reversed relative humidity. Stars indicate within-panel q below 0.05. C shows paired differences in contribution gaps with 95% parametric bootstrap intervals.*
+
+### Complementary analysis of the full skeletal sample
+
+These analyses retain two further species without regional climate data and use the original control set.
+
+
 
 The additive model explained 31.3% of residual variation averaged across the four responses (permutation P = 0.0020). Conditional mean partial R² was 20.5% for body dimensions (q = 0.0048), 13.3% for wing structure (q = 0.0368) and 4.4% for calls (q = 0.563). The four interaction terms yielded mean partial R² of 15.6% (q = 0.219). Differences between these estimates are descriptive. The interaction block contained twice as many terms as each additive block.
 
 ![Unique contributions by response](Fig1.svg)
 
-*Figure 1. Each bar gives the reduction in residual sum of squares on adding a block last, divided by residual sum of squares under geographic and observation controls alone. Stars mark q below 0.05 across 16 block tests including interactions. The denominator differs from that of partial R².*
+*Figure 2. Each bar gives the reduction in residual sum of squares on adding a block last, divided by residual sum of squares under geographic and observation controls alone. Stars mark q below 0.05 across 16 block tests including interactions. The denominator differs from that of partial R².*
 
 Body dimensions contributed to plant diet (q = 0.0030) and lower tree cover (q = 0.0446). Handwing structure contributed to plant diet (q = 0.0072). Its association with upper use was less certain (P = 0.045, q = 0.180). None of the blocks individually resolved dryness after adjustment.
 
@@ -56,7 +90,7 @@ Relative phalangeal allocation had a positive association with plant diet (stand
 
 ![Conditional trait slopes](Fig2.svg)
 
-*Figure 2. Standardized partial slopes with nominal 95% t intervals in the 48-species sample. Body mass and forearm are mutually adjusted. Their coefficients are sensitive to covariance between the predictors.*
+*Figure 3. Standardized partial slopes with nominal 95% t intervals in the 48-species sample. Body mass and forearm are mutually adjusted. Their coefficients are sensitive to covariance between the predictors.*
 
 The allocation–diet slope remained positive in captures alone (0.480), within Phyllostomidae (0.349) and under stricter taxonomic exclusions (0.409). In the 35-species strict subset the multivariate wing test weakened (P = 0.138). Relative mass was positively associated with plant diet (0.550, nominal P = 0.00032), including within Phyllostomidae (0.517, P = 0.020).
 
@@ -66,9 +100,13 @@ Calls accounted for 47.8% of remaining variation in the beetle diet index (q = 0
 
 ![Acoustic sensitivity checks](Fig3.svg)
 
-*Figure 3. Conditional explanatory contribution of peak frequency and duration. Grey points show single-species deletions. Family and diet restrictions alter the comparison. All species in the canopy subset had zero plant share.*
+*Figure 4. Conditional explanatory contribution of peak frequency and duration. Grey points show single-species deletions. Family and diet restrictions alter the comparison. All species in the canopy subset had zero plant share.*
 
 ## Discussion
+
+The geographic result locates a climate association within biomes. The anatomical result identifies relative digit length as a correlate of how bats divide vertical space in forests. A single species may thus differ from its neighbours in stratum use even where range climate distinguishes it poorly. The direct contrasts leave room for substantially smaller differences, including no change. Scale, ecological axis and observation process vary together. Testing scale alone would require measurements of the same exposure across regional and forest strata.
+
+The modeled detection-distance advantage of 25 over 50 kHz averaged 3.15 m in the driest quartile and 4.25 m in the wettest. Under this scenario a larger propagation advantage in dry air cannot explain the observed frequency pattern. Vegetation, prey spacing and clade composition remain possible explanations. Ecoregion membership is shared among species and spatial dependence can persist after phylogenetic and realm adjustment. The regional association alone gives no evidence of selection for longer detection range.
 
 A total length can conceal opposing changes in its components. Among bats with similar digit III/V ratios, species with proportionally greater phalangeal length in digit III relative to V tended to consume more plant material. A study using only total lengths would miss this association. Whether joint placement influences manoeuvres during food acquisition requires direct observations of flight and resource use. Our data cannot distinguish an elongated third digit segment from a shortened fifth digit segment as an evolutionary cause.
 
@@ -76,7 +114,7 @@ Body dimensions also matter. The positive dietary association with mass relative
 
 We found limited evidence that acoustic and wing traits interact. Plant percentage is constant across many insect-eating species, and a detector above the canopy can sample a different volume for different calls. The beetle result illustrates how a broad comparison can weaken within a more homogeneous feeding group. Neither insect preference nor capture performance can be inferred without measurements of available prey.
 
-The matched species are concentrated in the Americas. They do not span the global precipitation gradient in the earlier project analyses. Species ranges, dietary summaries and survey strata describe different spatial and temporal scales. Integrating these measurements into a three-dimensional distribution model would require independent tests of conditional vertical use across forests. The present analysis identifies candidate traits for such a model and provides no estimate of occupancy or fitness.
+The matched forest species are concentrated in the Americas. They do not span the global precipitation gradient in the earlier project analyses. Species ranges, dietary summaries and survey strata describe different spatial and temporal scales. Integrating these measurements into a three-dimensional distribution model would require independent tests of conditional vertical use across forests. The present analysis identifies candidate traits for such a model and provides no estimate of occupancy or fitness.
 
 ## Data and code
 
@@ -90,3 +128,7 @@ See [analysis instructions](README.md), [species panels](input.csv) and [source-
 4. [Echolocation of Central Amazonian ‘whispering’ phyllostomid bats](https://doi.org/10.1007/s13364-020-00503-0).
 5. Husson (1962). [The bats of Suriname](https://repository.naturalis.nl/pub/317869/ZV1962058001.pdf).
 6. Faurby et al. (2018). [PHYLACINE 1.2](https://doi.org/10.1002/ecy.2443).
+
+7. [Atmospheric humidity affects global variation of bat echolocation via indirect effects](https://doi.org/10.3389/fevo.2022.934876).
+8. Dinerstein et al. (2017). [RESOLVE terrestrial ecoregions](https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017).
+9. Project methods and input provenance for [night climate and modeled target detection](../sonar_climate_v1/README.md).
