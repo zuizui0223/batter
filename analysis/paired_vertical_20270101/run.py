@@ -108,6 +108,10 @@ def run(z, label, minn=5):
             X *= np.sqrt(W[:, :, None])
             X /= np.linalg.norm(X, axis=0)
             E = (X[:, :, :3] * X[:, :, 3:]).sum(0)
+            # Twice-centered midranks are integers, including ties. An exact
+            # zero dot product implies zero unweighted Spearman correlation.
+            centered = (2 * A).astype(np.int64) - (len(j) + 1)
+            E[0, (centered[:, :3].T @ centered[:, 3]) == 0] = 0.0
             out.append(E)
             allk.append(c)
             n += len(j)
@@ -185,7 +189,8 @@ print(z.groupby('landscape_id')[['complete_old', 'complete', 'need_digit']].sum(
 print(pd.read_csv('updates.csv').groupby('source').bat.agg(['size', 'nunique']))
 
 assert (len(g), len(sel), frame.forest.nunique(), frame.bat.nunique(), len(frame)) == (28, 37, 35, 93, 419)
-assert (g.wing > 0).sum() == 27
+assert g.loc['Rio_Itaya', 'wing'] == 0
+assert ((g.wing > 0).sum(), (g.wing == 0).sum(), (g.wing < 0).sum()) == (26, 1, 1)
 assert not frame.historical.any()
 assert len(h) == 10728 and h.passes.sum() == 30410
 np.testing.assert_allclose(g.mean(), [0.49298404, 0.10716496, 0.11803008], atol=1e-7)

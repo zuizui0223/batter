@@ -1,5 +1,5 @@
 # コウモリ鉛直利用の種名照合と森林間比較
-作業用スナップショット。このディレクトリで Python 3.12 と requirements.txt の依存関係を用いて OPENBLAS_NUM_THREADS=1 python run.py を実行。公開再配布前に各原資料の利用条件を確認。元のDBは変更しない。
+作業用スナップショット。このディレクトリで Python 3.12 と requirements.txt の依存関係を用いて OPENBLAS_NUM_THREADS=1 python run.py を実行。第三者資料の再利用条件は下記参照。元のDBは変更しない。
 
 ## 入力と更新
 - analysis.csv は前版 BatVertical_Expansion の解析入力。layer_records.csv.gz、traits.csv.gz、trait_basis.csv.gz は zuizui0223/batter の database/tables 由来。原表には同じ調査の別表現もあり、全行の合計は使わない。registry は前版の調査候補。35地点37調査を28群にまとめた current.csv が今回の採用表。森林の空間的独立性は未確定。
@@ -21,4 +21,11 @@ python -m pip install -r requirements.txt
 OPENBLAS_NUM_THREADS=1 python run.py
 ```
 
-主解析では28群中27群で翼指比との相関が正。平均順位相関は翼指比 +0.493、低周波 +0.107、持続時間 +0.118。件数からの再集計では21群で翼指比 +0.475。旧版から加わった群はベラルーシ。重点3地域の追加資料は主に形質照合・感度分析用。60独立森林の目標には未到達。
+主解析では28群中26群で翼指比との相関が正、Rio Itaya はゼロ、Apennines は負。平均順位相関は翼指比 +0.493、低周波 +0.107、持続時間 +0.118。件数からの再集計では21群で翼指比 +0.475。旧版から加わった群はベラルーシ。重点3地域の追加資料は主に形質照合・感度分析用。60独立森林の目標には未到達。
+
+## 符号の検証
+Rio Itaya の7種では順位差の二乗和が56で、Spearman の ρ = 1 − 6 × 56 / (7 × 48) = 0。以前の 2.78 × 10⁻¹⁷ は浮動小数点演算で生じた誤差。観測値では平均順位を2倍して中心化した整数の内積を使い、厳密にゼロの場合だけ補正する。再重み付けした標本の相関は変更しない。28群の符号内訳を再実行時に検証する。
+
+## 第三者資料
+- philippines.csv の Duco 行は © Renz Angelo Duco, Anna Pauline de Guia, Judeline Dimalibot, Phillip Alviola & Juan Carlos Gonzalez (2023), [Echolocation call characterization of insectivorous bats from caves and karst areas in southern Luzon Island, Philippines](https://www.threatenedtaxa.org/index.php/JoTT/article/view/8597), Table 1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。個体数・コール数・最大エネルギー周波数・持続時間を抜粋し、列名と順序を変更した。
+- Polillo・Bulacan の2報は上記の原典リンクを参照。表の再配布条件は未確認。Duco 論文のライセンスは他の原資料には適用されない。
