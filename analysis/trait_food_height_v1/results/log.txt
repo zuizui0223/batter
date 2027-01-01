@@ -1,0 +1,39 @@
+forests 26 species 54 rows 281 guild {'fruit': 26, 'aerial': 14, 'animal_glean': 7, 'nectar': 3, 'omnivore': 3, 'blood': 1}
+species variance 0.98 species x forest 0.64
+{'model': 'diet (4 percentages)', 'terms': 4, 'removed': 0.025, 'by_chance': -0.016, 'beyond_chance': 0.04, 'p_shuffle': 0.255}
+{'model': 'foraging mode', 'terms': 5, 'removed': 0.301, 'by_chance': -0.006, 'beyond_chance': 0.305, 'p_shuffle': 0.015}
+{'model': 'bone', 'terms': 1, 'removed': 0.306, 'by_chance': 0.001, 'beyond_chance': 0.306, 'p_shuffle': 0.01}
+{'model': 'mass', 'terms': 1, 'removed': -0.032, 'by_chance': -0.005, 'beyond_chance': -0.028, 'p_shuffle': 0.925}
+{'model': 'bone + mass', 'terms': 2, 'removed': 0.28, 'by_chance': -0.007, 'beyond_chance': 0.285, 'p_shuffle': 0.005}
+{'model': 'diet + bone', 'terms': 5, 'removed': 0.251, 'by_chance': -0.02, 'beyond_chance': 0.266, 'p_shuffle': 0.015}
+{'model': 'foraging mode + bone', 'terms': 6, 'removed': 0.431, 'by_chance': -0.016, 'beyond_chance': 0.44, 'p_shuffle': 0.005}
+{'model': 'family', 'terms': 4, 'removed': 0.08, 'by_chance': -0.01, 'beyond_chance': 0.089, 'p_shuffle': 0.14}
+
+bone after food
+  bone, alone                beta +0.58 t +3.50 P tree 0.006   bone variance left 1.00
+  bone, mass held            beta +0.59 t +3.49 P tree 0.003   bone variance left 1.00
+  bone, diet held            beta +0.52 t +2.78 P tree 0.036   bone variance left 0.79
+  bone, foraging mode held   beta +0.37 t +1.99 P tree 0.118   bone variance left 0.61
+  bone, diet + mass held     beta +0.55 t +2.77 P tree 0.048   bone variance left 0.70
+
+traits to foraging mode, whole genus left out
+  d3+d5+fa+mass                species 87 modes 5 accuracy 0.72 (majority 0.40) balanced 0.42 chance 0.16 P 0.01 | per mode {'aerial': '0.94 of 35', 'animal_glean': '0.22 of 18', 'fruit': '0.93 of 28', 'nectar': '0.00 of 3', 'omnivore': '0.00 of 3'}
+  mass                         species 87 modes 5 accuracy 0.40 (majority 0.40) balanced 0.22 chance 0.17 P 0.05 | per mode {'aerial': '0.69 of 35', 'animal_glean': '0.00 of 18', 'fruit': '0.39 of 28', 'nectar': '0.00 of 3', 'omnivore': '0.00 of 3'}
+  d3+d5+fa+mass                species 74 modes 5 accuracy 0.66 (majority 0.45) balanced 0.40 chance 0.17 P 0.01 | per mode {'aerial': '0.94 of 33', 'animal_glean': '0.22 of 18', 'fruit': '0.82 of 17', 'nectar': '0.00 of 3', 'omnivore': '0.00 of 3'}
+  low                          species 74 modes 5 accuracy 0.46 (majority 0.45) balanced 0.25 chance 0.19 P 0.01 | per mode {'aerial': '0.82 of 33', 'animal_glean': '0.06 of 18', 'fruit': '0.35 of 17', 'nectar': '0.00 of 3', 'omnivore': '0.00 of 3'}
+  d3+d5+fa+mass+low            species 74 modes 5 accuracy 0.68 (majority 0.45) balanced 0.40 chance 0.18 P 0.01 | per mode {'aerial': '0.97 of 33', 'animal_glean': '0.22 of 18', 'fruit': '0.82 of 17', 'nectar': '0.00 of 3', 'omnivore': '0.00 of 3'}
+
+chain, forest and all its genera left out
+forests scored 25
+  null        error 0.0694 against null +0% | better than mass in 18 forests | mean rank correlation +nan
+  mass        error 0.0790 against null -14% | better than mass in 0 forests | mean rank correlation -0.16
+  traits      error 0.0772 against null -11% | better than mass in 14 forests | mean rank correlation +0.04
+  ratio       error 0.0655 against null +6% | better than mass in 20 forests | mean rank correlation +0.31
+  chain       error 0.0868 against null -25% | better than mass in 5 forests | mean rank correlation -0.04
+  mode        error 0.0751 against null -8% | better than mass in 11 forests | mean rank correlation +0.00
+  diet        error 0.0837 against null -20% | better than mass in 9 forests | mean rank correlation -0.15
+  mode_ratio  error 0.0677 against null +3% | better than mass in 18 forests | mean rank correlation +0.22
+
+real	3m26.026s
+user	3m24.466s
+sys	0m0.364s
