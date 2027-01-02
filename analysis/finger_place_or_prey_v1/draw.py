@@ -1,0 +1,12 @@
+"""python3 draw.py : results/figure.png"""
+import os,numpy as np,pandas as pd,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; from matplotlib.patches import Ellipse; os.chdir(os.path.dirname(os.path.abspath(__file__))); plt.rcParams['font.family']='Noto Sans CJK JP'; ink,sub='#191919','#666666'; import re
+D=pd.read_csv('results/species.csv',index_col=0); D['x']=np.exp(D.d3_rel); D['y']=np.exp(D.d5_rel); G=[('CCF','果実（林冠）','#257de0',True),('CUF','果実（下の階）','#257de0',False),('CGN','蜜（下の階）','#f47230',True),('ANI','虫など動物（下の階）','#00a078',True)]; D['g']=D.cf.replace({'CGI':'ANI','CGC':'ANI','CGO':'ANI'})
+fig=plt.figure(figsize=(9,11.4),facecolor='white'); fig.text(.05,.978,'手の形は、住む高さより\n食べ物で分かれる',fontsize=24,weight='bold',color=ink,va='top',linespacing=1.35); fig.text(.05,.876,'中南米のヘラコウモリ57種。同じ果実食なら、林冠の種も下の階の種も手の形はほぼ同じ。\n同じ下の階でも、食べ物が違うと手の形が分かれる。',fontsize=12.6,color=sub,va='top',linespacing=1.5)
+a=fig.add_axes([.10,.115,.86,.655]); 
+for k,l,c,full in G:
+    q=D[D.g==k]; a.scatter(q.x,q.y,s=115,facecolor=c if full else 'white',edgecolor='white' if full else c,lw=1.1 if full else 2.2,zorder=3,label='%s %d種'%(l,len(q)))
+off={'chiroderma_villosum':(9,7,'left'),'glossophaga_soricina':(-10,2,'right'),'trachops_cirrhosus':(0,14,'center'),'anoura_geoffroyi':(10,0,'left'),'chrotopterus_auritus':(4,-14,'center'),'lophostoma_silvicola':(-10,-2,'right')}
+for k,(dx,dy,ha) in off.items():
+    if k in D.index and D.g[k] in('CCF','CUF','CGN','ANI'): g,e=k.split('_'); a.annotate(f'{g.capitalize()} {e}',(D.x[k],D.y[k]),(dx,dy),textcoords='offset points',ha=ha,va='center',fontsize=10.8,style='italic',color=ink,zorder=5)
+[a.text(x,y,s,fontsize=14,weight='bold',color=c,ha='center',va='center',zorder=6) for x,y,s,c in((1.83,1.59,'虫など：翼の先が短い','#007a5c'),(2.22,1.20,'蜜：翼の幅が狭い','#c4501a'),(2.33,1.44,'果実：手が大きい','#1a5fae'))]; a.set_xlim(1.72,2.49); a.set_xlabel('第3指の長さ ÷ 前腕（右ほど翼の先が長い）',fontsize=13,color=ink); a.set_ylabel('第5指の長さ ÷ 前腕（上ほど翼の幅が広い）',fontsize=13,color=ink); a.tick_params(length=0,labelsize=12,colors=sub); a.grid(color='#eeeeee',zorder=0); a.set_axisbelow(True); [v.set_visible(False) for v in a.spines.values()]; fig.legend(*a.get_legend_handles_labels(),loc='upper left',bbox_to_anchor=(.085,.822),ncol=2,frameon=False,fontsize=12,handletextpad=.2,columnspacing=1.6)
+fig.text(.05,.02,'採餌の型：Castillo-Figueroa 2020。指の長さは標本の実測。',fontsize=11,color=sub); fig.savefig('results/figure.png',dpi=120); print(D.g.value_counts().to_dict())

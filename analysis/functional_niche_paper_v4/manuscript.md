@@ -1,13 +1,18 @@
 # 機能的形質からニッチはどこまでわかるか
 
-第4版（2026年12月31日）。表の数字の出どころは [how_far_v1](../how_far_v1/RESULT.md)、[trait_niche_map_v1](../trait_niche_map_v1/RESULT.md)、[macro_vertical_food_v1](../macro_vertical_food_v1/RESULT.md)、[fd_3d_v1](../fd_3d_v1/RESULT.md)、[two_highs_v1](../two_highs_v1/RESULT.md)（森の中の高さ）、[trait_three_niches_v1](../trait_three_niches_v1/RESULT.md)（同じ62種の気候と指）、[voice_open_v1](../voice_open_v1/RESULT.md)（録音によらない確認）。限界に書いた同じ46種の直接比較は、ブランチ `analysis/functional-niche-paper-v3` の `functional_niche_paper_v1`（英語の第3版）の計算を、同じスクリプトで再実行して確かめた値。
+第4版（2026年12月31日）。表の数字の出どころは [how_far_v1](../how_far_v1/RESULT.md)、[trait_niche_map_v1](../trait_niche_map_v1/RESULT.md)、[macro_vertical_food_v1](../macro_vertical_food_v1/RESULT.md)、[fd_3d_v1](../fd_3d_v1/RESULT.md)、[two_highs_v1](../two_highs_v1/RESULT.md)（森の中の高さ）、[trait_three_niches_v1](../trait_three_niches_v1/RESULT.md)（同じ62種の気候と指）、[voice_open_v1](../voice_open_v1/RESULT.md)（録音によらない確認）、[prior_index_check_v1](../prior_index_check_v1/RESULT.md)（一番近い先行研究のデータを除いた確認）。限界に書いた同じ46種の直接比較は、ブランチ `analysis/functional-niche-paper-v3` の `functional_niche_paper_v1`（英語の第3版）の計算を、同じスクリプトで再実行して確かめた値。 同じ種での声との比較は PR #199 の `paired_vertical_20270101`、種の一覧を気候や分布図から推定した場合の検証は PR #200 の `gedi_layer_null_20270102`（どちらも再実行して一致を確認）。
 
 ## 先行研究との違い
 
 **この論文は「形質はニッチの代わりになるのか」に、初めて見る種での的中率で答える。** 近縁種を知っていれば当たる分と、形質そのものが教える分を分ける点が、これまでと最も違う。
 
+一番近い先行研究は [Roemerら（2019）](https://doi.org/10.1121/1.5102166)で、欧州の虫食いコウモリでは、声と翼が上空の利用に対応すると示した。この論文は、**その規則がどこまで通じるのか**を問う。森の中、果実を食べる種、気候や餌のニッチ、初めて見る属へと、順に広げて確かめる。
+
 | 先行研究 | わかっていたこと | 残っていた問い | この論文 |
 | --- | --- | --- | --- |
+| 声と翼と上空の利用（Roemerら 2019） | 欧州の観測塔48基、19種。低い声、細長い翼の種ほど上空に多い | 森の中、果実食、気候や餌にも通じるか | 塔を除いた5地域で再現し、森の中、果実食、気候、餌へ広げる |
+| 翼の骨と狩りの型（Castillo-Figueroa 2020） | 中南米97種。開けた空間で虫を捕る型は、第3指が長く第5指が短い | 型の分類ではなく、実際の高さとも対応するか | 32か所で測った高さと、食べる植物の高さで確かめる |
+| 翼と気候ニッチ（Varzinczak 2020） | ヘラコウモリ科74種で、翼の形質が気候ニッチの位置に関わる | 声ではどうか。ほかの科ではどうか | 声を加え、5つの科386種で比べる |
 | [鳥の形態と餌（Pigotら 2020）](https://www.nature.com/articles/s41559-019-1070-4) | 9つの形態形質が、餌と採食行動に70〜85%の精度で対応する | 感覚の形質は入っていない | 声（感じる道具）と翼の骨（動く道具）を同じ物差しで比べる |
 | [哺乳類と鳥が使う高さ（2024年、査読前）](https://www.biorxiv.org/content/10.1101/2024.04.18.589860v1.full) | 餌、体重、系統から、世界規模で使う高さを予測できる | 翼と声を使っていない。コウモリの中の違いは報告がない | コウモリの種どうしの高さの違いを、森での実測から扱う |
 | [植物の形質とニッチ（Treurnichtら 2020）](https://scholar.sun.ac.za/handle/10019.1/125581) | ニッチの性質ごとに、関わる形質の組が違う（26種、1地域） | 動物ではどうか。餌や高さではどうか | 気候・餌・高さを、世界のコウモリで調べる |
@@ -18,9 +23,9 @@
 
 1. ニッチの3領域（気候、餌、高さ）を、同じ形質と同じ検証で並べた。
 2. 形質ごとに教える領域が違うことを、属をまるごと隠した予測で示した。
-3. 行っていない森で、どの層の機能的多様性が高いかを当てた。
+3. 種の一覧だけがわかっている森で、どの層の機能的多様性が高いかを当てた。
 
-**既知なので、新しさとして書かないこと**：声と湿度の対応、翼の形と森の層の対応、形質の組がニッチの軸で違うという考え方そのもの。
+**既知なので、新しさとして書かないこと**：低い声の種ほど上空にいること、開けた空間で虫を捕る種は第3指が長く第5指が短いこと、声と湿度の対応、翼の形と森の層の対応、形質の組がニッチの軸で違うという考え方そのもの。
 
 ## 要旨
 
@@ -28,7 +33,7 @@
 
 そこで、感じる道具（鳴き声）と動く道具（翼の指の骨）の両方を測れる世界のコウモリで、初めて見る属の種のニッチを当てられるかを調べた。気候、餌、使う高さの3つの領域を、近縁種の情報だけで当たる分と、形質が足す分に分けた。
 
-気候と、森の中の高さの違いは、近縁種と形質を合わせて約4〜5割まで当たった。形質が足したのは3〜22ポイントで、教える領域は形質ごとに違った。低い声は乾いた土地の種に多く、第5指に比べて第3指が長い種は、森の高い所を使い、背の高い植物の実を食べる傾向があった。体の大きさは、小さな虫をどれだけ食べるかと対応した。甲虫やガを食べる割合は、どの形質からもわからなかった。さらに、ほかの森で測った種の高さから、林冠側と地面側のどちらの機能的多様性が高いかを、17森林中15で当てた。
+気候と、森の中の高さの違いは、近縁種と形質を合わせて約4〜5割まで当たった。形質が足したのは3〜22ポイントで、教える領域は形質ごとに違った。低い声は乾いた土地の種に多く、第5指に比べて第3指が長い種は、森の高い所を使い、背の高い植物の実を食べる傾向があった。体の大きさは、小さな虫をどれだけ食べるかと対応した。甲虫やガを食べる割合は、どの形質からもわからなかった。低い声の種ほど上空を使うという、欧州の観測塔で知られていた対応は、別の5地域でも再現した。さらに、森にいる種の一覧があれば、ほかの森で測った種の高さから、林冠側と地面側のどちらの機能的多様性が高いかを、17森林中15で当てた。
 
 1つの形質は、ニッチ全体の代わりにはならない。機能的多様性は、形質をまとめて1つにするのではなく、働きごと、高さごとに見る必要がある。
 
@@ -38,7 +43,7 @@
 
 To address this, we asked whether traits predict the niches of bats from genera never seen by the model. Bats allow both a sensory tool (echolocation calls) and a locomotor tool (handwing bones) to be measured across many species. We separated what relatives already tell us from what traits add, across climate, diet and vertical space.
 
-Relatives and traits together captured about 40–50% of the variation in climate and in height within forests. Traits added 3–22 percentage points, and each informed a different domain. Species with lower calls tended to occupy drier regions. Species with a longer third relative to fifth digit tended to fly higher in forests and to eat fruit from taller plants. Body size tracked the share of small flies in the diet. No trait predicted the share of beetles or moths. Species’ heights measured elsewhere also identified which forest layer held greater functional diversity in 15 of 17 forests.
+Relatives and traits together captured about 40–50% of the variation in climate and in height within forests. Traits added 3–22 percentage points, and each informed a different domain. Species with lower calls tended to occupy drier regions. Species with a longer third relative to fifth digit tended to fly higher in forests and to eat fruit from taller plants. Body size tracked the share of small flies in the diet. No trait predicted the share of beetles or moths. The known link between lower calls and flight at height, first shown at European wind masts, held in five other regions. Given a forest’s species list, heights measured elsewhere also identified which forest layer held greater functional diversity in 15 of 17 forests.
 
 No single trait stands in for the niche. Functional diversity may be better read function by function, and layer by layer.
 
@@ -53,6 +58,8 @@ No single trait stands in for the niche. Functional diversity may be better read
 ### 気候ニッチだけでは、同じ森のすみ分けが見えない
 
 種の分布モデルは、主に気候から「どこにいるか」を描いてきた。ところが同じ森にいる種は、ほぼ同じ気候の中で暮らしながら、地面近く、林冠、その上空へと分かれている。平面の地図では重なって見える種が、高さでは重ならないかもしれない。葉の層と鳥の多様性の関係は古典的な主題だが、形質からこの高さのニッチがどこまでわかるかは、多くの動物で未解明である。
+
+コウモリでは手がかりがある。[声と翼が上空の利用に対応すること](https://doi.org/10.1121/1.5102166)、[長い第3指と短い第5指が、開けた空間での狩りに多いこと](https://doi.org/10.6620/ZS.2020.59-60)が報告されている。しかし、この規則が森の中、果実を食べる種、気候や餌のニッチにも通じるのか、初めて見る種でも当たるのかはわかっていない。
 
 ### なぜコウモリか
 
@@ -103,6 +110,10 @@ No single trait stands in for the niche. Functional diversity may be better read
 
 第5指に比べて第3指が長い種ほど、高い所を使っていた。この向きは32か所のうち29か所で同じで、場所によるばらつきは見られなかった（相関 .48、P=.0003、101種）。体重、翼面荷重、縦横比には、これほど一貫した対応はなかった。
 
+この比は、Roemerらが縦横比として使った指標、（第3指＋前腕）÷第5指 に近い。森の中の同じ84種で比べると、高さとの相関は指の比が .43、その指標が .31 だった。ただし差は確定しない（差の95%区間 −.03〜.23）。
+
+同じ調査の同じ種で声と比べると、高さとの相関は指の比が .49、声の低さが .11 だった（28の調査群、93種）。指の比の対応は、近縁種の影響を考えても残った（P≦.004）。声との差 .39 の確からしさは、系統の扱い方で変わる（P=.01〜.12）。録音の調査だけでは、差は支持されなかった。
+
 果実を食べる種では、指の比が大きいほど、背の高い植物の実を食べていた（図2、62種、相関 .57、P=.0003）。反響定位をするヘラコウモリ科（.55）と、喉の声では反響定位をしないオオコウモリ科（.63）で、同じ向きだった。**声に頼るかどうかに関わらず、同じ骨の特徴が高さのニッチに対応している。**
 
 ![図2.](../macro_vertical_food_v1/results/figure_bones.png)
@@ -115,17 +126,21 @@ No single trait stands in for the niche. Functional diversity may be better read
 
 低い声の種ほど、乾いた土地に分布していた。向きは5つの科すべてで同じだった（386種）。木の少なさとも対応したが、雨の影響と切り離せなかった。空気中の音の届きやすさでは、この向きを説明できない。
 
-虫を食べる種では、低い声の種ほど高い所や林冠の上に多かった。録音機を使わず、網と目視だけで記録した5地域でも成り立った（相関 .71、29種、P=.005）。低い声ほど遠くから録音されやすい、というだけでは説明できない。ただし林冠の上では、同じ種で比べると指の比も声と同じくらい対応しており（声 .70、指の比 .71）、声だけの役割とは言えない。
+虫を食べる種では、低い声の種ほど林冠の上に多かった。これは欧州の観測塔で知られていた対応で、本研究の6地域にはその塔のデータも含む。塔を除いた別の5地域でも成り立った（相関 .79、30種、P=.004）。録音機を使わず、網と目視だけで記録した5地域でも成り立った（相関 .71、29種、P=.005）。低い声ほど遠くから録音されやすい、というだけでは説明できない。ただし林冠の上では、同じ種で比べると指の比も声と同じくらい対応しており（声 .70、指の比 .71）、声だけの役割とは言えない。
 
-### 5. 種の高さがわかれば、行っていない森の多様性の偏りが当たる
+一方、森の中の虫を食べる種では、声と高さの相関は .30 で、林冠の上の .77 より弱かった（差 P=.004、5つの形質で補正して .02）。ただし体の大きさをそろえると、この差は支持されない（P=.11）。声の規則が森の中で弱まる可能性はあるが、まだ言い切れない。
+
+### 5. 種の一覧と高さがわかれば、行っていない森の多様性の偏りが当たる
 
 ほかの森で測った種の高さを使い、森ごとに林冠側と地面側の機能的多様性を予測した（図3）。森にいる種の一覧はわかっているものとした。どちらの層が多様かは、指の比で17森林中15、声で15森林中13が当たった。予測と実測の相関は、それぞれ .91 と .87 だった（補正後 P=.002 と .012）。
+
+ただし、種の一覧を気候や分布図から推定すると、当たりは17組中8〜9組に下がり、偶然と変わらなかった（15の調査群）。気候や分布図から種を選ぶと、ほぼすべての森で林冠側が多様だと予測されるためである。実際には、指の比の多様性は9組で上、8組で下が高かった。**気候はいる可能性のある種を教えるが、どちらの層が多様になるかは、実際にいる種で決まると考えられる。** ただし、調査で記録されなかった種が本当はいた可能性も残る。
 
 地域全体では、声の多様性は林冠側、指の比の多様性は地面側で高い傾向があったが、偶然と区別できなかった。どちらの層が多様になるかは、その森にいる種の組み合わせで決まると考えられる。
 
 ![図3.](../fd_3d_v1/results/figure.png)
 
-図3. 中南米のヘラコウモリ科の、立体の機能的多様性マップ。種ごとの平均の高さと分布図からの推定で、層の差の平均は偶然と区別できない。
+図3. 中南米のヘラコウモリ科の、立体の機能的多様性マップ。種ごとの平均の高さと分布図からの推定で、層の差の平均は偶然と区別できない。分布図の種を使うため、個々の森の偏りを当てる図ではない。
 
 ## 考察
 
@@ -143,7 +158,7 @@ No single trait stands in for the niche. Functional diversity may be better read
 
 ### 機能的多様性は、働きごと、高さごとに見る
 
-形質をまとめて1つの多様性にすると、声の違いと翼の違いが混ざり、どのニッチの多様性かがわからなくなる。[軸ごとに調べるべきだという指摘](https://www.researchgate.net/publication/267101839_Unraveling_the_Interplay_of_Community_Assembly_Processes_Acting_on_Multiple_Niche_Axes_across_Spatial_Scales)はあった。本研究は、働きと層に分けた多様性が、行っていない森でも当たることを示した。
+形質をまとめて1つの多様性にすると、声の違いと翼の違いが混ざり、どのニッチの多様性かがわからなくなる。[軸ごとに調べるべきだという指摘](https://www.researchgate.net/publication/267101839_Unraveling_the_Interplay_of_Community_Assembly_Processes_Acting_on_Multiple_Niche_Axes_across_Spatial_Scales)はあった。本研究は、種の一覧があれば、働きと層に分けた多様性の偏りが、行っていない森でも当たることを示した。気候の地図だけでは当たらなかった。
 
 ### コウモリに限らない仮説
 
@@ -181,6 +196,9 @@ No single trait stands in for the niche. Functional diversity may be better read
 
 **検索結果の要旨だけで確認したもの（投稿前に本文を読む）**
 
+- [Roemerら 2019, The Journal of the Acoustical Society of America](https://doi.org/10.1121/1.5102166)（抄録と、形質と高さの表）
+- [Castillo-Figueroa 2020, Zoological Studies](https://doi.org/10.6620/ZS.2020.59-60)（抄録）
+- [Varzinczak 2020, Journal of Zoology](https://doi.org/10.1111/jzo.12826)（抄録）
 - [Pigotら 2020, Nature Ecology & Evolution](https://www.nature.com/articles/s41559-019-1070-4)
 - [Atmospheric humidity affects global variation of bat echolocation via indirect effects](https://research.slu.se/en/publications/atmospheric-humidity-affects-global-variation-of-bat-echolocation/)（2022）
 - [Hypervolume concepts in niche- and trait-based ecology](https://www.benjaminblonder.org/papers/2017_ECOG.pdf)
@@ -190,6 +208,6 @@ No single trait stands in for the niche. Functional diversity may be better read
 **投稿前に確かめること**
 
 - [ ] コウモリの高さの分類（1,152種）の原典。データベース上の出典は Betkeら 2024 の集計
-- [ ] 指の比と高さの対応が、過去に報告されていないか
+- [ ] Roemerら 2019 と Castillo-Figueroa 2020 の本文。系統を考慮したか、指の比そのものを高さと比べていないか
 - [ ] 縦横比と森の層の結果が、Olaya-Rodríguezらと違う理由
 - [ ] 各資料の引用と、データ再配布の許可

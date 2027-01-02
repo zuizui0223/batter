@@ -1,0 +1,8 @@
+"""python3 tropics.py > results/tropics.txt : tropical forests only (23.5 N to 23.5 S), and what the rooms are made of (looked at after the map)"""
+import os,numpy as np,pandas as pd; os.chdir(os.path.dirname(os.path.abspath(__file__))); c=pd.read_csv('results/cells.csv.gz'); S=pd.read_csv('results/species.csv'); ls=pd.read_csv('../map3d_check/lists.csv.gz').set_index('id').taxa.astype(str); pos={q:j for j,q in enumerate(S.taxon_id)}; pd.set_option('display.width',220)
+U=c[(c.forest==1)&(c.S>=10)&(c.lat.abs()<23.5)].copy(); kinds=['fruit','nectar','blood','omnivore','animal_glean','flutter','aerial']; L=[np.array([pos[int(v)] for v in ls[i].replace(';',' ').replace(',',' ').split() if int(v) in pos]) for i in U.id]; f=S.food.values; M=np.array([[(f[l]==k).mean() for k in kinds] for l in L]); U[kinds]=M; U['one_rooms']=U.S/(1+(U.S-1)*U.share_one_insect)
+A=U.groupby('region')[['S','rooms','rooms_food','one_rooms','share','measured']].median(); A['species_per_room']=A.S/A.rooms; A.insert(0,'cells',U.groupby('region').size()); print(A.round(2).to_string()); print('\nshare of species by way of feeding (mean)'); print(U.groupby('region')[kinds].mean().round(2).to_string())
+for r,h in U.groupby('region'):
+    if len(h)>20: x,y=np.log(h.S),np.log(h.rooms); print(r,'rooms against species, slope of logs %.2f; middle half of rooms %.1f to %.1f'%(np.cov(x,y)[0,1]/x.var(),*h.rooms.quantile([.25,.75])))
+x,y=np.log(U.S),np.log(U.rooms); print('all tropics slope %.2f, rooms 5th to 95th percentile %.1f to %.1f, species %.0f to %.0f'%(np.cov(x,y)[0,1]/x.var(),*U.rooms.quantile([.05,.95]),*U.S.quantile([.05,.95])))
+G=U[U.region!='North_America']; G.to_csv('results/tropics.csv.gz',index=False)

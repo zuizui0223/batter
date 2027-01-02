@@ -1,0 +1,83 @@
+/home/claude/wt5/analysis/close_relatives_v1/coliving.py:4: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  L=pd.read_csv(T+'food_links.csv.gz',low_memory=False); L=L[L.food_kind.str.startswith('plant')&L.accepted_key.notna()&L.food.notna()]; L['pg']=L.food.str.strip().str.split().str[0].str.capitalize(); L=L[L.pg.str.match(r'^[A-Z][a-z]+$',na=False)]; L['rep']=L.study.fillna(L.source).astype(str)+'|'+L.locality.fillna('').astype(str); u=L.drop_duplicates(['accepted_key','rep','food']); w=pd.crosstab(u.accepted_key,u.pg); w=w[w.sum(1)>=15]; MH=lambda a,b:1-2*(a*b).sum()/((a*(a-1)).sum()/(a.sum()*(a.sum()-1))*a.sum()*b.sum()+(b*(b-1)).sum()/(b.sum()*(b.sum()-1))*a.sum()*b.sum())
+pairs of one family sharing a forest: same genus 59 (3 sisters), other genus 1386
+
+## all
+floor   same genus  59 pairs 23 genera: mean 0.147, other genus (1386 pairs) 0.297; ratio 0.49 [0.34,0.67]; share of congeners past the median other-genus gap 20% [12,31]
+food    same genus  15 pairs  6 genera: mean 0.139, other genus (249 pairs) 0.433; ratio 0.32 [0.13,0.67]; share of congeners past the median other-genus gap 13% [0,40]
+mass    same genus  58 pairs 23 genera: mean 0.375, other genus (1371 pairs) 0.855; ratio 0.44 [0.33,0.56]; share of congeners past the median other-genus gap 10% [2,18]
+pitch   same genus  36 pairs 17 genera: mean 0.229, other genus (981 pairs) 0.272; ratio 0.84 [0.62,1.02]; share of congeners past the median other-genus gap 44% [29,58]
+length  same genus  37 pairs 16 genera: mean 0.451, other genus (1002 pairs) 0.523; ratio 0.86 [0.62,1.19]; share of congeners past the median other-genus gap 46% [32,61]
+finger  same genus  36 pairs 16 genera: mean 0.029, other genus (927 pairs) 0.073; ratio 0.40 [0.22,0.62]; share of congeners past the median other-genus gap 17% [6,38]
+wing    same genus  39 pairs 18 genera: mean 0.064, other genus (1017 pairs) 0.104; ratio 0.61 [0.42,0.91]; share of congeners past the median other-genus gap 36% [22,54]
+loading same genus  32 pairs 15 genera: mean 0.263, other genus (889 pairs) 0.328; ratio 0.80 [0.60,1.02]; share of congeners past the median other-genus gap 31% [11,52]
+
+## leaf-nosed
+floor   same genus  43 pairs 13 genera: mean 0.151, other genus (1272 pairs) 0.305; ratio 0.50 [0.32,0.72]; share of congeners past the median other-genus gap 21% [11,40]
+food    same genus  14 pairs  5 genera: mean 0.139, other genus (231 pairs) 0.432; ratio 0.32 [0.11,0.76]; share of congeners past the median other-genus gap 14% [0,50]
+mass    same genus  42 pairs 13 genera: mean 0.373, other genus (1257 pairs) 0.844; ratio 0.44 [0.27,0.59]; share of congeners past the median other-genus gap 12% [0,20]
+pitch   same genus  27 pairs 11 genera: mean 0.244, other genus (961 pairs) 0.269; ratio 0.91 [0.58,1.14]; share of congeners past the median other-genus gap 44% [22,61]
+length  same genus  27 pairs 11 genera: mean 0.425, other genus (977 pairs) 0.525; ratio 0.81 [0.57,1.13]; share of congeners past the median other-genus gap 41% [26,59]
+finger  same genus  30 pairs 11 genera: mean 0.031, other genus (868 pairs) 0.074; ratio 0.41 [0.21,0.68]; share of congeners past the median other-genus gap 10% [0,36]
+wing    same genus  30 pairs 12 genera: mean 0.056, other genus (965 pairs) 0.102; ratio 0.55 [0.37,0.82]; share of congeners past the median other-genus gap 30% [17,50]
+loading same genus  25 pairs 10 genera: mean 0.256, other genus (838 pairs) 0.323; ratio 0.79 [0.42,1.05]; share of congeners past the median other-genus gap 36% [0,59]
+                          a                      b  forests  floor  food  mass  pitch  finger  wing  sister
+         artibeus_lituratus      artibeus_obscurus       17   0.19  0.22  0.54   0.10    0.06  0.06   False
+         artibeus_lituratus  artibeus_planirostris       14   0.05  0.06  0.25   0.05    0.03  0.05   False
+        carollia_brevicauda carollia_perspicillata       10   0.02  0.01  0.19   0.29    0.01  0.10   False
+          artibeus_obscurus  artibeus_planirostris       10   0.11  0.11  0.29   0.06    0.03  0.01   False
+     phyllostomus_elongatus  phyllostomus_hastatus        8   0.56   NaN  0.72   0.17    0.14  0.14    True
+          artibeus_concolor      artibeus_obscurus        5   0.24   NaN  0.58   0.62    0.03  0.00   False
+      chiroderma_trinitatum    chiroderma_villosum        5   0.04   NaN  0.51   0.04    0.03  0.00   False
+          artibeus_concolor     artibeus_lituratus        5   0.04   NaN  1.12   0.51    0.03  0.06   False
+        artibeus_fimbriatus     artibeus_lituratus        5   0.03  0.02  0.05    NaN    0.04  0.08   False
+            sturnira_lilium        sturnira_tildae        5   0.29  0.02  0.18   0.45    0.06  0.07   False
+          dermanura_cinerea       dermanura_gnomus        4   0.10   NaN  0.18   0.00    0.02  0.11   False
+         uroderma_bilobatum  uroderma_magnirostrum        4   0.08   NaN  0.06    NaN    0.00  0.02    True
+      saccopteryx_bilineata    saccopteryx_leptura        3   0.05   NaN  0.51   0.08    0.08  0.15   False
+        artibeus_fimbriatus      artibeus_obscurus        3   0.14  0.15  0.60    NaN    0.02  0.14   False
+            anoura_caudifer       anoura_geoffroyi        3   0.33   NaN  0.37   0.07    0.06  0.09   False
+       artibeus_jamaicensis     artibeus_lituratus        3   0.41  0.06  0.33   0.05    0.02  0.05   False
+          artibeus_concolor  artibeus_planirostris        3   0.14   NaN  0.87   0.56    0.00  0.01   False
+          carollia_castanea carollia_perspicillata        3   0.08  0.08  0.30   0.40    0.01  0.04   False
+      phyllostomus_discolor phyllostomus_elongatus        3   0.59   NaN  0.01   0.09    0.12  0.00   False
+      phyllostomus_discolor  phyllostomus_hastatus        3   0.02  0.46  0.72   0.26    0.02  0.14   False
+       artibeus_jamaicensis      artibeus_obscurus        2   0.06  0.44  0.21   0.15    0.04  0.01   False
+        carollia_brevicauda      carollia_castanea        2   0.00  0.11  0.11   0.12    0.00  0.06   False
+          molossus_molossus         molossus_rufus        2   0.23   NaN  0.61   0.35    0.02  0.11   False
+    micronycteris_megalotis   micronycteris_minuta        2   0.43   NaN  0.04   0.18     NaN  0.03   False
+           myotis_nigricans        myotis_riparius        2   0.00   NaN  0.44   0.03    0.01  0.03   False
+platyrrhinus_brachycephalus   platyrrhinus_helleri        2   0.14   NaN  0.05   0.59     NaN   NaN   False
+
+## plants of the best-known congeners (share of records by plant genus)
+artibeus_fimbriatus            92  Ficus 29, Cecropia 28, Piper 16, Vassobia 5, Solanum 4
+artibeus_fraterculus           16  Ficus 62, Cecropia 12, Muntingia 12, Acnistus 6, Iochroma 6
+artibeus_jamaicensis          453  Ficus 33, Piper 12, Cecropia 12, Solanum 6, Spondias 4
+artibeus_lituratus            752  Ficus 26, Cecropia 22, Piper 12, Solanum 8, Vismia 4
+artibeus_obscurus              71  Cecropia 41, Piper 24, Vismia 8, Ficus 7, Moraceae 3
+artibeus_planirostris         207  Cecropia 26, Ficus 14, Piper 11, Vismia 7, Solanum 5
+carollia_brevicauda           243  Piper 40, Solanum 13, Cecropia 12, Vismia 9, Anthurium 4
+carollia_castanea             182  Piper 65, Vismia 8, Cecropia 6, Solanum 5, Ficus 4
+carollia_perspicillata       1053  Piper 44, Solanum 15, Cecropia 11, Vismia 7, Ficus 5
+carollia_sowelli              233  Piper 49, Solanum 20, Ficus 9, Cecropia 8, Vismia 4
+sturnira_erythromos            75  Solanum 39, Piper 13, Cecropia 8, Vismia 8, Celtis 4
+sturnira_giannae               34  Solanum 38, Piper 21, Cecropia 15, Vismia 9, Carica 3
+sturnira_lilium               608  Solanum 35, Piper 29, Cecropia 11, Ficus 5, Vismia 3
+sturnira_ludovici             128  Piper 34, Solanum 23, Cecropia 11, Ficus 7, Anthurium 3
+sturnira_parvidens             32  Piper 41, Cecropia 16, Solanum 16, Muntingia 9, Ficus 6
+sturnira_tildae                74  Solanum 46, Piper 24, Cecropia 7, Philodendron 4, Ficus 3
+dermanura_phaeotis             34  Ficus 53, Cecropia 15, Spondias 9, Muntingia 6, Anacardium 3
+dermanura_tolteca              23  Piper 26, Solanum 22, Cecropia 13, Ficus 13, Conostegia 9
+dermanura_watsoni              22  Ficus 77, Anacardium 5, Brosimum 5, Cecropia 5, Poulsenia 5
+platyrrhinus_albericoi         16  Ficus 62, Cecropia 25, Piper 12, Abrahamia 0, Acacia 0
+platyrrhinus_helleri           57  Ficus 49, Cecropia 28, Piper 12, Solanum 9, Acnistus 2
+platyrrhinus_lineatus          70  Ficus 41, Cecropia 33, Solanum 11, Piper 10, Muntingia 3
+platyrrhinus_masu              16  Piper 38, Solanum 38, Ficus 12, Nicandra 12, Abrahamia 0
+platyrrhinus_recifinus         15  Cecropia 87, Ficus 13, Abrahamia 0, Acacia 0, Acanthaceae 0
+glossophaga_commissarisi       38  Piper 45, Cecropia 21, Vismia 11, Merinthopodium 8, Solanum 8
+glossophaga_soricina          154  Piper 30, Cecropia 27, Ficus 14, Muntingia 11, Solanum 5
+phyllostomus_discolor          44  Solanum 20, Cecropia 18, Ficus 16, Manilkara 9, Vismia 9
+phyllostomus_hastatus          57  Cecropia 63, Ficus 12, Piper 11, Coussapoa 5, Vismia 5
+uroderma_bilobatum             88  Ficus 44, Cecropia 17, Piper 14, Solanum 14, Vismia 3
+uroderma_convexum              32  Ficus 75, Cecropia 6, Piper 6, Brosimum 3, Dipteryx 3
+vampyressa_thyone              46  Ficus 67, Piper 15, Cecropia 11, Vismia 4, Acnistus 2

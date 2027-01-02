@@ -1,0 +1,18 @@
+"""python3 draw.py : results/figure.png"""
+import os,re,pandas as pd,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; os.chdir(os.path.dirname(os.path.abspath(__file__))); plt.rcParams['font.family']='Noto Sans CJK JP'; ink,sub,blue,org,gr='#191919','#666666','#257de0','#f47230','#b9b9b9'
+t=open('results/coliving.txt').read().split('## leaf-nosed')[0]; R={m[0]:tuple(map(float,m[1:])) for m in re.findall(r'^(\w+)\s+same genus.*?ratio ([\d.]+) \[([\d.]+),([\d.]+)\]',t,re.M)}; q=pd.read_csv('results/finger_pairs.csv')
+fig=plt.figure(figsize=(9,13.2),facecolor='white'); fig.text(.05,.98,'同じ森の近縁種は、たいてい\n同じ階で同じものを食べる。\n階が分かれるのは、手が違う組',fontsize=22,weight='bold',color=ink,va='top',linespacing=1.35)
+fig.text(.05,.852,'同じ森に住む同属の組は、どれくらい違うか（別属の組の違いを100%として）',fontsize=13.5,color=ink,weight='bold',va='top')
+a=fig.add_axes([.24,.625,.70,.195]); rows=[('floor','使う高さ','59組'),('food','食べる植物','15組'),('mass','体重','58組'),('finger','指の長さの比','36組')]
+for i,(k,l,n) in enumerate(rows):
+    r,lo,hi=R[k]; y=3-i; a.barh(y,100*r,height=.5,color=blue,zorder=3); a.plot([100*lo,100*hi],[y,y],color=ink,lw=1.6,zorder=4); a.text(-2,y+.08,l,ha='right',va='center',fontsize=14,color=ink); a.text(-2,y-.27,n,ha='right',va='center',fontsize=10.5,color=sub); a.text(100*hi+2,y,'%.0f%%'%(100*r),va='center',fontsize=14,weight='bold',color=ink)
+a.axvline(100,color=sub,lw=1.3,ls=(0,(4,3))); a.text(99,3.62,'別属の組の違い',ha='right',va='center',fontsize=11.5,color=sub); a.set_xlim(0,108); a.set_ylim(-.5,3.85); a.set_yticks([]); a.set_xticks([0,50,100],['0','50','100%']); a.tick_params(length=0,labelsize=11,colors=sub); [v.set_visible(False) for v in a.spines.values()]; a.axvline(0,color=sub,lw=1)
+fig.text(.05,.567,'同属の36組：指の比の差と、高さの差',fontsize=13.5,color=ink,weight='bold',va='top'); fig.text(.05,.543,'上にあるほど「指の比が大きい種のほうが上の階」。指の比が5%以上違う6組は、すべて上。',fontsize=12,color=sub,va='top')
+b=fig.add_axes([.12,.105,.83,.405]); b.axhline(0,color=sub,lw=1); b.axvspan(5,15.5,color='#fdf1ea',zorder=0); big=q.finger>=5; s=18+14*q.forests.clip(upper=17); b.scatter(q.finger[~big],q.floor[~big],s=s[~big],color=blue,alpha=.75,edgecolor='white',lw=1,zorder=3); b.scatter(q.finger[big],q.floor[big],s=s[big],color=org,edgecolor='white',lw=1,zorder=4)
+def n(u,l): g,x=u.split('_'); return '%s %s ＞ %s'%(g.capitalize(),x,l.split('_')[1])
+pos={('phyllostomus_hastatus','phyllostomus_elongatus'):(14.9,49,'right'),('phyllostomus_discolor','phyllostomus_elongatus'):(12.0,62.5,'right'),('saccopteryx_leptura','saccopteryx_bilineata'):(8.8,5,'left'),('anoura_geoffroyi','anoura_caudifer'):(6.5,33.5,'left'),('sturnira_lilium','sturnira_tildae'):(6.1,28,'left'),('artibeus_lituratus','artibeus_obscurus'):(6.2,18.5,'left')}
+for _,r in q[big].iterrows(): x,y,h=pos[(r.up,r.low)]; b.text(x,y,n(r.up,r.low)+'（%d森林）'%r.forests,fontsize=11.5,color=ink,ha=h,va='center',style='italic')
+for u,l,x,y,h in(('carollia_brevicauda','carollia_perspicillata',4.9,-19,'left'),('uroderma_bilobatum','uroderma_magnirostrum',.1,31,'left')):
+    r=q[((q.up==u)&(q.low==l))|((q.up==l)&(q.low==u))].iloc[0]; b.annotate('%s %s と %s'%(u.split('_')[0].capitalize(),u.split('_')[1],l.split('_')[1]),(r.finger,r.floor),(x,y),fontsize=10.5,color=sub,style='italic',ha=h,va='center',arrowprops=dict(arrowstyle='-',color=gr,lw=.9,shrinkB=4))
+b.set_xlim(-.3,15.5); b.set_ylim(-35,68); b.set_xticks([0,5,10,15],['0','5','10','15%']); b.set_yticks([-20,0,20,40,60]); b.set_xlabel('指の長さの比（第3指÷第5指）の差',fontsize=12.5,color=ink); b.set_ylabel('上の網で捕れた割合の差（ポイント）',fontsize=12.5,color=ink); b.tick_params(length=0,labelsize=11,colors=sub); [v.set_visible(False) for v in b.spines.values()]
+fig.text(.05,.018,'35森林の捕獲記録。点の大きさは森林の数。上の図の線は95%区間（属の引き直し）。',fontsize=11,color=sub); fig.savefig('results/figure.png',dpi=120)

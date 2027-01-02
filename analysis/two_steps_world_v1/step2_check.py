@@ -1,0 +1,9 @@
+"""python3 step2_check.py > results/step2_check.txt : exploratory, added after run.py. Step 2 (larger finger ratio is higher; lower voice is higher) on the tree, and outside the New World tropics"""
+import os,io,contextlib; HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); src=open('run.py').read(); ns={'__file__':os.path.join(HERE,'run.py')}; a=src.index("p1,m1,_=conv("); b=src.index("# step 2 by region"); c=src.index("print('\\n## step 2, same food"); exec(src[:a],ns)
+with contextlib.redirect_stdout(io.StringIO()): exec(src[b:c],ns)
+np,t,Y,cm,back=ns['np'],ns['t'],ns['Y'],ns['cm'],ns['back']; import pandas as pd; rng=np.random.default_rng(44); NB=4999
+def go(D,col,sign,hunt,lab):
+    x=sign*np.log(t[col].where(t[col]>0)); D=D[D.key.map(x).notna()]; D=D[~D.food.isin(['fruit','nectar'])] if hunt else D; P=D.merge(D,on=['s','food']); P=P[P.key_x<P.key_y]; sp=sorted(set(P.key_x)|set(P.key_y)); ix={s:i for i,s in enumerate(sp)}; v=x[sp].values; i,j=P.key_x.map(ix).values,P.key_y.map(ix).values; dy=(P.y_x-P.y_y).values; fo=pd.factorize(P.s)[0]; n=np.bincount(fo); st=lambda v:np.mean(np.bincount(fo,np.where((v[i]==v[j])|(dy==0),.5,(v[i]>v[j])==(dy>0)),len(n))/n); o=st(v)
+    K=np.linalg.cholesky(cm.cov_of(np.array([back.get(q,q) for q in sp]))+1e-6*np.eye(len(sp))); pv=lambda Z:(1+(np.abs(np.array(Z)-.5)>=abs(o-.5)-1e-12).sum())/(NB+1); print('%-46s surveys %2d species %3d pairs %4d agree %.0f%% P shuffle %.4f, tree %.4f'%(lab,len(n),len(sp),len(P),100*o,pv([st(v[rng.permutation(len(v))]) for _ in range(NB)]),pv([st(K@rng.standard_normal(len(v))) for _ in range(NB)])))
+out=~Y.set.str.startswith('New World')
+for col,sg,h,l in(('digit3_over_digit5',1,False,'finger ratio'),('peak_frequency_khz',-1,True,'lower voice, hunters')): go(Y,col,sg,h,l+', everywhere'); go(Y[~out],col,sg,h,l+', New World nets and tropics'); go(Y[out],col,sg,h,l+', Old World, Europe, North America mics')

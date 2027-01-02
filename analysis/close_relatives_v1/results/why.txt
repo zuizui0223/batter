@@ -1,0 +1,111 @@
+grid check, base 0: Desmodus lat -53 to 25 lon -110 to -34; R. hipposideros lat 14 to 53 lon -10 to 80; ids 1638 to 49794
+grid check, base 1: Desmodus lat -53 to 25 lon -112 to -36; R. hipposideros lat 14 to 53 lon -12 to 78; ids 1638 to 49794
+cells without land, base 0 / 1: 2598 2664
+cells with no land at all 2598 of 15206; landmasses holding bats 351
+
+## 2 where are sister species now
+pairs 151 {'overlap': 91, 'across sea': 33, 'same land, apart': 27}
+overlap of half or more 48 | apart: median gap km {'across sea': 996.0, 'same land, apart': 664.0}
+where             across sea  overlap  same land, apart   n
+family                                                     
+Vespertilionidae          12       28                 6  46
+Phyllostomidae             4       16                 4  24
+Pteropodidae               7       10                 6  23
+Molossidae                 1        9                 4  14
+Rhinolophidae              1        8                 1  10
+Hipposideridae             3        4                 2   9
+Emballonuridae             1        6                 1   8
+Miniopteridae              1        3                 1   5
+Nycteridae                 0        3                 1   4
+Mormoopidae                1        2                 0   3
+Furipteridae               0        1                 0   1
+Cistugidae                 1        0                 0   1
+Noctilionidae              0        1                 0   1
+Myzopodidae                0        0                 1   1
+Natalidae                  1        0                 0   1
+{'across sea': 2.47, 'overlap': 2.14, 'same land, apart': 2.0}
+where    across sea  overlap  same land, apart
+age_ma                                        
+(0, 1]            7       19                 6
+(1, 2]            9       24                 7
+(2, 4]            6       28                 8
+(4, 30]          11       20                 6
+
+## 1 MAIN difference against age (sister pairs, both species from the same source)
+            trait  pairs  slope     lo    hi  P_zero    rho  0-1 Ma  1-2 Ma  2-4 Ma  4-30 Ma  holm
+        body mass    150  0.173 -0.073 0.407   0.146  0.133   0.094   0.169   0.137    0.290 0.586
+          forearm    119  0.161 -0.024 0.347   0.089  0.172   0.064   0.083   0.074    0.136 0.443
+       call pitch     43 -0.212 -0.519 0.078   0.245 -0.144   0.264   0.132   0.171    0.136 0.734
+wing aspect ratio     34 -0.216 -0.760 0.238   0.358 -0.257   0.181   0.098   0.056    0.066 0.734
+     wing loading     35  0.124 -0.309 0.669   0.544  0.131   0.260   0.103   0.113    0.266 0.734
+for scale, median same-source difference: body mass same genus 0.43, other genus 0.63; forearm same genus 0.14, other genus 0.21; call pitch same genus 0.22, other genus 0.33; wing aspect ratio same genus 0.08, other genus 0.11; wing loading same genus 0.21, other genus 0.32
+
+## 3 do sisters that overlap differ more? partial rank correlation with overlap, age and family out
+body mass          n 150 rho +0.14 P 0.091 | median difference by place: {'across sea': 0.142, 'overlap': 0.207, 'same land, apart': 0.107}
+forearm            n 119 rho +0.25 P 0.006 | median difference by place: {'across sea': 0.099, 'overlap': 0.091, 'same land, apart': 0.056}
+call pitch         n  43 rho +0.08 P 0.615 | median difference by place: {'across sea': 0.165, 'overlap': 0.162, 'same land, apart': 0.127}
+wing aspect ratio  n  34 rho -0.16 P 0.343 | median difference by place: {'across sea': 0.048, 'overlap': 0.074, 'same land, apart': 0.164}
+wing loading       n  35 rho +0.02 P 0.924 | median difference by place: {'across sea': 0.21, 'overlap': 0.161, 'same land, apart': 0.296}
+
+## 4 species-rich genera
+genera with 3+ species 85, 919 species; share of the difference in species number that is turnover among places 77% [71, 83], more species in one place 23%
+species number against sd_mass_g      rho +0.34 P 0.0013 n 85
+species number against sd_forearm_mm  rho +0.33 P 0.0028 n 82
+species number against area           rho +0.60 P 0.0000 n 85
+species number against alpha          rho +0.51 P 0.0000 n 85
+       genus           family  gamma  alpha  beta  area  sd_mass_g  sd_forearm_mm
+      myotis Vespertilionidae     95   3.08 30.82 10045       0.55           0.18
+ rhinolophus    Rhinolophidae     73   3.12 23.40  5500       0.50           0.14
+hipposideros   Hipposideridae     63   2.83 22.24  3515       0.81           0.28
+    pteropus     Pteropodidae     54   1.58 34.08  1974       0.54           0.19
+        mops       Molossidae     32   2.95 10.85  2752       0.54           0.17
+pipistrellus Vespertilionidae     29   1.93 14.99  5011       0.34           0.10
+ miniopterus    Miniopteridae     22   1.57 14.05  2578       0.33           0.10
+   kerivoula Vespertilionidae     22   1.98 11.10  2069       0.40           0.12
+      murina Vespertilionidae     16   1.28 12.53  1519       0.26           0.10
+    lasiurus Vespertilionidae     16   2.15  7.45  3903       0.28           0.11
+    sturnira   Phyllostomidae     16   2.30  6.97  1932       0.48           0.14
+platyrrhinus   Phyllostomidae     15   2.25  6.67  1683       0.46           0.14
+
+## 5 by family: same genus / other genus
+axis              body mass  call pitch  floor  forearm  wing aspect ratio
+family                                                                    
+Emballonuridae         0.31        0.40    NaN     0.32               0.62
+Hipposideridae         0.40        0.48    NaN     0.40               0.85
+Molossidae             0.57        0.63   1.34     0.62               0.89
+Mormoopidae            1.25        0.73    NaN     1.15               1.18
+Natalidae              0.29         NaN    NaN     0.08                NaN
+Phyllostomidae         0.40        0.83   0.77     0.40               0.67
+Pteropodidae           0.22         NaN   0.56     0.22               1.00
+Rhinonycteridae        0.21         NaN    NaN     0.18                NaN
+Vespertilionidae       0.48        0.43   0.33     0.46               0.79
+axis              body mass  call pitch  floor  forearm  wing aspect ratio
+family                                                                    
+Emballonuridae          9.0         8.0    NaN      9.0                5.0
+Hipposideridae          6.0         3.0    NaN      6.0                2.0
+Molossidae             14.0        10.0    2.0     13.0                9.0
+Mormoopidae             2.0         2.0    NaN      2.0                2.0
+Natalidae               2.0         NaN    NaN      2.0                NaN
+Phyllostomidae         30.0        19.0   15.0     30.0               22.0
+Pteropodidae           28.0         NaN    6.0     24.0                7.0
+Rhinonycteridae         2.0         NaN    NaN      2.0                NaN
+Vespertilionidae       39.0        29.0    2.0     36.0               25.0
+                   size  median  <lambda_0>
+axis                                       
+body mass             9    0.40           8
+call pitch            6    0.55           6
+floor                 4    0.67           3
+forearm               9    0.40           8
+wing aspect ratio     7    0.85           6
+
+in one forest, floor gap by family (same genus / other genus, pairs)
+                   mean           size      
+same              False  True    False True 
+fam                                         
+Emballonuridae    0.177  0.047     8.0   1.0
+Molossidae        0.242  0.103    10.0   4.0
+Mormoopidae         NaN  0.100     NaN   1.0
+Phyllostomidae    0.305  0.151  1272.0  43.0
+Pteropodidae      0.182  0.070    88.0   4.0
+Rhinolophidae       NaN  0.618     NaN   1.0
+Vespertilionidae  0.483  0.140     8.0   5.0
