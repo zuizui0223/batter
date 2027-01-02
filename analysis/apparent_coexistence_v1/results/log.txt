@@ -1,0 +1,107 @@
+unknown food: ['myotis_albescens', 'myotis_muricola', 'hipposideros_fuliginosus', 'miniopterus_schreibersii', 'rhinolophus_guineensis']
+
+forests 31, species 141, pairs 4817 (2428 different)
+flat                     neighbours per species  13.8 = 100% of flat [100, 100]
+height                   neighbours per species   9.5 =  69% of flat [66, 72]
+food type                neighbours per species   6.4 =  46% of flat [38, 57]
+height x food type       neighbours per species   4.7 =  34% of flat [28, 43]
+food, plants             neighbours per species   5.6 =  40% of flat [34, 49]
+height x food, plants    neighbours per species   4.1 =  30% of flat [25, 37]
+same genus: 4% of flat neighbours, 10% of those left after height x food type
+how much of a pair is left: same genus 79%, other genus 25%; same food type, other genus 72%
+
+1 same genus among what is left: 10.2%, by chance 9.2%, P 0.0001
+/home/claude/wt5/analysis/apparent_coexistence_v1/run.py:20: Pandas4Warning: In a future version, the keys of `groups` will be a tuple with a single element, e.g. (forest,) , instead of a scalar, e.g. forest, when grouping by a list with a single element. Use ``df.groupby(by='a').groups`` instead of ``df.groupby(by=['a']).groups`` to avoid this warning
+  def groups(by): return [v for _,v in D.groupby(by).groups.items() if len(v)>1]
+2 height overlap of same-food pairs: 0.739, by chance 0.707, P 0.0005
+Holm: {'1': np.float64(0.0002), '2': np.float64(0.0005)}
+
+by forest
+                flat  height  food type  height x food type  food, plants  height x food, plants  kept genus flat  kept genus hf  species
+forest                                                                                                                                   
+Paracou         45.0    27.2       10.7                 7.3          10.2                    7.0              1.0            0.7       46
+Iwokrama        43.0    29.8       11.5                 8.3          10.6                    7.7              0.8            0.6       44
+Amana           29.0    18.9       10.3                 7.7           9.2                    6.9              0.9            0.7       30
+Belem           25.0    16.9        9.6                 6.9           8.2                    5.9              0.5            0.4       26
+Madre_Selva     23.0    16.7       13.1                 9.9          12.2                    9.2              0.9            0.8       24
+Pakitza         23.0    19.1        7.4                 6.1           7.5                    6.2              0.9            0.8       24
+BDFFP           23.0    13.9        8.4                 5.2           7.6                    4.7              0.6            0.4       24
+BCI             18.0    12.2        6.1                 4.5           4.7                    3.6              0.3            0.3       19
+Pinkaiti        15.0     9.9        8.4                 6.1           6.5                    4.8              1.0            0.8       16
+SaltoMorato     14.0     9.2        7.5                 4.8           6.7                    4.3              0.7            0.5       15
+PedrasGrandes   13.0     8.6        3.1                 2.0           2.8                    1.8              1.0            0.7       14
+Guaribas_SEMA3  13.0     9.1        3.9                 2.9           3.9                    3.0              0.4            0.3       14
+RioDoce         12.0     7.3        3.2                 2.2           3.0                    2.1              0.6            0.6       13
+Makiling        11.0     8.2        3.2                 2.7           2.4                    2.0              0.2            0.1       12
+Rio_Itaya       11.0     8.9       11.0                 8.9           8.7                    7.1              1.0            0.8       12
+Mocoa           11.0     6.9        7.7                 5.6           6.2                    4.6              0.8            0.7       12
+Tolima          10.0     6.3       10.0                 6.3           8.3                    5.2              1.1            1.0       11
+Carlos_Botelho  10.0     6.3        4.0                 2.5           3.3                    2.1              0.9            0.7       11
+Catuaba          8.0     5.6        1.6                 1.0           1.9                    1.3              0.4            0.3        9
+Kuala Lompat     7.0     6.9        7.0                 6.9           5.5                    5.5              0.2            0.2        8
+Palanan          7.0     6.7        7.0                 6.7           6.2                    6.0              0.2            0.2        8
+Tai              7.0     4.3        7.0                 4.3           7.0                    4.3              0.0            0.0        8
+San_Rafael       7.0     5.7        5.2                 4.3           4.2                    3.4              1.5            1.2        8
+Simandou         7.0     4.6        2.2                 1.7           2.2                    1.7              0.0            0.0        8
+Yurubi           6.0     4.7        6.0                 4.7           4.9                    3.9              0.6            0.5        7
+Afi              6.0     3.5        3.1                 2.6           3.1                    2.6              0.3            0.3        7
+Dzibilchaltun    6.0     5.0        2.0                 1.6           2.3                    1.9              0.3            0.2        7
+Sepilok          5.0     2.7        5.0                 2.7           3.4                    2.0              0.0            0.0        6
+Caparu           4.0     3.0        4.0                 3.0           3.4                    2.5              0.4            0.3        5
+Guacharacal      4.0     3.2        4.0                 3.2           2.8                    2.2              0.4            0.4        5
+Paranapiacaba    4.0     3.1        4.0                 3.1           3.4                    2.7              0.4            0.3        5
+
+Paracou 46
+floor  food        
+both   aerial                                        1: myotis_nigricans
+       animal_glean                              1: micronycteris_minuta
+       fruit           5: artibeus_concolor, artibeus_obscurus, chiro...
+       omnivore                                 1: phyllostomus_discolor
+lower  aerial                   2: myotis_riparius, pteronotus_parnellii
+       animal_glean    8: chrotopterus_auritus, gardnerycteris_crenul...
+       blood                                        1: desmodus_rotundus
+       fruit           7: artibeus_jamaicensis, carollia_perspicillat...
+       nectar          3: choeroniscus_minor, glossophaga_soricina, h...
+       omnivore          2: phyllostomus_elongatus, trinycteris_nicefori
+upper  aerial          9: cormura_brevirostris, molossus_molossus, mo...
+       fruit           5: ametrida_centurio, artibeus_lituratus, chir...
+       omnivore                                 1: phyllostomus_hastatus
+
+Iwokrama 44
+floor  food        
+both   aerial          4: eumops_hansae, molossus_rufus, saccopteryx_...
+       animal_glean        2: lophostoma_carrikeri, micronycteris_minuta
+       fruit           13: artibeus_concolor, artibeus_lituratus, art...
+       nectar                                    1: glossophaga_soricina
+       omnivore                                  1: trinycteris_nicefori
+lower  aerial          5: molossus_molossus, noctilio_albiventris, pt...
+       animal_glean    5: chrotopterus_auritus, gardnerycteris_crenul...
+       fruit           5: ametrida_centurio, carollia_brevicauda, car...
+       nectar              2: hsunycteris_thomasi, lionycteris_spurrelli
+       omnivore                                1: phyllostomus_elongatus
+upper  aerial                                     1: molossops_neglectus
+       animal_glean                                1: tonatia_saurophila
+       fruit                                    1: vampyrodes_caraccioli
+       omnivore          2: phyllostomus_discolor, phyllostomus_hastatus
+
+Amana 30
+floor  food        
+both   aerial                 2: myotis_albescens, saccopteryx_bilineata
+       animal_glean                                1: tonatia_saurophila
+       fruit           7: artibeus_obscurus, artibeus_planirostris, c...
+lower  animal_glean    5: chrotopterus_auritus, gardnerycteris_crenul...
+       blood                                        1: desmodus_rotundus
+       fruit                   2: carollia_brevicauda, carollia_castanea
+       omnivore                                1: phyllostomus_elongatus
+upper  aerial                                     1: saccopteryx_leptura
+       fruit           8: artibeus_concolor, artibeus_lituratus, derm...
+       nectar                                    1: glossophaga_soricina
+       omnivore                                 1: phyllostomus_hastatus
+
+## nets with 3 or more levels
+A2:salto_three_layers                      species 17 levels 3: overlap 0.59 (if all alike 0.82) -> 72%; same nets in two levels 0.64 (0.88) -> 73%
+A2:southern_three_layers:PedrasGrandes     species 15 levels 3: overlap 0.66 (if all alike 0.81) -> 81%; same nets in two levels 0.68 (0.87) -> 78%
+A2:southern_three_layers:Paranapiacaba     species  6 levels 3: overlap 0.72 (if all alike 0.79) -> 91%; same nets in two levels 0.82 (0.84) -> 97%
+B:pakitza                                  species 24 levels 5: overlap 0.81 (if all alike 0.86) -> 94%; same nets in two levels 0.93 (0.94) -> 99%
+B:san_rafael_4                             species 14 levels 4: overlap 0.68 (if all alike 0.74) -> 93%; same nets in two levels 0.89 (0.85) -> 105%
+A2:bdffp_2020_f                            species 26 levels 4: overlap 0.60 (if all alike 0.83) -> 73%; same nets in two levels 0.73 (0.90) -> 82%
