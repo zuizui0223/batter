@@ -1,0 +1,42 @@
+passes 10403, files 7520, with a feeding call 2519; unreadable times 0
+         size         sum      
+layer   above below above below
+species                        
+corbre    266     7     9     0
+perkap   1019   239   200     0
+permac   3772     0  1677     0
+pertri      1     0     0     0
+pteali      2   350     0     0
+ptegym     14     0     0     0
+pterub     12    18     0     0
+sacbil   2880   948   405   106
+saclep    520   355    65    57
+
+cues usable 10216; files per cue in the 105 s before: other species 2.58, own 3.50
+1 MAIN other species come    +0.025 files more after a feeding call than after a plain pass (sd by chance 0.049), P 0.6151 | blocks 502, feeding 2424, plain 5309 | share of the usual number 1%
+2 MAIN own species comes     +0.121 files more after a feeding call than after a plain pass (sd by chance 0.061), P 0.0485 | blocks 502, feeding 2424, plain 5309 | share of the usual number 3%
+Holm: other 0.6151, own 0.0970
+
+## checks
+15-60 s                  other -0.023 P 0.456 (feeding 2431); own +0.071 P 0.059 (feeding 2431)
+15-300 s                 other +0.177 P 0.057 (feeding 2397); own +0.294 P 0.011 (feeding 2397)
+20 min blocks            other +0.028 P 0.562 (feeding 2450); own +0.114 P 0.053 (feeding 2450)
+files with one species   other +0.011 P 0.863 (feeding 1015); own +0.161 P 0.124 (feeding 1015)
+above canopy             other +0.043 P 0.405 (feeding 2277); own +0.090 P 0.149 (feeding 2277)
+below canopy             other -0.179 P 0.273 (feeding 147); own +0.457 P 0.098 (feeding 147)
+
+after only, before only (a real response shows after, a swarm already there shows before)
+other_after    +0.019 P 0.585
+other_before   -0.006 P 0.873
+own_after      +0.130 P 0.003
+own_before     +0.009 P 0.822
+
+by night
+other positive in 5 of 9 nights [np.float64(0.09), np.float64(0.07), np.float64(-0.14), np.float64(-0.08), np.float64(-0.02), np.float64(-0.23), np.float64(0.32), np.float64(0.29), np.float64(0.08)]
+own positive in 8 of 9 nights [np.float64(0.13), np.float64(0.14), np.float64(0.04), np.float64(-0.05), np.float64(0.31), np.float64(0.16), np.float64(0.16), np.float64(0.06), np.float64(0.22)]
+
+by the species that feeds
+perkap   feeding  192: others +0.015 P 0.918; own +0.271 P 0.114
+permac   feeding 1614: others +0.115 P 0.091; own +0.159 P 0.041
+sacbil   feeding  502: others -0.070 P 0.435; own +0.008 P 0.957
+saclep   feeding  107: others -0.267 P 0.287; own +0.119 P 0.710
