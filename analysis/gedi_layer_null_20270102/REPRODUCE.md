@@ -9,3 +9,6 @@
 
 ## 地域種プールを用いた追加解析
 [共記録と鉛直分化の二段階検証](pool/README.md) は pool で bash run.sh を実行する。
+
+## 反響重複距離とGEDIの個別観測
+[20森林群の層別構造と利用環境の比較](echo/README.md) は echo で bash run.sh を実行する。
