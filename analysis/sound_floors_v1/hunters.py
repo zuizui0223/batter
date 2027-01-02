@@ -2,7 +2,8 @@
 import os,io,contextlib; HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); src=open('measured.py').read(); g=dict(__file__=os.path.join(HERE,'measured.py'))
 with contextlib.redirect_stdout(io.StringIO()): exec(src[:src.index("print('## MAIN")],g)
 pool,E,c,a,t,np,pd,FAM,G=[g[k] for k in('pool','E','c','a','t','np','pd','FAM','G')]; rk=g['rankdata']; cm=g['cm']; back=g['back']
-for d in(c,a): d['finger']=np.log(d.key.map(t.digit3_over_digit5)); d['plants']=d.key.map(t.foraging_group).isin(['fruit','nectar'])
+v_=t[['diet_fruit_pct','diet_nectar_pct']].sum(axis=1,min_count=1).fillna(t.diet_plant_pct); veg=lambda k:bool(t.foraging_group.get(k) in('fruit','nectar') or (not isinstance(t.foraging_group.get(k),str) and v_.get(k,0)>=50)) # corrected after newplaces.py: species with no reviewed group are sorted by diet
+for d in(c,a): d['finger']=np.log(d.key.map(t.digit3_over_digit5)); d['plants']=d.key.map(veg)
 both=pd.concat([c.assign(region='net '+c.region),a.assign(region='mic '+a.region)],ignore_index=True)
 def line(l,d,x='dur',minn=5,**k):
     try: r=pool(E(d),x,minn=minn,**k); print('%-58s forests %2d species %3d rho %+.2f positive %2d/%-2d P shuffle %.4f tree %.4f'%(l,r['k'],r['species'],r['rho'],r['positive'],r['k'],r['p_shuffle'],r['p_tree'])); return r
