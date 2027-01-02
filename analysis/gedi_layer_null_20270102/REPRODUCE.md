@@ -15,3 +15,6 @@
 
 ## 形質距離と観測由来の層別FD
 [保留森林での距離比較](distance/README.md) は distance で bash run.sh を実行する。
+
+## 論文草稿
+[5図構成の英文草稿と解析対応表](paper/README.md)
