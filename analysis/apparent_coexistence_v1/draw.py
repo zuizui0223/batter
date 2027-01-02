@@ -1,7 +1,7 @@
 """python3 draw.py : results/figure.png"""
 import os,numpy as np,pandas as pd,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; from matplotlib.patches import Ellipse; os.chdir(os.path.dirname(os.path.abspath(__file__))); plt.rcParams['font.family']='Noto Sans CJK JP'; ink,sub,blue,org,gr='#191919','#666666','#257de0','#f47230','#c4c4c4'
 D=pd.read_csv('results/rows.csv'); F=pd.read_csv('results/forests.csv',index_col=0); h=D[D.forest=='Paracou'].reset_index(drop=True); foc='carollia_perspicillata'; i=h.index[h.key==foc][0]; same=(h.post-h.post[i]).abs()<1/3; same[i]=False; room=same&(h.food==h.food[i]); n0,n1,n2=len(h)-1,int(same.sum()),int(room.sum()); print(n0,n1,n2,h[room].key.tolist())
-fig=plt.figure(figsize=(9,12.6),facecolor='white'); fig.text(.05,.98,'地図では45種と同居。\n同じ部屋にいるのは%d種だけ'%n2,fontsize=24,weight='bold',color=ink,va='top',linespacing=1.35); fig.text(.05,.888,'仏領ギアナの森 Paracou の46種。オレンジが Carollia perspicillata、青がその同居相手。',fontsize=12.6,color=sub,va='top')
+fig=plt.figure(figsize=(9,12.6),facecolor='white'); fig.text(.05,.98,'地図では45種と同居。\n暮らし方まで同じなのは%d種だけ'%n2,fontsize=24,weight='bold',color=ink,va='top',linespacing=1.35); fig.text(.05,.888,'仏領ギアナの森 Paracou の46種。オレンジが Carollia perspicillata、青がその同居相手。',fontsize=12.6,color=sub,va='top')
 rng=np.random.default_rng(8); N=len(h); col=lambda m:[org if k==i else blue if m[k] else gr for k in range(N)]; z=lambda m:[5 if k==i else 4 if m[k] else 3 for k in range(N)]
 def dots(ax,x,y,m):
     c=col(m)
