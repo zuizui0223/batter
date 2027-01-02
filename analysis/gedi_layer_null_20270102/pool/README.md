@@ -25,3 +25,7 @@ adjusted は類似度積0.2増加に対する変化の傾き。ギルド組合�
 ## 4　水平集合と鉛直分化
 
 [同じ森林群での共通帰無検定](Scales.md)・[図](ForestScales.pdf)
+
+## 5　形質の組み合わせと上層利用の一致
+
+[補償仮説の直接検定](Compensation.md)・[図](Compensation.pdf)
