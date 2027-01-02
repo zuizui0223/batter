@@ -1,0 +1,58 @@
+## MAIN call length against height inside forests
+1 nets                                         forests 22 species  79  rho +0.18  positive 14/22  P shuffle 0.1244 tree 0.3146
+2 recordings                                   forests 11 species  58  rho +0.33  positive 8/11  P shuffle 0.0111 tree 0.0540
+Holm: nets 0.3146, recordings 0.1080
+{'Amana': (0.15, 28), 'BCI': (-0.06, 18), 'BDFFP': (0.26, 22), 'Belem': (0.08, 25), 'Carlos_Botelho': (-0.06, 10), 'Catuaba': (0.15, 8), 'Dzibilchaltun': (0.97, 5), 'Guacharacal': (0.2, 5), 'Guaribas_SEMA3': (0.78, 13), 'Iwokrama': (-0.08, 42), 'Madre_Selva': (0.24, 20), 'Mocoa': (-0.45, 7), 'Pakitza': (0.12, 21), 'Paracou': (0.58, 45), 'PedrasGrandes': (-0.1, 12), 'Pinkaiti': (0.29, 14), 'RioDoce': (0.18, 12), 'Rio_Itaya': (-0.48, 9), 'SaltoMorato': (0.15, 11), 'San_Rafael': (-0.86, 7), 'Tolima': (-0.4, 5), 'Yurubi': (0.5, 5)}
+{'Aargau': (0.34, 11), 'Amana': (0.42, 15), 'Apennines': (-0.37, 6), 'BDFFP': (0.63, 9), 'Bavarian': (0.77, 6), 'Belarus': (0.53, 10), 'Greensboro': (-0.32, 7), 'Limousin': (0.44, 18), 'Nouragues': (0.03, 6), 'Redwood_CA': (0.45, 13), 'Thayatal': (-0.16, 12)}
+
+## checks
+nets, body mass out                            forests 18 species  77  rho +0.18  positive 12/18  P shuffle 0.1367 tree 0.3262
+nets, leaf-nosed only                          forests 22 species  56  rho +0.11  positive 15/22  P shuffle 0.4424 tree 0.6471
+nets, without leaf-nosed                       forests  2 species  16  rho +0.64  positive 2/2  P shuffle 0.0081 tree 0.0121
+nets, 10+ records                              forests 18 species  57  rho +0.13  positive 8/18  P shuffle 0.3616 tree 0.5273
+nets, call pitch (low = +)                     forests 22 species  75  rho +0.19  positive 12/22  P shuffle 0.1193 tree 0.3138
+nets, bandwidth (narrow = +)                   forests 20 species  50  rho +0.14  positive 11/20  P shuffle 0.2964 tree 0.4861
+nets, call length, pitch out                   forests 18 species  73  rho +0.11  positive 12/18  P shuffle 0.4079 tree 0.6152
+recordings, body mass out                      forests 11 species  58  rho +0.34  positive 9/11  P shuffle 0.0191 tree 0.0653
+recordings, leaf-nosed only                    not possible (IndexError)
+recordings, without leaf-nosed                 forests 11 species  58  rho +0.33  positive 8/11  P shuffle 0.0111 tree 0.0540
+recordings, 10+ records                        forests  8 species  47  rho +0.35  positive 6/8  P shuffle 0.0228 tree 0.0967
+recordings, call pitch (low = +)               forests 11 species  59  rho +0.30  positive 8/11  P shuffle 0.0240 tree 0.0911
+recordings, bandwidth (narrow = +)             forests 10 species  47  rho +0.35  positive 8/10  P shuffle 0.0204 tree 0.0684
+recordings, call length, pitch out             forests 11 species  58  rho +0.20  positive 8/11  P shuffle 0.1741 tree 0.2935
+nets, fruit and nectar eaters                  forests 20 species  35  rho -0.04  positive 9/20  P shuffle 0.8294 tree 0.9034
+nets, animal eaters                            forests 11 species  43  rho +0.51  positive 11/11  P shuffle 0.0019 tree 0.0154
+
+## two kinds of call by measured length (species means)
+nets cut 5 ms: long 19 spp 69%; long constant tone 7 spp 43%; no larynx sonar 28 spp 81%; not measured 23 spp 64%; short 66 spp 43%
+nets cut 3 ms: long 27 spp 63%; long constant tone 7 spp 43%; no larynx sonar 28 spp 81%; not measured 23 spp 64%; short 58 spp 42%
+nets cut 4 ms: long 24 spp 63%; long constant tone 7 spp 43%; no larynx sonar 28 spp 81%; not measured 23 spp 64%; short 61 spp 43%
+nets cut 7 ms: long 13 spp 73%; long constant tone 7 spp 43%; no larynx sonar 28 spp 81%; not measured 23 spp 64%; short 72 spp 44%
+                                size  mean
+kind  fam              diet               
+long  Emballonuridae   animals     5  0.85
+      Miniopteridae    animals     1  0.00
+      Molossidae       animals     8  0.75
+      Noctilionidae    animals     1  0.08
+      Vespertilionidae animals     4  0.69
+short Emballonuridae   animals     1  0.04
+      Megadermatidae   animals     1  0.00
+      Molossidae       animals     1  1.00
+      Mormoopidae      animals     1  0.00
+      Phyllostomidae   animals    20  0.30
+                       plants     36  0.51
+      Vespertilionidae animals     6  0.47
+nets short minus long in the same forest: -0.04, lower in 10 of 15
+recordings cut 5 ms: long 35 spp 78%; long constant tone 2 spp 38%; not measured 2 spp 100%; short 23 spp 38%
+recordings cut 3 ms: long 49 spp 67%; long constant tone 2 spp 38%; not measured 2 spp 100%; short 9 spp 40%
+recordings cut 4 ms: long 37 spp 78%; long constant tone 2 spp 38%; not measured 2 spp 100%; short 21 spp 36%
+recordings cut 7 ms: long 21 spp 84%; long constant tone 2 spp 38%; not measured 2 spp 100%; short 37 spp 50%
+                                size  mean
+kind  fam              diet               
+long  Emballonuridae   animals     7  0.94
+      Molossidae       animals     6  0.82
+      Mormoopidae      animals     1  0.67
+      Vespertilionidae animals    21  0.73
+short Furipteridae     animals     1  0.57
+      Vespertilionidae animals    22  0.38
+recordings short minus long in the same forest: -0.31, lower in 8 of 10
