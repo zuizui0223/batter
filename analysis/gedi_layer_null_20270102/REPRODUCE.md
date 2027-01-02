@@ -12,3 +12,6 @@
 
 ## 反響重複距離とGEDIの個別観測
 [20森林群の層別構造と利用環境の比較](echo/README.md) は echo で bash run.sh を実行する。
+
+## 形質距離と観測由来の層別FD
+[保留森林での距離比較](distance/README.md) は distance で bash run.sh を実行する。
