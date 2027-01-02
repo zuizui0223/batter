@@ -1,0 +1,22 @@
+import pandas as pd,numpy as np,matplotlib.pyplot as plt
+plt.rcParams.update({'font.size':9,'pdf.fonttype':42,'axes.spines.top':False,'axes.spines.right':False})
+fig,(a,b)=plt.subplots(1,2,figsize=(10,4.7))
+x=pd.read_csv('profiles.csv').set_index('forest').drop(['Morro_do_Elefante','MorroSaoPedro'])
+a.scatter(15*x.open5.abs(),x.run5.abs(),color='#08766e',s=30)
+a.plot([0,2.3],[0,2.3],ls=':',color='gray',zorder=-1)
+a.set_xlabel('Difference in total low-density thickness (m)')
+a.set_ylabel('Difference in longest continuous run (m)')
+a.set_title('A   Layer contrasts in 18 forests',loc='left',weight='bold')
+a.text(.07,.84,'r = %.4f'%x.run5.abs().corr(x.open5.abs()),transform=a.transAxes)
+v=pd.read_csv('models.csv').query("metric=='run5' and test=='modulation' and model!='log'")
+a1=v.beta.values*10
+b.axvline(0,color='gray',lw=1)
+for i,(m,l,h) in enumerate(zip(a1,v.lo,v.hi)):
+ b.plot([10*l,10*h],[i,i],c='#83949b',lw=2);b.scatter(m,i,c='#08766e',s=32,zorder=3)
+b.set_yticks(range(5),['All','≤1 m difference','Capture','Acoustic','Repeated pairs'])
+b.set_ylim(4.7,-.7);b.set_xlabel('Change in separation (percentage points)')
+b.set_title('B   Echo distance × run contrast',loc='left',weight='bold')
+fig.subplots_adjust(left=.09,right=.97,top=.82,bottom=.25,wspace=.55)
+fig.text(.09,.936,'Echo overlap and vertical differences in forest structure',size=15,weight='bold')
+fig.text(.09,.04,'A   Absolute upper vs lower contrast at PAVD < 0.05.   B   Interaction per 0.1 m echo-distance difference and 1 SD of run contrast.\nIntervals use leave-one-forest-out jackknife estimates. Each forest receives equal weight.',size=8)
+fig.savefig('EchoLayers.pdf')
