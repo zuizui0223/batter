@@ -21,3 +21,7 @@ adjusted は類似度積0.2増加に対する変化の傾き。ギルド組合�
 ## 3　翼指比の差は類似種の共記録を促すか
 
 [解析と結果](Interaction.md)・[図](WingInteraction.pdf)。このフォルダで OPENBLAS_NUM_THREADS=1 python interaction.py を実行後、python plot_interaction.py を実行。
+
+## 4　水平集合と鉛直分化
+
+[同じ森林群での共通帰無検定](Scales.md)・[図](ForestScales.pdf)
